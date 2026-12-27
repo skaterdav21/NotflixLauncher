@@ -52,6 +52,7 @@ data class TraktRatingsRequestDto(
 data class TraktRatingMediaDto(
     @Json(name = "ids") val ids: TraktIdsDto,
     @Json(name = "rating") val rating: Int? = null,
+    @Json(name = "rated_at") val ratedAt: String? = null,
     @Json(name = "seasons") val seasons: List<TraktRatingSeasonDto>? = null
 )
 

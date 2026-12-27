@@ -24,7 +24,6 @@ data class NuvioRowComponentTokens(
 
 @Immutable
 data class NuvioSidebarComponentTokens(
-    val legacyCollapsedWidth: Dp,
     val legacyExpandedWidth: Dp,
     val collapsedWidth: Dp,
     val expandedWidth: Dp,
@@ -131,7 +130,6 @@ object NuvioComponents {
             titleBottomSpacing = 14.dp
         ),
         sidebar = NuvioSidebarComponentTokens(
-            legacyCollapsedWidth = 72.dp,
             legacyExpandedWidth = 196.dp,
             collapsedWidth = 184.dp,
             expandedWidth = 230.dp,

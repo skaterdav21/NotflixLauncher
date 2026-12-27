@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Acum la TV</string>
+    <string name="mobile_live_timeline">Cronologie</string>
+    <string name="mobile_live_all_groups">Grupuri de canale</string>
+</resources>

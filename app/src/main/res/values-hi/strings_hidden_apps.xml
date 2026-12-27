@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"कोई नहीं"</string>
+    <string name="hidden_apps_title">"छिपे हुए ऐप्स"</string>
+    <string name="hidden_apps_desc">"वे ऐप्स जिन्हें आपने होम रो, ऐप्स पेज या क्विक सेटिंग्स से छिपाया है। फिर से दिखाने के लिए कोई चुनें।"</string>
+    <string name="hidden_apps_dialog_sub">"हर ऐप कहाँ छिपा है"</string>
+    <string name="hidden_apps_place_home">"होम रो"</string>
+    <string name="hidden_apps_place_page">"ऐप्स पेज"</string>
+    <string name="hidden_apps_place_gear">"क्विक सेटिंग्स"</string>
+    <string name="hidden_apps_show_everywhere">"हर जगह दिखाएँ"</string>
+    <string name="hidden_apps_show_home">"होम रो में दिखाएँ"</string>
+    <string name="hidden_apps_show_page">"ऐप्स पेज पर दिखाएँ"</string>
+    <string name="hidden_apps_show_gear">"क्विक सेटिंग्स में दिखाएँ"</string>
+    <string name="app_action_hide_from_gear">"क्विक सेटिंग्स से छिपाएँ"</string>
+</resources>

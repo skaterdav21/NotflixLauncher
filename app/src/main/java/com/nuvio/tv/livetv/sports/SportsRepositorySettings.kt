@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -16,6 +17,9 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.HOUR
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MINUTE
 import com.nuvio.tv.livetv.data.nowNext
 import com.nuvio.tv.livetv.data.range
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 fun SportsRepository.updateFollows(transform: (SportsFollows) -> SportsFollows) {
     scope.launch {
@@ -93,8 +97,8 @@ fun SportsRepository.pickChannel(ev: SportsEvent, channelKey: String, forNetwork
 }.also {
     // Show it on the game straight away (the next channel search keeps it there), and
     // search again now rather than waiting for the guide to finish loading.
-    channelStore.displayChannels.value.firstOrNull { it.key == channelKey }?.let { ch ->
-        val mine = ChannelMatch(ch, 200, sportsText(R.string.sportsui_your_pick), null, SportsMatcher.nameQuality(ch.name), false)
+    channelStore.allDisplayChannels.value.firstOrNull { it.key == channelKey }?.let { ch ->
+        val mine = ChannelMatch(ch, 200, MatchReason.YourPick, null, SportsMatcher.nameQuality(ch.name), false)
         synchronized(gameSearches) {
             channelEdits++
             _matches.update { prev -> prev + (ev.id to (listOf(mine) + prev[ev.id].orEmpty().filter { it.channel.key != channelKey })) }
@@ -144,7 +148,7 @@ fun SportsRepository.removeLink(link: ChannelLink) = updateSettings { s ->
  */
 fun SportsRepository.channelLinks(): List<ChannelLink> {
     val s = settings.value
-    val channels = channelStore.displayChannels.value.associateBy({ it.key }, { it.name })
+    val channels = channelStore.allDisplayChannels.value.associateBy({ it.key }, { it.name })
     val games = known.value.associateBy { it.id }
     val teams = HashMap<String, String>()
     follows.value.teams.forEach { teams[teamChannelKey(it.leagueId, it.teamId)] = it.name }
@@ -158,7 +162,7 @@ fun SportsRepository.channelLinks(): List<ChannelLink> {
         val start = v.substringAfterLast('|').toLongOrNull() ?: 0L
         if (start > now - 6 * HOUR) {
             val ev = games[id]
-            val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(start))
+            val day = java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()).format(java.util.Date(start))
             out += ChannelLink(ChannelLink.Kind.GAME, id, (ev?.title ?: sportsText(R.string.sportsui_a_game)) + ", " + day, channels[v.substringBeforeLast('|')])
         }
     }
@@ -176,7 +180,7 @@ fun SportsRepository.bestChannel(eventId: String, requireSure: Boolean = false):
     return visiblePlaylistMatches.value[eventId]?.let { ChannelRegions.regionFirst(it, settings.channelRegion) }
         ?.firstOrNull()?.takeIf { !requireSure || it.sure }
 }
-fun SportsRepository.channelsForPicker(): List<LiveChannel> = channelStore.displayChannels.value
+internal fun SportsRepository.channelsForPicker(): List<LiveChannel> = channelStore.allDisplayChannels.value
 /** League Networks: use this channel for the network (saved, and synced with the other Sports settings). */
 fun SportsRepository.pickLeagueNetwork(networkId: String, channelKey: String) =
     updateSettings { it.copy(leagueNetworkChannels = it.leagueNetworkChannels + (networkId to channelKey)) }

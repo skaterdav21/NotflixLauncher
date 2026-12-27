@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Halaman"</string>
+    <string name="button_mapper_page_discover">"Temukan"</string>
+    <string name="button_mapper_page_music">"Musik"</string>
+    <string name="button_mapper_page_calendar">"Kalender"</string>
+    <string name="button_mapper_page_sports">"Olahraga"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Rekaman"</string>
+    <string name="button_mapper_page_downloads">"Unduhan"</string>
+    <string name="button_mapper_page_collections">"Koleksi"</string>
+    <string name="button_mapper_open_page">"Buka %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Halaman Aplikasi"</string>
+    <string name="button_mapper_open_page_subtitle">"Buka halaman %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Buka Setelan Cepat"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Buka Setelan Cepat di atas apa pun yang ada di layar</string>
+    <string name="button_mapper_open_google_home">"Buka Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Buka panel Google Home di Setelan Cepat (hanya Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Lompat ke Sedang Diputar"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Buka yang sedang diputar: Musik, video nuTube, atau aplikasi yang memutar"</string>
+    <string name="button_mapper_background_audio_play_pause">"Putar/Jeda Audio Latar Belakang"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Jeda atau lanjutkan yang ditampilkan kartu Sedang Diputar di Beranda, bahkan di balik video"</string>
+    <string name="button_mapper_open_recent_apps">"Buka Aplikasi Terbaru"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Buka layar aplikasi terbaru Android (memerlukan pengambilalihan tombol Beranda; tidak semua TV memilikinya)"</string>
+</resources>

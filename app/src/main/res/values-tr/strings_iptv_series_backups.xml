@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">İzlendi</string>
     <string name="iptv_recordings_new">YENİ</string>
     <string name="iptv_recordings_breadcrumb">Kayıtlar  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Ve %d kayıt daha sürüyor"</item>
+        <item quantity="other">"Ve %d kayıt daha sürüyor"</item>
+    </plurals>
 </resources>

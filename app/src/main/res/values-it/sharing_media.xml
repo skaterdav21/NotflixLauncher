@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Audio e riproduzione</string>
+    <string name="sharing_music_audio_quality">Qualità audio</string>
+    <string name="sharing_music_autoplay">Riproduzione automatica</string>
+    <string name="sharing_music_skip_silence">Salta i silenzi</string>
+    <string name="sharing_music_playback_speed">Velocità di riproduzione</string>
+    <string name="sharing_music_fade_seconds">Transizione tra brani</string>
+    <string name="sharing_music_equalizer_preset">Equalizzatore</string>
+    <string name="sharing_music_prefer_addon_sources">Preferisci le fonti dei componenti aggiuntivi</string>
+    <string name="sharing_media_downloads">Download</string>
+    <string name="sharing_music_download_quality">Qualità dei download</string>
+    <string name="sharing_music_wifi_only_downloads">Solo Wi-Fi</string>
+    <string name="sharing_media_video_playback">Riproduzione video</string>
+    <string name="sharing_media_feed_and_layout">Feed e layout</string>
+    <string name="sharing_media_tabs">Schede</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Chat dal vivo</string>
+</resources>

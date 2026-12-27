@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Waarover dit apparaat je inlicht terwijl Nuvio gesloten is.</string>
+    <string name="alerts_allow">Meldingen toestaan</string>
+    <string name="alerts_allow_sub">Nuvio zoekt om de paar uur naar nieuws. Deze keuzes blijven op dit apparaat.</string>
+    <string name="alerts_blocked">Android blokkeert de meldingen van Nuvio</string>
+    <string name="alerts_blocked_sub">Open de instellingen van Android en sta ze daar toe.</string>
+    <string name="alerts_about">Waarover je bericht krijgt</string>
+    <string name="alerts_episodes_sub">Als er een nieuwe aflevering is van een serie waarvan je de bel hebt aangezet in Kalender.</string>
+    <string name="alerts_videos">Nieuwe nuTube-video\'s</string>
+    <string name="alerts_videos_sub">Van de kanalen waarop je bent geabonneerd.</string>
+    <string name="alerts_channels">nuTube-kanalen</string>
+    <string name="alerts_channels_sub">Kies van welke kanalen je wilt horen. Kies je niets, dan zijn het ze allemaal.</string>
+    <string name="alerts_channels_sign_in">Log in bij nuTube om kanalen te kiezen.</string>
+    <string name="alerts_reminders_sub">Programma\'s met een herinnering en wedstrijden die zo beginnen.</string>
+    <string name="alerts_scores_sub">Doelpunten en eindstanden van je teams. Ze kunnen een paar minuten later komen terwijl Nuvio gesloten is. Sporten met veel punten, zoals basketbal, sturen alleen de eindstand.</string>
+    <string name="alerts_scores_hidden">Uit zolang Scores verbergen aanstaat in de sportinstellingen.</string>
+    <string name="alerts_recordings">Opnamen en downloads</string>
+    <string name="alerts_recordings_sub">Als er een klaar of mislukt is.</string>
+    <string name="alerts_quiet">Stille uren</string>
+    <string name="alerts_quiet_sub">Meldingen komen nog steeds binnen, zonder geluid of trilling.</string>
+    <string name="alerts_quiet_from">Begin</string>
+    <string name="alerts_quiet_to">Einde</string>
+    <string name="alerts_starts_at">Begint om %1$s</string>
+    <string name="alerts_new_episode">Nieuwe aflevering: %1$s</string>
+    <string name="alerts_scored">%1$s heeft gescoord</string>
+    <string name="alerts_final_score">Eindstand</string>
+    <string name="alerts_recording_done">Opname klaar</string>
+    <string name="alerts_recording_failed">Opname mislukt</string>
+    <string name="alerts_download_done">Download klaar</string>
+</resources>

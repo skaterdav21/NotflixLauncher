@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import android.net.Uri
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.repository.PlaybackIssueErrorInput
 import com.nuvio.tv.data.repository.PlaybackIssuePlaybackSettingsInput
 import com.nuvio.tv.data.repository.PlaybackIssueReportInput
@@ -113,7 +114,7 @@ internal fun PlayerRuntimeController.submitPlaybackIssueReport() {
                         current.copy(
                             playbackIssueReportStatus = PlaybackIssueReportStatus.Failed,
                             playbackIssueReportId = null,
-                            playbackIssueReportError = error.message ?: "Unable to send report"
+                            playbackIssueReportError = plainMessage(context, error.message)
                         )
                     }
                 )

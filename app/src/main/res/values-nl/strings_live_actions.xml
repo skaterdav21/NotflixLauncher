@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Sport</string>
+    <string name="remote_no_previous_channel">Kijk eerst naar een andere zender.</string>
+    <string name="remote_button_stop">Stoppen</string>
+    <string name="remote_action_next_channel">Volgende zender</string>
+    <string name="remote_action_previous_channel">Vorige zender in de lijst</string>
+</resources>

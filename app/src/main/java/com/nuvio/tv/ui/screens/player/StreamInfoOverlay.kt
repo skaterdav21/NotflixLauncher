@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -54,6 +55,10 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.languageCodeToName
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.skinAccentFocusInk
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinNavContent
 
 @Composable
 fun StreamInfoOverlay(
@@ -125,12 +130,16 @@ private fun StreamInfoContent(data: StreamInfoData) {
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (!data.addonLogo.isNullOrBlank()) {
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
+                val context = LocalContext.current
+                val addonLogoRequest = remember(context, data.addonLogo) {
+                    ImageRequest.Builder(context)
                         .data(data.addonLogo)
                         .crossfade(true)
-                        .build(),
-                    contentDescription = data.addonName,
+                        .build()
+                }
+                AsyncImage(
+                    model = addonLogoRequest,
+                    contentDescription = null,
                     modifier = Modifier
                         .size(36.dp)
                         .clip(RoundedCornerShape(NuvioTheme.radii.sm)),
@@ -146,7 +155,8 @@ private fun StreamInfoContent(data: StreamInfoData) {
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.spokenHeading()
                     )
                 }
                 if (data.streamName != null && data.streamName != data.addonName) {
@@ -368,8 +378,8 @@ private fun StreamInfoHudButton(
         colors = ButtonDefaults.colors(
             containerColor = if (enabled) NuvioTheme.colors.Secondary.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f),
             contentColor = if (enabled) Color.White else Color.White.copy(alpha = 0.7f),
-            focusedContainerColor = if (enabled) NuvioTheme.colors.Secondary else Color.White,
-            focusedContentColor = if (enabled) NuvioTheme.colors.OnSecondary else Color.Black
+            focusedContainerColor = skinNavFill(true, if (enabled) NuvioTheme.colors.Secondary else Color.White),
+            focusedContentColor = skinNavContent(true, if (enabled) NuvioTheme.colors.OnSecondary else Color.Black)
         ),
         shape = ButtonDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
         scale = ButtonDefaults.scale(focusedScale = 1.05f),
@@ -382,7 +392,7 @@ private fun StreamInfoHudButton(
                 shape = RoundedCornerShape(NuvioTheme.radii.sm)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.sm)
             )
         )
@@ -400,7 +410,7 @@ private fun StreamInfoHudButton(
                 .clip(CircleShape)
                 .background(
                     if (enabled) {
-                        if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.FocusRing
+                        if (isFocused) skinAccentFocusInk() else NuvioTheme.colors.FocusRing
                     } else {
                         if (isFocused) Color.Black.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.4f)
                     }

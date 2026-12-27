@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Seiten"</string>
+    <string name="button_mapper_page_discover">"Entdecken"</string>
+    <string name="button_mapper_page_music">"Musik"</string>
+    <string name="button_mapper_page_calendar">"Kalender"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Aufnahmen"</string>
+    <string name="button_mapper_page_collections">"Sammlungen"</string>
+    <string name="button_mapper_open_page">"%1$s öffnen"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Apps-Seite"</string>
+    <string name="button_mapper_open_page_subtitle">"Die Seite %1$s öffnen"</string>
+    <string name="button_mapper_open_quick_settings">"Schnelleinstellungen öffnen"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Die Schnelleinstellungen über dem aktuellen Bildschirminhalt öffnen</string>
+    <string name="button_mapper_open_google_home">"Google Home öffnen"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Das Google-Home-Feld in den Schnelleinstellungen öffnen (nur Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Zur laufenden Wiedergabe"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Öffnen, was gerade läuft: Musik, ein nuTube-Video oder die spielende App"</string>
+    <string name="button_mapper_background_audio_play_pause">"Hintergrund-Audio abspielen/pausieren"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Pausiert oder setzt fort, was die Karte Jetzt läuft auf der Startseite zeigt, auch unter einem Video"</string>
+    <string name="button_mapper_open_recent_apps">"Letzte Apps öffnen"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Androids Bildschirm der letzten Apps öffnen (braucht die Übernahme der Home-Taste; nicht jeder Fernseher hat ihn)"</string>
+    <string name="button_mapper_page_downloads">"Downloads"</string>
+</resources>

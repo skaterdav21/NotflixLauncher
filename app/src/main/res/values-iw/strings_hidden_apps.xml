@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"ללא"</string>
+    <string name="hidden_apps_title">"אפליקציות מוסתרות"</string>
+    <string name="hidden_apps_desc">"אפליקציות שהסתרתם מהשורה במסך הבית, מעמוד האפליקציות או מההגדרות המהירות. בחרו אחת כדי להציג אותה שוב."</string>
+    <string name="hidden_apps_dialog_sub">"איפה כל אפליקציה מוסתרת"</string>
+    <string name="hidden_apps_place_home">"השורה במסך הבית"</string>
+    <string name="hidden_apps_place_page">"עמוד האפליקציות"</string>
+    <string name="hidden_apps_place_gear">"הגדרות מהירות"</string>
+    <string name="hidden_apps_show_everywhere">"הצגה בכל מקום"</string>
+    <string name="hidden_apps_show_home">"הצגה בשורה במסך הבית"</string>
+    <string name="hidden_apps_show_page">"הצגה בעמוד האפליקציות"</string>
+    <string name="hidden_apps_show_gear">"הצגה בהגדרות המהירות"</string>
+    <string name="app_action_hide_from_gear">"הסתרה מההגדרות המהירות"</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"மறை"</string>
+    <string name="nutube_tab_hide_description">"அமைப்புகள் › nuTube › தெரியும் தாவல்கள் பகுதியில் மீட்கலாம்"</string>
+    <string name="nutube_tab_move_hint">"இடது, வலது மூலம் நகர்த்தி, வைக்க OK அழுத்தவும்"</string>
+</resources>

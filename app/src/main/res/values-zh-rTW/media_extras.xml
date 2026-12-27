@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">音樂</string>
+    <string name="media_music_hint">瀏覽歌曲、專輯和播放清單，或播放隨身碟和個人伺服器中的音樂。</string>
+    <string name="media_keep_video_playing">按返回後繼續播放影片</string>
+    <string name="media_keep_video_playing_hint">離開 YouTube 影片後，瀏覽時聲音會繼續播放。關閉後影片會停止，除非使用播放器的背景播放按鈕。</string>
+    <string name="media_one_credit">NuTube 和音樂改編自 zoga2o3-ops、samde 及 Nuvio One 貢獻者原本的電視影片和音樂功能。其原始程式碼採用 GPLv3 授權。YouTube 是 Google LLC 的商標。本應用程式獨立運作，未獲 Google 認可。</string>
+    <string name="media_bitchord_credit">音樂庫、歌詞、曲目比對和播放介面設計來自 Kushagra Singh 及貢獻者的 BitChord，經由 Nuvio One 改編（GPLv3）。歌詞來源包括 LRCLIB、Better Lyrics、Bini Lyrics 和 YouTube Music。</string>
+    <string name="media_smarttube_credit">共用媒體引擎來自 Yurii Liskov 及貢獻者的 SmartTube，經由 Nuvio One。MediaServiceCore 和 SharedModules 採用 MIT 授權。引擎包含 Apache Commons IO、EclipseSource J2V8 和 V8 JavaScript 引擎。</string>
+    <string name="media_sponsorblock_credit">片段資料來自 Ajay Ramachandran 及社群貢獻者的 SponsorBlock（CC BY-NC-SA 4.0）。</string>
+    <string name="media_dearrow_credit">替代標題和縮圖來自 Ajay Ramachandran 及社群貢獻者的 DeArrow（CC BY-NC-SA 4.0）。</string>
+    <string name="media_music_font_credit">音樂使用 Schibsted-Grotesk Project Authors 的 Schibsted Grotesk 字型，採用 SIL Open Font License 1.1。</string>
+</resources>

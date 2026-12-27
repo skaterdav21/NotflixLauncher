@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"上/下で移動し、OKで置きます"</string>
+    <string name="sidebar_page_hide">"メニューで非表示"</string>
+    <string name="sidebar_page_hide_default">"設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_discover">"ディスカバーは検索の中に移ります。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_calendar">"シリーズのエピソードが近づくと自動で戻ります。完全にオフにするには設定 › サイドバー"</string>
+    <string name="sidebar_page_hide_live_tv">"ホームのLive TV行と検索のチャンネルもオフになります。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_sports">"試合のリマインダーとスコアもオフになります。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_on_demand">"映画とシリーズは引き続き検索に表示されます。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_recordings">"録画はLive TVに残ります。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hide_downloads">"ダウンロードはOn Demandとライブラリに残ります。設定 › サイドバーで戻せます"</string>
+    <string name="sidebar_page_hidden_notice">"%1$sをメニューから外しました。設定 › サイドバーで戻せます。"</string>
+</resources>

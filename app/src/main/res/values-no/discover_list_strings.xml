@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">Sør-Asia</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">AACTA Awards</string>
+    <string name="discover_award_cesar">César</string>
+    <string name="discover_award_goya">Goya</string>
+    <string name="discover_award_david">David di Donatello</string>
+    <string name="discover_award_german">Tyske filmpriser</string>
+    <string name="discover_award_japan_academy">Japan Academy-prisen</string>
+    <string name="discover_award_korea">Koreanske filmpriser</string>
+    <string name="discover_award_golden_horse">Golden Horse</string>
+    <string name="discover_award_india">Indiske filmpriser</string>
+    <string name="discover_award_ariel">Ariel</string>
+    <string name="discover_award_guldbagge">Guldbagge</string>
+    <string name="discover_award_denmark">Danske filmpriser</string>
+    <string name="discover_award_amanda">Amanda</string>
+    <string name="discover_award_jussi">Jussi</string>
+    <string name="discover_award_bafta_nominees">BAFTA: nominerte</string>
+    <string name="discover_award_globes_nominees">Golden Globes: nominerte</string>
+    <string name="discover_award_emmy_nominees">Emmys: nominerte</string>
+    <string name="discover_award_tab_picture">Beste film</string>
+    <string name="discover_award_tab_best_film">Beste film</string>
+    <string name="discover_award_tab_director">Regi</string>
+    <string name="discover_award_tab_actor">Skuespiller</string>
+    <string name="discover_award_tab_actress">Kvinnelig skuespiller</string>
+    <string name="discover_award_tab_international">Internasjonal</string>
+    <string name="discover_award_tab_limited">Miniserie</string>
+    <string name="discover_award_festivals">Festivalvinnere</string>
+    <string name="discover_award_european">Europeiske filmpriser</string>
+    <string name="discover_award_spirit">Independent Spirit-prisene</string>
+    <string name="discover_award_canada">Canadian Screen-prisene</string>
+    <string name="discover_award_hong_kong">Hongkongs filmpriser</string>
+    <string name="discover_award_golden_rooster">Golden Rooster-prisene</string>
+    <string name="discover_award_silver_condor">Sølvkondoren</string>
+    <string name="discover_award_grande_otelo">Grande Otelo-prisene</string>
+    <string name="discover_award_tab_berlin">Berlin</string>
+    <string name="discover_award_tab_locarno">Locarno</string>
+    <string name="discover_award_tab_san_sebastian">San Sebastián</string>
+    <string name="discover_award_tab_karlovy_vary">Karlovy Vary</string>
+    <string name="discover_award_tab_tokyo">Tokyo</string>
+    <string name="discover_award_tab_toronto">Toronto</string>
+    <string name="discover_award_tab_sundance">Sundance</string>
+    <string name="discover_slice_lunar_new_year">Filmer til månenyttår</string>
+</resources>

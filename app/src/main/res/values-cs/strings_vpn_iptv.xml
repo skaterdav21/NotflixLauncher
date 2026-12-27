@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV mimo VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Kanály, průvodce, zpětné sledování a On Demand vašeho poskytovatele IPTV se připojují přímo, pro poskytovatele, kteří blokují adresy VPN. Vše ostatní jde dál přes VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Nastavení Live TV nelze uložit. Zkuste to znovu."</string>
+</resources>

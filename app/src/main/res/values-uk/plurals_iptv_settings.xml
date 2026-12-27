@@ -54,22 +54,4 @@
         <item quantity="many">"%1$d секунд"</item>
         <item quantity="other">"%1$d секунди"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"%1$d день тому"</item>
-        <item quantity="few">"%1$d дні тому"</item>
-        <item quantity="many">"%1$d днів тому"</item>
-        <item quantity="other">"%1$d дня тому"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"%1$d тиждень тому"</item>
-        <item quantity="few">"%1$d тижні тому"</item>
-        <item quantity="many">"%1$d тижнів тому"</item>
-        <item quantity="other">"%1$d тижня тому"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"%1$d місяць тому"</item>
-        <item quantity="few">"%1$d місяці тому"</item>
-        <item quantity="many">"%1$d місяців тому"</item>
-        <item quantity="other">"%1$d місяця тому"</item>
-    </plurals>
 </resources>

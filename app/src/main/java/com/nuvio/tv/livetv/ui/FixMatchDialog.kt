@@ -1,9 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -35,12 +35,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.data.TitleMatchFixes
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /**
@@ -73,26 +77,45 @@ internal fun FixMatchDialog(
     var results by remember { mutableStateOf<List<TitleMatchFixes.Candidate>>(emptyList()) }
     var searching by remember { mutableStateOf(false) }
     var searched by remember { mutableStateOf(false) }
+    // Why the last search failed, in the app's language. Null when it worked.
+    var problem by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val unavailable = stringResource(R.string.account_error_service_unavailable)
     val fieldFocus = remember { FocusRequester() }
+    val searchFocus = remember { FocusRequester() }
+    val retryFocus = remember { FocusRequester() }
     val firstResult = remember { FocusRequester() }
     val listState = rememberLazyListState()
 
     LaunchedEffect(searchTick, series) {
         val q = query.trim()
-        if (q.isEmpty()) { results = emptyList(); searched = false; return@LaunchedEffect }
+        if (q.isEmpty()) { results = emptyList(); searched = false; searching = false; problem = null; return@LaunchedEffect }
         searching = true
-        val found = runCatching { search(q, series, yearText.trim().toIntOrNull()) }.getOrDefault(emptyList())
+        val hadProblem = problem != null
+        var why: String? = null
+        val found = try {
+            search(q, series, yearText.trim().toIntOrNull())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            why = plainError(context, e, unavailable)
+            emptyList()
+        }
         results = found
+        problem = why
         searching = false
         searched = true
-        listState.scrollToItem(0)
-        if (found.isNotEmpty()) { delay(60); runCatching { firstResult.requestFocus() } }
+        // Only with results: scrolling waits for the row to be on screen.
+        if (found.isNotEmpty()) { listState.scrollToItem(0); delay(60); runCatching { firstResult.requestFocus() } }
+        else if (why != null) { delay(60); retryFocus.tryRequestFocus() }
+        // Retry is gone now, and took the focus with it.
+        else if (hadProblem) searchFocus.tryRequestFocus()
     }
 
     LiveDialog(onDismiss = onDismiss, width = 960.dp) {
-        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = 22.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_fix_match_fix_match), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(2.dp))
-        LiveText(title + "  ·  " + scopeNote, size = 13.sp, color = colors.TextSecondary, maxLines = 2)
+        LiveText(title + "  ·  " + scopeNote, size = LiveType.Body, color = colors.TextSecondary, maxLines = 2)
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
@@ -109,18 +132,34 @@ internal fun FixMatchDialog(
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf<Pair<String, Boolean?>>("All" to null, "Shows" to true, "Movies" to false).forEach { (label, value) ->
+            listOf<Pair<String, Boolean?>>(
+                stringResource(R.string.iptv_cx_all) to null,
+                stringResource(R.string.iptv_calendar_ui_shows) to true,
+                stringResource(R.string.iptv_calendar_ui_movies) to false
+            ).forEach { (label, value) ->
                 LiveFocusRow(selected = series == value, onClick = { series = value }, verticalPadding = 8.dp) { f ->
-                    LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = 15.sp)
+                    LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = LiveType.Title)
                 }
             }
             Spacer(Modifier.width(8.dp))
-            LiveFocusRow(onClick = { searchTick++ }, verticalPadding = 8.dp) { f ->
-                LiveText(stringResource(R.string.iptv_guide_search), color = focusedTextColor(f), size = 15.sp, weight = FontWeight.SemiBold)
+            LiveFocusRow(modifier = Modifier.focusRequester(searchFocus), onClick = { searchTick++ }, verticalPadding = 8.dp) { f ->
+                LiveText(stringResource(R.string.iptv_guide_search), color = focusedTextColor(f), size = LiveType.Title, weight = FontWeight.SemiBold)
             }
         }
         Spacer(Modifier.height(14.dp))
+        val failed = problem
         when {
+            // Stays up while it searches again, so Retry keeps the focus.
+            failed != null -> Column(Modifier.height(250.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                LiveText(
+                    if (searching) stringResource(R.string.iptv_fix_match_searching)
+                    else stringResource(R.string.search_error_failed) + " · " + failed,
+                    color = colors.TextSecondary, maxLines = 3
+                )
+                LiveFocusRow(modifier = Modifier.focusRequester(retryFocus), onClick = { searchTick++ }) { f ->
+                    LiveText(stringResource(R.string.action_retry), color = focusedTextColor(f))
+                }
+            }
             searching && results.isEmpty() -> LiveText(stringResource(R.string.iptv_fix_match_searching), color = colors.TextSecondary, modifier = Modifier.height(250.dp))
             results.isEmpty() && searched -> LiveText(
                 stringResource(R.string.iptv_fix_match_nothing_found_try_a_shorter_name_change_all),
@@ -165,28 +204,26 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
         modifier
             .width(128.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(2f / 3f)
-                .clip(shape)
-                .background(guideSurfaceVariant())
-                .border(if (focused) 3.dp else 1.dp, if (focused) colors.FocusRing else GuideGlassEdge, shape)
+                .nuvioTileLook(focused, shape, guideSurfaceVariant(), androidx.compose.foundation.BorderStroke(1.dp, GuideGlassEdge))
         ) {
             if (c.poster != null) AsyncImage(
-                model = c.poster, contentDescription = c.name, contentScale = ContentScale.Crop,
+                model = c.poster, contentDescription = null, contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(shape)
-            ) else LiveText(c.name, size = 13.sp, maxLines = 4, modifier = Modifier.padding(8.dp).align(Alignment.Center))
+            ) else LiveText(c.name, size = LiveType.Body, maxLines = 4, modifier = Modifier.padding(8.dp).align(Alignment.Center))
             if (current) Box(
                 Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(5.dp))
                     .background(colors.Secondary).padding(horizontal = 6.dp, vertical = 1.dp)
-            ) { LiveText(stringResource(R.string.iptv_fix_match_current), size = 11.sp, color = colors.OnSecondary, weight = FontWeight.Bold) }
+            ) { LiveText(stringResource(R.string.iptv_fix_match_current), size = LiveType.Small, color = colors.OnSecondary, weight = FontWeight.Bold) }
         }
         Spacer(Modifier.height(6.dp))
-        LiveText(c.name, size = 13.sp, weight = FontWeight.SemiBold, maxLines = 2, color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f))
+        LiveText(c.name, size = LiveType.Body, weight = FontWeight.SemiBold, maxLines = 2, color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f))
         LiveText(
-            listOfNotNull(if (c.series) "Show" else "Movie", c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
-            size = 12.sp, color = colors.TextSecondary
+            listOfNotNull(stringResource(if (c.series) R.string.iptv_gt_kind_show else R.string.iptv_calendar_ui_movie), c.year?.toString(), c.countries.take(2).joinToString("/").ifBlank { null }).joinToString(" · "),
+            size = LiveType.Small, color = colors.TextSecondary
         )
     }
 }

@@ -9,13 +9,14 @@ import android.content.Intent
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 
 /**
  * Foreground service that prevents the system from killing Nuvio while an
- * external video player is active.
+ * external video player is active, or while a sign-in page is open (mobile/SignInPage).
  *
  *
  * IMPORTANT: startForeground() must be called immediately in onStartCommand()
@@ -27,11 +28,14 @@ class ExternalPlaybackKeepAliveService : Service() {
         private const val TAG = "ExtPlaybackKeepAlive"
         private const val CHANNEL_ID = "external_playback_channel"
         private const val NOTIFICATION_ID = 9529 // Zidoo port number as a nod :)
+        private const val EXTRA_TEXT = "text"
+        private const val MAX_SIGN_IN_MS = 30L * 60 * 1000 // Longer than any sign-in code lasts
         private const val MAX_ALIVE_MS = 8L * 60 * 60 * 1000 // 8 hours safety limit
 
-        fun start(context: Context) {
+        /** [text] says what for in the notification; without it, an external player. */
+        fun start(context: Context, @StringRes text: Int = 0) {
             if (!BuildConfig.FEATURE_EXTERNAL_PLAYBACK_KEEP_ALIVE_ENABLED) return
-            val intent = Intent(context, ExternalPlaybackKeepAliveService::class.java)
+            val intent = Intent(context, ExternalPlaybackKeepAliveService::class.java).putExtra(EXTRA_TEXT, text)
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     context.startForegroundService(intent)
@@ -68,8 +72,9 @@ class ExternalPlaybackKeepAliveService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val text = intent?.getIntExtra(EXTRA_TEXT, 0) ?: 0
         try {
-            startForeground(NOTIFICATION_ID, buildNotification())
+            startForeground(NOTIFICATION_ID, buildNotification(if (text != 0) text else R.string.external_playback_notification_text))
         } catch (e: Exception) {
             // ForegroundServiceStartNotAllowedException on Android 12+ when the app
             // is no longer in a state that allows foreground service starts.
@@ -78,12 +83,12 @@ class ExternalPlaybackKeepAliveService : Service() {
             return START_NOT_STICKY
         }
 
-        // Safety timeout - auto-stop after 8 hours in case stop() is never called
+        // Safety timeout in case stop() is never called
         handler.removeCallbacks(timeoutRunnable)
-        handler.postDelayed(timeoutRunnable, MAX_ALIVE_MS)
+        handler.postDelayed(timeoutRunnable, if (text != 0) MAX_SIGN_IN_MS else MAX_ALIVE_MS)
         Log.d(TAG, "Foreground service started")
 
-        return START_STICKY
+        return if (text != 0) START_NOT_STICKY else START_STICKY
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
@@ -115,10 +120,10 @@ class ExternalPlaybackKeepAliveService : Service() {
         }
     }
 
-    private fun buildNotification(): Notification {
+    private fun buildNotification(@StringRes text: Int): Notification {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.external_playback_notification_text))
+            .setContentText(getString(text))
             .setSmallIcon(R.drawable.ic_stat_notflix)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)

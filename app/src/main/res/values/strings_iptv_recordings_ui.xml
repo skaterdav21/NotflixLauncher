@@ -10,16 +10,10 @@
     <string name="iptv_recui_min_before">+%1$d min before</string>
     <string name="iptv_recui_no_extra">No extra after</string>
     <string name="iptv_recui_min_after">+%1$d min after</string>
-    <string name="iptv_recui_tab_recorded">Recorded</string>
-    <string name="iptv_recui_tab_scheduled">Scheduled</string>
     <string name="iptv_recui_tab_series">Series</string>
     <string name="iptv_recui_empty_recorded">Nothing recorded yet. What you record shows here.</string>
     <string name="iptv_recui_empty_scheduled">Nothing scheduled. In the guide, hold OK on a show and choose Record.</string>
     <string name="iptv_recui_empty_series">No series set to record. In the guide, hold OK on a show and choose Record Series.</string>
-    <string name="iptv_recui_new_episodes">New episodes</string>
-    <string name="iptv_recui_all_episodes">All episodes</string>
-    <string name="iptv_recui_keep_last">Keep last %1$d</string>
-    <string name="iptv_recui_keep_all">Keep all</string>
     <string name="iptv_recui_stopping">Stopping</string>
     <string name="iptv_recui_of_count">" (%1$d of %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s of %2$s</string>
@@ -74,11 +68,6 @@
     <string name="iptv_recui_delete_title">Delete \"%1$s\"?</string>
     <string name="iptv_recui_delete_recording_detail">It\'s still recording. This stops it and deletes what\'s been recorded.</string>
     <string name="iptv_recui_cant_undo">This can\'t be undone.</string>
-    <string name="iptv_recui_starting">Starting…</string>
-    <string name="iptv_recui_recorded_length">%1$s recorded</string>
-    <string name="iptv_recui_watch">Watch</string>
-    <string name="iptv_recui_stop">Stop</string>
-    <string name="iptv_recui_gear_a11y">Recording settings</string>
     <string name="iptv_recui_today_date">Today · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Tomorrow · %1$s</string>
     <string name="iptv_recui_couldnt_record">Couldn\'t be recorded</string>
@@ -106,8 +95,6 @@
     <string name="iptv_recui_tomorrow">Tomorrow</string>
     <string name="iptv_recui_yesterday">Yesterday</string>
     <string name="iptv_recui_duration_h">%1$d h %2$d min</string>
-    <string name="iptv_recui_all_watched">All watched</string>
-    <string name="iptv_recui_watched_of">%1$d of %2$d watched</string>
     <string name="iptv_recui_watched_count">%1$d watched</string>
     <string name="iptv_recui_new_count">%1$d new</string>
     <string name="iptv_recui_resume_ep">Resume %1$s</string>
@@ -119,4 +106,6 @@
         <item quantity="one">%d episode</item>
         <item quantity="other">%d episodes</item>
     </plurals>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" hasn\'t recorded anything yet: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" hasn\'t recorded anything yet. Give it a few seconds."</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Elrejtés"</string>
+    <string name="nutube_tab_hide_description">"Itt hozhatod vissza: Beállítások › nuTube › Látható lapok"</string>
+    <string name="nutube_tab_move_hint">"Mozgasd balra és jobbra, majd OK-val tedd le"</string>
+</resources>

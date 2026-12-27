@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d phút trước</string>
     <string name="iptv_recui_no_extra">Không ghi thêm sau</string>
     <string name="iptv_recui_min_after">+%1$d phút sau</string>
-    <string name="iptv_recui_tab_recorded">Đã ghi</string>
-    <string name="iptv_recui_tab_scheduled">Đã lên lịch</string>
     <string name="iptv_recui_tab_series">"Phim bộ"</string>
     <string name="iptv_recui_empty_recorded">Chưa ghi gì cả. Những gì bạn ghi sẽ hiện ở đây.</string>
     <string name="iptv_recui_empty_scheduled">Chưa có lịch nào. Trong hướng dẫn, giữ OK trên một chương trình rồi chọn Ghi hình.</string>
     <string name="iptv_recui_empty_series">Chưa có loạt chương trình nào được đặt ghi. Trong hướng dẫn, giữ OK trên một chương trình rồi chọn Ghi hình loạt chương trình.</string>
-    <string name="iptv_recui_new_episodes">Tập mới</string>
-    <string name="iptv_recui_all_episodes">Tất cả tập</string>
-    <string name="iptv_recui_keep_last">Giữ lại %1$d tập gần nhất</string>
-    <string name="iptv_recui_keep_all">Giữ tất cả</string>
     <string name="iptv_recui_stopping">Đang dừng</string>
-    <string name="iptv_recui_of_count">\" (%1$d trên %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d trên %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s trên %2$s</string>
     <string name="iptv_recui_stops_when_done">Dừng khi bản ghi này xong</string>
     <string name="iptv_recui_stopping_dots">Đang dừng…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">Thông tin</string>
     <string name="iptv_recui_delete">Xóa</string>
     <string name="iptv_recui_fix_match_scope">Dùng cho mọi bản ghi của chương trình này, bây giờ và sau này</string>
-    <string name="iptv_recui_move_busy_network">\" Tới hoặc từ thư mục mạng, quá trình dừng khi bản ghi đang chuyển xong.\"</string>
+    <string name="iptv_recui_move_busy_network">" Tới hoặc từ thư mục mạng, quá trình dừng khi bản ghi đang chuyển xong."</string>
     <string name="iptv_recui_stop_moving">Dừng di chuyển</string>
     <string name="iptv_recui_keep_going">Tiếp tục</string>
     <string name="iptv_recui_move_one">Chuyển \"%1$s\"</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"Xóa \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Bản ghi vẫn đang ghi. Thao tác này dừng ghi và xóa phần đã ghi.</string>
     <string name="iptv_recui_cant_undo">Không thể hoàn tác.</string>
-    <string name="iptv_recui_starting">Đang bắt đầu…</string>
-    <string name="iptv_recui_recorded_length">Đã ghi %1$s</string>
-    <string name="iptv_recui_watch">Xem</string>
-    <string name="iptv_recui_stop">Dừng</string>
-    <string name="iptv_recui_gear_a11y">Cài đặt ghi</string>
     <string name="iptv_recui_today_date">Hôm nay · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Ngày mai · %1$s</string>
     <string name="iptv_recui_couldnt_record">Không thể ghi được</string>
@@ -102,8 +91,6 @@
     <string name="iptv_recui_tomorrow">Ngày mai</string>
     <string name="iptv_recui_yesterday">Hôm qua</string>
     <string name="iptv_recui_duration_h">%1$d giờ %2$d phút</string>
-    <string name="iptv_recui_all_watched">Đã xem tất cả</string>
-    <string name="iptv_recui_watched_of">Đã xem %1$d trên %2$d</string>
     <string name="iptv_recui_watched_count">%1$d đã xem</string>
     <string name="iptv_recui_new_count">%1$d mới</string>
     <string name="iptv_recui_resume_ep">Xem tiếp %1$s</string>
@@ -115,4 +102,9 @@
         <item quantity="one">%d tập</item>
         <item quantity="other">%d tập</item>
     </plurals>
+    <string name="iptv_recui_keep_last_value">"%1$d gần nhất"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Bản ghi đã chuyển vẫn ở chỗ mới; phần còn lại giữ nguyên chỗ cũ."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" chưa ghi được gì: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" chưa ghi được gì. Hãy đợi vài giây."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
 </resources>

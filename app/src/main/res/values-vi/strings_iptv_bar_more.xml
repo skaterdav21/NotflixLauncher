@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">Tab dưới thanh (▼ mở tab)</string>
     <string name="iptv_bar_bell">Chuông</string>
     <string name="iptv_bar_bell_hint">Theo dõi chương trình, hoặc đưa phim lên Lịch của bạn</string>
-    <string name="iptv_bar_tag_live">● TRỰC TIẾP</string>
     <string name="iptv_bar_tag_catchup">XEM LẠI</string>
-    <string name="iptv_bar_tag_paused">TRỰC TIẾP ĐÃ TẠM DỪNG</string>
-    <string name="iptv_bar_up_next_heading">TIẾP THEO</string>
     <string name="iptv_bar_mv_back_all">Quay lại: tất cả các ô</string>
     <string name="iptv_bar_mv_hold_full">Giữ OK: toàn màn hình</string>
     <string name="iptv_bar_mv_pick_game_again">OK: chọn trận khác</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Xem lại</string>
     <string name="iptv_bar_mv_exit">Thoát</string>
     <string name="iptv_bar_tied">hòa nhau</string>
+    <string name="iptv_bar_mv_live_tv">"TV TRỰC TIẾP"</string>
 </resources>

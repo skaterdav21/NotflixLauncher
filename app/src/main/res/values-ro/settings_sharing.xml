@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiluri și sincronizare</string>
+    <string name="settings_sharing_title">Cont &amp; Profiluri</string>
     <string name="sharing_subtitle">Alege ce profiluri folosesc fiecare setare și ce setări ajung pe celelalte dispozitive ale tale.</string>
     <string name="sharing_copy_subtitle">Copiază o singură dată setările alese în alte profiluri. Le verifici înainte să se schimbe ceva.</string>
     <string name="sharing_back">Înapoi</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Aplică copierea</string>
     <string name="sharing_managed_separately">Gestionat separat</string>
     <string name="sharing_use_for">Folosește setarea pentru</string>
-    <string name="sharing_use_for_device_wide">Deja la fel pentru toate profilurile de pe acest TV.</string>
+    <string name="sharing_use_for_device_wide">Deja la fel pentru toate profilurile de pe acest dispozitiv.</string>
     <string name="sharing_use_for_note">Toate profilurile au o singură valoare. Un profil setat pe Acest profil își păstrează valoarea proprie.</string>
     <string name="sharing_all_profiles">Toate profilurile</string>
     <string name="sharing_this_profile">Acest profil</string>
-    <string name="sharing_kept_on_device">Păstrat pe acest TV</string>
+    <string name="sharing_kept_on_device">Păstrat pe acest dispozitiv</string>
     <string name="sharing_sync_devices">Sincronizează cu alte dispozitive</string>
     <string name="sharing_sync_performance_note">Oprit dacă nu îl pornești: poate afecta viteza, memoria, spațiul de stocare sau ce poate reda acest TV.</string>
     <string name="sharing_sync_note">Trimite setarea către același profil de pe celelalte TV-uri și telefoane ale tale.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Găsește o setare după nume.</string>
     <string name="sharing_search_hint">Numele setării</string>
     <string name="sharing_search_confirm">Căutare</string>
-    <string name="sharing_device_only">Doar pe acest TV</string>
+    <string name="sharing_device_only">Doar pe acest dispozitiv</string>
     <string name="sharing_syncs">Se sincronizează</string>
     <string name="sharing_no_sync">Nu se sincronizează</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Setare</string>
     <string name="sharing_group_sync">Sincronizează cu celelalte dispozitive ale tale</string>
     <string name="sharing_group_sync_off">Sincronizarea configurării este oprită. Pornește-o din setările Live TV ca să sincronizezi între dispozitive.</string>
-    <string name="sharing_group_profiles">Profiluri pe acest TV</string>
+    <string name="sharing_group_profiles">Profiluri pe acest dispozitiv</string>
     <string name="sharing_group_settings">Toate setările</string>
     <string name="sharing_part_open">Alege setări individuale</string>
     <string name="sharing_part_whole">Sincronizează-le pe toate</string>
     <string name="sharing_choose_what_syncs">Alege ce se sincronizează</string>
-    <string name="sharing_choose_what_syncs_summary">Deschide Profiluri și sincronizare, unde poți alege și setări individuale.</string>
+    <string name="sharing_choose_what_syncs_summary">Deschide Cont &amp; Profiluri, unde poți alege și setări individuale.</string>
     <string name="sharing_choose_settings">Alege setările…</string>
-    <string name="sharing_choose_settings_summary">Copiază doar unele setări, din Setări › Profiluri și sincronizare.</string>
+    <string name="sharing_choose_settings_summary">Copiază doar unele setări, din Setări › Cont &amp; Profiluri.</string>
     <string name="sharing_err_main_profile_change">Deschide profilul principal ca să schimbi alte profiluri.</string>
     <string name="sharing_err_profile_removed">Acest profil a fost eliminat.</string>
     <string name="sharing_err_not_saved">Setările nu au putut fi salvate.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Contul sau profilul s-a schimbat în timpul copierii.</string>
     <string name="sharing_err_busy">Setările se restaurează sau se copiază. Încearcă din nou.</string>
     <string name="sharing_err_try_again">Alegerile tale s-au schimbat între timp. Încearcă din nou.</string>
-    <string name="sharing_err_not_saved_device">Alegerile tale nu au putut fi salvate pe acest TV.</string>
+    <string name="sharing_err_not_saved_device">Alegerile tale nu au putut fi salvate pe acest dispozitiv.</string>
     <string name="sharing_selected_count">%1$d alese</string>
     <string name="sharing_parts_on">%1$d din %2$d pornite</string>
     <string name="sharing_cat_profiles">Profiluri și control parental</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">Afișează progresul importului</string>
     <string name="sharing_f_live_show_in_search">Afișează Live TV în căutare</string>
-    <string name="sharing_f_live_show_now_line">Afișează linia \\\"acum\\\"</string>
+    <string name="sharing_f_live_show_now_line">Afișează linia \"acum\"</string>
     <string name="sharing_f_live_show_playlist_in_info">Afișează numele playlistului în info</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">Afișează previzualizarea</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Fundal secțiune principală pe tot ecranul (aranjament Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Urmează de la cel mai avansat episod vizionat</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferă detaliile din addon în locul celor încorporate</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Buton episod aleatoriu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Descoperă în Căutare</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Afișează episoadele nedifuzate în Urmează</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Urmează de la cel mai avansat episod (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Sursă evaluări</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Catalog Descoperă</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Afișează comentariile pe paginile de detalii</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Afișează episoadele nedifuzate în Urmează (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferință ID anime Simkl</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugin-uri</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Serviciu debrid preferat</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Cheie API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Cheie API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Cheie API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repository-uri plugin-uri</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Setări scraper-e</string>
@@ -679,4 +678,42 @@
         <item quantity="few">%d setări</item>
         <item quantity="other">%d de setări</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profilurile de pe acest dispozitiv, sincronizarea cu celelalte dispozitive și copiile de rezervă, toate într-un loc.</string>
+    <string name="sharing_section_profiles">Profiluri</string>
+    <string name="sharing_section_profiles_summary">Gestionează profilurile și copiază setări între ele</string>
+    <string name="sharing_manage_profiles_summary">Adaugă, editează, șterge și blochează profiluri.</string>
+    <string name="sharing_section_backups">Copii de rezervă</string>
+    <string name="sharing_section_choices">Opțiuni pentru fiecare setare</string>
+    <string name="sharing_section_choices_summary">Ce setări împart profilurile și care se sincronizează</string>
+    <string name="sharing_more">Mai multe</string>
+    <string name="sharing_copy_choose_label">Setări de copiat</string>
+    <string name="sharing_drive_disconnect">Nu mai folosi Google Drive</string>
+    <string name="live_sync_shortcut_title">Sincronizare și copii de rezervă</string>
+    <string name="live_sync_shortcut_on">Sincronizarea este pornită</string>
+    <string name="live_sync_shortcut_off">Sincronizarea este oprită</string>
+    <string name="live_sync_shortcut_opens">Deschide Setări › Profiluri și sincronizare</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER urmează culoarea pictogramei"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Include grupurile ascunse</string>
+    <string name="sharing_err_dest_removed">Un profil de destinație a fost eliminat. Alege din nou destinațiile.</string>
+    <string name="sharing_err_profile_changed_review">Un profil s-a schimbat. Verifică din nou copia.</string>
+    <string name="sharing_err_dest_profile_removed">Un profil de destinație a fost eliminat.</string>
+    <string name="sharing_err_playback_backup_restore">Copie de rezervă a setărilor de redare nu a putut fi restaurată. Verifică setările.</string>
+    <string name="sharing_group_all">Toate setările din acest grup</string>
+    <string name="sharing_group_all_note">Schimbă dintr-odată toate setările din acest grup. Setările păstrate pe acest dispozitiv nu se schimbă.</string>
+    <string name="sharing_value_mixed">Mixt</string>
+    <string name="sharing_sec_playlists">Playlisturi</string>
+    <string name="sharing_sec_backup_channels">Canale de rezervă</string>
+    <string name="sharing_sec_channel_list_look">Aspectul listei de canale</string>
+    <string name="sharing_sec_play_bar">Bara de redare și Canale rapide</string>
+    <string name="sharing_sec_search">Căutare</string>
+    <string name="sharing_sec_start_up">Pornire și schimbarea canalelor</string>
+    <string name="sharing_sec_tv_home_screen">Ecranul principal al televizorului</string>
+    <string name="sharing_sec_audio_output">Ieșire audio</string>
+    <string name="sharing_sec_video_hdr">Video și HDR</string>
+    <string name="sharing_sec_sources_autoplay">Surse, redare automată și episodul următor</string>
+    <string name="sharing_sec_subtitle_look">Aspectul subtitrărilor</string>
+    <string name="sharing_f_live_search_start_guide">Fila de căutare din ghid</string>
+    <string name="sharing_f_live_search_start_ondemand">Fila de căutare din La cerere</string>
+    <string name="sharing_f_live_search_everything_catalog">Tot include filme și seriale</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Linie deasupra nuTube</string>
 </resources>

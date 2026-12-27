@@ -1,0 +1,90 @@
+package com.nuvio.tv.data.local
+
+import com.nuvio.tv.domain.model.DiscoverMix
+import com.nuvio.tv.domain.model.DiscoverMixShow
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class DiscoverMixStoreTest {
+    @Test
+    fun `a mix survives being saved`() {
+        val mix = DiscoverMix(
+            id = "m1",
+            name = "Sitcom shuffle",
+            shows = listOf(
+                DiscoverMixShow(
+                    id = "tt1", name = "Ted", poster = "p", backdrop = "b", type = "tv", imdbId = "tt1",
+                    addonBaseUrl = "https://a", genres = listOf("Comedy", "Drama")
+                ),
+                DiscoverMixShow(id = "kitsu:2", name = "Other", logoChecked = true)
+            ),
+            unwatchedOnly = false,
+            keepPlaying = false,
+            autoName = false
+        )
+        assertEquals(mix, decodeDiscoverMix(encodeDiscoverMix(mix)))
+    }
+
+    @Test
+    fun `a ready-made mix keeps its recipe, date and chosen episodes`() {
+        val mix = DiscoverMix(
+            id = "ready_year_christmas",
+            name = "Christmas",
+            shows = listOf(DiscoverMixShow(id = "tt1", name = "A"), DiscoverMixShow(id = "tt2", name = "B")),
+            unwatchedOnly = false,
+            autoName = false,
+            recipe = "o.christmas.x",
+            builtAt = 1_700_000_000_000L,
+            only = mapOf("tt1" to setOf(2 to 10, 0 to 3), "tt2" to setOf(1 to 11))
+        )
+        val read = decodeDiscoverMix(encodeDiscoverMix(mix))
+        assertEquals(mix, read)
+        assertEquals(true, read?.readyMade)
+        assertEquals(false, decodeDiscoverMix(encodeDiscoverMix(mix.copy(id = "abc")))?.readyMade)
+    }
+
+    @Test
+    fun `an episode without links stays out for a week`() {
+        val day = 20_000L
+        val once = discoverNoSourcesAdd(null, "tt1" to "tt1:2:3", day)
+        assertEquals(setOf("tt1" to "tt1:2:3"), discoverNoSourcesRead(once, day + 6))
+        assertEquals(emptySet<Pair<String, String>>(), discoverNoSourcesRead(once, day + 7))
+        val later = discoverNoSourcesAdd(once, "tt2" to "tt2:1:1", day + 8)
+        assertEquals(setOf("tt2" to "tt2:1:1"), discoverNoSourcesRead(later, day + 8))
+        assertEquals(emptySet<Pair<String, String>>(), discoverNoSourcesRead("not json", day))
+    }
+
+    @Test
+    fun `damaged text is ignored`() {
+        assertNull(decodeDiscoverMix("not json"))
+        assertNull(decodeDiscoverMix("""{"id":"","name":"x","shows":[]}"""))
+        assertNull(decodeDiscoverMix("""{"id":"a","name":"x"}"""))
+    }
+
+    @Test
+    fun `defaults are on`() {
+        val mix = decodeDiscoverMix("""{"id":"a","name":"x","shows":[]}""")!!
+        assertEquals(true, mix.unwatchedOnly)
+        assertEquals(true, mix.keepPlaying)
+    }
+
+    @Test
+    fun `a saved copy remembers the ready-made mix it came from`() {
+        val mix = DiscoverMix(id = "m2", name = "American", shows = listOf(DiscoverMixShow(id = "tt1", name = "A")), savedFrom = "ready_world_us")
+        assertEquals("ready_world_us", decodeDiscoverMix(encodeDiscoverMix(mix))!!.savedFrom)
+        assertNull(decodeDiscoverMix("""{"id":"a","name":"x","shows":[]}""")!!.savedFrom)
+    }
+
+    @Test
+    fun `hidden seasons are remembered once each and only the latest are kept`() {
+        var raw: String? = null
+        raw = discoverHideSeason(raw, "thanksgiving:2026")
+        raw = discoverHideSeason(raw, "thanksgiving:2026")
+        raw = discoverHideSeason(raw, "christmas:2026")
+        assertEquals(setOf("thanksgiving:2026", "christmas:2026"), discoverHiddenSeasons(raw))
+        repeat(30) { raw = discoverHideSeason(raw, "halloween:${2000 + it}") }
+        assertEquals(20, discoverHiddenSeasons(raw).size)
+        assertEquals(emptySet<String>(), discoverHiddenSeasons(null))
+    }
+}

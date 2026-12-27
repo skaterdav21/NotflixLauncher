@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Ανενεργό"</string>
+    <string name="dual_sub_size">"Μέγεθος"</string>
+    <string name="dual_sub_color">"Χρώμα"</string>
+    <string name="dual_sub_color_white">"Λευκό"</string>
+    <string name="dual_sub_title">"Δεύτερος υπότιτλος"</string>
+    <string name="dual_sub_slot_1">"Υπότιτλος 1"</string>
+    <string name="dual_sub_slot_2">"Υπότιτλος 2"</string>
+    <string name="dual_sub_same_as_main">"Ίδιο με τον κύριο"</string>
+    <string name="dual_sub_color_soft_yellow">"Απαλό κίτρινο"</string>
+    <string name="dual_sub_color_grey">"Γκρι"</string>
+    <string name="dual_sub_above_main">"Πάνω από τον κύριο"</string>
+    <string name="dual_sub_top">"Κορυφή οθόνης"</string>
+    <string name="dual_sub_auto">"Αυτόματη εμφάνιση"</string>
+    <string name="dual_sub_auto_desc">"Ενεργοποιεί δεύτερο υπότιτλο σε αυτή τη γλώσσα όταν υπάρχει στο βίντεο"</string>
+    <string name="dual_sub_settings_desc">"Εμφανίζεται μαζί με τον κύριο υπότιτλο, με δικό του στυλ. Επιλέξτε τον στο μενού υποτίτλων του player, στην καρτέλα Υπότιτλος 2. Μόνο ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Κίτρινο"</string>
+    <string name="dual_sub_color_cyan">"Κυανό"</string>
+    <string name="dual_sub_color_green">"Πράσινο"</string>
+    <string name="dual_sub_position">"Θέση"</string>
+</resources>

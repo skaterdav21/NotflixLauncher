@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Lyd og avspilling</string>
+    <string name="sharing_music_audio_quality">Lydkvalitet</string>
+    <string name="sharing_music_autoplay">Automatisk avspilling</string>
+    <string name="sharing_music_skip_silence">Hopp over stillhet</string>
+    <string name="sharing_music_playback_speed">Avspillingshastighet</string>
+    <string name="sharing_music_fade_seconds">Overgang mellom spor</string>
+    <string name="sharing_music_equalizer_preset">Equalizer</string>
+    <string name="sharing_music_prefer_addon_sources">Foretrekk kilder fra tillegg</string>
+    <string name="sharing_media_downloads">Nedlastinger</string>
+    <string name="sharing_music_download_quality">Nedlastingskvalitet</string>
+    <string name="sharing_music_wifi_only_downloads">Kun via wifi</string>
+    <string name="sharing_media_video_playback">Videoavspilling</string>
+    <string name="sharing_media_feed_and_layout">Feed og oppsett</string>
+    <string name="sharing_media_tabs">Faner</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Direktechat</string>
+</resources>

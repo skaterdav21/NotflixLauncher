@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google te prijavio, ali pristup Disku nije dopušten. Poveži se ponovno i označi Google Disk na zaslonu s dopuštenjima."</string>
+</resources>

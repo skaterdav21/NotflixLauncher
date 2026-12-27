@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV a VPN-en kívül"</string>
+    <string name="vpn_iptv_outside_detail">"Az IPTV-szolgáltatód csatornái, műsorújsága, visszajátszása és On Demand tartalma közvetlenül csatlakozik, ha a szolgáltató tiltja a VPN-címeket. Minden más továbbra is a VPN-en megy."</string>
+    <string name="vpn_iptv_outside_failed">"Nem sikerült menteni a Live TV beállítását. Próbáld újra."</string>
+</resources>

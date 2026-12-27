@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Niekada"</string>
+    <string name="nutube_sb_ask_all">"Visada"</string>
+    <string name="nutube_sb_ask_some">"%1$d iš %2$d"</string>
+    <string name="nutube_still_watching_never">"Išjungta"</string>
+    <string name="nutube_channel_pinned">"Prisegta"</string>
+    <string name="nutube_hidden_rows_none">"Nėra"</string>
+    <string name="nutube_channel_pin">"Prisegti"</string>
+    <string name="nutube_sb_sponsor">"Rėmėjas"</string>
+    <string name="nutube_sb_selfpromo">"Savireklama"</string>
+    <string name="nutube_sb_interaction">"Raginimai spausti „patinka“ ir prenumeruoti"</string>
+    <string name="nutube_sb_intro">"Įžangos"</string>
+    <string name="nutube_sb_outro">"Pabaigos ir baigiamosios kortelės"</string>
+    <string name="nutube_sb_preview">"Anonsai ir santraukos"</string>
+    <string name="nutube_sb_music_offtopic">"Dalys be muzikos"</string>
+    <string name="nutube_sb_filler">"Užpildas"</string>
+    <string name="nutube_sb_highlight">"Geriausia akimirka"</string>
+    <string name="nutube_sb_segment">"Segmentas"</string>
+    <string name="nutube_sb_skipped">"Praleista: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Peršokti į geriausią akimirką?"</string>
+    <string name="nutube_sb_ask_title">"Klausti prieš praleidžiant"</string>
+    <string name="nutube_sb_ask_sub">"Šioms rūšims rodoma kortelė, kuri praleidžia paspaudus OK. Kitos praleidžiamos savaime."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Pasirinkite rūšis, dėl kurių pirma klausiama"</string>
+    <string name="nutube_sb_highlight_title">"Siūlyti peršokti į geriausią akimirką"</string>
+    <string name="nutube_sb_highlight_sub">"Kai žiūrovai pažymi geriausią vaizdo įrašo dalį, pirmosiomis sekundėmis rodoma kortelė, peršokanti į ją"</string>
+    <string name="nutube_still_watching_setting">"Klausti, ar vis dar žiūrite"</string>
+    <string name="nutube_still_watching_setting_sub">"Prieš automatiškai paleidžiant kitą vaizdo įrašą, kai tiek laiko nepaspaustas joks mygtukas"</string>
+    <string name="nutube_channel_subscribers">"%1$s · Prenumeratorių: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Prenumeratorių: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Leisti naujausią"</string>
+    <string name="nutube_channel_subscribed">"Prenumeruojama"</string>
+    <string name="nutube_channel_newest">"Naujausia: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Prisegta. Tai yra eilutėje „Prisegta“ po skirtukais."</string>
+    <string name="nutube_channel_unpinned_toast">"Pašalinta iš eilutės „Prisegta“"</string>
+    <string name="nutube_pinned_unpin">"Atsegti"</string>
+    <string name="nutube_hide_row">"Slėpti šią eilutę"</string>
+    <string name="nutube_hide_row_desc">"„%1$s“ nebebus rodoma Pagrindiniame"</string>
+    <string name="nutube_hide_row_toast">"Eilutė paslėpta. Grąžinti galima: Nustatymai › nuTube › Paslėptos Pagrindinio eilutės."</string>
+    <string name="nutube_hidden_rows_title">"Paslėptos Pagrindinio eilutės"</string>
+    <string name="nutube_hidden_rows_sub">"Eilutės, kurias paslėpėte kortelės meniu. Pasirinkite, kurią vėl rodyti."</string>
+    <string name="nutube_hidden_rows_show">"Vėl rodyti Pagrindiniame"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Po %1$d valandos"</item>
+        <item quantity="few">"Po %1$d valandų"</item>
+        <item quantity="many">"Po %1$d valandos"</item>
+        <item quantity="other">"Po %1$d valandų"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Prenumeruoti"</string>
+    <string name="nutube_upright_title">"Leisti vaizdo įrašus stačiai"</string>
+    <string name="nutube_upright_sub">"Telefone vaizdo įrašas rodomas viršuje, o po juo – informacija ir panašūs įrašai, kaip „YouTube“ programoje. Viso ekrano režimui pasukite telefoną arba palieskite viso ekrano mygtuką."</string>
+    <string name="nutube_full_screen">"Visas ekranas"</string>
+    <string name="nutube_full_screen_exit">"Išeiti iš viso ekrano"</string>
+</resources>

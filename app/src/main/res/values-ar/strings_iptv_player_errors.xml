@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">رفض المزوّد البث (HTTP %1$s): الحساب بلغ حدّه أو انتهى أو محظور</string>
+    <string name="iptv_player_err_not_found">لم يُعثر على البث (HTTP 404). جرّب صيغة بث أخرى في إعدادات قائمة التشغيل</string>
+    <string name="iptv_player_err_too_many">اتصالات كثيرة جدًا على هذا الحساب (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">خطأ في خادم المزوّد (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">المزوّد لا يرسل هذه القناة بشكل صحيح الآن</string>
+    <string name="iptv_player_err_unreachable">لا يمكن الوصول إلى المزوّد الآن</string>
+    <string name="iptv_player_err_no_stream">بث هذه القناة غير متوفر لدى المزوّد الآن</string>
+    <string name="iptv_player_err_protected">هذه القناة محمية وتعذّر فتحها</string>
+    <string name="iptv_player_err_cant_play">تعذّر على هذا الجهاز تشغيل صورة هذه القناة أو صوتها</string>
+    <string name="iptv_player_err_not_playing">هذه القناة لا تعمل الآن</string>
+    <string name="iptv_player_err_ended">انتهى البث</string>
+    <string name="iptv_player_err_catchup_nothing">لم تبدأ المشاهدة اللاحقة: لم يرسل المزوّد شيئًا لهذا البرنامج</string>
+    <string name="iptv_player_err_catchup_stopped">توقف المزوّد عن إرسال هذا البرنامج. حاول مرة أخرى، أو انتقل إلى موضع آخر</string>
+    <string name="iptv_player_err_recording_stopped">توقف تشغيل هذا التسجيل</string>
+    <string name="iptv_player_err_addon_damaged">بيانات الإضافة لهذه القناة تالفة. حدّث قائمة التشغيل.</string>
+    <string name="iptv_player_err_addon_no_link">لا يوجد رابط لـ %1$s حاليًا. حاول لاحقًا أو اختر قناة أخرى.</string>
+    <string name="iptv_player_err_addon_unreachable">تعذّر الوصول إلى إضافة %1$s. إذا كانت تطبيقًا على هذا الجهاز (مثل CNCVerse Bridge)، فافتحه وحاول مرة أخرى.</string>
+    <string name="iptv_player_err_addon_no_answer">لم تستجب إضافة %1$s. إذا كانت تطبيقًا على هذا الجهاز (مثل CNCVerse Bridge)، فتأكد من أنه يعمل ثم حاول مرة أخرى.</string>
+    <string name="iptv_player_err_list_gone">لم تعد القناة موجودة</string>
+    <string name="iptv_player_err_list_empty">تعذّر تحميل أي عناوين من قوائمها</string>
+    <string name="iptv_player_err_list_no_stream">لم يُعثر على بث قابل للتشغيل لـ %1$s</string>
+    <string name="iptv_player_err_list_idle">القناة لا تشغّل شيئًا</string>
+    <string name="iptv_player_err_source_not_ready">هذا المصدر غير جاهز (غير مخزّن مؤقتًا في خدمة debrid لديك)</string>
+</resources>

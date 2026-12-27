@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Szerver"</string>
+    <string name="account_server_subtitle">"Használatban: %1$s. Csatlakozz saját Nuvio-szerverhez, vagy válts vissza."</string>
+    <string name="account_server_official">"a hivatalos Nuvio-szerver"</string>
+</resources>

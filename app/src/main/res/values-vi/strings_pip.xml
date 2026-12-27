@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Hình trong hình</string>
+    <string name="pip_full_screen">Toàn màn hình</string>
+    <string name="pip_move">Di chuyển cửa sổ</string>
+    <string name="pip_close">Đóng</string>
+    <string name="pip_hold_back_hint">Giữ &lt;b&gt;Quay lại&lt;/b&gt; để hiện điều khiển</string>
+    <string name="pip_size_title">Kích thước hình trong hình</string>
+    <string name="pip_size_sub">Kích thước cửa sổ nhỏ cho nuTube và TV trực tiếp. Khi cửa sổ đang hiện, giữ Quay lại để hiện nút: tạm dừng, toàn màn hình, di chuyển và đóng.</string>
+    <string name="pip_size_small">Nhỏ</string>
+    <string name="pip_size_medium">Vừa</string>
+    <string name="pip_size_large">Lớn</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV v živo na sodobnem domačem zaslonu</string>
+    <string name="home_live_keep">TV v živo naj igra na domačem zaslonu</string>
+    <string name="home_live_keep_hint">Predogled iz sporeda ostane na desni, medtem ko brskate po filmih in serijah.</string>
+    <string name="home_live_rows">Predogled kanalov na domačem zaslonu</string>
+    <string name="home_live_rows_hint">Za predogled pritisnite OK na kanalu. Še enkrat OK za celoten zaslon. Nazaj vrne v spored.</string>
+    <string name="home_live_mute">Utišaj predogled na domačem zaslonu</string>
+    <string name="home_live_mute_hint">Zvok se vrne, ko se vrnete na TV v živo.</string>
+    <string name="home_live_timeout">Časovna omejitev predogleda</string>
+    <string name="home_live_timeout_hint">Po tem času na domačem zaslonu ustavi prenos v živo.</string>
+    <string name="home_live_never">Nikoli</string>
+    <string name="home_live_error">Kanal ni na voljo. Znova izberite kanal.</string>
+</resources>

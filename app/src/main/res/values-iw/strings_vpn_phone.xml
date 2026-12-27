@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"הוספה מהטלפון"</string>
+    <string name="vpn_phone_send">"שליחה לטלוויזיה"</string>
+    <string name="vpn_phone_add_detail">"סרקו קוד QR ובחרו בטלפון קובץ ‎.conf של WireGuard, קובץ ‎.ovpn של OpenVPN או ZIP של אישורים"</string>
+    <string name="vpn_phone_dialog_title">"הוספת פרופיל VPN מהטלפון"</string>
+    <string name="vpn_phone_steps">"1. חברו את הטלפון לאותה רשת Wi‑Fi כמו הטלוויזיה הזו.\n2. סרקו את הקוד במצלמת הטלפון.\n3. בחרו את הקובץ והקישו על שליחה לטלוויזיה."</string>
+    <string name="vpn_phone_no_network">"חברו את הטלוויזיה הזו ל-Wi‑Fi או לרשת הביתית כדי להוסיף פרופיל VPN מהטלפון."</string>
+    <string name="vpn_phone_waiting">"ממתינים לטלפון שלכם…"</string>
+    <string name="vpn_phone_received_tv">"הפרופיל התקבל. שומרים…"</string>
+    <string name="vpn_phone_title">"הוספת פרופיל VPN"</string>
+    <string name="vpn_phone_heading">"שליחת פרופיל VPN לטלוויזיה"</string>
+    <string name="vpn_phone_instructions">"בחרו קובץ ‎.conf של WireGuard, קובץ ‎.ovpn של OpenVPN או ZIP של אישורים מספק ה-VPN. הטלוויזיה בודקת אותו ושומרת אותו מוצפן."</string>
+    <string name="vpn_phone_choose">"בחירת קובץ"</string>
+    <string name="vpn_phone_received">"נשלח. בדקו בטלוויזיה."</string>
+    <string name="vpn_phone_too_large">"הקובץ גדול מדי. פרופילי VPN קטנים מ-1 MB."</string>
+    <string name="vpn_phone_nothing">"בחרו קודם קובץ."</string>
+    <string name="vpn_phone_private_note">"הקובץ מכיל את מפתחות ה-VPN שלכם. הוא עובר ישר לטלוויזיה ולא נשמר בשום מקום אחר."</string>
+</resources>

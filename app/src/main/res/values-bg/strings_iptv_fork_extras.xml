@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Оптимизация на записите</string>
     <string name="main_settings_search_title">Търсене в настройките</string>
     <string name="main_settings_search_hint">Въведете име на настройка или ключова дума</string>
-    <string name="main_settings_search_submit">Търсене</string>
     <string name="main_settings_search_empty">Не са намерени настройки.</string>
 </resources>

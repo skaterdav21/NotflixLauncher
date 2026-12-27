@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Нет"</string>
+    <string name="hidden_apps_title">"Скрытые приложения"</string>
+    <string name="hidden_apps_desc">"Приложения, скрытые из ряда на главной, со страницы приложений или из быстрых настроек. Выберите, чтобы снова показать."</string>
+    <string name="hidden_apps_dialog_sub">"Где скрыто каждое приложение"</string>
+    <string name="hidden_apps_place_home">"Ряд на главной"</string>
+    <string name="hidden_apps_place_page">"Страница приложений"</string>
+    <string name="hidden_apps_place_gear">"Быстрые настройки"</string>
+    <string name="hidden_apps_show_everywhere">"Показать везде"</string>
+    <string name="hidden_apps_show_home">"Показать в ряду на главной"</string>
+    <string name="hidden_apps_show_page">"Показать на странице приложений"</string>
+    <string name="hidden_apps_show_gear">"Показать в быстрых настройках"</string>
+    <string name="app_action_hide_from_gear">"Скрыть из быстрых настроек"</string>
+</resources>

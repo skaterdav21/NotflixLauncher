@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">सेव</string>
+    <string name="live_tv_list_channels_title">"लिस्ट चैनल"</string>
+    <string name="live_tv_list_channels_description">"लिस्ट चैनल आपकी चुनी हुई लिस्ट के टाइटल एक के बाद एक चलाता है, जैसे लाइव टीवी। सीरीज़ का अगला एपिसोड चलता है।"</string>
+    <string name="live_tv_list_channel_new">"नया लिस्ट चैनल"</string>
+    <string name="live_tv_list_channel_edit">"लिस्ट चैनल संपादित करें"</string>
+    <string name="live_tv_list_channel_name_hint">"चैनल का नाम (वैकल्पिक)"</string>
+    <string name="live_tv_list_channel_lists_heading">"इस चैनल की लिस्ट"</string>
+    <string name="live_tv_list_channel_loading_lists">"आपकी लिस्ट ढूँढी जा रही हैं…"</string>
+    <string name="live_tv_list_channel_no_lists">"कोई लिस्ट नहीं मिली। कैटलॉग वाला ऐड-ऑन इंस्टॉल करें या कोई कलेक्शन बनाएँ।"</string>
+    <string name="live_tv_list_channel_delete">"चैनल हटाएँ"</string>
+    <string name="live_tv_list_channel_none">"अभी कोई लिस्ट चैनल नहीं है"</string>
+    <string name="live_tv_list_channel_summary">"%1$d लिस्ट"</string>
+    <string name="live_tv_list_finding">"%1$s के लिए स्ट्रीम ढूँढी जा रही है…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox %1$s डाउनलोड कर रहा है…"</string>
+    <string name="live_tv_list_unavailable_reason">"यह चैनल नहीं चल सका: %1$s"</string>
 </resources>

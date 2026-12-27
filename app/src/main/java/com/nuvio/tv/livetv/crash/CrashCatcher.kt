@@ -19,6 +19,7 @@ import android.os.SystemClock
 import android.util.AtomicFile
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.R
 import com.nuvio.tv.core.player.MovieStartupTrace
 import java.io.File
 import java.lang.ref.WeakReference
@@ -150,7 +151,7 @@ object CrashCatcher {
         runCatching {
             context.startActivity(
                 Intent(context, CrashReportActivity::class.java)
-                    .putExtra(EXTRA_REPORT, lastReport(context) ?: "No crash or freeze has been saved yet.")
+                    .putExtra(EXTRA_REPORT, lastReport(context) ?: context.getString(R.string.iptv_crash_no_report_saved))
                     .apply { if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
             )
         }
@@ -186,14 +187,14 @@ object CrashCatcher {
     }
 
     private fun saveSlowStart(app: Context, snapshot: String) {
-        val description = "The UI answered at least ${MovieStartupTrace.SLOW_STARTUP_MS / 1000}s into player startup with no first picture reported. " +
+        val description = "The UI answered at least ${MovieStartupTrace.SLOW_STARTUP_MS / 1000}s into player startup with no first picture reported. " + // theme-check: ok (a crash report)
             "This sample is separate from any saved crash."
         saveStartupIncident(app, SLOW_START_FILE, SLOW_START_HEADING, "$description\n$snapshot")
     }
 
     private fun saveStartupIncident(app: Context, name: String, heading: String, snapshot: String) {
-        val text = "$heading (observed: ${reportTime(System.currentTimeMillis())})\n" +
-            "Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}\n" +
+        val text = "$heading (observed: ${reportTime(System.currentTimeMillis())})\n" + // theme-check: ok (a crash report)
+            "Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}\n" +
             "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}\n$snapshot"
         synchronized(startupFileLock) {
             val file = AtomicFile(File(app.filesDir, name))
@@ -298,7 +299,7 @@ object CrashCatcher {
             Triple(if (tid == pid) "main" else a.first, used, tid)
         }.filter { it.second >= 3.0 }.sortedByDescending { it.second }.take(8)
         return buildString {
-            appendLine("Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine(situation(app))
             appendLine("When: ${reportTime(System.currentTimeMillis())}")
@@ -349,7 +350,7 @@ object CrashCatcher {
             else -> return null
         }
         return buildString {
-            appendLine("Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
             appendLine("APP $reason")
@@ -411,7 +412,7 @@ object CrashCatcher {
         if (prefs.getString(KEY_NATIVE_SEEN, null) == crashLine) return null
         prefs.edit().putString(KEY_NATIVE_SEEN, crashLine).apply()
         return buildString {
-            appendLine("Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine()
             appendLine("APP CRASHED IN NATIVE CODE (video decoder, graphics or a library)")
@@ -532,7 +533,7 @@ object CrashCatcher {
                         written = true
                         lastWriteAt = now
                         val report = buildString {
-                            appendLine("Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+                            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
                             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
                             appendLine(situation(app))
                             appendLine()
@@ -596,7 +597,7 @@ object CrashCatcher {
         var root = error
         while (root.cause != null && root.cause !== root) root = root.cause!!
         return buildString {
-            appendLine("Nuvio + IPTV ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
+            appendLine("Nuvio Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}")
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}")
             appendLine(situation(null))
             appendLine("Thread: ${thread.name}")

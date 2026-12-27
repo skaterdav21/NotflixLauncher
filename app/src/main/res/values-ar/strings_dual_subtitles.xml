@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"معطّل"</string>
+    <string name="dual_sub_size">"الحجم"</string>
+    <string name="dual_sub_color">"اللون"</string>
+    <string name="dual_sub_color_yellow">"أصفر"</string>
+    <string name="dual_sub_color_cyan">"سماوي"</string>
+    <string name="dual_sub_color_green">"أخضر"</string>
+    <string name="dual_sub_position">"موضع"</string>
+    <string name="dual_sub_title">"الترجمة الثانية"</string>
+    <string name="dual_sub_slot_1">"الترجمة 1"</string>
+    <string name="dual_sub_slot_2">"الترجمة 2"</string>
+    <string name="dual_sub_same_as_main">"مثل الأساسية"</string>
+    <string name="dual_sub_color_soft_yellow">"أصفر هادئ"</string>
+    <string name="dual_sub_color_grey">"رمادي"</string>
+    <string name="dual_sub_above_main">"فوق الأساسية"</string>
+    <string name="dual_sub_top">"أعلى الشاشة"</string>
+    <string name="dual_sub_auto">"عرض تلقائي"</string>
+    <string name="dual_sub_auto_desc">"تشغيل ترجمة ثانية بهذه اللغة عندما تتوفر في الفيديو"</string>
+    <string name="dual_sub_settings_desc">"تظهر مع الترجمة الأساسية بنمطها الخاص. اخترها من قائمة الترجمة في المشغّل، من تبويب الترجمة 2. ExoPlayer فقط."</string>
+    <string name="dual_sub_color_white">"أبيض"</string>
+</resources>

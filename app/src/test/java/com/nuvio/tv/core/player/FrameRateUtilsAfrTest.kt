@@ -18,21 +18,27 @@ import kotlin.math.abs
  * Regression suite for Auto Frame Rate (AFR) pure logic in [FrameRateUtils].
  *
  * Covers behaviour introduced after 0.7.10-beta:
- * - NextLib header bypass (auth vs synthetic UA/Connection/Range)
+ * - Ffmpeg header bypass (auth vs synthetic UA/Connection/Range)
  * - FPS cache keys (filename, query stripping, header sensitivity)
  * - snapToStandardRate / cinema rate buckets
- * - live / mkv / scheme gating for NextLib
+ * - live / mkv / scheme gating for Ffmpeg
  */
 class FrameRateUtilsAfrTest {
 
+    /** Left behind by a Robolectric test in the same JVM; Java's own TLS can't start with it first in line. */
+    private var conscrypt: java.security.Provider? = null
+
     @Before
     fun setUp() {
+        conscrypt = java.security.Security.getProvider("Conscrypt")
+        conscrypt?.let { java.security.Security.removeProvider(it.name) }
         FrameRateUtils.clearFrameRateCache()
         FrameRateUtils.clearOriginalDisplayMode()
     }
 
     @After
     fun tearDown() {
+        conscrypt?.let { java.security.Security.insertProviderAt(it, 1) }
         FrameRateUtils.clearFrameRateCache()
         FrameRateUtils.clearOriginalDisplayMode()
     }
@@ -76,23 +82,23 @@ class FrameRateUtilsAfrTest {
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // hasNextLibBlockingHeaders / shouldUseNextLibProbe — 0.7.10 regression
+    // hasFfmpegBlockingHeaders / shouldUseFfmpegProbe — 0.7.10 regression
     // ─────────────────────────────────────────────────────────────────────────
 
     @Test
-    fun `synthetic headers alone do not block NextLib — UA Connection Range`() {
+    fun `synthetic headers alone do not block Ffmpeg — UA Connection Range`() {
         assertFalse(
-            "User-Agent alone must not block NextLib (0.7.10 parity regression)",
-            FrameRateUtils.hasNextLibBlockingHeaders(mapOf("User-Agent" to "NuvioTV/1.0"))
+            "User-Agent alone must not block Ffmpeg (0.7.10 parity regression)",
+            FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("User-Agent" to "NuvioTV/1.0"))
         )
         assertFalse(
-            FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Connection" to "close"))
+            FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Connection" to "close"))
         )
         assertFalse(
-            FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Range" to "bytes=0-1"))
+            FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Range" to "bytes=0-1"))
         )
         assertFalse(
-            FrameRateUtils.hasNextLibBlockingHeaders(
+            FrameRateUtils.hasFfmpegBlockingHeaders(
                 mapOf(
                     "User-Agent" to "NuvioTV/1.0",
                     "Connection" to "close",
@@ -102,21 +108,21 @@ class FrameRateUtilsAfrTest {
         )
         // Case-insensitive header names
         assertFalse(
-            FrameRateUtils.hasNextLibBlockingHeaders(
+            FrameRateUtils.hasFfmpegBlockingHeaders(
                 mapOf("user-agent" to "x", "connection" to "close", "range" to "bytes=0-")
             )
         )
     }
 
     @Test
-    fun `auth and cookie headers block NextLib`() {
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Authorization" to "Bearer tok")))
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Cookie" to "session=abc")))
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("X-Auth-Token" to "secret")))
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Proxy-Authorization" to "Basic x")))
+    fun `auth and cookie headers block Ffmpeg`() {
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Authorization" to "Bearer tok")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Cookie" to "session=abc")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("X-Auth-Token" to "secret")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Proxy-Authorization" to "Basic x")))
         // Auth mixed with synthetic headers still blocks
         assertTrue(
-            FrameRateUtils.hasNextLibBlockingHeaders(
+            FrameRateUtils.hasFfmpegBlockingHeaders(
                 mapOf(
                     "User-Agent" to "NuvioTV",
                     "Authorization" to "Bearer tok",
@@ -127,35 +133,35 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `blank header values do not block NextLib`() {
+    fun `blank header values do not block Ffmpeg`() {
         assertFalse(
-            FrameRateUtils.hasNextLibBlockingHeaders(
+            FrameRateUtils.hasFfmpegBlockingHeaders(
                 mapOf("Authorization" to "", "Cookie" to "   ")
             )
         )
     }
 
     @Test
-    fun `Accept-like headers block NextLib today — documented current policy`() {
+    fun `Accept-like headers block Ffmpeg today — documented current policy`() {
         // Not necessarily ideal long-term, but this locks current behaviour so
         // accidental changes to the allowlist are caught.
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Accept" to "*/*")))
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Referer" to "https://example.com")))
-        assertTrue(FrameRateUtils.hasNextLibBlockingHeaders(mapOf("Origin" to "https://example.com")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Accept" to "*/*")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Referer" to "https://example.com")))
+        assertTrue(FrameRateUtils.hasFfmpegBlockingHeaders(mapOf("Origin" to "https://example.com")))
     }
 
     @Test
-    fun `shouldUseNextLibProbe rejects blank and live streams`() {
-        assertFalse(FrameRateUtils.shouldUseNextLibProbe("", emptyMap()))
-        assertFalse(FrameRateUtils.shouldUseNextLibProbe("   ", emptyMap()))
+    fun `shouldUseFfmpegProbe rejects blank and live streams`() {
+        assertFalse(FrameRateUtils.shouldUseFfmpegProbe("", emptyMap()))
+        assertFalse(FrameRateUtils.shouldUseFfmpegProbe("   ", emptyMap()))
         assertFalse(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "https://cdn.example.com/live/manifest.mpd",
                 emptyMap()
             )
         )
         assertFalse(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "https://cdn.example.com/live/foo.ism/manifest?token=1",
                 emptyMap()
             )
@@ -163,34 +169,34 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `shouldUseNextLibProbe allows public http https mkv and local schemes`() {
+    fun `shouldUseFfmpegProbe allows public http https mkv and local schemes`() {
         assertTrue(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "https://cdn.example.com/movie.mkv",
                 emptyMap()
             )
         )
         assertTrue(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "http://cdn.example.com/movie.mp4",
                 emptyMap()
             )
         )
         assertTrue(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "file:///storage/emulated/0/movie.mkv",
                 emptyMap()
             )
         )
         assertTrue(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "content://media/external/video/media/1",
                 emptyMap()
             )
         )
         // MKV extension short-circuits even without scheme recognition
         assertTrue(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 "https://cdn.example.com/path/Movie.Name.1080p.mkv?token=abc",
                 emptyMap()
             )
@@ -198,23 +204,23 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `shouldUseNextLibProbe allows streams with only synthetic headers — 0_7_10 parity`() {
+    fun `shouldUseFfmpegProbe allows streams with only synthetic headers — 0_7_10 parity`() {
         val publicUrl = "https://public.cdn.example.com/film.mkv"
         val synthetic = mapOf(
             "User-Agent" to "Mozilla/5.0 NuvioTV",
             "Connection" to "close"
         )
         assertTrue(
-            "Public streams that only inject UA must still use NextLib (regression vs broken intermediate)",
-            FrameRateUtils.shouldUseNextLibProbe(publicUrl, synthetic)
+            "Public streams that only inject UA must still use Ffmpeg (regression vs broken intermediate)",
+            FrameRateUtils.shouldUseFfmpegProbe(publicUrl, synthetic)
         )
     }
 
     @Test
-    fun `shouldUseNextLibProbe bypasses NextLib for authenticated debrid streams`() {
+    fun `shouldUseFfmpegProbe bypasses Ffmpeg for authenticated debrid streams`() {
         val debridUrl = "https://real-debrid.com/d/ABC123/movie.mkv"
         assertFalse(
-            FrameRateUtils.shouldUseNextLibProbe(
+            FrameRateUtils.shouldUseFfmpegProbe(
                 debridUrl,
                 mapOf(
                     "User-Agent" to "NuvioTV",
@@ -226,10 +232,10 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `detectFrameRateFromNextLib returns null immediately when blocked by headers`() {
+    fun `detectFrameRateFromFfmpeg returns null immediately when blocked by headers`() {
         // Gate returns null before MediaInfoBuilder runs — Context must not be required.
         val context = mockk<Context>(relaxed = true)
-        val result = FrameRateUtils.detectFrameRateFromNextLib(
+        val result = FrameRateUtils.detectFrameRateFromFfmpeg(
             context = context,
             sourceUrl = "https://cdn.example.com/a.mkv",
             headers = mapOf("Authorization" to "Bearer x")
@@ -238,10 +244,10 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `detectFrameRateFromNextLib returns null for live dash without touching heavy probe`() {
+    fun `detectFrameRateFromFfmpeg returns null for live dash without touching heavy probe`() {
         val context = mockk<Context>(relaxed = true)
         assertNull(
-            FrameRateUtils.detectFrameRateFromNextLib(
+            FrameRateUtils.detectFrameRateFromFfmpeg(
                 context = context,
                 sourceUrl = "https://cdn.example.com/live.mpd",
                 headers = emptyMap()
@@ -283,16 +289,16 @@ class FrameRateUtilsAfrTest {
     }
 
     @Test
-    fun `NextLib decision uses stream headers not extractor Connection synthetic`() {
-        // Preflight passes streamHeaders (no Connection) to NextLib.
+    fun `Ffmpeg decision uses stream headers not extractor Connection synthetic`() {
+        // Preflight passes streamHeaders (no Connection) to Ffmpeg.
         // Connection alone must not flip the gate — and streamHeaders never inject it.
         val original = mapOf("User-Agent" to "NuvioTV")
         val stream = FrameRateUtils.streamHeadersForAfrProbe(original)
         val probe = FrameRateUtils.extractorProbeHeaders(original)
 
-        assertTrue(FrameRateUtils.shouldUseNextLibProbe("https://cdn.example.com/a.mkv", stream))
+        assertTrue(FrameRateUtils.shouldUseFfmpegProbe("https://cdn.example.com/a.mkv", stream))
         // Even if someone mistakenly passed probe headers, Connection is ignored
-        assertTrue(FrameRateUtils.shouldUseNextLibProbe("https://cdn.example.com/a.mkv", probe))
+        assertTrue(FrameRateUtils.shouldUseFfmpegProbe("https://cdn.example.com/a.mkv", probe))
         assertEquals("close", probe["Connection"])
         assertNull(stream["Connection"])
     }
@@ -688,7 +694,7 @@ class FrameRateUtilsAfrTest {
             val name: String,
             val url: String,
             val headers: Map<String, String>,
-            val expectNextLib: Boolean
+            val expectFfmpeg: Boolean
         )
 
         val cases = listOf(
@@ -742,8 +748,8 @@ class FrameRateUtilsAfrTest {
         cases.forEach { c ->
             assertEquals(
                 "Failed case: ${c.name}",
-                c.expectNextLib,
-                FrameRateUtils.shouldUseNextLibProbe(c.url, c.headers)
+                c.expectFfmpeg,
+                FrameRateUtils.shouldUseFfmpegProbe(c.url, c.headers)
             )
         }
     }
@@ -818,7 +824,7 @@ class FrameRateUtilsAfrTest {
         val streamUrl = "https://example.com/cdn/sample_movie_2160p.iT.WEB-DL.UNRATED.DV.HDR10%2B.MULTi%5BTest%5D.mp4"
 
         assertTrue("Must be identified as MP4 source", FrameRateUtils.isMp4Source(streamUrl))
-        assertTrue("Must pass NextLib probe eligibility", FrameRateUtils.shouldUseNextLibProbe(streamUrl, emptyMap()))
+        assertTrue("Must pass Ffmpeg probe eligibility", FrameRateUtils.shouldUseFfmpegProbe(streamUrl, emptyMap()))
         assertFalse("Must not be identified as live stream", FrameRateUtils.isLiveStreamUrl(streamUrl))
 
         val key = FrameRateUtils.buildCacheKey(streamUrl, emptyMap(), null)

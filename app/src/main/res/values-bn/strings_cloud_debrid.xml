@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">আপনার %1$s ক্লাউডের ফাইলগুলি দেখুন ও চালান।</string>
+    <string name="cloud_library_sign_in_again">আপনার %1$s সাইন-ইনের মেয়াদ শেষ হয়েছে। %2$s থেকে আবার সংযোগ করুন।</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"বন্ধ"</string>
+    <string name="dual_sub_size">"সাইজ"</string>
+    <string name="dual_sub_color">"রঙ"</string>
+    <string name="dual_sub_color_white">"সাদা"</string>
+    <string name="dual_sub_title">"দ্বিতীয় সাবটাইটেল"</string>
+    <string name="dual_sub_slot_1">"সাবটাইটেল 1"</string>
+    <string name="dual_sub_slot_2">"সাবটাইটেল 2"</string>
+    <string name="dual_sub_same_as_main">"প্রধানটির মতো"</string>
+    <string name="dual_sub_color_soft_yellow">"হালকা হলুদ"</string>
+    <string name="dual_sub_color_grey">"ধূসর"</string>
+    <string name="dual_sub_above_main">"প্রধানটির উপরে"</string>
+    <string name="dual_sub_top">"স্ক্রিনের উপরে"</string>
+    <string name="dual_sub_auto">"স্বয়ংক্রিয়ভাবে দেখান"</string>
+    <string name="dual_sub_auto_desc">"ভিডিওতে এই ভাষার সাবটাইটেল থাকলে দ্বিতীয় সাবটাইটেল চালু করে"</string>
+    <string name="dual_sub_settings_desc">"প্রধান সাবটাইটেলের সঙ্গে নিজস্ব স্টাইলে দেখায়। প্লেয়ারের সাবটাইটেল মেনুর সাবটাইটেল 2 ট্যাব থেকে বেছে নিন। শুধু ExoPlayer-এ।"</string>
+    <string name="dual_sub_color_yellow">"হলুদ"</string>
+    <string name="dual_sub_color_cyan">"সায়ান"</string>
+    <string name="dual_sub_color_green">"সবুজ"</string>
+    <string name="dual_sub_position">"অবস্থান"</string>
+</resources>

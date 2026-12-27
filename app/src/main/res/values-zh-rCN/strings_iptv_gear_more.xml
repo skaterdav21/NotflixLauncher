@@ -14,4 +14,7 @@
     <string name="iptv_gp_your_group">"你的分组"</string>
     <string name="iptv_gp_group_not_found">"未找到分组"</string>
     <string name="iptv_gp_not_in_playlists">"当前不在你的播放列表中"</string>
+    <string name="iptv_gp_nutube_connected">"你的 nuTube 账户已连接"</string>
+    <string name="iptv_gp_nutube_get_code">"获取一个代码，在 youtube.com/activate 输入"</string>
+    <string name="iptv_gp_nutube_go_to">"在手机或电脑上打开 %1$s 并输入："</string>
 </resources>

@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"Sarma küçük resimleri"</string>
     <string name="playback_section_seek_thumbnails_desc">"Sararken arama çubuğunun üstünde önizleme resimleri"</string>
     <string name="iptv_thumbs_title">"Sarma küçük resimleri"</string>
-    <string name="iptv_thumbs_subtitle">"Sararken arama çubuğunun üstünde bir önizleme resmi gösterir. Resimler bu TV’de videonun kendisinden oluşturulur"</string>
+    <string name="iptv_thumbs_subtitle">"Sararken arama çubuğunun üstünde bir önizleme resmi gösterir. Resimler bu cihazda videonun kendisinden oluşturulur"</string>
     <string name="iptv_thumbs_works_on">"Çalıştığı yerler: ana oynatıcıdaki filmler ve diziler (akış HLS bağlantıları dahil), kayıtların, spor tekrarları ve özetleri, catch-up ve Canlı TV’yi geri sarma (duraklatma arabelleği).\nCatch-up: resimler \"Catch-up’ta daha hızlı atlama\" ile kaydedilen kısımdan ya da akış (HLS) catch-up’ta doğrudan sağlayıcıdan gelir.\nÇalışmadığı yerler: torrentler, DASH bağlantıları veya korumalı yayınlar."</string>
     <string name="iptv_thumbs_low_memory_note">"Bu cihazın belleği sınırlı. Küçük resimler takılmaya yol açabilir. Olursa kendiliğinden duraklar ve arama çubuğu bunu belirtir."</string>
     <string name="iptv_thumbs_include_4k">"4K ve HDR dahil et"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"Bu videonun biçimiyle bu cihazda küçük resim oluşturulamıyor"</string>
     <string name="iptv_thumbs_msg_open_failed">"Bu video küçük resimler için açılamadı"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"Bu catch-up yayınında küçük resim yok"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Küçük resim yok: bu TV'nin tek video kod çözücüsü video için gerekli"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Küçük resim yok: bu cihazın tek video kod çözücüsü video için gerekli"</string>
+    <string name="iptv_thumbs_msg_4k_off">Ayarlarda 4K küçük resimler kapalı</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Oynatmayı akıcı tutmak için arama küçük resimleri duraklatıldı (düşük bellek)</string>
+    <string name="iptv_thumbs_msg_youtube">YouTube videoları için küçük resim yok</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Key</string>
+    <string name="iptv_thumbs_seekr_key_desc">Varsa seekr.tv\'deki hazır resimleri gösterir, torrentler dahil. seekr.tv\'den kendi ücretsiz anahtarınız gerekir. Seekr hangi içerikleri oynattığınızı görür</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr bu anahtarı kabul etmedi veya ulaşılamıyor</string>
 </resources>

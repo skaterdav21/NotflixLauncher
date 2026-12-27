@@ -85,7 +85,7 @@ internal fun styleListIndexForFocusKey(focusKey: String): Int {
             focusKey == StyleFocusKey.ShadowSizeDecrease || focusKey == StyleFocusKey.ShadowSizeIncrease -> 8
         focusKey == StyleFocusKey.OffsetDecrease || focusKey == StyleFocusKey.OffsetIncrease -> 9
         focusKey == StyleFocusKey.Reset -> 10
-        else -> 0
+        else -> secondSubtitleStyleIndex(focusKey)
     }
 }
 
@@ -131,7 +131,7 @@ internal fun rememberStyleFocusRequesters(): Map<String, FocusRequester> {
             } +
             SubtitleBackgroundColorPresets.associate { color ->
                 "${StyleFocusKey.BackgroundColorPrefix}:${color.toArgb()}" to FocusRequester()
-            }
+            } + secondSubtitleFocusRequesters()
     }
 }
 

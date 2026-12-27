@@ -7,7 +7,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,9 +36,12 @@ fun setLauncherContent(activity: ComponentActivity, content: @Composable () -> U
     val hide = rememberOnlyOwnAccessibilityServices()
     // propagateMinConstraints: the content is measured exactly as it was at the root of the window.
     Box(if (hide) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
-        content()
+        CompositionLocalProvider(LocalAccessibilityTreeHidden provides hide, content = content)
     }
 }
+
+/** True while nothing can read the screen ([setLauncherContent]): no need to lay out text off screen for a screen reader. */
+internal val LocalAccessibilityTreeHidden = compositionLocalOf { false }
 
 /** True while accessibility is on only for this app's own services, with no screen reader (touch exploration off). */
 @Composable

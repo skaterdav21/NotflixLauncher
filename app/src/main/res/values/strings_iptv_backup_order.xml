@@ -20,7 +20,7 @@
     <string name="iptv_sports_recheck_paused">Checks paused during playback or recording</string>
     <string name="iptv_backup_order_sources_hint">"the arrows move one; new ones go at the bottom"</string>
     <string name="iptv_backup_order_qualities">"Quality order"</string>
-    <string name="iptv_backup_order_qualities_hint">"put FHD above 4K if 4K struggles on this TV"</string>
+    <string name="iptv_backup_order_qualities_hint">"put FHD above 4K if 4K struggles on this device"</string>
     <string name="iptv_backup_order_quality_unknown">"Quality not in the name"</string>
     <string name="iptv_backup_order_reset">"Back to Default Order"</string>
     <string name="iptv_backup_order_no_sources">"No playlists or add-ons yet"</string>

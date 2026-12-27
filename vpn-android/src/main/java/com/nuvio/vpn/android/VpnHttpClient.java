@@ -34,15 +34,21 @@ public final class VpnHttpClient implements Call.Factory {
     private final boolean refresh;
     /** Fork: an IPTV client (Live TV, On Demand, catch-up): its servers can skip the VPN (VpnIptvBypass). */
     private final boolean iptv;
+    private final okhttp3.Interceptor requestRouting;
     private OkHttpClient current;
     private String currentKey;
 
     public VpnHttpClient(OkHttpClient baseline) { this(baseline, false, false); }
 
     private VpnHttpClient(OkHttpClient baseline, boolean refresh, boolean iptv) {
+        this(baseline, refresh, iptv, null);
+    }
+
+    private VpnHttpClient(OkHttpClient baseline, boolean refresh, boolean iptv, okhttp3.Interceptor requestRouting) {
         this.baseline = baseline;
         this.refresh = refresh;
         this.iptv = iptv;
+        this.requestRouting = requestRouting;
     }
 
     /** Retain this factory with the playlist or guide client. Allows slow plaintext refresh responses. */
@@ -66,6 +72,11 @@ public final class VpnHttpClient implements Call.Factory {
             synchronized (retired) { if (retired.current != null) retired.current.connectionPool().evictAll(); }
         }
         return factory;
+    }
+
+    /** Route before the VPN guard so every alternate destination is checked independently. */
+    public static VpnHttpClient wrapForRefresh(OkHttpClient baseline, okhttp3.Interceptor requestRouting) {
+        return new VpnHttpClient(baseline, true, true, requestRouting);
     }
 
     // Small shared cache keeps range/subtitle/probe callers from creating a pool per request.
@@ -151,6 +162,7 @@ public final class VpnHttpClient implements Call.Factory {
                 return baseline.proxyAuthenticator().authenticate(route, response);
             });
         }
+        if (requestRouting != null) builder.interceptors().add(0, requestRouting);
         current = builder.build();
         currentKey = key;
         synchronized (liveClients) {

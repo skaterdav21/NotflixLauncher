@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">全部</string>
+    <string name="nutube_search_videos">视频</string>
+    <string name="nutube_subs_all">全部</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">最新</string>
+    <string name="nutube_subs_latest_videos">最新视频</string>
+    <string name="nutube_subs_most_relevant">相关性最高</string>
+    <string name="nutube_like">点赞</string>
+    <string name="nutube_video_actions">视频操作、评论和播放列表</string>
+    <string name="media_music_open_failed">无法打开音乐。请重试。</string>
+    <string name="nutube_comment_likes">赞</string>
+    <string name="nutube_comment_liked">你赞过</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="other">%1$s 条回复</item>
+    </plurals>
+</resources>

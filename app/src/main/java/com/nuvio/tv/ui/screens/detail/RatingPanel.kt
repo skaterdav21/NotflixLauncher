@@ -47,6 +47,7 @@ import com.nuvio.tv.core.tracking.TrackingRatings
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -77,7 +78,7 @@ internal fun RatingDialog(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = title,
-                modifier = Modifier.padding(horizontal = 24.dp),
+                modifier = Modifier.spokenHeading().padding(horizontal = 24.dp),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = NuvioTheme.colors.TextPrimary,

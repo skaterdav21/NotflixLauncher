@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Отказ"</string>
+    <string name="iptv_private_playlists_title">"Плейлисти в този профил"</string>
+    <string name="iptv_private_playlists_shared_sub">"Споделени с другите профили. Изберете „Собствени“, за да останат плейлистите, входовете и водачите на този профил само за него."</string>
+    <string name="iptv_private_playlists_own_sub">"Само този профил вижда своите плейлисти, входове и водачи и не вижда споделените."</string>
+    <string name="iptv_private_playlists_shared">"Споделени"</string>
+    <string name="iptv_private_playlists_own">"Собствени"</string>
+    <string name="iptv_private_playlists_to_own_message">"Този профил ще вижда само плейлистите и водачите, добавени, докато се използва, и никой друг профил няма да ги вижда в Live TV или тук в „Настройки“. Номерата и имената на каналите и съответствията с водача остават споделени."</string>
+    <string name="iptv_private_playlists_copy">"Собствени, с копие на споделените"</string>
+    <string name="iptv_private_playlists_empty">"Собствени, започващи празни"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Този профил отново ще вижда споделените плейлисти. Добавените от него като собствени остават, пак само за него."</string>
+    <string name="iptv_private_playlists_share">"Използване на споделените плейлисти"</string>
+</resources>

@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Σειρά λιστών και πρόσθετων"</string>
     <string name="iptv_backup_order_sources_hint">"τα βέλη μετακινούν ένα· τα νέα πάνε στο τέλος"</string>
     <string name="iptv_backup_order_qualities">"Σειρά ποιότητας"</string>
-    <string name="iptv_backup_order_qualities_hint">"βάλτε το FHD πάνω από το 4K αν το 4K κολλάει σε αυτή την τηλεόραση"</string>
+    <string name="iptv_backup_order_qualities_hint">"βάλτε το FHD πάνω από το 4K αν το 4K κολλάει σε αυτή τη συσκευή"</string>
     <string name="iptv_backup_order_quality_unknown">"Η ποιότητα δεν αναφέρεται στο όνομα"</string>
     <string name="iptv_backup_order_reset">"Επαναφορά προεπιλεγμένης σειράς"</string>
     <string name="iptv_backup_order_no_sources">"Δεν υπάρχουν ακόμα λίστες ή πρόσθετα"</string>

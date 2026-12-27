@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Kopjo çelësat API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Plotëson çelësat që i mungojnë këtij profili. Ata që ka tashmë ruhen."</string>
+    <string name="profile_copy_live_tv_title">"Kopjo Live TV"</string>
+    <string name="profile_keep_matched_title">"Mbaji njësoj"</string>
+</resources>

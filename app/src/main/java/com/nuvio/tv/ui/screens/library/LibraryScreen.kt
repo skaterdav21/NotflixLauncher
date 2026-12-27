@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -22,8 +26,8 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.runtime.getValue
@@ -46,14 +50,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -71,12 +72,33 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
+import com.nuvio.tv.ui.util.localizedGenreLabel
+import com.nuvio.tv.ui.util.restoreGridFocus
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.fittedTo
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
+
+// A requester can be attached before its card is ready to accept focus.
+internal suspend fun requestLibraryFocus(
+    attempts: Int = 2,
+    retryDelayMs: Long = 16,
+    request: () -> Boolean
+): Boolean {
+    repeat(attempts) { attempt ->
+        if (attempt > 0) delay(retryDelayMs)
+        try {
+            if (request()) return true
+        } catch (_: IllegalStateException) {
+            // Lazy grid hasn't attached the requester yet.
+        }
+    }
+    return false
+}
 
 internal enum class LibraryViewMode {
     Saved,
@@ -113,7 +135,9 @@ fun LibraryScreen(
     val servers by serversViewModel.servers.collectAsState()
     val serverShelves by serversViewModel.shelves.collectAsState()
     val hasServers = servers.enabledConnections.isNotEmpty()
-    val viewModes = LibraryViewMode.entries.filter { it != LibraryViewMode.Servers || hasServers }
+    val viewModes = remember(hasServers) {
+        LibraryViewMode.entries.filter { it != LibraryViewMode.Servers || hasServers }
+    }
     val viewMode = selectedViewMode.takeIf { it in viewModes } ?: LibraryViewMode.Saved
     var activeCloudItem by remember { mutableStateOf<CloudLibraryItem?>(null) }
     var pendingCloudPlayback by remember { mutableStateOf<CloudLibraryPlaybackInfo?>(null) }
@@ -125,6 +149,7 @@ fun LibraryScreen(
     var serverFocusTarget by remember {
         mutableStateOf(serversViewModel.focusedShelfKey?.let { key -> serversViewModel.focusedIndexes[key]?.let { key to it } })
     }
+    // Only read this in effects and focus callbacks, never on every grid recomposition.
     var lastFocusedPosterKey by rememberSaveable { mutableStateOf<String?>(null) }
     val visibleItemKeys = remember(uiState.visibleItems) {
         uiState.visibleItems.map { "${it.type}:${it.id}" }
@@ -133,7 +158,7 @@ fun LibraryScreen(
         visibleItemKeys.withIndex().associate { (index, key) -> key to index }
     }
     val posterFocusRequesters = remember(visibleItemKeys) {
-        visibleItemKeys.associateWith { FocusRequester() }
+        mutableMapOf<String, FocusRequester>()
     }
     val layoutDirection = LocalLayoutDirection.current
     val firstVisiblePosterKey = visibleItemKeys.firstOrNull()
@@ -145,12 +170,17 @@ fun LibraryScreen(
         }
     }
     val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Narrower side margin on a phone
-    val posterCardStyle = PosterCardDefaults.Style.copy(
-        width = uiState.posterCardWidthDp.dp,
-        height = (uiState.posterCardWidthDp * 3 / 2).dp,
-        cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
-    )
+    val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
+    val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
+    val posterCardStyle = remember(cardWidthDp, cardCorner) {
+        PosterCardDefaults.Style.copy(
+            width = cardWidthDp.dp,
+            height = (cardWidthDp * 3 / 2).dp,
+            cornerRadius = cardCorner
+        )
+    }.let { // No highlight on a phone
+        it.copy(focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(it.focusedBorderWidth, 0.dp))
+    }
 
     val routeCloudPlayback: (CloudLibraryPlaybackInfo) -> Unit = { info ->
         scope.launch {
@@ -212,26 +242,21 @@ fun LibraryScreen(
         if (!uiState.isLoading && pendingPrimaryFocus) {
             val restoreKey = lastFocusedPosterKey
             val restoreIndex = restoreKey?.let { visibleItemIndexByKey[it] }
-            val restoreRequester = restoreKey?.let { posterFocusRequesters[it] }
+            val restoreRequester = if (restoreIndex != null && restoreKey != null) {
+                posterFocusRequesters.getOrPut(restoreKey) { FocusRequester() }
+            } else {
+                null
+            }
 
             var focused = false
             if (restoreIndex != null && restoreRequester != null) {
                 if (gridState.firstVisibleItemIndex == 0 && gridState.firstVisibleItemScrollOffset == 0) {
                     runCatching { gridState.scrollToItem(restoreIndex) }
                 }
-                focused = restoreRequester.tryRequestFocus()
-                if (!focused) {
-                    delay(16)
-                    focused = restoreRequester.tryRequestFocus()
-                }
-            }
-
-            if (!focused) {
-                focused = primaryFocusRequester.tryRequestFocus()
+                focused = requestLibraryFocus { restoreRequester.requestFocus() }
             }
             if (!focused) {
-                delay(16)
-                runCatching { primaryFocusRequester.requestFocus() }
+                requestLibraryFocus { primaryFocusRequester.requestFocus() }
             }
             pendingPrimaryFocus = false
         }
@@ -241,14 +266,8 @@ fun LibraryScreen(
         if (uiState.sortSelectionVersion <= 0L) return@LaunchedEffect
         val targetKey = firstVisiblePosterKey ?: return@LaunchedEffect
         runCatching { gridState.scrollToItem(0) }
-        var focused = false
-        repeat(6) {
-            focused = posterFocusRequesters[targetKey]
-                ?.let { requester -> requester.tryRequestFocus() }
-                ?: false
-            if (focused) return@LaunchedEffect
-            delay(24)
-        }
+        val targetRequester = posterFocusRequesters.getOrPut(targetKey) { FocusRequester() }
+        requestLibraryFocus(attempts = 6, retryDelayMs = 24) { targetRequester.requestFocus() }
     }
 
     if (uiState.isLoading) {
@@ -289,22 +308,20 @@ fun LibraryScreen(
 
     val globalLandscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
 
+    BoxWithConstraints(Modifier.menuReturn()) {
+    val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) com.nuvio.tv.mobile.phonePosterCell(globalLandscape) else if (globalLandscape) gridCardStyle.height else gridCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
-            .focusRestorer {
-                val lastKey = lastFocusedPosterKey
-                (if (lastKey != null && lastKey in posterFocusRequesters) {
-                    posterFocusRequesters[lastKey]
-                } else {
-                    posterFocusRequesters[firstVisibleCardKey]
-                }) ?: FocusRequester()
+            .pageBackground()
+            .restoreGridFocus {
+                val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
+                key?.let { posterFocusRequesters[it] }
             }
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -321,39 +338,10 @@ fun LibraryScreen(
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.library_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.5.sp
-                )
-                Text(
-                    text = when {
-                        viewMode == LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud).uppercase()
-                        viewMode == LibraryViewMode.Servers -> stringResource(R.string.library_source_servers).uppercase()
-                        uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
-                        uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
-                        uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
-                        uiState.isNuvioAccount -> "NUVIO"
-                        else -> stringResource(R.string.library_source_local)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (showBuiltInHeader) NuvioTheme.colors.TextTertiary else Color.Transparent,
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = 2.sp
-                )
-            }
-        }
-
+        // Fork: no page title, as on the other pages (the tabs below say where you are).
         item(span = { GridItemSpan(maxLineSpan) }) {
             LibraryViewModeRow(
+                modifier = Modifier.besideMenuPill(NuvioTheme.spacing.xl),
                 modes = viewModes,
                 selectedMode = viewMode,
                 primaryFocusRequester = primaryFocusRequester,
@@ -366,32 +354,9 @@ fun LibraryScreen(
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     if (viewMode == LibraryViewMode.Cloud) {
-                        Button(
-                            onClick = viewModel::refreshCloudLibrary,
-                            enabled = !uiState.cloudLibrary.isRefreshing,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextPrimary
-                            )
-                        ) {
-                            Text(
-                                if (uiState.cloudLibrary.isRefreshing) {
-                                    stringResource(R.string.library_syncing_btn)
-                                } else {
-                                    stringResource(R.string.cloud_library_refresh)
-                                }
-                            )
-                        }
+                        CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
                     }
-                    Button(
-                        onClick = onOpenDownloads,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.iptv_od_downloads))
-                    }
+                    NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                     }
                 }
             )
@@ -488,10 +453,10 @@ fun LibraryScreen(
                 }
                 GridContentCard(
                     item = previewForLongPress,
-                    posterCardStyle = posterCardStyle,
+                    posterCardStyle = gridCardStyle,
                     isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
                     isInLibrary = false,
-                    focusRequester = posterFocusRequesters[focusKey],
+                    focusRequester = posterFocusRequesters.getOrPut(focusKey) { FocusRequester() },
                     showLabel = true,
                     onFocused = {
                         lastFocusedPosterKey = focusKey
@@ -529,7 +494,8 @@ fun LibraryScreen(
                 },
                 onItemClick = { itemId, itemType, addonBaseUrl -> onNavigateToDetail(itemId, itemType, addonBaseUrl) },
                 onSeeAll = { row -> onNavigateToCatalogSeeAll(row.catalogId, row.addonId, row.apiType) },
-                onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) }
+                onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) },
+                onRetry = serversViewModel::retry
             )
         } else {
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -583,6 +549,16 @@ fun LibraryScreen(
                         height = 260.dp
                     )
                 }
+            } else if (uiState.cloudLibrary.items.isEmpty() && uiState.cloudLibrary.providers.any { it.errorMessage != null }) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    EmptyScreenState(
+                        title = stringResource(R.string.error_generic),
+                        subtitle = uiState.cloudLibrary.providers.firstNotNullOfOrNull { it.errorMessage },
+                        icon = Icons.Default.BookmarkBorder,
+                        height = 300.dp,
+                        onRetry = viewModel::refreshCloudLibrary
+                    )
+                }
             } else if (uiState.visibleCloudItems.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     EmptyScreenState(
@@ -603,11 +579,13 @@ fun LibraryScreen(
                     item = item,
                     isResolving = uiState.resolvingCloudFileKey?.startsWith(item.stableKey) == true,
                     onClick = {
-                        val playableFiles = item.playableFiles
-                        when (playableFiles.size) {
-                            0 -> viewModel.onCloudItemHasNoPlayableFiles()
-                            1 -> viewModel.resolveCloudPlayback(item, playableFiles.first(), routeCloudPlayback)
-                            else -> activeCloudItem = item
+                        viewModel.openCloudItem(item) { opened ->
+                            val playableFiles = opened.playableFiles
+                            when (playableFiles.size) {
+                                0 -> viewModel.onCloudItemHasNoPlayableFiles()
+                                1 -> viewModel.resolveCloudPlayback(opened, playableFiles.first(), routeCloudPlayback)
+                                else -> activeCloudItem = opened
+                            }
                         }
                     }
                 )
@@ -615,6 +593,7 @@ fun LibraryScreen(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) { Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm)) }
+    }
     }
 
     if (uiState.showManageDialog && uiState.listManagement != null) {
@@ -708,7 +687,7 @@ fun LibraryScreen(
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier
                     .padding(top = NuvioTheme.spacing.xl)
-                    .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(10.dp))
+                    .background(NuvioTheme.colors.BackgroundElevated, skinShape(NuvioTheme.skin.parts.overlayCorner))
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             )
         }

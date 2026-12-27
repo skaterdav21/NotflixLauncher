@@ -9,6 +9,7 @@ import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.trakt.TraktHistoryService
 import com.nuvio.tv.data.trakt.TraktSyncRepository
+import com.nuvio.tv.data.trakt.tasteHistory
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import java.util.concurrent.ConcurrentHashMap
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.transformLatest
@@ -71,6 +73,14 @@ class TraktTrackingProgressProvider @Inject constructor(
         state.hasLoaded && state.snapshot.isInitialized
     }.distinctUntilChanged()
     override val watchedMovieIds = syncRepository.projection.map { it.watchedMovieIds }.loadOnStart()
+    override val tasteHistory = syncRepository.state
+        .map { it.snapshot }
+        .distinctUntilChanged { old, new ->
+            old.watchedMovies === new.watchedMovies && old.watchedShows === new.watchedShows
+        }
+        .map { it.tasteHistory() }
+        .flowOn(Dispatchers.Default)
+        .loadOnStart()
     override val nextUpSeeds = combine(
         syncRepository.projection,
         allProgress.map { items ->

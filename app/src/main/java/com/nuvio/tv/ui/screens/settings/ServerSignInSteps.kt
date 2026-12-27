@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.LoadingIndicator
@@ -72,12 +73,7 @@ internal fun ColumnScope.ServerSignInCode(instructions: String, link: String, co
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center
         )
-        Text(
-            text = page,
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextTertiary,
-            textAlign = TextAlign.Center
-        )
+        OpenLinkButton(link, page = page, copy = code)
     }
     ServerSignInStatus(waiting, loading = true)
 }

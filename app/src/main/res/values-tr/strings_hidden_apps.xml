@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Yok"</string>
+    <string name="hidden_apps_title">"Gizli uygulamalar"</string>
+    <string name="hidden_apps_desc">"Ana sayfa satırından, Uygulamalar sayfasından veya Hızlı Ayarlar\'dan gizlediğin uygulamalar. Yeniden göstermek için birini seç."</string>
+    <string name="hidden_apps_dialog_sub">"Her uygulama nerede gizli"</string>
+    <string name="hidden_apps_place_home">"Ana sayfa satırı"</string>
+    <string name="hidden_apps_place_page">"Uygulamalar sayfası"</string>
+    <string name="hidden_apps_place_gear">"Hızlı Ayarlar"</string>
+    <string name="hidden_apps_show_everywhere">"Her yerde göster"</string>
+    <string name="hidden_apps_show_home">"Ana sayfa satırında göster"</string>
+    <string name="hidden_apps_show_page">"Uygulamalar sayfasında göster"</string>
+    <string name="hidden_apps_show_gear">"Hızlı Ayarlar\'da göster"</string>
+    <string name="app_action_hide_from_gear">"Hızlı Ayarlar\'dan gizle"</string>
+</resources>

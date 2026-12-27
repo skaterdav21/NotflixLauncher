@@ -11,18 +11,9 @@
     <string name="iptv_rec_hevc_converting">Se convertește în HEVC</string>
     <string name="iptv_rec_hevc_saved">S-a salvat %1$s cu HEVC</string>
     <string name="iptv_rec_hevc_couldnt_finish">Nu s-a putut termina conversia HEVC: %1$s</string>
-    <string name="iptv_rec_hevc_conversion_failed">conversia a eșuat</string>
     <string name="iptv_rec_hevc_temp_files">Fișierele temporare de conversie nu au putut fi eliminate; originalul a fost păstrat</string>
-    <string name="iptv_rec_hevc_why_android">Optimizarea HEVC necesită Android 10 sau o versiune mai nouă.</string>
-    <string name="iptv_rec_hevc_why_no_encoder">Acest dispozitiv nu are codificator hardware HEVC acceptat.</string>
-    <string name="iptv_rec_hevc_why_bitrate">Rata de biți video a acestei înregistrări este deja mică sau nu poate fi măsurată.</string>
-    <string name="iptv_rec_hevc_why_resolution">Codificatorul hardware HEVC nu poate păstra rezoluția și rata cadrelor acestei înregistrări.</string>
-    <string name="iptv_rec_hevc_why_space">Nu este suficient spațiu temporar pentru a optimiza în siguranță această înregistrare.</string>
-    <string name="iptv_rec_hevc_why_verify">Fișierul MP4 fragmentat al înregistrării convertite nu a putut fi verificat.</string>
-    <string name="iptv_rec_hevc_why_changed">Înregistrarea originală s-a schimbat în timp ce era optimizată.</string>
-    <string name="iptv_rec_hevc_why_not_smaller">HEVC nu a micșorat semnificativ această înregistrare.</string>
-    <string name="iptv_rec_hevc_why_features">Înregistrarea nu poate fi optimizată fără pierderea unor funcții.</string>
     <string name="iptv_rec_notif_channel">Înregistrări</string>
     <string name="iptv_rec_notif_channel_desc">Afișat în timp ce Live TV înregistrează</string>
     <string name="iptv_rec_notif_recording">Se înregistrează Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">conversia a eșuat</string>
 </resources>

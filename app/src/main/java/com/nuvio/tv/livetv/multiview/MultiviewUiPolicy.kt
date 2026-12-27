@@ -24,9 +24,9 @@ fun multiviewPaneBounds(layout: MultiviewLayout): List<MultiviewPaneBounds> = wh
         MultiviewPaneBounds(1, .5f, 0f, 1f, 1f)
     )
     MultiviewLayout.THREE -> listOf(
-        MultiviewPaneBounds(0, 0f, 0f, .5f, .5f),
-        MultiviewPaneBounds(1, .5f, 0f, 1f, .5f),
-        MultiviewPaneBounds(2, 0f, .5f, 1f, 1f)
+        MultiviewPaneBounds(0, 0f, .5f, 1f, 1f),
+        MultiviewPaneBounds(1, 0f, 0f, .5f, .5f),
+        MultiviewPaneBounds(2, .5f, 0f, 1f, .5f)
     )
     MultiviewLayout.FOUR -> listOf(
         MultiviewPaneBounds(0, 0f, 0f, .5f, .5f),
@@ -74,10 +74,10 @@ fun multiviewNextPane(layout: MultiviewLayout, fromPane: Int, direction: Multivi
             else -> pane
         }
         MultiviewLayout.THREE -> when (direction) {
-            MultiviewDirection.LEFT -> if (pane == 1) 0 else pane
-            MultiviewDirection.RIGHT -> if (pane == 0) 1 else pane
-            MultiviewDirection.UP -> if (pane == 2) 0 else pane
-            MultiviewDirection.DOWN -> 2
+            MultiviewDirection.LEFT -> if (pane == 2) 1 else pane
+            MultiviewDirection.RIGHT -> if (pane == 1) 2 else pane
+            MultiviewDirection.UP -> if (pane == 0) 1 else pane
+            MultiviewDirection.DOWN -> 0
         }
         MultiviewLayout.FOUR -> when (direction) {
             MultiviewDirection.LEFT -> if (pane % 2 == 1) pane - 1 else pane
@@ -193,6 +193,17 @@ fun multiviewBackAction(pickerOpen: Boolean, overlaysShown: Boolean, fullScreen:
     fullScreen -> MultiviewBack.ALL_PANES
     overlaysShown -> MultiviewBack.HIDE_OVERLAYS
     else -> MultiviewBack.LEAVE
+}
+
+/** What a finger's tap on a pane does. */
+enum class MultiviewTap { TAKE_SOUND, OPEN_PICKER, HIDE_OVERLAYS }
+
+/** A tap gives a playing pane the sound; on the pane that has it, or one with nothing playing, it opens the picker (as OK does). */
+fun multiviewTap(playing: Boolean, hasSound: Boolean, fullScreen: Boolean): MultiviewTap = when {
+    !playing -> MultiviewTap.OPEN_PICKER
+    fullScreen -> MultiviewTap.HIDE_OVERLAYS
+    hasSound -> MultiviewTap.OPEN_PICKER
+    else -> MultiviewTap.TAKE_SOUND
 }
 
 /** Left/Right in full screen: the next pane that has something in it, going round; [from] if there is no other. */

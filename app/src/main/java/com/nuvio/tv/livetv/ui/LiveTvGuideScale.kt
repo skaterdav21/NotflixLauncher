@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.effectiveGuideSize
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 /** How tall each channel row is: compact or normal, taller when show times are shown. */
 internal fun guideRowHeight(s: LiveTvSettings): Dp {
@@ -19,6 +21,7 @@ internal fun guideRowHeight(s: LiveTvSettings): Dp {
         "XLARGE" -> if (s.showProgramTimes) 76.dp else 56.dp
         else -> if (s.showProgramTimes) 52.dp else 38.dp
     }
+    if (s.detailedNames) return maxOf(h, 14.dp + 32.dp * guideScale(s))
     // Two-line channel names need room for two lines of the name.
     if (!s.twoLineChannelNames || !s.showChannelNames) return h
     val twoLineMin = when (s.effectiveGuideSize) {

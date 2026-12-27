@@ -35,7 +35,7 @@ internal fun LiveTvPlaybackController.playListChannel(channel: LiveChannel) {
             throw cancel
         } catch (error: Exception) {
             com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                context.getString(com.nuvio.tv.R.string.live_tv_list_unavailable_reason, com.nuvio.tv.livetv.lists.ListChannels.lastFailure.orEmpty())
+                text(R.string.live_tv_list_unavailable_reason, com.nuvio.tv.core.util.KnownText.of(context, com.nuvio.tv.livetv.lists.ListChannels.lastFailure.orEmpty()))
             )
             return@launch
         }
@@ -85,7 +85,14 @@ internal fun LiveTvPlaybackController.stopListChannel() {
     listChannelUrl?.let { com.nuvio.tv.livetv.lists.ListChannels.stopWatching(it) }
     listChannelUrl = null
 }
-internal fun LiveTvPlaybackController.playAddon(channel: LiveChannel, fallback: String?, fallbacks: List<String>, reconnectAttempt: Int, sourceLater: Boolean) {
+internal fun LiveTvPlaybackController.playAddon(
+    channel: LiveChannel,
+    fallback: String?,
+    fallbacks: List<String>,
+    reconnectAttempt: Int,
+    sourceLater: Boolean,
+    startFullscreen: Boolean = false,
+) {
     val previousChannelKey = currentChannel?.key
     stalkerResolveJob?.cancel()
     val generation = ++stalkerGeneration
@@ -108,14 +115,15 @@ internal fun LiveTvPlaybackController.playAddon(channel: LiveChannel, fallback: 
             val link = com.nuvio.tv.livetv.data.AddonChannels.pick(channel, reconnectAttempt)
             if (generation != stalkerGeneration) return@launch
             playResolved(channel.copy(url = link.url, headers = link.headers), fallback = fallback, fallbacks = fallbacks,
-                previousChannelKey = previousChannelKey, reconnectAttempt = reconnectAttempt, sourceLater = sourceLater)
+                previousChannelKey = previousChannelKey, reconnectAttempt = reconnectAttempt,
+                sourceLater = sourceLater, startFullscreen = startFullscreen)
             // playResolved keeps the channel it was given (with the real link); this one stays the add-on's.
             activeAddonChannel = channel
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
             if (generation != stalkerGeneration) return@launch
-            scheduleReconnect(com.nuvio.tv.livetv.data.AddonChannels.failureMessage(failure, channel))
+            scheduleReconnect(com.nuvio.tv.livetv.data.AddonChannels.failureMessage(context, failure, channel))
         }
     }
 }
@@ -137,8 +145,16 @@ internal fun LiveTvPlaybackController.playResolved(
     reconnectAttempt: Int = 0,
     sourceLater: Boolean = false,
     retainUntrackedGrace: Boolean = false,
+    startFullscreen: Boolean = false,
 ) {
-    val requestedUrl = overrideUrl ?: channel.url.let { u -> if (channel.key in tsInstead) tsLinkFor(u) ?: u else u }
+    val originalUrl = overrideUrl ?: channel.url
+    val nextHlsFallback = if (catchupTitle == null && !sourceLater) {
+        hlsFallback?.takeIf {
+            it.matches(channel.key, originalUrl) && currentUrl == it.source.url && _state.value.error == null &&
+                _player?.playbackState?.let { state -> state == Player.STATE_READY || state == Player.STATE_BUFFERING } == true
+        } ?: LiveStreamFormats.HlsFallback(channel.key, originalUrl, useRemembered = overrideUrl == null)
+    } else null
+    val requestedUrl = nextHlsFallback?.source?.url ?: originalUrl
     // Fullscreen can claim the active preview without replacing its decoder or its upstream response.
     if (rewindAlways && timeshiftEnabled && timeshift.session?.liveTs != null && currentChannel?.key == channel.key && currentUrl == requestedUrl &&
         catchupTitle == null && !sourceLater && reconnectAttempt == 0 && _state.value.error == null &&
@@ -146,7 +162,7 @@ internal fun LiveTvPlaybackController.playResolved(
     ) return
     val sameSource = currentChannel?.key == channel.key && currentUrl == requestedUrl
     val nextMime = when {
-        overrideUrl == null && channel.key in plainTs -> MimeTypes.VIDEO_MP2T
+        nextHlsFallback?.source?.forceTs == true -> MimeTypes.VIDEO_MP2T
         sameSource -> forcedMime ?: stalkerMimeType
         else -> stalkerMimeType
     }
@@ -164,7 +180,13 @@ internal fun LiveTvPlaybackController.playResolved(
         stopShift()
     }
     val retiring = timeshift.pendingLiveRelease()?.takeIf { it.isActive } ?: directRelease
-    if (!sourceLater && retiring?.isActive == true) {
+    // A promoted pane already has its own response. Waiting for P1 to disconnect would
+    // stop this player before the same-source check below, then reopen its stream.
+    val continuing = sameSource && catchupTitle == null && reconnectAttempt == 0 &&
+        _state.value.error == null && _player?.playbackState?.let {
+            it == Player.STATE_READY || it == Player.STATE_BUFFERING
+        } == true
+    if (!sourceLater && !continuing && retiring?.isActive == true) {
         // An HTTP disconnect can block. The player stays responsive while its previous
         // provider socket closes. The next tune, Stop or release cancels this request.
         _state.value = LivePlaybackState(channelKey = channel.key, isBuffering = true, catchupTitle = catchupTitle)
@@ -176,7 +198,8 @@ internal fun LiveTvPlaybackController.playResolved(
             if (generation != stalkerGeneration || appInBackground) return@launch
             pendingProviderTune = null
             playResolved(channel, overrideUrl, catchupTitle, fallback, fallbacks, catchupStartMs,
-                catchupLeadMs, catchupPrimaryUrl, catchupExpectWallMs, previousChannelKey, reconnectAttempt, sourceLater, directHandoff)
+                catchupLeadMs, catchupPrimaryUrl, catchupExpectWallMs, previousChannelKey,
+                reconnectAttempt, sourceLater, directHandoff, startFullscreen)
         }
         return
     }
@@ -208,7 +231,7 @@ internal fun LiveTvPlaybackController.playResolved(
         LiveCaptions.reset()
         captionWatch?.cancel()
     }
-    // A channel whose HLS playlist couldn't be read earlier: its TS link instead.
+    hlsFallback = nextHlsFallback
     val url = requestedUrl
     if (previousChannelKey != channel.key || currentUrl != url) {
         forcedMime = stalkerMimeType
@@ -216,8 +239,7 @@ internal fun LiveTvPlaybackController.playResolved(
         // A new stream (catch-up, another link): ask for the saved audio language again.
         audioPrefPending = true
     }
-    // A channel whose "HLS" turned out to be plain TS: read it as TS from the start.
-    if (catchupTitle == null && channel.key in plainTs && overrideUrl == null) forcedMime = MimeTypes.VIDEO_MP2T
+    if (nextHlsFallback?.source?.forceTs == true) forcedMime = MimeTypes.VIDEO_MP2T
     fallbackUrls.clear()
     hlsCatchupFailedOn = null
     archiveStarted = false
@@ -268,7 +290,7 @@ internal fun LiveTvPlaybackController.playResolved(
     if (catchupTitle == null) markStarting(channel.key)
     if (bufferFailedKey != null && bufferFailedKey != channel.key) bufferFailedKey = null
     // Rewind anytime (full screen): play through the rolling buffer instead.
-    val buffer = shouldBuffer(channel, catchupTitle, fastTs)
+    val buffer = shouldBuffer(channel, catchupTitle, fastTs, startFullscreen)
     tuneReport.clear()
     tuneMediaId = if (fastTs) tuneReport.start(if (buffer) "shared" else "direct") else null
     if (buffer) {
@@ -362,7 +384,8 @@ fun LiveTvPlaybackController.seekArchiveTo(programStartMs: Long, offsetMs: Long)
     p.seekTo(target)
     return true
 }
-/** Plain words for playback errors, with the provider's HTTP status when there is one. */
+/** Plain words for playback errors, with the provider's HTTP status when there is one. English, for the
+ *  Start-Up Report too; the screen translates them by their words (KnownText), so change both together. */
 internal fun LiveTvPlaybackController.describe(error: PlaybackException): String {
     var cause: Throwable? = error
     while (cause != null) {
@@ -410,5 +433,3 @@ internal fun LiveTvPlaybackController.describe(error: PlaybackException): String
         else -> "This channel isn't playing right now"
     }
 }
-
-// ---------------------------------------------------------------- sleep timer

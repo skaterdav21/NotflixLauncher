@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google ви вписа, но достъпът до Диск не беше разрешен. Свържете се отново и отметнете полето за Google Drive на екрана с разрешения."</string>
+</resources>

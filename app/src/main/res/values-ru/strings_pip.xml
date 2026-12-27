@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Картинка в картинке</string>
+    <string name="pip_full_screen">Весь экран</string>
+    <string name="pip_move">Переместить окно</string>
+    <string name="pip_close">Закрыть</string>
+    <string name="pip_hold_back_hint">Удерживайте &lt;b&gt;Назад&lt;/b&gt; для управления</string>
+    <string name="pip_size_title">Размер картинки в картинке</string>
+    <string name="pip_size_sub">Размер маленького окна для nuTube и прямого эфира. Пока оно на экране, удерживайте «Назад», чтобы открыть кнопки: пауза, весь экран, переместить и закрыть.</string>
+    <string name="pip_size_small">Маленький</string>
+    <string name="pip_size_medium">Средний</string>
+    <string name="pip_size_large">Большой</string>
+</resources>

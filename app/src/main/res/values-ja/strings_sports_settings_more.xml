@@ -36,15 +36,19 @@
     <string name="sportsui_sx_check_preview_desc">そのIPTVログインに空き接続がある場合、ライブ映像の再生中に確認します。</string>
     <string name="sportsui_sx_turn_on">"オンにする"</string>
     <string name="sportsui_sx_follow_nothing">まだ何もありません。チームとリーグをフォローするとマイ・スポーツに表示されます。</string>
-    <string name="sportsui_sx_and_more">\" ほか%1$d件\"</string>
+    <string name="sportsui_sx_and_more">" ほか%1$d件"</string>
     <string name="sportsui_sx_region_sub">各試合にはこの地域（または言語）のチャンネルのみが表示され、他はワンクリックで見られます。各試合のページにもあります</string>
     <string name="sportsui_sx_groups_sub">これらのグループのチャンネルは、すべての試合のリストの先頭に表示されます（英国のスポーツチャンネルなど）。指定がない場合、あなたの地域のチャンネルが先に表示されます</string>
     <string name="sportsui_sx_none">なし</string>
     <string name="sportsui_sx_about">スコア、日程、チームのロゴと色はESPNの無料公開フィードから取得しています。一部のイベント日程はsporting-events.orgから、レスリングの日程とロゴはTheSportsDBから取得しています。ダーツ、スヌーカー、ラグビーなど、カバーされていないスポーツは自分のテレビ番組表から見つけます。</string>
-    <string name="sportsui_sx_same_as_tv">このテレビと同じ（%1$s）</string>
+    <string name="sportsui_sx_same_as_tv">このデバイスと同じ（%1$s）</string>
     <string name="sportsui_sx_forget_them">忘れる</string>
     <string name="sportsui_sx_cancel">キャンセル</string>
     <string name="sportsui_sx_from_guide">番組表から</string>
     <string name="sportsui_sx_channel_gone">プレイリストにもうないチャンネル</string>
     <string name="sportsui_sx_forget_all">すべてのチャンネル修正を忘れる</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"視聴中にスコアをポップアップ表示"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="other">"%d分前"</item>
+    </plurals>
 </resources>

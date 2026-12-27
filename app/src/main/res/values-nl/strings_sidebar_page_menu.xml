@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Verplaats hem met omhoog en omlaag en druk op OK om hem neer te zetten"</string>
+    <string name="sidebar_page_hide">"Verbergen in menu"</string>
+    <string name="sidebar_page_hide_default">"Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_discover">"Ontdekken verhuist naar Zoeken. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_calendar">"Komt vanzelf terug als er afleveringen van je series aankomen. Helemaal uitzetten via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_live_tv">"Zet ook de live-tv-rij op Home en zenders in Zoeken uit. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_sports">"Zet ook wedstrijdherinneringen en scores uit. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_on_demand">"Films en series staan nog in Zoeken. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_recordings">"Opnames blijft in Live-tv. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hide_downloads">"Downloads blijft in On Demand en Bibliotheek. Terughalen via Instellingen › Zijbalk"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s staat niet meer in het menu. Terughalen via Instellingen › Zijbalk."</string>
+</resources>

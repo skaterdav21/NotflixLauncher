@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.AnimatedVisibility
@@ -34,16 +36,16 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.AddonWebConfigMode
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -72,6 +74,7 @@ fun EssentialAddonSetupScreen(
                 text = stringResource(R.string.essential_addon_setup_title),
                 style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold, textDirection = TextDirection.Content),
                 color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading(),
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
@@ -106,7 +109,8 @@ fun EssentialAddonSetupScreen(
                             onValueChange = viewModel::onInstallUrlChange,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(NuvioTheme.spacing.xxxl),
+                                .height(NuvioTheme.spacing.xxxl)
+                                .textBoxKeys(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Uri,
@@ -138,18 +142,15 @@ fun EssentialAddonSetupScreen(
                                 }
                             }
                         )
-                        Button(
+                        NuvioRowButton(
                             onClick = {
                                 viewModel.installAddon()
                                 keyboardController?.hide()
                             },
                             enabled = !uiState.isInstalling,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.Secondary,
-                                contentColor = NuvioTheme.colors.OnSecondary,
-                                focusedContainerColor = NuvioTheme.colors.SecondaryVariant
-                            ),
-                            shape = ButtonDefaults.shape(RoundedCornerShape(50))
+                            strong = true,
+                            classicRing = false,
+                            shape = skinControlShape()
                         ) {
                             Text(
                                 text = if (uiState.isInstalling) {
@@ -194,15 +195,12 @@ fun EssentialAddonSetupScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = NuvioTheme.colors.TextSecondary
                         )
-                        Button(
+                        NuvioRowButton(
                             onClick = { viewModel.startQrMode(AddonWebConfigMode.ADDONS_ONLY) },
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundElevated,
-                                contentColor = NuvioTheme.colors.TextPrimary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
-                            ),
-                            shape = ButtonDefaults.shape(RoundedCornerShape(50))
+                            fill = NuvioTheme.colors.BackgroundElevated,
+                            ink = NuvioTheme.colors.TextPrimary,
+                            classicRing = false,
+                            shape = skinControlShape()
                         ) {
                             Icon(imageVector = Icons.Default.QrCode2, contentDescription = null)
                             Text(text = stringResource(R.string.essential_addon_show_qr))
@@ -211,15 +209,11 @@ fun EssentialAddonSetupScreen(
                 }
             }
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
-            Button(
+            NuvioRowButton(
                 onClick = onSkip,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    focusedContentColor = NuvioTheme.colors.Primary
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
+                ink = NuvioTheme.colors.TextPrimary,
+                classicRing = false,
+                shape = skinControlShape()
             ) {
                 Text(
                     text = stringResource(R.string.essential_addon_continue_for_now),

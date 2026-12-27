@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Tối ưu bản ghi</string>
     <string name="main_settings_search_title">Tìm kiếm cài đặt</string>
     <string name="main_settings_search_hint">Nhập tên cài đặt hoặc từ khóa</string>
-    <string name="main_settings_search_submit">Tìm kiếm</string>
     <string name="main_settings_search_empty">Không tìm thấy cài đặt nào.</string>
 </resources>

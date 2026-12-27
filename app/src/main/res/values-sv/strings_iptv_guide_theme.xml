@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Nedåt för att läsa mer"</string>
+    <string name="iptv_gt_read_up">"▲  Uppåt för att gå tillbaka"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Upp / ned för att läsa"</string>
+    <string name="iptv_gt_kind_show">"Program"</string>
+    <string name="iptv_gt_recording">"Spelar in"</string>
+    <string name="iptv_gt_hours_part">"%1$s timmar"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d lista"</item>
+        <item quantity="other">"%1$d listor"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d av %2$d valda"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Anslut telefonen till samma wifi som TV:n.\n2. Skanna koden med telefonens kamera.\n3. Klistra in logotypens webbadress och tryck på Skicka till TV."</string>
+    <string name="iptv_gt_updating">"Uppdaterar Live TV…"</string>
+    <string name="iptv_gt_from_time">"Från %1$s"</string>
+    <string name="iptv_gt_live_time">"Direkt %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s efter direktsändningen"</string>
+    <string name="iptv_gt_key_back">"BAKÅT"</string>
+    <string name="iptv_gt_key_switch_list">"byt lista"</string>
+    <string name="iptv_gt_key_pick_list">"välj en lista"</string>
+    <string name="iptv_gt_key_next_list">"nästa lista"</string>
+    <string name="iptv_gt_key_games">"matcher"</string>
+    <string name="iptv_gt_key_channels">"kanaler"</string>
+    <string name="iptv_gt_key_game_info">"matchinfo eller välj kanal"</string>
+    <string name="iptv_gt_key_watch">"titta"</string>
+    <string name="iptv_gt_key_close_row">"stäng raden"</string>
+    <string name="iptv_gt_now_watching">"●  Tittar nu: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s kan inte spelas just nu"</string>
+    <string name="iptv_gt_last_channel">"senaste kanalen"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" angav ingen tidszon, så repriser kan börja vid fel tid. Välj den under Tidszon för catch-up i spellistans meny i Inställningar"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kan."</string>
+</resources>

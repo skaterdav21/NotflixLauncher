@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google 已为你登录，但未允许访问云端硬盘。请重新连接，并在权限界面勾选 Google Drive 复选框。"</string>
+</resources>

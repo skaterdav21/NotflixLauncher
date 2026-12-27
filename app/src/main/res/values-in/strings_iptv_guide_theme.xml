@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Bawah untuk baca lanjut"</string>
+    <string name="iptv_gt_read_up">"▲  Atas untuk kembali"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Atas / Bawah untuk membaca"</string>
+    <string name="iptv_gt_kind_show">"Acara"</string>
+    <string name="iptv_gt_recording">"Rekaman"</string>
+    <string name="iptv_gt_hours_part">"%1$s jam"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="other">"%1$d daftar"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d dari %2$d dipilih"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Hubungkan ponsel ke Wi-Fi yang sama dengan TV ini.\n2. Pindai kode dengan kamera ponsel.\n3. Tempel alamat web logo lalu ketuk Kirim ke TV."</string>
+    <string name="iptv_gt_updating">"Memperbarui Live TV…"</string>
+    <string name="iptv_gt_from_time">"Dari %1$s"</string>
+    <string name="iptv_gt_live_time">"Langsung %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s di belakang siaran langsung"</string>
+    <string name="iptv_gt_key_back">"KEMBALI"</string>
+    <string name="iptv_gt_key_switch_list">"ganti daftar"</string>
+    <string name="iptv_gt_key_pick_list">"pilih daftar"</string>
+    <string name="iptv_gt_key_next_list">"daftar berikutnya"</string>
+    <string name="iptv_gt_key_games">"pertandingan"</string>
+    <string name="iptv_gt_key_channels">"saluran"</string>
+    <string name="iptv_gt_key_game_info">"info pertandingan atau pilih saluran"</string>
+    <string name="iptv_gt_key_watch">"tonton"</string>
+    <string name="iptv_gt_key_close_row">"tutup baris"</string>
+    <string name="iptv_gt_now_watching">"●  Sedang ditonton: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s tidak dapat diputar sekarang"</string>
+    <string name="iptv_gt_last_channel">"saluran terakhir"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" tidak menyebut zona waktunya, jadi siaran ulang bisa mulai pada waktu yang salah. Pilih di Zona waktu siaran ulang pada menu playlist di Pengaturan"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kanal"</string>
+</resources>

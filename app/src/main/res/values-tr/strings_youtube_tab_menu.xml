@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Gizle"</string>
+    <string name="nutube_tab_hide_description">"Ayarlar › nuTube › Görünür Sekmeler\'den geri getir"</string>
+    <string name="nutube_tab_move_hint">"Taşımak için sol ve sağ kullan, bırakmak için OK\'e bas"</string>
+</resources>

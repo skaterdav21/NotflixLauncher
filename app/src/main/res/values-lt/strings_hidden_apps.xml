@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Nėra"</string>
+    <string name="hidden_apps_title">"Paslėptos programos"</string>
+    <string name="hidden_apps_desc">"Programos, kurias paslėpėte iš Pagrindinio eilutės, Programų puslapio ar sparčiųjų nustatymų. Pasirinkite, kurią vėl rodyti."</string>
+    <string name="hidden_apps_dialog_sub">"Kur paslėpta kiekviena programa"</string>
+    <string name="hidden_apps_place_home">"Pagrindinio eilutė"</string>
+    <string name="hidden_apps_place_page">"Programų puslapis"</string>
+    <string name="hidden_apps_place_gear">"Spartieji nustatymai"</string>
+    <string name="hidden_apps_show_everywhere">"Rodyti visur"</string>
+    <string name="hidden_apps_show_home">"Rodyti Pagrindinio eilutėje"</string>
+    <string name="hidden_apps_show_page">"Rodyti Programų puslapyje"</string>
+    <string name="hidden_apps_show_gear">"Rodyti sparčiuosiuose nustatymuose"</string>
+    <string name="app_action_hide_from_gear">"Slėpti iš sparčiųjų nustatymų"</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">আধুনিক হোমে লাইভ টিভি</string>
+    <string name="home_live_keep">হোমে লাইভ টিভি চালু রাখুন</string>
+    <string name="home_live_keep_hint">সিনেমা ও সিরিজ দেখার সময় গাইড প্রিভিউ ডানদিকে থাকে।</string>
+    <string name="home_live_rows">হোমে চ্যানেল প্রিভিউ</string>
+    <string name="home_live_rows_hint">প্রিভিউ দেখতে চ্যানেলে OK চাপুন। পুরো স্ক্রিনের জন্য আবার OK। ব্যাক চাপলে গাইডে ফেরে।</string>
+    <string name="home_live_mute">হোম প্রিভিউ মিউট করুন</string>
+    <string name="home_live_mute_hint">লাইভ টিভিতে ফিরলে শব্দ ফিরে আসে।</string>
+    <string name="home_live_timeout">হোম প্রিভিউয়ের সময়সীমা</string>
+    <string name="home_live_timeout_hint">হোমে এই সময়ের পর লাইভ স্ট্রিম থামান।</string>
+    <string name="home_live_never">কখনো না</string>
+    <string name="home_live_error">চ্যানেলটি পাওয়া যাচ্ছে না। আবার চ্যানেলটি নির্বাচন করুন।</string>
+</resources>

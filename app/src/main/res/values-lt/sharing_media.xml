@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Garsas ir atkūrimas</string>
+    <string name="sharing_music_audio_quality">Garso kokybė</string>
+    <string name="sharing_music_autoplay">Automatinis atkūrimas</string>
+    <string name="sharing_music_skip_silence">Praleisti tylą</string>
+    <string name="sharing_music_playback_speed">Atkūrimo greitis</string>
+    <string name="sharing_music_fade_seconds">Perėjimas tarp kūrinių</string>
+    <string name="sharing_music_equalizer_preset">Ekvalaizeris</string>
+    <string name="sharing_music_prefer_addon_sources">Pirmenybė priedų šaltiniams</string>
+    <string name="sharing_media_downloads">Atsisiuntimai</string>
+    <string name="sharing_music_download_quality">Atsisiuntimo kokybė</string>
+    <string name="sharing_music_wifi_only_downloads">Tik per „Wi-Fi“</string>
+    <string name="sharing_media_video_playback">Vaizdo atkūrimas</string>
+    <string name="sharing_media_feed_and_layout">Srautas ir išdėstymas</string>
+    <string name="sharing_media_tabs">Skirtukai</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Tiesioginis pokalbis</string>
+</resources>

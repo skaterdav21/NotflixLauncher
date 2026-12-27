@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">لقد مرّ ذلك الوقت. اختر يومًا أو وقتًا لاحقًا.</string>
     <string name="iptv_mr_bad_time">تعذّرت قراءة \"%1$s\" كوقت. جرّب 8:30 PM أو 20:30.</string>
     <string name="iptv_mr_set">تعيين</string>
+    <string name="iptv_mr_repeat_note">"يُسجَّل كل أسبوع في هذه الأيام حتى توقفه من التسجيلات."</string>
 </resources>

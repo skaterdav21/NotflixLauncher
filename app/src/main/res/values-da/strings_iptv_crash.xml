@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher stoppede</string>
     <string name="iptv_crash_restart">Genstart app</string>
     <string name="iptv_crash_close">Luk</string>
+    <string name="iptv_crash_how_to_send">"Sådan sender du rapporten: Sæt din telefon på samme Wi-Fi som dette tv, scan koden med telefonens kamera, tryk på Kopiér kort rapport, og indsæt den i din besked. Intet Wi-Fi? Tag et billede af skærmen i stedet. Brug op/ned til at rulle."</string>
 </resources>

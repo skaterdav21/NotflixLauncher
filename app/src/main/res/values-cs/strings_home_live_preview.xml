@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Živá TV na moderní domovské obrazovce</string>
+    <string name="home_live_keep">Nechat živou TV hrát na domovské obrazovce</string>
+    <string name="home_live_keep_hint">Náhled z průvodce zůstane vpravo, zatímco procházíte filmy a seriály.</string>
+    <string name="home_live_rows">Náhled kanálů na domovské obrazovce</string>
+    <string name="home_live_rows_hint">Stiskem OK na kanálu zobrazíte náhled. Dalším OK celou obrazovku. Zpět vrací do průvodce.</string>
+    <string name="home_live_mute">Ztlumit náhled na domovské obrazovce</string>
+    <string name="home_live_mute_hint">Zvuk se obnoví po návratu k živé TV.</string>
+    <string name="home_live_timeout">Časový limit náhledu</string>
+    <string name="home_live_timeout_hint">Zastavit živý stream po této době na domovské obrazovce.</string>
+    <string name="home_live_never">Nikdy</string>
+    <string name="home_live_error">Kanál není dostupný. Vyberte ho znovu.</string>
+</resources>

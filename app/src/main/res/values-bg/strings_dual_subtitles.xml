@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Изключено"</string>
+    <string name="dual_sub_size">"Размер"</string>
+    <string name="dual_sub_color">"Цвят"</string>
+    <string name="dual_sub_color_white">"Бяло"</string>
+    <string name="dual_sub_title">"Втори субтитри"</string>
+    <string name="dual_sub_slot_1">"Субтитри 1"</string>
+    <string name="dual_sub_slot_2">"Субтитри 2"</string>
+    <string name="dual_sub_same_as_main">"Като основните"</string>
+    <string name="dual_sub_color_soft_yellow">"Меко жълто"</string>
+    <string name="dual_sub_color_grey">"Сиво"</string>
+    <string name="dual_sub_above_main">"Над основните"</string>
+    <string name="dual_sub_top">"Горе на екрана"</string>
+    <string name="dual_sub_auto">"Автоматично показване"</string>
+    <string name="dual_sub_auto_desc">"Включва втори субтитри на този език, когато видеото ги има"</string>
+    <string name="dual_sub_settings_desc">"Показват се заедно с основните субтитри в собствен стил. Изберете ги от менюто за субтитри на плейъра, в раздела „Субтитри 2“. Само за ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Жълт"</string>
+    <string name="dual_sub_color_cyan">"Циан"</string>
+    <string name="dual_sub_color_green">"Зелен"</string>
+    <string name="dual_sub_position">"Позиция"</string>
+</resources>

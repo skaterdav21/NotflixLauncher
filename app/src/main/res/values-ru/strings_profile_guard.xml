@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Вкл"</string>
+    <string name="profile_guard_off">"Выкл"</string>
+    <string name="profile_guard_add_title">"Заблокировать добавление профиля"</string>
+    <string name="profile_guard_add_description">"Для новых профилей нужен PIN: %1$s"</string>
+    <string name="profile_guard_settings_title">"Заблокировать Настройки"</string>
+    <string name="profile_guard_settings_description">"Для Настроек этого профиля нужен PIN: %1$s"</string>
+    <string name="profile_guard_needs_pin">"Нужен PIN"</string>
+    <string name="profile_guard_add_locked">"Добавление профиля заблокировано. Нужен PIN: %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Теперь профиль может добавить любой."</string>
+    <string name="profile_guard_settings_locked">"Настройки профиля %1$s заблокированы. Нужен PIN: %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s снова может открывать Настройки."</string>
+    <string name="profile_guard_pin_heading">"Введите PIN профиля %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Чтобы добавить профиль, нужен PIN главного профиля."</string>
+    <string name="profile_guard_pin_settings_support">"Настройки этого профиля заблокированы. Введите PIN главного профиля, чтобы открыть их."</string>
+    <string name="profile_guard_pin_change_support">"Введите PIN главного профиля, чтобы снять блокировку."</string>
+</resources>

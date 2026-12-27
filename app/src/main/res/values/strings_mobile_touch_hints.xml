@@ -20,7 +20,13 @@
     <string name="iptv_calendar_forget_touch">Tap: forget it (the Calendar picks the channel itself again)</string>
     <string name="iptv_gx_empty_search_touch">Tap Groups above the channels, then Search.</string>
     <string name="iptv_settings_support_report_subtitle_touch">Since the app started.</string>
-    <string name="onetube_hold_like_touch">Press and hold a comment to like it.</string>
+    <string name="nutube_hold_like_touch">Press and hold a comment to like it.</string>
     <string name="home_rows_option_hold_page_touch">Press and hold for the game page</string>
     <string name="home_rows_option_hold_play_touch">Press and hold to play the game straight away</string>
+    <string name="nutube_tab_order_hint_touch">Tap a tab to pick it up, then tap the place it goes.</string>
+    <string name="mobile_more">More</string>
+    <string name="mobile_switch_profile">Switch Profile</string>
+    <string name="mobile_move_hint_touch">Tap the place it should go.</string>
+    <string name="mobile_order_hint_touch">Tap one to pick it up, then tap the place it should go.</string>
+    <string name="pip_size_sub_touch">How big the small window is, for nuTube and Live TV. Tap it for its buttons: pause, full screen, move and close.</string>
 </resources>

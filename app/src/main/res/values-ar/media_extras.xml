@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">الموسيقى</string>
+    <string name="media_music_hint">تصفّح الأغاني والألبومات وقوائم التشغيل، أو شغّل الموسيقى من USB ومن خوادمك الخاصة.</string>
+    <string name="media_keep_video_playing">متابعة الفيديو عند الرجوع</string>
+    <string name="media_keep_video_playing_hint">عند الخروج من فيديو YouTube يستمر الصوت أثناء التصفح. عند الإيقاف يتوقف الفيديو ما لم تستخدم زر التشغيل في الخلفية في المشغّل.</string>
+    <string name="media_one_credit">تم اقتباس NuTube والموسيقى من ميزات الفيديو والموسيقى الأصلية للتلفزيون من zoga2o3-ops وsamde ومساهمي Nuvio One. الكود الأصلي مرخّص بموجب GPLv3. علامة YouTube مملوكة لشركة Google LLC. هذا التطبيق مستقل وغير معتمد من Google.</string>
+    <string name="media_bitchord_credit">مكتبة الموسيقى وكلمات الأغاني ومطابقة المقاطع وتصميم التشغيل من BitChord لـ Kushagra Singh والمساهمين، مقتبسة عبر Nuvio One (GPLv3). تشمل مصادر الكلمات LRCLIB وBetter Lyrics وBini Lyrics وYouTube Music.</string>
+    <string name="media_smarttube_credit">محرك الوسائط المشترك مأخوذ من SmartTube لـ Yurii Liskov والمساهمين، عبر Nuvio One. يستخدم MediaServiceCore وSharedModules ترخيص MIT. يتضمن المحرك Apache Commons IO وEclipseSource J2V8 ومحرك JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">بيانات المقاطع من SponsorBlock لـ Ajay Ramachandran ومساهمي المجتمع (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">العناوين والصور المصغرة البديلة من DeArrow لـ Ajay Ramachandran ومساهمي المجتمع (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">تستخدم الموسيقى خط Schibsted Grotesk من Schibsted-Grotesk Project Authors بموجب ترخيص SIL Open Font License 1.1.</string>
+</resources>

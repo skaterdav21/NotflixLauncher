@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ promenite vreme</string>
     <string name="iptv_gp_more_captions">Više titlova</string>
     <string name="iptv_gp_until_i_stop">Dok ga ne zaustavim</string>
-    <string name="iptv_gp_my_groups">\"Moje grupe\"</string>
+    <string name="iptv_gp_my_groups">"Moje grupe"</string>
     <string name="iptv_gp_first_list">Prva lista</string>
     <string name="iptv_gp_last_used">Poslednja korišćena</string>
     <string name="iptv_gp_playlist_group">%1$s · grupa plejliste</string>
     <string name="iptv_gp_your_group">Vaša grupa</string>
     <string name="iptv_gp_group_not_found">Grupa nije pronađena</string>
     <string name="iptv_gp_not_in_playlists">Trenutno nije u vašim plejlistama</string>
+    <string name="iptv_gp_nutube_connected">"Tvoj nuTube nalog je povezan"</string>
+    <string name="iptv_gp_nutube_get_code">"Preuzmi kod za unos na youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Na telefonu ili računaru otvorite %1$s i unesite:"</string>
 </resources>

@@ -8,17 +8,11 @@
     <string name="iptv_recui_min_before">+%1$d min antes</string>
     <string name="iptv_recui_no_extra">Sin extra después</string>
     <string name="iptv_recui_min_after">+%1$d min después</string>
-    <string name="iptv_recui_tab_recorded">Grabado</string>
-    <string name="iptv_recui_tab_scheduled">Programado</string>
     <string name="iptv_recui_empty_recorded">Aún no hay nada grabado. Lo que grabes aparecerá aquí.</string>
     <string name="iptv_recui_empty_scheduled">Nada programado. En la guía, mantén OK en un programa y elige Grabar.</string>
     <string name="iptv_recui_empty_series">Ninguna serie programada para grabar. En la guía, mantén OK en un programa y elige Grabar serie.</string>
-    <string name="iptv_recui_new_episodes">Episodios nuevos</string>
-    <string name="iptv_recui_all_episodes">Todos los episodios</string>
-    <string name="iptv_recui_keep_last">Conservar los últimos %1$d</string>
-    <string name="iptv_recui_keep_all">Conservar todo</string>
     <string name="iptv_recui_stopping">Deteniendo</string>
-    <string name="iptv_recui_of_count">\" (%1$d de %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d de %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s de %2$s</string>
     <string name="iptv_recui_stops_when_done">Se detiene cuando termine esta grabación</string>
     <string name="iptv_recui_stopping_dots">Deteniendo…</string>
@@ -54,7 +48,7 @@
     <string name="iptv_recui_information">Información</string>
     <string name="iptv_recui_delete">Eliminar</string>
     <string name="iptv_recui_fix_match_scope">Se usa para cada grabación de esta serie, ahora y más adelante</string>
-    <string name="iptv_recui_move_busy_network">\" Hacia o desde la carpeta de red, se detiene cuando termine la grabación que se está moviendo.\"</string>
+    <string name="iptv_recui_move_busy_network">" Hacia o desde la carpeta de red, se detiene cuando termine la grabación que se está moviendo."</string>
     <string name="iptv_recui_stop_moving">Detener movimiento</string>
     <string name="iptv_recui_keep_going">Seguir</string>
     <string name="iptv_recui_move_one">Mover \"%1$s\"</string>
@@ -68,11 +62,6 @@
     <string name="iptv_recui_delete_title">"¿Eliminar \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Sigue grabando. Esto lo detiene y elimina lo grabado.</string>
     <string name="iptv_recui_cant_undo">Esto no se puede deshacer.</string>
-    <string name="iptv_recui_starting">Empezando…</string>
-    <string name="iptv_recui_recorded_length">%1$s grabado</string>
-    <string name="iptv_recui_watch">Ver</string>
-    <string name="iptv_recui_stop">Detener</string>
-    <string name="iptv_recui_gear_a11y">Ajustes de grabación</string>
     <string name="iptv_recui_today_date">Hoy · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Mañana · %1$s</string>
     <string name="iptv_recui_couldnt_record">No se pudo grabar</string>
@@ -97,8 +86,6 @@
     <string name="iptv_recui_drive_unplugged">Una unidad que no está conectada</string>
     <string name="iptv_recui_today">Hoy</string>
     <string name="iptv_recui_tomorrow">Mañana</string>
-    <string name="iptv_recui_all_watched">Todo visto</string>
-    <string name="iptv_recui_watched_of">%1$d de %2$d vistos</string>
     <string name="iptv_recui_watched_count">%1$d vistos</string>
     <string name="iptv_recui_new_count">%1$d nuevos</string>
     <string name="iptv_recui_resume_ep">Reanudar %1$s</string>
@@ -106,4 +93,19 @@
     <string name="iptv_recui_mark_all_watched">Marcar todo como visto</string>
     <string name="iptv_recui_move_all">Mover todo a…</string>
     <string name="iptv_recui_delete_all_episodes">Eliminar todos los episodios</string>
+    <string name="iptv_recui_info_aired">"Emitido"</string>
+    <string name="iptv_recui_yesterday">"Ayer"</string>
+    <string name="iptv_recui_keep_last_value">"Últimos %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Las grabaciones ya movidas se quedan en su nuevo lugar; el resto sigue donde está."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" aún no ha grabado nada: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" aún no ha grabado nada. Espera unos segundos."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_tab_series">"Series"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_duration_h">"%1$d h %2$d min"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d episodio"</item>
+        <item quantity="many">"%d episodios"</item>
+        <item quantity="other">"%d episodios"</item>
+    </plurals>
 </resources>

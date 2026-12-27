@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.util.datePattern
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -194,6 +195,27 @@ internal fun SportsFeeds.Companion.parseEvent(league: League, ev: JSONObject): S
         GameState.OFF -> type?.str("description") ?: sportsText(R.string.sportsui_postponed)
         GameState.PRE -> null
     }
+    // What [status] means, so it can be shown in the language on screen. A clock ("72'")
+    // and anything else the feed words its own way ("Final/OT", "Abandoned event") keep no
+    // code and show as stored.
+    val statusCode = when (state) {
+        GameState.LIVE -> if (short?.trim().equals("Live", ignoreCase = true)) "live" else null
+        GameState.POST -> when {
+            short == null -> "final"
+            short.trim().equals("Final", ignoreCase = true) -> "final"
+            short.trim().equals("FT", ignoreCase = true) -> "ft"
+            else -> null
+        }
+        GameState.OFF -> {
+            val description = type?.str("description")
+            when {
+                description == null -> "postponed"
+                description.trim().equals("Postponed", ignoreCase = true) -> "postponed"
+                else -> null
+            }
+        }
+        GameState.PRE -> null
+    }
     val period = st?.optInt("period", 0) ?: 0
     val clock = st?.optDouble("clock", Double.NaN) ?: Double.NaN
     val progress = if (state == GameState.LIVE) progressOf(league, period, clock, st?.str("displayClock")) else null
@@ -221,7 +243,8 @@ internal fun SportsFeeds.Companion.parseEvent(league: League, ev: JSONObject): S
     ranked.withIndex().sortedWith(compareBy({ it.value.second }, { if (isApp(it.value.first)) 1 else 0 }, { it.index }))
         .forEach { broadcasts += it.value.first }
     val venue = comp?.optJSONObject("venue")?.str("fullName") ?: ev.optJSONObject("circuit")?.str("fullName")
-    val week = ev.optJSONObject("week")?.optInt("number", 0)?.takeIf { it > 0 }?.let { "Week $it" }
+    val weekNum = ev.optJSONObject("week")?.optInt("number", 0)?.takeIf { it > 0 }
+    val week = weekNum?.let { "Week $it" }
     val headline = comp?.optJSONArray("notes")?.optJSONObject(0)?.str("headline")
 
     // A race weekend (practice, qualifying, the race): go by its sessions, each with its own
@@ -250,11 +273,13 @@ internal fun SportsFeeds.Companion.parseEvent(league: League, ev: JSONObject): S
             title = ev.str("name") ?: ev.str("shortName") ?: league.name,
             subtitle = listOfNotNull(headline, venue).joinToString(" · ").ifBlank { null },
             status = status,
+            statusCode = statusCode,
             away = null, home = null,
             broadcasts = broadcasts.toList(),
             espnId = espnId,
             endMs = end,
-            note = if (multiDay && end != null) "Until " + SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date(end)) else null,
+            note = if (multiDay && end != null) "Until " + SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(java.util.Date(end)) else null,
+            noteCode = if (multiDay && end != null) "until" else null,
             standings = runCatching {
                 when {
                     // Tennis matches, a fight card's bouts: two at a time.
@@ -324,6 +349,8 @@ internal fun SportsFeeds.Companion.parseEvent(league: League, ev: JSONObject): S
         title = title,
         subtitle = listOfNotNull(headline, week, venue).joinToString(" · ").ifBlank { null },
         status = status,
+        statusCode = statusCode,
+        week = weekNum,
         away = if (offense == a.team.id) a.copy(onOffense = true) else a,
         home = if (offense == h.team.id) h.copy(onOffense = true) else h,
         broadcasts = broadcasts.toList(),

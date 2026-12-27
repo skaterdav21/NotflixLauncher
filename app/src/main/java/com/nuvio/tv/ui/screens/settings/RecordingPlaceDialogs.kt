@@ -254,11 +254,4 @@ internal fun NetworkPlaceDialog(
 }
 
 @Composable
-private fun PlaceHeading(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+private fun PlaceHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg))

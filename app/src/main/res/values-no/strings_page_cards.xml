@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Hver side kan ha sine egne kort. Velg en side, og deretter størrelse og hjørner."</string>
+    <string name="page_cards_page">"Side"</string>
+    <string name="page_cards_same">"Som Hjem"</string>
+</resources>

@@ -31,7 +31,8 @@ internal const val MODERN_HERO_TEXT_WIDTH_FRACTION = 0.42f
 internal const val MODERN_HERO_MEDIA_WIDTH_FRACTION = 0.72f
 internal const val MODERN_TRAILER_OVERSCAN_ZOOM = 1.35f
 internal const val MODERN_HERO_FOCUS_DEBOUNCE_MS = 450L
-internal val MODERN_ROW_HEADER_FOCUS_INSET = 40.dp
+/** Between a Modern Home row's title and its cards, on every row. */
+internal val MODERN_ROW_TITLE_GAP = 10.dp
 internal const val MODERN_CONTINUE_WATCHING_ROW_KEY = "continue_watching"
 /** Videos started on the YouTube page, in their own row. */
 internal const val MODERN_YOUTUBE_ROW_KEY = "youtube_continue_watching"
@@ -70,7 +71,11 @@ data class HeroPreview(
      *  even after navigation away and back. */
     val frozenBackdropUrl: String? = null,
     /** Same idea for the logo URL. */
-    val frozenLogoUrl: String? = null
+    val frozenLogoUrl: String? = null,
+    /** Why Discover picked the title. */
+    val discoverReason: String? = null,
+    /** Several shows' logos in a row, for a hero that stands for more than one title (a Mix). */
+    val logos: StableList<String> = emptyList<String>().asStable()
 )
 
 @Immutable
@@ -101,7 +106,8 @@ sealed class ModernPayload {
         val titleLogoUrl: String?,
         val coverEmoji: String? = null,
         val textCardTint: Long? = null,
-        val textCardLocked: Boolean = false
+        val textCardLocked: Boolean = false,
+        val discoverMix: com.nuvio.tv.domain.model.DiscoverMixTile? = null
     ) : ModernPayload()
 }
 
@@ -176,8 +182,30 @@ internal data class ModernHeroSceneState(
     val trailerAudioUrl: String?,
     val trailerPlaybackKey: String?,
     val trailerMuted: Boolean,
-    val fullScreenBackdrop: Boolean
+    val fullScreenBackdrop: Boolean,
+    val previewFinal: Boolean = false
 )
+
+private fun ModernHeroSceneState.hasPreview(): Boolean =
+    previewFinal || preview?.title?.isNotBlank() == true
+
+internal fun nextStableHeroSceneState(
+    currentLive: ModernHeroSceneState,
+    stable: ModernHeroSceneState?,
+    isScrolling: Boolean,
+    isRapidNav: Boolean
+): ModernHeroSceneState? {
+    val stableHasPreview = stable?.hasPreview() == true
+    val liveHasPreview = currentLive.hasPreview()
+    if (isRapidNav || currentLive.enrichmentActive) return stable
+    if (isScrolling && (stableHasPreview || !liveHasPreview)) return stable
+    val incomingPreview = currentLive.preview
+    if (incomingPreview != null && !liveHasPreview) return stable
+    val hasNewPreview = liveHasPreview && stable?.preview != incomingPreview
+    val hasNewBackdrop = currentLive.heroBackdrop != null &&
+        stable?.heroBackdrop != currentLive.heroBackdrop
+    return if (hasNewPreview || hasNewBackdrop) currentLive else stable
+}
 
 internal fun resolveHeroSceneState(
     currentLive: ModernHeroSceneState,
@@ -185,7 +213,7 @@ internal fun resolveHeroSceneState(
     isScrolling: Boolean,
     isRapidNav: Boolean
 ): ModernHeroSceneState {
-    val stableHasPreview = stable?.preview?.title?.isNotBlank() == true
+    val stableHasPreview = stable?.hasPreview() == true
     val frozenStable = when {
         // During vertical scroll: freeze stable to avoid flashing
         // transient addon data before enrichment completes
@@ -286,10 +314,9 @@ internal fun ModernCarouselItem.catalogCardMetrics(
             height = landscapeCardHeight
         )
 
-        PosterShape.SQUARE -> ModernCatalogCardMetrics(
-            width = portraitCardHeight,
-            height = portraitCardHeight
-        )
+        // Fork: songs and stations are the size of the Apps row's tiles.
+        PosterShape.SQUARE -> (if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(metaPreview?.id.orEmpty())) portraitCardWidth else portraitCardHeight)
+            .let { ModernCatalogCardMetrics(width = it, height = it) }
 
         PosterShape.POSTER -> ModernCatalogCardMetrics(
             width = portraitCardWidth,
@@ -364,7 +391,8 @@ internal fun buildContinueWatchingItem(
                 resumeLabel = context.getString(R.string.cw_resume),
                 percentWatchedLabel = context.getString(R.string.cw_percent_watched),
                 hoursMinLeftLabel = context.getString(R.string.cw_hours_min_left),
-                minLeftLabel = context.getString(R.string.cw_min_left)
+                minLeftLabel = context.getString(R.string.cw_min_left),
+                outNowLabel = context.getString(R.string.iptv_calendar_home_out_now)
             )
         }
         is ContinueWatchingItem.NextUp -> {
@@ -549,7 +577,7 @@ internal fun buildCatalogItem(
         title = item.name,
         logo = item.logo,
         description = item.description,
-        contentTypeText = when (item.apiType.lowercase()) {
+        contentTypeText = if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(item.id)) null else when (item.apiType.lowercase()) {
             "movie" -> strTypeMovie.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
             "series" -> strTypeSeries.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
             else -> item.apiType.replaceFirstChar { ch -> ch.uppercase() }
@@ -574,7 +602,8 @@ internal fun buildCatalogItem(
         mdbListRatings = item.mdbListRatings,
         mdbListRatingOrder = item.mdbListRatingOrder,
         frozenBackdropUrl = frozenBackdrop,
-        frozenLogoUrl = frozenLogo
+        frozenLogoUrl = frozenLogo,
+        discoverReason = item.discoverReason
     )
 
     return ModernCarouselItem(
@@ -616,6 +645,7 @@ internal fun buildCollectionFolderItem(
     // Don't use it as a static poster — it would still animate via Coil's GIF decoder.
     val imageUrl = firstNonBlank(folder.coverImageUrl, collection.backdropImageUrl)
     val heroBackdrop = firstNonBlank(folder.heroBackdropUrl, folder.coverImageUrl, collection.backdropImageUrl)
+    val mix = folder.discoverMix
 
     return ModernCarouselItem(
         key = "collection_${collection.id}_${folder.id}_$occurrence",
@@ -625,15 +655,17 @@ internal fun buildCollectionFolderItem(
         heroPreview = HeroPreview(
             title = if (folder.hideTitle) "" else title,
             logo = folder.titleLogoUrl,
-            description = folder.heroDescription,
-            contentTypeText = folder.heroTypeText,
+            description = mix?.about?.takeIf(String::isNotBlank) ?: folder.heroDescription,
+            contentTypeText = mix?.kind ?: folder.heroTypeText,
             yearText = folder.heroYearText,
+            runtimeText = mix?.shows,
             imdbText = null,
             countryText = folder.heroPlaceText,
-            genres = emptyList<String>().asStable(),
+            genres = listOfNotNull(mix?.genre).asStable(),
             poster = imageUrl,
             backdrop = heroBackdrop,
-            imageUrl = imageUrl
+            imageUrl = imageUrl,
+            logos = mix?.logos.orEmpty().asStable()
         ),
         payload = ModernPayload.CollectionFolder(
             focusKey = "collection_${collection.id}::${folder.id}",
@@ -649,7 +681,8 @@ internal fun buildCollectionFolderItem(
             titleLogoUrl = folder.titleLogoUrl,
             coverEmoji = folder.coverEmoji,
             textCardTint = folder.textCardTint,
-            textCardLocked = folder.textCardLocked
+            textCardLocked = folder.textCardLocked,
+            discoverMix = mix
         )
     )
 }
@@ -671,7 +704,7 @@ internal fun catalogRowTitle(
     strTypeSeries: String = ""
 ): String {
     val catalogName = row.catalogName.replaceFirstChar { it.uppercase() }
-    if (!showCatalogTypeSuffix) return catalogName
+    if (!showCatalogTypeSuffix || com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(row.addonId)) return catalogName // Fork: no " - Movie" on nuTube, Music…
     val typeLabel = when (row.apiType.lowercase()) {
         "movie" -> strTypeMovie.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }
         "series" -> strTypeSeries.ifBlank { row.apiType.replaceFirstChar { it.uppercase() } }

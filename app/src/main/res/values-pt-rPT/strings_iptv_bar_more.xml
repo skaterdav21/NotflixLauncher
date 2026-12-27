@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">O separador por baixo da barra (▼ abre-o)</string>
     <string name="iptv_bar_bell">Sino</string>
     <string name="iptv_bar_bell_hint">Seguir o programa ou pôr o filme no seu Calendário</string>
-    <string name="iptv_bar_tag_live">● EM DIRETO</string>
     <string name="iptv_bar_tag_catchup">REPOSIÇÃO</string>
-    <string name="iptv_bar_tag_paused">DIRETO EM PAUSA</string>
-    <string name="iptv_bar_up_next_heading">A SEGUIR</string>
     <string name="iptv_bar_mv_back_all">Voltar: todos os painéis</string>
     <string name="iptv_bar_mv_hold_full">Manter OK: ecrã inteiro</string>
     <string name="iptv_bar_mv_pick_game_again">OK: escolher outro jogo</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Reposição</string>
     <string name="iptv_bar_mv_exit">Sair</string>
     <string name="iptv_bar_tied">empatados</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

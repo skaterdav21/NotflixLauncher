@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Postavke</string>
+    <string name="music_settings_applied">Primijenjeno na muzički player.</string>
+    <string name="music_latest_release">"Najnovije izdanje"</string>
+    <string name="music_about_artist">"O izvođaču"</string>
+    <string name="music_more_from">"Još od: %1$s"</string>
+</resources>

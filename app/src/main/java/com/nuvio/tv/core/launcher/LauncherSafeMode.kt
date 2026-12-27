@@ -72,6 +72,8 @@ object LauncherSafeMode {
 
 /** Plain views only (no Compose, Hilt or app data), so it opens even when the app's start-up is what fails. */
 class LauncherSafeModeActivity : Activity() {
+    override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pad = (resources.displayMetrics.density * 32).toInt()

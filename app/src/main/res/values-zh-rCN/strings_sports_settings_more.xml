@@ -36,15 +36,19 @@
     <string name="sportsui_sx_check_preview_desc">如果该 IPTV 账号还有空余连接，在播放直播视频时检查。</string>
     <string name="sportsui_sx_turn_on">"开启"</string>
     <string name="sportsui_sx_follow_nothing">还没有内容。关注球队和联赛后，它们会显示在“我的体育”中。</string>
-    <string name="sportsui_sx_and_more">\" 还有 %1$d 个\"</string>
+    <string name="sportsui_sx_and_more">" 还有 %1$d 个"</string>
     <string name="sportsui_sx_region_sub">每场比赛只列出该地区（或该语言）的频道，其他频道一键可达。比赛页面上也有</string>
     <string name="sportsui_sx_groups_sub">这些分组中的频道会排在每场比赛列表的最前面（比如你的英国体育频道）。如果没有选择，则你所在地区的频道排在前面</string>
     <string name="sportsui_sx_none">无</string>
     <string name="sportsui_sx_about">比分、赛程、球队标志和颜色来自 ESPN 的免费公开内容。部分赛事日期来自 sporting-events.org，摔跤赛程和标志来自 TheSportsDB。飞镖、斯诺克、橄榄球以及他们未覆盖的其他运动，可在你自己的电视节目单中找到。</string>
-    <string name="sportsui_sx_same_as_tv">与本电视相同（%1$s）</string>
+    <string name="sportsui_sx_same_as_tv">与此设备相同（%1$s）</string>
     <string name="sportsui_sx_forget_them">忘记它们</string>
     <string name="sportsui_sx_cancel">取消</string>
     <string name="sportsui_sx_from_guide">来自你的节目单</string>
     <string name="sportsui_sx_channel_gone">该频道已不在你的播放列表中</string>
     <string name="sportsui_sx_forget_all">忘记所有频道修复</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"观看时弹出比分"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="other">"提前 %d 分钟"</item>
+    </plurals>
 </resources>

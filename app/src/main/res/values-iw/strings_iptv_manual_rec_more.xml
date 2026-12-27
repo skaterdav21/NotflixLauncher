@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">הזמן הזה כבר עבר. בחרו יום או שעה מאוחרים יותר.</string>
     <string name="iptv_mr_bad_time">לא ניתן היה לקרוא את \"%1$s\" כשעה. נסו 8:30 PM או 20:30.</string>
     <string name="iptv_mr_set">נקבע</string>
+    <string name="iptv_mr_repeat_note">"מקליט כל שבוע בימים האלה עד שתפסיקו בהקלטות."</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Toque: informações do jogo  ·  Toque e segure: ver"</string>
+    <string name="sportsui_hint_touch_window">"Toque: informações do jogo  ·  Toque e segure: ver no player"</string>
+    <string name="sportsui_hold_game_touch">"Toque e segure um jogo, ou abra-o e escolha um canal"</string>
+</resources>

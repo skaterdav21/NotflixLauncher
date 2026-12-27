@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_placed_row_type">"बिल्ट-इन"</string>
+    <string name="home_placed_row_note">"होम में बिल्ट-इन। जब तक आप न हटाएँ, सबसे ऊपर रहता है।"</string>
+</resources>

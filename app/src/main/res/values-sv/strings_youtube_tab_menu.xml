@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Dölj"</string>
+    <string name="nutube_tab_hide_description">"Ta tillbaka den i Inställningar › nuTube › Synliga flikar"</string>
+    <string name="nutube_tab_move_hint">"Flytta med vänster och höger och tryck OK för att släppa"</string>
+</resources>

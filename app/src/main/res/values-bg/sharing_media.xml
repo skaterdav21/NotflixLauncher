@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Звук и възпроизвеждане</string>
+    <string name="sharing_music_audio_quality">Качество на звука</string>
+    <string name="sharing_music_autoplay">Автоматично пускане</string>
+    <string name="sharing_music_skip_silence">Пропускане на тишината</string>
+    <string name="sharing_music_playback_speed">Скорост на възпроизвеждане</string>
+    <string name="sharing_music_fade_seconds">Преход между песните</string>
+    <string name="sharing_music_equalizer_preset">Еквалайзер</string>
+    <string name="sharing_music_prefer_addon_sources">Предпочитане на източници от добавки</string>
+    <string name="sharing_media_downloads">Изтегляния</string>
+    <string name="sharing_music_download_quality">Качество на изтегляне</string>
+    <string name="sharing_music_wifi_only_downloads">Само през Wi-Fi</string>
+    <string name="sharing_media_video_playback">Видео възпроизвеждане</string>
+    <string name="sharing_media_feed_and_layout">Поток и оформление</string>
+    <string name="sharing_media_tabs">Раздели</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Чат на живо</string>
+</resources>

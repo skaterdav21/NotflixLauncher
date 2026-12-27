@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.livetv.ui.LiveLook
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.NewReleases
@@ -58,17 +60,13 @@ import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
-private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT }
+/** The edit dialog's "Choose several…" entry (opens the tick-box list; never saved). */
+private const val SEVERAL = "\u0000several"
+
+private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT, MUSIC_PLAYLIST }
 
 @Composable
-private fun Heading(text: String) {
-    Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+internal fun Heading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.sm))
 
 /**
  * Reorder Home Catalogs › Add a row: one wide list of what a row can show, each with its full
@@ -88,6 +86,7 @@ fun AddHomeRowDialog(
     val sportsChoices by viewModel.sportsChoices.collectAsStateWithLifecycle()
     val vodGroups by viewModel.vodGroups.collectAsStateWithLifecycle()
     var step by remember { mutableStateOf<PickerOption?>(null) }
+    val playlists = rememberMusicRowChoices(wanted = step == PickerOption.MUSIC_PLAYLIST)
     // Where Back from a second list puts the focus (the choice that opened it).
     var returnTo by remember { mutableStateOf<String?>(null) }
     var position by remember { mutableStateOf(1) }
@@ -99,6 +98,9 @@ fun AddHomeRowDialog(
     fun add(row: HomeLiveRow) { position = 1; pending = row }
     fun finish(shape: String) { pending?.let { viewModel.add(it.copy(shape = shape)) }; onDismiss() }
     fun openList(option: PickerOption, from: String) { returnTo = from; position = 1; step = option }
+    // Several sports and leagues in one row (issue #108): Nuvio's tick-box list over this one.
+    var mixing by remember { mutableStateOf(false) }
+    if (mixing) SportsRowMixDialog(sportsChoices, "", onPick = { add(HomeLiveRow.sports(it)) }, onDismiss = { mixing = false })
 
     NuvioDialog(
         onDismiss = { if (pending != null) pending = null else if (step != null) step = null else onDismiss() },
@@ -109,6 +111,7 @@ fun AddHomeRowDialog(
             PickerOption.SPORTS_ONE -> stringResource(R.string.home_rows_pick_sports_one_title)
             PickerOption.VOD_GROUP -> stringResource(R.string.home_rows_pick_vod_group_title)
             PickerOption.VOD_RECENT -> stringResource(R.string.home_rows_pick_vod_recent)
+            PickerOption.MUSIC_PLAYLIST -> stringResource(R.string.home_rows_pick_music_playlist)
         },
         subtitle = stringResource(if (pending != null) R.string.home_rows_shape_step_subtitle else if (step == null) R.string.home_rows_add_subtitle else R.string.home_rows_add_pick_subtitle),
         width = 680.dp,
@@ -157,6 +160,7 @@ fun AddHomeRowDialog(
                         choices = sportsChoices,
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
+                        onSeveral = { mixing = true },
                         onPick = { add(HomeLiveRow.sports(it.source)) }
                     )
                     PickerOption.VOD_GROUP -> vodGroupChoices(
@@ -169,6 +173,12 @@ fun AddHomeRowDialog(
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.vod(it)) }
+                    )
+                    PickerOption.MUSIC_PLAYLIST -> musicRowChoices(
+                        choices = playlists,
+                        first = requester("first"),
+                        onFocused = { pos, count -> position = pos; total = count },
+                        onPick = { add(HomeLiveRow.music(it.source, it.name)) }
                     )
                 }
             }
@@ -245,7 +255,7 @@ private val PortraitCardIcon: ImageVector by lazy { cardOutlineIcon("PortraitCar
 private fun cardOutlineIcon(name: String, left: Float, top: Float, right: Float, bottom: Float): ImageVector {
     val r = 2f
     return ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-        .path(fill = null, stroke = SolidColor(Color.Black), strokeLineWidth = 2.2f) {
+        .path(fill = null, stroke = SolidColor(LiveLook.Shade), strokeLineWidth = 2.2f) {
             moveTo(left + r, top)
             lineTo(right - r, top)
             arcTo(r, r, 0f, false, true, right, top + r)
@@ -262,7 +272,7 @@ private fun cardOutlineIcon(name: String, left: Float, top: Float, right: Float,
 
 /** One choice in the Add a row lists: icon, full name, what it is, and (for some) how many. */
 @Composable
-private fun Choice(
+internal fun Choice(
     icon: ImageVector?,
     title: String,
     subtitle: String?,
@@ -291,7 +301,8 @@ private val MAIN_INDEX = mapOf(
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
     "downloads" to 13, "recordings" to 14
 ) + NuTubeHomeRows.ALL.mapIndexed { i, f -> "nutube_${f.source}" to 16 + i } +
-    MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 16 + NuTubeHomeRows.ALL.size + i }
+    MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 16 + NuTubeHomeRows.ALL.size + i } +
+    ("music_playlist" to 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size)
 
 private fun LazyListScope.mainChoices(
     favorites: Int,
@@ -300,7 +311,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 11 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size
+    val count = 12 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -427,7 +438,7 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("nutube_${feed.source}")),
                 onFocused = { onFocused(12 + i, count) },
                 onClick = { onAdd(HomeLiveRow.nuTube(feed.source)) }
@@ -439,16 +450,27 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("music_${feed.source}")),
                 onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
                 onClick = { onAdd(HomeLiveRow.music(feed.source)) }
             )
         }
     }
+    item(key = "music_playlist") {
+        Choice(
+            icon = Icons.Default.LibraryMusic,
+            title = stringResource(R.string.home_rows_pick_music_playlist),
+            subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.home_rows_pick_music_playlist_hint)),
+            opensList = true,
+            modifier = Modifier.focusRequester(requester("music_playlist")),
+            onFocused = { onFocused(count, count) },
+            onClick = { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
+        )
+    }
 }
 
-private fun LazyListScope.emptyNote(text: @Composable () -> String) {
+internal fun LazyListScope.emptyNote(text: @Composable () -> String) {
     item(key = "empty") {
         Text(
             text = text(),
@@ -547,9 +569,20 @@ private fun LazyListScope.sportsChoiceItems(
     choices: List<SportsRowChoice>,
     first: FocusRequester,
     onFocused: (Int, Int) -> Unit,
+    onSeveral: () -> Unit,
     onPick: (SportsRowChoice) -> Unit
 ) {
     val ordered = choices.filter { !it.isLeague } + choices.filter { it.isLeague }
+    item(key = "several") {
+        Choice(
+            icon = null,
+            title = stringResource(R.string.home_rows_pick_sports_several),
+            subtitle = stringResource(R.string.home_rows_pick_sports_several_hint),
+            modifier = Modifier.focusRequester(first),
+            onFocused = { onFocused(1, ordered.size + 1) },
+            onClick = onSeveral
+        )
+    }
     var lastLeague: Boolean? = null
     ordered.forEachIndexed { i, c ->
         if (c.isLeague != lastLeague) {
@@ -563,8 +596,7 @@ private fun LazyListScope.sportsChoiceItems(
                 icon = null,
                 title = "${c.icon}  ${c.name}",
                 subtitle = null,
-                modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
-                onFocused = { onFocused(i + 1, ordered.size) },
+                onFocused = { onFocused(i + 2, ordered.size + 1) },
                 onClick = { onPick(c) }
             )
         }
@@ -648,7 +680,8 @@ fun HomeRowOptionsDialog(
                     g.source to listOfNotNull(g.name, stringResource(if (g.series) R.string.home_rows_vod_series else R.string.home_rows_vod_movies), g.playlist).joinToString(" · ")
                 }
             } else if (sports) {
-                listOf("" to stringResource(R.string.home_rows_pick_sports_all)) + sportsChoices.map { it.source to "${it.icon}  ${it.name}" }
+                listOf("" to stringResource(R.string.home_rows_pick_sports_all), SEVERAL to stringResource(R.string.home_rows_pick_sports_several)) +
+                    sportsChoices.map { it.source to "${it.icon}  ${it.name}" }
             } else {
                 listOf(
                     ChannelGroup.FAVORITES to stringResource(R.string.home_rows_pick_favorites),
@@ -657,14 +690,16 @@ fun HomeRowOptionsDialog(
             }
             ChoiceDialog(
                 title = stringResource(if (vod) R.string.home_rows_option_vod else if (sports) R.string.home_rows_option_sports else R.string.home_rows_option_channels),
-                choices = choices, current = row.source,
+                choices = choices, current = if (SportsRowSource.isMix(row.source)) SEVERAL else row.source,
                 onPick = { picked ->
+                    if (picked == SEVERAL) { choosing = "several"; return@ChoiceDialog }
                     // A group's own name goes with it (shown until you rename the row).
                     save(row.copy(source = picked, label = vodGroups.firstOrNull { it.source == picked }?.rawName.orEmpty()))
-                }, onDismiss = { choosing = null }
+                }, onDismiss = { if (choosing != "several") choosing = null } // "Choose several…" opens its list next
             )
             return
         }
+        "several" -> { SportsRowMixDialog(sportsChoices, row.source, onPick = { save(row.copy(source = it)) }, onDismiss = { choosing = null }); return }
         "sort" -> { ChoiceDialog(stringResource(R.string.home_rows_option_sort), sortLabels, row.sort, { save(row.copy(sort = it)) }, { choosing = null }); return }
         "shape" -> { ChoiceDialog(stringResource(R.string.home_rows_option_shape), shapeLabels, row.shape, { save(row.copy(shape = it)) }, { choosing = null }); return }
         "ok_game" -> {
@@ -702,6 +737,7 @@ fun HomeRowOptionsDialog(
         }
     } else if (sports) {
         if (row.source.isBlank()) stringResource(R.string.home_rows_pick_sports_all)
+        else if (SportsRowSource.isMix(row.source)) SportsRowSource.parts(row.source).mapNotNull(SportsRowSource::name).joinToString(", ")
         else sportsChoices.firstOrNull { it.source == row.source }?.name ?: row.source.substringAfter(':')
     } else when (row.source) {
         ChannelGroup.FAVORITES -> stringResource(R.string.home_rows_pick_favorites)
@@ -789,6 +825,7 @@ fun HomeRowOptionsDialog(
                     )
                 }
             }
+            musicRowOptions(row, ::save)
             item(key = "shape") {
                 SettingsActionRow(
                     title = stringResource(R.string.home_rows_option_shape),

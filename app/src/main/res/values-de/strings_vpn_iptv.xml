@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live-TV außerhalb des VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Sender, Programmführer, Catch-up und On Demand deines IPTV-Anbieters verbinden sich direkt, für Anbieter, die VPN-Adressen sperren. Alles andere läuft weiterhin über das VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Die Live-TV-Einstellung konnte nicht gespeichert werden. Versuche es erneut."</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Baixo para ler mais"</string>
+    <string name="iptv_gt_read_up">"▲  Cima para voltar"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Cima / Baixo para ler"</string>
+    <string name="iptv_gt_kind_show">"Programa"</string>
+    <string name="iptv_gt_recording">"A gravar"</string>
+    <string name="iptv_gt_hours_part">"%1$s horas"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d lista"</item>
+        <item quantity="many">"%1$d listas"</item>
+        <item quantity="other">"%1$d listas"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d de %2$d escolhidos"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Ligue o telemóvel à mesma rede Wi-Fi que esta TV.\n2. Leia o código com a câmara do telemóvel.\n3. Cole o endereço web do logótipo e toque em Enviar para a TV."</string>
+    <string name="iptv_gt_updating">"A atualizar a Live TV…"</string>
+    <string name="iptv_gt_from_time">"Desde as %1$s"</string>
+    <string name="iptv_gt_live_time">"Em direto %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s atrás do direto"</string>
+    <string name="iptv_gt_key_back">"VOLTAR"</string>
+    <string name="iptv_gt_key_switch_list">"mudar de lista"</string>
+    <string name="iptv_gt_key_pick_list">"escolher lista"</string>
+    <string name="iptv_gt_key_next_list">"lista seguinte"</string>
+    <string name="iptv_gt_key_games">"jogos"</string>
+    <string name="iptv_gt_key_channels">"canais"</string>
+    <string name="iptv_gt_key_game_info">"info do jogo ou escolher canal"</string>
+    <string name="iptv_gt_key_watch">"ver"</string>
+    <string name="iptv_gt_key_close_row">"fechar linha"</string>
+    <string name="iptv_gt_now_watching">"●  A ver agora: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"Não é possível reproduzir %1$s neste momento"</string>
+    <string name="iptv_gt_last_channel">"o último canal"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" não indicou o fuso horário, por isso as repetições podem começar na hora errada. Escolha-o em Fuso horário da TV de repetição no menu da playlist em Definições"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"estéreo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d ch"</string>
+</resources>

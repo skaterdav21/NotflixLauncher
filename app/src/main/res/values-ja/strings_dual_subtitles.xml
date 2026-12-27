@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"オフ"</string>
+    <string name="dual_sub_size">"サイズ"</string>
+    <string name="dual_sub_color">"色"</string>
+    <string name="dual_sub_color_white">"ホワイト"</string>
+    <string name="dual_sub_title">"第2字幕"</string>
+    <string name="dual_sub_slot_1">"字幕1"</string>
+    <string name="dual_sub_slot_2">"字幕2"</string>
+    <string name="dual_sub_same_as_main">"メインと同じ"</string>
+    <string name="dual_sub_color_soft_yellow">"淡い黄色"</string>
+    <string name="dual_sub_color_grey">"グレー"</string>
+    <string name="dual_sub_above_main">"メインの上"</string>
+    <string name="dual_sub_top">"画面上部"</string>
+    <string name="dual_sub_auto">"自動で表示"</string>
+    <string name="dual_sub_auto_desc">"動画にこの言語の字幕があれば、第2字幕としてオンにします"</string>
+    <string name="dual_sub_settings_desc">"メイン字幕と一緒に、独自のスタイルで表示されます。プレーヤーの字幕メニューの「字幕2」タブで選びます。ExoPlayerのみ。"</string>
+    <string name="dual_sub_color_yellow">"黄"</string>
+    <string name="dual_sub_color_cyan">"シアン"</string>
+    <string name="dual_sub_color_green">"緑"</string>
+    <string name="dual_sub_position">"位置"</string>
+</resources>

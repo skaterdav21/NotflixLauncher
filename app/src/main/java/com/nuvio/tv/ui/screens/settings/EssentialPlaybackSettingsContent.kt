@@ -7,11 +7,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -38,6 +41,10 @@ fun EssentialPlaybackSettingsContent(
     var showAudioLanguageDialog by remember { mutableStateOf(false) }
     var showDecoderPriorityDialog by remember { mutableStateOf(false) }
     var showP2pConsentDialog by remember { mutableStateOf(false) }
+    val jump = LocalSettingsSearchJump.current
+    var downloadsOpen by rememberSaveable(jump?.destination?.section) {
+        mutableStateOf(jump?.destination?.section == PlaybackSection.DOWNLOADS.name)
+    }
     val settings = playerSettings
 
     val listState = rememberSettingsSearchListState()
@@ -45,7 +52,7 @@ fun EssentialPlaybackSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             item(key = "header") {
@@ -162,6 +169,15 @@ fun EssentialPlaybackSettingsContent(
                         enabled = settings != null
                     )
                 }
+            }
+            item(key = "downloads") {
+                SettingsCollapsibleSection(
+                    title = stringResource(R.string.dls_title),
+                    description = stringResource(R.string.dls_subtitle),
+                    icon = Icons.Default.Download,
+                    expanded = downloadsOpen,
+                    onToggle = { downloadsOpen = !downloadsOpen }
+                ) { DownloadsSettingsSection() }
             }
         }
         SettingsVerticalScrollIndicators(state = listState)

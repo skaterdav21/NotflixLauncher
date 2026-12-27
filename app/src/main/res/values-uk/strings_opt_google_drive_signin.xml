@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google виконав вхід, але доступ до Диска не надано. Підключіться знову й позначте Google Drive на екрані дозволів."</string>
+</resources>

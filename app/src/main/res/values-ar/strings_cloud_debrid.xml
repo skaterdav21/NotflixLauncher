@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">تصفّح الملفات الموجودة في سحابة %1$s وشغّلها.</string>
+    <string name="cloud_library_sign_in_again">انتهت صلاحية تسجيل دخولك إلى %1$s. اربط الحساب مجددًا من «%2$s».</string>
+</resources>

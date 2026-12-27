@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"प्लेलिस्ट और ऐड-ऑन का क्रम"</string>
     <string name="iptv_backup_order_sources_hint">"तीर एक को खिसकाते हैं; नए सबसे नीचे जाते हैं"</string>
     <string name="iptv_backup_order_qualities">"क्वालिटी का क्रम"</string>
-    <string name="iptv_backup_order_qualities_hint">"अगर इस टीवी पर 4K अटकता है तो FHD को 4K से ऊपर रखें"</string>
+    <string name="iptv_backup_order_qualities_hint">"अगर इस डिवाइस पर 4K अटकता है तो FHD को 4K से ऊपर रखें"</string>
     <string name="iptv_backup_order_quality_unknown">"नाम में क्वालिटी नहीं"</string>
     <string name="iptv_backup_order_reset">"डिफ़ॉल्ट क्रम पर लौटें"</string>
     <string name="iptv_backup_order_no_sources">"अभी कोई प्लेलिस्ट या ऐड-ऑन नहीं"</string>

@@ -198,7 +198,7 @@ internal object MatroskaAfrProbe {
     /**
      * Appends a minimal Cluster stub (Timecode + timed SimpleBlocks) and updates Segment size
      * so demuxers publish tracks from a head that ends before the first real Cluster.
-     * An empty Cluster is not enough for NextLib/FFmpeg — they need block timing metadata.
+     * An empty Cluster is not enough for FFmpeg — they need block timing metadata.
      */
     fun appendStubClusterForHeadProbe(
         file: File,

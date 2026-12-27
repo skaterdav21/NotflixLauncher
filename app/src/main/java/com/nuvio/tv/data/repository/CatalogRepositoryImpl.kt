@@ -49,7 +49,8 @@ class CatalogRepositoryImpl(
     private val serverCatalog: ServerCatalog,
     private val activeProfileIdFlow: StateFlow<Int>? = null,
     prefetchDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime
+    private val elapsedRealtimeMs: () -> Long = SystemClock::elapsedRealtime,
+    private val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : CatalogRepository {
     @Inject
     constructor(
@@ -57,7 +58,8 @@ class CatalogRepositoryImpl(
         api: AddonApi,
         layoutPreferenceDataStore: LayoutPreferenceDataStore,
         serverCatalog: ServerCatalog,
-        profileManager: ProfileManager
+        profileManager: ProfileManager,
+        builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs
     ) : this(
         context = context,
         api = api,
@@ -65,7 +67,8 @@ class CatalogRepositoryImpl(
         serverCatalog = serverCatalog,
         activeProfileIdFlow = profileManager.activeProfileId,
         prefetchDispatcher = Dispatchers.IO,
-        elapsedRealtimeMs = SystemClock::elapsedRealtime
+        elapsedRealtimeMs = SystemClock::elapsedRealtime,
+        builtInCatalogs = builtInCatalogs
     )
 
     companion object {
@@ -133,7 +136,7 @@ class CatalogRepositoryImpl(
         posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen,
         profileId: Int?
     ) {
-        if (ServerCatalog.isServerAddon(addonBaseUrl)) return
+        if (ServerCatalog.isServerAddon(addonBaseUrl) || builtInCatalogs.provider(addonBaseUrl) != null) return
         val currentActiveProfileId = activeProfileIdFlow?.value
         val targetProfileId = profileId ?: currentActiveProfileId ?: 1
         if (profileId != null && currentActiveProfileId != null && currentActiveProfileId != profileId) {
@@ -230,6 +233,24 @@ class CatalogRepositoryImpl(
         bypassPrefetch: Boolean
     ): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
+
+        builtInCatalogs.provider(addonBaseUrl)?.let { provider ->
+            val row = try {
+                val posterPattern = com.nuvio.tv.core.poster.patternForScreen(
+                    layoutPreferenceDataStore.customPosterUrlPattern.first(),
+                    posterScreen,
+                    layoutPreferenceDataStore.customPosterEnabledScreens.first()
+                )
+                provider.catalog(addonBaseUrl, addonId, addonName, catalogId, catalogName, type, skip, extraArgs, posterPattern)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                emit(NetworkResult.Error(error.message.orEmpty()))
+                return@flow
+            }
+            emit(NetworkResult.Success(row))
+            return@flow
+        }
 
         if (ServerCatalog.isServerAddon(addonBaseUrl)) {
             val row = try {

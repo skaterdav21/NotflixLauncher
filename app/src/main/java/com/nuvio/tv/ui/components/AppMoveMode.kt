@@ -35,6 +35,20 @@ class AppMoveState {
         armed = false
     }
 
+    internal var step: ((Int) -> Unit)? = null
+
+    /**
+     * A finger tapped [id] in the list [ids] while something is carried: it goes there and is put down. False when
+     * nothing is carried, so the tap does what it always does. (With a remote the list has the keys instead.)
+     */
+    fun placeAt(id: String, ids: List<String>): Boolean {
+        val from = ids.indexOf(carrying ?: return false)
+        val to = ids.indexOf(id)
+        if (from >= 0 && to >= 0 && from != to) step?.invoke(to - from)
+        drop()
+        return true
+    }
+
     internal fun arm() { armed = true }
     internal fun isArmed() = armed
 }
@@ -53,7 +67,7 @@ fun Modifier.appMoveKeys(
     state: AppMoveState,
     rowSize: () -> Int = { 1 },
     onStep: (Int) -> Unit
-): Modifier = onPreviewKeyEvent { event ->
+): Modifier = also { state.step = onStep }.onPreviewKeyEvent { event ->
     if (state.carrying == null) return@onPreviewKeyEvent false
     val native = event.nativeKeyEvent
     val down = native.action == AndroidKeyEvent.ACTION_DOWN

@@ -15,6 +15,7 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.repository.StreamRepository
+import com.nuvio.tv.parkMain
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -28,7 +29,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -95,7 +95,7 @@ class StreamSourceRecoveryTest {
                 directDebridStreamPreparer = mockk(relaxed = true),
                 debridStreamPresentation = mockk(relaxed = true),
                 youTubeStreamResolver = mockk(relaxed = true),
-                externalPlaybackTracker = mockk(relaxed = true),
+                externalPlaybackTracker = mockk(relaxed = true) { every { _autoNextOverlay } returns MutableStateFlow(null) },
                 rewatchConsentRepository = mockk(relaxed = true),
                 subtitleRepository = mockk(relaxed = true),
                 subtitleFileCache = mockk(relaxed = true),
@@ -109,6 +109,7 @@ class StreamSourceRecoveryTest {
                 serverPlayback = mockk(relaxed = true),
                 party = party,
                 profileManager = mockk { every { activeProfileId } returns MutableStateFlow(1) },
+                discoverMixSession = mockk(relaxed = true),
                 savedStateHandle = SavedStateHandle(mapOf("videoId" to "tt1", "contentType" to "movie"))
             )
             store.put("stream", model)
@@ -136,7 +137,7 @@ class StreamSourceRecoveryTest {
         } finally {
             store.clear()
             main.scheduler.runCurrent()
-            Dispatchers.resetMain()
+            parkMain()
         }
     }
 }

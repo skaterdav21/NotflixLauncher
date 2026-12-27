@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Os teus temas</string>
+    <string name="my_themes_about">Temas feitos por ti ou por outra pessoa, guardados com este perfil</string>
+    <string name="my_themes_add">Adicionar ou criar um tema</string>
+    <string name="my_themes_yours">O teu próprio tema</string>
+    <string name="my_themes_by">Por %1$s</string>
+    <string name="my_themes_scan">Lê o código com o telemóvel ou abre este endereço num computador na mesma rede</string>
+    <string name="my_themes_added">%1$s foi adicionado e está em uso</string>
+    <string name="my_themes_full">Um perfil não pode ter mais temas. Remove um primeiro.</string>
+    <string name="my_themes_remove_about">Se estiver em uso, Classic toma o seu lugar.</string>
+    <string name="my_themes_web_file">Adicionar um ficheiro de tema</string>
+    <string name="my_themes_web_choose">Escolher um ficheiro</string>
+    <string name="my_themes_web_wrong">Isso não é um ficheiro de tema.</string>
+    <string name="my_themes_web_make">Cria o teu</string>
+    <string name="my_themes_web_make_about">A tua TV muda quando carregas em Adicionar. Carrega de novo com o mesmo nome para o alterar mais.</string>
+    <string name="my_themes_web_start">Começar por</string>
+    <string name="my_themes_web_name">Nome do tema</string>
+    <string name="my_themes_web_maker">Feito por</string>
+    <string name="my_themes_web_colors">Cores</string>
+    <string name="my_themes_web_page">Página</string>
+    <string name="my_themes_web_panel">Menus e janelas</string>
+    <string name="my_themes_web_card">Cartões</string>
+    <string name="my_themes_web_accent">Cor de destaque</string>
+    <string name="my_themes_web_ring">Contorno da seleção</string>
+    <string name="my_themes_web_menu">Linha de menu selecionada</string>
+    <string name="my_themes_web_quiet">Texto secundário</string>
+    <string name="my_themes_web_corners">Cantos</string>
+    <string name="my_themes_web_buttons">Botões</string>
+    <string name="my_themes_web_rows">Linhas</string>
+    <string name="my_themes_web_windows">Janelas</string>
+    <string name="my_themes_web_glow">Brilho à volta da seleção</string>
+    <string name="my_themes_web_add">Adicionar ao Nuvio</string>
+    <string name="my_themes_web_save">Guardar para partilhar</string>
+</resources>

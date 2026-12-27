@@ -106,8 +106,12 @@ class StreamScreenViewModel @Inject constructor(
     internal val serverPlayback: ServerPlayback,
     party: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
+    private val discoverMixSession: com.nuvio.tv.core.player.DiscoverMixSession,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+    private val _mixHasNoSources = MutableStateFlow(false)
+    /** A mix episode picking its own source found none: the page closes and the mix tries another. */
+    val mixHasNoSources: StateFlow<Boolean> = _mixHasNoSources.asStateFlow()
     private var autoPlayHandledForSession = false
     private var directAutoPlayModeInitializedForSession = false
     internal var directAutoPlayFlowEnabledForSession = false
@@ -171,6 +175,8 @@ class StreamScreenViewModel @Inject constructor(
     val downloadMode: Boolean = savedStateHandle.get<String>("downloadMode") == "true"
     private val manualSelection: Boolean = downloadMode ||
         savedStateHandle.get<String>("manualSelection") == "true"
+    /** A Discover Mix asked for the episode with "pick sources for me" on. */
+    private val pickForMe: Boolean = !manualSelection && savedStateHandle.get<String>("pickForMe") == "true"
     internal val streamCacheKey: String = "${contentType.lowercase()}|$videoId"
     private val partyKey: String = com.nuvio.tv.core.party.partyMediaKey(
         metaType = contentType,
@@ -452,7 +458,7 @@ class StreamScreenViewModel @Inject constructor(
         sourceCollectionCompleted = collectionCompleted
         streamLoadJob = newScope.launch {
             streamLoadCompleted = false
-            val playerSettings = playerSettingsDataStore.playerSettings.first()
+            val playerSettings = playerSettingsDataStore.playerSettings.first().forMixPick(pickForMe)
             val strictPriority = playerSettings.streamAutoPlayMode == StreamAutoPlayMode.PRIORITY_LIST
             listSortBestFirst = playerSettings.streamListSort == com.nuvio.tv.data.local.StreamListSort.BEST_QUALITY_FIRST
             listQualityRules = playerSettings.streamQualityRules
@@ -1051,6 +1057,9 @@ class StreamScreenViewModel @Inject constructor(
                 if (downloadMode) updateUiStateIfChanged { it.copy(isLoading = false) }
                 markRemainingSourceChipsAsError()
                 noteOnDemandOnly(lastSuccessData)
+                if (pickForMe && _uiState.value.allStreams.isEmpty() && discoverMixSession.noSources(contentId, videoId)) {
+                    _mixHasNoSources.value = true
+                }
                 if (directAutoPlayFlowEnabledForSession && !resolvedAutoPlayTarget) {
                     directAutoPlayFlowEnabledForSession = false
                     // All addons finished with no instant stream to auto-play: drop the loader and
@@ -1083,7 +1092,10 @@ class StreamScreenViewModel @Inject constructor(
                 StreamAutoPlayPolicy.priorityTimeoutMs(timeoutSeconds)
             } else timeoutSeconds * 1_000L
             if (!downloadMode && (strictPriority || PlayerSettings.isBoundedTimeout(timeoutSeconds))) {
-                delay(timeoutMs)
+                // Fork: not the whole time when a good source is there already (EarlyAutoPlay.kt).
+                // A priority list always waits its own time.
+                if (directFlowActive && !strictPriority) com.nuvio.tv.core.player.EarlyAutoPlay.awaitGoodSource(timeoutMs, playerSettings, { installedAddonOrder }) { lastSuccessData }
+                else delay(timeoutMs)
             }
             timeoutElapsed = true
             val directDebridLoadedByTimeout = !directDebridAvailable ||

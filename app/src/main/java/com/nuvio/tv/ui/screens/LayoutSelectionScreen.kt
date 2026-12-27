@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens
 
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +52,8 @@ import com.nuvio.tv.ui.screens.settings.LayoutSettingsEvent
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsViewModel
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun LayoutSelectionScreen(
@@ -82,7 +86,8 @@ fun LayoutSelectionScreen(
             Text(
                 text = stringResource(R.string.layout_selection_welcome),
                 style = MaterialTheme.typography.headlineLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -145,7 +150,7 @@ fun LayoutSelectionScreen(
                 ),
                 border = ButtonDefaults.border(
                     focusedBorder = Border(
-                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                        border = skinControlRing(NuvioTheme.spacing.xxs),
                         shape = RoundedCornerShape(NuvioTheme.spacing.xl)
                     )
                 )
@@ -177,15 +182,16 @@ private fun LayoutOptionCard(
     Card(
         onClick = onSelect,
         modifier = modifier
-            .onFocusChanged { isFocused = it.isFocused },
+            .onFocusChanged { isFocused = it.isFocused }
+            .spokenChosen(isSelected),
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
         ),
         border = CardDefaults.border(
             border = Border.None,
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.xl)
             )
         ),

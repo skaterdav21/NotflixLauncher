@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Μετακινήστε το με πάνω και κάτω και πατήστε OK για να το αφήσετε"</string>
+    <string name="sidebar_page_hide">"Απόκρυψη από το μενού"</string>
+    <string name="sidebar_page_hide_default">"Επαναφέρετέ το στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_discover">"Η Ανακάλυψη μεταφέρεται μέσα στην Αναζήτηση. Επαναφέρετέ την στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_calendar">"Επιστρέφει μόνο του όταν πλησιάζουν επεισόδια των σειρών σας. Απενεργοποιήστε το τελείως στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_live_tv">"Απενεργοποιεί επίσης τη σειρά Live TV στην Αρχική και τα κανάλια στην Αναζήτηση. Επαναφέρετέ το στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_sports">"Απενεργοποιεί επίσης τις υπενθυμίσεις αγώνων και τα σκορ. Επαναφέρετέ το στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_on_demand">"Οι ταινίες και οι σειρές εμφανίζονται ακόμα στην Αναζήτηση. Επαναφέρετέ το στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_recordings">"Οι Εγγραφές μένουν στο Live TV. Επαναφέρετέ τες στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hide_downloads">"Οι Λήψεις μένουν στο On Demand και στη Βιβλιοθήκη. Επαναφέρετέ τες στις Ρυθμίσεις › Πλευρική μπάρα"</string>
+    <string name="sidebar_page_hidden_notice">"Το %1$s βγήκε από το μενού. Επαναφέρετέ το στις Ρυθμίσεις › Πλευρική μπάρα."</string>
+</resources>

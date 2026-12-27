@@ -120,7 +120,9 @@ class StalkerMimeProbeTest {
                     }
                 }.build()
                 assertNull(StalkerMimeProbe.probe(server.url("/play").toString(), http))
-                assertTrue(readBytes.get() in 1..8192L)
+                // The body is read in 8 KB blocks, so a short first block (one that came with the headers) is followed by a
+                // full one: up to two blocks for the 8 KB the probe looks at, never the whole stream.
+                assertTrue("read ${readBytes.get()} bytes", readBytes.get() in 1..2 * 8192L)
             } finally { policy.retire() }
         }
     }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"الإعداد لهذا التلفزيون"</string>
+    <string name="tv_setup_title">"الإعداد لهذا الجهاز"</string>
     <string name="tv_setup_desc">"يفحص هذا الجهاز والشاشة ونظام الصوت ويقترح إعدادات."</string>
     <string name="tv_setup_intro">"يقرأ ما يدعمه هذا الجهاز والشاشة ونظام الصوت ويقترح إعدادات، لكل منها سببه. لا تُطبّق إلا الاقتراحات المبنية على ما أمكن قراءته. التراجع يعيد كل شيء كما كان."</string>
-    <string name="tv_setup_checking">"جارٍ فحص هذا التلفزيون…"</string>
+    <string name="tv_setup_checking">"جارٍ فحص هذا الجهاز…"</string>
     <string name="tv_setup_fact_memory">"الذاكرة: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"الشاشة: %1$s، %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"اختيارك"</string>
     <string name="tv_setup_check_yourself">"تحقق بنفسك"</string>
     <string name="tv_setup_apply_title">"تطبيق كل الاقتراحات"</string>
-    <string name="tv_setup_apply_none">"كل شيء يناسب هذا التلفزيون بالفعل."</string>
+    <string name="tv_setup_apply_none">"كل شيء يناسب هذا الجهاز بالفعل."</string>
     <string name="tv_setup_undo_title">"تراجع"</string>
     <string name="tv_setup_undo_subtitle">"يعيد الإعدادات التي غيّرها آخر \"تطبيق الكل\"."</string>
     <string name="tv_setup_recheck_title">"الفحص مجددًا"</string>
@@ -78,4 +78,13 @@
         <item quantity="many">"تغيّر %d"</item>
         <item quantity="other">"تغيّر %d"</item>
     </plurals>
+    <string name="best_match_title">"أفضل تطابق"</string>
+    <string name="best_match_sub">"يبحث عن المصادر فور فتح صفحة العنوان ويختار الأفضل لهذا الجهاز، ليكون جاهزًا عند الضغط على تشغيل. يظهر الاختيار أسفل العنوان وباسم تشغيل الأفضل أعلى قائمة المصادر. أوقفه إذا كانت إحدى الإضافات تضيف محتوى أو تجلبه عند البحث فيها."</string>
+    <string name="load_before_play_title">التحميل قبل التشغيل</string>
+    <string name="load_before_play_sub">يحمّل الثواني الأولى من الفيديو المختار أثناء فتح صفحة العنوان، ليبدأ أسرع عند الضغط على تشغيل. يستهلك بعض البيانات حتى إن لم تشغّله. لا يعمل أبدًا على بيانات الجوال.</string>
+    <string name="switch_sources_that_stop_title">"تبديل المصادر التي تتوقف باستمرار"</string>
+    <string name="switch_sources_that_stop_sub">"إذا توقف مصدر أو تكرر توقفه أثناء المشاهدة، يختبر Nuvio مصادر أخرى ويتابع بمصدر أسرع من الموضع نفسه. وإذا كنت قد اخترت المصدر بنفسك، يسألك أولاً."</string>
+    <string name="source_stops_title">"هذا المصدر يتوقف باستمرار"</string>
+    <string name="source_stops_body">"لا يُحمَّل بالسرعة الكافية. قد يعمل مصدر آخر بسلاسة أكبر، من الموضع نفسه."</string>
+    <string name="source_stopped_switched">"كان المصدر السابق يتوقف باستمرار. يجري تشغيل مصدر آخر."</string>
 </resources>

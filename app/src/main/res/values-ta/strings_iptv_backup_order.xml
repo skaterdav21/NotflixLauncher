@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"பிளேலிஸ்ட் &amp; துணைநிரல் வரிசை"</string>
     <string name="iptv_backup_order_sources_hint">"அம்புகள் ஒன்றை நகர்த்தும்; புதியவை கீழே செல்லும்"</string>
     <string name="iptv_backup_order_qualities">"தர வரிசை"</string>
-    <string name="iptv_backup_order_qualities_hint">"இந்த டிவியில் 4K தடுமாறினால் FHD-ஐ 4K-க்கு மேலே வையுங்கள்"</string>
+    <string name="iptv_backup_order_qualities_hint">"இந்த சாதனத்தில் 4K தடுமாறினால் FHD-ஐ 4K-க்கு மேலே வையுங்கள்"</string>
     <string name="iptv_backup_order_quality_unknown">"பெயரில் தரம் இல்லை"</string>
     <string name="iptv_backup_order_reset">"இயல்பு வரிசைக்குத் திரும்பு"</string>
     <string name="iptv_backup_order_no_sources">"இன்னும் பிளேலிஸ்ட் அல்லது துணைநிரல் இல்லை"</string>

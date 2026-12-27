@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV utenom VPN"</string>
+    <string name="vpn_iptv_outside_detail">"IPTV-leverandørens kanaler, guide, catch-up og On Demand kobler til direkte, for leverandører som blokkerer VPN-adresser. Alt annet går fortsatt gjennom VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Kunne ikke lagre Live TV-innstillingen. Prøv igjen."</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">الملفات الشخصية والمزامنة</string>
+    <string name="settings_sharing_title">الحساب &amp; الملفات الشخصية</string>
     <string name="sharing_subtitle">اختر الملفات الشخصية التي تستخدم كل إعداد، والإعدادات التي تنتقل إلى أجهزتك الأخرى.</string>
     <string name="sharing_copy_subtitle">انسخ الإعدادات المختارة إلى ملفات شخصية أخرى مرة واحدة. تراجعها قبل أن يتغيّر أي شيء.</string>
     <string name="sharing_back">رجوع</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">تطبيق النسخ</string>
     <string name="sharing_managed_separately">تُدار منفصلة</string>
     <string name="sharing_use_for">استخدم هذا الإعداد لـ</string>
-    <string name="sharing_use_for_device_wide">هو نفسه أصلًا لكل ملف شخصي على هذا التلفاز.</string>
+    <string name="sharing_use_for_device_wide">هو نفسه أصلًا لكل ملف شخصي على هذا الجهاز.</string>
     <string name="sharing_use_for_note">كل الملفات الشخصية تشترك في قيمة واحدة. والملف المضبوط على «هذا الملف» يحتفظ بقيمته الخاصة.</string>
     <string name="sharing_all_profiles">كل الملفات الشخصية</string>
     <string name="sharing_this_profile">هذا الملف الشخصي</string>
-    <string name="sharing_kept_on_device">يبقى على هذا التلفاز</string>
+    <string name="sharing_kept_on_device">يبقى على هذا الجهاز</string>
     <string name="sharing_sync_devices">المزامنة مع أجهزة أخرى</string>
     <string name="sharing_sync_performance_note">متوقف ما لم تشغّله: فقد يؤثر في السرعة أو الذاكرة أو التخزين أو ما يستطيع هذا التلفاز تشغيله.</string>
     <string name="sharing_sync_note">أرسل هذا الإعداد إلى الملف الشخصي نفسه على أجهزة التلفاز والهواتف الأخرى.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">ابحث عن إعداد باسمه.</string>
     <string name="sharing_search_hint">اسم الإعداد</string>
     <string name="sharing_search_confirm">بحث</string>
-    <string name="sharing_device_only">هذا التلفاز فقط</string>
+    <string name="sharing_device_only">هذا الجهاز فقط</string>
     <string name="sharing_syncs">يُزامَن</string>
     <string name="sharing_no_sync">لا يُزامَن</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">الإعداد</string>
     <string name="sharing_group_sync">المزامنة مع أجهزتك الأخرى</string>
     <string name="sharing_group_sync_off">مزامنة الإعداد متوقفة. شغّلها في إعدادات Live TV للمزامنة بين الأجهزة.</string>
-    <string name="sharing_group_profiles">الملفات الشخصية على هذا التلفاز</string>
+    <string name="sharing_group_profiles">الملفات الشخصية على هذا الجهاز</string>
     <string name="sharing_group_settings">كل الإعدادات</string>
     <string name="sharing_part_open">اختيار إعدادات مفردة</string>
     <string name="sharing_part_whole">مزامنة كل هذه</string>
     <string name="sharing_choose_what_syncs">اختيار ما يُزامَن</string>
-    <string name="sharing_choose_what_syncs_summary">يفتح «الملفات الشخصية والمزامنة»، حيث يمكنك أيضًا اختيار إعدادات مفردة.</string>
+    <string name="sharing_choose_what_syncs_summary">يفتح «الحساب &amp; الملفات الشخصية»، حيث يمكنك أيضًا اختيار إعدادات مفردة.</string>
     <string name="sharing_choose_settings">اختيار الإعدادات…</string>
-    <string name="sharing_choose_settings_summary">انسخ بعض الإعدادات فقط، في الإعدادات › الملفات الشخصية والمزامنة.</string>
+    <string name="sharing_choose_settings_summary">انسخ بعض الإعدادات فقط، في الإعدادات › الحساب &amp; الملفات الشخصية.</string>
     <string name="sharing_err_main_profile_change">افتح الملف الشخصي الرئيسي لتغيير الملفات الأخرى.</string>
     <string name="sharing_err_profile_removed">أُزيل هذا الملف الشخصي.</string>
     <string name="sharing_err_not_saved">تعذّر حفظ الإعدادات.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">تغيّر الحساب أو الملف الشخصي أثناء النسخ.</string>
     <string name="sharing_err_busy">جارٍ استعادة الإعدادات أو نسخها. حاول مجددًا.</string>
     <string name="sharing_err_try_again">تغيّرت اختياراتك في هذه الأثناء. حاول مجددًا.</string>
-    <string name="sharing_err_not_saved_device">تعذّر حفظ اختياراتك على هذا التلفاز.</string>
+    <string name="sharing_err_not_saved_device">تعذّر حفظ اختياراتك على هذا الجهاز.</string>
     <string name="sharing_selected_count">اختير %1$d</string>
     <string name="sharing_parts_on">%1$d من %2$d مفعّلة</string>
     <string name="sharing_cat_profiles">الملفات الشخصية والرقابة الأبوية</string>
     <string name="sharing_cat_channels">Live TV والقنوات</string>
     <string name="sharing_cat_guide">الدليل والمشاهدة اللاحقة</string>
     <string name="sharing_cat_sports">الرياضة</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">الرئيسية والقائمة والتقويم</string>
     <string name="sharing_cat_playback">التشغيل</string>
     <string name="sharing_cat_appearance">المظهر وإمكانية الوصول</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">الرئيسية والاكتشاف</string>
     <string name="sharing_sec_home_menu_calendar">الرئيسية والقائمة والتقويم</string>
     <string name="sharing_sec_image_memory_rendering">ذاكرة الصور والعرض</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">تشغيل Live TV</string>
     <string name="sharing_sec_memory">الذاكرة</string>
     <string name="sharing_sec_multiview">العرض المتعدد</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">إظهار تقدّم الاستيراد</string>
     <string name="sharing_f_live_show_in_search">إظهار Live TV في البحث</string>
-    <string name="sharing_f_live_show_now_line">إظهار خط \\\"الآن\\\"</string>
+    <string name="sharing_f_live_show_now_line">إظهار خط \"الآن\"</string>
     <string name="sharing_f_live_show_playlist_in_info">إظهار اسم قائمة التشغيل في المعلومات</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">إظهار المعاينة</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">خلفية بطل بملء الشاشة (التخطيط الحديث)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">التالي من أبعد حلقة شوهدت</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">تفضيل تفاصيل الإضافة على المدمجة</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">زر حلقة عشوائية</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">الاكتشاف في البحث</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">إظهار الحلقات غير المعروضة في «التالي»</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">التالي من أبعد حلقة (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">مصدر التقييم</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">كتالوج الاكتشاف</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">إظهار التعليقات في صفحات التفاصيل</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">إظهار الحلقات غير المعروضة في «التالي» (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">تفضيل معرّف أنمي Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">طول صف Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">صف Live TV يفتح الدليل</string>
     <string name="sharing_f_live_home_row_playlist_names">أسماء قوائم التشغيل على صف Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"إظهار التالي\"</string>
+    <string name="sharing_f_live_home_row_show_next">"إظهار التالي"</string>
     <string name="sharing_f_live_home_row_sort">ترتيب صف Live TV</string>
     <string name="sharing_f_live_home_row_source">مصدر صف Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">تعزيز مستوى الصوت (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">قنوات الإخراج الصوتي</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">مخزن الرجوع (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"ترك التطبيق يحدد حجم المخزن المؤقت\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"ترك التطبيق يحدد حجم المخزن المؤقت"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">محرك المخزن المؤقت</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">المخزن قبل التشغيل (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">المخزن بعد التوقف (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">مجموعات بث منخفضة الجودة</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">قواعد جودة البث</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">إعادة استخدام آخر رابط لمدة (ساعات)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"إزالة بيانات HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"إزالة بيانات HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">ذاكرة المخزن المستهدفة</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">ملء السطح عبر النفق</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">النفق</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">الملحقات</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">خدمة Debrid المفضلة</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">مفتاح API لـ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">مفتاح API لـ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">مفتاح API لـ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">مستودعات المكونات</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">إعدادات أدوات الجمع</string>
@@ -682,4 +681,42 @@
         <item quantity="many">%d إعدادًا</item>
         <item quantity="other">%d إعداد</item>
     </plurals>
+    <string name="sharing_page_subtitle">الملفات الشخصية على هذا الجهاز والمزامنة مع أجهزتك الأخرى والنسخ الاحتياطية، كلها في مكان واحد.</string>
+    <string name="sharing_section_profiles">الملفات الشخصية</string>
+    <string name="sharing_section_profiles_summary">أدر الملفات الشخصية وانسخ الإعدادات بينها</string>
+    <string name="sharing_manage_profiles_summary">أضف الملفات الشخصية وعدّلها واحذفها واقفلها.</string>
+    <string name="sharing_section_backups">النسخ الاحتياطية</string>
+    <string name="sharing_section_choices">خيارات كل إعداد</string>
+    <string name="sharing_section_choices_summary">الإعدادات التي تتشاركها الملفات الشخصية والتي تتم مزامنتها</string>
+    <string name="sharing_more">المزيد</string>
+    <string name="sharing_copy_choose_label">الإعدادات المراد نسخها</string>
+    <string name="sharing_drive_disconnect">التوقف عن استخدام Google Drive</string>
+    <string name="live_sync_shortcut_title">المزامنة والنسخ الاحتياطية</string>
+    <string name="live_sync_shortcut_on">المزامنة تعمل</string>
+    <string name="live_sync_shortcut_off">المزامنة متوقفة</string>
+    <string name="live_sync_shortcut_opens">يفتح الإعدادات › الملفات الشخصية والمزامنة</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER يتبع لون الأيقونة"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">تضمين المجموعات المخفية</string>
+    <string name="sharing_err_dest_removed">أُزيل ملف وجهة. اختر الوجهات مجددًا.</string>
+    <string name="sharing_err_profile_changed_review">تغيّر ملف تعريف. راجع النسخة مجددًا.</string>
+    <string name="sharing_err_dest_profile_removed">أُزيل ملف وجهة.</string>
+    <string name="sharing_err_playback_backup_restore">تعذّرت استعادة نسخة إعدادات التشغيل الاحتياطية. تحقّق من إعداداتها.</string>
+    <string name="sharing_group_all">كل الإعدادات في هذه المجموعة</string>
+    <string name="sharing_group_all_note">يغيّر كل إعدادات هذه المجموعة دفعة واحدة. الإعدادات المحفوظة على هذا الجهاز لا تتغير.</string>
+    <string name="sharing_value_mixed">مختلط</string>
+    <string name="sharing_sec_playlists">قوائم التشغيل</string>
+    <string name="sharing_sec_backup_channels">القنوات الاحتياطية</string>
+    <string name="sharing_sec_channel_list_look">شكل قائمة القنوات</string>
+    <string name="sharing_sec_play_bar">شريط التشغيل والقنوات السريعة</string>
+    <string name="sharing_sec_search">البحث</string>
+    <string name="sharing_sec_start_up">بدء التشغيل وتبديل القنوات</string>
+    <string name="sharing_sec_tv_home_screen">الشاشة الرئيسية للتلفاز</string>
+    <string name="sharing_sec_audio_output">إخراج الصوت</string>
+    <string name="sharing_sec_video_hdr">الفيديو وHDR</string>
+    <string name="sharing_sec_sources_autoplay">المصادر والتشغيل التلقائي والحلقة التالية</string>
+    <string name="sharing_sec_subtitle_look">شكل الترجمة</string>
+    <string name="sharing_f_live_search_start_guide">تبويب البحث من الدليل</string>
+    <string name="sharing_f_live_search_start_ondemand">تبويب البحث من عند الطلب</string>
+    <string name="sharing_f_live_search_everything_catalog">الكل يشمل الأفلام والمسلسلات</string>
+    <string name="sharing_f_live_side_menu_nutube_line">خط فوق nuTube</string>
 </resources>

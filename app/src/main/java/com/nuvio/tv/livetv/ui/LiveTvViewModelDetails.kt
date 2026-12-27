@@ -18,6 +18,17 @@ import com.nuvio.tv.livetv.data.rememberPriority
 import com.nuvio.tv.livetv.data.setChannelLogo
 import com.nuvio.tv.livetv.data.setChannelName
 import com.nuvio.tv.livetv.ui.LiveTvViewModel.CatchupSession
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 /** The poster Nuvio's catalogs would show for this program, or null if there's no good match. */
 suspend fun LiveTvViewModel.posterFor(
@@ -29,6 +40,8 @@ suspend fun LiveTvViewModel.posterFor(
 ): String? = if (!settings.value.showPosters) null // "Show posters" off: logo only, no lookups
 // Sports: the channel's logo (game titles found random films and shows).
 else if (com.nuvio.tv.livetv.data.LiveTvPosterResolver.isSports(channel, program)) null
+// Picked by hand with Fix match: always wins.
+else if (fixedPoster(programTitle) != null) fixedPoster(programTitle)
 else if (channel != null && com.nuvio.tv.livetv.data.LiveTvPosterResolver.isChannelFiller(channel, program)) {
     // A 24/7 channel whose "listing" is just the channel ("24/7 South Park" all day, or no
     // guide at all): the show's poster, by the channel's name.
@@ -74,20 +87,8 @@ suspend fun LiveTvViewModel.recordingPosterFor(session: CatchupSession): String?
  */
 suspend fun LiveTvViewModel.details(channelKey: String, program: EpgProgram): EpgProgram {
     if (!repository.lightPrograms || program.description != null || program.people.isNotEmpty()) return program
-    val key = "$channelKey|${program.startMs}"
-    detailCache[key]?.let { return it }
-    val shift = settings.value.epgOffsetMinutes * 60_000L
-    val full = repository.programDetails(channelKey, program.startMs - shift) ?: return program
-    val merged = program.copy(
-        description = full.description,
-        category = full.category,
-        year = full.year,
-        people = full.people,
-        episode = program.episode ?: full.episode,
-        icon = program.icon ?: full.icon
-    )
-    detailCache[key] = merged
-    return merged
+    val version = GuideDetailsVersion(guideGeneration.value, settings.value.epgOffsetMinutes)
+    return detailCache.get(channelKey, program, version)
 }
 
 // ------------------------------------------------------------ 24/7 channels
@@ -102,7 +103,18 @@ suspend fun LiveTvViewModel.channelAbout(channel: LiveChannel, programTitle: Str
     if (!com.nuvio.tv.livetv.data.LiveTvPosterResolver.is247(channel)) return null
     val names = showNames247(channel, programTitle)
     // TMDB first: it knows shows, film series, actors and films by name.
-    matcher247.match(channel, names)?.let { return it.toMeta() }
+    matcher247.match(channel, names)?.let { match ->
+        val meta = match.toMeta()
+        // A person match's overview is built from a template ("Films directed by ….
+        // Known for …"): say it in the user's language when the pieces are known
+        // (older saved matches only carry the English wording, and keep it).
+        return if (match.kind == "person" && match.knownFor.isNotEmpty()) {
+            meta.copy(description = string(
+                if (match.directing) R.string.iptv_247_person_directed else R.string.iptv_247_person_with,
+                match.title, match.knownFor.joinToString(", ")
+            ))
+        } else meta
+    }
     for (name in names) posterResolver.aboutTitle(name, urgent)?.let { return it }
     return null
 }
@@ -146,12 +158,28 @@ fun LiveTvViewModel.findInNuvio(program: EpgProgram, channel: LiveChannel?, onTi
     if (LiveTvRepository.isPlaceholderTitle(program.title) ||
         com.nuvio.tv.livetv.data.LiveTvPosterResolver.isSports(channel, program)) { onSearch(searchTitle); return }
     viewModelScope.launch {
+        // Picked by hand with Fix match: that title, by its IMDb id with your own addons.
+        fixFor(program.title)?.let { fix ->
+            val type = fix.meta.rawType.ifBlank { fix.type }
+            val series = !type.equals("movie", ignoreCase = true)
+            val id = if (fix.addonBaseUrl == com.nuvio.tv.livetv.ondemand.VodMatchJson.TMDB_SOURCE) fix.meta.imdbId else fix.meta.id
+            if (id.isNullOrBlank()) { onSearch(fix.meta.name); return@launch }
+            val ep = if (series) guideSeasonEpisode(program.episode, program.title) else null
+            onTitle(NuvioTitle(id, type, fix.addonBaseUrl.takeIf { it != com.nuvio.tv.livetv.ondemand.VodMatchJson.TMDB_SOURCE }, ep?.first, ep?.second))
+            return@launch
+        }
         val hint = com.nuvio.tv.livetv.data.LiveTvPosterResolver.typeHint(program, channel)
         com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_finding_in_nuvio, titleMarks(program.title).title))
         val looking = com.nuvio.tv.livetv.record.LiveTvNotice.current.value
         val hit = try {
             withTimeoutOrNull(6_000) {
-                runCatching { posterResolver.titleFor(program.title, hint, urgent = true) }
+                // The guide's year, cast and description pick between same-named titles, the
+                // same way the poster is picked (it used to search by the name alone).
+                val full = if (channel != null) runCatching { details(channel.key, program) }.getOrDefault(program) else program
+                val clues = com.nuvio.tv.livetv.data.LiveTvPosterResolver.Clues(
+                    year = full.year, people = full.people, description = full.description
+                )
+                runCatching { posterResolver.titleFor(program.title, hint, clues, urgent = true) }
                     .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
             }
         } finally {
@@ -227,7 +255,7 @@ suspend fun LiveTvViewModel.logoChoices(
         out += com.nuvio.tv.livetv.data.LogoChoice(u, name, from, group, sc)
     }
     // Your other playlists (and other copies of this channel in the same one).
-    if ("playlists" !in off) repository.channels.value.asSequence()
+    if ("playlists" !in off) repository.guideChannels.value.asSequence()
         .filter { it.key != channel.key && !it.logo.isNullOrBlank() }
         .map { it to maxOf(score(norm(it.name)), it.tvgName?.let { n -> score(norm(n)) } ?: 0) }
         .filter { it.second > 0 }

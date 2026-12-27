@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Thiết lập cho TV này"</string>
-    <string name="tv_setup_desc">"Kiểm tra hộp, màn hình và hệ thống âm thanh rồi đề xuất cài đặt."</string>
-    <string name="tv_setup_intro">"Đọc những gì hộp, màn hình và hệ thống âm thanh hỗ trợ rồi đề xuất cài đặt, mỗi mục kèm lý do. Chỉ áp dụng đề xuất dựa trên thông tin đọc được. Hoàn tác đưa mọi thứ về như cũ."</string>
-    <string name="tv_setup_checking">"Đang kiểm tra TV này…"</string>
+    <string name="tv_setup_title">"Thiết lập cho thiết bị này"</string>
+    <string name="tv_setup_desc">"Kiểm tra thiết bị, màn hình và hệ thống âm thanh rồi đề xuất cài đặt."</string>
+    <string name="tv_setup_intro">"Đọc những gì thiết bị, màn hình và hệ thống âm thanh hỗ trợ rồi đề xuất cài đặt, mỗi mục kèm lý do. Chỉ áp dụng đề xuất dựa trên thông tin đọc được. Hoàn tác đưa mọi thứ về như cũ."</string>
+    <string name="tv_setup_checking">"Đang kiểm tra thiết bị này…"</string>
     <string name="tv_setup_fact_memory">"Bộ nhớ: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Màn hình: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Tùy bạn"</string>
     <string name="tv_setup_check_yourself">"Tự kiểm tra"</string>
     <string name="tv_setup_apply_title">"Áp dụng mọi đề xuất"</string>
-    <string name="tv_setup_apply_none">"Mọi thứ đã khớp với TV này."</string>
+    <string name="tv_setup_apply_none">"Mọi thứ đã khớp với thiết bị này."</string>
     <string name="tv_setup_undo_title">"Hoàn tác"</string>
     <string name="tv_setup_undo_subtitle">"Đưa lại các cài đặt mà lần Áp dụng tất cả gần nhất đã đổi."</string>
     <string name="tv_setup_recheck_title">"Kiểm tra lại"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Màn hình này chỉ có %1$s Hz, nên chuyển đổi không có tác dụng mà có thể làm tối hình."</string>
     <string name="tv_setup_live_afr_title">"Khớp tốc độ khung hình (Live TV)"</string>
     <string name="tv_setup_res_title">"Khớp độ phân giải"</string>
-    <string name="tv_setup_res_choice">"Quyết định TV hay hộp này phóng to độ phân giải thấp. Cái nào đẹp hơn tùy TV của bạn, nên bạn tự chọn."</string>
+    <string name="tv_setup_res_choice">"Quyết định TV hay thiết bị này phóng to độ phân giải thấp. Cái nào đẹp hơn tùy TV của bạn, nên bạn tự chọn."</string>
     <string name="tv_setup_res_inert">"Màn hình này chỉ có một độ phân giải, nên mục này không có tác dụng."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision Profile 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Màn hình này hiển thị Dolby Vision: Tự động chuyển đổi Profile 7 để phát dưới dạng Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Âm thanh đi qua %1$s, vốn mang được định dạng gốc. Ép Dolby Digital chỉ làm giảm chất lượng."</string>
     <string name="tv_setup_ac3_unknown">"Âm thanh không đi qua HDMI (hoặc không đọc được). Chỉ bật nếu bạn dùng cáp quang."</string>
     <string name="tv_setup_managed_title">"Để ứng dụng chọn bộ đệm"</string>
-    <string name="tv_setup_managed_reason">"Tính theo %1$s GB bộ nhớ của hộp này, nên không bao giờ bị thiếu."</string>
+    <string name="tv_setup_managed_reason">"Tính theo %1$s GB bộ nhớ của thiết bị này, nên không bao giờ bị thiếu."</string>
     <string name="tv_setup_large_title">"Cho phép bộ đệm lớn"</string>
-    <string name="tv_setup_large_small_box">"Hộp này có %1$s GB bộ nhớ, quá ít cho bộ đệm lớn."</string>
-    <string name="tv_setup_large_ok">"Hộp này có %1$s GB bộ nhớ, đủ cho cả hai."</string>
+    <string name="tv_setup_large_small_box">"Thiết bị này có %1$s GB bộ nhớ, quá ít cho bộ đệm lớn."</string>
+    <string name="tv_setup_large_ok">"Thiết bị này có %1$s GB bộ nhớ, đủ cho cả hai."</string>
     <string name="tv_setup_tunneling_title">"Phát qua tunnel"</string>
     <string name="tv_setup_tunneling_reason">"Một số hộp gặp lỗi tua hoặc lệch tiếng với tính năng này, và không thể đọc trước được. Hãy tắt nếu bạn gặp."</string>
     <plurals name="tv_setup_apply_count">
@@ -68,4 +68,13 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"Đã đổi %d"</item>
     </plurals>
+    <string name="best_match_title">"Khớp nhất"</string>
+    <string name="best_match_sub">"Tìm nguồn ngay khi mở trang của một tựa và chọn nguồn tốt nhất cho thiết bị này, để sẵn sàng khi bạn nhấn Phát. Nguồn được chọn hiện dưới tên và là Phát bản tốt nhất ở đầu danh sách nguồn. Hãy tắt nếu có tiện ích tự thêm hoặc tải nội dung khi được tìm kiếm."</string>
+    <string name="load_before_play_title">Tải trước khi phát</string>
+    <string name="load_before_play_sub">Tải vài giây đầu của video đã chọn trong khi trang tiêu đề đang mở, để bắt đầu nhanh hơn khi bạn nhấn Phát. Dùng một ít dữ liệu ngay cả khi bạn không phát. Không bao giờ dùng dữ liệu di động.</string>
+    <string name="switch_sources_that_stop_title">"Đổi nguồn hay bị dừng"</string>
+    <string name="switch_sources_that_stop_sub">"Nếu một nguồn bị treo hoặc cứ dừng liên tục khi bạn đang xem, Nuvio sẽ thử các nguồn khác và phát tiếp bằng nguồn nhanh hơn từ đúng vị trí đó. Với nguồn do bạn tự chọn, Nuvio sẽ hỏi trước."</string>
+    <string name="source_stops_title">"Nguồn này cứ bị dừng"</string>
+    <string name="source_stops_body">"Nguồn tải không đủ nhanh. Một nguồn khác có thể phát mượt hơn, từ đúng vị trí này."</string>
+    <string name="source_stopped_switched">"Nguồn trước cứ bị dừng. Đang phát nguồn khác."</string>
 </resources>

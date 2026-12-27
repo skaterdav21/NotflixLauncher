@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ समय बदलें</string>
     <string name="iptv_gp_more_captions">और कैप्शन ट्रैक</string>
     <string name="iptv_gp_until_i_stop">जब तक मैं रोकूँ नहीं</string>
-    <string name="iptv_gp_my_groups">\"मेरे ग्रुप\"</string>
+    <string name="iptv_gp_my_groups">"मेरे ग्रुप"</string>
     <string name="iptv_gp_first_list">पहली लिस्ट</string>
     <string name="iptv_gp_last_used">आख़िरी उपयोग किया गया</string>
     <string name="iptv_gp_playlist_group">%1$s · प्लेलिस्ट ग्रुप</string>
     <string name="iptv_gp_your_group">आपका ग्रुप</string>
     <string name="iptv_gp_group_not_found">ग्रुप नहीं मिला</string>
     <string name="iptv_gp_not_in_playlists">अभी आपकी प्लेलिस्ट में नहीं है</string>
+    <string name="iptv_gp_nutube_connected">"आपका nuTube अकाउंट कनेक्ट है"</string>
+    <string name="iptv_gp_nutube_get_code">"youtube.com/activate पर डालने के लिए कोड पाएँ"</string>
+    <string name="iptv_gp_nutube_go_to">"अपने फ़ोन या कंप्यूटर पर %1$s पर जाएँ और डालें:"</string>
 </resources>

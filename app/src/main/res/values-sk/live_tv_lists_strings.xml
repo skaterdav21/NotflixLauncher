@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Uložiť</string>
+    <string name="live_tv_list_channels_title">"Kanály zo zoznamov"</string>
+    <string name="live_tv_list_channels_description">"Kanál zo zoznamu prehráva tituly z označených zoznamov jeden po druhom ako živá TV. Seriály pokračujú ďalšou epizódou."</string>
+    <string name="live_tv_list_channel_new">"Nový kanál zo zoznamu"</string>
+    <string name="live_tv_list_channel_edit">"Upraviť kanál zo zoznamu"</string>
+    <string name="live_tv_list_channel_name_hint">"Názov kanála (voliteľné)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Zoznamy v tomto kanáli"</string>
+    <string name="live_tv_list_channel_loading_lists">"Hľadajú sa vaše zoznamy…"</string>
+    <string name="live_tv_list_channel_no_lists">"Nenašli sa žiadne zoznamy. Nainštalujte doplnok s katalógmi alebo vytvorte kolekciu."</string>
+    <string name="live_tv_list_channel_delete">"Odstrániť kanál"</string>
+    <string name="live_tv_list_channel_none">"Zatiaľ žiadne kanály zo zoznamov"</string>
+    <string name="live_tv_list_channel_summary">"Zoznamy: %1$d"</string>
+    <string name="live_tv_list_finding">"Hľadá sa stream pre %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox sťahuje %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Tento kanál sa nepodarilo prehrať: %1$s"</string>
 </resources>

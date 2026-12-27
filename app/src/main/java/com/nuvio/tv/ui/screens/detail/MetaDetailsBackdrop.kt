@@ -1,7 +1,11 @@
 package com.nuvio.tv.ui.screens.detail
 import androidx.compose.ui.platform.testTag
 
+import com.nuvio.tv.mobile.MobileDetailPicture
+import com.nuvio.tv.mobile.MobileDetailShade
 import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.rememberBackdropFocusState
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -38,6 +42,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.draw.drawWithCache
 import com.nuvio.tv.ui.components.BackgroundTrailerRequestEffect
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
@@ -167,6 +172,7 @@ internal fun BackdropLayer(
     onTrailerProgressChanged: (Long, Long) -> Unit,
     onTrailerEnded: () -> Unit,
     isScrolledPastHero: Boolean,
+    pageScroll: () -> Int = { 0 },
     leftGradient: ImageBitmap,
     bottomGradient: ImageBitmap,
 ) {
@@ -174,6 +180,10 @@ internal fun BackdropLayer(
     var showHeroBackdropUnderlay by remember(heroBackdropRequest, backdropRequest) {
         mutableStateOf(heroBackdropRequest != null)
     }
+    // Upright, the picture stands at the top of the page and moves up with it, so it needn't dim once the page is scrolled.
+    val upright = rememberIsMobileView()
+    val pictureDims = isScrolledPastHero && !upright
+    val focus = rememberBackdropFocusState(if (upright) backdropRequest.data as? String else null)
     val isBackgroundTrailerPaused =
         isBackgroundTrailerPlaying && pauseBackgroundTrailerOnScroll && isScrolledPastHero
     val isBackgroundTrailerVisible = isBackgroundTrailerPlaying && !isBackgroundTrailerPaused
@@ -195,7 +205,7 @@ internal fun BackdropLayer(
         targetValue = when {
             isTrailerPlaying && isTrailerShown -> 0f
             isBackgroundTrailerVisible && isTrailerShown -> 0f
-            isScrolledPastHero -> 0.15f
+            pictureDims -> 0.15f
             else -> 1f
         },
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 220 else 280),
@@ -212,28 +222,43 @@ internal fun BackdropLayer(
         label = "trailerFade"
     )
     val gradientAlphaState = animateFloatAsState(
-        targetValue = if ((isTrailerPlaying && isTrailerShown) || isScrolledPastHero) 0f else 1f,
+        targetValue = if ((isTrailerPlaying && isTrailerShown) || pictureDims) 0f else 1f,
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 220 else 280),
         label = "gradientFade"
     )
     Box(modifier = Modifier.fillMaxSize()) {
         // Show hero backdrop from previous screen as persistent underlay
         // to prevent flash/re-render during navigation transition
-        if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
+        if (upright) {
+            val visible = { backdropAlphaState.value }
+            // The one from the page before stays until this one is framed.
+            if (heroBackdropRequest != null && (showHeroBackdropUnderlay || !focus.isResolved)) {
+                MobileDetailPicture(heroBackdropRequest, visible = visible, scroll = pageScroll)
+            }
+            MobileDetailPicture(backdropRequest, focus, visible, pageScroll, onLoaded = { showHeroBackdropUnderlay = false })
+        } else if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
             AsyncImage(
                 model = heroBackdropRequest,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                alpha = backdropAlphaState.value,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        alpha = backdropAlphaState.value
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    },
                 contentScale = ContentScale.Crop,
                 alignment = if (notflix) androidx.compose.ui.BiasAlignment(0f, -.6f) else Alignment.TopEnd
             )
         }
-        AsyncImage(
+        if (!upright) AsyncImage(
             model = backdropRequest,
             contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            alpha = backdropAlphaState.value,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    alpha = backdropAlphaState.value
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                },
             onSuccess = { showHeroBackdropUnderlay = false },
             contentScale = ContentScale.Crop,
             alignment = if (notflix) androidx.compose.ui.BiasAlignment(0f, -.6f) else Alignment.TopEnd
@@ -248,7 +273,6 @@ internal fun BackdropLayer(
                     videoUrl = trailerUrl,
                     audioUrl = trailerAudioUrl,
                     isPaused = isTrailerPlaybackPaused,
-                    takesSound = true,
                     cropToFill = isBackgroundTrailerPlaying,
                     autoCropLetterbox = isBackgroundTrailerPlaying,
                     seekRequestToken = if (showTrailerControls) trailerSeekToken else 0,
@@ -273,7 +297,6 @@ internal fun BackdropLayer(
                 trailerAudioUrl = trailerAudioUrl,
                 isPlaying = isTrailerPlaying || isBackgroundTrailerPlaying,
                 isPaused = isTrailerPlaybackPaused,
-                takesSound = true,
                 seekRequestToken = if (showTrailerControls) trailerSeekToken else 0,
                 seekDeltaMs = if (showTrailerControls) trailerSeekDeltaMs else 0L,
                 onRemoteKey = onTrailerControlKey,
@@ -292,6 +315,8 @@ internal fun BackdropLayer(
         }
         if (notflix) {
             Box(Modifier.fillMaxSize().notflixDetailScrim { gradientAlphaState.value })
+        } else if (upright) {
+            MobileDetailShade({ gradientAlphaState.value }, pageScroll)
         } else {
             Box(
                 modifier = Modifier

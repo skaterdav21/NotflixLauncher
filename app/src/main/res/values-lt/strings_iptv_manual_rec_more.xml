@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Tas laikas jau praėjo. Pasirinkite vėlesnę dieną ar laiką.</string>
     <string name="iptv_mr_bad_time">Nepavyko suprasti „%1$s“ kaip laiko. Bandykite 8:30 PM arba 20:30.</string>
     <string name="iptv_mr_set">Nustatyti</string>
+    <string name="iptv_mr_repeat_note">"Įrašo kas savaitę šiomis dienomis, kol nesustabdysite skiltyje „Įrašai“."</string>
 </resources>

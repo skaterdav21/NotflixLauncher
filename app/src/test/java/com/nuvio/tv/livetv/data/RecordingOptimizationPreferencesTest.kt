@@ -8,6 +8,7 @@ import com.nuvio.tv.livetv.sync.CloudPreferencePatch
 import com.nuvio.tv.livetv.sync.DeviceSettingsBackup
 import com.nuvio.tv.livetv.sync.PlaybackSettingsBackup
 import com.nuvio.tv.livetv.sync.SyncParts
+import com.nuvio.tv.settings.sharing.SharingPolicy
 import com.nuvio.vpn.android.VpnBackup
 import io.mockk.Runs
 import io.mockk.every
@@ -50,6 +51,7 @@ class RecordingOptimizationPreferencesTest {
         mockkStatic(VpnBackup::class)
         every { VpnBackup.prepareExport(any<Context>(), null) } returns "{\"version\":1,\"profiles\":[]}"
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
+        SharingPolicy.install(null) { true }
     }
 
     @After fun cleanup() {
@@ -172,11 +174,9 @@ class RecordingOptimizationPreferencesTest {
             names.forEach { key ->
                 assertNull(SyncParts.partOf(key))
                 assertFalse(parts.strip(saved).has(key))
-                // Since beta.6.2 keep() leaves a never-synced key at the other side's own value instead
-                // of dropping it: the upload sends the cloud's value back, a restore keeps this device's.
-                // Either way the compression choice never crosses over.
-                assertEquals(local.get(key).toString(), parts.keep(saved, local).opt(key)?.toString())
-                assertEquals(local.get(key).toString(), parts.freshen(local, saved).opt(key)?.toString())
+                // Since 1.2.0 the old compression choices are left out on both sides.
+                assertFalse(parts.keep(saved, local).has(key))
+                assertFalse(parts.freshen(local, saved).has(key))
             }
         }
         assertEquals(0, CloudPreferencePatch.onlyChoices(saved).length())

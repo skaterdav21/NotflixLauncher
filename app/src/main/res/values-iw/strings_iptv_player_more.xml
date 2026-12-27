@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">כתוביות</string>
     <string name="iptv_pl_si_buffered">במאגר</string>
     <string name="iptv_pl_si_source">מקור</string>
+    <string name="iptv_pl_no_channel">"אין ערוץ %1$s"</string>
+    <string name="iptv_pl_no_sources">"לא נמצאו מקורות"</string>
+    <string name="iptv_pl_switching_source">"מחליפים מקור…"</string>
+    <string name="iptv_pl_source_failed">"לא ניתן לנגן את המקור הזה"</string>
+    <string name="iptv_pl_si_shape_ignored">"(יחס הסטרים לא נלקח בחשבון: הוא מציין %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(יחס הסטרים)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

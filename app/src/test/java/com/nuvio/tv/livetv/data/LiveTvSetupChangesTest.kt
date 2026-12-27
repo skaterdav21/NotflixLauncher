@@ -49,6 +49,8 @@ class LiveTvSetupChangesTest {
     private lateinit var directory: File
     private lateinit var preferences: LiveTvPreferences
     private lateinit var store: DataStore<Preferences>
+    /** Only a change that never comes waits this long: 5 s was too short when other tests kept the machine busy. */
+    private val BUSY_MACHINE_MS = 30_000L
     private val listeners = CopyOnWriteArrayList<Runnable>()
     private val exports = AtomicInteger()
     private var vpnSetup = "{\"version\":1,\"profiles\":[]}"
@@ -119,14 +121,14 @@ class LiveTvSetupChangesTest {
             }
         }
         try {
-            withTimeout(5_000) { ready.await(); while (listeners.isEmpty()) delay(1) }
+            withTimeout(BUSY_MACHINE_MS) { ready.await(); while (listeners.isEmpty()) delay(1) }
             exports.set(0)
             block(snapshots)
         } finally { job.cancelAndJoin(); snapshots.close() }
         assertTrue(listeners.isEmpty())
     }
 
-    private suspend fun Channel<JSONObject>.next(): JSONObject = withTimeout(5_000) { receive() }
+    private suspend fun Channel<JSONObject>.next(): JSONObject = withTimeout(BUSY_MACHINE_MS) { receive() }
 
     @Test fun `recording compression edits and profile aliases never trigger automatic upload`() = runBlocking {
         val keys = listOf("recording_optimization_p2", "tv_setting_v1_live_recording_optimization",
@@ -248,7 +250,7 @@ class LiveTvSetupChangesTest {
             listener.run() // Before the DataStore baseline is available.
             AutoCloseable { listeners -= listener }
         }
-        assertEquals(2, withTimeout(5_000) { preferences.changes.take(2).toList().size })
+        assertEquals(2, withTimeout(BUSY_MACHINE_MS) { preferences.changes.take(2).toList().size })
         assertTrue(listeners.isEmpty())
     }
 

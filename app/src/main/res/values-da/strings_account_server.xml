@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Server"</string>
+    <string name="account_server_subtitle">"Bruger %1$s. Opret forbindelse til din egen Nuvio-server, eller skift tilbage."</string>
+    <string name="account_server_official">"den officielle Nuvio-server"</string>
+</resources>

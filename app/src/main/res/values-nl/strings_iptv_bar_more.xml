@@ -15,8 +15,6 @@
     <string name="iptv_bar_bell">Bel</string>
     <string name="iptv_bar_bell_hint">Volg het programma, of zet de film op je Agenda</string>
     <string name="iptv_bar_tag_catchup">TERUGKIJKEN</string>
-    <string name="iptv_bar_tag_paused">GEPAUZEERD LIVE</string>
-    <string name="iptv_bar_up_next_heading">HIERNA</string>
     <string name="iptv_bar_mv_back_all">Terug: alle panelen</string>
     <string name="iptv_bar_mv_hold_full">Houd OK ingedrukt: volledig scherm</string>
     <string name="iptv_bar_mv_pick_game_again">OK: kies een andere wedstrijd</string>
@@ -29,4 +27,8 @@
     <string name="iptv_bar_mv_full_screen">Volledig scherm</string>
     <string name="iptv_bar_mv_exit">Afsluiten</string>
     <string name="iptv_bar_tied">gelijk</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE-TV"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_mv_streams">"Streams"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

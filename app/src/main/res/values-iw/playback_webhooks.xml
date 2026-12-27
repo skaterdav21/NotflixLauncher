@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhooks של ניגון</string>
+    <string name="webhook_summary">שליחת אירועי ניגון אל Home Assistant או שירות אוטומציה אחר.</string>
+    <string name="webhook_local">רק במכשיר הזה. חל על כל הפרופילים. יש להשתמש בכתובת מהימנה.</string>
+    <string name="webhook_enable">שליחת אירועי ניגון</string>
+    <string name="webhook_privacy">משתף כותרות, זמני ניגון ופרטי פרקים נבחרים. מחקו את ה-URL כדי לנתק.</string>
+    <string name="webhook_url">כתובת Webhook</string>
+    <string name="webhook_prompt">הזינו את כתובת ה-webhook הפרטית</string>
+    <string name="webhook_configured">נשמר במכשיר הזה. בחרו כדי להחליף או למחוק.</string>
+    <string name="webhook_invalid">השתמשו ב-HTTPS או בכתובת HTTP מקומית כמו http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">סרטים</string>
+    <string name="webhook_episodes">פרקי סדרות</string>
+    <string name="webhook_live">טלוויזיה בשידור חי</string>
+    <string name="webhook_live_detail">כולל את שם הערוץ. תצוגות מקדימות של המדריך ו-Multiview אינן נכללות.</string>
+    <string name="webhook_chapters">מעברי פרקים</string>
+    <string name="webhook_credits">תחילת כתוביות הסיום</string>
+    <string name="webhook_credits_detail">דרוש סימון מזוהה של כתוביות הסיום. לעולם לא לפי זמן הניגון בלבד.</string>
+    <string name="webhook_continuous">שמירת רצף הפרקים</string>
+    <string name="webhook_continuous_detail">בניגון אוטומטי, שליחת החלפת פרק במקום עצירה והתחלה.</string>
+    <string name="webhook_test">בדיקת webhook</string>
+    <string name="webhook_test_detail">שליחת אירוע בדיקה ללא פרטי צפייה, גם כשהאירועים כבויים.</string>
+    <string name="webhook_sending">שולח בדיקה…</string>
+    <string name="webhook_sent">הבדיקה נמסרה</string>
+    <string name="webhook_failed">הבדיקה נכשלה. בדקו את ה-URL, הרשת וגישת ה-VPN למכשירים מקומיים.</string>
+</resources>

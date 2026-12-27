@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">பார்த்தது</string>
     <string name="iptv_recordings_new">புதியது</string>
     <string name="iptv_recordings_breadcrumb">பதிவுகள்  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"இன்னும் %d இப்போது பதிவாகிறது"</item>
+        <item quantity="other">"இன்னும் %d இப்போது பதிவாகின்றன"</item>
+    </plurals>
 </resources>

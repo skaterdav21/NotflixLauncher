@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Indstillinger</string>
+    <string name="music_settings_applied">Anvendt på musikafspilleren.</string>
+    <string name="music_latest_release">"Seneste udgivelse"</string>
+    <string name="music_about_artist">"Om kunstneren"</string>
+    <string name="music_more_from">"Mere fra %1$s"</string>
+</resources>

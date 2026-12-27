@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.thumbs
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.Image
 import com.nuvio.tv.R
 import androidx.compose.foundation.background
@@ -21,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
@@ -29,12 +30,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import kotlin.math.roundToInt
 
 private val PreviewShape = RoundedCornerShape(10.dp)
-private val PreviewBack = Color(0xF20E1218)
+private val PreviewBack = com.nuvio.tv.ui.theme.NuvioPrimitives.neutral950.copy(alpha = 0.95f)
 
 /**
  * The seek thumbnail above the seek bar: the picture (or why there's none) and the time.
@@ -64,14 +64,14 @@ fun SeekThumbAbove(
         content = {
             Column(
                 Modifier.clip(PreviewShape).background(PreviewBack)
-                    .border(1.dp, Color.White.copy(alpha = 0.14f), PreviewShape)
+                    .border(1.dp, LiveLook.Tint.copy(alpha = 0.14f), PreviewShape)
                     .padding(4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 Box(
                     Modifier.size(width = 192.dp, height = 108.dp).clip(RoundedCornerShape(7.dp))
-                        .background(Color.Black.copy(alpha = 0.55f)),
+                        .background(LiveLook.Shade.copy(alpha = 0.55f)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (bitmap != null) {
@@ -84,8 +84,8 @@ fun SeekThumbAbove(
                     } else {
                         Text(
                             message.orEmpty(),
-                            color = Color.White.copy(alpha = 0.78f),
-                            fontSize = 12.sp,
+                            color = LiveLook.Tint.copy(alpha = 0.78f),
+                            fontSize = LiveType.Small,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(horizontal = 12.dp)
                         )
@@ -93,8 +93,8 @@ fun SeekThumbAbove(
                 }
                 Text(
                     timeLabel,
-                    color = Color.White,
-                    fontSize = 13.sp,
+                    color = LiveLook.OnImage,
+                    fontSize = LiveType.Body,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().height(18.dp)
@@ -133,6 +133,7 @@ private fun seekThumbMessageText(context: android.content.Context, message: Stri
         SeekThumbs.MSG_PROTECTED -> R.string.iptv_thumbs_msg_protected
         SeekThumbs.MSG_TORRENT -> R.string.iptv_thumbs_msg_torrent
         SeekThumbs.MSG_ONE_DECODER -> R.string.iptv_thumbs_msg_one_decoder
+        SeekThumbs.MSG_YOUTUBE -> R.string.iptv_thumbs_msg_youtube
         "No thumbnails for this kind of link" -> R.string.iptv_thumbs_msg_link_kind
         "This stream couldn't be read for thumbnails" -> R.string.iptv_thumbs_msg_unreadable
         "This stream's pieces are too large for thumbnails" -> R.string.iptv_thumbs_msg_pieces_large

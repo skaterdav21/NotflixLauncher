@@ -349,7 +349,10 @@ class AutoSyncReliabilityAndEdgeCasesTest {
         serveMkvAndSrt(mkv2, "/unflagged-forced.mkv", buildSrt(shiftCues(unflagged, 6_150L)), "/unflagged-ext.srt") { mkvUrl, srtUrl ->
             val resolved = AutomaticSubtitleSync.findTimelineRetime(mkvUrl, srtUrl, emptyMap(), preferredLanguage = "en")!!
             assertTrue(resolved.timeline.confident)
-            assertTrue(abs(resolved.timeline.alignmentInterceptMs + 6_150.0) <= 30.0)
+            // The overall offset is only an estimate here (each line is then fitted), so check the times shown.
+            assertEquals(unflagged.size, resolved.timeline.cues.size)
+            val errors = resolved.timeline.cues.mapIndexed { i, cue -> abs(cue.startTimeMs - unflagged[i].startTimeMs) }
+            assertTrue("Off by $errors ms", errors.all { it <= 60L } && errors.count { it > 30L } <= 1)
         }
     }
 

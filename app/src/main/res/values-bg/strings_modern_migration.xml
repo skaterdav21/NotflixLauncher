@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Премести най-горе</string>
+    <string name="mui_move_to_bottom">Премести най-долу</string>
+    <string name="mui_checklist_keys">Наляво: нищо · Надясно: всички · Назад: запази</string>
+    <string name="mui_cups">Купи</string>
+    <string name="mui_highlights_recaps">Акценти и обобщения</string>
+    <string name="mui_league_hold_ok">Задръжте OK върху лига за опциите ѝ</string>
+    <string name="mui_where_to_watch">Къде да гледате</string>
+    <string name="mui_trailers_highlights">Трейлъри и акценти</string>
+    <string name="mui_no_ufc_events">Все още няма UFC събития.</string>
+    <string name="mui_no_video_event">Все още няма видео за това събитие</string>
+    <string name="mui_none_of_channels">Нито един от каналите ви още не го показва</string>
+    <string name="mui_top_bar">Горна лента</string>
+    <string name="mui_top_bar_hint">OK добавя бутон в лентата или го маха. Задръжте OK върху спорт в лентата, за да го преместите.</string>
+    <string name="mui_remove_sport">Премахни спорта</string>
+    <string name="sports_row_remove_hint" formatted="true">Маха го от реда. За да го върнете, натиснете и задръжте „%1$s“.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s като гост на %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Няма класиране за %1$s</string>
+    <string name="sports_pick_day">Изберете ден</string>
+    <string name="side_menu_apps_sub">Всички приложения на това устройство</string>
+    <string name="side_menu_nutube_sub">YouTube: начало, абонаменти, плейлисти и търсене</string>
+    <string name="side_menu_music_sub">YouTube Music: песни, текстове, изтегляния и вашата библиотека</string>
+    <string name="side_menu_pinned_sub">Закачено приложение. Моливът го преименува в менюто.</string>
+    <string name="touch_thumbs_sub">Докоснете заглавие, за да промените или изчистите оценката му</string>
+    <string name="touch_spoiler">Докоснете, за да видите спойлера.</string>
+    <string name="touch_ambient_sub">Запълва екрана с фонове, когато не е докосван известно време</string>
+    <string name="touch_profile_idle_sub">Връща към избора на профил, когато Nuvio не е използван известно време.</string>
+    <string name="mui_remove_from_top_bar">Махни от горната лента</string>
+    <string name="mui_unpin_league">Откачи %1$s</string>
+    <string name="mui_stop_following_league">Спри да следиш %1$s</string>
+    <string name="mui_pin_league">Закачи %1$s</string>
+    <string name="mui_league_off_hint">Маха я от Моите спортове и Таблиците</string>
+    <string name="mui_league_on_hint">Показва я в Моите спортове и Таблиците</string>
+    <string name="mui_league_from_team">%1$s идва от отбор, който следите</string>
+    <string name="mui_unfollow_team_hint">Спрете да следите отбора, за да я премахнете</string>
+    <string name="mui_no_league_matches">Няма мачове: %1$s</string>
+    <string name="mui_league_unpinned">%1$s е откачена</string>
+    <string name="mui_league_pinned">%1$s е закачена</string>
+    <string name="mui_league_removed">%1$s е премахната</string>
+</resources>

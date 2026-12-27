@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Karta pod lištou (▼ ju otvorí)</string>
     <string name="iptv_bar_bell">Zvonček</string>
     <string name="iptv_bar_bell_hint">Sledovať program alebo pridať film do kalendára</string>
-    <string name="iptv_bar_tag_live">● NAŽIVO</string>
-    <string name="iptv_bar_tag_paused">POZASTAVENÉ NAŽIVO</string>
-    <string name="iptv_bar_up_next_heading">ĎALEJ</string>
     <string name="iptv_bar_mv_back_all">Späť: všetky okná</string>
     <string name="iptv_bar_mv_hold_full">Podržte OK: celá obrazovka</string>
     <string name="iptv_bar_mv_pick_game_again">OK: vybrať iný zápas</string>
@@ -32,4 +29,6 @@
     <string name="iptv_bar_catchup">Archív</string>
     <string name="iptv_bar_mv_exit">Ukončiť</string>
     <string name="iptv_bar_tied">rovnako</string>
+    <string name="iptv_bar_mv_live_tv">"ŽIVÁ TV"</string>
+    <string name="iptv_bar_tag_catchup">"ARCHÍV"</string>
 </resources>

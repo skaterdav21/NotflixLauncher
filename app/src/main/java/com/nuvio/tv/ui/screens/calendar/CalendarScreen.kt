@@ -1,8 +1,8 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,6 +48,7 @@ import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.ui.screens.home.NextUpInfo
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun CalendarScreen(
@@ -66,7 +67,7 @@ fun CalendarScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
             .padding(top = NuvioTheme.spacing.xl)
     ) {
         CalendarHeader(
@@ -127,7 +128,8 @@ private fun CalendarHeader(
             style = MaterialTheme.typography.headlineMedium,
             color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.5.sp
+            letterSpacing = 0.5.sp,
+            modifier = Modifier.spokenHeading()
         )
         if (showUpdating) {
             Text(

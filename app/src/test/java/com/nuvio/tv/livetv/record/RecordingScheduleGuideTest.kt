@@ -29,6 +29,8 @@ class RecordingScheduleGuideTest {
 
     private fun scheduler(context: Context): LiveTvRecordingScheduler {
         every { context.filesDir } returns files.root
+        every { context.getString(any(), *anyVararg()) } returns "Recording status"
+        every { context.getString(any()) } returns "Recording status"
         every { context.getSystemService(Context.ALARM_SERVICE) } returns null
         // The alarm notice reads its text from strings (d4fcb69d6); without this the background fire
         // throws on the mock and the error lands in whichever test runs next.

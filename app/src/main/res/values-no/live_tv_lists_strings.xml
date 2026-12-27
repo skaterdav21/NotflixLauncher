@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Lagre</string>
+    <string name="live_tv_list_channels_title">"Listekanaler"</string>
+    <string name="live_tv_list_channels_description">"En listekanal spiller titlene fra listene du velger, én etter én, som direkte-TV. Serier spiller neste episode."</string>
+    <string name="live_tv_list_channel_new">"Ny listekanal"</string>
+    <string name="live_tv_list_channel_edit">"Rediger listekanal"</string>
+    <string name="live_tv_list_channel_name_hint">"Kanalnavn (valgfritt)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Lister i denne kanalen"</string>
+    <string name="live_tv_list_channel_loading_lists">"Finner listene dine…"</string>
+    <string name="live_tv_list_channel_no_lists">"Fant ingen lister. Installer et tillegg med kataloger, eller lag en samling."</string>
+    <string name="live_tv_list_channel_delete">"Slett kanal"</string>
+    <string name="live_tv_list_channel_none">"Ingen listekanaler ennå"</string>
+    <string name="live_tv_list_channel_summary">"%1$d lister"</string>
+    <string name="live_tv_list_finding">"Finner en strøm for %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox laster ned %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Kunne ikke spille denne kanalen: %1$s"</string>
 </resources>

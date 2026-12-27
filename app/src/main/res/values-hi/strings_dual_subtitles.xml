@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"ऑफ"</string>
+    <string name="dual_sub_size">"आकार"</string>
+    <string name="dual_sub_color">"रंग"</string>
+    <string name="dual_sub_title">"दूसरा सबटाइटल"</string>
+    <string name="dual_sub_slot_1">"सबटाइटल 1"</string>
+    <string name="dual_sub_slot_2">"सबटाइटल 2"</string>
+    <string name="dual_sub_same_as_main">"मुख्य जैसा"</string>
+    <string name="dual_sub_color_soft_yellow">"हल्का पीला"</string>
+    <string name="dual_sub_color_grey">"स्लेटी"</string>
+    <string name="dual_sub_above_main">"मुख्य के ऊपर"</string>
+    <string name="dual_sub_top">"स्क्रीन के ऊपर"</string>
+    <string name="dual_sub_auto">"अपने आप दिखाएँ"</string>
+    <string name="dual_sub_auto_desc">"वीडियो में इस भाषा का सबटाइटल होने पर दूसरा सबटाइटल चालू करता है"</string>
+    <string name="dual_sub_settings_desc">"मुख्य सबटाइटल के साथ अपनी अलग स्टाइल में दिखता है। प्लेयर के सबटाइटल मेनू में \"सबटाइटल 2\" टैब से चुनें। सिर्फ़ ExoPlayer में।"</string>
+    <string name="dual_sub_color_white">"सफ़ेद"</string>
+    <string name="dual_sub_color_yellow">"पीला"</string>
+    <string name="dual_sub_color_cyan">"सियान"</string>
+    <string name="dual_sub_color_green">"हरा"</string>
+    <string name="dual_sub_position">"स्थान"</string>
+</resources>

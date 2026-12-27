@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Naršykite ir leiskite failus savo %1$s debesyje.</string>
+    <string name="cloud_library_sign_in_again">Jūsų prisijungimas prie %1$s baigėsi. Prijunkite iš naujo skiltyje „%2$s“.</string>
+</resources>

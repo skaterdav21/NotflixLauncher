@@ -15,6 +15,7 @@ import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.TidyHiddenEntry
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.TidyPart
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.TidySettings
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.VodPlaylistChoice
+import com.nuvio.tv.ui.util.localizedGenreLabel
 
 /** Tidy View's Adult card is locked: opening it asks for the parental PIN. */
 fun OnDemandViewModel.isTidyFolderLocked(folderId: String): Boolean = folderId == TidyIds.ADULT_FOLDER && tidyAdultLocked
@@ -55,6 +56,8 @@ fun OnDemandViewModel.saveTidyHidden(hidden: Set<String>) {
         if (homeActive) loadHome()
     }
 }
+/** How many titles each Tidy View folder holds (genres, Other, directors), for the Modern Interface's tiles. */
+@Volatile internal var tidyFolderCounts: Map<String, Int> = emptyMap()
 /** One page of a row: the provider's group, or a Tidy View row or folder. */
 internal suspend fun OnDemandViewModel.readHomePage(c: VodCategory, limit: Int, offset: Int, sort: VodSort, seed: Long): List<VodItem> {
     val merge = settings.value.vodMergeDuplicates
@@ -79,6 +82,7 @@ fun OnDemandViewModel.tidyFolderRows(folderId: String): List<String> =
     homeGroups.map { it.first }.filter { TidyIds.folderIdOf(it) == folderId }.sortedBy { it.kind.ordinal }.map { it.uid }
 /** A Tidy View folder's name ("Comedy", a director's name). */
 fun OnDemandViewModel.tidyFolderName(folderId: String): String? = tidyFolderNames[folderId]
+internal fun OnDemandViewModel.tidyFolderCount(folderId: String): Int? = tidyFolderCounts[folderId]
 /** A Tidy View folder was opened: read the first page of each of its rows now. */
 fun OnDemandViewModel.openTidyFolderPage(folderId: String) {
     val rows = tidyFolderRows(folderId)
@@ -91,12 +95,12 @@ fun OnDemandViewModel.tidyFolderTitle(uid: String): String? = homeGroups.firstOr
 fun OnDemandViewModel.savedSort(uid: String): String? = homeSorts[uid]
 /** Folders that were read and have nothing in them (their See all says so instead of loading). */
 internal fun OnDemandViewModel.emptyFolders(): Set<String> = homeGroups.asSequence().map { it.first }
-    .filter { TidyIds.isFolder(it) && it.uid !in homeRefreshNeeded && homeItems[it.uid].isNullOrEmpty() }
+    .filter { TidyIds.isFolder(it) && (it.uid !in homeRefreshNeeded || (homeReadFailures[it.uid] ?: 0) >= 2) && homeItems[it.uid].isNullOrEmpty() }
     .map { it.uid }.toSet()
 /** Tidy View on or off (saved for this profile); the page is rebuilt. */
 fun OnDemandViewModel.setTidy(on: Boolean) {
     if (on == _home.value.tidy) return
-    _home.value = _home.value.copy(tidy = on, rows = emptyList(), collections = emptyList(), loading = true)
+    _home.value = _home.value.copy(tidy = on, tidyKnown = true, rows = emptyList(), collections = emptyList(), loading = true)
     viewModelScope.launch {
         prefs.setVodTidy(on)
         if (homeActive) loadHome()

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"为这台电视设置"</string>
-    <string name="tv_setup_desc">"检查这台盒子、屏幕和音响系统，并建议设置。"</string>
-    <string name="tv_setup_intro">"读取这台盒子、屏幕和音响系统支持的功能并建议设置，每项都附带原因。只应用基于已读取信息的建议。“撤销”会把一切恢复原样。"</string>
-    <string name="tv_setup_checking">"正在检查这台电视…"</string>
+    <string name="tv_setup_title">"为此设备设置"</string>
+    <string name="tv_setup_desc">"检查这台设备、屏幕和音响系统，并建议设置。"</string>
+    <string name="tv_setup_intro">"读取这台设备、屏幕和音响系统支持的功能并建议设置，每项都附带原因。只应用基于已读取信息的建议。“撤销”会把一切恢复原样。"</string>
+    <string name="tv_setup_checking">"正在检查此设备…"</string>
     <string name="tv_setup_fact_memory">"内存：%1$s GB"</string>
     <string name="tv_setup_fact_screen">"屏幕：%1$s，%2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR：%1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"由你决定"</string>
     <string name="tv_setup_check_yourself">"请自行检查"</string>
     <string name="tv_setup_apply_title">"应用所有建议"</string>
-    <string name="tv_setup_apply_none">"一切都已适合这台电视。"</string>
+    <string name="tv_setup_apply_none">"一切都已适合此设备。"</string>
     <string name="tv_setup_undo_title">"撤销"</string>
     <string name="tv_setup_undo_subtitle">"恢复上次“全部应用”更改的设置。"</string>
     <string name="tv_setup_recheck_title">"重新检查"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"此屏幕只提供 %1$s Hz，切换没有作用，反而可能黑屏。"</string>
     <string name="tv_setup_live_afr_title">"帧率匹配（Live TV）"</string>
     <string name="tv_setup_res_title">"分辨率匹配"</string>
-    <string name="tv_setup_res_choice">"决定由电视还是这台盒子放大较低分辨率。哪个效果更好取决于你的电视，所以由你决定。"</string>
+    <string name="tv_setup_res_choice">"决定由电视还是这台设备放大较低分辨率。哪个效果更好取决于你的电视，所以由你决定。"</string>
     <string name="tv_setup_res_inert">"此屏幕只有一种分辨率，因此这项不起作用。"</string>
     <string name="tv_setup_dv7_title">"杜比视界 Profile 7"</string>
     <string name="tv_setup_dv7_dv_screen">"此屏幕支持杜比视界：“自动”会转换 Profile 7，使其以杜比视界播放。"</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"声音通过 %1$s 输出，可传输原始格式。强制杜比数字只会降低音质。"</string>
     <string name="tv_setup_ac3_unknown">"声音不通过 HDMI 输出（或无法读取）。只有使用光纤线时才保持开启。"</string>
     <string name="tv_setup_managed_title">"让应用决定缓冲区大小"</string>
-    <string name="tv_setup_managed_reason">"根据这台盒子的 %1$s GB 内存设定，永远不会用尽。"</string>
+    <string name="tv_setup_managed_reason">"根据这台设备的 %1$s GB 内存设定，永远不会用尽。"</string>
     <string name="tv_setup_large_title">"允许大缓冲区"</string>
-    <string name="tv_setup_large_small_box">"这台盒子只有 %1$s GB 内存，不够用于大缓冲区。"</string>
-    <string name="tv_setup_large_ok">"这台盒子有 %1$s GB 内存，两种都够用。"</string>
+    <string name="tv_setup_large_small_box">"这台设备只有 %1$s GB 内存，不够用于大缓冲区。"</string>
+    <string name="tv_setup_large_ok">"这台设备有 %1$s GB 内存，两种都够用。"</string>
     <string name="tv_setup_tunneling_title">"隧道播放"</string>
     <string name="tv_setup_tunneling_reason">"有些盒子开启后会出现快进或音画同步问题，且无法提前读取。如果遇到，请关闭。"</string>
     <plurals name="tv_setup_apply_count">
@@ -68,4 +68,13 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"已更改 %d 项"</item>
     </plurals>
+    <string name="best_match_title">"最佳匹配"</string>
+    <string name="best_match_sub">"影片页面一打开就搜索来源，并为此设备挑选最佳来源，按播放时即可就绪。所选来源显示在标题下方，并以“播放最佳”显示在来源列表顶部。如果某个扩展在被搜索时会添加或抓取内容，请关闭此项。"</string>
+    <string name="load_before_play_title">播放前加载</string>
+    <string name="load_before_play_sub">打开影片页面时先加载所选视频的前几秒，按下播放后能更快开始。即使不播放也会用掉一些流量。从不使用移动数据。</string>
+    <string name="switch_sources_that_stop_title">"切换频繁停顿的片源"</string>
+    <string name="switch_sources_that_stop_sub">"观看时如果片源卡住或频繁停顿，Nuvio 会测试其他片源，并用更快的片源从同一位置继续播放。如果片源是你自己选的，会先询问。"</string>
+    <string name="source_stops_title">"此片源频繁停顿"</string>
+    <string name="source_stops_body">"加载速度不够快。换一个片源也许能从同一位置更流畅地播放。"</string>
+    <string name="source_stopped_switched">"上一个片源频繁停顿，正在播放另一个。"</string>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Tarts nyomva egy meccset, hogy böngészés közben itt nézd. Koppintásra a meccs adatai nyílnak meg."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Tarts nyomva egy meccset, hogy böngészés közben itt nézd."</string>
+    <string name="sportsui_on_channel_hold_touch">"Itt: %1$s  ·  Tartsd nyomva, és itt nézheted"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"%1$d csatornádon  ·  Tartsd nyomva, és itt nézheted"</string>
+    <string name="sportsui_finished_ok_results_touch">"Vége  ·  Koppintás: eredmények, összefoglalók és visszajátszások"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Még nem találtuk meg a csatornáidon  ·  Koppintás: a meccs oldala"</string>
+    <string name="sportsui_team_card_touch">"Koppints egy csapatra a kártyájáért"</string>
+    <string name="sportsui_networks_hint_touch">"Koppintás: nézés  ·  Nyomva tartás: más példányok, csatornaválasztás"</string>
+    <string name="sportsui_ok_stop_following_touch">"Koppints egyre a követés leállításához"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Nincs semmi beütemezve. A műsorújságban tarts nyomva egy műsort, és válaszd a Felvétel lehetőséget."</string>
+    <string name="iptv_recui_empty_series_touch">"Nincs felvételre állított sorozat. A műsorújságban tarts nyomva egy műsort, és válaszd a Sorozat rögzítése lehetőséget."</string>
+    <string name="iptv_recordings_guide_hold_touch">"A Live TV műsorújságban tarts nyomva egy műsort, és válaszd a Felvétel vagy a Sorozat rögzítése lehetőséget. A + Új felvétellel idő vagy kulcsszó szerint ütemezhetsz."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"A törléshez tartsd nyomva ezt a felvételt"</string>
+    <string name="iptv_calendar_hold_more_touch">"Tartsd nyomva  További lehetőségek"</string>
+    <string name="iptv_calendar_show_again_touch">"Koppintás: újra látszódjon a Naptárban"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Koppintásra lejátssza (vagy felveszi, ha ott még nem kezdődött el) · Felvételhez tartsd nyomva"</string>
+    <string name="iptv_calendar_forget_touch">"Koppintás: elfelejtés (a Naptár újra maga választ csatornát)"</string>
+    <string name="iptv_gx_empty_search_touch">"Koppints a csatornák felett a Csoportokra, majd a Keresésre."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Az app indítása óta."</string>
+    <string name="nutube_hold_like_touch">"A kedveléshez tarts nyomva egy hozzászólást."</string>
+    <string name="home_rows_option_hold_page_touch">"Tartsd nyomva a meccs oldaláért"</string>
+    <string name="home_rows_option_hold_play_touch">"Tartsd nyomva a meccs azonnali lejátszásához"</string>
+    <string name="nutube_tab_order_hint_touch">"Koppints egy lapfülre a felvételéhez, majd arra a helyre, ahová kerüljön."</string>
+    <string name="mobile_more">"Továbbiak"</string>
+    <string name="mobile_switch_profile">"Profilváltás"</string>
+    <string name="mobile_move_hint_touch">Koppints arra a helyre, ahová kerüljön.</string>
+    <string name="mobile_order_hint_touch">Koppints egy elemre a felvételéhez, majd arra a helyre, ahová kerüljön.</string>
+    <string name="pip_size_sub_touch">Mekkora a kis ablak a nuTube-hoz és az élő TV-hez. Koppints rá a gombjaiért: szünet, teljes képernyő, áthelyezés és bezárás.</string>
+</resources>

@@ -17,9 +17,6 @@
     <string name="iptv_player_watching">देख रहे हैं</string>
     <string name="iptv_player_stops_playback_after">इसके बाद प्लेबैक रोकता है</string>
     <string name="iptv_player_tv_guide">टीवी गाइड</string>
-    <string name="iptv_player_no_channels_here_yet">यहाँ अभी कोई चैनल नहीं है</string>
-    <string name="iptv_player_watching_caps">देख रहे हैं</string>
-    <string name="iptv_player_clear">क्लियर</string>
     <string name="iptv_player_close">बंद करें</string>
     <string name="iptv_player_no_program_information">कोई कार्यक्रम जानकारी नहीं है</string>
     <string name="iptv_player_no_program_information_for_this_channel">इस चैनल के लिए कोई कार्यक्रम जानकारी नहीं है</string>
@@ -27,12 +24,9 @@
     <string name="iptv_player_notice_pause_failed">इस चैनल को पॉज़ करने के लिए रिकॉर्ड नहीं किया जा सका, इसलिए यह फिर से लाइव है</string>
     <string name="iptv_player_notice_switched_same_game">%1$s अभी ठीक से काम नहीं कर रहा। %2$s पर बदल दिया गया, वही गेम दिखा रहा है।</string>
     <string name="iptv_player_notice_thumbs_paused">प्लेबैक सुचारू रखने के लिए खोज थंबनेल रुके हुए हैं (कम मेमोरी)</string>
-    <string name="iptv_player_a11y_play">चलाएँ</string>
-    <string name="iptv_player_a11y_pause">रोकें</string>
-    <string name="iptv_player_game">गेम</string>
     <string name="iptv_player_a11y_sources">सोर्स</string>
-    <string name="iptv_player_a11y_pinned">पिन किया</string>
-    <string name="iptv_player_a11y_bell">घंटी बजाएँ</string>
-    <string name="iptv_player_a11y_bell_on">घंटी चालू है</string>
     <string name="iptv_player_a11y_back">वापस</string>
+    <string name="iptv_player_notice_torrent_only">"यह टाइटल सिर्फ़ पीयर-टू-पीयर टोरेंट के रूप में उपलब्ध है, जिसे लिस्ट चैनल अभी नहीं चला सकते"</string>
+    <string name="iptv_player_live">"लाइव"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

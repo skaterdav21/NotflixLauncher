@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live TV on an upright phone: the two ways to see the channels, and the button that lists every group. -->
+    <string name="mobile_live_on_now">On now</string>
+    <string name="mobile_live_timeline">Timeline</string>
+    <string name="mobile_live_all_groups">Channel groups</string>
+    <!-- What comes after the show on now: its start time, then its title. -->
+    <string name="mobile_live_next" translatable="false">%1$s  %2$s</string>
+</resources>

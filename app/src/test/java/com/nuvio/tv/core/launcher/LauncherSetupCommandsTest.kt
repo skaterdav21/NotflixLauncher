@@ -23,31 +23,36 @@ class LauncherSetupCommandsTest {
     }
 
     @Test
-    fun disablingTheStockLauncherIsOptionalAndOnlyTouchesTheLauncher() {
-        // Turning off the setup service took a TV's Wi-Fi down, so only the launcher is disabled.
+    fun googlesSetupAppGoesOffBeforeTheStockLaunchers() {
+        // The other way round Android hands Home to the setup app's black recovery screen.
         assertEquals(
             listOf(
+                "pm disable-user --user 0 com.google.android.tungsten.setupwraith",
                 "pm disable-user --user 0 com.google.android.apps.tv.launcherx",
                 "pm disable-user --user 0 com.google.android.tvlauncher", // Android TV Home (Shield)
                 "pm disable-user --user 0 com.google.android.leanbacklauncher"
             ),
-            DeviceCommands.disableStock
+            DeviceCommands.stockOff(remove = false)
         )
-        assertTrue(all.any { "pm enable com.google.android.tvlauncher" in it })
-        assertTrue(all.none { "pm disable" in it && "setupwraith" in it })
-        assertTrue(all.any { "pm enable com.google.android.apps.tv.launcherx" in it })
-        assertTrue(all.any { "pm enable com.google.android.tungsten.setupwraith" in it })
+        val removed = DeviceCommands.stockOff(remove = true)
+        assertEquals(DeviceCommands.stockOff(remove = false).map { it.replace("disable-user", "uninstall") }, removed)
+        // Whatever was turned off or removed comes back, and the computer steps have all of it.
+        removed.map { it.substringAfterLast(' ') }.forEach { app ->
+            assertTrue("cmd package install-existing --user 0 $app" in DeviceCommands.enableStock)
+            assertTrue("pm enable $app" in DeviceCommands.enableStock)
+        }
+        DeviceCommands.enableStock.forEach { command -> assertTrue(command, all.any { command in it }) }
     }
 
     @Test
-    fun uninstallingTheStockLauncherIsPerUserAndUndoneByTheReEnableCommands() {
-        assertTrue("pm uninstall --user 0 com.google.android.apps.tv.launcherx" in DeviceCommands.uninstallStock)
-        assertTrue("pm uninstall --user 0 com.google.android.tvlauncher" in DeviceCommands.uninstallStock)
-        assertTrue(all.any { "pm uninstall --user 0 com.google.android.apps.tv.launcherx" in it })
-        // The re-enable commands bring an uninstalled launcher back, not only a disabled one.
-        assertTrue(DeviceCommands.enableStock.any { it == "cmd package install-existing --user 0 com.google.android.apps.tv.launcherx" })
-        assertTrue(DeviceCommands.enableStock.any { it == "cmd package install-existing --user 0 com.google.android.tvlauncher" })
-        assertTrue(all.any { "install-existing --user 0 com.google.android.apps.tv.launcherx" in it })
+    fun goingBackNeverPicksGooglesSetupScreen() {
+        val homes = """
+            name=com.google.android.tungsten.setupwraith.RecoveryActivity
+            packageName=com.google.android.tungsten.setupwraith
+            name=com.android.tv.settings.system.FallbackHome
+            packageName=com.android.tv.settings
+        """
+        assertNull(DeviceCommands.otherHomeComponent(homes, "com.nuvio.tv.launcher"))
     }
 
     @Test
@@ -139,7 +144,7 @@ class LauncherSetupCommandsTest {
         assertTrue("T &lt;x&gt;" in html)
         assertTrue("echo &quot;&lt;b&gt;&quot; &amp; ok" in html)
         assertFalse("<b>\"" in html)
-        // The launcher tools are in the TV's Settings → Launcher → Troubleshooting, not on the page.
+        // The launcher tools are in the TV's Settings → Launcher → Advanced Launcher Options, not on the page.
         assertFalse("data-action=" in html)
         assertFalse("%%" in html)
     }

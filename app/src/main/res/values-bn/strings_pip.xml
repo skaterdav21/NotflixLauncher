@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">পিকচার-ইন-পিকচার</string>
+    <string name="pip_full_screen">পুরো স্ক্রিন</string>
+    <string name="pip_move">উইন্ডো সরান</string>
+    <string name="pip_close">বন্ধ করুন</string>
+    <string name="pip_hold_back_hint">নিয়ন্ত্রণের জন্য &lt;b&gt;ব্যাক&lt;/b&gt; ধরে রাখুন</string>
+    <string name="pip_size_title">পিকচার-ইন-পিকচারের আকার</string>
+    <string name="pip_size_sub">nuTube ও লাইভ টিভির ছোট উইন্ডো কত বড় হবে। স্ক্রিনে থাকাকালে ব্যাক ধরে রাখলে বোতাম আসে: বিরতি, পুরো স্ক্রিন, সরানো ও বন্ধ।</string>
+    <string name="pip_size_small">ছোট</string>
+    <string name="pip_size_medium">মাঝারি</string>
+    <string name="pip_size_large">বড়</string>
+</resources>

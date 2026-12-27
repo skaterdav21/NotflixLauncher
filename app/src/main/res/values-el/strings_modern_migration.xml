@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Μετακίνηση στην κορυφή</string>
+    <string name="mui_move_to_bottom">Μετακίνηση στο τέλος</string>
+    <string name="mui_checklist_keys">Αριστερά: κανένα · Δεξιά: όλα · Πίσω: αποθήκευση</string>
+    <string name="mui_cups">Κύπελλα</string>
+    <string name="mui_highlights_recaps">Στιγμιότυπα και ανακεφαλαιώσεις</string>
+    <string name="mui_league_hold_ok">Κρατήστε το OK σε μια λίγκα για τις επιλογές της</string>
+    <string name="mui_where_to_watch">Πού θα το δείτε</string>
+    <string name="mui_trailers_highlights">Τρέιλερ και στιγμιότυπα</string>
+    <string name="mui_no_ufc_events">Δεν υπάρχουν ακόμη εκδηλώσεις UFC.</string>
+    <string name="mui_no_video_event">Δεν υπάρχει ακόμη βίντεο για αυτή την εκδήλωση</string>
+    <string name="mui_none_of_channels">Κανένα από τα κανάλια σας δεν το δείχνει ακόμη</string>
+    <string name="mui_top_bar">Επάνω γραμμή</string>
+    <string name="mui_top_bar_hint">Το OK προσθέτει ή αφαιρεί ένα κουμπί από τη γραμμή. Κρατήστε το OK σε ένα άθλημα για να το μετακινήσετε.</string>
+    <string name="mui_remove_sport">Αφαίρεση αθλήματος</string>
+    <string name="sports_row_remove_hint" formatted="true">Το αφαιρεί από τη σειρά. Για επαναφορά, πατήστε παρατεταμένα «%1$s».</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s στην έδρα %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Δεν υπάρχει βαθμολογία για %1$s</string>
+    <string name="sports_pick_day">Επιλέξτε ημέρα</string>
+    <string name="side_menu_apps_sub">Όλες οι εφαρμογές σε αυτήν τη συσκευή</string>
+    <string name="side_menu_nutube_sub">YouTube: αρχική, συνδρομές, λίστες και αναζήτηση</string>
+    <string name="side_menu_music_sub">YouTube Music: τραγούδια, στίχοι, λήψεις και η βιβλιοθήκη σας</string>
+    <string name="side_menu_pinned_sub">Καρφιτσωμένη εφαρμογή. Το μολύβι τη μετονομάζει στο μενού.</string>
+    <string name="touch_thumbs_sub">Πατήστε έναν τίτλο για να αλλάξετε ή να διαγράψετε τη βαθμολογία του</string>
+    <string name="touch_spoiler">Πατήστε για να δείτε το σπόιλερ.</string>
+    <string name="touch_ambient_sub">Γεμίζει την οθόνη με φόντα όταν δεν την έχετε αγγίξει για λίγο</string>
+    <string name="touch_profile_idle_sub">Επιστρέφει στην επιλογή προφίλ όταν το Nuvio δεν χρησιμοποιείται για λίγο.</string>
+    <string name="mui_remove_from_top_bar">Αφαίρεση από την επάνω γραμμή</string>
+    <string name="mui_unpin_league">Ξεκαρφίτσωμα %1$s</string>
+    <string name="mui_stop_following_league">Διακοπή παρακολούθησης %1$s</string>
+    <string name="mui_pin_league">Καρφίτσωμα %1$s</string>
+    <string name="mui_league_off_hint">Το αφαιρεί από τα Αθλήματά μου και τους Πίνακες</string>
+    <string name="mui_league_on_hint">Το εμφανίζει στα Αθλήματά μου και στους Πίνακες</string>
+    <string name="mui_league_from_team">Το %1$s προέρχεται από ομάδα που ακολουθείτε</string>
+    <string name="mui_unfollow_team_hint">Σταματήστε να ακολουθείτε την ομάδα για να το αφαιρέσετε</string>
+    <string name="mui_no_league_matches">Κανένας αγώνας: %1$s</string>
+    <string name="mui_league_unpinned">Το %1$s ξεκαρφιτσώθηκε</string>
+    <string name="mui_league_pinned">Το %1$s καρφιτσώθηκε</string>
+    <string name="mui_league_removed">Το %1$s αφαιρέθηκε</string>
+</resources>

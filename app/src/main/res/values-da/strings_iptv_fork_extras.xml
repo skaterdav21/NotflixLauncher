@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optagelsesoptimering</string>
     <string name="main_settings_search_title">Søg i indstillinger</string>
     <string name="main_settings_search_hint">Indtast et indstillingsnavn eller nøgleord</string>
-    <string name="main_settings_search_submit">Søg</string>
     <string name="main_settings_search_empty">Ingen indstillinger fundet.</string>
 </resources>

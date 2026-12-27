@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Mit Hoch und Runter verschieben, dann mit OK ablegen"</string>
+    <string name="sidebar_page_hide">"Aus dem Menü ausblenden"</string>
+    <string name="sidebar_page_hide_default">"Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_discover">"Entdecken wandert in die Suche. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_calendar">"Kommt von selbst zurück, wenn deine Serien neue Folgen bekommen. Ganz ausschalten unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_live_tv">"Schaltet auch die Live-TV-Reihe auf der Startseite und Sender in der Suche aus. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_sports">"Schaltet auch Spielerinnerungen und Ergebnisse aus. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_on_demand">"Filme und Serien erscheinen weiterhin in der Suche. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_recordings">"Aufnahmen bleibt in Live-TV. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hide_downloads">"Downloads bleibt in On Demand und Bibliothek. Zurückholen unter Einstellungen › Seitenleiste"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s ist nicht mehr im Menü. Zurückholen unter Einstellungen › Seitenleiste."</string>
+</resources>

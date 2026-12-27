@@ -1,6 +1,10 @@
 package com.nuvio.tv.youtube
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.yield
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -28,7 +32,18 @@ object NuTubeStart {
     /**
      * The links for [videoId]: the lookup handed over, or a new one when there is none (the app was restored onto
      * the player). Null when nothing could look it up.
+     *
+     * A video picked inside a player that was opened from Home is looked up by that player, which closes for the new
+     * one and takes its lookup along: that one is asked for again, or the spinner stayed for good.
      */
-    suspend fun await(videoId: String): Result<YtPlayable>? =
-        pending.remove(videoId)?.await() ?: OneTubeStreamRefresh.lookup(videoId)
+    suspend fun await(videoId: String): Result<YtPlayable>? {
+        val handed = pending.remove(videoId) ?: return NuTubeStreamRefresh.lookup(videoId)
+        return try {
+            handed.await()
+        } catch (e: CancellationException) {
+            currentCoroutineContext().ensureActive() // This player itself is closing
+            yield() // The closed player is off the list of who can look it up
+            NuTubeStreamRefresh.lookup(videoId)
+        }
+    }
 }

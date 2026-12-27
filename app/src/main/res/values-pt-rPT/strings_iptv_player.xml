@@ -17,9 +17,6 @@
     <string name="iptv_player_watching">A ver</string>
     <string name="iptv_player_stops_playback_after">Para a reprodução após</string>
     <string name="iptv_player_tv_guide">Guia de TV</string>
-    <string name="iptv_player_no_channels_here_yet">Ainda não há canais aqui</string>
-    <string name="iptv_player_watching_caps">A VER</string>
-    <string name="iptv_player_clear">Limpar</string>
     <string name="iptv_player_close">Fechar</string>
     <string name="iptv_player_no_program_information">Sem informação do programa</string>
     <string name="iptv_player_live">EM DIRETO</string>
@@ -28,12 +25,8 @@
     <string name="iptv_player_notice_pause_failed">Não foi possível gravar este canal para o pôr em pausa, por isso voltou ao direto</string>
     <string name="iptv_player_notice_switched_same_game">%1$s não está a funcionar neste momento. Mudou para %2$s, a mostrar o mesmo jogo.</string>
     <string name="iptv_player_notice_thumbs_paused">Miniaturas de procura em pausa para manter a reprodução suave (pouca memória)</string>
-    <string name="iptv_player_a11y_play">Reproduzir</string>
-    <string name="iptv_player_a11y_pause">Pausar</string>
-    <string name="iptv_player_game">Jogo</string>
     <string name="iptv_player_a11y_sources">Fontes</string>
-    <string name="iptv_player_a11y_pinned">Fixado</string>
-    <string name="iptv_player_a11y_bell">Ligar o sino</string>
-    <string name="iptv_player_a11y_bell_on">Sino ligado</string>
     <string name="iptv_player_a11y_back">Voltar</string>
+    <string name="iptv_player_notice_torrent_only">"Este título só existe como torrent peer-to-peer, que os canais de listas ainda não reproduzem"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

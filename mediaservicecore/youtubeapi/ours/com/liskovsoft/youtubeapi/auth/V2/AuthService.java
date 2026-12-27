@@ -23,6 +23,7 @@ public class AuthService {
     private static final long SLOW_DOWN_EXTRA_MS = 5_000;
     private static final long MAX_INTERVAL_MS = 15_000;
     private final AppService mAppService;
+    private final Object mCheckNow = new Object();
 
     private AuthService() {
         mAuthApi = RetrofitHelper.create(AuthApi.class);
@@ -91,7 +92,8 @@ public class AuthService {
     /**
      * Polls until the code is approved. Uses the interval YouTube returned with the code (never
      * faster than 5 s), backs off when YouTube says {@code slow_down} or keeps failing, and stops
-     * as soon as the caller is no longer interested (Cancel).
+     * as soon as the caller is no longer interested (Cancel). A check that can't reach YouTube doesn't end the
+     * wait: on a phone, Android cuts the app's internet while the person approves the code in another app.
      *
      * @return the token, or {@code null} when the caller cancelled
      */
@@ -106,13 +108,21 @@ public class AuthService {
                 return null;
             }
 
-            Thread.sleep(intervalMs);
+            synchronized (mCheckNow) {
+                mCheckNow.wait(intervalMs);
+            }
 
             if (isCancelled != null && isCancelled.getAsBoolean()) {
                 return null;
             }
 
-            tokenResult = getAccessToken(deviceCode);
+            try {
+                tokenResult = getAccessToken(deviceCode);
+            } catch (IllegalStateException e) { // No connection right now (RetrofitHelper.getResponse)
+                Log.e(TAG, "Couldn't check the sign-in, trying again: %s", e.getMessage());
+                tokenResult = null;
+                continue;
+            }
 
             if (tokenResult != null && tokenResult.getRefreshToken() != null) {
                 return tokenResult;
@@ -148,6 +158,13 @@ public class AuthService {
 
             Log.e(TAG, debug);
             throw new IllegalStateException("YouTube didn't finish signing in. Please try again.");
+        }
+    }
+
+    /** Someone came back to the app while a code waits: ask now, not at the end of the interval. */
+    public void checkNow() {
+        synchronized (mCheckNow) {
+            mCheckNow.notifyAll();
         }
     }
 

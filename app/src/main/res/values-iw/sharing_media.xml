@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">שמע וניגון</string>
+    <string name="sharing_music_audio_quality">איכות שמע</string>
+    <string name="sharing_music_autoplay">ניגון אוטומטי</string>
+    <string name="sharing_music_skip_silence">דילוג על שקט</string>
+    <string name="sharing_music_playback_speed">מהירות ניגון</string>
+    <string name="sharing_music_fade_seconds">מעברים בין רצועות</string>
+    <string name="sharing_music_equalizer_preset">אקולייזר</string>
+    <string name="sharing_music_prefer_addon_sources">העדפת מקורות מתוספים</string>
+    <string name="sharing_media_downloads">הורדות</string>
+    <string name="sharing_music_download_quality">איכות הורדה</string>
+    <string name="sharing_music_wifi_only_downloads">רק ב-Wi-Fi</string>
+    <string name="sharing_media_video_playback">ניגון וידאו</string>
+    <string name="sharing_media_feed_and_layout">פיד ופריסה</string>
+    <string name="sharing_media_tabs">לשוניות</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">צ׳אט חי</string>
+</resources>

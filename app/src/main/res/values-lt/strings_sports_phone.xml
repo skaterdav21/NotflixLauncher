@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Paliesti: rungtynių informacija  ·  Palaikyti: žiūrėti"</string>
+    <string name="sportsui_hint_touch_window">"Paliesti: rungtynių informacija  ·  Palaikyti: žiūrėti grotuve"</string>
+    <string name="sportsui_hold_game_touch">"Palaikykite nuspaudę rungtynes arba atidarykite jas ir pasirinkite kanalą"</string>
+</resources>

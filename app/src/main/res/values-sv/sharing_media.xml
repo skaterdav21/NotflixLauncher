@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Ljud och uppspelning</string>
+    <string name="sharing_music_audio_quality">Ljudkvalitet</string>
+    <string name="sharing_music_autoplay">Autouppspelning</string>
+    <string name="sharing_music_skip_silence">Hoppa över tystnad</string>
+    <string name="sharing_music_playback_speed">Uppspelningshastighet</string>
+    <string name="sharing_music_fade_seconds">Övergång mellan låtar</string>
+    <string name="sharing_music_equalizer_preset">Equalizer</string>
+    <string name="sharing_music_prefer_addon_sources">Föredra källor från tillägg</string>
+    <string name="sharing_media_downloads">Nedladdningar</string>
+    <string name="sharing_music_download_quality">Nedladdningskvalitet</string>
+    <string name="sharing_music_wifi_only_downloads">Endast via wifi</string>
+    <string name="sharing_media_video_playback">Videouppspelning</string>
+    <string name="sharing_media_feed_and_layout">Flöde och layout</string>
+    <string name="sharing_media_tabs">Flikar</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Livechatt</string>
+</resources>

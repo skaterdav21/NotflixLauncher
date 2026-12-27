@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher đã dừng</string>
     <string name="iptv_crash_restart">Khởi động lại ứng dụng</string>
     <string name="iptv_crash_close">Đóng</string>
+    <string name="iptv_crash_how_to_send">"Để gửi báo cáo này: kết nối điện thoại vào cùng Wi-Fi với TV, quét mã bằng camera, chạm Sao chép báo cáo ngắn rồi dán vào tin nhắn. Không có Wi-Fi? Hãy chụp ảnh màn hình này. Dùng lên/xuống để cuộn."</string>
 </resources>

@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Grojaraščių ir priedų tvarka"</string>
     <string name="iptv_backup_order_sources_hint">"rodyklės perkelia vieną; nauji eina į apačią"</string>
     <string name="iptv_backup_order_qualities">"Kokybės tvarka"</string>
-    <string name="iptv_backup_order_qualities_hint">"dėkite FHD virš 4K, jei 4K šiame televizoriuje stringa"</string>
+    <string name="iptv_backup_order_qualities_hint">"dėkite FHD virš 4K, jei 4K šiame įrenginyje stringa"</string>
     <string name="iptv_backup_order_quality_unknown">"Kokybės nėra pavadinime"</string>
     <string name="iptv_backup_order_reset">"Grąžinti numatytąją tvarką"</string>
     <string name="iptv_backup_order_no_sources">"Dar nėra grojaraščių ar priedų"</string>

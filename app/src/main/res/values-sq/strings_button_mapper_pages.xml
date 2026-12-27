@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Faqet"</string>
+    <string name="button_mapper_page_discover">"Zbulo"</string>
+    <string name="button_mapper_page_music">"Muzikë"</string>
+    <string name="button_mapper_page_calendar">"Kalendari"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Regjistrimet"</string>
+    <string name="button_mapper_page_downloads">"Shkarkimet"</string>
+    <string name="button_mapper_page_collections">"Koleksionet"</string>
+    <string name="button_mapper_open_page">"Hap %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Faqja e aplikacioneve"</string>
+    <string name="button_mapper_open_page_subtitle">"Hap faqen %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Hap cilësimet e shpejta"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Hap cilësimet e shpejta mbi çfarëdo që është në ekran</string>
+    <string name="button_mapper_open_google_home">"Hap Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Hap panelin Google Home te cilësimet e shpejta (vetëm Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Shko te Po luhet tani"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Hap atë që po luhet: Muzikën, një video nuTube ose aplikacionin që po luan"</string>
+    <string name="button_mapper_background_audio_play_pause">"Luaj/ndalo audion në sfond"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Ndalo ose vazhdo atë që tregon karta Po luhet tani në Faqen kryesore, edhe nën një video"</string>
+    <string name="button_mapper_open_recent_apps">"Hap aplikacionet e fundit"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Hap ekranin e aplikacioneve të fundit të Android (kërkon marrjen e butonit Home; jo çdo televizor e ka)"</string>
+</resources>

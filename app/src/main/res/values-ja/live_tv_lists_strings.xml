@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">保存</string>
+    <string name="live_tv_list_channels_title">"リストチャンネル"</string>
+    <string name="live_tv_list_channels_description">"リストチャンネルは、チェックしたリストの作品をテレビ放送のように続けて再生します。シリーズは次のエピソードへ進みます。"</string>
+    <string name="live_tv_list_channel_new">"新しいリストチャンネル"</string>
+    <string name="live_tv_list_channel_edit">"リストチャンネルを編集"</string>
+    <string name="live_tv_list_channel_name_hint">"チャンネル名(任意)"</string>
+    <string name="live_tv_list_channel_lists_heading">"このチャンネルのリスト"</string>
+    <string name="live_tv_list_channel_loading_lists">"リストを探しています…"</string>
+    <string name="live_tv_list_channel_no_lists">"リストが見つかりません。カタログのあるアドオンをインストールするか、コレクションを作成してください。"</string>
+    <string name="live_tv_list_channel_delete">"チャンネルを削除"</string>
+    <string name="live_tv_list_channel_none">"リストチャンネルはまだありません"</string>
+    <string name="live_tv_list_channel_summary">"%1$d件のリスト"</string>
+    <string name="live_tv_list_finding">"%1$sのストリームを探しています…"</string>
+    <string name="live_tv_list_torbox_wait">"Torboxが%1$sをダウンロード中…"</string>
+    <string name="live_tv_list_unavailable_reason">"このチャンネルを再生できませんでした：%1$s"</string>
 </resources>

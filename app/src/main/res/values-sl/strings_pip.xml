@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Slika v sliki</string>
+    <string name="pip_full_screen">Celoten zaslon</string>
+    <string name="pip_move">Premakni okno</string>
+    <string name="pip_close">Zapri</string>
+    <string name="pip_hold_back_hint">Za upravljanje pridržite &lt;b&gt;Nazaj&lt;/b&gt;</string>
+    <string name="pip_size_title">Velikost slike v sliki</string>
+    <string name="pip_size_sub">Kako veliko je majhno okno za nuTube in TV v živo. Ko je na zaslonu, pridržite Nazaj za gumbe: premor, celoten zaslon, premik in zapri.</string>
+    <string name="pip_size_small">Majhno</string>
+    <string name="pip_size_medium">Srednje</string>
+    <string name="pip_size_large">Veliko</string>
+</resources>

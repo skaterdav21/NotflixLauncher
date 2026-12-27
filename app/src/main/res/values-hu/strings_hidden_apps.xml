@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Nincs"</string>
+    <string name="hidden_apps_title">"Rejtett alkalmazások"</string>
+    <string name="hidden_apps_desc">"Az alkalmazások, amelyeket a Kezdőlap sorából, az Alkalmazások oldalról vagy a Gyorsbeállításokból elrejtettél. Válassz egyet, hogy újra látszódjon."</string>
+    <string name="hidden_apps_dialog_sub">"Hol vannak elrejtve az alkalmazások"</string>
+    <string name="hidden_apps_place_home">"Kezdőlap sora"</string>
+    <string name="hidden_apps_place_page">"Alkalmazások oldal"</string>
+    <string name="hidden_apps_place_gear">"Gyorsbeállítások"</string>
+    <string name="hidden_apps_show_everywhere">"Megjelenítés mindenhol"</string>
+    <string name="hidden_apps_show_home">"Megjelenítés a Kezdőlap sorában"</string>
+    <string name="hidden_apps_show_page">"Megjelenítés az Alkalmazások oldalon"</string>
+    <string name="hidden_apps_show_gear">"Megjelenítés a Gyorsbeállításokban"</string>
+    <string name="app_action_hide_from_gear">"Elrejtés a Gyorsbeállításokból"</string>
+</resources>

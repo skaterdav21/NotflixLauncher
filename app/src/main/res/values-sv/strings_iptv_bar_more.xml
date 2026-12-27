@@ -15,8 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Fliken under fältet (▼ öppnar den)</string>
     <string name="iptv_bar_bell">Klocka</string>
     <string name="iptv_bar_bell_hint">Följ programmet, eller lägg filmen i din Kalender</string>
-    <string name="iptv_bar_tag_paused">PAUSAD LIVE</string>
-    <string name="iptv_bar_up_next_heading">NÄSTA</string>
     <string name="iptv_bar_mv_back_all">Tillbaka: alla rutor</string>
     <string name="iptv_bar_mv_hold_full">Håll in OK: fullskärm</string>
     <string name="iptv_bar_mv_pick_game_again">OK: välj en annan match</string>
@@ -30,4 +28,7 @@
     <string name="iptv_bar_mv_full_screen">Fullskärm</string>
     <string name="iptv_bar_mv_exit">Avsluta</string>
     <string name="iptv_bar_tied">lika</string>
+    <string name="iptv_bar_mv_live_tv">"DIREKTSÄND TV"</string>
+    <string name="iptv_bar_tag_catchup">"REPRIS"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

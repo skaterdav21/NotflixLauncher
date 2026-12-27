@@ -2,8 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinCard
 import android.view.KeyEvent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,25 +28,25 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncDetails
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncSyncedSubtitle
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncVia
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.NuvioPlayerCard
 
 @Composable
 internal fun SubtitleSyncSidePanel(
@@ -83,8 +83,11 @@ internal fun SubtitleSyncSidePanel(
         modifier = modifier
             .fillMaxHeight()
             .width(520.dp)
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-            .background(NuvioTheme.colors.BackgroundElevated)
+            .skinPanel(
+                RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                border = null,
+                kind = SkinPanelKind.OVER_VIDEO
+            )
             .focusProperties { onExit = { if (trapFocus) cancelFocusChange() } }
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -111,7 +114,8 @@ internal fun SubtitleSyncSidePanel(
                 Text(
                     text = stringResource(R.string.subtitle_sync_panel_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 DialogButton(
                     text = stringResource(R.string.episodes_panel_close),
@@ -156,21 +160,13 @@ private fun SubtitleSyncActionItem(
         SubtitleSyncAction.DISABLE -> R.string.subtitle_sync_disable to R.string.subtitle_sync_disable_desc
         SubtitleSyncAction.ENABLE -> R.string.subtitle_sync_enable to R.string.subtitle_sync_enable_desc
     }
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.xl)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.01f),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl))
+        shape = RoundedCornerShape(NuvioTheme.radii.xl),
+        fill = NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        lift = 1.01f
     ) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Text(
@@ -229,8 +225,7 @@ private fun SubtitleSyncStats(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {

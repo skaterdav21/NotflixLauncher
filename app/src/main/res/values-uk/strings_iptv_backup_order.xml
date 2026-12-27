@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Порядок плейлистів і доповнень"</string>
     <string name="iptv_backup_order_sources_hint">"стрілки переміщують пункт; нові йдуть у кінець"</string>
     <string name="iptv_backup_order_qualities">"Порядок якості"</string>
-    <string name="iptv_backup_order_qualities_hint">"поставте FHD вище 4K, якщо 4K гальмує на цьому ТВ"</string>
+    <string name="iptv_backup_order_qualities_hint">"поставте FHD вище 4K, якщо 4K гальмує на цьому пристрої"</string>
     <string name="iptv_backup_order_quality_unknown">"Якість не вказана в назві"</string>
     <string name="iptv_backup_order_reset">"Повернути типовий порядок"</string>
     <string name="iptv_backup_order_no_sources">"Ще немає плейлистів чи доповнень"</string>

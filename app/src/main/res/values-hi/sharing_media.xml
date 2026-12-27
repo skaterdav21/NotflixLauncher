@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">ऑडियो और प्लेबैक</string>
+    <string name="sharing_music_audio_quality">ऑडियो क्वालिटी</string>
+    <string name="sharing_music_autoplay">ऑटोप्ले</string>
+    <string name="sharing_music_skip_silence">ख़ामोशी छोड़ें</string>
+    <string name="sharing_music_playback_speed">प्लेबैक गति</string>
+    <string name="sharing_music_fade_seconds">ट्रैक बदलाव</string>
+    <string name="sharing_music_equalizer_preset">इक्वलाइज़र</string>
+    <string name="sharing_music_prefer_addon_sources">ऐड-ऑन स्रोतों को प्राथमिकता</string>
+    <string name="sharing_media_downloads">डाउनलोड</string>
+    <string name="sharing_music_download_quality">डाउनलोड क्वालिटी</string>
+    <string name="sharing_music_wifi_only_downloads">केवल Wi-Fi</string>
+    <string name="sharing_media_video_playback">वीडियो प्लेबैक</string>
+    <string name="sharing_media_feed_and_layout">फ़ीड और लेआउट</string>
+    <string name="sharing_media_tabs">टैब</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">लाइव चैट</string>
+</resources>

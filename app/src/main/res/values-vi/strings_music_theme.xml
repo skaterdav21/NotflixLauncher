@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="other">"%1$d bài hát"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="other">"%1$d thư mục"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="other">"%1$d bài · nghe tiếp từ chỗ đã dừng"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="other">"%1$d bài · những bài bạn nghe đi nghe lại"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="other">"%1$d danh sách phát · trên thiết bị này và YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="other">"%1$d nghệ sĩ · bạn theo dõi trên YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="other">"%1$d bài · %2$s · nghe ngoại tuyến được"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s trên thiết bị này"</string>
+    <string name="music_downloads_size_free">"Còn trống %1$s"</string>
+    <string name="music_downloads_active_and_saved">"%1$d đang tải · %2$d trên thiết bị này"</string>
+    <string name="music_emby_page_title">"Nhạc Emby"</string>
+    <string name="music_emby_reading_albums">"Đang đọc album của bạn…"</string>
+    <string name="music_emby_reading_tracks">"Đang đọc các bài hát…"</string>
+    <string name="music_emby_albums_error">"Không đọc được các album."</string>
+    <string name="music_emby_album_error">"Không đọc được album này."</string>
+    <string name="music_emby_no_albums">"Máy chủ này không có album nhạc. Hãy kiểm tra thư viện đã được chia sẻ với người dùng của bạn chưa."</string>
+    <string name="music_emby_no_tracks">"Album này không có bài hát."</string>
+    <string name="music_webdav_root">"Thư viện nhạc"</string>
+    <string name="music_webdav_folder">"Thư mục"</string>
+    <string name="music_webdav_folder_error">"Không đọc được thư mục đó."</string>
+    <string name="music_gemini_suggestions_on">"Đã bật gợi ý"</string>
+    <string name="music_gemini_suggestions_off">"Đã tắt gợi ý"</string>
+    <string name="music_gemini_paste_first">"Hãy dán khóa API Gemini trước."</string>
+    <string name="music_gemini_add_first">"Hãy thêm khóa API Gemini trước."</string>
+    <string name="music_gemini_key_saved">"Đã lưu khóa Gemini."</string>
+    <string name="music_gemini_key_removed">"Đã xóa khóa Gemini."</string>
+    <string name="music_gemini_nothing_playable">"Lần này Gemini không trả về mục nào phát được."</string>
+    <string name="music_gemini_updated">"Đã cập nhật gợi ý từ Gemini."</string>
+    <string name="music_gemini_failed">"Không lấy được gợi ý từ Gemini."</string>
+    <string name="music_gemini_cleared">"Đã xóa gợi ý."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="other">"%1$d gợi ý đã sẵn sàng; %2$d không tìm thấy."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Cần quyền truy cập bộ nhớ để quét tệp nhạc."</string>
+    <string name="music_local_scan_failed">"Quét nhạc trên máy thất bại."</string>
+    <string name="music_source_download">"Tải xuống"</string>
+    <string name="music_source_addon">"Tiện ích"</string>
+    <string name="music_lyrics_none">"Không tìm thấy lời cho bài này."</string>
+    <string name="music_quality_low">"Thấp"</string>
+    <string name="music_quality_medium">"Trung bình"</string>
+    <string name="music_quality_high">"Cao"</string>
+    <string name="music_quality_low_detail">"~96 kbps · tiết kiệm dữ liệu"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Tốt nhất hiện có"</string>
+    <string name="music_lossless_via">"Đầu ra hỗ trợ lossless: %1$s"</string>
+    <string name="music_lossless_no">"Đầu ra hiện tại không truyền được âm thanh lossless"</string>
+    <string name="music_output_usb">"Âm thanh USB"</string>
+    <string name="music_output_wired">"đầu ra có dây"</string>
+    <string name="music_output_dock">"đế cắm"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Sẵn sàng phát"</string>
+</resources>

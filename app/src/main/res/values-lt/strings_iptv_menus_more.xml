@@ -6,8 +6,14 @@
     <string name="iptv_mx_view_label">Rodinys: %1$s</string>
     <string name="iptv_mx_show_more">Rodyti dar %1$d</string>
     <string name="iptv_mx_ch_line">KAN.: %1$s</string>
-    <string name="iptv_mx_tag_playing">LEIDŽIAMA</string>
     <string name="iptv_mx_watching">Žiūrima</string>
     <string name="iptv_mx_channels">Kanalai</string>
     <string name="iptv_mx_a11y_playing">Atkuriama</string>
+    <string name="iptv_mx_tag_upcoming">"ARTIMIAUSI"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Atitinka dar %d kanalas"</item>
+        <item quantity="few">"Atitinka dar %d kanalai"</item>
+        <item quantity="many">"Atitinka dar %d kanalo"</item>
+        <item quantity="other">"Atitinka dar %d kanalų"</item>
+    </plurals>
 </resources>

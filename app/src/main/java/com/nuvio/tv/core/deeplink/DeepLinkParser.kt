@@ -39,6 +39,7 @@ object DeepLinkParser {
                 ?.let(::normalizePartyCode)
                 ?.takeIf { it.length == PARTY_CODE_LENGTH }
                 ?.let(AppDeepLink::Party)
+            "discover-ask" -> AppDeepLink.DiscoverAsk.takeIf { com.nuvio.tv.core.discover.ask.DiscoverAskFeature.available }
             "auth" -> null
             else -> {
                 if (looksLikeAddonHost(host)) {

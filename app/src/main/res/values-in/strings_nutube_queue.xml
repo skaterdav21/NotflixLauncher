@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Putar berikutnya</string>
+    <string name="nutube_queue_add">Tambahkan ke antrean</string>
+    <string name="nutube_queue_remove">Hapus dari antrean</string>
+    <string name="nutube_queue_added">Ditambahkan ke antrean</string>
+    <string name="nutube_queue_play">Putar antrean</string>
+    <string name="nutube_share">Bagikan</string>
+</resources>

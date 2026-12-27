@@ -42,11 +42,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Developer tool: what Live TV did while loading this time (saved copies used or not and why,
@@ -64,10 +66,12 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
     // only hold the last few lines). Runs only while this screen is open.
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.ReportServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
+    val reportContext = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.DisposableEffect(reportTitle) {
-        val h = com.nuvio.tv.livetv.crash.ReportServer.start(reportTitle, short = { LiveTvLoadReport.shortText() }) {
-            LiveTvLoadReport.fullText()
-        }
+        val h = com.nuvio.tv.livetv.crash.ReportServer.start(
+            reportTitle, short = { LiveTvLoadReport.shortText() },
+            text = { LiveTvLoadReport.fullText() }, context = reportContext
+        )
         handle = h
         noNetwork = h == null
         onDispose { h?.stop() }
@@ -76,16 +80,16 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
         handle?.url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 360) }.getOrNull() }
     }
     LiveDialog(onDismiss = onDismiss, width = 860.dp) {
-        LiveText(reportTitle, size = 20.sp, weight = FontWeight.Bold)
+        LiveText(reportTitle, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(
             stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_support_report_subtitle, R.string.iptv_settings_support_report_subtitle_touch)),
-            color = NuvioTheme.colors.TextSecondary, size = 13.sp
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Body
         )
-        LiveText(LiveTvLoadReport.buildLine, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(LiveTvLoadReport.buildLine, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         val settingsLines by androidx.compose.runtime.produceState(emptyList<String>()) {
             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LiveTvLoadReport.settingsLines() }
         }
-        settingsLines.forEach { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = 13.sp) }
+        settingsLines.forEach { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body) }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             // Scrolls with the remote (it couldn't be scrolled at all): opens at the newest lines,
@@ -125,34 +129,34 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                             else -> false
                         }
                     }
-                    .focusable()
+                    .focusable() // theme-check: ok: a list that is only read, and a finger scrolls it
             ) {
-                if (lines.isEmpty()) item { LiveText(stringResource(R.string.iptv_settings_support_report_empty), size = 13.sp) }
+                if (lines.isEmpty()) item { LiveText(stringResource(R.string.iptv_settings_support_report_empty), size = LiveType.Body) }
                 items(lines) { line ->
                     androidx.tv.material3.Text(
-                        text = line, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
+                        text = line, fontSize = LiveType.Small, fontFamily = FontFamily.Monospace,
                         color = NuvioTheme.colors.TextPrimary
                     )
                 }
             }
             Column(Modifier.width(210.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                LiveText(stringResource(R.string.iptv_settings_support_report_send), size = 13.sp, weight = FontWeight.Bold)
+                LiveText(stringResource(R.string.iptv_settings_support_report_send), size = LiveType.Body, weight = FontWeight.Bold)
                 if (noNetwork) {
-                    LiveText(stringResource(R.string.iptv_settings_support_report_no_network), size = 11.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_settings_support_report_no_network), size = LiveType.Small, color = NuvioTheme.colors.TextSecondary)
                 } else {
                     LiveText(
                         stringResource(R.string.iptv_settings_support_report_phone_instructions),
-                        size = 11.sp, color = NuvioTheme.colors.TextSecondary
+                        size = LiveType.Small, color = NuvioTheme.colors.TextSecondary
                     )
                 }
                 qr?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
                         contentDescription = null,
-                        modifier = Modifier.size(150.dp).background(Color.White).padding(6.dp)
+                        modifier = Modifier.size(150.dp).background(Color.White).padding(6.dp) // theme-check: ok (a QR code's white)
                     )
                 }
-                handle?.url?.let { LiveText(it.removePrefix("http://"), size = 11.sp, color = NuvioTheme.colors.TextPrimary) }
+                handle?.url?.let { LiveText(it.removePrefix("http://"), size = LiveType.Small, color = NuvioTheme.colors.TextPrimary) }
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -162,11 +166,12 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                 modifier = Modifier.weight(3f),
                 onClick = { if (capturing) FrameCapture.stop() else FrameCapture.start() }
             )
+            handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
             MenuItem(stringResource(R.string.action_close), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         LiveText(
             stringResource(R.string.iptv_settings_support_capture_hint),
-            color = NuvioTheme.colors.TextSecondary, size = 12.sp, maxLines = 2
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 2
         )
     }
 }

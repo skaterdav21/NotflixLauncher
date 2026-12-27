@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"உங்கள் தொலைபேசியிலிருந்து சேர்க்கவும்"</string>
+    <string name="vpn_phone_send">"TV க்கு அனுப்பவும்"</string>
+    <string name="vpn_phone_add_detail">"QR குறியீட்டை ஸ்கேன் செய்து, மொபைலில் WireGuard .conf, OpenVPN .ovpn அல்லது சான்றிதழ் ZIP-ஐத் தேர்வுசெய்யவும்"</string>
+    <string name="vpn_phone_dialog_title">"மொபைலிலிருந்து VPN சுயவிவரம் சேர்"</string>
+    <string name="vpn_phone_steps">"1. இந்த டிவியின் அதே Wi‑Fi-இல் மொபைலை இணைக்கவும்.\n2. மொபைல் கேமராவால் குறியீட்டை ஸ்கேன் செய்யவும்.\n3. கோப்பைத் தேர்ந்து \"டிவிக்கு அனுப்பு\" தட்டவும்."</string>
+    <string name="vpn_phone_no_network">"மொபைலிலிருந்து VPN சுயவிவரம் சேர்க்க, இந்த டிவியை வீட்டு Wi‑Fi அல்லது நெட்வொர்க்குடன் இணைக்கவும்."</string>
+    <string name="vpn_phone_waiting">"உங்கள் மொபைலுக்காகக் காத்திருக்கிறது…"</string>
+    <string name="vpn_phone_received_tv">"சுயவிவரம் கிடைத்தது. சேமிக்கிறது…"</string>
+    <string name="vpn_phone_title">"VPN சுயவிவரம் சேர்"</string>
+    <string name="vpn_phone_heading">"உங்கள் டிவிக்கு VPN சுயவிவரம் அனுப்பவும்"</string>
+    <string name="vpn_phone_instructions">"உங்கள் VPN வழங்குநரின் WireGuard .conf, OpenVPN .ovpn அல்லது சான்றிதழ் ZIP-ஐத் தேர்வுசெய்யவும். டிவி அதைச் சரிபார்த்து, குறியாக்கம் செய்து சேமிக்கும்."</string>
+    <string name="vpn_phone_choose">"கோப்பைத் தேர்வுசெய்"</string>
+    <string name="vpn_phone_received">"அனுப்பப்பட்டது. டிவியைப் பாருங்கள்."</string>
+    <string name="vpn_phone_too_large">"அந்தக் கோப்பு மிகப் பெரியது. VPN சுயவிவரங்கள் 1 MB-க்குக் குறைவாக இருக்கும்."</string>
+    <string name="vpn_phone_nothing">"முதலில் கோப்பைத் தேர்வுசெய்யவும்."</string>
+    <string name="vpn_phone_private_note">"கோப்பில் உங்கள் VPN விசைகள் உள்ளன. அது நேராக டிவிக்குச் செல்லும்; வேறெங்கும் சேமிக்கப்படாது."</string>
+</resources>

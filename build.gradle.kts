@@ -13,7 +13,7 @@ plugins {
     alias(libs.plugins.sentry.android.gradle) apply false
 }
 
-// SmartTube's YouTube engine is pinned unchanged in third_party/MediaServiceCore (docs/ONETUBE_ENGINE.md). This task
+// SmartTube's YouTube engine is pinned unchanged in third_party/MediaServiceCore (docs/NUTUBE_ENGINE.md). This task
 // gathers each engine module's sources into build/engine/<module>: the pinned ones, minus the files listed in
 // mediaservicecore/engine-files.txt, plus our versions from mediaservicecore/<module>/ours. It first checks that every
 // file we changed is still the SmartTube version ours was made from, so a pin bump can't silently lose either change.

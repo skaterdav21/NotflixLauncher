@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Annuleren"</string>
+    <string name="iptv_private_playlists_title">"Playlists in dit profiel"</string>
+    <string name="iptv_private_playlists_shared_sub">"Gedeeld met de andere profielen. Kies Eigen om playlists, inloggegevens en gidsen van dit profiel voor zichzelf te houden."</string>
+    <string name="iptv_private_playlists_own_sub">"Alleen dit profiel ziet zijn playlists, inloggegevens en gidsen, en het ziet de gedeelde niet."</string>
+    <string name="iptv_private_playlists_shared">"Gedeeld"</string>
+    <string name="iptv_private_playlists_own">"Eigen"</string>
+    <string name="iptv_private_playlists_to_own_message">"Dit profiel ziet alleen de playlists en gidsen die worden toegevoegd terwijl het in gebruik is, en geen ander profiel ziet ze, niet in live-tv en niet hier in Instellingen. Zendernummers, namen en gidskoppelingen blijven gedeeld."</string>
+    <string name="iptv_private_playlists_copy">"Eigen, beginnend met een kopie van de gedeelde"</string>
+    <string name="iptv_private_playlists_empty">"Eigen, leeg beginnen"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Dit profiel ziet weer de gedeelde playlists. De eigen playlists blijven bestaan, nog steeds alleen voor dit profiel."</string>
+    <string name="iptv_private_playlists_share">"De gedeelde playlists gebruiken"</string>
+</resources>

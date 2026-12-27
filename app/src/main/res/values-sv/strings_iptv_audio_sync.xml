@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">Synkroniserat</string>
     <string name="iptv_audio_sync_reset">Återställ ljudsynkronisering</string>
     <string name="iptv_audio_sync_settings">Ljudsynkronisering per kanal</string>
-    <string name="iptv_audio_sync_settings_hint">Ställs in medan du tittar: ⚙ › Ljud › Ljudsynkronisering. Sparas för varje kanal på denna TV</string>
+    <string name="iptv_audio_sync_settings_hint">Ställs in medan du tittar: ⚙ › Ljud › Ljudsynkronisering. Sparas för varje kanal på den här enheten</string>
     <string name="iptv_audio_sync_none">Ingen</string>
     <string name="iptv_audio_sync_reset_all">%1$d kanaler · Återställ alla</string>
 </resources>

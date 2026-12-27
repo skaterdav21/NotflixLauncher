@@ -15,4 +15,8 @@
     <string name="iptv_mr_time_passed">Essa hora já passou. Escolha um dia ou uma hora mais tarde.</string>
     <string name="iptv_mr_bad_time">Não foi possível ler \"%1$s\" como hora. Tente 8:30 PM ou 20:30.</string>
     <string name="iptv_mr_set">Definir</string>
+    <string name="iptv_mr_repeat_note">"Grava todas as semanas nestes dias até parar em Gravações."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
 </resources>

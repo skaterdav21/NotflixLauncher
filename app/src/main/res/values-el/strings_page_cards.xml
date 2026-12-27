@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Κάθε σελίδα μπορεί να έχει δικές της κάρτες. Επιλέξτε σελίδα και μετά μέγεθος και γωνίες."</string>
+    <string name="page_cards_page">"Σελίδα"</string>
+    <string name="page_cards_same">"Όπως η Αρχική"</string>
+</resources>

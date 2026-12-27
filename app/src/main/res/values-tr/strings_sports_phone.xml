@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Dokun: maç bilgisi  ·  Basılı tut: izle"</string>
+    <string name="sportsui_hint_touch_window">"Dokun: maç bilgisi  ·  Basılı tut: oynatıcıda izle"</string>
+    <string name="sportsui_hold_game_touch">"Bir maça basılı tut ya da açıp bir kanal seç"</string>
+</resources>

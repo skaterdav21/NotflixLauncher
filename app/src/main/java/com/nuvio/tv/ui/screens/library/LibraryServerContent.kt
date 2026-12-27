@@ -32,7 +32,8 @@ internal fun LazyGridScope.libraryServerContent(
     isWatched: (MetaPreview) -> Boolean,
     onItemClick: (String, String, String) -> Unit,
     onSeeAll: (CatalogRow) -> Unit,
-    onItemLongPress: (MetaPreview, String) -> Unit
+    onItemLongPress: (MetaPreview, String) -> Unit,
+    onRetry: () -> Unit
 ) {
     when {
         shelves == null -> item(span = { GridItemSpan(maxLineSpan) }) {
@@ -41,10 +42,10 @@ internal fun LazyGridScope.libraryServerContent(
             }
         }
 
-        shelves.isEmpty() -> item(span = { GridItemSpan(maxLineSpan) }) {
+        shelves.none { it.failure != null || !it.row?.items.isNullOrEmpty() } -> item(span = { GridItemSpan(maxLineSpan) }) {
             EmptyScreenState(
-                title = stringResource(R.string.library_servers_empty_title),
-                subtitle = stringResource(R.string.library_servers_empty_message),
+                title = stringResource(if (shelves.isEmpty()) R.string.library_servers_empty_title else R.string.catalog_see_all_empty_title),
+                subtitle = stringResource(if (shelves.isEmpty()) R.string.library_servers_empty_message else R.string.catalog_see_all_empty_subtitle),
                 icon = Icons.Default.Dns,
                 height = 260.dp
             )
@@ -77,7 +78,8 @@ internal fun LazyGridScope.libraryServerContent(
                         title = stringResource(R.string.library_server_load_failed, shelf.title),
                         subtitle = stringResource(failure.messageRes()),
                         icon = Icons.Default.Dns,
-                        height = 180.dp
+                        height = 280.dp,
+                        onRetry = onRetry
                     )
                 }
             }

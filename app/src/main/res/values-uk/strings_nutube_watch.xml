@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Ніколи"</string>
+    <string name="nutube_sb_ask_all">"Завжди"</string>
+    <string name="nutube_sb_ask_some">"%1$d з %2$d"</string>
+    <string name="nutube_still_watching_never">"Вимк"</string>
+    <string name="nutube_channel_pinned">"Закріплено"</string>
+    <string name="nutube_hidden_rows_none">"Немає"</string>
+    <string name="nutube_channel_pin">"Закріпити"</string>
+    <string name="nutube_sb_sponsor">"Спонсор"</string>
+    <string name="nutube_sb_selfpromo">"Самореклама"</string>
+    <string name="nutube_sb_interaction">"Нагадування про вподобання й підписку"</string>
+    <string name="nutube_sb_intro">"Вступи"</string>
+    <string name="nutube_sb_outro">"Кінцівки та фінальні заставки"</string>
+    <string name="nutube_sb_preview">"Анонси й підсумки"</string>
+    <string name="nutube_sb_music_offtopic">"Частини без музики"</string>
+    <string name="nutube_sb_filler">"Заповнення"</string>
+    <string name="nutube_sb_highlight">"Головний момент"</string>
+    <string name="nutube_sb_segment">"Сегмент"</string>
+    <string name="nutube_sb_skipped">"Пропущено: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Перейти до головного моменту?"</string>
+    <string name="nutube_sb_ask_title">"Запитувати перед пропуском"</string>
+    <string name="nutube_sb_ask_sub">"Для цих типів з\'являється картка, яка пропускає, коли натиснути OK. Решта пропускається сама."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Виберіть типи, про які спершу запитувати"</string>
+    <string name="nutube_sb_highlight_title">"Пропонувати перехід до головного моменту"</string>
+    <string name="nutube_sb_highlight_sub">"Якщо глядачі позначили найкращу частину відео, на перших секундах з\'являється картка для переходу до неї"</string>
+    <string name="nutube_still_watching_setting">"Питати, чи ви ще дивитеся"</string>
+    <string name="nutube_still_watching_setting_sub">"Перш ніж автовідтворення запустить наступне відео, якщо стільки часу не натискали жодної кнопки"</string>
+    <string name="nutube_channel_subscribers">"%1$s · підписників: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Підписників: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Відтворити найновіше"</string>
+    <string name="nutube_channel_subscribed">"Ви підписані"</string>
+    <string name="nutube_channel_newest">"Найновіше: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Закріплено. Шукайте в рядку «Закріплені» під вкладками."</string>
+    <string name="nutube_channel_unpinned_toast">"Вилучено з рядка «Закріплені»"</string>
+    <string name="nutube_pinned_unpin">"Відкріпити"</string>
+    <string name="nutube_hide_row">"Приховати цей рядок"</string>
+    <string name="nutube_hide_row_desc">"«%1$s» більше не показуватиметься на Головній"</string>
+    <string name="nutube_hide_row_toast">"Рядок приховано. Повернути: Налаштування › nuTube › Приховані рядки Головної."</string>
+    <string name="nutube_hidden_rows_title">"Приховані рядки Головної"</string>
+    <string name="nutube_hidden_rows_sub">"Рядки, які ви приховали з меню картки. Виберіть, щоб знову показати."</string>
+    <string name="nutube_hidden_rows_show">"Знову показувати на Головній"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Через %1$d годину"</item>
+        <item quantity="few">"Через %1$d години"</item>
+        <item quantity="many">"Через %1$d годин"</item>
+        <item quantity="other">"Через %1$d години"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Підписатися"</string>
+    <string name="nutube_upright_title">"Відео вертикально"</string>
+    <string name="nutube_upright_sub">"На телефоні відео грає вгорі, а під ним деталі та схожі відео, як у застосунку YouTube. Щоб перейти на весь екран, поверніть телефон або натисніть кнопку повного екрана."</string>
+    <string name="nutube_full_screen">"На весь екран"</string>
+    <string name="nutube_full_screen_exit">"Вийти з повного екрана"</string>
+</resources>

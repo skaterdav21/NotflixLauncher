@@ -29,6 +29,9 @@ enum class DeviceAction(val id: String) {
     /** Turn the stock launcher (and Google TV's setup service) back on. Undoes [DISABLE_STOCK] and [UNINSTALL_STOCK]. */
     ENABLE_STOCK("enable-stock"),
 
+    /** Google's setup screen has taken Home because the stock launcher is off: finish the job safely, or undo it. */
+    FIX_HOME("fix-home"),
+
     /** Point the Home button back at the launcher the TV came with. */
     RESTORE_ORIGINAL("restore-original");
 
@@ -44,6 +47,12 @@ enum class DeviceAction(val id: String) {
 object DeviceCommands {
     const val GOOGLE_TV_LAUNCHER = "com.google.android.apps.tv.launcherx"
     const val GOOGLE_TV_SETUP_FALLBACK = "com.google.android.tungsten.setupwraith"
+    /**
+     * Google TV's first-run setup app. Its recovery screen is a Home app that Android ranks above every launcher
+     * people install (priority 1, theirs is always 0), so with the stock launcher off Home is a black screen that
+     * keeps restarting (TCL, Xiaomi).
+     */
+    val SETUP_FALLBACKS = listOf(GOOGLE_TV_SETUP_FALLBACK, "com.google.android.setupwraith")
     const val HOME_QUERY = "-c android.intent.category.HOME -a android.intent.action.MAIN"
 
     fun setHome(component: String) = "cmd package set-home-activity $component"
@@ -65,7 +74,9 @@ object DeviceCommands {
      * has been idle and charging for a while, which on a TV is rare; measured on a TiVo Stream 4K this took the launcher's
      * start from about 2.1 s to 1.1 s. `speed-profile` was faster than `speed` there, and smaller. An update undoes it.
      */
-    fun optimizeSpeed(pkg: String) = "cmd package compile -m speed-profile -f $pkg"
+    // Not forced (-f): Android skips it when the app is already compiled this way, so a TV that is (#111) isn't
+    // recompiled for a minute at every standby.
+    fun optimizeSpeed(pkg: String) = "cmd package compile -m speed-profile $pkg"
     /**
      * Fire TV: alarms fire with no minimum delay, so [FireTvHomeCover] can start the launcher from an alarm the moment
      * Home is pressed (Android holds every other launch for 5 seconds). Android 11 and older read the global setting,
@@ -94,21 +105,36 @@ object DeviceCommands {
             ?.substringBefore(':')?.trim()?.takeIf { ' ' !in it }
 
     /**
-     * The stock launchers only ([STOCK_LAUNCHERS]: Google TV's, Android TV Home on the Shield and older TVs, and
-     * Leanback); a TV without one just reports it unknown. Google TV's setup service ([GOOGLE_TV_SETUP_FALLBACK]) is
-     * left alone: turning it off took a TV's Wi-Fi connection down. [enableStock] turns both back on.
+     * Turns off the stock launchers (a TV without one just reports it unknown), with Google TV's setup apps in
+     * [setupApps] first: the other way round, Android hands Home to setup's recovery screen. [StockLauncherSwitch]
+     * runs these with the checks they need. A disable can be undone by the TV at the next restart (Chromecast);
+     * [remove] takes the apps away for this user only, which stays. [enableStock] undoes both.
      */
-    val disableStock = STOCK_LAUNCHERS.map { "pm disable-user --user 0 $it" }
+    fun stockOff(remove: Boolean, setupApps: List<String> = listOf(GOOGLE_TV_SETUP_FALLBACK)): List<String> =
+        (setupApps + STOCK_LAUNCHERS).map { if (remove) "pm uninstall --user 0 $it" else "pm disable-user --user 0 $it" }
 
-    /**
-     * Removes the stock launchers for this user only (the system copy stays on the TV). A disable can be undone by
-     * the TV at the next restart on a Chromecast; an uninstall stays. [enableStock] brings them back.
-     */
-    val uninstallStock = STOCK_LAUNCHERS.map { "pm uninstall --user 0 $it" }
+    /** Turns the stock launchers and Google TV's setup app back on. Harmless if they already are. */
+    val enableStock = (STOCK_LAUNCHERS + GOOGLE_TV_SETUP_FALLBACK).let { apps ->
+        apps.map { "cmd package install-existing --user 0 $it" } + apps.map { "pm enable $it" }
+    }
 
-    /** Turns the stock launchers (and Google TV's setup service) back on. Harmless if they already are. */
-    val enableStock = STOCK_LAUNCHERS.map { "cmd package install-existing --user 0 $it" } +
-        STOCK_LAUNCHERS.map { "pm enable $it" } + "pm enable $GOOGLE_TV_SETUP_FALLBACK"
+    /** Which apps saved this TV's Wi-Fi networks: turning such an app off deletes its networks. */
+    const val WIFI_OWNERS =
+        "dumpsys wifi | sed -n '/Configured networks Begin/,/Configured networks End/p' | grep -oE 'Configured networks Begin|cname=[^ ]*'"
+
+    /** From [WIFI_OWNERS]: whether Google's setup app saved a network; null when the TV didn't list them. */
+    fun setupOwnsWifi(output: String): Boolean? = when {
+        SETUP_FALLBACKS.any { "cname=$it" in output } -> true
+        "Configured networks Begin" in output -> false
+        else -> null
+    }
+
+    /** The Google setup apps offering a Home screen, from [listHomes] output. */
+    fun setupHomes(queryOutput: String): List<String> {
+        val packages = queryOutput.lineSequence().map { it.trim() }.filter { it.startsWith("packageName=") }
+            .map { it.removePrefix("packageName=") }.toSet()
+        return SETUP_FALLBACKS.filter { it in packages }
+    }
 
     /**
      * `enabled_accessibility_services` with [service] added (kept if the list already has it), as one
@@ -133,7 +159,8 @@ object DeviceCommands {
 
     /**
      * The first Home activity in `cmd package query-activities` output that does not belong to
-     * [ownPackage], as `package/activity`; null when this app is the only launcher.
+     * [ownPackage], as `package/activity`; null when this app is the only launcher (Google's setup screen and
+     * Android's own placeholder aren't launchers to go back to).
      */
     fun otherHomeComponent(queryOutput: String, ownPackage: String): String? {
         var name: String? = null
@@ -145,7 +172,9 @@ object DeviceCommands {
                     val pkg = t.removePrefix("packageName=").trim()
                     val activity = name
                     name = null
-                    if (pkg != ownPackage && pkg.isNotEmpty() && !activity.isNullOrEmpty()) {
+                    if (pkg != ownPackage && pkg.isNotEmpty() && pkg !in SETUP_FALLBACKS &&
+                        !activity.isNullOrEmpty() && !activity.endsWith("FallbackHome")
+                    ) {
                         return "$pkg/$activity"
                     }
                 }

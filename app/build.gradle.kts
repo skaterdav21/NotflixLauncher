@@ -184,6 +184,16 @@ android {
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
         buildConfigField("String", "TMDB_API_KEY", buildConfigString(resolveProperty(devProperties, localProperties, "TMDB_API_KEY")))
+        // TheSportsDB (Sports event posters and fanart). A build secret (CI writes it to local.properties) or the
+        // THESPORTSDB_API_KEY environment variable; blank means the public demo key "123". Never put the key in the source.
+        buildConfigField(
+            "String", "THESPORTSDB_API_KEY",
+            buildConfigString(
+                resolveProperty(devProperties, localProperties, "THESPORTSDB_API_KEY")
+                    .ifBlank { System.getenv("THESPORTSDB_API_KEY")?.trim().orEmpty() }
+                    .ifBlank { "123" }
+            )
+        )
         buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
         buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
         buildConfigField("boolean", "DOVI_NATIVE_ENABLED", enableDoviNative.toString())
@@ -438,6 +448,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric tests read the app's own strings (Sports labels, storage names).
         unitTests.isIncludeAndroidResources = true
+        // Three test JVMs side by side where there are 4 cores (the full run: 16 minutes down to 10); fewer on smaller machines.
+        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3) }
     }
 }
 
@@ -450,6 +462,15 @@ android.defaultConfig.buildConfigField(
 )
 android.defaultConfig.buildConfigField(
     "String", "GOOGLE_DRIVE_CLIENT_SECRET", "\"${localProperties.getProperty("GOOGLE_DRIVE_CLIENT_SECRET", "")}\""
+)
+
+// Our own Setup Sync server (backend/sync). Empty: Setup Sync keeps the setup in Google Drive.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_URL", "\"${localProperties.getProperty("SETUP_SYNC_URL", "")}\""
+)
+// The key that server asks for (its APP_KEYS secret), so other apps don't use it. Never commit it.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_APP_KEY", "\"${localProperties.getProperty("SETUP_SYNC_APP_KEY", "")}\""
 )
 
 // The Nuvio version this fork is built on ("1.1.0-beta.4"), before the fork's own build number is
@@ -484,7 +505,9 @@ android.defaultConfig.buildConfigField("String", "TEST_UPDATES_URL", "\"https://
 android.defaultConfig.buildConfigField("String", "TESTER_KEY", buildConfigString(livetvTesterKey))
 if (livetvIsTestBuild) {
     // 1767225600 = 2026-01-01 00:00 UTC, in seconds.
-    val minutesSince2026: Int = ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
+    // The workflow passes one time to both of its Gradle runs, so the second doesn't compile everything again.
+    val minutesSince2026: Int = (findProperty("livetvTestMinutes") as String?)?.toIntOrNull()
+        ?: ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
     android.defaultConfig.versionCode = 200_000_000 + minutesSince2026
     if ((findProperty("livetvVersionName") as String?).isNullOrBlank()) {
         val base = android.defaultConfig.versionName ?: "0.0.0"
@@ -510,8 +533,9 @@ androidComponents {
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->
-        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway.
-        if (variant.debuggable) return@onVariants
+        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway. Debug builds are
+        // left out even when they are not debuggable: with it, every test run dexed the whole app first.
+        if (variant.debuggable || variant.buildType == "debug") return@onVariants
         val variantName = variant.name.replaceFirstChar { it.uppercase() }
         val embedTask = tasks.register<EmbedUpdateDexMetadataTask>("embed${variantName}UpdateDexMetadata") {
             dexMetadataDirectory.from(provider {
@@ -616,10 +640,20 @@ val downloadAudioSyncRuntime by tasks.registering {
     }
 }
 
+val musicSources = rootProject.file("music-tv")
+android {
+    sourceSets.getByName("main") {
+        java.srcDir(musicSources.resolve("kotlin"))
+        res.srcDir(musicSources.resolve("res"))
+        assets.srcDir(musicSources.resolve("assets"))
+    }
+    sourceSets.getByName("test").java.srcDir(musicSources.resolve("test"))
+}
+
 dependencies {
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
-    // OneTube (SmartTube engine) and Music
+    // nuTube (SmartTube engine) and Music
     implementation(project(":mediaservicecore:youtubeapi"))
     implementation(project(":mediaservicecore:sharedutils"))
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
@@ -663,6 +697,8 @@ dependencies {
     implementation(libs.okhttp)
     // Bounded-time matching for native stream profile rules.
     implementation(libs.re2j)
+    // Seek thumbnails: Seekr's ready-made pictures (seekr.tv), with the user's own key.
+    implementation(libs.seekr.core)
     implementation(libs.okhttp.logging)
     // Live TV: recording to a network folder (NAS / shared folder on a computer)
     implementation(libs.smbj)
@@ -740,8 +776,6 @@ dependencies {
 
     // libass - atlas-based subtitle rendering (from NuvioMedia/nuvio-libass)
     implementation(files("libs/nuvio-libass-release.aar"))
-    // Local nextlib-mediainfo fork (static FFmpeg; no libav*.so in final AAR)
-    implementation(files("libs/nextlib-mediainfo-local.aar"))
     implementation("io.github.abdallahmehiz:mpv-android-lib:$dvrMpvVersion")
     implementation("dev.chrisbanes.haze:haze-android:1.7.2") {
         exclude(group = "org.jetbrains.compose.ui")
@@ -801,6 +835,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.conscrypt:conscrypt-openjdk-uber:2.5.2")
     testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4) // Remote-key tests of Compose screens, under Robolectric
     // Robolectric's newer BOM conflicts with the app's strict crypto pin. Keep test
     // providers aligned with the runtime we ship, including bcutil/bcpkix.
     testImplementation(enforcedPlatform("org.bouncycastle:bc-jdk18on-bom:${libs.versions.bouncycastle.get()}"))

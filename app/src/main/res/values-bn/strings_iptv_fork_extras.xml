@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">রেকর্ডিং অপটিমাইজেশন</string>
     <string name="main_settings_search_title">সেটিংস সার্চ করুন</string>
     <string name="main_settings_search_hint">একটি সেটিংয়ের নাম বা কীওয়ার্ড লিখুন</string>
-    <string name="main_settings_search_submit">সার্চ</string>
     <string name="main_settings_search_empty">কোনো সেটিংস পাওয়া যায়নি।</string>
 </resources>

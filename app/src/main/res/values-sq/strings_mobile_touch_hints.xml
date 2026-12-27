@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Shtyp dhe mbaj një ndeshje për ta parë këtu ndërsa shfleton. Prekja hap informacionin e ndeshjes."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Shtyp dhe mbaj një ndeshje për ta parë këtu ndërsa shfleton."</string>
+    <string name="sportsui_on_channel_hold_touch">"Në %1$s  ·  Shtyp dhe mbaj për ta parë këtu"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Në %1$d nga kanalet e tua  ·  Shtyp dhe mbaj për ta parë këtu"</string>
+    <string name="sportsui_finished_ok_results_touch">"Mbaroi  ·  Prek: rezultate, pika kryesore dhe ripërsëritje"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Ende s\'u gjet në kanalet e tua  ·  Prek: faqja e ndeshjes"</string>
+    <string name="sportsui_team_card_touch">"Prek një ekip për të parë kartën e tij"</string>
+    <string name="sportsui_networks_hint_touch">"Prek: shiko  ·  Shtyp dhe mbaj: kopje të tjera, zgjidh kanal"</string>
+    <string name="sportsui_ok_stop_following_touch">"Prek një për të mos e ndjekur më"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Asgjë e planifikuar. Te udhëzuesi, shtyp dhe mbaj një program dhe zgjidh Regjistro."</string>
+    <string name="iptv_recui_empty_series_touch">"Asnjë serial për regjistrim. Te udhëzuesi, shtyp dhe mbaj një program dhe zgjidh Regjistro serialin."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Te udhëzuesi i Live TV, shtyp dhe mbaj një program dhe zgjidh Regjistro ose Regjistro serialin. Përdor + Regjistrim i ri për të planifikuar sipas orës ose fjalës kyçe."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Për ta anuluar, shtyp dhe mbaj këtë regjistrim"</string>
+    <string name="iptv_calendar_hold_more_touch">"Shtyp dhe mbaj  Më shumë opsione"</string>
+    <string name="iptv_calendar_show_again_touch">"Prek: shfaqe sërish te Kalendari"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Prekja e luan (ose e regjistron, nëse s\'ka filluar) · Shtyp dhe mbaj për ta regjistruar"</string>
+    <string name="iptv_calendar_forget_touch">"Prek: harroje (Kalendari e zgjedh sërish vetë kanalin)"</string>
+    <string name="iptv_gx_empty_search_touch">"Prek Grupet mbi kanale, pastaj Kërko."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Që nga nisja e aplikacionit."</string>
+    <string name="nutube_hold_like_touch">"Shtyp dhe mbaj një koment për ta pëlqyer."</string>
+    <string name="home_rows_option_hold_page_touch">"Shtyp dhe mbaj për faqen e ndeshjes"</string>
+    <string name="home_rows_option_hold_play_touch">"Shtyp dhe mbaj për ta luajtur menjëherë ndeshjen"</string>
+    <string name="nutube_tab_order_hint_touch">"Prek një skedë për ta marrë, pastaj prek vendin ku duhet të shkojë."</string>
+    <string name="mobile_more">"Më shumë"</string>
+    <string name="mobile_switch_profile">"Ndërro profilin"</string>
+    <string name="mobile_move_hint_touch">Prek vendin ku duhet të shkojë.</string>
+    <string name="mobile_order_hint_touch">Prek një për ta marrë, pastaj vendin ku duhet të shkojë.</string>
+    <string name="pip_size_sub_touch">Sa e madhe është dritarja e vogël, për nuTube dhe TV të drejtpërdrejtë. Preke për butonat: pauzë, ekran i plotë, zhvendos dhe mbyll.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Настройки</string>
+    <string name="music_settings_applied">Приложено в музикалния плейър.</string>
+    <string name="music_latest_release">"Най-ново издание"</string>
+    <string name="music_about_artist">"За изпълнителя"</string>
+    <string name="music_more_from">"Още от %1$s"</string>
+</resources>

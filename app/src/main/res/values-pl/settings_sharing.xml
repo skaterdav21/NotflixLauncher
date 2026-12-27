@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profile i synchronizacja</string>
+    <string name="settings_sharing_title">Konto &amp; Profile</string>
     <string name="sharing_subtitle">Wybierz, które profile używają każdego ustawienia i które ustawienia trafiają na inne urządzenia.</string>
     <string name="sharing_copy_subtitle">Jednorazowo skopiuj wybrane ustawienia do innych profili. Sprawdzasz je, zanim cokolwiek się zmieni.</string>
     <string name="sharing_back">Wstecz</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Zastosuj kopię</string>
     <string name="sharing_managed_separately">Zarządzane osobno</string>
     <string name="sharing_use_for">Używaj tego ustawienia dla</string>
-    <string name="sharing_use_for_device_wide">Już takie samo dla każdego profilu na tym telewizorze.</string>
+    <string name="sharing_use_for_device_wide">Już takie samo dla każdego profilu na tym urządzeniu.</string>
     <string name="sharing_use_for_note">Wszystkie profile mają jedną wartość. Profil ustawiony na Ten profil zachowuje własną.</string>
     <string name="sharing_all_profiles">Wszystkie profile</string>
     <string name="sharing_this_profile">Ten profil</string>
-    <string name="sharing_kept_on_device">Zostaje na tym telewizorze</string>
+    <string name="sharing_kept_on_device">Zostaje na tym urządzeniu</string>
     <string name="sharing_sync_devices">Synchronizuj z innymi urządzeniami</string>
     <string name="sharing_sync_performance_note">Wyłączone, dopóki tego nie włączysz: może wpływać na szybkość, pamięć, miejsce lub na to, co ten telewizor może odtwarzać.</string>
     <string name="sharing_sync_note">Wyślij to ustawienie do tego samego profilu na innych telewizorach i telefonach.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Znajdź ustawienie po nazwie.</string>
     <string name="sharing_search_hint">Nazwa ustawienia</string>
     <string name="sharing_search_confirm">Wyszukiwanie</string>
-    <string name="sharing_device_only">Tylko ten telewizor</string>
+    <string name="sharing_device_only">Tylko to urządzenie</string>
     <string name="sharing_syncs">Synchronizuje się</string>
     <string name="sharing_no_sync">Nie synchronizuje się</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Ustawienie</string>
     <string name="sharing_group_sync">Synchronizuj z innymi urządzeniami</string>
     <string name="sharing_group_sync_off">Setup Sync jest wyłączony. Włącz go w ustawieniach Live TV, aby synchronizować między urządzeniami.</string>
-    <string name="sharing_group_profiles">Profile na tym telewizorze</string>
+    <string name="sharing_group_profiles">Profile na tym urządzeniu</string>
     <string name="sharing_group_settings">Wszystkie ustawienia</string>
     <string name="sharing_part_open">Wybierz pojedyncze ustawienia</string>
     <string name="sharing_part_whole">Synchronizuj wszystkie</string>
     <string name="sharing_choose_what_syncs">Wybierz, co się synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otwiera Profile i synchronizację, gdzie możesz też wybrać pojedyncze ustawienia.</string>
     <string name="sharing_choose_settings">Wybierz ustawienia…</string>
-    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Profile i synchronizacja.</string>
+    <string name="sharing_choose_settings_summary">Kopiuj tylko niektóre ustawienia, w Ustawienia › Konto &amp; Profile.</string>
     <string name="sharing_err_main_profile_change">Otwórz profil główny, aby zmieniać inne profile.</string>
     <string name="sharing_err_profile_removed">Ten profil został usunięty.</string>
     <string name="sharing_err_not_saved">Nie udało się zapisać ustawień.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">Konto lub profil zmienił się podczas kopiowania.</string>
     <string name="sharing_err_busy">Ustawienia są przywracane lub kopiowane. Spróbuj ponownie.</string>
     <string name="sharing_err_try_again">Twoje wybory zmieniły się w międzyczasie. Spróbuj ponownie.</string>
-    <string name="sharing_err_not_saved_device">Nie udało się zapisać twoich wyborów na tym telewizorze.</string>
+    <string name="sharing_err_not_saved_device">Nie udało się zapisać twoich wyborów na tym urządzeniu.</string>
     <string name="sharing_selected_count">Wybrano: %1$d</string>
     <string name="sharing_parts_on">%1$d z %2$d wł.</string>
     <string name="sharing_cat_profiles">Profile i kontrola rodzicielska</string>
     <string name="sharing_cat_channels">Live TV i kanały</string>
     <string name="sharing_cat_guide">Przewodnik i catch-up</string>
     <string name="sharing_cat_sports">Sport</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Ekran główny, menu i Kalendarz</string>
     <string name="sharing_cat_playback">Odtwarzanie</string>
     <string name="sharing_cat_appearance">Wygląd i ułatwienia dostępu</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Ekran główny i odkrywanie</string>
     <string name="sharing_sec_home_menu_calendar">Ekran główny, menu i Kalendarz</string>
     <string name="sharing_sec_image_memory_rendering">Pamięć obrazów i renderowanie</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Odtwarzanie Live TV</string>
     <string name="sharing_sec_memory">Pamięć</string>
     <string name="sharing_sec_multiview">Multiview</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Tło hero na pełnym ekranie (układ Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Next Up od najdalszego obejrzanego odcinka</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferuj szczegóły z dodatku zamiast wbudowanych</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Przycisk losowego odcinka</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Odkrywaj w wyszukiwarce</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Pokaż niewyemitowane odcinki w Next Up</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Next Up od najdalszego odcinka (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Źródło ocen</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Odkrywaj</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Pokaż komentarze na stronach szczegółów</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Pokaż niewyemitowane odcinki w Next Up (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferencja ID anime Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Długość wiersza Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">Wiersz Live TV otwiera przewodnik</string>
     <string name="sharing_f_live_home_row_playlist_names">Nazwy playlist w wierszu Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"Pokazuj, co dalej\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Pokazuj, co dalej"</string>
     <string name="sharing_f_live_home_row_sort">Kolejność wiersza Live TV</string>
     <string name="sharing_f_live_home_row_source">Źródło wiersza Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Wzmocnienie głośności (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Kanały wyjścia dźwięku</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Bufor cofania (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Niech aplikacja dobierze bufor\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Niech aplikacja dobierze bufor"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Silnik bufora</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Bufor przed odtwarzaniem (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Bufor po zatrzymaniu (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Grupy strumieni niskiej jakości</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Zasady jakości strumieni</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Używaj ponownie ostatniego linku przez (godziny)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"Usuń dane HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"Usuń dane HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Docelowa pamięć bufora</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Wypełnianie powierzchni tunelowanej</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Tunelowanie</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Wtyczki</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferowana usługa debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Klucz API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Klucz API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Klucz API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repozytoria wtyczek</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Ustawienia scraperów</string>
@@ -680,4 +679,42 @@
         <item quantity="many">%d ustawień</item>
         <item quantity="other">%d ustawienia</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profile na tym urządzeniu, synchronizacja z innymi urządzeniami i kopie zapasowe w jednym miejscu.</string>
+    <string name="sharing_section_profiles">Profile</string>
+    <string name="sharing_section_profiles_summary">Zarządzaj profilami i kopiuj ustawienia między nimi</string>
+    <string name="sharing_manage_profiles_summary">Dodawaj, edytuj, usuwaj i blokuj profile.</string>
+    <string name="sharing_section_backups">Kopie zapasowe</string>
+    <string name="sharing_section_choices">Wybory dla każdego ustawienia</string>
+    <string name="sharing_section_choices_summary">Które ustawienia profile współdzielą, a które się synchronizują</string>
+    <string name="sharing_more">Więcej</string>
+    <string name="sharing_copy_choose_label">Ustawienia do skopiowania</string>
+    <string name="sharing_drive_disconnect">Przestań używać Dysku Google</string>
+    <string name="live_sync_shortcut_title">Synchronizacja i kopie zapasowe</string>
+    <string name="live_sync_shortcut_on">Synchronizacja jest włączona</string>
+    <string name="live_sync_shortcut_off">Synchronizacja jest wyłączona</string>
+    <string name="live_sync_shortcut_opens">Otwiera Ustawienia › Profile i synchronizacja</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER w kolorze ikony"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Uwzględnij ukryte grupy</string>
+    <string name="sharing_err_dest_removed">Usunięto profil docelowy. Wybierz miejsca docelowe jeszcze raz.</string>
+    <string name="sharing_err_profile_changed_review">Profil się zmienił. Przejrzyj kopię jeszcze raz.</string>
+    <string name="sharing_err_dest_profile_removed">Usunięto profil docelowy.</string>
+    <string name="sharing_err_playback_backup_restore">Nie udało się przywrócić kopii zapasowej ustawień odtwarzania. Sprawdź jej ustawienia.</string>
+    <string name="sharing_group_all">Wszystkie ustawienia w tej grupie</string>
+    <string name="sharing_group_all_note">Zmienia naraz wszystkie ustawienia w tej grupie. Ustawienia zostające na tym urządzeniu się nie zmieniają.</string>
+    <string name="sharing_value_mixed">Różne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Kanały zapasowe</string>
+    <string name="sharing_sec_channel_list_look">Wygląd listy kanałów</string>
+    <string name="sharing_sec_play_bar">Pasek odtwarzania i Szybkie kanały</string>
+    <string name="sharing_sec_search">Wyszukiwanie</string>
+    <string name="sharing_sec_start_up">Uruchamianie i przełączanie kanałów</string>
+    <string name="sharing_sec_tv_home_screen">Ekran główny telewizora</string>
+    <string name="sharing_sec_audio_output">Wyjście audio</string>
+    <string name="sharing_sec_video_hdr">Wideo i HDR</string>
+    <string name="sharing_sec_sources_autoplay">Źródła, autoodtwarzanie i następny odcinek</string>
+    <string name="sharing_sec_subtitle_look">Wygląd napisów</string>
+    <string name="sharing_f_live_search_start_guide">Karta wyszukiwania z przewodnika</string>
+    <string name="sharing_f_live_search_start_ondemand">Karta wyszukiwania z Na żądanie</string>
+    <string name="sharing_f_live_search_everything_catalog">Wszystko obejmuje filmy i seriale</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Linia nad nuTube</string>
 </resources>

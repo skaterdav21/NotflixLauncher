@@ -38,6 +38,7 @@ import com.nuvio.tv.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.skinShape
 
 private val ROW_HEIGHT = 18.dp
 private val ROW_GAP = NuvioTheme.spacing.xxs
@@ -119,7 +120,7 @@ fun DisplayModeOverlay(
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.End,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(skinShape(NuvioTheme.skin.parts.badgeCorner))
                     .background(Color.Black.copy(alpha = 0.45f))
                     .padding(horizontal = 10.dp, vertical = 6.dp)
             )

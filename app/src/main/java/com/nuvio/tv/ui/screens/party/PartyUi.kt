@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.party
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
@@ -185,8 +186,7 @@ internal fun AvatarStack(
                 Box(
                     modifier = Modifier
                         .size(size)
-                        .clip(CircleShape)
-                        .background(NuvioTheme.colors.BackgroundCard),
+                        .skinCard(CircleShape, NuvioTheme.colors.BackgroundCard),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

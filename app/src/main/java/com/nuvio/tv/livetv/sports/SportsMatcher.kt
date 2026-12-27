@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.changedSourceStarts
+import com.nuvio.tv.livetv.data.program
+import kotlinx.coroutines.flow.first
 import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -9,6 +12,8 @@ import com.nuvio.tv.livetv.sports.SportsCatalog.norm
 import java.io.File
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.revision
+import androidx.collection.IntList
+import androidx.collection.MutableIntList
 
 /**
  * Finds which of your channels show each game, in four ways (best first):
@@ -29,6 +34,7 @@ internal class SportsMatcher(
     /** Diagnostic builds can compare indexed reads against the full guide once per rebuild. */
     internal val validateSportsTable: Boolean = false,
     internal val indexLimits: SportsChannelIndex.Limits = SportsChannelIndex.Limits(),
+    private val lowRam: Boolean = false,
     /** Periodic cooperative checks, outside the innermost text/term comparisons. */
     internal val checkpoint: () -> Unit = {}
 ) {
@@ -74,9 +80,15 @@ internal class SportsMatcher(
     )
 
     /** One guide find from step 1, kept to be used again while the guide and the half-hour's games stay the same. */
-    internal class SlotFind(val eventId: String, val key: String, val score: Int, val how: String, val program: EpgProgram)
-    @Volatile private var slotCacheKey = 0L
-    @Volatile private var slotCache: Map<Long, List<SlotFind>> = emptyMap()
+    internal class SlotFind(val eventId: String, val key: String, val score: Int, val how: MatchReason, val program: EpgProgram)
+    private class SlotCache(
+        val key: Long,
+        val revision: Long?,
+        val channelFingerprint: Long,
+        val shiftMs: Long,
+        val slots: Map<Long, List<SlotFind>>,
+    )
+    @Volatile private var slotCache: SlotCache? = null
     /** The saved copy has been looked at (once per app start), and which cache it holds. */
     @Volatile private var slotsLoaded = false
     @Volatile private var savedSlotsKey = 0L
@@ -97,7 +109,7 @@ internal class SportsMatcher(
 
     class Result(val matches: Map<String, List<ChannelMatch>>, val summary: String)
 
-    private class Found(val key: String, var score: Int, var how: String, var program: EpgProgram?)
+    private class Found(val key: String, var score: Int, var how: MatchReason, var program: EpgProgram?)
 
     /** Disc golf is its own sport: its events keep their matches, and no other event takes its shows. */
     private fun isDiscGolf(ev: SportsEvent): Boolean =
@@ -105,12 +117,13 @@ internal class SportsMatcher(
 
     /** Runs [block] over the channels (in list order) whose name has one of [tokens] as a word. */
     private inline fun forNamed(
-        index: Map<String, List<Int>>,
+        index: Map<String, IntList>,
         tokens: Set<String>,
         names: List<Pair<LiveChannel, String>>,
+        hits: java.util.BitSet,
         block: (LiveChannel, String) -> Unit
     ) {
-        val hits = java.util.BitSet(names.size)
+        hits.clear()
         for (tok in tokens) index[tok]?.forEach { hits.set(it) }
         var i = hits.nextSetBit(0)
         var visited = 0
@@ -126,10 +139,19 @@ internal class SportsMatcher(
     private class NameData(
         val fingerprint: Long,
         val names: List<Pair<LiveChannel, String>>,
-        val tokenIndex: Map<String, List<Int>>,
+        val tokenIndex: Map<String, IntList>,
         val discNames: Set<String>
     )
     @Volatile private var nameData: NameData? = null
+
+    // Name tokens and staged inputs are disposable. Keep the ordered slot/day
+    // results: their disk write may not have completed, and exclusions reuse them.
+    @Synchronized
+    internal fun releaseIndexes() {
+        nameData = null
+        tableRequest = null
+        sportyWords.clear()
+    }
 
     private fun nameData(channels: List<LiveChannel>): NameData {
         checkpoint()
@@ -147,13 +169,23 @@ internal class SportsMatcher(
             else ch to norm(ch.name.replace("+", " plus ").replace("@", " at "))
         }
         // Channel names by word, so a game's channels are found without going through every channel.
-        val tokenIndex = HashMap<String, MutableList<Int>>()
+        val tokenIndex = HashMap<String, MutableIntList>()
         names.forEachIndexed { i, (_, nn) ->
             if (i % 256 == 0) checkpoint()
-            nn.split(' ').filter { it.isNotEmpty() }.distinct().forEach { tok -> tokenIndex.getOrPut(tok) { ArrayList() }.add(i) }
+            for (token in nn.split(' ')) {
+                if (token.isEmpty()) continue
+                val positions = tokenIndex.getOrPut(token) { MutableIntList(1) }
+                // Channels are indexed in order, so a repeated word can only repeat the last position.
+                if (positions.isEmpty() || positions.last() != i) positions.add(i)
+            }
         }
         val discNames = names.filter { (_, nn) -> hasWord(nn, "disc golf") }.mapTo(HashSet()) { it.first.key }
-        return NameData(fp, names, tokenIndex, discNames).also { nameData = it }
+        return NameData(fp, names, tokenIndex, discNames).also {
+            synchronized(this) {
+                checkpoint()
+                nameData = it
+            }
+        }
     }
 
     /**
@@ -165,7 +197,11 @@ internal class SportsMatcher(
     fun match(input: Input, onUrgent: ((Map<String, List<ChannelMatch>>) -> Unit)? = null): Result {
         checkpoint()
         val byKey = input.byKey ?: input.channels.associateBy { it.key }
-        val rank = preferenceRank(input.settings)
+        val preference = preferenceRank(input.settings)
+        // Sorting calls the same rank repeatedly across networks and games. Use object
+        // identity so two copies of a key with different display metadata stay distinct.
+        val ranks = java.util.IdentityHashMap<LiveChannel, Int>()
+        fun rank(ch: LiveChannel): Int = ranks.getOrPut(ch) { preference(ch) }
         // A provider's channel can match many games. Parse its label once for this pass,
         // including channels whose names contain no quality information.
         val qualities = HashMap<String, SportsReportedQuality>()
@@ -179,7 +215,7 @@ internal class SportsMatcher(
         val discNames = nd0.discNames
         val discIds = input.events.filter { isDiscGolf(it) }.mapTo(HashSet()) { it.id }
         val found = HashMap<String, HashMap<String, Found>>()
-        fun add(eventId: String, key: String, score: Int, how: String, program: EpgProgram?) {
+        fun add(eventId: String, key: String, score: Int, how: MatchReason, program: EpgProgram?) {
             if (key !in byKey || score <= 0 || (program != null && input.exclusions.matches(program.title))) return
             val m = found.getOrPut(eventId) { HashMap() }
             val cur = m[key]
@@ -212,7 +248,7 @@ internal class SportsMatcher(
         // Shows found in the guide already know their channels.
         val guideWanted = contextEvents.filter { it.source == EventSource.GUIDE && it.id !in input.requestedGames }
         guideWanted.filter { input.onlyGame == null || it.id == input.onlyGame }.forEach { ev ->
-            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, sportsText(R.string.sportsui_guide_title, p.title), p) }
+            ev.guideHits.forEach { (key, p) -> add(ev.id, key, 100, MatchReason.Guide(p.title), p) }
         }
         // A race, show or fight night from a schedule (TheSportsDB's "Portugal Sprint Race") also
         // gets the channels of a guide listing of the same competition that's on air when it
@@ -226,7 +262,7 @@ internal class SportsMatcher(
                 if (SportsCatalog.league(ev.leagueId)?.kind != LeagueKind.EVENT) continue
                 for (g in guideByLeague[ev.leagueId].orEmpty()) for ((key, p) in g.guideHits) {
                     if (ev.startMs >= p.startMs - 15 * MINUTE && ev.startMs < p.stopMs)
-                        add(ev.id, key, 95, sportsText(R.string.sportsui_guide_title, p.title), p)
+                        add(ev.id, key, 95, MatchReason.Guide(p.title), p)
                 }
             }
         }
@@ -314,8 +350,8 @@ internal class SportsMatcher(
                 words = words
             )
         }
-        // Half-hours whose games haven't changed since the last search, against the same guide
-        // and channels: what the guide gave them then still holds, so only new or changed ones
+        // Half-hours whose games and guide listings haven't changed since the last search:
+        // what the guide gave them then still holds, so only new or changed ones
         // (and race weekends / tournaments, which depend on what else is on) are searched. That
         // also covers games that found nothing: they aren't searched again until something changes.
         val guideAt = db.changes
@@ -325,11 +361,21 @@ internal class SportsMatcher(
         val cacheKey = ((rev ?: guideAt) * 1_000_003L + nd0.fingerprint) * 31 + input.shiftMs
         if (input.readGuide && !slotsLoaded) {
             slotsLoaded = true
-            if (rev != null && slotCacheKey != cacheKey) loadSlots(cacheKey)?.let {
-                slotCache = it; slotCacheKey = cacheKey; savedSlotsKey = cacheKey
+            if (rev != null && slotCache?.key != cacheKey) loadSlots(cacheKey)?.let {
+                slotCache = SlotCache(cacheKey, rev, nd0.fingerprint, input.shiftMs, it)
+                savedSlotsKey = cacheKey
             }
         }
-        val prevCache = if (input.readGuide && cacheKey == slotCacheKey) slotCache else emptyMap()
+        val previous = slotCache?.takeIf {
+            input.readGuide && it.channelFingerprint == nd0.fingerprint && it.shiftMs == input.shiftMs
+        }
+        val changedStarts = when {
+            previous == null -> null
+            previous.key == cacheKey -> emptyList()
+            previous.revision != null && rev != null -> db.changedSourceStarts(previous.revision, rev)
+            else -> null
+        }
+        val prevCache = if (changedStarts == null) emptyMap() else previous?.slots.orEmpty()
         val newCache = HashMap<Long, List<SlotFind>>()
         val toScan = ArrayList<GuideSlot>()
         val toScanSig = ArrayList<Long?>()
@@ -338,7 +384,9 @@ internal class SportsMatcher(
             checkpoint()
             val cacheable = gs.slot.none { it.id in noStart || it.id in input.requestedGames }
             val sig = if (cacheable) slotSignature(gs, discIds) else null
-            val kept = sig?.let { prevCache[it] }
+            val kept = sig?.let { prevCache[it] }?.takeIf {
+                changedStarts.orEmpty().none { range -> range.first < gs.toMs && range.last >= gs.fromMs }
+            }
             if (kept != null) {
                 kept.forEach { f -> add(f.eventId, f.key, f.score, f.how, f.program) }
                 newCache[sig!!] = kept
@@ -368,8 +416,18 @@ internal class SportsMatcher(
             // Every channel the guide has for it (FHD/HD/SD copies are folded into one row on the
             // game page, other regions under "+ N from other regions"), so nothing the guide shows
             // is left out. 40 is only a guard against a runaway list; it costs no extra searching.
-            val ranked = orderedMatches(list, input.settings.bestChannelFirst, rank) { quality(it.channel) }
-            return capMatches(ranked, input.channelSort) { quality(it.channel).height }
+            val ranked = orderedMatches(list, input.settings.bestChannelFirst, ::rank) { quality(it.channel) }
+            val capped = capMatches(ranked, input.channelSort) { quality(it.channel).height }
+            // Slot and day caches share compact listings across channels. Resolve a portal ID
+            // only for a surviving replay candidate, never for every programme scanned.
+            if (capped.none { it.channel.stalkerRef != null }) return capped
+            return capped.map { match ->
+                val p = match.program
+                if (match.channel.stalkerRef == null || p == null || match.catchup) return@map match
+                val replay = stalkerReplay(db, match.channel, p.startMs - input.shiftMs,
+                    p.stopMs - input.shiftMs, p.title, input.shiftMs, input.now) ?: return@map match
+                match.copy(program = replay, catchup = true)
+            }
         }
         fun urgent(ev: SportsEvent) = ev.state == GameState.LIVE ||
             (ev.state == GameState.PRE && ev.startMs in (input.now - 15 * MINUTE)..(input.now + 15 * MINUTE))
@@ -378,6 +436,8 @@ internal class SportsMatcher(
         // its title, description and category, so the memo holds the results, not the original text.
         val textNone = ShowText("", "", false)
         val showTexts = HashMap<Long, ShowText>()
+        val showTextLimit = if (lowRam) 4_096 else 150_000
+        var cachedTextBytes = 0L
         fun showText(p: EpgProgram): ShowText? {
             val desc = p.description.orEmpty()
             val key = (((p.title.hashCode().toLong() shl 32) or (desc.hashCode().toLong() and 0xFFFFFFFFL)) * 1_000_003L) +
@@ -396,7 +456,13 @@ internal class SportsMatcher(
                     out = ShowText(nt, nd, hasWord(nt, "disc golf") || hasWord(nd, "disc golf"))
                 }
             }
-            if (showTexts.size < 150_000) showTexts[key] = out ?: textNone
+            if (showTexts.size < showTextLimit) {
+                val bytes = if (lowRam && out != null) 2L * (out.nt.length + out.nd.length) else 0L
+                if (cachedTextBytes + bytes <= 2L * 1024 * 1024) {
+                    showTexts[key] = out ?: textNone
+                    cachedTextBytes += bytes
+                }
+            }
             return out
         }
         // Live games' half-hours first (a narrow read around now), then the rest of the day.
@@ -471,8 +537,8 @@ internal class SportsMatcher(
                         if (score <= 0) continue
                         // Pre-game shows often start an hour early on the same channel; much earlier or later is less likely the game.
                         if (p.startMs < ev.startMs - 80 * MINUTE || p.startMs > ev.startMs + 25 * MINUTE) score -= 10
-                        add(ev.id, key, score, sportsText(R.string.sportsui_guide_title, p.title), p)
-                        if (score > 0) finds += SlotFind(ev.id, key, score, sportsText(R.string.sportsui_guide_title, p.title), p)
+                        add(ev.id, key, score, MatchReason.Guide(p.title), p)
+                        if (score > 0) finds += SlotFind(ev.id, key, score, MatchReason.Guide(p.title), p)
                     }
                 }
             }
@@ -491,11 +557,13 @@ internal class SportsMatcher(
             if (rev != null && (savedSlotsKey != cacheKey || newCache.keys != prevCache.keys)) {
                 saveSlots(cacheKey, newCache); savedSlotsKey = cacheKey
             }
-            slotCache = newCache; slotCacheKey = cacheKey
+            slotCache = SlotCache(cacheKey, rev, nd0.fingerprint, input.shiftMs, newCache)
         }
-        else if (input.readGuide) { slotCache = emptyMap(); slotCacheKey = 0L }
+        else if (input.readGuide) { slotCache = null }
         byGuide = found.size
         val tGuide = System.currentTimeMillis()
+        // Name and network searches run sequentially within this match.
+        val nameHits = java.util.BitSet(names.size)
 
         // ---- 2. The channel's own name.
         for (ev in teamEvents + guideFights) {
@@ -505,22 +573,22 @@ internal class SportsMatcher(
             val discEvent = ev.id in discIds
             // Only channels whose name has one of the game's words can match: look at those, not
             // all of them (with tens of thousands of channels, every game against every channel took minutes).
-            forNamed(tokenIndex, t.anchorTokens(), names) { ch, nn ->
+            forNamed(tokenIndex, t.anchorTokens(), names, nameHits) { ch, nn ->
                 if (!discEvent && ch.key in discNames) return@forNamed
                 val card = fightCards[ev.id]
                 if (ev.id in fightCards && (FIGHT_STUDIO_WORDS.any { hasWord(nn, it) } ||
                         SportsCatalog.NOT_LIVE_WORDS.any { hasWord(nn, it) })) return@forNamed
                 val namedCard = if (card == null) null else UFC_NUMBER.find(nn)?.groupValues?.get(1)
                 if (namedCard != null && namedCard != card) return@forNamed
-                if (namedCard != null || t.inName(nn)) { add(ev.id, ch.key, 95, "Channel name", null); byName++ }
+                if (namedCard != null || t.inName(nn)) { add(ev.id, ch.key, 95, MatchReason.ChannelName, null); byName++ }
                 // A channel named for the event ("Tennis: Swiss Indoors Basel") or for the competition
                 // ("Sky Sports F1") when nothing else of its kind is on.
                 else if (ev.id in noStart) {
                     val hits = specificHits(ev.id, nn)
                     when {
-                        (hits >= 1 && t.leagueInName(nn)) || hits >= 2 -> { add(ev.id, ch.key, 90, "Channel name", null); byName++ }
-                        !namesOther(ev.id, nn) && rareHit(ev.id, nn) -> { add(ev.id, ch.key, 85, "Channel name", null); byName++ }
-                        !namesOther(ev.id, nn) && distinctLeague(ev.id, nn) -> { add(ev.id, ch.key, 78, "Channel name", null); byName++ }
+                        (hits >= 1 && t.leagueInName(nn)) || hits >= 2 -> { add(ev.id, ch.key, 90, MatchReason.ChannelName, null); byName++ }
+                        !namesOther(ev.id, nn) && rareHit(ev.id, nn) -> { add(ev.id, ch.key, 85, MatchReason.ChannelName, null); byName++ }
+                        !namesOther(ev.id, nn) && distinctLeague(ev.id, nn) -> { add(ev.id, ch.key, 78, MatchReason.ChannelName, null); byName++ }
                     }
                 }
             }
@@ -539,13 +607,17 @@ internal class SportsMatcher(
             // real channel name; requiring every distinctive word in it (dropping "sports",
             // "network" and the like) does, and needs no per-network brand list to keep working
             // through a rebrand.
-            val words = if (mapped == null) n.split(' ').filter { it.length >= 3 && it !in GENERIC_NETWORK_WORDS } else emptyList()
+            val kept = if (mapped == null) n.split(' ').filter { it.length >= 3 && it !in GENERIC_NETWORK_WORDS } else emptyList()
+            // Keep short market codes attached to the brand. Dropping them would select
+            // every market, and a separate "ca" could just be a playlist country prefix.
+            val words = if (kept.isNotEmpty() && kept.all { it in BROADCAST_BRANDS } && hasWord(" $n ", "sports"))
+                listOf(n) else kept
             val pats = mapped ?: (words.ifEmpty { listOf(n).filter { it.length >= 3 } })
             if (pats.isEmpty()) return@forEach
             val not = NETWORK_NOT[n].orEmpty()
             val list = ArrayList<LiveChannel>()
             val anchors = pats.mapNotNull { it.trim().substringBefore(' ').takeIf { w -> w.isNotEmpty() } }.toSet()
-            forNamed(tokenIndex, anchors, names) { ch, nn ->
+            forNamed(tokenIndex, anchors, names, nameHits) { ch, nn ->
                 val isMatch = if (mapped != null) pats.any { hasWord(nn, it) } else pats.all { hasWord(nn, it) }
                 if (isMatch && not.none { hasWord(nn, it) }) list += ch
             }
@@ -555,33 +627,37 @@ internal class SportsMatcher(
         // every game, network and sport word (a network like ESPN is on hundreds of channels, and each
         // was normalised again for each of them: 16 s of a 22 s search on a Shield).
         class NowText(val show: String, val title: String, val disc: Boolean)
-        networkEvents.groupBy { it.startMs / (30 * MINUTE) }.forEach { (_, slot) ->
+        // A late kickoff can still be showing the preceding programme at the first
+        // game's check time. Share the lookup only for games with the same kickoff.
+        networkEvents.groupBy { it.startMs }.forEach { (kickoff, slot) ->
             checkpoint()
             val nowTexts = HashMap<String, NowText>()
             fun nowTextOf(key: String, p: EpgProgram): NowText = nowTexts.getOrPut(key) {
                 val show = norm(p.title + " " + (p.episode ?: ""))
                 NowText(show, norm(p.title), hasWord(show, "disc golf"))
             }
-            val at = slot.minOf { it.startMs } + 20 * MINUTE
+            val at = kickoff + 20 * MINUTE
             // Your own channel for a network counts even when no channel is named like it (Sky
             // Sports F1 for "Apple TV"): nothing to look through, but the pick still applies.
             for (ev in slot) for (b in ev.broadcasts) {
-                input.settings.networkChannels[networkKey(b)]?.let { key -> add(ev.id, key, 75, "Your channel for $b", null) }
+                input.settings.networkChannels[networkKey(b)]?.let { key -> add(ev.id, key, 75, MatchReason.YourChannel(b), null) }
             }
             val keys = slot.flatMap { ev -> ev.broadcasts.flatMap { candidates[networkKey(it)].orEmpty() } }.map { it.key }.distinct()
             if (keys.isEmpty()) return@forEach
-            val onNow: Map<String, EpgProgram?> = showsOnAt(at - input.shiftMs, keys)
-                .mapValues { (_, p) -> p.copy(startMs = p.startMs + input.shiftMs, stopMs = p.stopMs + input.shiftMs) }
+            val shows = showsOnAt(at - input.shiftMs, keys)
+            val onNow = if (input.shiftMs == 0L) shows else shows.mapValues { (_, p) ->
+                p.copy(startMs = p.startMs + input.shiftMs, stopMs = p.stopMs + input.shiftMs)
+            }
             for (ev in slot) {
                 val league = SportsCatalog.league(ev.leagueId) ?: continue
                 val sporty = sportyWords.getOrPut(league.id) { (league.guideWords + SPORT_WORDS).map { norm(it).trim() } }
                 for (b in ev.broadcasts) {
                     val n = networkKey(b)
-                    input.settings.networkChannels[n]?.let { key -> add(ev.id, key, 75, "Your channel for $b", onNow[key]) }
+                    input.settings.networkChannels[n]?.let { key -> add(ev.id, key, 75, MatchReason.YourChannel(b), onNow[key]) }
                     // No start time (a race weekend, a tournament): the network's listing says nothing about what's on now.
                     if (ev.id in noStart) continue
                     val national = n in NATIONAL
-                    val reason = sportsText(R.string.sportsui_listed_by_espn, b)
+                    val reason = MatchReason.ListedByEspn(b)
                     val networkMatches = candidates[n].orEmpty()
                         .mapNotNull { ch ->
                             val p = onNow[ch.key]
@@ -614,11 +690,11 @@ internal class SportsMatcher(
         // ---- 4. Your own fixes: this game, then every game of a team.
         for (ev in byId.values) {
             checkpoint()
-            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, sportsText(R.string.sportsui_your_pick), null) }
+            input.settings.eventChannels[ev.id]?.substringBeforeLast('|')?.let { add(ev.id, it, 200, MatchReason.YourPick, null) }
             // Your channel for the whole competition (every Formula 1 round, every PGA Tour event).
-            input.settings.leagueChannels[ev.leagueId]?.let { add(ev.id, it, 140, "Your channel for ${SportsCatalog.league(ev.leagueId)?.name ?: "this competition"}", null) }
+            input.settings.leagueChannels[ev.leagueId]?.let { add(ev.id, it, 140, MatchReason.YourChannel(SportsCatalog.league(ev.leagueId)?.name ?: "this competition"), null) }
             if (input.settings.teamChannels.isNotEmpty()) for (side in ev.sides) {
-                input.settings.teamChannels[teamChannelKey(ev.leagueId, side.team.id)]?.let { add(ev.id, it, 150, "Your channel for ${side.team.name}", null) }
+                input.settings.teamChannels[teamChannelKey(ev.leagueId, side.team.id)]?.let { add(ev.id, it, 150, MatchReason.YourChannel(side.team.name), null) }
             }
         }
 
@@ -938,7 +1014,8 @@ internal class SportsMatcher(
 
         /** Words that make a show on a sports network look like a game (not news or a talk show). */
         private val SPORT_WORDS = listOf(
-            "football", "basketball", "hockey", "baseball", "soccer", "game", "live", "ncaa", "college", "sports",
+            // No "live" on its own: "Saturday Night Live" on a local NBC station looked like a game.
+            "football", "basketball", "hockey", "baseball", "soccer", "game", "ncaa", "college", "sports",
             "nfl", "nba", "nhl", "mlb", "mls", "playoff", "playoffs", "bowl", "series"
         )
 
@@ -980,8 +1057,32 @@ internal class SportsMatcher(
         /** Words a network's own name is never worth searching on (too common to mean anything alone). */
         private val GENERIC_NETWORK_WORDS = setOf("sports", "network", "tv", "channel", "the", "regional", "home", "plus")
 
+        /** Broadcast networks with local stations everywhere. */
+        private val BROADCAST_BRANDS = setOf("nbc", "abc", "cbs", "fox", "cw", "pbs")
+
+        /**
+         * Whether [p] could still be [ev] (or its coverage): the league's words, a sport word, or a
+         * team's name in the show's title. False for something else entirely ("Saturday Night Live").
+         */
+        fun couldBeGame(ev: SportsEvent, p: EpgProgram): Boolean {
+            val text = norm(p.title + " " + (p.episode ?: ""))
+            val league = SportsCatalog.league(ev.leagueId)
+            val words = (league?.guideWords.orEmpty() + SPORT_WORDS).map { norm(it).trim() }
+            if (words.any { it.isNotEmpty() && hasWord(text, it) }) return true
+            return ev.sides.any { s ->
+                listOfNotNull(s.team.name, s.team.location, s.team.fullName)
+                    .map { norm(it).trim() }.any { it.length >= 3 && hasWord(text, it) }
+            }
+        }
+
         /** How each network appears in channel names. */
+        private val nbcCalifornia = listOf("nbc sports ca", "nbc sports california", "nbcs ca", "nbcsca")
+        private val nbcBayArea = listOf("nbc sports ba", "nbc sports bay area", "nbcs ba", "nbcsba")
         private val NETWORKS: Map<String, List<String>> = mapOf(
+            "nbc sports ca" to nbcCalifornia,
+            "nbc sports california" to nbcCalifornia,
+            "nbc sports ba" to nbcBayArea,
+            "nbc sports bay area" to nbcBayArea,
             "fox" to listOf("fox"),
             "cbs" to listOf("cbs"),
             "nbc" to listOf("nbc"),
@@ -1254,6 +1355,18 @@ private fun hasAnySportsGuideWordIn(text: String, nt: String, nd: String, byFirs
         start = end + 1
     }
     return false
+}
+
+/** Exact airing only. A stale sports cache must never borrow a different portal's archive ID. */
+internal fun stalkerReplay(
+    db: EpgDatabase, channel: LiveChannel, start: Long, stop: Long, title: String, shift: Long, now: Long,
+): EpgProgram? {
+    if (channel.stalkerRef == null || !CatchupUrlBuilder.isAvailable(channel.catchup, start + shift, now)) return null
+    val row = sportsCatching { db.program(channel.key, start) }.getOrNull() ?: return null
+    if (row.stopMs != stop || row.title != title) return null
+    val program = EpgProgram(start + shift, stop + shift, title,
+        providerProgramId = row.providerProgramId, providerSourceIdentity = row.providerSourceIdentity)
+    return program.takeIf { CatchupUrlBuilder.isAvailable(channel, it, now) }
 }
 
 /** The key a team's own channel is saved under: the same club or country in every competition. */

@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,7 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,12 +36,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.NuvioPlayerCard
 
 /**
  * The file's chapters, from the right edge like the episodes panel. Focus opens on the chapter
@@ -77,8 +77,20 @@ internal fun ChaptersSidePanel(
         modifier = modifier
             .fillMaxHeight()
             .width(520.dp)
-            .clip(playerPanelShape(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg)))
-            .background(playerPanelColor(NuvioTheme.colors.BackgroundElevated))
+            .then(
+                if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+                    // Notflix: its flat panel colour, no rounded corners.
+                    Modifier
+                        .clip(playerPanelShape(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg)))
+                        .background(playerPanelColor(NuvioTheme.colors.BackgroundElevated))
+                } else {
+                    Modifier.skinPanel(
+                        RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                        border = null,
+                        kind = SkinPanelKind.OVER_VIDEO
+                    )
+                }
+            )
     ) {
         Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
             Row(
@@ -89,7 +101,8 @@ internal fun ChaptersSidePanel(
                 Text(
                     text = stringResource(R.string.player_chapters_title, chapters.size),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 DialogButton(
                     text = stringResource(R.string.episodes_panel_close),
@@ -137,21 +150,13 @@ private fun ChapterItem(
     modifier: Modifier,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.xl)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.01f),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl))
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(NuvioTheme.radii.xl),
+        fill = NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        lift = 1.01f
     ) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(
@@ -163,7 +168,7 @@ private fun ChapterItem(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = stringResource(R.string.cd_current),
-                            tint = NuvioTheme.colors.Primary,
+                            tint = NuvioTheme.colors.Secondary,
                             modifier = Modifier.size(20.dp)
                         )
                     } else {
@@ -177,7 +182,7 @@ private fun ChapterItem(
                 Text(
                     text = chapter.title ?: stringResource(R.string.player_chapter_number, number),
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isCurrent) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                    color = if (isCurrent) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -206,7 +211,7 @@ private fun ChapterItem(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(progress)
-                                .background(NuvioTheme.colors.Primary)
+                                .background(NuvioTheme.colors.Secondary)
                         )
                     }
                     Text(

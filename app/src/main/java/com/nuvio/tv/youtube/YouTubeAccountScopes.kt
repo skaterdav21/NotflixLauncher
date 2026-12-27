@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import com.liskovsoft.googlecommon.service.oauth.YouTubeAccount
 import com.liskovsoft.mediaserviceinterfaces.ServiceManager
@@ -12,7 +13,7 @@ import java.security.MessageDigest
 
 /** The parts of the app that use YouTube. They share one sign-in (see [YouTubeAccountScopes]). */
 enum class AccountScope(internal val tag: String) {
-    ONETUBE("onetube"),
+    NUTUBE("nutube"),
     MUSIC("music")
 }
 
@@ -46,13 +47,15 @@ object YouTubeAccountScopes {
     @Volatile
     private var profileId: Int = 1
 
+    val activeProfile: Int get() = profileId
+
     /** Called when the active Nuvio profile changes. The engine switches to that profile's sign-in on its next use. */
     fun setProfile(id: Int) {
         profileId = id
     }
 
     @Suppress("UNUSED_PARAMETER") // Both parts share a set now; the scope stays so callers say who is asking.
-    private fun holderOf(scope: AccountScope, profile: Int = profileId) = "${AccountScope.ONETUBE.tag}.$profile"
+    private fun holderOf(scope: AccountScope, profile: Int = profileId) = "${AccountScope.NUTUBE.tag}.$profile"
 
     /** [holder]'s saved set, or the profile's old Music-only set when nuTube never signed in there. */
     private fun savedBlob(p: android.content.SharedPreferences, holder: String): String? =
@@ -61,8 +64,17 @@ object YouTubeAccountScopes {
 
     private fun blobKey(holder: String) = "blob_$holder"
 
-    private fun prefs(context: Context) =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    @Volatile
+    private var oldNamesMoved = false
+
+    private fun prefs(context: Context): SharedPreferences {
+        val p = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!oldNamesMoved) synchronized(lock) {
+            if (!oldNamesMoved) NuTubeOldNames.moveAccounts(p, ACTIVE)
+            oldNamesMoved = true
+        }
+        return p
+    }
 
     private fun signIn(): YouTubeSignInService? =
         runCatching { YouTubeServiceManager.instance().signInService as? YouTubeSignInService }.getOrNull()
@@ -129,7 +141,7 @@ object YouTubeAccountScopes {
     /** [scope] signed in (or its accounts changed in the engine): keep the saved copy up to date. */
     fun save(context: Context, scope: AccountScope) {
         synchronized(lock) {
-            // A sign-in finishes on its own thread and OneTube may have used the engine in the
+            // A sign-in finishes on its own thread and nuTube may have used the engine in the
             // meantime. Make sure the engine really holds this set before reading its export,
             // otherwise the new sign-in was silently dropped from the saved copy.
             ensureHolder(context, holderOf(scope))
@@ -173,7 +185,7 @@ object YouTubeAccountScopes {
         if (exported.isBlank() && !allowEmpty) {
             // A failed token refresh makes the engine report no accounts for a moment. Writing
             // that empty list over the saved copy is what turned a temporary sign-in error into
-            // a permanent sign-out for both OneTube and Music.
+            // a permanent sign-out for both nuTube and Music.
             Log.w(TAG, "not overwriting $holder's saved accounts with an empty export")
             return
         }
@@ -251,8 +263,8 @@ object YouTubeAccountScopes {
             // First run: the accounts already signed in are the original set, so both parts start with a copy of it.
             val current = svc.exportAccounts()
                 .ifEmpty { GlobalPreferences.instance(context.applicationContext).mediaServiceAccountData.orEmpty() }
-            ed.putString(blobKey(holderOf(AccountScope.ONETUBE, 1)), current)
-                .putString(ACTIVE, holderOf(AccountScope.ONETUBE, 1))
+            ed.putString(blobKey(holderOf(AccountScope.NUTUBE, 1)), current)
+                .putString(ACTIVE, holderOf(AccountScope.NUTUBE, 1))
                 .putBoolean(INITIALISED, true)
         } else {
             for (scope in AccountScope.entries) {
@@ -268,7 +280,7 @@ object YouTubeAccountScopes {
         val svc = signIn() ?: return
         val p = prefs(context)
         if (!p.getBoolean(PROFILE_KEYS, false)) migrateLocked(context, p, svc)
-        val held = p.getString(ACTIVE, null) ?: holderOf(AccountScope.ONETUBE, 1)
+        val held = p.getString(ACTIVE, null) ?: holderOf(AccountScope.NUTUBE, 1)
         if (held != want) {
             // Keep what the engine holds (a sign-in, a profile choice, refreshed names) under its owner, then load ours.
             // Early in a launch the engine may not have read its saved accounts yet; never overwrite a copy with that.

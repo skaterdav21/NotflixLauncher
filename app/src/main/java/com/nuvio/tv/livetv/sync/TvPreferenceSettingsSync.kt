@@ -56,6 +56,8 @@ class TvPreferenceSettingsSync internal constructor(
         context.updateStoreForSetupSync()?.let { put("updates", it) }
     }, profiles, factory, playerSettings)
 
+    private val discover = DiscoverSync(factory)
+
     private val profileIds = profiles.profilesList.map { list ->
         list.map { it.id }.filter { it in 1..ProfileManager.MAX_PROFILES && !factory.isProfileDeleted(it) }.distinct().sorted()
     }.distinctUntilChanged()
@@ -82,7 +84,7 @@ class TvPreferenceSettingsSync internal constructor(
         val settings = sources(ids).map { source ->
             source.store.data.map(source::snapshot).distinctUntilChanged()
         }
-        combine(settings) { Unit }
+        combine(settings + discover.changes(ids)) { Unit }
     }
 
     suspend fun exportInto(data: JSONObject) {
@@ -93,6 +95,7 @@ class TvPreferenceSettingsSync internal constructor(
                 data.put(source.wire(name), JSONObject().put("t", source.fields.getValue(name)).put("v", value))
             }
         }
+        discover.exportInto(data, ids)
         // Profile IDs can be reused. A locally confirmed deletion clears that slot's settings in
         // the saved copy. A device that has never seen the slot leaves its saved choices alone.
         for (id in 2..ProfileManager.MAX_PROFILES) {
@@ -106,11 +109,17 @@ class TvPreferenceSettingsSync internal constructor(
 
     suspend fun validate(data: JSONObject) {
         TvSettingsFields.validate(data)
+        discover.validate(data)
     }
 
+    /** Before a backup is restored: Discover's thumbs, mixes and rows made since it was saved are kept. */
+    suspend fun combineBackup(data: JSONObject) = discover.combineBackup(data, profileIds.first())
+
     suspend fun restoreFrom(data: JSONObject) {
-        TvSettingsFields.validate(data)
-        for (source in sources(profileIds.first())) {
+        validate(data)
+        val ids = profileIds.first()
+        discover.restoreFrom(data, ids)
+        for (source in sources(ids)) {
             val saved = source.fields.filterKeys { data.has(source.wire(it)) }
             if (saved.isEmpty()) continue
             val id = source.profileId
@@ -167,7 +176,6 @@ internal object TvSettingsFields {
             shouldExcludePreferenceFromProfileSettingsSync("plugin_settings", it)
         },
         "library_preferences" to fields(strings = "library_sort_option library_last_selected_list library_last_selected_type"),
-        "discover_selection" to fields(strings = "selected_catalog_key"),
     )
     private val global = mapOf(
         "device_player" to fields(

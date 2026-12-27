@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.content.Intent
@@ -75,10 +77,15 @@ import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 import com.nuvio.tv.ui.appearance.NotflixWordmark
 import com.nuvio.tv.updater.NotflixUpdateSource
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
-private const val NuvioOneRepositoryUrl = "https://github.com/zoga2o3-ops/Nuvio-One"
+private const val M3HomeUrl = "https://github.com/saranshma/m3-home"
+private const val GlassioUrl = "https://github.com/mohammadmrh12/glassio"
 private const val TmdbUrl = "https://www.themoviedb.org"
 private const val TraktUrl = "https://trakt.tv"
 private const val SimklUrl = "https://simkl.com"
@@ -175,7 +182,8 @@ private fun LicensesAttributionsBrandPanel(
             style = MaterialTheme.typography.headlineLarge,
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
         Text(
@@ -198,8 +206,7 @@ private fun LicensesAttributionsDetailsPanel(
         modifier
     } else {
         modifier
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
-            .background(NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+            .skinPanel(RoundedCornerShape(SettingsSecondaryCardRadius), NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), NuvioTheme.colors.Border.faded(0.5f), kind = SkinPanelKind.IN_PAGE)
     }
 
     Column(
@@ -214,6 +221,7 @@ private fun LicensesAttributionsDetailsPanel(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .settingsArrowRoom(scrollState)
                     .verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
@@ -239,14 +247,14 @@ private fun LicensesAttributionsDetailsPanel(
                                 Modifier
                             }
                         )
-                    } else {
-                        AttributionDetailRow(
-                            item = appLicenseItem(),
-                            modifier = Modifier.focusRequester(firstFocusRequester)
-                        )
                     }
-                    AttributionDetailRow(item = nuvioPlusIptvLicenseItem())
+                    AttributionDetailRow(
+                        item = nuvioPlusIptvLicenseItem(),
+                        modifier = if (notflix) Modifier else Modifier.focusRequester(firstFocusRequester)
+                    )
                     AttributionDetailRow(item = nuvioLicenseItem())
+                    AttributionDetailRow(item = glassioLicenseItem())
+                    AttributionDetailRow(item = m3HomeLicenseItem())
                 }
 
                 AttributionSection(
@@ -324,7 +332,7 @@ private fun AttributionDetailRow(
     }
     val context = LocalContext.current
 
-    Card(
+    NuvioRowCard(
         onClick = {
             item.url?.let { url ->
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -333,18 +341,9 @@ private fun AttributionDetailRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 76.dp),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(SettingsSecondaryCardRadius)),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset) // theme-check: ok: Classic gains the ring only
     ) {
         Row(
             modifier = Modifier
@@ -526,17 +525,24 @@ private fun rememberUrlSvgPainter(url: String): Painter {
 }
 
 @Composable
-private fun appLicenseItem() = LicenseAttributionItem(
-    title = stringResource(R.string.licenses_attributions_nuvio_one_title),
-    body = stringResource(R.string.licenses_attributions_nuvio_one_body),
-    url = NuvioOneRepositoryUrl
-)
-
-@Composable
 private fun nuvioPlusIptvLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_title),
     body = stringResource(R.string.licenses_attributions_nuvio_plus_iptv_body),
     url = NuvioPlusIptvRepositoryUrl
+)
+
+@Composable
+private fun glassioLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_glassio_title),
+    body = stringResource(R.string.licenses_attributions_glassio_body),
+    url = GlassioUrl
+)
+
+@Composable
+private fun m3HomeLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_m3home_title),
+    body = stringResource(R.string.licenses_attributions_m3home_body),
+    url = M3HomeUrl
 )
 
 @Composable
@@ -564,6 +570,16 @@ private fun nuvioCreditItem() = LicenseAttributionItem(
 
 @Composable
 private fun dataAttributionItems() = listOf(
+    LicenseAttributionItem(
+        title = "SponsorBlock",  // theme-check: ok: a name
+        body = stringResource(R.string.media_sponsorblock_credit),
+        url = "https://sponsor.ajay.app/"
+    ),
+    LicenseAttributionItem(
+        title = "DeArrow",  // theme-check: ok: a name
+        body = stringResource(R.string.media_dearrow_credit),
+        url = "https://dearrow.ajay.app/"
+    ),
     LicenseAttributionItem(
         title = stringResource(R.string.licenses_attributions_tmdb_title),
         body = stringResource(R.string.licenses_attributions_tmdb_body),
@@ -615,6 +631,26 @@ private fun dataAttributionItems() = listOf(
 
 @Composable
 private fun playbackLicenseItems() = listOf(
+    LicenseAttributionItem(
+        title = "Nuvio One",  // theme-check: ok: a name
+        body = stringResource(R.string.media_one_credit),
+        url = "https://github.com/zoga2o3-ops/Nuvio-One"
+    ),
+    LicenseAttributionItem(
+        title = "BitChord",  // theme-check: ok: a name
+        body = stringResource(R.string.media_bitchord_credit),
+        url = "https://github.com/kushagrasinghx/BitChord"
+    ),
+    LicenseAttributionItem(
+        title = "SmartTube / MediaServiceCore",  // theme-check: ok: a name
+        body = stringResource(R.string.media_smarttube_credit),
+        url = "https://github.com/yuliskov/MediaServiceCore"
+    ),
+    LicenseAttributionItem(
+        title = "Schibsted Grotesk",  // theme-check: ok: a name
+        body = stringResource(R.string.media_music_font_credit),
+        url = "https://github.com/schibsted/schibsted-grotesk"
+    ),
     LicenseAttributionItem(
         title = stringResource(R.string.licenses_attributions_exoplayer_title),
         body = stringResource(R.string.licenses_attributions_exoplayer_body),

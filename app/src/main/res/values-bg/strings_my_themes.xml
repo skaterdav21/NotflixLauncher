@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Вашите теми</string>
+    <string name="my_themes_about">Теми, направени от вас или от друг, запазени с този профил</string>
+    <string name="my_themes_add">Добавяне или създаване на тема</string>
+    <string name="my_themes_yours">Ваша тема</string>
+    <string name="my_themes_by">От %1$s</string>
+    <string name="my_themes_scan">Сканирайте с телефона си или отворете този адрес на компютър в същата мрежа</string>
+    <string name="my_themes_added">%1$s е добавена и се използва</string>
+    <string name="my_themes_full">Един профил не може да има повече теми. Първо премахнете една.</string>
+    <string name="my_themes_remove_about">Ако се използва, на нейно място идва Classic.</string>
+    <string name="my_themes_web_file">Добавяне на файл с тема</string>
+    <string name="my_themes_web_choose">Избор на файл</string>
+    <string name="my_themes_web_wrong">Това не е файл с тема.</string>
+    <string name="my_themes_web_make">Направете своя</string>
+    <string name="my_themes_web_make_about">Телевизорът се променя, когато натиснете Добавяне. Натиснете отново със същото име, за да я промените още.</string>
+    <string name="my_themes_web_start">Започване от</string>
+    <string name="my_themes_web_name">Име на темата</string>
+    <string name="my_themes_web_maker">Създадена от</string>
+    <string name="my_themes_web_colors">Цветове</string>
+    <string name="my_themes_web_page">Страница</string>
+    <string name="my_themes_web_panel">Менюта и прозорци</string>
+    <string name="my_themes_web_card">Карти</string>
+    <string name="my_themes_web_accent">Акцентен цвят</string>
+    <string name="my_themes_web_ring">Рамка на избора</string>
+    <string name="my_themes_web_menu">Избран ред в меню</string>
+    <string name="my_themes_web_quiet">Второстепенен текст</string>
+    <string name="my_themes_web_corners">Ъгли</string>
+    <string name="my_themes_web_buttons">Бутони</string>
+    <string name="my_themes_web_rows">Редове</string>
+    <string name="my_themes_web_windows">Прозорци</string>
+    <string name="my_themes_web_glow">Сияние около избора</string>
+    <string name="my_themes_web_add">Добавяне в Nuvio</string>
+    <string name="my_themes_web_save">Запазване за споделяне</string>
+</resources>

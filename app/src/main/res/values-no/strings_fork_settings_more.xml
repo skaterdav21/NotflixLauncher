@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_emby_username">"Brukernavn"</string>
+    <string name="music_mx_emby_password">"Passord"</string>
+    <string name="music_mx_cancel">"Avbryt"</string>
+    <string name="music_mx_open">"Åpne"</string>
+    <string name="music_mx_setup">"Oppsett"</string>
+    <string name="music_mx_off">"Av"</string>
+    <string name="music_mx_on">"På"</string>
+    <string name="music_mx_h_playback">"Avspilling"</string>
+    <string name="music_mx_h_downloads">"Nedlastinger"</string>
+    <string name="music_mx_h_home">"Hjem"</string>
+    <string name="launcher_mx_save">"Lagre"</string>
+    <string name="launcher_mx_close">"Lukk"</string>
+    <string name="music_mx_emby_couldnt_connect">"Kunne ikke koble til."</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin-musikk"</string>
+    <string name="music_mx_emby_intro">"Logger på serveren din og viser musikkalbumene i Bibliotek. Passordet brukes én gang og lagres ikke; bare tilgangstokenet beholdes."</string>
+    <string name="music_mx_emby_connected">"Koblet til %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Musikken din på en Emby- eller Jellyfin-server. Videodelen av disse serverne ligger under Kilder; her legges musikken til."</string>
+    <string name="music_mx_gapless">"Uten pauser"</string>
+    <string name="music_mx_fade">"Overgang %1$ds"</string>
+    <string name="music_mx_eq_detail">"Sjubånds EQ · Musikkprofil"</string>
+    <string name="music_mx_eq_hint">"Velg et bånd og trykk Opp/Ned for å justere det · OK nullstiller båndet"</string>
+    <string name="music_mx_h_sound">"Lyd"</string>
+    <string name="music_mx_h_timer">"Tidsur"</string>
+    <string name="music_mx_quality_detail">"%1$s · gjelder nye nedlastinger."</string>
+    <string name="music_mx_folder_title">"Lagre kopier i en mappe"</string>
+    <string name="music_mx_folder_on">"På · nye nedlastinger kopieres også hit"</string>
+    <string name="music_mx_folder_off">"Av · velg en mappe for å nå nedlastinger utenfor appen"</string>
+    <string name="music_mx_folder_stop">"Slutt å lagre kopier i mappen"</string>
+    <string name="music_mx_folder_stop_detail">"Nedlastinger blir i appen. Filer som allerede er kopiert, beholdes."</string>
+    <string name="launcher_mx_tab_order_hint">"Opp og Ned velger en fane. Trykk OK for å ta den, flytt den, og trykk OK for å slippe den. Tilbake når du er ferdig."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Gi nytt navn i sidemenyen"</string>
+    <string name="launcher_mx_menu_name_title">"Navn i sidemenyen"</string>
+    <string name="launcher_mx_use_app_name">"Bruk appens navn"</string>
+    <string name="music_mx_disconnect">"Koble fra"</string>
+    <string name="music_mx_connecting">"Kobler til…"</string>
+    <string name="music_mx_connect">"Koble til"</string>
+    <string name="music_mx_timer_minutes">"%1$d min"</string>
+</resources>

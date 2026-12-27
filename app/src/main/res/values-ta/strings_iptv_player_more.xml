@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">வசனங்கள்</string>
     <string name="iptv_pl_si_buffered">பஃபர் செய்யப்பட்டது</string>
     <string name="iptv_pl_si_source">மூலம்</string>
+    <string name="iptv_pl_no_channel">"%1$s சேனல் இல்லை"</string>
+    <string name="iptv_pl_no_sources">"மூலங்கள் இல்லை"</string>
+    <string name="iptv_pl_switching_source">"மூலத்தை மாற்றுகிறது…"</string>
+    <string name="iptv_pl_source_failed">"அந்த மூலத்தை இயக்க முடியவில்லை"</string>
+    <string name="iptv_pl_si_shape_ignored">"(ஸ்ட்ரீமின் வடிவம் புறக்கணிக்கப்பட்டது: அதில் %1$s என உள்ளது)"</string>
+    <string name="iptv_pl_si_shape_stream">"(ஸ்ட்ரீமின் வடிவம்)"</string>
+    <string name="iptv_pl_si_full_hd">"முழு HD"</string>
+    <string name="iptv_pl_si_video">"வீடியோ"</string>
 </resources>

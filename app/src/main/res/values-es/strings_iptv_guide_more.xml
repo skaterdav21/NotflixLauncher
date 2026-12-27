@@ -126,4 +126,20 @@
     <string name="iptv_gx_logo_phone_title">Logo de %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Pega la dirección web del logo (un enlace de imagen que termine en .png, .jpg, .svg…), y luego toca Enviar al televisor.</string>
     <string name="iptv_gx_logo_not_address">Eso no es una dirección web (debería empezar por http:// o https://). Inténtalo de nuevo desde tu teléfono.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteca de %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorito en este grupo"</item>
+        <item quantity="many">"%d favoritos en este grupo"</item>
+        <item quantity="other">"%d favoritos en este grupo"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copiar %d canal a…"</item>
+        <item quantity="many">"Copiar %d canales a…"</item>
+        <item quantity="other">"Copiar %d canales a…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d canal copiado a %2$s"</item>
+        <item quantity="many">"%1$d canales copiados a %2$s"</item>
+        <item quantity="other">"%1$d canales copiados a %2$s"</item>
+    </plurals>
 </resources>

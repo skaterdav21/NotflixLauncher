@@ -2,6 +2,11 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rowDragHandle
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioSwitchButton
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -11,10 +16,10 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +37,11 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Title
+import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -42,40 +52,31 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 @Composable
 fun CatalogOrderScreen(
     viewModel: CatalogOrderViewModel = hiltViewModel(),
-    onBackPress: () -> Unit
+    onBackPress: () -> Unit,
+    onNavigateToCollections: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
     // Adding and changing Live TV / Sports rows.
@@ -84,7 +85,6 @@ fun CatalogOrderScreen(
     var editingRowId by remember { mutableStateOf<String?>(null) }
     val liveRows by rowsSetup.rows.collectAsState()
     val emptyRowIds by rowsSetup.emptyRowIds.collectAsState()
-    val playlistNames by rowsSetup.playlistNames.collectAsState()
     if (addingRow) {
         com.nuvio.tv.livetv.home.AddHomeRowDialog(viewModel = rowsSetup, onDismiss = { addingRow = false })
     }
@@ -93,18 +93,46 @@ fun CatalogOrderScreen(
         if (row == null) editingRowId = null
         else com.nuvio.tv.livetv.home.HomeRowOptionsDialog(row = row, viewModel = rowsSetup, onDismiss = { editingRowId = null })
     }
-    // Add a row, and naming rows with their playlist, under the header.
+    val liveRowShown by rowsSetup.liveRowShown.collectAsState()
+    var editingLiveRow by remember { mutableStateOf(false) }
+    var editingNames by remember { mutableStateOf(false) }
+    if (editingLiveRow) com.nuvio.tv.ui.screens.settings.LiveTvHomeRowDialog(rowsSetup, onDismiss = { editingLiveRow = false })
+    if (editingNames) com.nuvio.tv.ui.screens.settings.RowNamesDialog(rowsSetup, onDismiss = { editingNames = false })
+    // Add a row, the Live TV row above the others, what rows' names say and Collections, under the header.
     val liveRowHeaderExtras: @Composable () -> Unit = {
-        AddLiveRowCard(onClick = { addingRow = true })
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-        com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
-            title = stringResource(R.string.home_rows_playlist_names),
-            subtitle = stringResource(R.string.home_rows_playlist_names_hint),
-            checked = playlistNames,
-            onToggle = { rowsSetup.setPlaylistNames(!playlistNames) }
+        SettingsActionRow(
+            title = stringResource(R.string.home_rows_add_button),
+            subtitle = stringResource(R.string.home_rows_add_button_hint),
+            leadingIcon = Icons.Default.Add,
+            onClick = { addingRow = true }
         )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        SettingsActionRow(
+            title = stringResource(R.string.settings_home_live_row),
+            subtitle = stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row),
+            value = stringResource(if (liveRowShown) R.string.launcher_settings_on else R.string.launcher_settings_off),
+            leadingIcon = Icons.Default.LiveTv,
+            onClick = { editingLiveRow = true }
+        )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        SettingsActionRow(
+            title = stringResource(R.string.settings_home_row_names),
+            subtitle = stringResource(R.string.settings_home_row_names_desc),
+            leadingIcon = Icons.Default.Title,
+            onClick = { editingNames = true }
+        )
+        onNavigateToCollections?.let { open ->
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+            SettingsActionRow(
+                title = stringResource(R.string.collections_card_title),
+                subtitle = stringResource(R.string.collections_card_subtitle),
+                leadingIcon = Icons.Default.FolderOpen,
+                onClick = open
+            )
+        }
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
     }
+    val side = if (rememberIsCompact()) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl
     val pinToMoveNotice = stringResource(R.string.catalog_order_pin_to_move_toast)
     var pinnedNoticeMessage by remember { mutableStateOf<String?>(null) }
     var pinnedNoticeNonce by remember { mutableIntStateOf(0) }
@@ -123,14 +151,14 @@ fun CatalogOrderScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background),
+            .pageBackground(),
     ) {
         when {
             uiState.isLoading -> {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                        .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
                 ) {
                     CatalogOrderHeader(
                         followAddonsOrder = uiState.followAddonsOrder,
@@ -152,7 +180,7 @@ fun CatalogOrderScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                        .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
                 ) {
                     CatalogOrderHeader(
                         followAddonsOrder = uiState.followAddonsOrder,
@@ -183,11 +211,11 @@ fun CatalogOrderScreen(
                     onMoveBy = viewModel::moveDuringDrag,
                     onConfirmMove = { viewModel.confirmMove() },
                     onCancelMove = { viewModel.cancelMove() },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().settingsArrowRoom(reorderScrollState),
                     scrollState = reorderScrollState,
                     contentPadding = PaddingValues(
-                        start = NuvioTheme.spacing.xxxl,
-                        end = NuvioTheme.spacing.xxxl,
+                        start = side,
+                        end = side,
                         top = NuvioTheme.spacing.xl,
                         bottom = NuvioTheme.spacing.xxxl,
                     ),
@@ -234,7 +262,7 @@ fun CatalogOrderScreen(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
         ) {
             val visibleMessage = pinnedNoticeMessage ?: return@AnimatedVisibility
             Surface(
@@ -278,6 +306,7 @@ private fun CatalogOrderHeader(
         text = stringResource(R.string.catalog_order_title),
         style = MaterialTheme.typography.headlineLarge,
         color = NuvioTheme.colors.TextPrimary,
+        modifier = Modifier.spokenHeading(),
     )
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
     Text(
@@ -286,63 +315,14 @@ private fun CatalogOrderHeader(
         color = NuvioTheme.colors.TextSecondary,
     )
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.catalog_order_follow_addons),
-                style = MaterialTheme.typography.titleMedium,
-                color = NuvioTheme.colors.TextPrimary,
-            )
-            Text(
-                text = stringResource(R.string.catalog_order_follow_addons_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextSecondary,
-            )
-        }
-        Surface(
-            onClick = {
-                if (movingKey == null) {
-                    onToggleFollowAddons(!followAddonsOrder)
-                }
-            },
-            modifier = Modifier.semantics {
-                role = Role.Switch
-                toggleableState = if (followAddonsOrder) ToggleableState.On else ToggleableState.Off
-            },
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Transparent,
-                focusedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            border = ClickableSurfaceDefaults.border(
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                )
-            ),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-        ) {
-            Box(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Switch(
-                    checked = followAddonsOrder,
-                    onCheckedChange = null,
-                    enabled = movingKey == null,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = NuvioTheme.colors.Secondary,
-                        checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                    ),
-                )
-            }
-        }
-    }
-    Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+    SettingsToggleRow(
+        title = stringResource(R.string.catalog_order_follow_addons),
+        subtitle = stringResource(R.string.catalog_order_follow_addons_desc),
+        checked = followAddonsOrder,
+        onToggle = { onToggleFollowAddons(!followAddonsOrder) },
+        enabled = movingKey == null,
+    )
+    Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
     extras()
     }
 }
@@ -415,15 +395,16 @@ private fun CatalogOrderCard(
                     val subtitle = if (item.isPinnedToTop) {
                         "${item.addonName} • ${stringResource(R.string.catalog_order_pinned_to_top)}"
                     } else when (live?.kind) {
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS -> stringResource(
+                        // Fork: a row that shows everything says so, not "up to 0" (homeRowDesc).
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_SPORTS -> com.nuvio.tv.livetv.home.homeRowDesc(
                             R.string.home_rows_desc_sports,
                             stringResource(if (live.startingSoon) R.string.home_rows_pick_sports_all_hint else R.string.home_rows_type_sports),
                             live.limit
                         )
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> stringResource(
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_CHANNELS -> com.nuvio.tv.livetv.home.homeRowDesc(
                             R.string.home_rows_desc_channels, stringResource(R.string.home_rows_type_live), live.limit
                         )
-                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_VOD -> stringResource(
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_VOD -> com.nuvio.tv.livetv.home.homeRowDesc(
                             R.string.home_rows_desc_vod, stringResource(R.string.home_rows_type_vod), live.limit
                         )
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
@@ -436,9 +417,10 @@ private fun CatalogOrderCard(
                         )
                         else -> item.addonName
                     }
-                    Row(
+                    // Beside a long description there is no room for "Disabled on Home": it goes on its own line.
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        itemVerticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = subtitle,
@@ -470,22 +452,9 @@ private fun CatalogOrderCard(
             ) {
                 // A Live TV or Sports row's options.
                 if (onEdit != null) {
-                    Button(
+                    NuvioRowButton(
                         onClick = onEdit,
-                        enabled = actionsEnabled && !isMoving,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        enabled = actionsEnabled && !isMoving
                     ) {
                         Icon(imageVector = Icons.Default.Edit, contentDescription = null)
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
@@ -495,60 +464,17 @@ private fun CatalogOrderCard(
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )
-                Surface(
-                    onClick = {
+                NuvioSwitchButton(
+                    on = !item.isDisabled,
+                    onToggle = {
                         if (actionsEnabled && !isMoving) onToggleEnabled()
                     },
-                    modifier = Modifier.semantics {
-                        role = Role.Switch
-                        contentDescription = toggleLabel
-                        toggleableState = if (item.isDisabled) ToggleableState.Off else ToggleableState.On
-                    },
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = Color.Transparent,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = ClickableSurfaceDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Switch(
-                            checked = !item.isDisabled,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                            )
-                        )
-                    }
-                }
+                    label = toggleLabel
+                )
                 if (item.isPinnedToTop) {
-                    Button(
+                    NuvioRowButton(
                         onClick = onPinnedMoveAttempt,
-                        enabled = actionsEnabled,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        enabled = actionsEnabled
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Lock,
@@ -556,32 +482,11 @@ private fun CatalogOrderCard(
                         )
                     }
                 } else {
-                    Button(
+                    NuvioRowButton(
                         onClick = if (isMoving) onConfirmMove else onStartMove,
+                        modifier = Modifier.rowDragHandle(),
                         enabled = isMoving || (item.canMove && actionsEnabled),
-                        colors = if (isMoving) {
-                            ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.Secondary,
-                                contentColor = NuvioTheme.colors.OnSecondary,
-                                focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                                focusedContentColor = NuvioTheme.colors.OnSecondary,
-                            )
-                        } else {
-                            ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextSecondary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
-                            )
-                        },
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        strong = isMoving
                     ) {
                         Icon(
                             imageVector = Icons.Default.Reorder,
@@ -590,47 +495,6 @@ private fun CatalogOrderCard(
                     }
                 }
 
-            }
-        }
-    }
-}
-
-/** The Add a row button at the top of the list. */
-@Composable
-private fun AddLiveRowCard(onClick: () -> Unit) {
-    androidx.tv.material3.Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        colors = androidx.tv.material3.CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = androidx.tv.material3.CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = androidx.tv.material3.CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = androidx.tv.material3.CardDefaults.scale(focusedScale = 1f)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = NuvioTheme.colors.Primary)
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-            Column {
-                Text(
-                    text = stringResource(R.string.home_rows_add_button),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NuvioTheme.colors.TextPrimary
-                )
-                Text(
-                    text = stringResource(R.string.home_rows_add_button_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary
-                )
             }
         }
     }

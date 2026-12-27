@@ -5,9 +5,6 @@ import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.DateFormat
 import java.util.Date
@@ -74,36 +72,26 @@ internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: 
         Modifier.fillMaxWidth()
             .horizontalScroll(androidx.compose.foundation.rememberScrollState())
             .onFocusChanged { rowHasFocus = it.hasFocus }
-            .focusGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+            .focusGroup()
+            // Room for a focused tab to lift without being cut off by the scrolling row.
+            .padding(com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM / 2),
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         LIVE_TABS.forEach { tab ->
-            var focused by remember { mutableStateOf(false) }
             val on = tab == selected
-            val shape = androidx.compose.foundation.shape.RoundedCornerShape(50)
-            Text(
-                context.getString(tab.tab),
-                color = if (focused) NuvioTheme.colors.OnSecondary else if (on) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                style = MaterialTheme.typography.labelLarge,
+            // Nuvio's tab (ui/components/NuvioTabs.kt); moving onto one shows it.
+            com.nuvio.tv.ui.components.NuvioTab(
+                text = context.getString(tab.tab),
+                selected = on,
+                onClick = { onSelect(tab) },
                 modifier = Modifier
                     .then(if (on && first != null) Modifier.focusRequester(first) else Modifier)
                     .focusProperties { canFocus = on || rowHasFocus }
-                    .clip(shape)
-                    .background(
-                        when {
-                            focused -> NuvioTheme.colors.Secondary
-                            on -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f)
-                            else -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f)
-                        }
-                    )
-                    .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect(tab) }
-                    .clickable { onSelect(tab) }
-                    .padding(horizontal = 18.dp, vertical = 9.dp)
+                    .onFocusChanged { if (it.isFocused) onSelect(tab) }
             )
         }
     }
 }
-
 
 /** On the sub-tabs the sections sit open (there are only a few per tab), not folded. */
 internal val LocalLiveFlat = androidx.compose.runtime.compositionLocalOf { false }
@@ -197,7 +185,7 @@ internal const val DEVELOPER_WORD = "#nuviodev"
 internal fun sourceStatus(context: Context, enabled: Boolean, updated: Long, error: String?, count: String): String {
     if (!enabled) return context.getString(R.string.iptv_settings_disabled)
     val parts = mutableListOf<String>()
-    if (error != null) parts += context.getString(R.string.iptv_settings_error_1_s, error)
+    if (error != null) parts += context.getString(R.string.iptv_settings_error_1_s, plainProblem(context, error) ?: context.getString(R.string.error_unknown))
     if (updated > 0) {
         parts += count
         parts += context.getString(R.string.iptv_settings_updated_at, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, context.settingsLocale).format(Date(updated)))
@@ -264,15 +252,7 @@ internal fun LiveSection(
 }
 
 @Composable
-internal fun SubHeading(text: String) {
-    val context = LocalContext.current
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+internal fun SubHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg))
 
 internal fun streamsPositionLabel(context: Context, v: String): String = when (v) {
     "FIRST" -> context.getString(R.string.iptv_settings_first)
@@ -299,9 +279,14 @@ internal fun SearchOrderList(order: List<String>, onChange: (List<String>) -> Un
         val isMoving = moving == kind
         SettingsActionRow(
             title = "${i + 1}   ${searchSectionLabel(context, kind)}",
-            subtitle = if (isMoving) context.getString(R.string.iptv_settings_up_down_to_move_it_ok_to_put) else null,
+            subtitle = if (isMoving) context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_up_down_to_move_it_ok_to_put, R.string.mobile_move_hint_touch)) else null,
             value = if (isMoving) context.getString(R.string.iptv_settings_moving) else null,
-            onClick = { moving = if (isMoving) null else kind },
+            onClick = {
+                val from = order.indexOf(moving)
+                // A finger can reach another row while one is being moved: it goes there.
+                if (from >= 0 && from != i) onChange(order.toMutableList().apply { add(i, removeAt(from)) })
+                moving = if (moving != null) null else kind
+            },
             modifier = Modifier
                 .focusRequester(requesters.getValue(kind))
                 .onPreviewKeyEvent { e ->
@@ -352,6 +337,7 @@ internal fun syncPartLabels(context: Context, part: com.nuvio.tv.livetv.sync.Syn
         com.nuvio.tv.livetv.sync.SyncPart.BEHAVIOR -> R.string.iptv_settings_sync_behavior to R.string.iptv_settings_sync_behavior_description
         com.nuvio.tv.livetv.sync.SyncPart.LOOK -> R.string.iptv_settings_sync_look to R.string.iptv_settings_sync_look_description
         com.nuvio.tv.livetv.sync.SyncPart.LAUNCHER -> R.string.launcher_settings_sync_part to R.string.launcher_settings_sync_part_description
+        com.nuvio.tv.livetv.sync.SyncPart.DISCOVER -> R.string.nav_discover to R.string.discover_sync_part_description
     }
     return context.getString(title) to context.getString(description)
 }

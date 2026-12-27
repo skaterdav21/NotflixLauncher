@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Tudo</string>
+    <string name="nutube_search_videos">Vídeos</string>
+    <string name="nutube_subs_all">Tudo</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Mais recentes</string>
+    <string name="nutube_subs_latest_videos">Vídeos mais recentes</string>
+    <string name="nutube_subs_most_relevant">Mais relevantes</string>
+    <string name="nutube_like">Gostei</string>
+    <string name="nutube_video_actions">Ações de vídeo, comentários e playlists</string>
+    <string name="media_music_open_failed">Não foi possível abrir o Música. Tente novamente.</string>
+    <string name="nutube_comment_likes">Curtidas</string>
+    <string name="nutube_comment_liked">Você curtiu</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s resposta</item>
+        <item quantity="other">%1$s respostas</item>
+    </plurals>
+</resources>

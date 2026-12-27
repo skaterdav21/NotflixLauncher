@@ -3,4 +3,20 @@
     <string name="iptv_mr_today">Hoje</string>
     <string name="iptv_mr_tomorrow">Amanhã</string>
     <string name="iptv_mr_name">Nome</string>
+    <string name="iptv_mr_repeat_note">"Grava toda semana nestes dias até você parar em Gravações."</string>
+    <string name="iptv_mr_pick_days">"Escolher dias"</string>
+    <string name="iptv_mr_every_day">"Todos os dias"</string>
+    <string name="iptv_mr_weekdays">"Dias úteis"</string>
+    <string name="iptv_mr_weekends">"Fins de semana"</string>
+    <string name="iptv_mr_repeat">"Repetir"</string>
+    <string name="iptv_mr_day">"Dia"</string>
+    <string name="iptv_mr_length">"Duração"</string>
+    <string name="iptv_mr_need_day">"Escolha pelo menos um dia para repetir."</string>
+    <string name="iptv_mr_set">"Definir"</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
+    <string name="iptv_mr_ends_at">"Termina às %1$s. Os tempos de começar antes e continuar depois são somados."</string>
+    <string name="iptv_mr_time_passed">"Esse horário já passou. Escolha um dia ou horário posterior."</string>
+    <string name="iptv_mr_bad_time">"Não foi possível ler \"%1$s\" como horário. Tente 8:30 PM ou 20:30."</string>
 </resources>

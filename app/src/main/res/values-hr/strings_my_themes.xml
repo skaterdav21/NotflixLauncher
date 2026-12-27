@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Vaše teme</string>
+    <string name="my_themes_about">Teme koje ste izradili vi ili netko drugi, spremljene uz ovaj profil</string>
+    <string name="my_themes_add">Dodaj ili izradi temu</string>
+    <string name="my_themes_yours">Vaša tema</string>
+    <string name="my_themes_by">Autor: %1$s</string>
+    <string name="my_themes_scan">Skenirajte telefonom ili otvorite ovu adresu na računalu na istoj mreži</string>
+    <string name="my_themes_added">%1$s je dodana i u upotrebi</string>
+    <string name="my_themes_full">Profil ne može imati više tema. Prvo uklonite jednu.</string>
+    <string name="my_themes_remove_about">Ako je u upotrebi, zamijenit će je Classic.</string>
+    <string name="my_themes_web_file">Dodaj datoteku teme</string>
+    <string name="my_themes_web_choose">Odaberi datoteku</string>
+    <string name="my_themes_web_wrong">To nije datoteka teme.</string>
+    <string name="my_themes_web_make">Izradite svoju</string>
+    <string name="my_themes_web_make_about">TV se mijenja kad pritisnete Dodaj. Pritisnite ponovno pod istim nazivom da je još mijenjate.</string>
+    <string name="my_themes_web_start">Počni od</string>
+    <string name="my_themes_web_name">Naziv teme</string>
+    <string name="my_themes_web_maker">Autor</string>
+    <string name="my_themes_web_colors">Boje</string>
+    <string name="my_themes_web_page">Stranica</string>
+    <string name="my_themes_web_panel">Izbornici i prozori</string>
+    <string name="my_themes_web_card">Kartice</string>
+    <string name="my_themes_web_accent">Boja isticanja</string>
+    <string name="my_themes_web_ring">Okvir odabira</string>
+    <string name="my_themes_web_menu">Odabrani redak izbornika</string>
+    <string name="my_themes_web_quiet">Sporedni tekst</string>
+    <string name="my_themes_web_corners">Kutovi</string>
+    <string name="my_themes_web_buttons">Gumbi</string>
+    <string name="my_themes_web_rows">Redci</string>
+    <string name="my_themes_web_windows">Prozori</string>
+    <string name="my_themes_web_glow">Sjaj oko odabira</string>
+    <string name="my_themes_web_add">Dodaj u Nuvio</string>
+    <string name="my_themes_web_save">Spremi za dijeljenje</string>
+</resources>

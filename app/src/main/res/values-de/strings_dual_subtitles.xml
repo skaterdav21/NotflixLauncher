@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Aus"</string>
+    <string name="dual_sub_size">"Größe"</string>
+    <string name="dual_sub_color">"Farbe"</string>
+    <string name="dual_sub_color_white">"Weiß"</string>
+    <string name="dual_sub_color_yellow">"Gelb"</string>
+    <string name="dual_sub_color_green">"Grün"</string>
+    <string name="dual_sub_title">"Zweiter Untertitel"</string>
+    <string name="dual_sub_slot_1">"Untertitel 1"</string>
+    <string name="dual_sub_slot_2">"Untertitel 2"</string>
+    <string name="dual_sub_same_as_main">"Wie der Hauptuntertitel"</string>
+    <string name="dual_sub_color_soft_yellow">"Sanftes Gelb"</string>
+    <string name="dual_sub_color_grey">"Grau"</string>
+    <string name="dual_sub_above_main">"Über dem Haupttext"</string>
+    <string name="dual_sub_top">"Ganz oben"</string>
+    <string name="dual_sub_auto">"Automatisch anzeigen"</string>
+    <string name="dual_sub_auto_desc">"Schaltet einen zweiten Untertitel in dieser Sprache ein, wenn das Video einen hat"</string>
+    <string name="dual_sub_settings_desc">"Wird zusammen mit dem Hauptuntertitel in eigenem Stil angezeigt. Wähle ihn im Untertitelmenü des Players auf dem Tab Untertitel 2. Nur ExoPlayer."</string>
+    <string name="dual_sub_color_cyan">"Cyan"</string>
+    <string name="dual_sub_position">"Position"</string>
+</resources>

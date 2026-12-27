@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Ofruesi e refuzoi transmetimin (HTTP %1$s): kufiri i llogarisë, e skaduar ose e bllokuar</string>
+    <string name="iptv_player_err_not_found">Transmetimi nuk u gjet (HTTP 404). Provo një format tjetër transmetimi te cilësimet e listës</string>
+    <string name="iptv_player_err_too_many">Shumë lidhje në këtë llogari (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Gabim i serverit të ofruesit (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Ofruesi nuk po e dërgon si duhet këtë kanal tani</string>
+    <string name="iptv_player_err_unreachable">Ofruesi nuk arrihet dot tani</string>
+    <string name="iptv_player_err_no_stream">Ofruesi nuk e ka transmetimin e këtij kanali tani</string>
+    <string name="iptv_player_err_protected">Ky kanal është i mbrojtur dhe nuk u zhbllokua dot</string>
+    <string name="iptv_player_err_cant_play">Kjo pajisje nuk e luajti dot figurën ose zërin e këtij kanali</string>
+    <string name="iptv_player_err_not_playing">Ky kanal nuk po funksionon tani</string>
+    <string name="iptv_player_err_ended">Transmetimi mbaroi</string>
+    <string name="iptv_player_err_catchup_nothing">Catch-up nuk filloi: ofruesi nuk dërgoi asgjë për këtë program</string>
+    <string name="iptv_player_err_catchup_stopped">Ofruesi ndaloi së dërguari këtë program. Provo sërish ose kalo te një pikë tjetër</string>
+    <string name="iptv_player_err_recording_stopped">Ky regjistrim ndaloi së luajturi</string>
+    <string name="iptv_player_err_addon_damaged">Të dhënat e shtesës për këtë kanal janë të dëmtuara. Përditëso listën.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s nuk ka lidhje për momentin. Provo më vonë ose zgjidh një kanal tjetër.</string>
+    <string name="iptv_player_err_addon_unreachable">Shtesa për %1$s nuk u arrit dot. Nëse është një aplikacion në këtë pajisje (si CNCVerse Bridge), hape dhe provo sërish.</string>
+    <string name="iptv_player_err_addon_no_answer">Shtesa për %1$s nuk u përgjigj. Nëse është një aplikacion në këtë pajisje (si CNCVerse Bridge), sigurohu që po punon, pastaj provo sërish.</string>
+    <string name="iptv_player_err_list_gone">Kanali nuk ekziston më</string>
+    <string name="iptv_player_err_list_empty">Nuk u ngarkua dot asnjë titull nga listat e tij</string>
+    <string name="iptv_player_err_list_no_stream">Nuk u gjet asnjë transmetim që mund të luhet për %1$s</string>
+    <string name="iptv_player_err_list_idle">Kanali nuk po luan asgjë</string>
+    <string name="iptv_player_err_source_not_ready">Ky burim nuk është gati (nuk është në cache te shërbimi yt debrid)</string>
+</resources>

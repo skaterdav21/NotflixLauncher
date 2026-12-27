@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Premaknite z gor in dol, nato pritisnite OK, da spustite"</string>
+    <string name="sidebar_page_hide">"Skrij iz menija"</string>
+    <string name="sidebar_page_hide_default">"Vrnete ga v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_discover">"Odkrij se preseli v Iskanje. Vrnete ga v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_calendar">"Vrne se samo, ko imajo vaše serije nove epizode. Povsem ga izklopite v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_live_tv">"Izklopi tudi vrstico Live TV na strani Domov in kanale v Iskanju. Vrnete ga v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_sports">"Izklopi tudi opomnike in izide tekem. Vrnete ga v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmi in serije so še vedno v Iskanju. Vrnete ga v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_recordings">"Posnetki ostanejo v Live TV. Vrnete jih v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hide_downloads">"Prenosi ostanejo v On Demand in Knjižnici. Vrnete jih v Nastavitve › Stranska vrstica"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s ni več v meniju. Vrnete ga v Nastavitve › Stranska vrstica."</string>
+</resources>

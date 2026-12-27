@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"বাতিল"</string>
+    <string name="iptv_private_playlists_title">"এই প্রোফাইলের প্লেলিস্ট"</string>
+    <string name="iptv_private_playlists_shared_sub">"অন্য প্রোফাইলের সঙ্গে শেয়ার করা। এই প্রোফাইলের প্লেলিস্ট, লগইন ও গাইড শুধু নিজের কাছে রাখতে \"নিজস্ব\" বাছুন।"</string>
+    <string name="iptv_private_playlists_own_sub">"শুধু এই প্রোফাইল নিজের প্লেলিস্ট, লগইন ও গাইড দেখে, আর শেয়ার করাগুলো দেখে না।"</string>
+    <string name="iptv_private_playlists_shared">"শেয়ার করা"</string>
+    <string name="iptv_private_playlists_own">"নিজস্ব"</string>
+    <string name="iptv_private_playlists_to_own_message">"এই প্রোফাইল শুধু সেই প্লেলিস্ট ও গাইড দেখবে যেগুলো এটি ব্যবহারের সময় যোগ হয়েছে, আর অন্য কোনো প্রোফাইল সেগুলো Live TV বা এখানে সেটিংসে দেখবে না। চ্যানেল নম্বর, নাম ও গাইডের মিল শেয়ার করা থাকে।"</string>
+    <string name="iptv_private_playlists_copy">"নিজস্ব, শেয়ার করাগুলোর কপি দিয়ে শুরু"</string>
+    <string name="iptv_private_playlists_empty">"নিজস্ব, খালি দিয়ে শুরু"</string>
+    <string name="iptv_private_playlists_to_shared_message">"এই প্রোফাইল আবার শেয়ার করা প্লেলিস্ট দেখবে। নিজস্ব হিসেবে যোগ করাগুলো থাকবে, শুধু এর জন্যই।"</string>
+    <string name="iptv_private_playlists_share">"শেয়ার করা প্লেলিস্ট ব্যবহার করুন"</string>
+</resources>

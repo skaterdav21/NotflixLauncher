@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Sedang tayang</string>
+    <string name="mobile_live_timeline">Linimasa</string>
+    <string name="mobile_live_all_groups">Grup saluran</string>
+</resources>

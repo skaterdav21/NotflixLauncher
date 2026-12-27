@@ -29,8 +29,16 @@ internal fun LiveTvPlaybackController.playerBufferPolicy() = LiveTvBufferPolicy.
     MemoryBudget.heapMb,
     com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper.getDevicePhysicalRamBytes(context)
 )
-internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
-    val passthrough = audioPassthrough
+/** The sink and load control are fixed when ExoPlayer is created. Give each pane
+ * its own buffer state so it can regain the full TV policy without a second tune. */
+internal fun LiveTvPlaybackController.buildPanePlayer(buffer: AdaptiveLiveBuffer, bytes: Int): ExoPlayer {
+    buffer.paneBytes = bytes
+    return buildPlayer(buffer)
+}
+
+internal fun LiveTvPlaybackController.buildPlayer(buffer: AdaptiveLiveBuffer = adaptiveBuffer): ExoPlayer {
+    val pane = buffer.paneBytes > 0
+    val passthrough = !pane && audioPassthrough
     val renderers = object : DefaultRenderersFactory(context) {
         override fun buildVideoRenderers(
             context: android.content.Context,
@@ -76,7 +84,7 @@ internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
                 .setEnableFloatOutput(enableFloatOutput)
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                 .build()
-            return sink?.let { adaptiveBuffer.wrapAudioSink(it, enableAudioTrackPlaybackParams) }
+            return sink?.let { buffer.wrapAudioSink(it, enableAudioTrackPlaybackParams) }
         }
 
         // Amlogic: H.264 channels that don't announce a frame rate get the one their video
@@ -92,6 +100,10 @@ internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
     }
         .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
         .setEnableDecoderFallback(true)
+        .apply {
+            if (pane && com.nuvio.tv.livetv.multiview.MultiviewVideoWindows.feedFrameByFrame)
+                forceDisableMediaCodecAsynchronousQueueing()
+        }
         // Asked each time a decoder opens: software only for a channel whose hardware
         // decoder failed (see onPlayerError), hardware as normal everywhere else.
         .setMediaCodecSelector { mime, secure, tunneling ->
@@ -131,7 +143,7 @@ internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
         // must not leave Media3's automatic Surface frame-rate hints active.
         .setVideoChangeFrameRateStrategy(androidx.media3.common.C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_OFF)
         // On low-memory TVs, also stops downloading further ahead while memory is nearly full.
-        .setLoadControl(LowMemoryLoadControl(adaptiveBuffer.wrapLoadControl(loadControl, targetBufferBytes)))
+        .setLoadControl(buffer.wrapLoadControl(loadControl, targetBufferBytes))
         // Take part in Android's audio focus like other media apps: when something else starts
         // playing sound (another app, a launcher's video wallpaper with sound…), Live TV pauses.
         .setAudioAttributes(
@@ -139,10 +151,13 @@ internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
                 .setUsage(androidx.media3.common.C.USAGE_MEDIA)
                 .setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MOVIE)
                 .build(),
-            /* handleAudioFocus = */ true
+            /* handleAudioFocus = */ !pane
         )
         .build()
-        .apply {
+        .also { if (!pane) bindLivePlayer(it) }
+}
+
+internal fun LiveTvPlaybackController.bindLivePlayer(player: ExoPlayer) = player.run {
             playWhenReady = true
             addListener(listener)
             // Choppy video ("slide show"): how many frames the box couldn't show in time,
@@ -191,7 +206,6 @@ internal fun LiveTvPlaybackController.buildPlayer(): ExoPlayer {
                     }
                 }
             })
-        }
 }
 
 // ---------------------------------------------------------------- picture watchdog

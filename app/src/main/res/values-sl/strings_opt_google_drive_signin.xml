@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google vas je prijavil, dostop do Drive pa ni bil dovoljen. Povežite se znova in na zaslonu z dovoljenji označite polje Google Drive."</string>
+</resources>

@@ -23,4 +23,12 @@
     <string name="iptv_recordings_watched">تمت المشاهدة</string>
     <string name="iptv_recordings_new">جديد</string>
     <string name="iptv_recordings_breadcrumb">التسجيلات  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="zero">"و%d تسجيل آخر الآن"</item>
+        <item quantity="one">"وتسجيل آخر الآن"</item>
+        <item quantity="two">"وتسجيلان آخران الآن"</item>
+        <item quantity="few">"و%d تسجيلات أخرى الآن"</item>
+        <item quantity="many">"و%d تسجيلًا آخر الآن"</item>
+        <item quantity="other">"و%d تسجيل آخر الآن"</item>
+    </plurals>
 </resources>

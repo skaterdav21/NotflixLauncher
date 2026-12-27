@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d skladba"</item>
+        <item quantity="few">"%1$d skladby"</item>
+        <item quantity="many">"%1$d skladby"</item>
+        <item quantity="other">"%1$d skladieb"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d priečinok"</item>
+        <item quantity="few">"%1$d priečinky"</item>
+        <item quantity="many">"%1$d priečinka"</item>
+        <item quantity="other">"%1$d priečinkov"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d skladba · pokračujte tam, kde ste skončili"</item>
+        <item quantity="few">"%1$d skladby · pokračujte tam, kde ste skončili"</item>
+        <item quantity="many">"%1$d skladby · pokračujte tam, kde ste skončili"</item>
+        <item quantity="other">"%1$d skladieb · pokračujte tam, kde ste skončili"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d skladba · tie, ku ktorým sa vraciate"</item>
+        <item quantity="few">"%1$d skladby · tie, ku ktorým sa vraciate"</item>
+        <item quantity="many">"%1$d skladby · tie, ku ktorým sa vraciate"</item>
+        <item quantity="other">"%1$d skladieb · tie, ku ktorým sa vraciate"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playlist · v tomto zariadení a na YouTube Music"</item>
+        <item quantity="few">"%1$d playlisty · v tomto zariadení a na YouTube Music"</item>
+        <item quantity="many">"%1$d playlistu · v tomto zariadení a na YouTube Music"</item>
+        <item quantity="other">"%1$d playlistov · v tomto zariadení a na YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d interpret · sledovaný na YouTube Music"</item>
+        <item quantity="few">"%1$d interpreti · sledovaní na YouTube Music"</item>
+        <item quantity="many">"%1$d interpreta · sledovaných na YouTube Music"</item>
+        <item quantity="other">"%1$d interpretov · sledovaných na YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d skladba · %2$s · hrá offline"</item>
+        <item quantity="few">"%1$d skladby · %2$s · hrajú offline"</item>
+        <item quantity="many">"%1$d skladby · %2$s · hrá offline"</item>
+        <item quantity="other">"%1$d skladieb · %2$s · hrá offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s v tomto zariadení"</string>
+    <string name="music_downloads_size_free">"%1$s voľných"</string>
+    <string name="music_downloads_active_and_saved">"Sťahuje sa: %1$d · v zariadení: %2$d"</string>
+    <string name="music_emby_page_title">"Emby hudba"</string>
+    <string name="music_emby_reading_albums">"Čítajú sa vaše albumy…"</string>
+    <string name="music_emby_reading_tracks">"Čítajú sa skladby…"</string>
+    <string name="music_emby_albums_error">"Albumy sa nepodarilo prečítať."</string>
+    <string name="music_emby_album_error">"Album sa nepodarilo prečítať."</string>
+    <string name="music_emby_no_albums">"Na tomto serveri nie sú hudobné albumy. Skontrolujte, či je knižnica zdieľaná s vaším používateľom."</string>
+    <string name="music_emby_no_tracks">"Tento album nemá skladby."</string>
+    <string name="music_webdav_root">"Hudobná knižnica"</string>
+    <string name="music_webdav_folder">"Priečinok"</string>
+    <string name="music_webdav_folder_error">"Priečinok sa nepodarilo prečítať."</string>
+    <string name="music_gemini_suggestions_on">"Návrhy zapnuté"</string>
+    <string name="music_gemini_suggestions_off">"Návrhy vypnuté"</string>
+    <string name="music_gemini_paste_first">"Najprv vložte API kľúč Gemini."</string>
+    <string name="music_gemini_add_first">"Najprv pridajte API kľúč Gemini."</string>
+    <string name="music_gemini_key_saved">"Kľúč Gemini uložený."</string>
+    <string name="music_gemini_key_removed">"Kľúč Gemini odstránený."</string>
+    <string name="music_gemini_nothing_playable">"Gemini tentoraz nevrátil nič, čo by sa dalo prehrať."</string>
+    <string name="music_gemini_updated">"Návrhy Gemini aktualizované."</string>
+    <string name="music_gemini_failed">"Návrhy Gemini sa nepodarilo získať."</string>
+    <string name="music_gemini_cleared">"Návrhy vymazané."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"Pripravený %1$d návrh; nenašlo sa: %2$d."</item>
+        <item quantity="few">"Pripravené %1$d návrhy; nenašlo sa: %2$d."</item>
+        <item quantity="many">"Pripraveného %1$d návrhu; nenašlo sa: %2$d."</item>
+        <item quantity="other">"Pripravených %1$d návrhov; nenašlo sa: %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Na vyhľadanie hudobných súborov je potrebný prístup k úložisku."</string>
+    <string name="music_local_scan_failed">"Prehľadanie miestnej hudby zlyhalo."</string>
+    <string name="music_source_download">"Stiahnuté"</string>
+    <string name="music_source_addon">"Doplnok"</string>
+    <string name="music_lyrics_none">"Pre túto skladbu sa nenašiel text."</string>
+    <string name="music_quality_low">"Nízka"</string>
+    <string name="music_quality_medium">"Stredná"</string>
+    <string name="music_quality_high">"Vysoká"</string>
+    <string name="music_quality_low_detail">"~96 kb/s · šetrí dáta"</string>
+    <string name="music_quality_medium_detail">"~192 kb/s"</string>
+    <string name="music_quality_high_detail">"Najlepšia dostupná"</string>
+    <string name="music_lossless_via">"Výstup pre bezstratový zvuk: %1$s"</string>
+    <string name="music_lossless_no">"Aktuálny výstup neprenesie bezstratový zvuk"</string>
+    <string name="music_output_usb">"USB audio"</string>
+    <string name="music_output_wired">"káblový výstup"</string>
+    <string name="music_output_dock">"dok"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Pripravené na prehrávanie"</string>
+</resources>

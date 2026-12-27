@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV di luar VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Saluran, panduan, tonton ulang, dan On Demand penyedia IPTV Anda terhubung langsung, untuk penyedia yang memblokir alamat VPN. Yang lainnya tetap melalui VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Tidak dapat menyimpan pengaturan Live TV. Coba lagi."</string>
+</resources>

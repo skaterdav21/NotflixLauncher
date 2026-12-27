@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent
@@ -43,15 +43,16 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 fun AnimeSkipSettingsContent(
@@ -75,7 +76,7 @@ fun AnimeSkipSettingsContent(
             Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = animeSkipListState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(animeSkipListState),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -150,25 +151,13 @@ private fun AnimeSkipClientIdDialog(
         subtitle = stringResource(R.string.animeskip_dialog_subtitle),
         width = 700.dp
     ) {
-        Card(
+        NuvioRowCard(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }).fillMaxWidth().onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = NuvioTheme.colors.BackgroundElevated
-            ),
-            border = CardDefaults.border(
-                border = Border(
-                    border = androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                ),
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                )
-            ),
-            shape = CardDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
-            scale = CardDefaults.scale(focusedScale = 1f)
+            modifier = Modifier.fillMaxWidth().onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
+            shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+            fill = NuvioTheme.colors.BackgroundElevated,
+            focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated), // theme-check: ok: Classic gains the ring only
+            edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
         ) {
             Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)) {
                 BasicTextField(
@@ -180,7 +169,8 @@ private fun AnimeSkipClientIdDialog(
                         .onKeyEvent { event ->
                             event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
                                 event.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
-                        },
+                        }
+                        .textBoxKeys(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
@@ -207,31 +197,15 @@ private fun AnimeSkipClientIdDialog(
         }
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundElevated,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) { Text(stringResource(R.string.action_cancel)) }
+            NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss)
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-            Button(
-                onClick = onClear,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundElevated,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) { Text(stringResource(R.string.action_clear)) }
+            NuvioActionButton(text = stringResource(R.string.action_clear), onClick = onClear)
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-            Button(
+            NuvioActionButton(
+                text = if (validating) stringResource(R.string.action_saving) else stringResource(R.string.action_save),
                 onClick = { if (!validating) viewModel.validateAndSave(value, onSaved) },
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(if (validating) stringResource(R.string.action_saving) else stringResource(R.string.action_save))
-            }
+                selected = true
+            )
         }
     }
 }

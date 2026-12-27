@@ -2,7 +2,7 @@ package com.nuvio.tv.settings.sharing
 
 import com.nuvio.tv.R
 
-/** Translatable names for the Profiles & Sync page. Generated from SharingCatalog: keep in step when adding settings. */
+/** Translatable names for the Account & Profiles page. Generated from SharingCatalog: keep in step when adding settings. */
 internal object SharingStrings {
     fun label(field: SharingField): Int = labels[field.id] ?: R.string.sharing_unknown_setting
     fun section(section: String): Int = sections[section] ?: R.string.sharing_unknown_setting
@@ -13,6 +13,7 @@ internal object SharingStrings {
         SharingCategory.GUIDE -> R.string.sharing_cat_guide
         SharingCategory.SPORTS -> R.string.sharing_cat_sports
         SharingCategory.ON_DEMAND -> R.string.sharing_cat_on_demand
+        SharingCategory.MUSIC -> R.string.media_music_enabled
         SharingCategory.HOME -> R.string.sharing_cat_home
         SharingCategory.PLAYBACK -> R.string.sharing_cat_playback
         SharingCategory.APPEARANCE -> R.string.sharing_cat_appearance
@@ -23,6 +24,25 @@ internal object SharingStrings {
         SharingCategory.ADVANCED -> R.string.sharing_cat_advanced
     }
     private val sections: Map<String, Int> = mapOf(
+        "Music" to R.string.media_music_enabled,
+        "Audio and playback" to R.string.sharing_media_audio_and_playback,
+        "Downloads" to R.string.sharing_media_downloads,
+        "Video playback" to R.string.sharing_media_video_playback,
+        "Feed and layout" to R.string.sharing_media_feed_and_layout,
+        "Tabs" to R.string.sharing_media_tabs,
+        "SponsorBlock" to R.string.sharing_media_sponsorblock,
+        "Live chat" to R.string.sharing_media_live_chat,
+        SharingOrder.PLAYLISTS to R.string.sharing_sec_playlists,
+        SharingOrder.BACKUPS to R.string.sharing_sec_backup_channels,
+        SharingOrder.LIST_LOOK to R.string.sharing_sec_channel_list_look,
+        SharingOrder.PLAY_BAR to R.string.sharing_sec_play_bar,
+        SharingOrder.SEARCH to R.string.sharing_sec_search,
+        SharingOrder.START to R.string.sharing_sec_start_up,
+        SharingOrder.HOME_SCREEN to R.string.sharing_sec_tv_home_screen,
+        SharingOrder.AUDIO_OUT to R.string.sharing_sec_audio_output,
+        SharingOrder.VIDEO_HDR to R.string.sharing_sec_video_hdr,
+        SharingOrder.AUTOPLAY to R.string.sharing_sec_sources_autoplay,
+        SharingOrder.SUBTITLE_LOOK to R.string.sharing_sec_subtitle_look,
         "Advanced options" to R.string.sharing_sec_advanced_options,
         "Audio & subtitles" to R.string.sharing_sec_audio_subtitles,
         "Audio and subtitle sync" to R.string.sharing_sec_audio_and_subtitle_sync,
@@ -126,6 +146,9 @@ internal object SharingStrings {
         "shared:livetv_app_icon/launcher_follows_icon_color" to R.string.sharing_f_shared_livetv_app_icon_launcher_colour,
         "shared:app_locale/locale_tag" to R.string.sharing_f_shared_app_locale_locale_tag,
         "profile:theme_settings/selected_font" to R.string.sharing_f_profile_theme_settings_selected_font,
+        "profile:theme_settings/launcher_skin" to R.string.sharing_f_profile_theme_settings_launcher_skin,
+        "profile:theme_settings/settings_skin" to R.string.sharing_f_profile_theme_settings_settings_skin,
+        "profile:theme_settings/my_themes" to R.string.my_themes,
         "profile:theme_settings/settings_ui_style" to R.string.sharing_f_profile_theme_settings_settings_ui_style,
         "live/auto_backup_channel" to R.string.sharing_f_live_auto_backup_channel,
         "live/auto_play_last" to R.string.sharing_f_live_auto_play_last,
@@ -181,6 +204,9 @@ internal object SharingStrings {
         "live/reverse_zap" to R.string.sharing_f_live_reverse_zap,
         "live/search_order" to R.string.sharing_f_live_search_order,
         "live/search_results_view" to R.string.sharing_f_live_search_results_view,
+        "live/search_start_guide" to R.string.sharing_f_live_search_start_guide,
+        "live/search_start_ondemand" to R.string.sharing_f_live_search_start_ondemand,
+        "live/search_everything_catalog" to R.string.sharing_f_live_search_everything_catalog,
         "live/search_preview" to R.string.sharing_f_live_search_preview,
         "live/sequential_numbers" to R.string.sharing_f_live_sequential_numbers,
         "live/show_all_group" to R.string.sharing_f_live_show_all_group,
@@ -190,6 +216,8 @@ internal object SharingStrings {
         "live/show_episode_numbers" to R.string.sharing_f_live_show_episode_numbers,
         "live/show_favorites_group" to R.string.sharing_f_live_show_favorites_group,
         "live/show_group_counts" to R.string.sharing_f_live_show_group_counts,
+        "live/group_icons" to R.string.sharing_f_live_group_icons,
+        "live/open_live_tv_tab" to R.string.sharing_f_live_open_live_tv_tab,
         "live/show_import_progress" to R.string.sharing_f_live_show_import_progress,
         "live/show_in_search" to R.string.sharing_f_live_show_in_search,
         "live/show_now_line" to R.string.sharing_f_live_show_now_line,
@@ -256,7 +284,6 @@ internal object SharingStrings {
         "profile:layout_settings/modern_hero_full_screen_backdrop" to R.string.sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop,
         "profile:layout_settings/next_up_from_furthest_episode" to R.string.sharing_f_profile_layout_settings_next_up_from_furthest_episode,
         "profile:layout_settings/prefer_external_meta_addon_detail" to R.string.sharing_f_profile_layout_settings_prefer_external_meta_addon_detail,
-        "profile:layout_settings/random_episode_enabled" to R.string.sharing_f_profile_layout_settings_random_episode_enabled,
         "profile:layout_settings/search_discover_enabled" to R.string.sharing_f_profile_layout_settings_search_discover_enabled,
         "profile:layout_settings/show_full_release_date" to R.string.sharing_f_profile_layout_settings_show_full_release_date,
         "profile:layout_settings/show_unaired_next_up" to R.string.sharing_f_profile_layout_settings_show_unaired_next_up,
@@ -272,7 +299,6 @@ internal object SharingStrings {
         "profile:trakt_settings/more_like_this_source" to R.string.sharing_f_profile_trakt_settings_more_like_this_source,
         "profile:trakt_settings/next_up_from_furthest_episode" to R.string.sharing_f_profile_trakt_settings_next_up_from_furthest_episode,
         "profile:trakt_settings/rating_source" to R.string.sharing_f_profile_trakt_settings_rating_source,
-        "profile:discover_selection/selected_catalog_key" to R.string.sharing_f_profile_discover_selection_selected_catalog_key,
         "profile:trakt_settings/show_meta_comments" to R.string.sharing_f_profile_trakt_settings_show_meta_comments,
         "profile:trakt_settings/show_unaired_next_up" to R.string.sharing_f_profile_trakt_settings_show_unaired_next_up,
         "profile:trakt_settings/simkl_anime_id_preference" to R.string.sharing_f_profile_trakt_settings_simkl_anime_id_preference,
@@ -313,7 +339,17 @@ internal object SharingStrings {
         "live/show_in_sidebar" to R.string.sharing_f_live_show_in_sidebar,
         "live/side_menu_fit" to R.string.sharing_f_live_side_menu_fit,
         "live/side_menu_hidden" to R.string.sharing_f_live_side_menu_hidden,
+        "media:music/audio_quality" to R.string.sharing_music_audio_quality,
+        "media:music/autoplay" to R.string.sharing_music_autoplay,
+        "media:music/skip_silence" to R.string.sharing_music_skip_silence,
+        "media:music/playback_speed" to R.string.sharing_music_playback_speed,
+        "media:music/fade_seconds" to R.string.sharing_music_fade_seconds,
+        "media:music/equalizer_preset" to R.string.sharing_music_equalizer_preset,
+        "media:music/prefer_addon_sources" to R.string.sharing_music_prefer_addon_sources,
+        "media:music/download_quality" to R.string.sharing_music_download_quality,
+        "media:music/wifi_only_downloads" to R.string.sharing_music_wifi_only_downloads,
         "live/side_menu_line" to R.string.sharing_f_live_side_menu_line,
+        "live/side_menu_nutube_line" to R.string.sharing_f_live_side_menu_nutube_line,
         "live/side_menu_order" to R.string.sharing_f_live_side_menu_order,
         "global:torrent/cache_size" to R.string.sharing_f_global_torrent_cache_size,
         "global:torrent/enable_upload" to R.string.sharing_f_global_torrent_enable_upload,
@@ -470,10 +506,10 @@ internal object SharingStrings {
         "profile:player_settings/loading_overlay_enabled" to R.string.sharing_f_profile_player_settings_loading_overlay_enabled,
         "profile:player_settings/mpv_hi10p_gnext_software_fallback_enabled" to R.string.sharing_f_profile_player_settings_mpv_hi10p_gnext_software_fallback_enabled,
         "profile:player_settings/next_episode_threshold_minutes_before_end" to R.string.sharing_f_profile_player_settings_next_episode_threshold_minutes_before_end,
-        "profile:player_settings/next_episode_threshold_minutes_before_end_v2" to R.string.sharing_f_profile_player_settings_next_episode_threshold_minutes_before_end_v2,
+        "profile:player_settings/next_episode_threshold_minutes_before_end_v2" to R.string.sharing_f_profile_player_settings_next_episode_threshold_minutes_before_end,
         "profile:player_settings/next_episode_threshold_mode" to R.string.sharing_f_profile_player_settings_next_episode_threshold_mode,
         "profile:player_settings/next_episode_threshold_percent" to R.string.sharing_f_profile_player_settings_next_episode_threshold_percent,
-        "profile:player_settings/next_episode_threshold_percent_v2" to R.string.sharing_f_profile_player_settings_next_episode_threshold_percent_v2,
+        "profile:player_settings/next_episode_threshold_percent_v2" to R.string.sharing_f_profile_player_settings_next_episode_threshold_percent,
         "profile:player_settings/nuvio_performance_mode_enabled" to R.string.sharing_f_profile_player_settings_nuvio_performance_mode_enabled,
         "profile:player_settings/osd_clock_enabled" to R.string.sharing_f_profile_player_settings_osd_clock_enabled,
         "profile:player_settings/parental_guide_enabled" to R.string.sharing_f_profile_player_settings_parental_guide_enabled,
@@ -552,6 +588,7 @@ internal object SharingStrings {
         "profile:plugin_settings/plugins_enabled" to R.string.sharing_f_profile_plugin_settings_plugins_enabled,
         "profile:debrid_settings/preferred_resolver_provider_id" to R.string.sharing_f_profile_debrid_settings_preferred_resolver_provider_id,
         "profile:debrid_settings/premiumize_api_key" to R.string.sharing_f_profile_debrid_settings_premiumize_api_key,
+        "profile:debrid_settings/all_debrid_api_key" to R.string.sharing_f_profile_debrid_settings_all_debrid_api_key,
         "profile:debrid_settings/real_debrid_api_key" to R.string.sharing_f_profile_debrid_settings_real_debrid_api_key,
         "profile:plugin_settings/repositories" to R.string.sharing_f_profile_plugin_settings_repositories,
         "profile:plugin_settings/scraper_settings" to R.string.sharing_f_profile_plugin_settings_scraper_settings,
@@ -611,6 +648,7 @@ internal object SharingStrings {
         "live/sports#hideScores" to R.string.sharing_f_live_sports_hidescores,
         "live/sports#leagueNetworkChannels" to R.string.sharing_f_live_sports_leaguenetworkchannels,
         "live/sports#networkChannels" to R.string.sharing_f_live_sports_networkchannels,
+        "live/sports#includeHiddenGroups" to R.string.sharing_f_live_sports_includehiddengroups,
         "live/sports#onlyOnMyChannels" to R.string.sharing_f_live_sports_onlyonmychannels,
         "live/sports#pinnedScores" to R.string.sharing_f_live_sports_pinnedscores,
         "live/sports#preferredGroups" to R.string.sharing_f_live_sports_preferredgroups,

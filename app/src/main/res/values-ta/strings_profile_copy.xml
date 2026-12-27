@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"API விசைகளை நகலெடு"</string>
+    <string name="profile_copy_api_keys_subtitle">"இந்தச் சுயவிவரத்தில் இல்லாத விசைகளை நிரப்பும். ஏற்கெனவே உள்ளவை வைக்கப்படும்."</string>
+    <string name="profile_copy_live_tv_title">"Live TV-ஐ நகலெடு"</string>
+    <string name="profile_keep_matched_title">"ஒரே மாதிரி வைத்திரு"</string>
+</resources>

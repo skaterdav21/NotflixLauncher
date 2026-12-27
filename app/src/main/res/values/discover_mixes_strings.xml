@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_mixes_title">Channels</string>
+    <string name="discover_mixes_add">Add to Channel</string>
+    <string name="discover_mixes_add_title">Add %1$s to a Channel</string>
+    <string name="discover_mixes_already_in">Already in this channel</string>
+    <string name="discover_mixes_new">New Custom Channel</string>
+    <string name="discover_mixes_name_title">Name This Channel</string>
+    <string name="discover_mixes_name_label">Channel name</string>
+    <string name="discover_mixes_name_default">%1$s Channel</string>
+    <string name="discover_mixes_name_two">%1$s &amp; %2$s</string>
+    <plurals name="discover_mixes_name_more">
+        <item quantity="one">%1$s, %2$s &amp; %3$d more</item>
+        <item quantity="other">%1$s, %2$s &amp; %3$d more</item>
+    </plurals>
+    <string name="discover_mixes_save">Save</string>
+    <string name="discover_mixes_cancel">Cancel</string>
+    <plurals name="discover_mixes_shows">
+        <item quantity="one">%1$d title</item>
+        <item quantity="other">%1$d titles</item>
+    </plurals>
+    <string name="discover_mixes_kind">Channel</string>
+    <string name="discover_mixes_about">Random episodes from %1$s, one after another.</string>
+    <string name="discover_mixes_fits">Shows That Fit This Channel</string>
+    <string name="discover_mixes_add_show">Add</string>
+    <string name="discover_mixes_watch_again">Watch them again</string>
+    <string name="discover_mixes_find_show">Find a show</string>
+    <string name="discover_mixes_up_next">Up next</string>
+    <string name="discover_mixes_episode">S%1$d E%2$d • %3$s</string>
+    <string name="discover_mixes_episode_short">S%1$d E%2$d</string>
+    <string name="discover_mixes_choosing">Choosing an episode…</string>
+    <string name="discover_mixes_play">Play</string>
+    <string name="discover_mixes_remix">Reshuffle</string>
+    <string name="discover_mixes_unwatched_only">Unwatched only</string>
+    <string name="discover_mixes_keep_playing">Keep playing</string>
+    <string name="discover_mixes_pick_sources">Pick sources for me</string>
+    <string name="discover_mixes_edit">Edit Channel</string>
+    <string name="discover_mixes_next_in">Next in %1$s</string>
+    <plurals name="discover_mixes_starts_in">
+        <item quantity="one">Starts in %1$d second</item>
+        <item quantity="other">Starts in %1$d seconds</item>
+    </plurals>
+    <string name="discover_mixes_play_now">Play now</string>
+    <string name="discover_mixes_stop">Stop</string>
+    <string name="discover_mixes_all_seen">You have seen every episode in this channel</string>
+    <string name="discover_mixes_all_seen_hint">Add a show to keep it going, or watch your favorites again.</string>
+    <string name="discover_mixes_no_shows">This channel has no shows yet</string>
+    <string name="discover_mixes_add_hint">Add more movies and shows from their long-press menu</string>
+    <string name="discover_mixes_unavailable">Could not load any episodes</string>
+    <string name="discover_mixes_unavailable_hint">Your add-ons did not answer for these shows. Press Reshuffle to try again.</string>
+    <string name="discover_mixes_edit_title">Edit %1$s</string>
+    <string name="discover_mixes_rename">Rename</string>
+    <string name="discover_mixes_remove">Remove %1$s</string>
+    <string name="discover_mixes_delete">Delete This Channel</string>
+    <string name="discover_mixes_delete_title">Delete %1$s?</string>
+    <string name="discover_mixes_delete_detail">Your shows and watch history stay as they are</string>
+    <string name="discover_mixes_delete_confirm">Delete</string>
+    <string name="discover_mixes_menu_subtitle">Channel actions</string>
+    <string name="discover_mixes_menu_open">Open Channel</string>
+    <string name="discover_mixes_menu_remove">Remove from My Channels</string>
+    <string name="discover_mixes_menu_hide">Hide until next year</string>
+</resources>

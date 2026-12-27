@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Këngët</string>
+    <string name="music_lib_albums">Albumet</string>
+    <string name="music_lib_artists">Artistët</string>
+    <string name="music_lib_playlist">Listë</string>
+    <string name="music_lib_recent">Veprimtaria e fundit</string>
+    <string name="music_lib_az">A–Z</string>
+    <string name="music_lib_most">Më të dëgjuarat</string>
+    <string name="music_lib_show_list">Shfaq si listë</string>
+    <string name="music_lib_show_grid">Shfaq si rrjetë</string>
+    <string name="music_lib_liked_where">YouTube Music + ky TV</string>
+    <string name="music_lib_offline">luhet pa internet</string>
+    <string name="music_lib_history">Historiku</string>
+    <string name="music_lib_history_sub">Gjithçka që ke luajtur së fundmi</string>
+    <string name="music_lib_empty">Ende asgjë këtu. Pëlqe këngë, krijo lista ose luaj muzikë dhe do të shfaqen këtu.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Të gjitha</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">Ky TV</string>
+    <string name="music_lib_download_all">Shkarko të gjitha</string>
+    <string name="music_lib_search">Kërko në këtë listë</string>
+    <string name="music_lib_sort">Rendit</string>
+    <string name="music_lib_sort_added">Të shtuara së fundmi</string>
+    <string name="music_lib_sort_title">Titulli A–Z</string>
+    <string name="music_lib_sort_artist">Artisti A–Z</string>
+    <string name="music_lib_sorted_by">Renditur sipas %s</string>
+    <string name="music_lib_no_match">Asnjë këngë nuk përputhet</string>
+    <string name="music_lib_open">Hap</string>
+    <string name="music_lib_finding">Po kërkohen këngë…</string>
+    <string name="music_lib_downloading_n">Po shkarkohen %d këngë</string>
+    <string name="music_lib_none_found">Nuk u gjet asnjë këngë</string>
+    <string name="music_stat_plays">"Këngë të luajtura"</string>
+    <string name="music_stat_artists">"Artistë të dëgjuar"</string>
+    <string name="music_stat_top_artist">"Artisti kryesor"</string>
+    <string name="music_stat_top_song">"Kënga kryesore"</string>
+</resources>

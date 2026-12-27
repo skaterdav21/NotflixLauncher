@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhooks αναπαραγωγής</string>
+    <string name="webhook_summary">Αποστολή συμβάντων αναπαραγωγής στο Home Assistant ή σε άλλη υπηρεσία αυτοματισμού.</string>
+    <string name="webhook_local">Μόνο σε αυτή τη συσκευή. Ισχύει για όλα τα προφίλ. Χρησιμοποιήστε αξιόπιστη διεύθυνση.</string>
+    <string name="webhook_enable">Αποστολή συμβάντων αναπαραγωγής</string>
+    <string name="webhook_privacy">Κοινοποιεί τίτλους, χρόνους αναπαραγωγής και στοιχεία επιλεγμένων κεφαλαίων. Διαγράψτε το URL για αποσύνδεση.</string>
+    <string name="webhook_url">URL webhook</string>
+    <string name="webhook_prompt">Εισαγάγετε το ιδιωτικό URL του webhook</string>
+    <string name="webhook_configured">Αποθηκεύτηκε σε αυτή τη συσκευή. Επιλέξτε για αντικατάσταση ή διαγραφή.</string>
+    <string name="webhook_invalid">Χρησιμοποιήστε HTTPS ή τοπική διεύθυνση HTTP, π.χ. http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Ταινίες</string>
+    <string name="webhook_episodes">Επεισόδια σειρών</string>
+    <string name="webhook_live">Ζωντανή τηλεόραση</string>
+    <string name="webhook_live_detail">Περιλαμβάνει το όνομα του καναλιού. Οι προεπισκοπήσεις του οδηγού και το Multiview εξαιρούνται.</string>
+    <string name="webhook_chapters">Αλλαγές κεφαλαίων</string>
+    <string name="webhook_credits">Έναρξη τίτλων τέλους</string>
+    <string name="webhook_credits_detail">Απαιτείται αναγνωρισμένος δείκτης τίτλων τέλους. Ο χρόνος αναπαραγωγής μόνος του δεν χρησιμοποιείται ποτέ.</string>
+    <string name="webhook_continuous">Ενιαία τα επεισόδια</string>
+    <string name="webhook_continuous_detail">Στην αυτόματη αναπαραγωγή, αποστολή αλλαγής επεισοδίου αντί για διακοπή και έναρξη.</string>
+    <string name="webhook_test">Δοκιμή webhook</string>
+    <string name="webhook_test_detail">Αποστολή δοκιμαστικού συμβάντος χωρίς στοιχεία θέασης, ακόμη κι αν τα συμβάντα είναι ανενεργά.</string>
+    <string name="webhook_sending">Αποστολή δοκιμής…</string>
+    <string name="webhook_sent">Η δοκιμή παραδόθηκε</string>
+    <string name="webhook_failed">Η δοκιμή απέτυχε. Ελέγξτε το URL, το δίκτυο και την πρόσβαση VPN σε τοπικές συσκευές.</string>
+</resources>

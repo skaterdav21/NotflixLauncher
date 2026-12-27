@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s %2$s</string>
+    <string name="mui8_min_left">残り%1$d分</string>
+    <string name="mui8_remind_at_start">%1$s、始まったらお知らせします。</string>
+    <string name="mui8_remind_when">%1$s、開始%2$d分前にお知らせします。</string>
+    <string name="mui8_today_at">今日%1$s</string>
+</resources>

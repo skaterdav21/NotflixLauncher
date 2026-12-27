@@ -9,6 +9,7 @@ import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.stableKey
+import com.nuvio.tv.domain.model.isHomeRequestEligible
 import kotlinx.coroutines.Job
 
 internal fun HomeViewModel.catalogKey(addonId: String, type: String, catalogId: String): String {
@@ -170,6 +171,23 @@ internal fun HomeViewModel.clearCatalogData() {
     lazyLoadRequestedKeys.clear()
 }
 
+internal fun HomeViewModel.removeCatalogRow(key: String) {
+    synchronized(catalogStateLock) {
+        val previous = catalogsMap.remove(key)
+        reindexCatalogRow(key, previous, null)
+        truncatedRowCache.remove(key)
+    }
+}
+
+internal fun HomeViewModel.discardOpeningCatalogLoad() {
+    openingCatalogJob?.cancel()
+    openingCatalogJob = null
+    openingCatalogWriteJob?.cancel()
+    openingCatalogWriteJob = null
+    openingCatalogLoad?.provisional?.forEach(::removeCatalogRow)
+    openingCatalogLoad = null
+}
+
 internal fun HomeViewModel.snapshotCatalogKeys(): Set<String> = synchronized(catalogStateLock) {
     catalogsMap.keys.toSet()
 }
@@ -231,10 +249,12 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 }
 
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
+    val homeCatalogOrderKeys = builtInCatalogs.withDefaultFirst(homeCatalogOrderKeys)
     val defaultOrder = buildDefaultCatalogOrder(addons)
     // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +
-        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY // The Apps row
+        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY + // The Apps row
+        homePlacedRowKeysIn(homeCatalogOrderKeys) // Continue Watching and the like, once moved (HomePlacedRows.kt)
     val allAvailable = (defaultOrder + collectionKeys).toSet()
 
     if (followAddonsOrderEnabled) {
@@ -426,7 +446,9 @@ internal fun collectHomeCatalogsToLoad(
             addon.catalogs
                 .filter { catalog ->
                     val key = catalogRowLegacyKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
-                    key in heroCatalogKeys && key !in alreadyLoadingKeys && !catalog.isSearchOnlyCatalog()
+                    key in heroCatalogKeys &&
+                        key !in alreadyLoadingKeys &&
+                        catalog.isHomeRequestEligible()
                 }
                 .map { catalog -> addon to catalog }
         }
@@ -441,7 +463,7 @@ internal fun splitEagerHomeCatalogs(
     catalogsToLoad: List<Pair<Addon, CatalogDescriptor>>,
     heroCatalogKeys: Set<String>,
     homeLayout: HomeLayout,
-    eagerCount: Int = HOME_EAGER_CATALOG_COUNT,
+    eagerCount: Int = homeEagerCatalogCount,
     gridEagerLimit: Int? = null
 ): Pair<List<Pair<Addon, CatalogDescriptor>>, List<Pair<Addon, CatalogDescriptor>>> {
     return if (homeLayout == HomeLayout.GRID) {
@@ -463,7 +485,8 @@ internal fun splitEagerHomeCatalogs(
 
 internal fun CatalogDescriptor.shouldShowOnHome(): Boolean {
     if (isSearchOnlyCatalog()) return false
-    return !hasExplicitShowInHome || showInHome
+    if (hasExplicitShowInHome) return showInHome
+    return isHomeRequestEligible()
 }
 
 internal fun MetaPreview.hasHeroArtwork(): Boolean {

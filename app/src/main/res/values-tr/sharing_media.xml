@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Ses ve oynatma</string>
+    <string name="sharing_music_audio_quality">Ses kalitesi</string>
+    <string name="sharing_music_autoplay">Otomatik oynatma</string>
+    <string name="sharing_music_skip_silence">Sessizliği atla</string>
+    <string name="sharing_music_playback_speed">Oynatma hızı</string>
+    <string name="sharing_music_fade_seconds">Parça geçişi</string>
+    <string name="sharing_music_equalizer_preset">Ekolayzer</string>
+    <string name="sharing_music_prefer_addon_sources">Eklenti kaynaklarını tercih et</string>
+    <string name="sharing_media_downloads">İndirilenler</string>
+    <string name="sharing_music_download_quality">İndirme kalitesi</string>
+    <string name="sharing_music_wifi_only_downloads">Yalnızca Wi-Fi</string>
+    <string name="sharing_media_video_playback">Video oynatma</string>
+    <string name="sharing_media_feed_and_layout">Akış ve düzen</string>
+    <string name="sharing_media_tabs">Sekmeler</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Canlı sohbet</string>
+</resources>

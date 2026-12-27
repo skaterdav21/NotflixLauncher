@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Športy</string>
+    <string name="remote_no_previous_channel">Najprv si pozrite iný kanál.</string>
+    <string name="remote_button_stop">Zastaviť</string>
+    <string name="remote_action_next_channel">Ďalší kanál</string>
+    <string name="remote_action_previous_channel">Predchádzajúci kanál v zozname</string>
+</resources>

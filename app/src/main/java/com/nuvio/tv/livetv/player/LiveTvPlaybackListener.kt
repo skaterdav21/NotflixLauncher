@@ -136,6 +136,10 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             error = if (playbackState == Player.STATE_READY) null else _state.value.error,
             reconnectAttempt = if (playbackState == Player.STATE_READY) 0 else _state.value.reconnectAttempt
         )
+        // The scrubber needs the video's own timeline (position and length). The timeline
+        // change that carries the length can arrive before the player knows it, so a video
+        // stayed without a scrubber. Once the player is ready the length is known: check again.
+        if (playbackState == Player.STATE_READY && com.nuvio.tv.livetv.ui.ModernLook.on) updateOwnTimeline()
         if (playbackState == Player.STATE_ENDED && fastLive != null) {
             // The analytics callback identifies the exact session that ended.
             return
@@ -179,6 +183,9 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
+        if (isPlaying && _shiftStartedAt.value == null && _state.value.catchupTitle == null) {
+            hlsFallback?.started(currentUrl, forcedMime)
+        }
         _state.value = _state.value.copy(isPlaying = isPlaying)
     }
 
@@ -252,6 +259,22 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             p.playWhenReady = true
             return
         }
+        if (ch != null && p != null && _state.value.catchupTitle == null &&
+            error.errorCode != PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW
+        ) {
+            val alternate = hlsFallback?.afterFailure(LiveStreamFormats.isMalformedManifest(error), currentUrl)
+            if (alternate != null) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Channel ${ch.name}: trying another live format (${error.errorCodeName})"
+                )
+                currentUrl = alternate.url
+                forcedMime = alternate.mimeType ?: stalkerMimeType?.takeIf { alternate.url == ch.url }
+                p.setMediaSource(buildMediaSource(alternate.url, ch.headers, isLive = true))
+                p.prepare()
+                p.playWhenReady = true
+                return
+            }
+        }
         // "Container unsupported": the link didn't say what kind of stream it is and it was
         // read as a plain video file. Try it as HLS, then as DASH, before giving up.
         if (ch != null && p != null && isUnrecognizedFormat(error) && formatGuess < FORMAT_GUESSES.size) {
@@ -263,39 +286,6 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
             )
             val url = currentUrl ?: ch.url
             p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
-            p.prepare()
-            p.playWhenReady = true
-            return
-        }
-        // The provider's HLS playlist can't be read ("manifest malformed"): Xtream channels
-        // also come as plain TS, which TiviMate-style players use. Switch once, and keep using
-        // TS for this channel until the app restarts.
-        if (ch != null && p != null && _state.value.catchupTitle == null && ch.key !in tsInstead && isMalformedManifest(error)) {
-            val ts = tsLinkFor(currentUrl ?: ch.url)?.takeIf { it != (currentUrl ?: ch.url) }
-            if (ts != null) {
-                tsInstead += ch.key
-                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                    "Channel ${ch.name}: its HLS playlist couldn't be read (${error.errorCodeName}); playing it as TS instead"
-                )
-                currentUrl = ts
-                forcedMime = null
-                p.setMediaSource(buildMediaSource(ts, ch.headers, isLive = true))
-                p.prepare()
-                p.playWhenReady = true
-                return
-            }
-        }
-        // Still "malformed" (no TS link to switch to, or the TS link said the same): the
-        // provider is often sending plain TS on a link that looks like HLS. Read the same
-        // link as TS once before reconnecting over and over.
-        if (ch != null && p != null && _state.value.catchupTitle == null && ch.key !in plainTs && isMalformedManifest(error)) {
-            plainTs += ch.key
-            com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                "Channel ${ch.name}: still no readable HLS playlist (${error.errorCodeName}); reading the stream as plain TS"
-            )
-            forcedMime = MimeTypes.VIDEO_MP2T
-            val url = currentUrl ?: ch.url
-            p.setMediaSource(buildMediaSource(url, ch.headers, isLive = true))
             p.prepare()
             p.playWhenReady = true
             return

@@ -1,7 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
-import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import android.content.Context
+import com.nuvio.tv.domain.model.catalogRowLegacyKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
@@ -9,7 +9,6 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ActiveProfileAgeGate
 import com.nuvio.tv.core.profile.AgeGateSnapshot
 import com.nuvio.tv.core.profile.isKidsAgeLimit
-import com.nuvio.tv.data.local.DiscoverSelectionDataStore
 import com.nuvio.tv.data.local.hiddenTitleKey
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
@@ -29,8 +28,9 @@ import com.nuvio.tv.domain.model.skipStep
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.domain.model.supportsExtra
 import com.nuvio.tv.core.util.filterReleasedItems
-import com.nuvio.tv.core.util.isUnreleased
 import com.nuvio.tv.domain.repository.AddonRepository
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.core.util.isUnreleased
 import java.time.LocalDate
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -73,7 +73,6 @@ class SearchViewModel @Inject constructor(
     private val addonRepository: AddonRepository,
     private val catalogRepository: CatalogRepository,
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
-    private val discoverSelectionDataStore: DiscoverSelectionDataStore,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val searchHistoryDataStore: SearchHistoryDataStore,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
@@ -341,7 +340,7 @@ class SearchViewModel @Inject constructor(
     /**
      * Live TV fork: false when this search leaves out movies & series (search opened from the
      * guide or On Demand, as set in Live TV settings). Then the addons aren't searched, no addon
-     * titles are suggested and Discover isn't loaded, since none of it would be shown.
+     * titles are suggested, since none of it would be shown.
      */
     private var addonSearchEnabled = true
 
@@ -482,10 +481,6 @@ class SearchViewModel @Inject constructor(
                 addonId = event.addonId,
                 type = event.type
             )
-            is SearchEvent.SelectDiscoverType -> selectDiscoverType(event.type)
-            is SearchEvent.SelectDiscoverCatalog -> selectDiscoverCatalog(event.catalogKey)
-            is SearchEvent.SelectDiscoverGenre -> selectDiscoverGenre(event.genre)
-            SearchEvent.LoadNextDiscoverResults -> loadNextDiscoverResults()
             SearchEvent.Retry -> {
                 // An explicit retry must refetch even though nothing about the request changed.
                 lastRequestKey = null
@@ -801,7 +796,6 @@ class SearchViewModel @Inject constructor(
                     catalogRows = emptyList()
                 )
             }
-            ensureDiscoverLoaded()
             return
         }
 
@@ -826,7 +820,7 @@ class SearchViewModel @Inject constructor(
                 throw e
             } catch (e: Exception) {
                 if (generation == searchGeneration && activeSearchQuery == query) {
-                    _uiState.update { it.copy(isSearching = false, error = e.message ?: context.getString(com.nuvio.tv.R.string.search_error_load_addons_failed)) }
+                    _uiState.update { it.copy(isSearching = false, error = plainError(context, e, context.getString(com.nuvio.tv.R.string.search_error_load_addons_failed))) }
                 }
                 return@launch
             }
@@ -1172,7 +1166,7 @@ class SearchViewModel @Inject constructor(
                     pendingCatalogResponses = (pendingCatalogResponses - 1).coerceAtLeast(0)
                     // Ignore per-catalog errors unless we have nothing to show.
                     if (catalogsMap.isEmpty()) {
-                        _uiState.update { it.copy(error = result.message ?: context.getString(com.nuvio.tv.R.string.search_error_failed)) }
+                        _uiState.update { it.copy(error = result.message.ifBlank { context.getString(com.nuvio.tv.R.string.search_error_failed) }) }
                     }
                     scheduleCatalogRowsUpdate()
                 }
@@ -1352,7 +1346,7 @@ class SearchViewModel @Inject constructor(
 
         val selectedCatalog = resolveDiscoverCatalog(
             catalogs = discoverCatalogs,
-            preferredKey = discoverSelectionDataStore.getSelectedCatalogKey(),
+            preferredKey = null,
             currentKey = _uiState.value.selectedDiscoverCatalogKey
         )
         val selectedType = selectedCatalog?.type ?: "movie"
@@ -1375,101 +1369,7 @@ class SearchViewModel @Inject constructor(
                 discoverNextSkip = 0
             )
         }
-        selectedCatalog?.let { catalog ->
-            viewModelScope.launch {
-                discoverSelectionDataStore.setSelectedCatalogKey(catalog.key)
-            }
-        }
         fetchDiscoverContent(reset = true)
-    }
-
-    private fun selectDiscoverType(type: String) {
-        val catalogs = _uiState.value.discoverCatalogs
-        val selectedCatalog = pickDiscoverCatalog(
-            catalogs = catalogs,
-            selectedType = type,
-            preferredKey = _uiState.value.selectedDiscoverCatalogKey
-        )
-        val selectedGenre: String? = null
-        _uiState.update {
-            it.copy(
-                selectedDiscoverType = type,
-                selectedDiscoverCatalogKey = selectedCatalog?.key,
-                selectedDiscoverGenre = selectedGenre,
-                discoverResults = emptyList(),
-                pendingDiscoverResults = emptyList(),
-                discoverNextSkip = 0,
-                discoverHasMore = true
-            )
-        }
-        selectedCatalog?.let { catalog ->
-            viewModelScope.launch {
-                discoverSelectionDataStore.setSelectedCatalogKey(catalog.key)
-            }
-        }
-        fetchDiscoverContent(reset = true)
-    }
-
-    private fun selectDiscoverCatalog(catalogKey: String) {
-        val catalog = _uiState.value.discoverCatalogs.firstOrNull { it.key == catalogKey } ?: return
-        _uiState.update {
-            it.copy(
-                selectedDiscoverCatalogKey = catalog.key,
-                selectedDiscoverType = catalog.type,
-                selectedDiscoverGenre = null,
-                discoverResults = emptyList(),
-                pendingDiscoverResults = emptyList(),
-                discoverNextSkip = 0,
-                discoverHasMore = true
-            )
-        }
-        viewModelScope.launch {
-            discoverSelectionDataStore.setSelectedCatalogKey(catalog.key)
-        }
-        fetchDiscoverContent(reset = true)
-    }
-
-    private fun selectDiscoverGenre(genre: String?) {
-        _uiState.update {
-            it.copy(
-                selectedDiscoverGenre = genre,
-                discoverResults = emptyList(),
-                pendingDiscoverResults = emptyList(),
-                discoverNextSkip = 0,
-                discoverHasMore = true
-            )
-        }
-        fetchDiscoverContent(reset = true)
-    }
-
-    private fun loadNextDiscoverResults() {
-        if (_uiState.value.discoverLoadingMore) return
-        if (_uiState.value.pendingDiscoverResults.isNotEmpty()) {
-            showMoreDiscoverResults()
-        } else {
-            revealBatchAfterNextDiscoverFetch = true
-            loadMoreDiscoverResults()
-        }
-    }
-
-    private fun showMoreDiscoverResults() {
-        val pending = _uiState.value.pendingDiscoverResults
-        if (pending.isEmpty()) return
-        val nextBatch = pending.take(DISCOVER_SHOW_MORE_BATCH)
-        val remaining = pending.drop(DISCOVER_SHOW_MORE_BATCH)
-        _uiState.update {
-            it.copy(
-                discoverResults = it.discoverResults + nextBatch,
-                pendingDiscoverResults = remaining
-            )
-        }
-    }
-
-    private fun loadMoreDiscoverResults() {
-        val state = _uiState.value
-        if (state.query.trim().isNotEmpty()) return
-        if (!state.discoverHasMore || state.discoverLoadingMore || state.pendingDiscoverResults.isNotEmpty()) return
-        fetchDiscoverContent(reset = false)
     }
 
     private fun fetchDiscoverContent(reset: Boolean) {
@@ -1586,15 +1486,6 @@ class SearchViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    private fun pickDiscoverCatalog(
-        catalogs: List<DiscoverCatalog>,
-        selectedType: String,
-        preferredKey: String?
-    ): DiscoverCatalog? {
-        val filtered = catalogs.filter { it.type == selectedType }
-        return filtered.firstOrNull { it.key == preferredKey } ?: filtered.firstOrNull()
     }
 
     private fun buildSearchTargets(addons: List<Addon>): List<Pair<Addon, CatalogDescriptor>> {

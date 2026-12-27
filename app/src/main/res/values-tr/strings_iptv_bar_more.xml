@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">Çubuğun altındaki sekme (▼ açar)</string>
     <string name="iptv_bar_bell">Zil</string>
     <string name="iptv_bar_bell_hint">Programı takip et veya filmi Takvimine ekle</string>
-    <string name="iptv_bar_tag_live">● CANLI</string>
     <string name="iptv_bar_tag_catchup">GERİYE DÖNÜK YAYIN</string>
-    <string name="iptv_bar_tag_paused">DURAKLATILMIŞ CANLI</string>
-    <string name="iptv_bar_up_next_heading">SIRADAKİ</string>
     <string name="iptv_bar_mv_back_all">Geri: tüm bölmeler</string>
     <string name="iptv_bar_mv_hold_full">OK\'e basılı tut: tam ekran</string>
     <string name="iptv_bar_mv_pick_game_again">OK: başka bir maç seç</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Geriye dönük izleme</string>
     <string name="iptv_bar_mv_exit">Çık</string>
     <string name="iptv_bar_tied">berabere</string>
+    <string name="iptv_bar_mv_live_tv">"CANLI TV"</string>
 </resources>

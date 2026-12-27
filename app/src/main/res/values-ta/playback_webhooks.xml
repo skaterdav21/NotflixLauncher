@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">பிளேபேக் webhook-கள்</string>
+    <string name="webhook_summary">பிளேபேக் நிகழ்வுகளை Home Assistant அல்லது வேறு தானியக்கச் சேவைக்கு அனுப்புங்கள்.</string>
+    <string name="webhook_local">இந்த சாதனத்தில் மட்டும். எல்லா சுயவிவரங்களுக்கும் பொருந்தும். நம்பகமான முகவரியைப் பயன்படுத்தவும்.</string>
+    <string name="webhook_enable">பிளேபேக் நிகழ்வுகளை அனுப்பு</string>
+    <string name="webhook_privacy">தலைப்புகள், பிளேபேக் நேரங்கள், சில அத்தியாய விவரங்களைப் பகிரும். துண்டிக்க URL-ஐ அழிக்கவும்.</string>
+    <string name="webhook_url">Webhook URL</string>
+    <string name="webhook_prompt">உங்கள் தனிப்பட்ட webhook URL-ஐ உள்ளிடவும்</string>
+    <string name="webhook_configured">இந்த சாதனத்தில் சேமிக்கப்பட்டது. மாற்ற அல்லது அழிக்கத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="webhook_invalid">HTTPS அல்லது http://homeassistant.local:8123/api/webhook/… போன்ற உள்ளூர் HTTP முகவரியைப் பயன்படுத்தவும்</string>
+    <string name="webhook_movies">திரைப்படங்கள்</string>
+    <string name="webhook_episodes">தொடர் எபிசோடுகள்</string>
+    <string name="webhook_live">நேரலை டிவி</string>
+    <string name="webhook_live_detail">சேனல் பெயர் அடங்கும். வழிகாட்டி முன்னோட்டங்களும் மல்டிவியூவும் சேர்க்கப்படாது.</string>
+    <string name="webhook_chapters">அத்தியாய மாற்றங்கள்</string>
+    <string name="webhook_credits">இறுதி எழுத்துகள் தொடக்கம்</string>
+    <string name="webhook_credits_detail">அடையாளம் காணப்பட்ட இறுதி எழுத்துக் குறி தேவை. பிளேபேக் நேரத்தை மட்டும் ஒருபோதும் பயன்படுத்தாது.</string>
+    <string name="webhook_continuous">எபிசோடுகளை ஒன்றாக வை</string>
+    <string name="webhook_continuous_detail">தானியங்கு இயக்கத்தின்போது நிறுத்தித் தொடங்குவதற்குப் பதிலாக எபிசோட் மாற்றத்தை அனுப்பு.</string>
+    <string name="webhook_test">Webhook-ஐச் சோதி</string>
+    <string name="webhook_test_detail">நிகழ்வுகள் முடக்கத்தில் இருந்தாலும், பார்வை விவரம் இல்லாத சோதனை நிகழ்வை அனுப்பு.</string>
+    <string name="webhook_sending">சோதனை அனுப்பப்படுகிறது…</string>
+    <string name="webhook_sent">சோதனை சென்றடைந்தது</string>
+    <string name="webhook_failed">சோதனை தோல்வி. URL, நெட்வொர்க், உள்ளூர் சாதனங்களுக்கான VPN அணுகலைச் சரிபார்க்கவும்.</string>
+</resources>

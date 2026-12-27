@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Brskajte po datotekah v svojem oblaku %1$s in jih predvajajte.</string>
+    <string name="cloud_library_sign_in_again">Vaša prijava v %1$s je potekla. Znova jo povežite v razdelku %2$s.</string>
+</resources>

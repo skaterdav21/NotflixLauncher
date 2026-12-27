@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import android.content.Context
 import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,6 +9,7 @@ import com.nuvio.tv.livetv.player.LiveTvPlaybackController
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.record.LiveTvRecordingScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,6 +21,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     val repo: CalendarRepository,
     private val livePrefs: LiveTvPreferences,
     private val playback: LiveTvPlaybackController,
@@ -85,10 +88,10 @@ class CalendarViewModel @Inject constructor(
             val on = repo.toggleFollow(f)
             LiveTvNotice.show(
                 when {
-                    f.isAiring && on -> "${f.name} is on your Calendar"
-                    f.isAiring -> "${f.name} taken off your Calendar"
-                    on -> "Bell on: new episodes of ${f.name} will show on Home and in your Calendar"
-                    else -> "Bell turned off for ${f.name}"
+                    f.isAiring && on -> repo.text(R.string.iptv_calendar_is_on_calendar, f.name)
+                    f.isAiring -> repo.text(R.string.iptv_calendar_taken_off_calendar, f.name)
+                    on -> repo.text(R.string.iptv_calendar_bell_on_new_episodes, f.name)
+                    else -> repo.text(R.string.iptv_calendar_bell_turned_off, f.name)
                 }
             )
         }
@@ -186,7 +189,7 @@ class CalendarViewModel @Inject constructor(
     fun setShowChannel(e: CalendarEntry, channel: com.nuvio.tv.livetv.model.LiveChannel?) {
         viewModelScope.launch {
             repo.setShowChannel(e.contentId, channel?.key)
-            LiveTvNotice.show(if (channel != null) "${e.title} uses ${channel.name} from now on" else "${e.title} uses the channels found in your guide again")
+            LiveTvNotice.show(if (channel != null) repo.text(R.string.iptv_calendar_uses_channel_now_on, e.title, channel.name) else repo.text(R.string.iptv_calendar_uses_guide_channels_again, e.title))
         }
     }
 

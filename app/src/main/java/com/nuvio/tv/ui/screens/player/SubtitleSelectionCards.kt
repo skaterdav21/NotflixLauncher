@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.util.Log
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
@@ -36,13 +34,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncedChip
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import androidx.compose.foundation.shape.CircleShape
 
 @Composable
 internal fun SubtitleLanguageCard(
@@ -57,10 +55,9 @@ internal fun SubtitleLanguageCard(
     val isRtl = isRtlLayout()
     val moveToOptionsKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_LEFT else android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
                 this.selected = isSelected
@@ -93,10 +90,7 @@ internal fun SubtitleLanguageCard(
                     onFocused()
                 }
             },
-        colors = overlayCardColors(selected = isSelected),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = overlayCardBorder(),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        selected = isSelected
     ) {
         Row(
             modifier = Modifier
@@ -141,11 +135,10 @@ internal fun SubtitleOptionCard(
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
     val moveRightKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_LEFT else android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
                 this.selected = item.isSelected
@@ -189,10 +182,7 @@ internal fun SubtitleOptionCard(
                     onFocused()
                 }
             },
-        colors = overlayCardColors(selected = item.isSelected),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = overlayCardBorder(),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        selected = item.isSelected
     ) {
         Row(
             modifier = Modifier
@@ -266,7 +256,7 @@ private fun CountBadge(
                 } else {
                     NuvioTheme.colors.Secondary.copy(alpha = 0.85f)
                 },
-                shape = RoundedCornerShape(999.dp)
+                shape = CircleShape
             )
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = 3.dp)
     ) {
@@ -288,14 +278,14 @@ private fun SourceChip(label: String, selected: Boolean = false, modifier: Modif
                 } else {
                     Color.White.copy(alpha = 0.08f)
                 },
-                RoundedCornerShape(999.dp)
+                CircleShape
             )
             .then(
                 if (selected) {
                     Modifier.border(
                         width = NuvioTheme.spacing.hairline,
                         color = NuvioTheme.colors.OnSecondary.copy(alpha = 0.22f),
-                        shape = RoundedCornerShape(999.dp)
+                        shape = CircleShape
                     )
                 } else {
                     Modifier
@@ -327,7 +317,7 @@ private fun SubtitleFormatBadge(label: String, selected: Boolean) {
                 } else {
                     Color.White.copy(alpha = 0.08f)
                 },
-                RoundedCornerShape(999.dp)
+                CircleShape
             )
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = 3.dp)
     ) {

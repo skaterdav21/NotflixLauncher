@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"关闭"</string>
+    <string name="dual_sub_size">"大小"</string>
+    <string name="dual_sub_color">"颜色"</string>
+    <string name="dual_sub_color_white">"白色"</string>
+    <string name="dual_sub_title">"第二字幕"</string>
+    <string name="dual_sub_slot_1">"字幕 1"</string>
+    <string name="dual_sub_slot_2">"字幕 2"</string>
+    <string name="dual_sub_same_as_main">"与主字幕相同"</string>
+    <string name="dual_sub_color_soft_yellow">"柔和黄色"</string>
+    <string name="dual_sub_color_grey">"灰色"</string>
+    <string name="dual_sub_above_main">"主字幕上方"</string>
+    <string name="dual_sub_top">"屏幕顶部"</string>
+    <string name="dual_sub_auto">"自动显示"</string>
+    <string name="dual_sub_auto_desc">"当视频有此语言的字幕时，开启第二字幕"</string>
+    <string name="dual_sub_settings_desc">"以独立样式与主字幕一起显示。在播放器字幕菜单的“字幕 2”标签中选择。仅限 ExoPlayer。"</string>
+    <string name="dual_sub_color_yellow">"黄色"</string>
+    <string name="dual_sub_color_cyan">"青色"</string>
+    <string name="dual_sub_color_green">"绿色"</string>
+    <string name="dual_sub_position">"位置"</string>
+</resources>

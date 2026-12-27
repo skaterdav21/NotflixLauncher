@@ -6,8 +6,13 @@
     <string name="iptv_mx_view_label">Visualização: %1$s</string>
     <string name="iptv_mx_show_more">Mostrar mais %1$d</string>
     <string name="iptv_mx_ch_line">CANAL: %1$s</string>
-    <string name="iptv_mx_tag_playing">TOCANDO</string>
     <string name="iptv_mx_watching">A ver</string>
     <string name="iptv_mx_channels">"Canais"</string>
     <string name="iptv_mx_a11y_playing">A reproduzir</string>
+    <string name="iptv_mx_tag_upcoming">"EM BREVE"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Mais %d canal corresponde"</item>
+        <item quantity="many">"Mais %d canais correspondem"</item>
+        <item quantity="other">"Mais %d canais correspondem"</item>
+    </plurals>
 </resources>

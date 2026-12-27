@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -27,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -75,9 +73,7 @@ internal fun MemberTier.badgeStyle(): MemberBadgeStyle = when (this) {
 @Composable
 fun MemberBrandWordmark(
     height: Dp,
-    modifier: Modifier = Modifier,
-    contentDescription: String? = null,
-    drawableOverride: Int? = null
+    modifier: Modifier = Modifier
 ) {
     val access = Membership.access
 
@@ -85,18 +81,7 @@ fun MemberBrandWordmark(
         modifier = modifier.height(height),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Crossfade(
-            targetState = drawableOverride,
-            animationSpec = tween(durationMillis = 180),
-            label = "brandWordmarkCrossfade"
-        ) { currentDrawable ->
-            BrandWordmark(
-                modifier = Modifier.height(height),
-                contentDescription = contentDescription,
-                contentScale = ContentScale.Fit,
-                drawableOverride = currentDrawable
-            )
-        }
+        BrandWordmark(Modifier.height(height))
 
         access.tier?.let { tier ->
             LocalMemberSuffix(

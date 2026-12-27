@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d nummer"</item>
+        <item quantity="other">"%1$d nummers"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d map"</item>
+        <item quantity="other">"%1$d mappen"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d nummer · ga verder waar je was"</item>
+        <item quantity="other">"%1$d nummers · ga verder waar je was"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d nummer · waar je steeds naar terugkeert"</item>
+        <item quantity="other">"%1$d nummers · waar je steeds naar terugkeert"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playlist · op dit apparaat en YouTube Music"</item>
+        <item quantity="other">"%1$d playlists · op dit apparaat en YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d artiest · die je volgt op YouTube Music"</item>
+        <item quantity="other">"%1$d artiesten · die je volgt op YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d nummer · %2$s · speelt offline"</item>
+        <item quantity="other">"%1$d nummers · %2$s · spelen offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s op dit apparaat"</string>
+    <string name="music_downloads_size_free">"%1$s vrij"</string>
+    <string name="music_downloads_active_and_saved">"%1$d aan het downloaden · %2$d op dit apparaat"</string>
+    <string name="music_emby_page_title">"Emby-muziek"</string>
+    <string name="music_emby_reading_albums">"Je albums lezen…"</string>
+    <string name="music_emby_reading_tracks">"Nummers lezen…"</string>
+    <string name="music_emby_albums_error">"Kan de albums niet lezen."</string>
+    <string name="music_emby_album_error">"Kan dit album niet lezen."</string>
+    <string name="music_emby_no_albums">"Geen muziekalbums op deze server. Controleer of de bibliotheek met je gebruiker is gedeeld."</string>
+    <string name="music_emby_no_tracks">"Dit album heeft geen nummers."</string>
+    <string name="music_webdav_root">"Muziekbibliotheek"</string>
+    <string name="music_webdav_folder">"Map"</string>
+    <string name="music_webdav_folder_error">"Kan die map niet lezen."</string>
+    <string name="music_gemini_suggestions_on">"Suggesties aan"</string>
+    <string name="music_gemini_suggestions_off">"Suggesties uit"</string>
+    <string name="music_gemini_paste_first">"Plak eerst een Gemini API-sleutel."</string>
+    <string name="music_gemini_add_first">"Voeg eerst een Gemini API-sleutel toe."</string>
+    <string name="music_gemini_key_saved">"Gemini-sleutel opgeslagen."</string>
+    <string name="music_gemini_key_removed">"Gemini-sleutel verwijderd."</string>
+    <string name="music_gemini_nothing_playable">"Gemini gaf deze keer niets afspeelbaars terug."</string>
+    <string name="music_gemini_updated">"Gemini-suggesties bijgewerkt."</string>
+    <string name="music_gemini_failed">"Kan geen Gemini-suggesties ophalen."</string>
+    <string name="music_gemini_cleared">"Suggesties gewist."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d suggestie klaar; %2$d niet gevonden."</item>
+        <item quantity="other">"%1$d suggesties klaar; %2$d niet gevonden."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Toegang tot de opslag is nodig om naar muziekbestanden te zoeken."</string>
+    <string name="music_local_scan_failed">"Scannen van lokale muziek mislukt."</string>
+    <string name="music_source_download">"Download"</string>
+    <string name="music_source_addon">"Add-on"</string>
+    <string name="music_lyrics_none">"Geen songtekst gevonden voor dit nummer."</string>
+    <string name="music_quality_low">"Laag"</string>
+    <string name="music_quality_medium">"Gemiddeld"</string>
+    <string name="music_quality_high">"Hoog"</string>
+    <string name="music_quality_low_detail">"~96 kbps · bespaart data"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Beste beschikbare"</string>
+    <string name="music_lossless_via">"Lossless-geschikte uitvoer: %1$s"</string>
+    <string name="music_lossless_no">"De huidige uitvoer kan geen lossless audio doorgeven"</string>
+    <string name="music_output_usb">"USB-audio"</string>
+    <string name="music_output_wired">"bedrade uitvoer"</string>
+    <string name="music_output_dock">"dock"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Klaar om af te spelen"</string>
+</resources>

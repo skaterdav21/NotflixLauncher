@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Переглядайте та відтворюйте файли у своїй хмарі %1$s.</string>
+    <string name="cloud_library_sign_in_again">Термін входу в %1$s минув. Підключіть його знову в розділі «%2$s».</string>
+</resources>

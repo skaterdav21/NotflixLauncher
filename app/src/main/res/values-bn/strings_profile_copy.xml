@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"API কী কপি করুন"</string>
+    <string name="profile_copy_api_keys_subtitle">"এই প্রোফাইলে যে কী নেই সেগুলো পূরণ করে। আগের কী থেকে যায়।"</string>
+    <string name="profile_copy_live_tv_title">"Live TV কপি করুন"</string>
+    <string name="profile_keep_matched_title">"একই রাখুন"</string>
+</resources>

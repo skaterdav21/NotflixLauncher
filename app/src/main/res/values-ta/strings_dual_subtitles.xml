@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"அணை"</string>
+    <string name="dual_sub_size">"அளவு"</string>
+    <string name="dual_sub_color">"நிறம்"</string>
+    <string name="dual_sub_color_white">"வெள்ளை"</string>
+    <string name="dual_sub_title">"இரண்டாவது வசனம்"</string>
+    <string name="dual_sub_slot_1">"வசனம் 1"</string>
+    <string name="dual_sub_slot_2">"வசனம் 2"</string>
+    <string name="dual_sub_same_as_main">"முதன்மை போலவே"</string>
+    <string name="dual_sub_color_soft_yellow">"மென்மஞ்சள்"</string>
+    <string name="dual_sub_color_grey">"சாம்பல்"</string>
+    <string name="dual_sub_above_main">"முதன்மைக்கு மேலே"</string>
+    <string name="dual_sub_top">"திரையின் மேலே"</string>
+    <string name="dual_sub_auto">"தானாகக் காட்டு"</string>
+    <string name="dual_sub_auto_desc">"வீடியோவில் இந்த மொழி வசனம் இருந்தால் இரண்டாவது வசனத்தை இயக்கும்"</string>
+    <string name="dual_sub_settings_desc">"முதன்மை வசனத்துடன் தனிப் பாணியில் காட்டப்படும். பிளேயரின் வசன மெனுவில், \"வசனம் 2\" தாவலில் தேர்வுசெய்யவும். ExoPlayer மட்டும்."</string>
+    <string name="dual_sub_color_yellow">"மஞ்சள்"</string>
+    <string name="dual_sub_color_cyan">"சியான்"</string>
+    <string name="dual_sub_color_green">"பச்சை"</string>
+    <string name="dual_sub_position">"இடம்"</string>
+</resources>

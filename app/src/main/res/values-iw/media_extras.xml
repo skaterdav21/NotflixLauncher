@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">מוזיקה</string>
+    <string name="media_music_hint">עיון בשירים, אלבומים ורשימות השמעה, או ניגון מוזיקה מ-USB ומהשרתים שלך.</string>
+    <string name="media_keep_video_playing">המשך ניגון הסרטון בחזרה אחורה</string>
+    <string name="media_keep_video_playing_hint">ביציאה מסרטון YouTube הצליל ממשיך להתנגן בזמן הגלישה. כשכבוי, הסרטון נעצר, אלא אם משתמשים בכפתור הרקע של הנגן.</string>
+    <string name="media_one_credit">NuTube ומוזיקה מבוססים על תכונות הווידאו והמוזיקה המקוריות לטלוויזיה של zoga2o3-ops, samde ותורמי Nuvio One. הקוד המקורי ברישיון GPLv3. YouTube הוא סימן מסחרי של Google LLC. האפליקציה עצמאית ואינה מאושרת על ידי Google.</string>
+    <string name="media_bitchord_credit">ספריית המוזיקה, המילים, התאמת הרצועות ועיצוב הניגון הם מ-BitChord של Kushagra Singh והתורמים, בהתאמה דרך Nuvio One (GPLv3). מקורות המילים כוללים LRCLIB, Better Lyrics, Bini Lyrics ו-YouTube Music.</string>
+    <string name="media_smarttube_credit">מנוע המדיה המשותף מגיע מ-SmartTube של Yurii Liskov והתורמים, דרך Nuvio One. MediaServiceCore ו-SharedModules ברישיון MIT. המנוע כולל את Apache Commons IO, EclipseSource J2V8 ומנוע ה-JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">נתוני המקטעים מ-SponsorBlock מאת Ajay Ramachandran ותורמי הקהילה (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">כותרות ותמונות ממוזערות חלופיות מ-DeArrow מאת Ajay Ramachandran ותורמי הקהילה (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">מוזיקה משתמשת בגופן Schibsted Grotesk של Schibsted-Grotesk Project Authors לפי SIL Open Font License 1.1.</string>
+</resources>

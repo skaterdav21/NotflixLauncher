@@ -15,4 +15,8 @@
     <string name="iptv_mr_time_passed">Ta čas je že minil. Izberite poznejši dan ali čas.</string>
     <string name="iptv_mr_bad_time">»%1$s« ni bilo mogoče prebrati kot čas. Poskusite 8:30 PM ali 20:30.</string>
     <string name="iptv_mr_set">Nastavi</string>
+    <string name="iptv_mr_repeat_note">"Snema vsak teden na te dni, dokler tega ne ustavite v Posnetkih."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
 </resources>

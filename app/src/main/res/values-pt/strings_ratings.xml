@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_remove">"Remover"</string>
+    <string name="rating_rate">"Classificar"</string>
+    <string name="rating_your_rating">"A sua classificação"</string>
+    <string name="rating_rate_episode">"Classificar episódio"</string>
+    <string name="rating_rated">"Classificado com %1$s/10"</string>
+    <string name="rating_value">"%1$s de 10"</string>
+    <string name="rating_syncs_to">"Sincroniza com %1$s"</string>
+    <string name="rating_saved">"Classificação guardada"</string>
+    <string name="rating_removed">"Classificação removida"</string>
+    <string name="rating_failed">"Não foi possível atualizar a sua classificação no %1$s"</string>
+    <string name="tracking_ratings_title">"Classificações"</string>
+    <string name="tracking_ratings_subtitle">"Onde as suas classificações são guardadas e a partir de onde são apresentadas"</string>
+    <string name="tracking_ratings_off_description">"Ocultar o botão de classificar."</string>
+    <string name="tracking_ratings_mdblist_description">"Classifica filmes, séries e episódios."</string>
+    <string name="tracking_ratings_trakt_description">"Classifica filmes, séries e episódios."</string>
+    <string name="tracking_ratings_dialog_subtitle">"Classifique títulos na respetiva página de detalhes. As suas classificações são guardadas e mostradas a partir do serviço que escolher."</string>
+    <string name="tracking_ratings_simkl_description">"Classifique filmes e séries. Classificar um título que não está nas suas listas do Simkl adiciona-o a elas."</string>
+</resources>

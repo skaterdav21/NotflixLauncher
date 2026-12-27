@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Use cima e baixo para mover e pressione OK para soltar"</string>
+    <string name="sidebar_page_hide">"Ocultar do menu"</string>
+    <string name="sidebar_page_hide_default">"Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_discover">"Descobrir passa para dentro de Pesquisar. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_calendar">"Volta sozinho quando suas séries tiverem episódios chegando. Desative de vez em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_live_tv">"Também desativa a fileira TV ao vivo no Início e os canais em Pesquisar. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_sports">"Também desativa lembretes e placares de jogos. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmes e séries ainda aparecem em Pesquisar. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_recordings">"Gravações continua em TV ao vivo. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hide_downloads">"Downloads continua em On Demand e Biblioteca. Recupere em Configurações › Barra lateral"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s saiu do menu. Recupere em Configurações › Barra lateral."</string>
+</resources>

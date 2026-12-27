@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV en direct sur l\'accueil moderne</string>
+    <string name="home_live_keep">Garder la TV en direct à l\'accueil</string>
+    <string name="home_live_keep_hint">L\'aperçu du guide reste à droite pendant que vous parcourez films et séries.</string>
+    <string name="home_live_rows">Aperçu des chaînes à l\'accueil</string>
+    <string name="home_live_rows_hint">Appuyez sur OK sur une chaîne pour l\'apercevoir. OK à nouveau pour le plein écran. Retour revient au guide.</string>
+    <string name="home_live_mute">Couper le son de l\'aperçu</string>
+    <string name="home_live_mute_hint">Le son revient quand vous retournez à la TV en direct.</string>
+    <string name="home_live_timeout">Durée de l\'aperçu à l\'accueil</string>
+    <string name="home_live_timeout_hint">Arrêter le direct après ce délai sur l\'accueil.</string>
+    <string name="home_live_never">Jamais</string>
+    <string name="home_live_error">Chaîne indisponible. Sélectionnez-la à nouveau pour réessayer.</string>
+</resources>

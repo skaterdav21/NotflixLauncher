@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">錄影最佳化</string>
     <string name="main_settings_search_title">搜尋設定</string>
     <string name="main_settings_search_hint">輸入設定名稱或關鍵詞</string>
-    <string name="main_settings_search_submit">搜尋</string>
     <string name="main_settings_search_empty">找不到設定。</string>
 </resources>

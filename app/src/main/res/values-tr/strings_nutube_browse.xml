@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Tümü</string>
+    <string name="nutube_search_videos">Videolar</string>
+    <string name="nutube_subs_all">Tümü</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">En yeni</string>
+    <string name="nutube_subs_latest_videos">En yeni videolar</string>
+    <string name="nutube_subs_most_relevant">En alakalı</string>
+    <string name="nutube_like">Beğen</string>
+    <string name="nutube_video_actions">Video işlemleri, yorumlar ve oynatma listeleri</string>
+    <string name="media_music_open_failed">Müzik açılamadı. Tekrar deneyin.</string>
+    <string name="nutube_comment_likes">Beğeniler</string>
+    <string name="nutube_comment_liked">Bunu beğendiniz</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s yanıt</item>
+        <item quantity="other">%1$s yanıt</item>
+    </plurals>
+</resources>

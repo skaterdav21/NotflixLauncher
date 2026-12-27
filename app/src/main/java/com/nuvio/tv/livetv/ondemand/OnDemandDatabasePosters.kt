@@ -18,6 +18,7 @@ internal fun OnDemandDatabase.createPrefixTable(db: SQLiteDatabase) {
  * learned rather than listed.
  */
 fun OnDemandDatabase.learnPrefixes(playlistId: String) {
+    val before = savedPrefixes()
     val counts = HashMap<String, Int>()
     var total = 0
     readableDatabase.rawQuery("SELECT name FROM items WHERE pl = ?", arrayOf(playlistId)).use { c ->
@@ -41,16 +42,26 @@ fun OnDemandDatabase.learnPrefixes(playlistId: String) {
         db.endTransaction()
     }
     loadPrefixes()
+    // Titles are cleaned with these tags, so their keys change with them.
+    val after = savedPrefixes()
+    forgetTitleKeys((before - after) + (after - before))
 }
 fun OnDemandDatabase.hasLearnedPrefixes(playlistId: String): Boolean =
     readableDatabase.rawQuery("SELECT 1 FROM prefixes WHERE pl = ? LIMIT 1", arrayOf(playlistId)).use { it.moveToFirst() }
 /** Loads every provider's learned tags into memory (used by [displayTitle]). */
 fun OnDemandDatabase.loadPrefixes() {
+    val saved = runCatching { savedPrefixes() }
+    knownPrefixes = saved.getOrDefault(emptySet())
+    prefixesLoaded = saved.isSuccess
+}
+/** The learned tags, loaded now if start-up hasn't yet (the first look-up can come before it). */
+internal fun OnDemandDatabase.ensurePrefixes() {
+    if (!prefixesLoaded) loadPrefixes()
+}
+private fun OnDemandDatabase.savedPrefixes(): Set<String> {
     val set = HashSet<String>()
-    runCatching {
-        readableDatabase.rawQuery("SELECT prefix FROM prefixes", null).use { c -> while (c.moveToNext()) set += c.getString(0) }
-    }
-    knownPrefixes = set
+    readableDatabase.rawQuery("SELECT prefix FROM prefixes", null).use { c -> while (c.moveToNext()) set += c.getString(0) }
+    return set
 }
 internal fun OnDemandDatabase.createPosterFixTable(db: SQLiteDatabase) {
     db.execSQL("CREATE TABLE IF NOT EXISTS poster_fix (uid TEXT PRIMARY KEY, title TEXT NOT NULL, year INTEGER)")

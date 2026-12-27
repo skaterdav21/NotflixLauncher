@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Πάτημα: πληροφορίες αγώνα  ·  Παρατεταμένο: προβολή"</string>
+    <string name="sportsui_hint_touch_window">"Πάτημα: πληροφορίες αγώνα  ·  Παρατεταμένο: προβολή στον player"</string>
+    <string name="sportsui_hold_game_touch">"Πατήστε παρατεταμένα έναν αγώνα ή ανοίξτε τον και επιλέξτε κανάλι"</string>
+</resources>

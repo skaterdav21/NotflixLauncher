@@ -20,6 +20,10 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.EUROPEAN_TABLES
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.HOUR
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MINUTE
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.RACING_TABLES
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
  * Channel key -> the live game it's showing, for the Live TV info bar, the guide, the corner
@@ -34,15 +38,27 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.RACING_TABLES
  *    a game shows that game wherever it's opened from. Two live games on one channel and
  *    nothing we're sure of: no game, rather than the wrong score.
  * Streams from your sports add-ons belong to their game, so they count as that game too.
+ * A channel found through its guide or its network drops the game once its guide has had
+ * something else entirely on for a while (Saturday Night Live after the game was matched).
  */
 internal fun SportsRepository.rebuildLiveScores() {
     val evs = events.value.associateBy { it.id }
     val perChannel = HashMap<String, MutableList<Pair<SportsEvent, ChannelMatch>>>()
+    val now = System.currentTimeMillis()
+    val guideNow = now - guideShiftMs.value
+    val shows = liveRepo.programs.value
+    fun somethingElseOn(ev: SportsEvent, m: ChannelMatch): Boolean {
+        if (m.how !is MatchReason.Guide && m.how !is MatchReason.ListedByEspn) return false
+        val p = shows[m.channel.key]?.firstOrNull { guideNow >= it.startMs && guideNow < it.stopMs } ?: return false
+        // A game often runs past its slot in the guide: give it a while before believing the guide.
+        if (guideNow - p.startMs < OVERRUN_GRACE_MS) return false
+        return !SportsMatcher.couldBeGame(ev, p)
+    }
     fun collect(all: Map<String, List<ChannelMatch>>) {
         for ((id, list) in all) {
             val ev = evs[id] ?: continue
             if (ev.state != GameState.LIVE) continue
-            list.forEach { m -> if (m.score > 0) perChannel.getOrPut(m.channel.key) { ArrayList() } += ev to m }
+            list.forEach { m -> if (m.score > 0 && !somethingElseOn(ev, m)) perChannel.getOrPut(m.channel.key) { ArrayList() } += ev to m }
         }
     }
     collect(_matches.value)
@@ -136,6 +152,7 @@ internal fun SportsRepository.noticeScoring(league: League, before: List<SportsE
 /** Whether [league] might have a table (it's asked once; one without is left out after that). */
 fun SportsRepository.mayHaveTable(league: League): Boolean {
     if (noTable.containsKey(league.id) && System.currentTimeMillis() - (noTable[league.id] ?: 0L) < 12 * HOUR) return false
+    if (tableSupport(league.id) == false) return false
     if (league.guideOnly) return false
     if (league.id.startsWith("tsdb/")) return league.kind != LeagueKind.EVENT
     if (league.espnPath == null) return false
@@ -162,7 +179,7 @@ fun SportsRepository.tableLeagues(f: SportsFollows = follows.value): List<League
     return ids.mapNotNull { SportsCatalog.league(it) }.filter { mayHaveTable(it) }
 }
 internal fun SportsRepository.parseTable(league: League, raw: String, at: Long): Standings? = runCatching {
-    if (league.id.startsWith("tsdb/")) Standings.parseTsdb(league, raw, at) else Standings.parseEspn(league, raw, at)
+    if (league.id.startsWith("tsdb/")) Standings.parseTsdb(league, raw, at, context) else Standings.parseEspn(league, raw, at, context)
 }.getOrNull()?.takeIf { s -> s.groups.any { it.rows.isNotEmpty() } }
 /** The tables My Sports' row headers need ("2nd in Premier League"): your teams' own leagues. */
 suspend fun SportsRepository.loadTeamTables() {
@@ -277,7 +294,7 @@ internal suspend fun SportsRepository.loadSummary(ev: SportsEvent): GameSummary?
         if (tsdbId != null) SportsFeeds.tsdbSummary(feeds.tsdbGameRaw(tsdbId), ev) else feeds.summaryJson(league, id)
     }.getOrNull() ?: return@withContext cached
     val plays = if (ev.state == GameState.PRE) emptyList() else runCatching { SportsFeeds.parseSummary(root) }.getOrDefault(emptyList())
-    val extras = runCatching { SportsExtras.parse(root, ev, league.sport) }.getOrDefault(GameExtras())
+    val extras = runCatching { SportsExtras.parse(root, ev, league.sport, context) }.getOrDefault(GameExtras())
     // Highlights are only looked for once a game is over (see lookForVideos): a live game's
     // details are fetched every 30 seconds while watched, so they skip reading the videos.
     val clips = if (tsdbId != null || ev.state != GameState.POST) emptyList() else runCatching { SportsVideos.espn(root) }.getOrDefault(emptyList())

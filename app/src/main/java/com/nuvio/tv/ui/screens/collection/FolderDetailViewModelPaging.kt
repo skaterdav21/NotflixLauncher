@@ -206,7 +206,7 @@ internal fun FolderDetailViewModel.loadAddonCatalogForTab(tabIndex: Int, source:
                     _uiState.update { state ->
                         val tabs = state.tabs.toMutableList()
                         if (tabIndex < tabs.size) {
-                            tabs[tabIndex] = tabs[tabIndex].copy(isLoading = false, error = result.message)
+                            tabs[tabIndex] = tabs[tabIndex].copy(isLoading = false, error = result.message, catalogRow = tabs[tabIndex].catalogRow?.afterFailure())
                         }
                         state.copy(tabs = tabs)
                     }

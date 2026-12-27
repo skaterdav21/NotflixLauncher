@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Penyedia menolak stream (HTTP %1$s): batas akun tercapai, kedaluwarsa, atau diblokir</string>
+    <string name="iptv_player_err_not_found">Stream tidak ditemukan (HTTP 404). Coba format stream lain di pengaturan playlist</string>
+    <string name="iptv_player_err_too_many">Terlalu banyak koneksi di akun ini (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Kesalahan server penyedia (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Penyedia tidak mengirim saluran ini dengan benar saat ini</string>
+    <string name="iptv_player_err_unreachable">Penyedia tidak dapat dihubungi saat ini</string>
+    <string name="iptv_player_err_no_stream">Penyedia tidak memiliki stream saluran ini saat ini</string>
+    <string name="iptv_player_err_protected">Saluran ini terlindungi dan tidak dapat dibuka</string>
+    <string name="iptv_player_err_cant_play">Perangkat ini tidak dapat memutar gambar atau suara saluran ini</string>
+    <string name="iptv_player_err_not_playing">Saluran ini sedang tidak dapat diputar</string>
+    <string name="iptv_player_err_ended">Stream berakhir</string>
+    <string name="iptv_player_err_catchup_nothing">Tonton ulang tidak dimulai: penyedia tidak mengirim apa pun untuk acara ini</string>
+    <string name="iptv_player_err_catchup_stopped">Penyedia berhenti mengirim acara ini. Coba lagi, atau lompat ke bagian lain</string>
+    <string name="iptv_player_err_recording_stopped">Rekaman ini berhenti diputar</string>
+    <string name="iptv_player_err_addon_damaged">Data add-on saluran ini rusak. Perbarui playlist.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s tidak memiliki tautan saat ini. Coba lagi nanti atau pilih saluran lain.</string>
+    <string name="iptv_player_err_addon_unreachable">Add-on untuk %1$s tidak dapat dihubungi. Jika itu aplikasi di perangkat ini (seperti CNCVerse Bridge), buka lalu coba lagi.</string>
+    <string name="iptv_player_err_addon_no_answer">Add-on untuk %1$s tidak merespons. Jika itu aplikasi di perangkat ini (seperti CNCVerse Bridge), pastikan aplikasinya berjalan, lalu coba lagi.</string>
+    <string name="iptv_player_err_list_gone">Saluran ini sudah tidak ada</string>
+    <string name="iptv_player_err_list_empty">Tidak ada judul yang dapat dimuat dari daftarnya</string>
+    <string name="iptv_player_err_list_no_stream">Tidak ada stream yang dapat diputar untuk %1$s</string>
+    <string name="iptv_player_err_list_idle">Saluran ini tidak memutar apa pun</string>
+    <string name="iptv_player_err_source_not_ready">Sumber itu belum siap (tidak ada di cache layanan debrid Anda)</string>
+</resources>

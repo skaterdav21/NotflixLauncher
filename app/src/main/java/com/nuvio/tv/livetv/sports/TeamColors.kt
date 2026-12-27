@@ -31,7 +31,7 @@ internal object TeamColors {
     fun isReal(t: TeamInfo): Boolean = (t.color != null || t.altColor != null) && !isStandIn(t)
 
     private class Pick(val color: Long?, val alt: Long?)
-    private class FileTeam(val tsdbLeague: String, val pick: Pick)
+    private class FileTeam(val leagueId: String, val pick: Pick)
 
     /** Real colours seen in the feeds: by team (family|id) and by name (sport|name). */
     private val byId = ConcurrentHashMap<String, Pick>()
@@ -69,27 +69,32 @@ internal object TeamColors {
         }
     }
 
-    /** nuvio-data's colors.json. True when it held any colours. */
+    /**
+     * The shared colors.json. True when it held any colours. Its leagues are TheSportsDB's ("4328") or
+     * ESPN's ("soccer/eng.1"); ESPN's team ids mean another team in every sport, so those go by name only.
+     */
     fun loadFile(raw: String): Boolean {
         val leagues = runCatching { JSONObject(raw).optJSONObject("leagues") }.getOrNull() ?: return false
         val ids = HashMap<String, Pick>()
         val names = HashMap<String, MutableList<FileTeam>>()
         for (lid in leagues.keys()) {
             val teams = leagues.optJSONObject(lid)?.optJSONArray("teams") ?: continue
+            val espn = '/' in lid
+            val leagueId = if (espn) lid else "tsdb/$lid"
             for (i in 0 until teams.length()) {
                 val o = teams.optJSONObject(i) ?: continue
                 val p = Pick(SportsFeeds.hexColor(o.optString("c")), SportsFeeds.hexColor(o.optString("c2")))
                 if (p.color == null && p.alt == null) continue
-                o.optString("id").takeIf { it.isNotBlank() }?.let { ids.putIfAbsent(it, p) }
+                o.optString("id").takeIf { it.isNotBlank() && !espn }?.let { ids.putIfAbsent(it, p) }
                 val all = buildList {
                     add(o.optString("name"))
                     add(o.optString("short"))
                     o.optJSONArray("alt")?.let { a -> for (k in 0 until a.length()) add(a.optString(k)) }
                 }.filter { it.length >= 3 }.map { SportsCatalog.norm(it) }.distinct()
-                all.forEach { n -> names.getOrPut(n) { ArrayList(1) } += FileTeam("tsdb/$lid", p) }
+                all.forEach { n -> names.getOrPut(n) { ArrayList(1) } += FileTeam(leagueId, p) }
             }
         }
-        if (ids.isEmpty()) return false
+        if (names.isEmpty()) return false
         fileById = ids
         fileByName = names
         memo.clear()
@@ -109,7 +114,7 @@ internal object TeamColors {
                 val names = listOf(t.fullName, t.name).filter { it.isNotBlank() }.distinct()
                 names.firstNotNullOfOrNull { byName[nameKey(sport, it)] }
                     ?: names.firstNotNullOfOrNull { n ->
-                        fileByName[SportsCatalog.norm(n)]?.firstOrNull { sportOf(it.tsdbLeague) == sport }?.pick
+                        fileByName[SportsCatalog.norm(n)]?.firstOrNull { sportOf(it.leagueId) == sport }?.pick
                     }
             }
         if (memo.size > 4000) memo.clear()

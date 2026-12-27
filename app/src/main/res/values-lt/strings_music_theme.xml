@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d daina"</item>
+        <item quantity="few">"%1$d dainos"</item>
+        <item quantity="many">"%1$d dainos"</item>
+        <item quantity="other">"%1$d dainų"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d aplankas"</item>
+        <item quantity="few">"%1$d aplankai"</item>
+        <item quantity="many">"%1$d aplanko"</item>
+        <item quantity="other">"%1$d aplankų"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d kūrinys · tęskite, kur baigėte"</item>
+        <item quantity="few">"%1$d kūriniai · tęskite, kur baigėte"</item>
+        <item quantity="many">"%1$d kūrinio · tęskite, kur baigėte"</item>
+        <item quantity="other">"%1$d kūrinių · tęskite, kur baigėte"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d kūrinys · prie jų vis sugrįžtate"</item>
+        <item quantity="few">"%1$d kūriniai · prie jų vis sugrįžtate"</item>
+        <item quantity="many">"%1$d kūrinio · prie jų vis sugrįžtate"</item>
+        <item quantity="other">"%1$d kūrinių · prie jų vis sugrįžtate"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d grojaraštis · šiame įrenginyje ir „YouTube Music“"</item>
+        <item quantity="few">"%1$d grojaraščiai · šiame įrenginyje ir „YouTube Music“"</item>
+        <item quantity="many">"%1$d grojaraščio · šiame įrenginyje ir „YouTube Music“"</item>
+        <item quantity="other">"%1$d grojaraščių · šiame įrenginyje ir „YouTube Music“"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d atlikėjas · sekamas „YouTube Music“"</item>
+        <item quantity="few">"%1$d atlikėjai · sekami „YouTube Music“"</item>
+        <item quantity="many">"%1$d atlikėjo · sekami „YouTube Music“"</item>
+        <item quantity="other">"%1$d atlikėjų · sekamų „YouTube Music“"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d kūrinys · %2$s · veikia neprisijungus"</item>
+        <item quantity="few">"%1$d kūriniai · %2$s · veikia neprisijungus"</item>
+        <item quantity="many">"%1$d kūrinio · %2$s · veikia neprisijungus"</item>
+        <item quantity="other">"%1$d kūrinių · %2$s · veikia neprisijungus"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s šiame įrenginyje"</string>
+    <string name="music_downloads_size_free">"Laisva: %1$s"</string>
+    <string name="music_downloads_active_and_saved">"Atsisiunčiama: %1$d · įrenginyje: %2$d"</string>
+    <string name="music_emby_page_title">"Emby muzika"</string>
+    <string name="music_emby_reading_albums">"Skaitomi jūsų albumai…"</string>
+    <string name="music_emby_reading_tracks">"Skaitomi kūriniai…"</string>
+    <string name="music_emby_albums_error">"Nepavyko perskaityti albumų."</string>
+    <string name="music_emby_album_error">"Nepavyko perskaityti šio albumo."</string>
+    <string name="music_emby_no_albums">"Šiame serveryje muzikos albumų nėra. Patikrinkite, ar biblioteka bendrinama su jūsų naudotoju."</string>
+    <string name="music_emby_no_tracks">"Šiame albume kūrinių nėra."</string>
+    <string name="music_webdav_root">"Muzikos biblioteka"</string>
+    <string name="music_webdav_folder">"Aplankas"</string>
+    <string name="music_webdav_folder_error">"Nepavyko perskaityti šio aplanko."</string>
+    <string name="music_gemini_suggestions_on">"Pasiūlymai įjungti"</string>
+    <string name="music_gemini_suggestions_off">"Pasiūlymai išjungti"</string>
+    <string name="music_gemini_paste_first">"Pirmiausia įklijuokite Gemini API raktą."</string>
+    <string name="music_gemini_add_first">"Pirmiausia pridėkite Gemini API raktą."</string>
+    <string name="music_gemini_key_saved">"Gemini raktas išsaugotas."</string>
+    <string name="music_gemini_key_removed">"Gemini raktas pašalintas."</string>
+    <string name="music_gemini_nothing_playable">"Šįkart Gemini negrąžino nieko, ką būtų galima atkurti."</string>
+    <string name="music_gemini_updated">"Gemini pasiūlymai atnaujinti."</string>
+    <string name="music_gemini_failed">"Nepavyko gauti Gemini pasiūlymų."</string>
+    <string name="music_gemini_cleared">"Pasiūlymai išvalyti."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"Paruoštas %1$d pasiūlymas; nepavyko rasti: %2$d."</item>
+        <item quantity="few">"Paruošti %1$d pasiūlymai; nepavyko rasti: %2$d."</item>
+        <item quantity="many">"Paruošta %1$d pasiūlymo; nepavyko rasti: %2$d."</item>
+        <item quantity="other">"Paruošta %1$d pasiūlymų; nepavyko rasti: %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Muzikos failams nuskaityti reikia prieigos prie saugyklos."</string>
+    <string name="music_local_scan_failed">"Nepavyko nuskaityti vietinės muzikos."</string>
+    <string name="music_source_download">"Atsisiuntimas"</string>
+    <string name="music_source_addon">"Priedas"</string>
+    <string name="music_lyrics_none">"Šio kūrinio žodžių nerasta."</string>
+    <string name="music_quality_low">"Žema"</string>
+    <string name="music_quality_medium">"Vidutinė"</string>
+    <string name="music_quality_high">"Aukšta"</string>
+    <string name="music_quality_low_detail">"~96 kbps · taupo duomenis"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Geriausia pasiekiama"</string>
+    <string name="music_lossless_via">"Išvestis be nuostolių: %1$s"</string>
+    <string name="music_lossless_no">"Dabartinė išvestis negali perduoti garso be nuostolių"</string>
+    <string name="music_output_usb">"USB garsas"</string>
+    <string name="music_output_wired">"laidinė išvestis"</string>
+    <string name="music_output_dock">"dokas"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Paruošta groti"</string>
+</resources>

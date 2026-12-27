@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Kolejność playlist i dodatków"</string>
     <string name="iptv_backup_order_sources_hint">"strzałki przesuwają jeden; nowe trafiają na koniec"</string>
     <string name="iptv_backup_order_qualities">"Kolejność jakości"</string>
-    <string name="iptv_backup_order_qualities_hint">"ustaw FHD nad 4K, jeśli 4K się zacina na tym TV"</string>
+    <string name="iptv_backup_order_qualities_hint">"ustaw FHD nad 4K, jeśli 4K się zacina na tym urządzeniu"</string>
     <string name="iptv_backup_order_quality_unknown">"Jakość nie w nazwie"</string>
     <string name="iptv_backup_order_reset">"Przywróć domyślną kolejność"</string>
     <string name="iptv_backup_order_no_sources">"Brak playlist i dodatków"</string>

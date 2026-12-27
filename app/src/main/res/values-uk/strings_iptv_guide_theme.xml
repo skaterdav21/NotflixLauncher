@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Вниз, щоб читати далі"</string>
+    <string name="iptv_gt_read_up">"▲  Вгору, щоб повернутися"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Вгору / вниз для читання"</string>
+    <string name="iptv_gt_kind_show">"Передача"</string>
+    <string name="iptv_gt_recording">"Запис"</string>
+    <string name="iptv_gt_hours_part">"%1$s год"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d список"</item>
+        <item quantity="few">"%1$d списки"</item>
+        <item quantity="many">"%1$d списків"</item>
+        <item quantity="other">"%1$d списку"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"Вибрано %1$d з %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Під’єднайте телефон до тієї самої Wi-Fi, що й телевізор.\n2. Скануйте код камерою телефона.\n3. Вставте вебадресу логотипа й натисніть «Надіслати на TV»."</string>
+    <string name="iptv_gt_updating">"Оновлення Live TV…"</string>
+    <string name="iptv_gt_from_time">"З %1$s"</string>
+    <string name="iptv_gt_live_time">"Наживо %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s позаду ефіру"</string>
+    <string name="iptv_gt_key_back">"НАЗАД"</string>
+    <string name="iptv_gt_key_switch_list">"інший список"</string>
+    <string name="iptv_gt_key_pick_list">"вибрати список"</string>
+    <string name="iptv_gt_key_next_list">"наступний список"</string>
+    <string name="iptv_gt_key_games">"матчі"</string>
+    <string name="iptv_gt_key_channels">"канали"</string>
+    <string name="iptv_gt_key_game_info">"про матч або вибір каналу"</string>
+    <string name="iptv_gt_key_watch">"дивитися"</string>
+    <string name="iptv_gt_key_close_row">"закрити ряд"</string>
+    <string name="iptv_gt_now_watching">"●  Зараз дивитеся: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s зараз не відтворюється"</string>
+    <string name="iptv_gt_last_channel">"останній канал"</string>
+    <string name="iptv_gt_no_time_zone">"«%1$s» не повідомив часовий пояс, тож архів може починатися не вчасно. Виберіть його в «Часовий пояс архіву» в меню плейлиста в Налаштуваннях"</string>
+    <string name="iptv_gt_mono">"моно"</string>
+    <string name="iptv_gt_stereo">"стерео"</string>
+    <string name="iptv_gt_sound_channels">"%1$d кан."</string>
+</resources>

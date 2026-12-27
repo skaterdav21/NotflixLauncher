@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"תמונות ממוזערות בחיפוש"</string>
     <string name="playback_section_seek_thumbnails_desc">"תמונות תצוגה מקדימה מעל סרגל החיפוש בזמן חיפוש"</string>
     <string name="iptv_thumbs_title">"תמונות ממוזערות בחיפוש"</string>
-    <string name="iptv_thumbs_subtitle">"מציג תמונת תצוגה מקדימה מעל סרגל החיפוש בזמן חיפוש. התמונות נוצרות בטלוויזיה הזו מהווידאו עצמו"</string>
+    <string name="iptv_thumbs_subtitle">"מציג תמונת תצוגה מקדימה מעל סרגל החיפוש בזמן חיפוש. התמונות נוצרות במכשיר הזה מהווידאו עצמו"</string>
     <string name="iptv_thumbs_works_on">"עובד ב: סרטים ותוכניות בנגן הראשי (כולל קישורי HLS משודרים), ההקלטות שלך, שידורים חוזרים ותקצירים של ספורט, צפייה חוזרת והרצה לאחור של Live TV (מאגר ההשהיה).\nצפייה חוזרת: התמונות מגיעות מהחלק שנשמר בדילוג מהיר יותר בצפייה חוזרת, או ישירות מהספק בצפייה חוזרת משודרת (HLS).\nלא עובד ב: טורנטים, קישורי DASH או שידורים מוגנים."</string>
     <string name="iptv_thumbs_low_memory_note">"למכשיר הזה זיכרון מוגבל. התמונות הממוזערות עלולות לגרום לגמגום. אם כן, הן נעצרות מעצמן וסרגל החיפוש מציין זאת."</string>
     <string name="iptv_thumbs_include_4k">"לכלול 4K ו-HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"הפורמט של הסרטון הזה לא מאפשר תמונות ממוזערות במכשיר הזה"</string>
     <string name="iptv_thumbs_msg_open_failed">"לא ניתן לפתוח את הסרטון הזה לתמונות ממוזערות"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"אין תמונות ממוזערות לשידור החוזר הזה"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"אין תמונות ממוזערות: הטלוויזיה צריכה את מפענח הווידאו היחיד שלה לסרטון"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"אין תמונות ממוזערות: המכשיר צריך את מפענח הווידאו היחיד שלו לסרטון"</string>
+    <string name="iptv_thumbs_msg_4k_off">תמונות ממוזערות 4K כבויות בהגדרות</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">תמונות ממוזערות לחיפוש מושהות כדי לשמור על הפעלה חלקה (זיכרון נמוך)</string>
+    <string name="iptv_thumbs_msg_youtube">אין תמונות ממוזערות לסרטוני YouTube</string>
+    <string name="iptv_thumbs_seekr_key">מפתח API של Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">מציג תמונות מוכנות מ-seekr.tv כשיש, גם לטורנטים. נדרש מפתח חינמי משלך מ-seekr.tv. Seekr רואה אילו כותרים מופעלים</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr לא קיבל את המפתח הזה, או שלא ניתן להתחבר אליו</string>
 </resources>

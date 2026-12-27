@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV jashtë VPN-së"</string>
+    <string name="vpn_iptv_outside_detail">"Kanalet, udhëzuesi, catch-up dhe On Demand i ofruesit tënd IPTV lidhen drejtpërdrejt, për ofruesit që bllokojnë adresat VPN. Gjithçka tjetër kalon ende përmes VPN-së."</string>
+    <string name="vpn_iptv_outside_failed">"Cilësimi i Live TV nuk u ruajt dot. Provo sërish."</string>
+</resources>

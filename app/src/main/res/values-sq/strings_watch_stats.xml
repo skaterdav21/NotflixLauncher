@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Statistikat e shikimit</string>
     <string name="watch_stats_entry_detail">Totalet e shikuara dhe aktiviteti i shikimit sipas profilit</string>
     <string name="watch_stats_track">Ndiq aktivitetin e shikimit</string>
-    <string name="watch_stats_track_detail">Ruaj numrin e luajtjeve dhe kohën e shikimit në këtë televizor për të gjitha profilet. I fikur si parazgjedhje.</string>
+    <string name="watch_stats_track_detail">Ruaj numrin e luajtjeve dhe kohën e shikimit në këtë pajisje për të gjitha profilet. I fikur si parazgjedhje.</string>
     <string name="watch_stats_profile">Profili</string>
     <string name="watch_stats_check_access">Duke kontrolluar qasjen në profil…</string>
     <string name="watch_stats_pin_required">Kërkohet PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Duke ngarkuar statistikat…</string>
     <string name="watch_stats_read_failed">Nuk mund të ngarkoheshin statistikat.</string>
     <string name="watch_stats_watched_totals">Totalet e shikuara gjatë gjithë kohës</string>
-    <string name="watch_stats_watched_detail">Nga historia e shikuar e këtij profili në këtë televizor. Historia e Trakt ose Simkl mund të jetë e paplotë këtu.</string>
+    <string name="watch_stats_watched_detail">Nga historia e shikuar e këtij profili në këtë pajisje. Historia e Trakt ose Simkl mund të jetë e paplotë këtu.</string>
     <string name="watch_stats_movies">Filma të shikuar</string>
     <string name="watch_stats_episodes">Episode të shikuara</string>
     <string name="watch_stats_shows">Seriale të shikuar</string>
-    <string name="watch_stats_activity">Aktiviteti i shikimit në këtë televizor</string>
+    <string name="watch_stats_activity">Aktiviteti i shikimit në këtë pajisje</string>
     <string name="watch_stats_paused">Ndjekja është e fikur. Aktiviteti i ndjekur më parë është ende i disponueshëm.</string>
     <string name="watch_stats_no_activity">Nuk u regjistrua asnjë aktivitet shikimi për këtë periudhë.</string>
     <string name="watch_stats_live_time">Koha e Live TV</string>

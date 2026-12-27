@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Späť: vybrať skupinu</string>
     <string name="iptv_gx_reading_epg_lists">Čítam zoznamy kanálov sprievodcov…</string>
     <string name="iptv_gx_save">Uložiť</string>
-    <string name="iptv_gx_pin_wrong">\"Nesprávny PIN, skúste to znova\"</string>
+    <string name="iptv_gx_pin_wrong">"Nesprávny PIN, skúste to znova"</string>
     <string name="iptv_gx_pin_remove">Zadajte svoj PIN na odstránenie zámku</string>
     <string name="iptv_gx_pin_locked">„%1$s“ je zamknuté. Zadajte svoj PIN</string>
     <string name="iptv_gx_remove_lock">Odstrániť zámok</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Zobraziť všetky kanály?</string>
     <string name="iptv_gx_cancel">Zrušiť</string>
     <string name="iptv_gx_hide_all">Skryť všetko</string>
-    <string name="iptv_gx_show_all">\"Zobraziť všetky\"</string>
+    <string name="iptv_gx_show_all">"Zobraziť všetky"</string>
     <string name="iptv_gx_clear_recent">Vymazať nedávno sledované</string>
     <string name="iptv_gx_rename_group">Premenovať skupinu…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Nechajte prázdne, použije sa názov zoznamu skladieb</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Žiadne info o programe</string>
     <string name="iptv_gx_tag_live">NAŽIVO</string>
     <string name="iptv_gx_tag_new">NOVÉ</string>
-    <string name="iptv_gx_a11y_moving">\"Presúvanie\"</string>
+    <string name="iptv_gx_a11y_moving">"Presúvanie"</string>
     <string name="iptv_gx_a11y_can_move">Dá sa presunúť</string>
     <string name="iptv_gx_a11y_picked">Vybrané</string>
     <string name="iptv_gx_a11y_shown">Zobrazené</string>
@@ -77,7 +77,7 @@
     <string name="iptv_gx_a11y_locked">Zamknuté</string>
     <string name="iptv_gx_no_information">Žiadne informácie</string>
     <string name="iptv_gx_a11y_reminder_set">Pripomenutie nastavené</string>
-    <string name="iptv_gx_playlist">\"Playlist\"</string>
+    <string name="iptv_gx_playlist">"Playlist"</string>
     <string name="iptv_gx_watch_from_beginning">Pozerať od začiatku</string>
     <string name="iptv_gx_h_watch">Sledovať</string>
     <string name="iptv_gx_h_this_show">Tento program</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Pridať do obľúbených</string>
     <string name="iptv_gx_h_edit_channel">Upraviť kanál</string>
     <string name="iptv_gx_h_hide_arrange">Skryť a usporiadať</string>
-    <string name="iptv_gx_h_guide">\"Sprievodca\"</string>
+    <string name="iptv_gx_h_guide">"Sprievodca"</string>
     <string name="iptv_gx_assigned">Priradené: %1$s</string>
     <string name="iptv_gx_automatic_is">Automaticky: %1$s</string>
     <string name="iptv_gx_automatic_none">Automaticky: nenašiel sa žiadny sprievodca</string>
@@ -126,4 +126,23 @@
     <string name="iptv_gx_logo_phone_title">Logo pre %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Vložte webovú adresu loga (odkaz na obrázok končiaci na .png, .jpg, .svg…), potom klepnite na Poslať do TV.</string>
     <string name="iptv_gx_logo_not_address">Toto nie je webová adresa (malo by sa začínať http:// alebo https://). Skúste to znova z telefónu.</string>
+    <string name="iptv_gx_logo_src_library">"Knižnica %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d obľúbený v tejto skupine"</item>
+        <item quantity="few">"%d obľúbené v tejto skupine"</item>
+        <item quantity="many">"%d obľúbeného v tejto skupine"</item>
+        <item quantity="other">"%d obľúbených v tejto skupine"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopírovať %d kanál do…"</item>
+        <item quantity="few">"Kopírovať %d kanály do…"</item>
+        <item quantity="many">"Kopírovať %d kanála do…"</item>
+        <item quantity="other">"Kopírovať %d kanálov do…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d kanál skopírovaný do %2$s"</item>
+        <item quantity="few">"%1$d kanály skopírované do %2$s"</item>
+        <item quantity="many">"%1$d kanála skopírovaného do %2$s"</item>
+        <item quantity="other">"%1$d kanálov skopírovaných do %2$s"</item>
+    </plurals>
 </resources>

@@ -21,6 +21,8 @@ internal inline fun <T : Any> EpgDatabase.readStableLinks(fallback: T, read: () 
         val at = changes
         val got = try {
             read()
+        } catch (cancelled: java.util.concurrent.CancellationException) {
+            throw cancelled
         } catch (e: IllegalStateException) {
             null
         } catch (e: android.database.sqlite.SQLiteException) {
@@ -30,7 +32,77 @@ internal inline fun <T : Any> EpgDatabase.readStableLinks(fallback: T, read: () 
         if (attempt < LINK_READ_TRIES - 1) Thread.sleep(LINK_READ_RETRY_MS)
     }
     // Still changing: the last complete read (or nothing this time) rather than closing the app.
-    return runCatching { read() }.getOrDefault(fallback)
+    return try {
+        read()
+    } catch (cancelled: java.util.concurrent.CancellationException) {
+        throw cancelled
+    } catch (_: IllegalStateException) {
+        fallback
+    } catch (_: android.database.sqlite.SQLiteException) {
+        fallback
+    }
+}
+
+private val hasListingSql = """EXISTS (SELECT 1 FROM listings l WHERE l.gid = c.gid
+    AND l.start >= ? - c.sh AND l.stop > ? - c.sh)"""
+
+/** Classify only the selected group, without decoding programme objects. */
+internal fun EpgDatabase.listedKeys(atMs: Long, keys: List<String>, checkpoint: () -> Unit = {}): Set<String> {
+    val earliest = (atMs - MAX_SHOW_MS - 3 * HOUR_MS).toString()
+    return buildSet {
+        for (page in keys.asSequence().chunked(400)) {
+            checkpoint()
+            val marks = page.joinToString(",") { "?" }
+            val sql = "SELECT c.ch FROM chan c WHERE c.ch IN ($marks) AND $hasListingSql"
+            readableDatabase.rawQuery(sql, arrayOf(*page.toTypedArray(), earliest, atMs.toString())).use { cursor ->
+                while (cursor.moveToNext()) add(cursor.getString(0))
+            }
+        }
+    }
+}
+
+internal data class StoredCoverage(val hasListings: Boolean, val matchedWithListings: Int)
+
+/**
+ * Same indexed eligibility test as nowNext, including future-only and shifted channels.
+ * A fresh guide only needs proof of one listing. When the hole check is due, count
+ * aliases separately, in interruptible pages, without reading titles or building lists.
+ * A changed revision is inconclusive, never evidence of a missing guide.
+ */
+internal fun EpgDatabase.storedCoverage(
+    atMs: Long, countMatches: Boolean, checkpoint: () -> Unit = {}
+): StoredCoverage? {
+    val revision = changes
+    val args = arrayOf((atMs - MAX_SHOW_MS - 3 * HOUR_MS).toString(), atMs.toString())
+    val eligible = hasListingSql
+    var after = 0L
+    var any = false
+    var matched = 0
+    val auto = if (countMatches) "EXISTS (SELECT 1 FROM auto a WHERE a.ch = c.ch)" else "0"
+    // Keep LIMIT inside the subquery so even a completely expired guide yields
+    // the connection between pages. The first page is small on a warm guide.
+    val page = if (countMatches) LINK_PAGE else 128
+    val query = """SELECT c.rowid, $eligible, $auto FROM
+        (SELECT rowid AS rowid, ch, gid, sh FROM chan WHERE rowid > ? ORDER BY rowid LIMIT $page) c
+        ORDER BY c.rowid"""
+    while (true) {
+        checkpoint()
+        if (revision != changes) return null
+        var rows = 0
+        readableDatabase.rawQuery(query, arrayOf(*args, after.toString())).use { cursor ->
+            while (cursor.moveToNext()) {
+                rows++
+                after = cursor.getLong(0)
+                if (cursor.getInt(1) == 0) continue
+                any = true
+                if (!countMatches) break
+                if (cursor.getInt(2) != 0) matched++
+            }
+        }
+        if (rows < page || (any && !countMatches)) break
+    }
+    checkpoint()
+    return StoredCoverage(any, matched).takeIf { revision == changes }
 }
 internal inline fun EpgDatabase.forEachLinkRow(columns: String, consume: (Cursor) -> Unit) {
     val db = readableDatabase
@@ -79,7 +151,7 @@ internal fun EpgDatabase.allGroups(): List<Group> {
     val at = changes
     allGroupsCache?.let { (stamp, ref) -> if (stamp == at) ref.get()?.let { return it } }
     val built = readStableLinks(emptyList()) { readAllGroups() }
-    if (changes == at) allGroupsCache = at to java.lang.ref.SoftReference(built)
+    if (changes == at && !PlaybackMemory.compact.value) allGroupsCache = at to java.lang.ref.SoftReference(built)
     return built
 }
 /**
@@ -94,10 +166,40 @@ internal fun EpgDatabase.readAllGroups(): List<Group> {
     }
     return byShift.map { (sh, byGid) -> Group(sh, byGid) }
 }
+
+/** Read requested links directly into their identity groups in bounded, cancellable pages. */
+internal fun EpgDatabase.nowNextGroups(keys: Collection<String>, checkpoint: (() -> Unit)?): List<Group> {
+    val byShift = LinkedHashMap<Long, HashMap<Long, MutableList<String>>>()
+    val db = readableDatabase
+    val batch = ArrayList<String>(400)
+    fun readBatch() {
+        checkpoint?.invoke()
+        val marks = batch.joinToString(",") { "?" }
+        db.rawQuery("SELECT ch, gid, sh FROM chan WHERE ch IN ($marks)", batch.toTypedArray()).use { c ->
+            while (c.moveToNext()) {
+                byShift.getOrPut(c.getLong(2)) { HashMap() }
+                    .getOrPut(c.getLong(1)) { ArrayList(1) }.add(c.getString(0))
+            }
+        }
+        batch.clear()
+    }
+    for (key in keys) {
+        batch.add(key)
+        if (batch.size == 400) readBatch()
+    }
+    if (batch.isNotEmpty()) readBatch()
+    return byShift.map { (shift, byGid) -> Group(shift, byGid) }
+}
 /** Read just the mapped playlist keys so startup does not build the guide search groups. */
 fun EpgDatabase.mappedChannels(): Set<String> = readStableLinks(emptySet()) {
     buildSet { forEachLinkRow("ch") { add(it.getString(1)) } }
 }
+
+/** Check saved priority channels without scanning the guide's entire channel map. */
+internal fun EpgDatabase.mappedChannels(channels: List<String>): Set<String> =
+    links(channels).mapTo(HashSet()) { it.ch }
+
+internal fun EpgDatabase.releaseReadCache() { allGroupsCache = null }
 /**
  * Listings in [fromMs, toMs), by channel, in time order.
  *  - [light]: just the parts the guide grid needs (title, times, episode, image), without
@@ -137,7 +239,9 @@ fun EpgDatabase.nowNext(
         val known = if (revision == reuseRevision) reusableChannels.toHashSet() else emptySet()
         val out = HashMap<String, List<EpgProgram>>()
         val identities = ProgrammeIdentityPool()
-        val wanted = if (channels == null) allGroups() else groups(links(channels))
+        val wanted = if (channels == null) allGroups() else readStableLinks(emptyList()) {
+            nowNextGroups(if (channels is Set<String>) channels else channels.toSet(), checkpoint)
+        }
         wanted.forEach { group ->
             val unread = ArrayList<Long>()
             group.byGid.forEach { (gid, aliases) ->
@@ -148,8 +252,9 @@ fun EpgDatabase.nowNext(
             val from = atMs - group.shiftMs
             // Bounded compound queries avoid one JNI/CursorWindow round-trip per identity.
             // Nested ordered LIMIT works on API24 SQLite; no window functions are needed.
-            for (part in unread.chunked(60)) {
+            for (firstIndex in unread.indices step 60) {
                 checkpoint?.invoke()
+                val part = unread.subList(firstIndex, minOf(firstIndex + 60, unread.size))
                 val query = part.joinToString(" UNION ALL ") {
                     "SELECT * FROM (SELECT $LIGHT_COLUMNS FROM listings WHERE gid = ? AND start >= ? AND stop > ? ORDER BY start LIMIT 2)"
                 }
@@ -170,6 +275,54 @@ fun EpgDatabase.nowNext(
                         listOfNotNull(first[0], next)
                     } else first
                     if (rows.isNotEmpty()) group.byGid.getValue(gid).forEach { out[it] = rows }
+                }
+            }
+        }
+        if (changes == revision || attempt == 2) return out
+    }
+    error("Unreachable")
+}
+
+/** The earliest-starting listing still on at [atMs]. Shared aliases get the same model. */
+internal fun EpgDatabase.currentProgramsAt(
+    atMs: Long,
+    channels: List<String>,
+    checkpoint: (() -> Unit)? = null,
+): Map<String, EpgProgram> {
+    if (channels.isEmpty()) return emptyMap()
+    val at = atMs.toString()
+    val earliest = (atMs - MAX_SHOW_MS - 3 * HOUR_MS).toString()
+    repeat(3) { attempt ->
+        val revision = changes
+        val out = HashMap<String, EpgProgram>()
+        val identities = ProgrammeIdentityPool()
+        val byShift = HashMap<Long, MutableMap<Long, EpgProgram>>()
+        for (part in channels.chunked(300)) {
+            checkpoint?.invoke()
+            val placeholders = part.joinToString(",") { "?" }
+            val query = """
+                SELECT $LIGHT_COLUMNS, ch, shift_ms, listing_id FROM (
+                    SELECT p.*, c.ch, c.sh AS shift_ms, p.rowid AS listing_id
+                    FROM chan c JOIN listings p ON p.rowid = (
+                        SELECT l.rowid FROM listings l
+                        WHERE l.gid = c.gid AND l.start >= ? - c.sh
+                        AND l.start <= ? - c.sh AND l.stop > ? - c.sh
+                        ORDER BY l.start LIMIT 1
+                    )
+                    WHERE c.ch IN ($placeholders)
+                )
+            """.trimIndent()
+            val args = arrayOf(earliest, at, at, *part.toTypedArray())
+            readableDatabase.rawQuery(query, args).use { cursor ->
+                val channelColumn = cursor.getColumnIndexOrThrow("ch")
+                val shiftColumn = cursor.getColumnIndexOrThrow("shift_ms")
+                val listingColumn = cursor.getColumnIndexOrThrow("listing_id")
+                while (cursor.moveToNext()) {
+                    val shift = cursor.getLong(shiftColumn)
+                    val listings = byShift.getOrPut(shift) { HashMap() }
+                    out[cursor.getString(channelColumn)] = listings.getOrPut(cursor.getLong(listingColumn)) {
+                        lightProgram(cursor, shift, identities)
+                    }
                 }
             }
         }
@@ -221,7 +374,7 @@ fun EpgDatabase.titleMatches(
 /**
  * Every airing of a show whose title contains [query] between [fromMs] and [toMs], on
  * [channels], soonest first (at most [limit]): (channel key, show). A guide channel several
- * playlist channels share is listed once, under the first of them in [channels].
+ * playlist channels share is listed once, under the first eligible one in [channels].
  */
 fun EpgDatabase.titleAirings(
     fromMs: Long,
@@ -229,7 +382,8 @@ fun EpgDatabase.titleAirings(
     query: String,
     channels: List<String>,
     limit: Int,
-    checkpoint: (() -> Unit)? = null
+    checkpoint: (() -> Unit)? = null,
+    eligible: (String, EpgProgram) -> Boolean = { _, _ -> true },
 ): List<Pair<String, EpgProgram>> {
     val order = HashMap<String, Int>(channels.size * 2)
     channels.forEachIndexed { i, k -> order.putIfAbsent(k, i) }
@@ -249,8 +403,11 @@ fun EpgDatabase.titleAirings(
                 while (c.moveToNext()) {
                     if (read++ % 256 == 0) checkpoint?.invoke()
                     if (!c.getString(3).contains(query, ignoreCase = true)) continue
-                    val key = group.byGid[c.getLong(0)]?.minByOrNull { order[it] ?: Int.MAX_VALUE } ?: continue
-                    out += key to lightProgram(c, group.shiftMs, identities)
+                    // The first channel sharing this listing may have no replay, even if a sibling does.
+                    val program = lightProgram(c, group.shiftMs, identities)
+                    val key = group.byGid[c.getLong(0)]?.asSequence()?.filter { eligible(it, program) }
+                        ?.minByOrNull { order[it] ?: Int.MAX_VALUE } ?: continue
+                    out += key to program
                 }
             }
         }

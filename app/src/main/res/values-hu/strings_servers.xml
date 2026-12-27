@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">A médiakiszolgálódról származó címek nem adhatók hozzá ehhez a könyvtárhoz. A mentésükhöz kapcsold be a szervernél a Kiegészítők metaadatainak használata beállítást.</string>
     <string name="library_source_servers">Szerverek</string>
     <string name="library_servers_empty_title">Nincsenek kiválasztott könyvtárak</string>
-    <string name="library_servers_empty_message">Válaszd ki a megjelenítendő könyvtárakat a Beállítások → Tartalom és felfedezés → Médiakiszolgálók menüpontban.</string>
+    <string name="library_servers_empty_message">Válaszd ki a megjelenítendő könyvtárakat a Beállítások → Tartalom &amp; Kiegészítők → Médiakiszolgálók menüpontban.</string>
     <string name="library_server_load_failed">Nem sikerült betölteni: %1$s</string>
     <string name="plex_add_description">Jelentkezz be kóddal a plex.tv/link oldalon.</string>
-    <string name="plex_sign_in_subtitle">Kapcsold össze ezt a tévét a Plex-fiókoddal. A Plex-jelszavadat soha nem kell itt megadnod.</string>
+    <string name="plex_sign_in_subtitle">Kapcsold össze ezt az eszközt a Plex-fiókoddal. A Plex-jelszavadat soha nem kell itt megadnod.</string>
     <string name="servers_code_starting">Kód lekérése...</string>
     <string name="plex_code_instructions">A telefonodon vagy a számítógépeden nyisd meg a(z) %1$s oldalt, jelentkezz be a Plexbe, és add meg ezt a kódot.</string>
     <string name="plex_code_waiting">Várakozás a kód megadására...</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Nem elérhető</string>
     <string name="plex_reach_relay_detail">A Plex Relay korlátozza a videó minőségét</string>
-    <string name="plex_reach_offline_detail">Erről a tévéről nem érhető el</string>
+    <string name="plex_reach_offline_detail">Erről az eszközről nem érhető el</string>
     <string name="plex_users_title">Válassz Plex Home-felhasználót</string>
     <string name="plex_users_subtitle">Ki nézi a(z) %1$s szervert?</string>
     <string name="plex_user_admin">Rendszergazda</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Add meg azt a címet, amelyen a Silót böngészőben megnyitod.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Silo keresése...</string>
-    <string name="silo_code_subtitle">Hagyd jóvá ezt a tévét a(z) %1$s oldalon a telefonodról vagy a számítógépedről.</string>
+    <string name="silo_code_subtitle">Hagyd jóvá ezt az eszközt a(z) %1$s oldalon a telefonodról vagy a számítógépedről.</string>
     <string name="silo_code_instructions">Olvasd be a kódot, vagy egy bejelentkezett eszközön nyisd meg ezt a címet, és add meg a kódot.</string>
     <string name="silo_code_waiting">Várakozás a jóváhagyásra...</string>
     <string name="silo_code_denied">Ezt a bejelentkezést elutasították.</string>

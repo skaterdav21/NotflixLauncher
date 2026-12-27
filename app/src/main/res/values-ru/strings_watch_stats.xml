@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Статистика просмотра</string>
     <string name="watch_stats_entry_detail">Итоги просмотров и активность по профилям</string>
     <string name="watch_stats_track">Учитывать просмотр</string>
-    <string name="watch_stats_track_detail">Сохранять счётчики воспроизведений и время просмотра на этом телевизоре для всех профилей. По умолчанию выключено.</string>
+    <string name="watch_stats_track_detail">Сохранять счётчики воспроизведений и время просмотра на этом устройстве для всех профилей. По умолчанию выключено.</string>
     <string name="watch_stats_profile">Профиль</string>
     <string name="watch_stats_check_access">Проверка доступа к профилю…</string>
     <string name="watch_stats_pin_required">Требуется PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Загрузка статистики…</string>
     <string name="watch_stats_read_failed">Не удалось загрузить статистику.</string>
     <string name="watch_stats_watched_totals">Итоги просмотров за всё время</string>
-    <string name="watch_stats_watched_detail">Из истории просмотров этого профиля на этом телевизоре. История Trakt или Simkl здесь может быть неполной.</string>
+    <string name="watch_stats_watched_detail">Из истории просмотров этого профиля на этом устройстве. История Trakt или Simkl здесь может быть неполной.</string>
     <string name="watch_stats_movies">Просмотрено фильмов</string>
     <string name="watch_stats_episodes">Просмотрено серий</string>
     <string name="watch_stats_shows">Просмотрено сериалов</string>
-    <string name="watch_stats_activity">Активность просмотра на этом телевизоре</string>
+    <string name="watch_stats_activity">Активность просмотра на этом устройстве</string>
     <string name="watch_stats_paused">Отслеживание выключено. Ранее отслеженная активность по-прежнему доступна.</string>
     <string name="watch_stats_no_activity">За этот период активность просмотра не записана.</string>
     <string name="watch_stats_live_time">Время ТВ в эфире</string>

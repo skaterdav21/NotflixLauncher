@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d dk önce</string>
     <string name="iptv_recui_no_extra">Sonrasında ek süre yok</string>
     <string name="iptv_recui_min_after">+%1$d dk sonra</string>
-    <string name="iptv_recui_tab_recorded">Kaydedilenler</string>
-    <string name="iptv_recui_tab_scheduled">Planlandı</string>
     <string name="iptv_recui_tab_series">"Diziler"</string>
     <string name="iptv_recui_empty_recorded">Henüz kaydedilen bir şey yok. Kaydettiklerin burada görünür.</string>
     <string name="iptv_recui_empty_scheduled">Zamanlanmış bir şey yok. Rehberde bir programda OK\'e basılı tut ve Kaydet\'i seç.</string>
     <string name="iptv_recui_empty_series">Kayda ayarlanmış dizi yok. Rehberde bir programda OK\'e basılı tut ve Dizi Kaydet\'i seç.</string>
-    <string name="iptv_recui_new_episodes">Yeni bölümler</string>
-    <string name="iptv_recui_all_episodes">Tüm Bölümler</string>
-    <string name="iptv_recui_keep_last">Son %1$d tanesini sakla</string>
-    <string name="iptv_recui_keep_all">Hepsini sakla</string>
     <string name="iptv_recui_stopping">Durduruluyor</string>
-    <string name="iptv_recui_of_count">\" (%1$d / %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d / %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s / %2$s</string>
     <string name="iptv_recui_stops_when_done">Bu kayıt bitince durur</string>
     <string name="iptv_recui_stopping_dots">Durduruluyor…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">Bilgi</string>
     <string name="iptv_recui_delete">Sil</string>
     <string name="iptv_recui_fix_match_scope">Şimdi ve sonra bu programın her kaydı için kullanılır</string>
-    <string name="iptv_recui_move_busy_network">\" Ağ klasörüne veya ağ klasöründen taşırken, şu anda taşınan kayıt bitince durur.\"</string>
+    <string name="iptv_recui_move_busy_network">" Ağ klasörüne veya ağ klasöründen taşırken, şu anda taşınan kayıt bitince durur."</string>
     <string name="iptv_recui_stop_moving">Taşımayı Durdur</string>
     <string name="iptv_recui_keep_going">Devam Et</string>
     <string name="iptv_recui_move_one">\"%1$s\" Taşı</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"\"%1$s\" silinsin mi?"</string>
     <string name="iptv_recui_delete_recording_detail">Hâlâ kaydediyor. Bu, kaydı durdurur ve kaydedileni siler.</string>
     <string name="iptv_recui_cant_undo">Bu geri alınamaz.</string>
-    <string name="iptv_recui_starting">Başlıyor…</string>
-    <string name="iptv_recui_recorded_length">%1$s kaydedildi</string>
-    <string name="iptv_recui_watch">İzle</string>
-    <string name="iptv_recui_stop">Durdur</string>
-    <string name="iptv_recui_gear_a11y">Kayıt ayarları</string>
     <string name="iptv_recui_today_date">Bugün · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Yarın · %1$s</string>
     <string name="iptv_recui_couldnt_record">Kaydedilemedi</string>
@@ -100,8 +89,6 @@
     <string name="iptv_recui_today">Bugün</string>
     <string name="iptv_recui_tomorrow">Yarın</string>
     <string name="iptv_recui_duration_h">%1$d sa %2$d dk</string>
-    <string name="iptv_recui_all_watched">Hepsi izlendi</string>
-    <string name="iptv_recui_watched_of">%2$d taneden %1$d tanesi izlendi</string>
     <string name="iptv_recui_watched_count">%1$d izlendi</string>
     <string name="iptv_recui_new_count">%1$d yeni</string>
     <string name="iptv_recui_resume_ep">%1$s devam et</string>
@@ -109,4 +96,15 @@
     <string name="iptv_recui_mark_all_watched">Tümünü İzlendi Olarak İşaretle</string>
     <string name="iptv_recui_move_all">Tümünü Şuraya Taşı…</string>
     <string name="iptv_recui_delete_all_episodes">Tüm Bölümleri Sil</string>
+    <string name="iptv_recui_keep_last_value">"Son %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Taşınmış kayıtlar taşındığı yerde kalır; kalanlar olduğu yerde durur."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" henüz bir şey kaydetmedi: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" henüz bir şey kaydetmedi. Birkaç saniye bekle."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"Yayınlandı"</string>
+    <string name="iptv_recui_yesterday">"Dün"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d bölüm"</item>
+        <item quantity="other">"%d bölüm"</item>
+    </plurals>
 </resources>

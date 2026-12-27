@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Nadol pre viac"</string>
+    <string name="iptv_gt_read_up">"▲  Nahor pre návrat"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Čítajte šípkami nahor / nadol"</string>
+    <string name="iptv_gt_kind_show">"Relácia"</string>
+    <string name="iptv_gt_recording">"Nahráva sa"</string>
+    <string name="iptv_gt_hours_part">"%1$s h"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d zoznam"</item>
+        <item quantity="few">"%1$d zoznamy"</item>
+        <item quantity="many">"%1$d zoznamu"</item>
+        <item quantity="other">"%1$d zoznamov"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"Vybraté: %1$d z %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Pripojte telefón k rovnakej Wi-Fi ako tento televízor.\n2. Naskenujte kód fotoaparátom telefónu.\n3. Vložte webovú adresu loga a ťuknite na Odoslať do TV."</string>
+    <string name="iptv_gt_updating">"Aktualizuje sa Live TV…"</string>
+    <string name="iptv_gt_from_time">"Od %1$s"</string>
+    <string name="iptv_gt_live_time">"Naživo %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s za živým vysielaním"</string>
+    <string name="iptv_gt_key_back">"SPÄŤ"</string>
+    <string name="iptv_gt_key_switch_list">"prepnúť zoznam"</string>
+    <string name="iptv_gt_key_pick_list">"vybrať zoznam"</string>
+    <string name="iptv_gt_key_next_list">"ďalší zoznam"</string>
+    <string name="iptv_gt_key_games">"zápasy"</string>
+    <string name="iptv_gt_key_channels">"kanály"</string>
+    <string name="iptv_gt_key_game_info">"info o zápase alebo výber kanála"</string>
+    <string name="iptv_gt_key_watch">"pozerať"</string>
+    <string name="iptv_gt_key_close_row">"zavrieť riadok"</string>
+    <string name="iptv_gt_now_watching">"●  Práve pozeráte: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s sa teraz nedá prehrať"</string>
+    <string name="iptv_gt_last_channel">"posledný kanál"</string>
+    <string name="iptv_gt_no_time_zone">"%1$s neuviedol časové pásmo, takže záznamy môžu začínať v nesprávnom čase. Vyberte ho v Nastaveniach, v ponuke playlistu pod Časové pásmo archívu"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kan."</string>
+</resources>

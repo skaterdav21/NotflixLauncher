@@ -23,4 +23,7 @@
     <string name="iptv_recordings_watched">視聴済み</string>
     <string name="iptv_recordings_new">新着</string>
     <string name="iptv_recordings_breadcrumb">録画  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="other">"他に%d件を録画中"</item>
+    </plurals>
 </resources>

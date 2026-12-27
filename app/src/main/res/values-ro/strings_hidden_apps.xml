@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Niciunul"</string>
+    <string name="hidden_apps_title">"Aplicații ascunse"</string>
+    <string name="hidden_apps_desc">"Aplicațiile pe care le-ai ascuns din rândul din Acasă, din pagina Aplicații sau din setările rapide. Selectează una ca s-o afișezi din nou."</string>
+    <string name="hidden_apps_dialog_sub">"Unde este ascunsă fiecare aplicație"</string>
+    <string name="hidden_apps_place_home">"Rândul din Acasă"</string>
+    <string name="hidden_apps_place_page">"Pagina Aplicații"</string>
+    <string name="hidden_apps_place_gear">"Setări rapide"</string>
+    <string name="hidden_apps_show_everywhere">"Afișează peste tot"</string>
+    <string name="hidden_apps_show_home">"Afișează în rândul din Acasă"</string>
+    <string name="hidden_apps_show_page">"Afișează în pagina Aplicații"</string>
+    <string name="hidden_apps_show_gear">"Afișează în setările rapide"</string>
+    <string name="app_action_hide_from_gear">"Ascunde din setările rapide"</string>
+</resources>

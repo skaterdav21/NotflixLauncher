@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s στις %2$s</string>
+    <string name="mui8_min_left">Απομένουν %1$d λεπτά</string>
+    <string name="mui8_remind_at_start">Θα σας το θυμίσω %1$s, όταν ξεκινήσει.</string>
+    <string name="mui8_remind_when">Θα σας το θυμίσω %1$s, %2$d λεπτά πριν ξεκινήσει.</string>
+    <string name="mui8_today_at">σήμερα στις %1$s</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"スマホから追加"</string>
+    <string name="vpn_phone_add_detail">"QRコードをスキャンし、スマホでWireGuardの.conf、OpenVPNの.ovpn、または証明書入りのZIPを選びます"</string>
+    <string name="vpn_phone_dialog_title">"スマホからVPNプロファイルを追加"</string>
+    <string name="vpn_phone_steps">"1. スマホをこのテレビと同じWi‑Fiに接続します。\n2. スマホのカメラでコードをスキャンします。\n3. ファイルを選び、「テレビに送信」をタップします。"</string>
+    <string name="vpn_phone_no_network">"スマホからVPNプロファイルを追加するには、このテレビを自宅のWi‑Fiかネットワークに接続してください。"</string>
+    <string name="vpn_phone_waiting">"スマホを待っています…"</string>
+    <string name="vpn_phone_received_tv">"プロファイルを受信しました。保存中…"</string>
+    <string name="vpn_phone_title">"VPNプロファイルを追加"</string>
+    <string name="vpn_phone_heading">"VPNプロファイルをテレビに送る"</string>
+    <string name="vpn_phone_instructions">"VPNプロバイダーのWireGuardの.conf、OpenVPNの.ovpn、または証明書入りのZIPを選んでください。テレビが確認し、暗号化して保存します。"</string>
+    <string name="vpn_phone_choose">"ファイルを選ぶ"</string>
+    <string name="vpn_phone_received">"送信しました。テレビを確認してください。"</string>
+    <string name="vpn_phone_too_large">"ファイルが大きすぎます。VPNプロファイルは1 MB未満です。"</string>
+    <string name="vpn_phone_nothing">"先にファイルを選んでください。"</string>
+    <string name="vpn_phone_private_note">"このファイルにはVPNの鍵が含まれています。テレビに直接送られ、他の場所には保存されません。"</string>
+    <string name="vpn_phone_send">"TVに送信"</string>
+</resources>

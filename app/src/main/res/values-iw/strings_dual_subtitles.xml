@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"כבוי"</string>
+    <string name="dual_sub_size">"גודל"</string>
+    <string name="dual_sub_color">"צבע"</string>
+    <string name="dual_sub_color_white">"לבן"</string>
+    <string name="dual_sub_title">"כתוביות שניות"</string>
+    <string name="dual_sub_slot_1">"כתוביות 1"</string>
+    <string name="dual_sub_slot_2">"כתוביות 2"</string>
+    <string name="dual_sub_same_as_main">"כמו הראשיות"</string>
+    <string name="dual_sub_color_soft_yellow">"צהוב רך"</string>
+    <string name="dual_sub_color_grey">"אפור"</string>
+    <string name="dual_sub_above_main">"מעל הראשיות"</string>
+    <string name="dual_sub_top">"ראש המסך"</string>
+    <string name="dual_sub_auto">"הצגה אוטומטית"</string>
+    <string name="dual_sub_auto_desc">"הפעלת כתוביות שניות בשפה הזו כשהן קיימות בסרטון"</string>
+    <string name="dual_sub_settings_desc">"מוצגות יחד עם הכתוביות הראשיות בסגנון משלהן. בוחרים אותן בתפריט הכתוביות של הנגן, בכרטיסייה \"כתוביות 2\". ב-ExoPlayer בלבד."</string>
+    <string name="dual_sub_color_yellow">"צהוב"</string>
+    <string name="dual_sub_color_cyan">"ציאן"</string>
+    <string name="dual_sub_color_green">"ירוק"</string>
+    <string name="dual_sub_position">"מיקום"</string>
+</resources>

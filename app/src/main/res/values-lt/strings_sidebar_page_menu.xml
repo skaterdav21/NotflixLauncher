@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Perkelkite aukštyn ir žemyn, tada paspauskite OK, kad padėtumėte"</string>
+    <string name="sidebar_page_hide">"Slėpti iš meniu"</string>
+    <string name="sidebar_page_hide_default">"Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_discover">"„Atrasti“ perkeliama į Paiešką. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_calendar">"Grįžta savaime, kai laukia naujos jūsų serialų serijos. Visiškai išjungti: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_live_tv">"Taip pat išjungia Live TV eilutę Pagrindiniame ir kanalus Paieškoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_sports">"Taip pat išjungia rungtynių priminimus ir rezultatus. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmai ir serialai vis tiek rodomi Paieškoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_recordings">"Įrašai lieka Live TV. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hide_downloads">"Atsisiuntimai lieka On Demand ir Bibliotekoje. Grąžinti galima: Nustatymai › Šoninė juosta"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s nebėra meniu. Grąžinti galima: Nustatymai › Šoninė juosta."</string>
+</resources>

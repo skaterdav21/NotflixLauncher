@@ -29,6 +29,7 @@ import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.LauncherIdleCompile
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -60,7 +61,7 @@ internal fun SetupFinish(onBack: () -> Unit, onDone: () -> Unit) {
     LaunchedEffect(Unit) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
     TwoPaneLayout(
         left = {
-            Text(stringResource(R.string.setup_finish_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
+            Text(stringResource(R.string.setup_finish_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(20.dp))
             Text(stringResource(R.string.setup_finish_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
         },

@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_audio">Lyd</string>
     <string name="iptv_pl_si_captions">Teksting</string>
     <string name="iptv_pl_si_buffered">Bufret</string>
+    <string name="iptv_pl_no_channel">"Ingen kanal %1$s"</string>
+    <string name="iptv_pl_no_sources">"Fant ingen kilder"</string>
+    <string name="iptv_pl_switching_source">"Bytter kilde…"</string>
+    <string name="iptv_pl_source_failed">"Kunne ikke spille den kilden"</string>
+    <string name="iptv_pl_si_shape_ignored">"(strømmens format ignorert: den oppgir %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(strømmens format)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_source">"Kilde"</string>
 </resources>

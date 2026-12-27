@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Temat e tua</string>
+    <string name="my_themes_about">Tema të krijuara nga ti ose nga dikush tjetër, të ruajtura me këtë profil</string>
+    <string name="my_themes_add">Shto ose krijo një temë</string>
+    <string name="my_themes_yours">Tema jote</string>
+    <string name="my_themes_by">Nga %1$s</string>
+    <string name="my_themes_scan">Skano me telefon ose hap këtë adresë në një kompjuter në të njëjtin rrjet</string>
+    <string name="my_themes_added">%1$s u shtua dhe është në përdorim</string>
+    <string name="my_themes_full">Një profil nuk mund të ketë më shumë tema. Hiq një më parë.</string>
+    <string name="my_themes_remove_about">Nëse është në përdorim, vendin e saj e zë Classic.</string>
+    <string name="my_themes_web_file">Shto një skedar teme</string>
+    <string name="my_themes_web_choose">Zgjidh një skedar</string>
+    <string name="my_themes_web_wrong">Ky nuk është skedar teme.</string>
+    <string name="my_themes_web_make">Krijo tënden</string>
+    <string name="my_themes_web_make_about">Televizori ndryshon kur shtyp Shto. Shtype përsëri me të njëjtin emër për ta ndryshuar më tej.</string>
+    <string name="my_themes_web_start">Nis nga</string>
+    <string name="my_themes_web_name">Emri i temës</string>
+    <string name="my_themes_web_maker">Krijuar nga</string>
+    <string name="my_themes_web_colors">Ngjyrat</string>
+    <string name="my_themes_web_page">Faqja</string>
+    <string name="my_themes_web_panel">Menytë dhe dritaret</string>
+    <string name="my_themes_web_card">Kartat</string>
+    <string name="my_themes_web_accent">Ngjyra e theksit</string>
+    <string name="my_themes_web_ring">Korniza e zgjedhjes</string>
+    <string name="my_themes_web_menu">Rreshti i zgjedhur i menysë</string>
+    <string name="my_themes_web_quiet">Teksti dytësor</string>
+    <string name="my_themes_web_corners">Këndet</string>
+    <string name="my_themes_web_buttons">Butonat</string>
+    <string name="my_themes_web_rows">Rreshtat</string>
+    <string name="my_themes_web_windows">Dritaret</string>
+    <string name="my_themes_web_glow">Shkëlqim rreth zgjedhjes</string>
+    <string name="my_themes_web_add">Shto në Nuvio</string>
+    <string name="my_themes_web_save">Ruaj për ta ndarë</string>
+</resources>

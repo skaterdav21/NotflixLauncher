@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Googleにログインしましたが、ドライブへのアクセスが許可されていません。もう一度接続し、権限の画面でGoogle ドライブにチェックを入れてください。"</string>
+</resources>

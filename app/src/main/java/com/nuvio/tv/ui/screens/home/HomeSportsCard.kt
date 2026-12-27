@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -272,11 +275,14 @@ internal fun HomeSportsCardBody(
         delay(400)
         glow.animateTo(0f, tween(800))
     }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = overlayShape()
+    val corner = NuvioTheme.skin.parts.overlayCorner
+    val edge = NuvioTheme.skin.overlayEdge
+    val ink = NuvioTheme.skin.overlayInk
     Box(contentAlignment = Alignment.Center) {
         Row(
             modifier = Modifier
-                .height(36.dp)
+                .height(NUVIO_OVERLAY_HEIGHT)
                 .drawBehind {
                     val g = glow.value
                     if (g <= 0f) return@drawBehind
@@ -287,14 +293,14 @@ internal fun HomeSportsCardBody(
                             color = GoalYellow.copy(alpha = a * g),
                             topLeft = Offset(-o, -o),
                             size = Size(size.width + 2 * o, size.height + 2 * o),
-                            cornerRadius = CornerRadius(10.dp.toPx() + o),
+                            cornerRadius = CornerRadius(corner.toPx() + o),
                             style = Stroke(width = 3.dp.toPx())
                         )
                     }
                 }
                 .clip(shape)
-                .background(Color.Black.copy(alpha = 0.35f))
-                .border(BorderStroke(1.dp, lerp(Color.White.copy(alpha = 0.12f), GoalYellow.copy(alpha = 0.75f), glow.value)), shape)
+                .background(NuvioTheme.skin.overlayButton)
+                .border(BorderStroke(1.dp, lerp(edge, GoalYellow.copy(alpha = 0.75f), glow.value)), shape)
                 .padding(3.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -316,7 +322,7 @@ internal fun HomeSportsCardBody(
                         lose = ended && home.winner && !away.winner,
                         rollFrom = fresh?.takeIf { it.away }?.from, pop = pop.value, roll = roll.value, glow = glow.value
                     )
-                    Text(if (upcoming) "@" else "–", color = Color.White.copy(alpha = 0.5f), fontSize = 13.sp)
+                    Text(if (upcoming) "@" else "–", color = ink.copy(alpha = 0.5f), fontSize = 13.sp)
                     TeamScore(
                         abbr = home.team.abbr, score = home.score.takeUnless { upcoming }, scoreFirst = true,
                         lose = ended && away.winner && !home.winner,
@@ -332,7 +338,7 @@ internal fun HomeSportsCardBody(
                         } else {
                             ev.status?.takeIf { it.isNotBlank() } ?: stringResource(R.string.launcher_home_sports_final)
                         },
-                        color = if (live) Color(0xFFFF5A5A) else Color.White.copy(alpha = 0.7f),
+                        color = if (live) Color(0xFFFF5A5A) else ink.copy(alpha = 0.7f),
                         fontSize = 11.sp,
                         style = androidx.tv.material3.LocalTextStyle.current.copy(shadow = topBarTextStyle().shadow), // reads on bright art, like the clock
                         maxLines = 1,
@@ -376,14 +382,15 @@ private fun startText(context: Context, ev: SportsEvent): String =
 /** A team's name (small, grey) and score (larger, white), the score after the name for the away side. */
 @Composable
 private fun TeamScore(abbr: String, score: String?, scoreFirst: Boolean, lose: Boolean, rollFrom: String?, pop: Float, roll: Float, glow: Float) {
+    val ink = NuvioTheme.skin.overlayInk
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         val name = @Composable {
             // Nudged down so its capitals sit centred on the larger figures beside it.
-            Text(abbr, color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.04.em, maxLines = 1, modifier = Modifier.offset(y = 1.dp))
+            Text(abbr, color = ink.copy(alpha = 0.6f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.04.em, maxLines = 1, modifier = Modifier.offset(y = 1.dp))
         }
         if (!scoreFirst) name()
         if (score != null) {
-            val color = lerp(if (lose) Color.White.copy(alpha = 0.72f) else Color.White, GoalYellow, if (rollFrom != null) 0.7f * glow else 0f)
+            val color = lerp(if (lose) ink.copy(alpha = 0.72f) else ink, GoalYellow, if (rollFrom != null) 0.7f * glow else 0f)
             val weight = if (lose) FontWeight.SemiBold else FontWeight.Bold
             val p = if (rollFrom != null) pop else 0f
             Box(Modifier.graphicsLayer { scaleX = 1f + 0.32f * p; scaleY = 1f + 0.32f * p }.clipToBounds()) {

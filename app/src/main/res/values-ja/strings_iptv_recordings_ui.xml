@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">%1$d分前から</string>
     <string name="iptv_recui_no_extra">終了後の延長なし</string>
     <string name="iptv_recui_min_after">%1$d分後まで</string>
-    <string name="iptv_recui_tab_recorded">録画済み</string>
-    <string name="iptv_recui_tab_scheduled">予約済み</string>
     <string name="iptv_recui_tab_series">"シリーズ"</string>
     <string name="iptv_recui_empty_recorded">まだ録画がありません。録画したものがここに表示されます。</string>
     <string name="iptv_recui_empty_scheduled">予約はありません。番組表でOKを長押しし、「録画」を選んでください。</string>
     <string name="iptv_recui_empty_series">シリーズ録画の予約はありません。番組表でOKを長押しし、「シリーズ録画」を選んでください。</string>
-    <string name="iptv_recui_new_episodes">新しいエピソード</string>
-    <string name="iptv_recui_all_episodes">すべてのエピソード</string>
-    <string name="iptv_recui_keep_last">最新%1$d件を保持</string>
-    <string name="iptv_recui_keep_all">すべて保持</string>
     <string name="iptv_recui_stopping">停止中</string>
-    <string name="iptv_recui_of_count">\"（%1$d/%2$d）\"</string>
+    <string name="iptv_recui_of_count">"（%1$d/%2$d）"</string>
     <string name="iptv_recui_size_of">%1$s／%2$s</string>
     <string name="iptv_recui_stops_when_done">この録画が終わったら停止します</string>
     <string name="iptv_recui_stopping_dots">停止しています…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">情報</string>
     <string name="iptv_recui_delete">削除</string>
     <string name="iptv_recui_fix_match_scope">この番組のすべての録画（現在も今後も）に使用</string>
-    <string name="iptv_recui_move_busy_network">\" ネットワークフォルダーへ／からの移動は、現在移動中の録画が終わった時点で停止します。\"</string>
+    <string name="iptv_recui_move_busy_network">" ネットワークフォルダーへ／からの移動は、現在移動中の録画が終わった時点で停止します。"</string>
     <string name="iptv_recui_stop_moving">移動を停止</string>
     <string name="iptv_recui_keep_going">続ける</string>
     <string name="iptv_recui_move_one">「%1$s」を移動</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"「%1$s」を削除しますか？"</string>
     <string name="iptv_recui_delete_recording_detail">まだ録画中です。録画を停止し、録画済みの部分を削除します。</string>
     <string name="iptv_recui_cant_undo">元に戻せません。</string>
-    <string name="iptv_recui_starting">開始しています…</string>
-    <string name="iptv_recui_recorded_length">%1$sを録画しました</string>
-    <string name="iptv_recui_watch">視聴</string>
-    <string name="iptv_recui_stop">停止</string>
-    <string name="iptv_recui_gear_a11y">録画設定</string>
     <string name="iptv_recui_today_date">今日・%1$s</string>
     <string name="iptv_recui_tomorrow_date">明日・%1$s</string>
     <string name="iptv_recui_couldnt_record">録画できませんでした</string>
@@ -100,8 +89,6 @@
     <string name="iptv_recui_today">今日</string>
     <string name="iptv_recui_tomorrow">明日</string>
     <string name="iptv_recui_duration_h">%1$d時間%2$d分</string>
-    <string name="iptv_recui_all_watched">すべて視聴済み</string>
-    <string name="iptv_recui_watched_of">%1$d／%2$d件視聴済み</string>
     <string name="iptv_recui_watched_count">%1$d件視聴済み</string>
     <string name="iptv_recui_new_count">%1$d件の新着</string>
     <string name="iptv_recui_resume_ep">%1$s を再開</string>
@@ -109,4 +96,14 @@
     <string name="iptv_recui_mark_all_watched">すべて視聴済みにする</string>
     <string name="iptv_recui_move_all">すべて移動…</string>
     <string name="iptv_recui_delete_all_episodes">すべてのエピソードを削除</string>
+    <string name="iptv_recui_info_aired">"放送済み"</string>
+    <string name="iptv_recui_yesterday">"昨日"</string>
+    <string name="iptv_recui_keep_last_value">"最新%1$d件"</string>
+    <string name="iptv_recui_move_busy_detail">"「%1$s」%2$s · %3$s。移動済みの録画は移動先に残り、残りは今の場所のままです。"</string>
+    <string name="iptv_recui_nothing_yet_why">"「%1$s」はまだ何も録画していません：%2$s"</string>
+    <string name="iptv_recui_nothing_yet">"「%1$s」はまだ何も録画していません。数秒お待ちください。"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="other">"%d話"</item>
+    </plurals>
 </resources>

@@ -6,8 +6,11 @@
     <string name="iptv_mx_view_label">表示：%1$s</string>
     <string name="iptv_mx_show_more">さらに%1$d件表示</string>
     <string name="iptv_mx_ch_line">CH：%1$s</string>
-    <string name="iptv_mx_tag_playing">再生中</string>
     <string name="iptv_mx_watching">視聴中</string>
     <string name="iptv_mx_channels">"チャンネル"</string>
     <string name="iptv_mx_a11y_playing">再生中</string>
+    <string name="iptv_mx_tag_upcoming">"このあと"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="other">"他に%d件のチャンネルが一致"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_mixes_title">Kanalet</string>
+    <string name="discover_mixes_add">Shto te një kanal</string>
+    <string name="discover_mixes_add_title">Shto %1$s te një kanal</string>
+    <string name="discover_mixes_already_in">Është tashmë në këtë kanal</string>
+    <string name="discover_mixes_new">Kanal i ri i personalizuar</string>
+    <string name="discover_mixes_name_title">Emërtoje kanalin</string>
+    <string name="discover_mixes_name_label">Emri i kanalit</string>
+    <string name="discover_mixes_name_default">Kanali %1$s</string>
+    <string name="discover_mixes_name_two">%1$s dhe %2$s</string>
+    <plurals name="discover_mixes_name_more">
+        <item quantity="one">%1$s, %2$s dhe %3$d tjetër</item>
+        <item quantity="other">%1$s, %2$s dhe %3$d të tjerë</item>
+    </plurals>
+    <string name="discover_mixes_save">Ruaj</string>
+    <string name="discover_mixes_cancel">Anulo</string>
+    <plurals name="discover_mixes_shows">
+        <item quantity="one">%1$d titull</item>
+        <item quantity="other">%1$d tituj</item>
+    </plurals>
+    <string name="discover_mixes_kind">Kanali</string>
+    <string name="discover_mixes_about">Episode të rastësishme nga %1$s, njëri pas tjetrit.</string>
+    <string name="discover_mixes_fits">Seriale që i përshtaten këtij kanali</string>
+    <string name="discover_mixes_add_show">Shto</string>
+    <string name="discover_mixes_watch_again">Shikoji sërish</string>
+    <string name="discover_mixes_find_show">Gjej një serial</string>
+    <string name="discover_mixes_up_next">Në vazhdim</string>
+    <string name="discover_mixes_episode">S%1$d E%2$d • %3$s</string>
+    <string name="discover_mixes_episode_short">S%1$d E%2$d</string>
+    <string name="discover_mixes_choosing">Po zgjidhet një episod…</string>
+    <string name="discover_mixes_play">Luaj</string>
+    <string name="discover_mixes_remix">Përziej sërish</string>
+    <string name="discover_mixes_unwatched_only">Vetëm të pashikuarat</string>
+    <string name="discover_mixes_keep_playing">Vazhdo luajtjen</string>
+    <string name="discover_mixes_pick_sources">Zgjidh burimet për mua</string>
+    <string name="discover_mixes_edit">Modifiko kanalin</string>
+    <string name="discover_mixes_next_in">Në vazhdim te %1$s</string>
+    <plurals name="discover_mixes_starts_in">
+        <item quantity="one">Fillon pas %1$d sekonde</item>
+        <item quantity="other">Fillon pas %1$d sekondash</item>
+    </plurals>
+    <string name="discover_mixes_play_now">Luaj tani</string>
+    <string name="discover_mixes_stop">Ndalo</string>
+    <string name="discover_mixes_all_seen">I ke parë të gjitha episodet në këtë kanal</string>
+    <string name="discover_mixes_all_seen_hint">Shto një serial për ta vazhduar ose shiko sërish të preferuarat.</string>
+    <string name="discover_mixes_no_shows">Ky kanal nuk ka ende seriale</string>
+    <string name="discover_mixes_add_hint">Shto më shumë filma dhe seriale nga menyja me shtypje të gjatë</string>
+    <string name="discover_mixes_unavailable">Nuk u ngarkua asnjë episod</string>
+    <string name="discover_mixes_unavailable_hint">Shtesat e tua nuk u përgjigjën për këto seriale. Shtyp “Përziej sërish” për të provuar.</string>
+    <string name="discover_mixes_edit_title">Modifiko %1$s</string>
+    <string name="discover_mixes_rename">Riemërto</string>
+    <string name="discover_mixes_remove">Hiq %1$s</string>
+    <string name="discover_mixes_delete">Fshi këtë kanal</string>
+    <string name="discover_mixes_delete_title">Të fshihet %1$s?</string>
+    <string name="discover_mixes_delete_detail">Serialet dhe historiku i shikimit mbeten siç janë</string>
+    <string name="discover_mixes_delete_confirm">Fshi</string>
+    <string name="discover_mixes_menu_subtitle">Veprimet e kanalit</string>
+    <string name="discover_mixes_menu_open">Hap kanalin</string>
+    <string name="discover_mixes_menu_remove">Hiq nga Kanalet e mia</string>
+    <string name="discover_mixes_menu_hide">Fshih deri vitin tjetër</string>
+</resources>

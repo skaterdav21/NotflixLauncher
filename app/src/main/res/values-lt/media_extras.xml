@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Muzika</string>
+    <string name="media_music_hint">Naršykite dainas, albumus ir grojaraščius arba leiskite muziką iš USB ir savo serverių.</string>
+    <string name="media_keep_video_playing">Toliau leisti vaizdo įrašą paspaudus „Atgal“</string>
+    <string name="media_keep_video_playing_hint">Išėjus iš „YouTube“ vaizdo įrašo garsas groja, kol naršote. Išjungus vaizdo įrašas sustoja, nebent naudojate grotuvo fono mygtuką.</string>
+    <string name="media_one_credit">„NuTube“ ir „Muzika“ pritaikytos iš originalių TV vaizdo ir muzikos funkcijų, kurias sukūrė zoga2o3-ops, samde ir „Nuvio One“ bendraautoriai. Jų originalus kodas licencijuotas pagal GPLv3. „YouTube“ yra „Google LLC“ prekių ženklas. Ši programa nepriklausoma ir nėra patvirtinta „Google“.</string>
+    <string name="media_bitchord_credit">Muzikos biblioteka, dainų tekstai, kūrinių atpažinimas ir atkūrimo dizainas paimti iš BitChord (Kushagra Singh ir bendraautoriai) ir pritaikyti per „Nuvio One“ (GPLv3). Tekstų šaltiniai: LRCLIB, Better Lyrics, Bini Lyrics ir „YouTube Music“.</string>
+    <string name="media_smarttube_credit">Bendras medijos variklis yra iš „SmartTube“ (Yurii Liskov ir bendraautoriai), per „Nuvio One“. MediaServiceCore ir SharedModules naudoja MIT licenciją. Variklyje yra Apache Commons IO, EclipseSource J2V8 ir „V8 JavaScript“ variklis.</string>
+    <string name="media_sponsorblock_credit">Atkarpų duomenys iš „SponsorBlock“, autorius Ajay Ramachandran ir bendruomenė (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternatyvūs pavadinimai ir miniatiūros iš „DeArrow“, autorius Ajay Ramachandran ir bendruomenė (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Muzika naudoja Schibsted-Grotesk Project Authors šriftą Schibsted Grotesk pagal SIL Open Font License 1.1.</string>
+</resources>

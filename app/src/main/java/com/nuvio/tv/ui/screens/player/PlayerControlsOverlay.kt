@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.ui.focus.focusProperties
+import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
@@ -44,8 +46,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ZoomIn
@@ -62,11 +62,11 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -75,6 +75,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -102,19 +105,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.PlaylistAdd
+
+/** How far above the controls the dark fade behind them starts. */
+private val CONTROLS_FADE_LEAD = 96.dp
 
 @Composable
 internal fun PlayerControlsOverlay(
@@ -140,6 +134,7 @@ internal fun PlayerControlsOverlay(
     onShowAudioDialog: () -> Unit,
     onShowQualityDialog: () -> Unit = {},
     onShowYouTubeRecommendations: () -> Unit,
+    onShowYouTubeDescription: () -> Unit = {},
     showYouTubeButton: Boolean,
     youtubeLive: Boolean,
     youtubeSubscribed: Boolean,
@@ -150,6 +145,7 @@ internal fun PlayerControlsOverlay(
     onYouTubeDislike: (() -> Unit)?,
     onYouTubeComments: (() -> Unit)?,
     onYouTubeSavePlaylist: (() -> Unit)?,
+    onYouTubeDownload: (() -> Unit)? = null,
     onYouTubeChannel: (() -> Unit)?,
     onYouTubeHideChannel: (() -> Unit)?,
     youtubeChannelHidden: Boolean = false,
@@ -163,6 +159,8 @@ internal fun PlayerControlsOverlay(
     onYouTubeChat: (() -> Unit)?,
     youtubeChatOn: Boolean,
     onYouTubeLoop: (() -> Unit)?,
+    /** Leaves the player with the video carrying on: as sound alone, or in the small window. */
+    onYouTubeCarryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)? = null,
     youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat,
     /** nuTube's quality menu (null while a live stream is on). */
     onYouTubeQuality: (() -> Unit)? = null,
@@ -275,6 +273,9 @@ internal fun PlayerControlsOverlay(
         youtubeSubscribers = youtubeSubscribers,
         onShowZoomDialog = onShowZoomDialog,
         onMarkCurrentLinkNotWorking = onMarkCurrentLinkNotWorking,
+        onShowYouTubeDescription = onShowYouTubeDescription,
+        onYouTubeDownload = onYouTubeDownload,
+        onYouTubeCarryOn = onYouTubeCarryOn,
     )
 }
 
@@ -360,7 +361,10 @@ internal fun PlayerControlsContent(
     youtubeChannelHidden: Boolean = false,
     youtubeSubscribers: String? = null,
     onShowZoomDialog: () -> Unit = {},
-    onMarkCurrentLinkNotWorking: () -> Unit = {}
+    onMarkCurrentLinkNotWorking: () -> Unit = {},
+    onShowYouTubeDescription: () -> Unit = {},
+    onYouTubeDownload: (() -> Unit)? = null,
+    onYouTubeCarryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)? = null
 ) {
     val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     val sourceFocusRequester = remember { FocusRequester() }
@@ -408,6 +412,16 @@ internal fun PlayerControlsContent(
         if (speed > 0f && abs(speed - 1f) > 0.01f) lastNonNormalSpeed = speed
     }
     val isLivePlayback = playbackTimeline.isLive || youtubeLive
+    val topGradientBrush = remember {
+        Brush.verticalGradient(
+            colors = listOf(
+                Color.Black.copy(alpha = 0.7f),
+                Color.Transparent
+            )
+        )
+    }
+    // White text over video: a soft dark shadow behind it, on top of the fade.
+    val overlayShadow = remember { Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f) }
     val hiddenControls = uiState.hiddenPlayerControls
     LaunchedEffect(PlayerControlButton.MORE in hiddenControls) {
         if (PlayerControlButton.MORE in hiddenControls && uiState.showMoreDialog) onToggleMoreActions()
@@ -419,11 +433,45 @@ internal fun PlayerControlsContent(
         isLivePlayback -> progressBarUpFocusRequester ?: playPauseFocusRequester
         else -> progressBarFocusRequester
     }
+
+    if (viewModel != null && showYouTubeButton && rememberIsPhoneDevice()) { // Fork: a phone has its own (MobileNuTubeControls.kt)
+        val upright = com.nuvio.tv.youtube.LocalNuTubeUpright.current
+        com.nuvio.tv.mobile.MobileNuTubeControls(
+            uiState, viewModel, isLivePlayback, youtubeChannelName, youtubeLiked, youtubeDisliked, youtubeChatOn,
+            com.nuvio.tv.mobile.MobileNuTubeActions(
+                onPlayPause, onYouTubePrevious, onYouTubeNext, onShowSubtitleDialog.takeIf { uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty() },
+                onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat,
+                autoplay = youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
+                onAutoplay = onYouTubeLoop?.takeIf { !isLivePlayback }?.let { press -> { repeat(youtubeRepeat.pressesToAutoplay()) { press() } } },
+                onStay = onResetHideTimer
+            ),
+            com.nuvio.tv.mobile.nuTubeMenu(
+                uiState, isLivePlayback, upright, youtubeChannelHidden, youtubeRepeat,
+                onYouTubeQuality, onShowSpeedDialog, onShowAudioDialog, onShowChaptersPanel, onYouTubeLoop,
+                onYouTubeCarryOn?.takeIf { !isLivePlayback }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) } },
+                onYouTubeCarryOn?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) } },
+                onShowYouTubeDescription, onYouTubeDownload, onYouTubeChannel, onToggleAspectRatio, onShowZoomDialog,
+                onYouTubeHideChannel, onOpenInExternalPlayer, onShowStreamInfo, onReportPlaybackIssue
+            ),
+            playPauseFocusRequester, progressBarFocusRequester, onClearance = { if (it > 0f) controlsClearancePx = it }
+        )
+        return
+    }
+
+    if (viewModel != null && com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // Fork: a film on an upright phone (MobileFilmUpright.kt)
+        com.nuvio.tv.mobile.MobileFilmControls(uiState, viewModel, playPauseFocusRequester, progressBarFocusRequester, onResetHideTimer)
+        return
+    }
+
+    // nuTube on the TV: Down from the buttons goes to the row of other videos under them (NuTubePlayerRow.kt).
+    val moreVideos = com.nuvio.tv.youtube.LocalNuTubePlayerRow.current.takeIf { showYouTubeButton && !rememberIsPhoneDevice() }
+    val moreVideosFocus = remember { FocusRequester() }
+    val onButtonsDown: () -> Unit = if (moreVideos?.videos.isNullOrEmpty()) onHideControls else ({ runCatching { moreVideosFocus.requestFocus() }; Unit })
     // Down past the play-bar buttons opens the YouTube recommendations overlay.
     val onMainDown: () -> Unit = if (YouTubePageScrollUi.ENABLED && showYouTubeButton) {
         onShowYouTubeRecommendations
     } else {
-        onHideControls
+        onButtonsDown
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -433,18 +481,11 @@ internal fun PlayerControlsContent(
                 .fillMaxWidth()
                 .height(150.dp)
                 .align(Alignment.TopCenter)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Black.copy(alpha = 0.7f),
-                            Color.Transparent
-                        )
-                    )
-                )
+                .background(topGradientBrush)
         )
 
-        // Bottom gradient
-        Box(
+        // Bottom gradient (Notflix's stage; the other look fades behind its controls column)
+        if (notflix) Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(200.dp)
@@ -462,7 +503,8 @@ internal fun PlayerControlsContent(
         val skipIntroVisible = uiState.activeSkipInterval != null
         val titleContent: @Composable () -> Unit = {
             AnimatedVisibility(
-                visible = !skipIntroVisible,
+                // Fork: the upright nuTube video shows its title under it (NuTubeUpright.kt), not over it
+                visible = !skipIntroVisible && !com.nuvio.tv.youtube.LocalNuTubeUpright.current,
                 enter = fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
                 exit = fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.fast))
             ) {
@@ -475,11 +517,9 @@ internal fun PlayerControlsContent(
                         uiState.title
                     }
 
-                    // OneTube overlay text: white with a soft dark shadow behind it, for legibility over video.
-                    val overlayShadow = Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f)
                     youtubeChannelName?.takeIf { it.isNotBlank() }?.let { channelName ->
                         Text(
-                            text = youtubeSubscribers?.takeIf { it.isNotBlank() }?.let { "$channelName · $it subscribers" } ?: channelName,
+                            text = youtubeSubscribers?.let { com.nuvio.tv.youtube.subscriberCountOnly(it) }?.let { androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_channel_subscribers, channelName, it) } ?: channelName,
                             style = MaterialTheme.typography.titleSmall.copy(shadow = overlayShadow),
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,
@@ -514,7 +554,7 @@ internal fun PlayerControlsContent(
                             } else if (showYouTubeButton) {
                                 MaterialTheme.typography.titleLarge.copy(shadow = overlayShadow)
                             } else {
-                                MaterialTheme.typography.headlineMedium
+                                MaterialTheme.typography.headlineMedium.copy(shadow = overlayShadow)
                             },
                             color = Color.White,
                             maxLines = 1,
@@ -559,7 +599,10 @@ internal fun PlayerControlsContent(
                         Text(
                             text = episodeInfo,
                             modifier = Modifier.reportRightEdge("episode", titleRights),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                shadow = overlayShadow,
+                                textDirection = (localizedEpisodeTitle ?: seasonEpisodeCode).contentTextDirection()
+                            ),
                             color = Color.White.copy(alpha = 0.9f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -580,7 +623,7 @@ internal fun PlayerControlsContent(
                         Text(
                             text = uiState.releaseYear.orEmpty(),
                             modifier = Modifier.reportRightEdge("year", titleRights),
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium.copy(shadow = overlayShadow),
                             color = Color.White.copy(alpha = 0.68f)
                         )
                     }
@@ -591,134 +634,40 @@ internal fun PlayerControlsContent(
         val progressBarContent: @Composable () -> Unit = {            // Resolution, codec and speed: just above the controls, in bright white (item 12).
             // OneTube shows resolution and codec as badges instead, so this line keeps only speed there.
 
-            // OneTube: Down from its action row goes to the seek bar, or to Play on a live stream.
+            // nuTube: Down from its action row goes to the seek bar, or to Play on a live stream.
             val youtubeDown = if (isLivePlayback) playPauseFocusRequester else progressBarFocusRequester
+            val underVideo = com.nuvio.tv.youtube.LocalNuTubeUpright.current // Phone: the page under an upright video has these buttons
             // YouTube actions, above the seek bar.
             if (showYouTubeButton) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalControlLabelAbove provides true) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Order (owner, Dec 17): playlist previous/next, channel, like, dislike, comments, find similar, then the rest.
-                        onYouTubePrevious?.let { previous ->
-                            ControlButton(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.onetube_label_previous), onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
-                        }
-                        onYouTubeNext?.let { next ->
-                            ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.onetube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
-                        }
-                        onYouTubeChannel?.let { channel ->
-                            ControlButton(
-                                icon = Icons.Default.AccountCircle,
-                                avatarUrl = youtubeChannelImage,
-                                contentDescription = stringResource(R.string.onetube_label_channel),
-                                onClick = channel,
-                                // Hold OK hides the channel from the OneTube page (it moved here from the side menu).
-                                onLongClick = onYouTubeHideChannel,
-                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        onYouTubeLike?.let { like ->
-                            ControlButton(
-                                icon = Icons.Default.ThumbUp,
-                                contentDescription = if (youtubeLiked) stringResource(R.string.onetube_label_unlike) else stringResource(R.string.onetube_label_like),
-                                onClick = like,
-                                focusRequester = youtubeActionsFocusRequester,
-                                downFocusRequester = progressBarFocusRequester,
-                                onFocused = onResetHideTimer,
-                                contentColor = if (youtubeLiked) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        onYouTubeDislike?.let { dislike ->
-                            ControlButton(
-                                icon = Icons.Default.ThumbDown,
-                                contentDescription = if (youtubeDisliked) stringResource(R.string.onetube_label_undislike) else stringResource(R.string.onetube_label_dislike),
-                                onClick = dislike,
-                                downFocusRequester = progressBarFocusRequester,
-                                onFocused = onResetHideTimer,
-                                contentColor = if (youtubeDisliked) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        onYouTubeComments?.let { comments ->
-                            ControlButton(
-                                icon = Icons.Default.Forum,
-                                contentDescription = stringResource(R.string.onetube_label_comments),
-                                onClick = comments,
-                                downFocusRequester = progressBarFocusRequester,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                        if (YouTubePageScrollUi.ENABLED) {
-                            ControlButton(
-                                Icons.Default.Explore, contentDescription = stringResource(R.string.onetube_label_related),
-                                onClick = onShowYouTubeRecommendations,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                        onYouTubeSubscribe?.let { subscribe ->
-                            ControlButton(
-                                icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
-                                contentDescription = if (youtubeSubscribed) stringResource(R.string.onetube_label_subscribed) else stringResource(R.string.onetube_label_subscribe),
-                                onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        // Quality and speed sit with the YouTube actions, as SmartTube shows them.
-                        onYouTubeQuality?.let { quality ->
-                            ControlButton(
-                                icon = Icons.Default.HighQuality,
-                                contentDescription = stringResource(R.string.onetube_quality),
-                                onClick = quality, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!isLivePlayback) {
-                            ControlButton(
-                                icon = Icons.Default.Speed,
-                                contentDescription = stringResource(R.string.cd_playback_speed),
-                                onClick = onShowSpeedDialog, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        onYouTubeLoop?.let { loop ->
-                            // Steps through Play Next, Repeat This Video and Stop After This Video, as SmartTube's does.
-                            ControlButton(
-                                icon = when (youtubeRepeat) {
-                                    com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> Icons.Default.Repeat
-                                    com.nuvio.tv.youtube.NuTubeRepeat.ONE -> Icons.Default.RepeatOne
-                                    com.nuvio.tv.youtube.NuTubeRepeat.STOP -> Icons.Default.StopCircle
-                                },
-                                contentDescription = stringResource(
-                                    when (youtubeRepeat) {
-                                        com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> R.string.onetube_repeat_next
-                                        com.nuvio.tv.youtube.NuTubeRepeat.ONE -> R.string.onetube_repeat_one
-                                        com.nuvio.tv.youtube.NuTubeRepeat.STOP -> R.string.onetube_repeat_stop
-                                    }
-                                ),
-                                onClick = loop, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT) Color.White else NuvioTheme.colors.Secondary
-                            )
-                        }
-                        onYouTubeChat?.let { chat ->
-                            ControlButton(
-                                icon = Icons.Default.Forum,
-                                contentDescription = if (youtubeChatOn) stringResource(R.string.onetube_label_chat_hide) else stringResource(R.string.onetube_label_chat_show),
-                                onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        // Hide this channel was hold-OK only; now a visible control too.
-                        onYouTubeHideChannel?.let { hide ->
-                            ControlButton(
-                                // Crossed-out eye while hidden; open eye when shown. Press again to toggle.
-                                icon = if (youtubeChannelHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (youtubeChannelHidden) stringResource(R.string.onetube_label_channel_show) else stringResource(R.string.onetube_label_channel_hide),
-                                onClick = hide,
-                                downFocusRequester = progressBarFocusRequester,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                    }
-                }
+                PlayerNuTubeActions(
+                    live = isLivePlayback,
+                    actionsFocusRequester = youtubeActionsFocusRequester,
+                    down = youtubeDown,
+                    onShowSpeedDialog = onShowSpeedDialog,
+                    onShowYouTubeRecommendations = onShowYouTubeRecommendations,
+                    onShowYouTubeDescription = onShowYouTubeDescription,
+                    youtubeSubscribed = youtubeSubscribed,
+                    onYouTubeSubscribe = onYouTubeSubscribe,
+                    youtubeLiked = youtubeLiked,
+                    youtubeDisliked = youtubeDisliked,
+                    onYouTubeLike = onYouTubeLike,
+                    onYouTubeDislike = onYouTubeDislike,
+                    onYouTubeComments = onYouTubeComments,
+                    onYouTubeDownload = onYouTubeDownload,
+                    onYouTubeChannel = onYouTubeChannel,
+                    onYouTubeHideChannel = onYouTubeHideChannel,
+                    youtubeChannelHidden = youtubeChannelHidden,
+                    youtubeChannelImage = youtubeChannelImage,
+                    onYouTubeChat = onYouTubeChat,
+                    youtubeChatOn = youtubeChatOn,
+                    onYouTubeLoop = onYouTubeLoop,
+                    onYouTubeCarryOn = onYouTubeCarryOn,
+                    youtubeRepeat = youtubeRepeat,
+                    onYouTubeQuality = onYouTubeQuality,
+                    onYouTubePrevious = onYouTubePrevious,
+                    onYouTubeNext = onYouTubeNext,
+                    onResetHideTimer = onResetHideTimer,
+                )
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
             }
 
@@ -748,7 +697,7 @@ internal fun PlayerControlsContent(
                     }
                 }
 
-                if (!notflix) Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+                if (!notflix) Spacer(modifier = Modifier.height(if (underVideo) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg)) // Little room upright
             } else {
                 if (!notflix) Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
             }
@@ -774,7 +723,9 @@ internal fun PlayerControlsContent(
             ) {
                 if (notflix) timeTextContent()
                 Row(
-                    modifier = if (notflix) Modifier.weight(1f).horizontalScroll(rememberScrollState()).focusGroup() else Modifier,
+                    // Phone: with More open the buttons ran under the time and off the screen; they scroll instead
+                    modifier = if (notflix) Modifier.weight(1f).horizontalScroll(rememberScrollState()).focusGroup()
+                        else Modifier.then(if (rememberIsPhoneDevice()) Modifier.weight(1f, fill = false) else Modifier).mobileRowScroll(),
                     horizontalArrangement = if (notflix) Arrangement.spacedBy(2.dp, Alignment.End) else Arrangement.spacedBy(NuvioTheme.spacing.xs),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -932,8 +883,9 @@ internal fun PlayerControlsContent(
                     }
 
                     AnimatedVisibility(
-                        // OneTube keeps the extra controls open; they don't collapse behind the arrow.
+                        // nuTube keeps the extra controls open; they don't collapse behind the arrow.
                         visible = PlayerControlButton.MORE !in hiddenControls && (uiState.showMoreDialog || showYouTubeButton),
+                        modifier = Modifier.focusProperties { if (!uiState.showMoreDialog && !showYouTubeButton) canFocus = false },
                         enter = slideInHorizontally(
                             animationSpec = tween(NuvioMotion.tokens.durations.fast),
                             initialOffsetX = { it / 2 }
@@ -950,10 +902,10 @@ internal fun PlayerControlsContent(
                             // OneTube: aspect ratio, engine switch and external player do nothing for a
                             // YouTube video, so its slot holds Save to playlist instead.
                             if (showYouTubeButton) {
-                                onYouTubeSavePlaylist?.let { savePlaylist ->
+                                if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
                                     ControlButton(
                                         icon = Icons.Default.PlaylistAdd,
-                                        contentDescription = stringResource(R.string.onetube_save_to_playlist),
+                                        contentDescription = stringResource(R.string.nutube_save_to_playlist),
                                         onClick = savePlaylist,
                                         upFocusRequester = progressUpTarget,
                                         onDownKey = onMainDown,
@@ -1154,6 +1106,19 @@ internal fun PlayerControlsContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
+                // The fade from the bottom reaches above the title however tall the controls are, and is already dark
+                // behind it: on a bright picture the title and channel couldn't be read.
+                .drawWithCache {
+                    val top = -CONTROLS_FADE_LEAD.toPx()
+                    val fade = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.3f to Color.Black.copy(alpha = 0.5f),
+                        1f to Color.Black.copy(alpha = 0.85f), // theme-check: ok: dark scrim over video
+                        startY = top,
+                        endY = size.height
+                    )
+                    onDrawBehind { drawRect(fade, topLeft = Offset(0f, top), size = size.copy(height = size.height - top)) }
+                }
                 .onGloballyPositioned { coordinates ->
                     val rootHeight = coordinates.findRootCoordinates().size.height
                     val top = coordinates.boundsInRoot().top
@@ -1161,12 +1126,17 @@ internal fun PlayerControlsContent(
                         controlsClearancePx = (rootHeight - top - clearanceOffsetPx).coerceAtLeast(0f)
                     }
                 }
-                .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+                .then(
+                    if (com.nuvio.tv.youtube.LocalNuTubeUpright.current) Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm) // Fork: the small upright video
+                    else Modifier.padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+                )
         ) {
             titleContent()
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+            // nuTube: room for the name shown above a highlighted button, clear of the text over it.
+            if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) Spacer(modifier = Modifier.height(if (showYouTubeButton) NuvioTheme.spacing.xl else NuvioTheme.spacing.md))
             progressBarContent()
             secondaryContent()
+            if (moreVideos != null) com.nuvio.tv.youtube.NuTubePlayerRow(moreVideos, moreVideosFocus, playPauseFocusRequester, onResetHideTimer)
         }
         }
     }

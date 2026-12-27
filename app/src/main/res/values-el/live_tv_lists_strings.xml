@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Αποθήκευση</string>
+    <string name="live_tv_list_channels_title">"Κανάλια από λίστες"</string>
+    <string name="live_tv_list_channels_description">"Ένα κανάλι λίστας παίζει τους τίτλους από τις λίστες που επιλέγετε, τον έναν μετά τον άλλο, όπως η ζωντανή τηλεόραση. Οι σειρές συνεχίζουν με το επόμενο επεισόδιο."</string>
+    <string name="live_tv_list_channel_new">"Νέο κανάλι λίστας"</string>
+    <string name="live_tv_list_channel_edit">"Επεξεργασία καναλιού λίστας"</string>
+    <string name="live_tv_list_channel_name_hint">"Όνομα καναλιού (προαιρετικό)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Λίστες σε αυτό το κανάλι"</string>
+    <string name="live_tv_list_channel_loading_lists">"Αναζήτηση στις λίστες σας…"</string>
+    <string name="live_tv_list_channel_no_lists">"Δεν βρέθηκαν λίστες. Εγκαταστήστε ένα πρόσθετο με καταλόγους ή φτιάξτε μια συλλογή."</string>
+    <string name="live_tv_list_channel_delete">"Διαγραφή καναλιού"</string>
+    <string name="live_tv_list_channel_none">"Δεν υπάρχουν ακόμα κανάλια λίστας"</string>
+    <string name="live_tv_list_channel_summary">"%1$d λίστες"</string>
+    <string name="live_tv_list_finding">"Αναζήτηση ροής για %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Το Torbox κατεβάζει το %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Δεν ήταν δυνατή η αναπαραγωγή του καναλιού: %1$s"</string>
 </resources>

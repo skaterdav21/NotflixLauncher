@@ -16,6 +16,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.parkMain
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
 import io.mockk.every
 import io.mockk.mockk
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -79,7 +79,7 @@ class SearchViewModelSuggestionsTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     @Test
@@ -478,7 +478,6 @@ class SearchViewModelSuggestionsTest {
                 else -> TitleCatalogRepository(addon, catalogIgnoresQuery)
             },
             metaRepository = mockk(relaxed = true),
-            discoverSelectionDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferences,
             searchHistoryDataStore = history,
             watchProgressRepository = watchProgress,

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">提供商拒绝了此直播流（HTTP %1$s）：账户达到上限、已过期或被封禁</string>
+    <string name="iptv_player_err_not_found">找不到直播流（HTTP 404）。请在播放列表设置中尝试其他流格式</string>
+    <string name="iptv_player_err_too_many">此账户的连接数过多（HTTP %1$s）</string>
+    <string name="iptv_player_err_server_error">提供商服务器出错（HTTP %1$s）</string>
+    <string name="iptv_player_err_not_sending">提供商目前未能正常发送此频道</string>
+    <string name="iptv_player_err_unreachable">目前无法连接到提供商</string>
+    <string name="iptv_player_err_no_stream">提供商目前没有此频道的直播流</string>
+    <string name="iptv_player_err_protected">此频道受保护，无法解锁</string>
+    <string name="iptv_player_err_cant_play">此设备无法播放该频道的画面或声音</string>
+    <string name="iptv_player_err_not_playing">此频道目前无法播放</string>
+    <string name="iptv_player_err_ended">直播流已结束</string>
+    <string name="iptv_player_err_catchup_nothing">回看未能开始：提供商没有发送此节目的任何内容</string>
+    <string name="iptv_player_err_catchup_stopped">提供商停止发送此节目。请重试，或跳到其他位置</string>
+    <string name="iptv_player_err_recording_stopped">此录制已停止播放</string>
+    <string name="iptv_player_err_addon_damaged">此频道的插件信息已损坏。请更新播放列表。</string>
+    <string name="iptv_player_err_addon_no_link">%1$s 目前没有可用链接。请稍后重试或选择其他频道。</string>
+    <string name="iptv_player_err_addon_unreachable">无法连接到 %1$s 的插件。如果它是此设备上的应用（例如 CNCVerse Bridge），请打开它再重试。</string>
+    <string name="iptv_player_err_addon_no_answer">%1$s 的插件没有响应。如果它是此设备上的应用（例如 CNCVerse Bridge），请确认它正在运行，然后重试。</string>
+    <string name="iptv_player_err_list_gone">该频道已不存在</string>
+    <string name="iptv_player_err_list_empty">无法从其列表中加载任何影片</string>
+    <string name="iptv_player_err_list_no_stream">找不到 %1$s 的可播放源</string>
+    <string name="iptv_player_err_list_idle">该频道没有在播放任何内容</string>
+    <string name="iptv_player_err_source_not_ready">该来源尚未就绪（未缓存在你的 debrid 服务中）</string>
+</resources>

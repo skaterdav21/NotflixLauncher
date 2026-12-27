@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Urutan playlist &amp; add-on"</string>
     <string name="iptv_backup_order_sources_hint">"panah memindahkan satu; yang baru masuk ke bawah"</string>
     <string name="iptv_backup_order_qualities">"Urutan kualitas"</string>
-    <string name="iptv_backup_order_qualities_hint">"taruh FHD di atas 4K jika 4K tersendat di TV ini"</string>
+    <string name="iptv_backup_order_qualities_hint">"taruh FHD di atas 4K jika 4K tersendat di perangkat ini"</string>
     <string name="iptv_backup_order_quality_unknown">"Kualitas tidak ada di nama"</string>
     <string name="iptv_backup_order_reset">"Kembali ke urutan bawaan"</string>
     <string name="iptv_backup_order_no_sources">"Belum ada playlist atau add-on"</string>

@@ -2,12 +2,17 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.rowEdgeFade
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.structuralEqualityPolicy
+import com.nuvio.tv.livetv.ondemand.query
+import com.nuvio.tv.ui.discover.labelRes
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRequester
@@ -71,18 +75,20 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.semantics.Role
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 @Composable
 internal fun SportsHub(
-    events: List<SportsEvent>,
-    known: List<SportsEvent>,
+    preparedPage: androidx.compose.runtime.State<SportsPageSet?>,
+    events: androidx.compose.runtime.State<List<SportsEvent>>,
     rowsState: androidx.compose.foundation.lazy.LazyListState,
     rowState: (String, Int) -> androidx.compose.foundation.lazy.LazyListState,
     lastRowFocus: String?,
@@ -127,6 +133,7 @@ internal fun SportsHub(
     viewModel: SportsViewModel,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
+    onGameHold: (SportsEvent) -> Unit,
     onPick: () -> Unit,
     onOpenMultiview: () -> Unit,
     onWatchChannel: (LiveChannel) -> Unit
@@ -136,6 +143,7 @@ internal fun SportsHub(
     // pop-ups handle Back themselves first.
     val openSidebar = com.nuvio.tv.LocalOpenSidebar.current
     val sidebarOpen = com.nuvio.tv.LocalSidebarExpanded.current
+    val context = androidx.compose.ui.platform.LocalContext.current
 
     // ---- what this day holds
     // A league from the top bar: that league's whole week (yesterday to a week ahead), by date.
@@ -153,7 +161,7 @@ internal fun SportsHub(
     val tabsScope = androidx.compose.runtime.rememberCoroutineScope()
     fun showPickedDay() {
         val i = (day + SportsRepository.DAYS_BACK - 1).coerceAtLeast(0)
-        tabsScope.launch { runCatching { tabsState.animateScrollToItem(i) } }
+        tabsScope.launch { runCatching { tabsState.scrollToItem(i) } }
     }
     LaunchedEffect(day) { showPickedDay() }
     fun dayTabReq(offset: Int) = dayTabReqs.getOrPut(offset) { FocusRequester() }
@@ -201,9 +209,22 @@ internal fun SportsHub(
     // (they used to be worked out here while the screen drew, every 15 seconds and every score).
     val pageQuery = SportsPageQuery(day, effectiveChip, allSportPick, rowsSport, leaguePick)
     androidx.compose.runtime.SideEffect { viewModel.setPageQuery(pageQuery) }
-    val latestPage by viewModel.pageData.collectAsStateWithLifecycle()
+    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val latestPage by remember(preparedPage, profile, pageQuery) {
+        derivedStateOf(structuralEqualityPolicy()) {
+            preparedPage.value?.takeIf { it.profile == profile }?.let { it.pages[pageQuery] ?: it.current }
+        }
+    }
     val pageData = sportsPageFor(pageQuery, latestPage)
     val pageReady = pageData != null
+    // A league page: its league is asked for straight away, and until its games have been read the page shows that it is
+    // loading, not that there are no games (20 seconds at most).
+    val readyLeagues by viewModel.repo.readyLeagues.collectAsStateWithLifecycle()
+    LaunchedEffect(leaguePick) { viewModel.repo.focusLeague(leaguePick) }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { viewModel.repo.focusLeague(null) } }
+    var leagueWaitOver by remember(leaguePick) { mutableStateOf(false) }
+    LaunchedEffect(leaguePick) { kotlinx.coroutines.delay(20_000); leagueWaitOver = true }
+    val leaguePending = !leagueWaitOver && pageData?.league?.let { !viewModel.repo.leagueSettled(it, readyLeagues) } == true
     val dayEvents = pageData?.dayEvents.orEmpty()
     // Keep the sport buttons attached while picking one of them; only the games wait. Their
     // choices don't depend on allSportPick, and a different day's choices must not carry over.
@@ -231,39 +252,28 @@ internal fun SportsHub(
     }
     LaunchedEffect(leaguesClosed) {
         if (leaguesClosed == 0) return@LaunchedEffect
-        delay(80)
-        runCatching { leaguesBarReq.requestFocus() }
+        requestSportsFocus(leaguesBarReq)
     }
 
     val windowInUse by viewModel.windowInUse.collectAsStateWithLifecycle()
     val firstContent = remember { FocusRequester() }
     var focusedOnce by remember { mutableStateOf(false) }
     val hasContent = sections.live.isNotEmpty() || sections.upcoming.isNotEmpty() || sections.finished.isNotEmpty() || sections.weekLong.isNotEmpty()
-    LaunchedEffect(hasContent, day, effectiveChip, pageReady) {
-        if (!pageReady) return@LaunchedEffect
-        delay(120)
-        // My Teams' rows put the highlight where it belongs themselves.
-        if (rowsPage) return@LaunchedEffect
-        if (!focusedOnce) {
-            focusedOnce = true
-            val back = returnTo?.let { requesterFor(it) }
-            onReturned()
-            runCatching { (back ?: if (hasContent) firstContent else firstChip).requestFocus() }
-                .onFailure { runCatching { if (hasContent) firstContent.requestFocus() else firstChip.requestFocus() }.onFailure { runCatching { firstChip.requestFocus() } } }
-        }
-    }
-
-    // Only a problem is worth a line (scores update quietly in the background), and it sits in
-    // the bottom corner so nothing on the page moves when it comes and goes.
-    // A filter picked on All Events: down to its first game (LIVE NOW comes first).
     var handledContentJump by remember { mutableIntStateOf(0) }
-    LaunchedEffect(contentJump, pageReady, rowsPage) {
-        if (rowsPage) { handledContentJump = contentJump; return@LaunchedEffect }
-        if (contentJump == handledContentJump || !pageReady) return@LaunchedEffect
-        delay(160)
+    LaunchedEffect(contentJump, hasContent, day, effectiveChip, pageReady, rowsPage) {
+        if (rowsPage) {
+            handledContentJump = contentJump
+            return@LaunchedEffect
+        }
+        val jump = contentJump != handledContentJump
+        if (!pageReady || (focusedOnce && !jump)) return@LaunchedEffect
+        val back = if (jump) null else returnTo?.let { requesterFor(it) }
+        val destination = if (hasContent) firstContent else firstChip
+        if (requestSportsFocus(back, destination) || requestSportsFocus(firstChip)) {
         handledContentJump = contentJump
         focusedOnce = true
-        runCatching { firstContent.requestFocus() }
+            if (!jump) onReturned()
+        }
     }
     val status: String? = problem
     val statusLine: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
@@ -301,6 +311,7 @@ internal fun SportsHub(
             val dayFmt = remember { SimpleDateFormat("EEE d", Locale.getDefault()) }
             LazyRow(
                 dm
+                    .rowEdgeFade(tabsState)
                     .onFocusChanged { if (!it.hasFocus) showPickedDay() }
                     .keepFocusWhileHeld(vertical = false)
                     // Coming in from above or below lands on the day you're on, not whichever tab
@@ -308,9 +319,9 @@ internal fun SportsHub(
                     .focusProperties { enter = { if (day in composedDays) dayTabReq(day) else FocusRequester.Default } }
                     .focusGroup(),
                 state = tabsState,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(end = 12.dp, top = SportsSpace.RowPad, bottom = SportsSpace.RowPad)
+                contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {
                 items((-SportsRepository.DAYS_BACK..SportsRepository.DAYS_AHEAD).toList(), key = { it }) { offset ->
                     val label = when (offset) {
@@ -328,15 +339,17 @@ internal fun SportsHub(
     val sportBar: @Composable () -> Unit = {
         if (effectiveChip == CHIP_ALL && leagueView == null && allSports.isNotEmpty()) {
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
+                contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {
-                item(key = "sport_all") { FilterIcon("▦", sportsText(R.string.sportsui_all), allSport == null, withLabel = true) { onAllSportPick(null); contentJump++ } }
+                item(key = "sport_all") { FilterIcon("▦", stringResource(R.string.sportsui_all), allSport == null, withLabel = true) { onAllSportPick(null); contentJump++ } }
                 items(allSports, key = { "sport_" + it.name }) { sp ->
-                    FilterIcon(sp.icon, sp.label, allSport == sp.name, withLabel = true) { onAllSportPick(sp.name); contentJump++ }
+                    FilterIcon(sp.icon, stringResource(sp.labelRes), allSport == sp.name, withLabel = true) { onAllSportPick(sp.name); contentJump++ }
                 }
             }
         }
@@ -345,11 +358,13 @@ internal fun SportsHub(
         if (effectiveChip == CHIP_ALL && leagueView == null && allSport != null && leagueChoices.size > 1) {
             val picked = leaguePick?.takeIf { p -> leagueChoices.any { it.id == p } }
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
+                contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
             ) {
                 item(key = "league_all") { LeagueChip(null, sportsText(R.string.sportsui_all), picked == null) { onLeaguePick(null); contentJump++ } }
                 items(leagueChoices, key = { "league_" + it.id }) { l ->
@@ -377,6 +392,7 @@ internal fun SportsHub(
             // (Only while its button is laid out: a requester with nothing behind it can't take focus.)
             LazyRow(
                 Modifier.weight(1f)
+                    .rowEdgeFade(topBarState)
                     .focusProperties {
                         enter = {
                             val shown = topBarState.layoutInfo.visibleItemsInfo.any { it.key == effectiveChip }
@@ -384,7 +400,7 @@ internal fun SportsHub(
                         }
                     }
                     .focusGroup(),
-                state = topBarState, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically, contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)) {
+                state = topBarState, horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically, contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)) {
                 item(key = CHIP_MINE) { FilterIcon("", sportsText(R.string.sportsui_my_sports), effectiveChip == CHIP_MINE, Modifier.focusRequester(firstChip).then(on(CHIP_MINE)), withLabel = true, labelPadding = labelPadding, vector = Icons.Outlined.StarOutline) { pickChip(CHIP_MINE) } }
                 // Everything on, day by day (live games first), with how many are on now.
                 item(key = CHIP_ALL) {
@@ -400,15 +416,15 @@ internal fun SportsHub(
                 // Sports you follow: My Teams for that sport only.
                 if (followedSports.size > 1) {
                     item(key = "sep1") { ChipGap() }
-                    items(followedSports, key = { CHIP_SPORT + it.name }) { s -> FilterIcon(s.icon, s.label, effectiveChip == CHIP_SPORT + s.name, on(CHIP_SPORT + s.name)) { pickChip(CHIP_SPORT + s.name) } }
+                    items(followedSports, key = { CHIP_SPORT + it.name }) { s -> FilterIcon(s.icon, stringResource(s.labelRes), effectiveChip == CHIP_SPORT + s.name, on(CHIP_SPORT + s.name)) { pickChip(CHIP_SPORT + s.name) } }
                 }
             }
             Spacer(Modifier.width(gap))
-            Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(vertical = SportsSpace.RowPad), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
+                if (com.nuvio.tv.mobile.rememberMultiviewOffered()) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview)
                 // Follow Teams & Leagues, on every page.
                 FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
             }
@@ -422,12 +438,14 @@ internal fun SportsHub(
             0 -> sportsText(R.string.sportsui_no_games_today, name)
             1 -> sportsText(R.string.sportsui_no_games_tomorrow, name)
             -1 -> sportsText(R.string.sportsui_no_games_yesterday, name)
-            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
+            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
         }
-        val nextWord = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
+        val nextWord = SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
         whenWord to sportsText(R.string.sportsui_next_match_day, nextWord)
     }
-    val leagueEmpty: String? = pickedLeague?.let { sportsText(R.string.sportsui_no_league_games_week, it.name) }
+    val leagueEmpty: String? = pickedLeague?.let { context.getString(R.string.iptv_sports_no_games_this_week, it.name) }
+    // With Game Autoplay on, OK on a live game plays it and hold OK opens its info.
+    val autoplay = settings.gameAutoplay != SportsAutoplayMode.OFF
     val list: @Composable (Modifier) -> Unit = { m ->
         GameList(
             modifier = m,
@@ -439,7 +457,7 @@ internal fun SportsHub(
             settings = settings,
             now = now,
             use24h = use24h,
-            loading = !pageReady || (loading && events.isEmpty()),
+            loading = !pageReady || ((loading || leaguePending) && events.value.isEmpty()),
             hasChannels = hasChannels,
             playingKey = playingKey,
             listState = listState,
@@ -448,13 +466,15 @@ internal fun SportsHub(
             emptyChip = effectiveChip,
             byDate = leagueView != null || pageData?.nextDay != null,
             notice = leagueNotice,
-            emptyText = leagueEmpty,
+            // No scores came in at all: that, and Retry, rather than "Nothing on this day."
+            emptyText = problem?.takeIf { dayEvents.isEmpty() } ?: leagueEmpty,
+            onRetry = if (problem != null && dayEvents.isEmpty()) ({ viewModel.repo.refreshNow() }) else null,
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
             // A tap on a phone plays the game in the window
             onOpen = onOpen,
-            onQuickWatch = onQuickWatch,
+            onQuickWatch = onGameHold,
             leaguesLine = if (effectiveChip == CHIP_ALL && leagueView == null) leaguesLine else null,
             leaguesBarReq = leaguesBarReq,
             onChooseLeagues = { leaguesOpen = true }
@@ -504,7 +524,7 @@ internal fun SportsHub(
             val tables by viewModel.repo.standings.collectAsStateWithLifecycle()
             LaunchedEffect(follows.teams) { viewModel.repo.loadTeamTables() }
             remember(tables, follows.teams) {
-                follows.teams.mapNotNull { t -> tables[t.leagueId]?.placeText(t.teamId)?.let { t.key to it } }.toMap()
+                follows.teams.mapNotNull { t -> tables[t.leagueId]?.placeText(t.teamId, context)?.let { t.key to it } }.toMap()
             }
         } else emptyMap()
         Box(Modifier.fillMaxSize()) {
@@ -534,11 +554,11 @@ internal fun SportsHub(
                 onReturned = { focusedOnce = true; onRowsReturned(); onReturned() },
                 jumpToHero = contentJump,
                 onOpen = onOpen,
-                onQuickWatch = onQuickWatch,
+                onQuickWatch = onGameHold,
                 onPick = onPick
             )
-            LiveText(
-                sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+            if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
+                sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
                     else if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
                 color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -567,11 +587,12 @@ internal fun SportsHub(
                     if (windowInUse) {
                         videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                         Spacer(Modifier.height(10.dp))
-                        NowPlayingPanel(events, matches, settings, now, use24h, playingKey, viewModel)
+                        NowPlayingPanel(events.value, matches, settings, now, use24h, playingKey, viewModel)
                     } else {
                         // Nothing in the window: the highlighted game and its league's table.
                         HubIdlePanel(
                             focusedId = hubFocus,
+                            listState = listState,
                             shown = remember(sections) { sections.live + sections.upcoming + sections.weekLong + sections.finished },
                             matches = matches,
                             settings = settings,
@@ -592,12 +613,12 @@ internal fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(SportsSpace.RowGap))
-            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars
+            if (videoOn && playingKey != null) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars, once something is on
             list(Modifier.weight(1f))
         }
     }
-    LiveText(
-        sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+    if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
+        sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
             else if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
         color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
         modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -643,7 +664,7 @@ internal fun SportsHubHeader(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         filters(Modifier.weight(1f))
-        Box(
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) Box( // The upright phone's status bar has the time; the pages need the width
             modifier = Modifier.padding(start = 12.dp).widthIn(min = if (use24h) 46.dp else 64.dp),
             contentAlignment = Alignment.CenterEnd
         ) {
@@ -676,6 +697,7 @@ private fun GameList(
     notice: Pair<String, String>? = null,
     /** What the empty page says instead of the usual (a picked league with nothing coming up). */
     emptyText: String? = null,
+    onRetry: (() -> Unit)? = null,
     onShowAll: () -> Unit,
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
@@ -685,7 +707,18 @@ private fun GameList(
     leaguesBarReq: FocusRequester? = null,
     onChooseLeagues: () -> Unit = {}
 ) {
-    val playingId = playingEventId(playingKey, sections.live + sections.upcoming + sections.weekLong + sections.finished, matches, now)
+    val playingId = playingKey?.let { key ->
+        val games = remember(sections) { sections.live + sections.upcoming + sections.weekLong + sections.finished }
+        playingEventId(key, games, matches, now)
+    }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val comingUpLabel = stringResource(R.string.iptv_sports_coming_up)
+    val scheduleLabel = stringResource(R.string.iptv_sports_schedule)
+    val didntStartLabel = stringResource(R.string.iptv_sports_didnt_start)
+    val upcomingGroups = remember(sections, byDate, day, now / 60_000L, comingUpLabel) {
+        if (byDate) sections.upcoming.groupBy { dayWord(context, it.startMs, now) }.toList()
+        else listOf((if (day == 0) comingUpLabel else if (day > 0) scheduleLabel else didntStartLabel) to sections.upcoming)
+    }
     fun playing(ev: SportsEvent) = ev.id == playingId
     LazyColumn(
         state = listState,
@@ -714,9 +747,11 @@ private fun GameList(
         var firstUsed = false
         fun firstMod(): Modifier = if (!firstUsed) { firstUsed = true; Modifier.focusRequester(firstContent) } else Modifier
         fun cardRows(prefix: String, list: List<SportsEvent>) {
-            list.chunked(columns).forEachIndexed { ri, row ->
-                val rowFirst = if (ri == 0) firstMod() else Modifier
-                item(key = prefix + row.first().id) {
+            val first = firstMod()
+            items((list.size + columns - 1) / columns, key = { prefix + list[it * columns].id }) { ri ->
+                val start = ri * columns
+                val row = list.subList(start, minOf(start + columns, list.size))
+                val rowFirst = if (ri == 0) first else Modifier
                     Row(horizontalArrangement = Arrangement.spacedBy(SportsSpace.Card)) {
                         row.forEachIndexed { i, ev ->
                             GameCard(
@@ -735,21 +770,19 @@ private fun GameList(
                     }
                 }
             }
-        }
         if (sections.live.isNotEmpty()) {
             item(key = "live_label") { SectionHeader(sportsText(R.string.sportsui_live_now), live = true, count = sections.live.size, bottom = 0.dp) }
             cardRows("live_", sections.live)
         }
         if (sections.upcoming.isNotEmpty()) {
             // A league's week: a heading per day ("SATURDAY 24 OCT"); a day: one heading.
-            val groups: List<Pair<String, List<SportsEvent>>> =
-                if (byDate) sections.upcoming.groupBy { dayWord(it.startMs, now) }.toList()
-                else listOf((if (day == 0) sportsText(R.string.sportsui_coming_up) else if (day > 0) sportsText(R.string.sportsui_schedule) else sportsText(R.string.sportsui_didnt_start)) to sections.upcoming)
-            groups.forEach { (label, groupList) ->
+            upcomingGroups.forEach { (label, groupList) ->
             item(key = "up_label_$label") { SectionHeader(label.uppercase(), count = groupList.size, bottom = 0.dp) }
-            groupList.chunked(columns).forEachIndexed { ri, row ->
-                val rowFirst = if (ri == 0) firstMod() else Modifier
-                item(key = "up_" + row.first().id) {
+                val first = firstMod()
+                items((groupList.size + columns - 1) / columns, key = { "up_" + groupList[it * columns].id }) { ri ->
+                    val start = ri * columns
+                    val row = groupList.subList(start, minOf(start + columns, groupList.size))
+                    val rowFirst = if (ri == 0) first else Modifier
                     Row(horizontalArrangement = Arrangement.spacedBy(SportsSpace.Card)) {
                         row.forEachIndexed { i, ev ->
                             val ms = matches[ev.id].orEmpty()
@@ -770,7 +803,6 @@ private fun GameList(
                 }
             }
             }
-        }
         if (sections.weekLong.isNotEmpty()) {
             item(key = "week_label") { SectionHeader(sportsText(R.string.sportsui_this_week), count = sections.weekLong.size, bottom = 0.dp) }
             cardRows("week_", sections.weekLong)
@@ -781,7 +813,7 @@ private fun GameList(
         }
         val hasContent = sections.live.isNotEmpty() || sections.upcoming.isNotEmpty() || sections.finished.isNotEmpty() || sections.weekLong.isNotEmpty()
         if (!hasContent) item(key = "empty") {
-            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText)
+            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText, onRetry = onRetry)
         }
     }
 }
@@ -793,11 +825,9 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
     Row(
         modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape, NuvioColors.TextPrimary.copy(alpha = 0.05f), androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)))
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -833,7 +863,7 @@ private fun LeaguesPicker(
     val q = query.trim().lowercase()
     val searching = q.isNotEmpty()
     val shown = if (!searching) groups else groups.mapNotNull { (s, list) ->
-        val hits = if (s.label.lowercase().contains(q)) list else list.filter { it.name.lowercase().contains(q) || it.short.lowercase().contains(q) }
+        val hits = if (stringResource(s.labelRes).lowercase().contains(q)) list else list.filter { it.name.lowercase().contains(q) || it.short.lowercase().contains(q) }
         if (hits.isEmpty()) null else s to hits
     }
     SportsDialog(onDismiss = onDismiss, width = 620.dp) {
@@ -1007,7 +1037,7 @@ internal fun ScoreboardStrip(
 }
 
 @Composable
-private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null) {
+private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null, onRetry: (() -> Unit)? = null) {
     Column(Modifier.padding(top = 24.dp, start = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         LiveText(
             when {
@@ -1021,6 +1051,7 @@ private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsE
             size = SportsType.Title, weight = FontWeight.Bold, maxLines = 2
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (onRetry != null) SportsAction(sportsText(R.string.action_retry), onClick = onRetry)
             if (chip != CHIP_ALL && anyToday) SportsAction(sportsText(R.string.sportsui_see_everything), onClick = onShowAll)
             if (chip == CHIP_MINE) SportsAction("✎  " + sportsText(R.string.sportsui_follow_teams_leagues), onClick = onPick)
         }

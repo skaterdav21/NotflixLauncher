@@ -43,7 +43,7 @@
     <string name="sportsui_sx_groups_sub">Channels in these groups go to the top of every game\'s list (your UK sports channels, say). Without any, channels from your region come first</string>
     <string name="sportsui_sx_none">None</string>
     <string name="sportsui_sx_about">Scores, schedules, team logos and colors come from ESPN\'s free public feed. Some event dates come from sporting-events.org, and the wrestling schedule and logos from TheSportsDB. Darts, snooker, rugby and other sports they don\'t cover are found in your own TV guide.</string>
-    <string name="sportsui_sx_same_as_tv">Same as this TV (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Same as this device (%1$s)</string>
     <string name="sportsui_sx_forget_them">Forget Them</string>
     <string name="sportsui_sx_cancel">Cancel</string>
     <string name="sportsui_sx_from_guide">From your guide</string>

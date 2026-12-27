@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizácia</string>
+    <string name="settings_sharing_title">Účet &amp; Profily</string>
     <string name="sharing_subtitle">Vyberte, ktoré profily používajú jednotlivé nastavenia a ktoré nastavenia sa odošlú do vašich ďalších zariadení.</string>
     <string name="sharing_copy_subtitle">Jednorazovo skopírujte vybrané nastavenia do ďalších profilov. Pred zmenou si ich skontrolujete.</string>
     <string name="sharing_back">Späť</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Použiť kópiu</string>
     <string name="sharing_managed_separately">Spravované samostatne</string>
     <string name="sharing_use_for">Použiť toto nastavenie pre</string>
-    <string name="sharing_use_for_device_wide">Už je rovnaké pre všetky profily na tomto televízore.</string>
+    <string name="sharing_use_for_device_wide">Už je rovnaké pre všetky profily na tomto zariadení.</string>
     <string name="sharing_use_for_note">Všetky profily zdieľajú jednu hodnotu. Profil nastavený na Tento profil si ponechá vlastnú.</string>
     <string name="sharing_all_profiles">Všetky profily</string>
     <string name="sharing_this_profile">Tento profil</string>
-    <string name="sharing_kept_on_device">Zostáva na tomto televízore</string>
+    <string name="sharing_kept_on_device">Zostáva na tomto zariadení</string>
     <string name="sharing_sync_devices">Synchronizovať do ďalších zariadení</string>
     <string name="sharing_sync_performance_note">Vypnuté, kým to nezapnete: môže ovplyvniť rýchlosť, pamäť, úložisko alebo to, čo tento televízor dokáže prehrať.</string>
     <string name="sharing_sync_note">Odošlite toto nastavenie do rovnakého profilu vo vašich ďalších televízoroch a telefónoch.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Nájdite nastavenie podľa názvu.</string>
     <string name="sharing_search_hint">Názov nastavenia</string>
     <string name="sharing_search_confirm">Hľadať</string>
-    <string name="sharing_device_only">Iba tento televízor</string>
+    <string name="sharing_device_only">Iba toto zariadenie</string>
     <string name="sharing_syncs">Synchronizuje sa</string>
     <string name="sharing_no_sync">Nesynchronizuje sa</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Nastavenie</string>
     <string name="sharing_group_sync">Synchronizovať do vašich ďalších zariadení</string>
     <string name="sharing_group_sync_off">Synchronizácia nastavení je vypnutá. Zapnite ju v nastaveniach Live TV, aby sa synchronizovalo medzi zariadeniami.</string>
-    <string name="sharing_group_profiles">Profily na tomto televízore</string>
+    <string name="sharing_group_profiles">Profily na tomto zariadení</string>
     <string name="sharing_group_settings">Všetky nastavenia</string>
     <string name="sharing_part_open">Vybrať jednotlivé nastavenia</string>
     <string name="sharing_part_whole">Synchronizovať všetky tieto</string>
     <string name="sharing_choose_what_syncs">Vybrať, čo sa synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otvorí Profily a synchronizáciu, kde môžete vybrať aj jednotlivé nastavenia.</string>
     <string name="sharing_choose_settings">Vybrať nastavenia…</string>
-    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Profily a synchronizácia.</string>
+    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Účet &amp; Profily.</string>
     <string name="sharing_err_main_profile_change">Otvorte hlavný profil, aby ste mohli meniť ďalšie profily.</string>
     <string name="sharing_err_profile_removed">Tento profil bol odstránený.</string>
     <string name="sharing_err_not_saved">Nastavenia sa nepodarilo uložiť.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Počas kopírovania sa zmenil účet alebo profil.</string>
     <string name="sharing_err_busy">Nastavenia sa práve obnovujú alebo kopírujú. Skúste to znova.</string>
     <string name="sharing_err_try_again">Medzitým sa vaše voľby zmenili. Skúste to znova.</string>
-    <string name="sharing_err_not_saved_device">Vaše voľby sa nepodarilo uložiť na tomto televízore.</string>
+    <string name="sharing_err_not_saved_device">Vaše voľby sa nepodarilo uložiť na tomto zariadení.</string>
     <string name="sharing_selected_count">%1$d vybraných</string>
     <string name="sharing_parts_on">%1$d z %2$d zapnutých</string>
     <string name="sharing_cat_profiles">Profily a rodičovská kontrola</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Pozadie hero na celú obrazovku (Moderné rozloženie)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Uprednostniť podrobnosti doplnku pred vstavanými</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tlačidlo náhodného dielu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Objavovať vo vyhľadávaní</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Ďalšie z najďalej pozretého dielu (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Zdroj hodnotenia</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalóg Objavovať</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Zobraziť komentáre na stránkach s podrobnosťami</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Zobraziť neodvysielané diely v Ďalších (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Predvoľba ID anime v Simkl</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Pluginy</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferovaná služba debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Kľúč API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Kľúč API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Kľúč API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Úložiská doplnkov</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Nastavenia scraperov</string>
@@ -680,4 +679,42 @@
         <item quantity="many">%d nastavení</item>
         <item quantity="other">%d nastavení</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profily v tomto zariadení, synchronizácia s ostatnými zariadeniami a zálohy na jednom mieste.</string>
+    <string name="sharing_section_profiles">Profily</string>
+    <string name="sharing_section_profiles_summary">Spravujte profily a kopírujte medzi nimi nastavenia</string>
+    <string name="sharing_manage_profiles_summary">Pridávajte, upravujte, odstraňujte a zamykajte profily.</string>
+    <string name="sharing_section_backups">Zálohy</string>
+    <string name="sharing_section_choices">Voľby pre každé nastavenie</string>
+    <string name="sharing_section_choices_summary">Ktoré nastavenia profily zdieľajú a ktoré sa synchronizujú</string>
+    <string name="sharing_more">Viac</string>
+    <string name="sharing_copy_choose_label">Nastavenia na skopírovanie</string>
+    <string name="sharing_drive_disconnect">Prestať používať Disk Google</string>
+    <string name="live_sync_shortcut_title">Synchronizácia a zálohy</string>
+    <string name="live_sync_shortcut_on">Synchronizácia je zapnutá</string>
+    <string name="live_sync_shortcut_off">Synchronizácia je vypnutá</string>
+    <string name="live_sync_shortcut_opens">Otvorí Nastavenia › Profily a synchronizácia</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER má farbu ikony"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Zahrnúť skryté skupiny</string>
+    <string name="sharing_err_dest_removed">Odstránil sa cieľový profil. Znova vyberte cieľové profily.</string>
+    <string name="sharing_err_profile_changed_review">Profil sa zmenil. Znova skontrolujte kópiu.</string>
+    <string name="sharing_err_dest_profile_removed">Odstránil sa cieľový profil.</string>
+    <string name="sharing_err_playback_backup_restore">Zálohu nastavení prehrávania sa nepodarilo obnoviť. Skontrolujte jej nastavenia.</string>
+    <string name="sharing_group_all">Všetky nastavenia v tejto skupine</string>
+    <string name="sharing_group_all_note">Zmení naraz všetky nastavenia v tejto skupine. Nastavenia, ktoré zostávajú v tomto zariadení, sa nezmenia.</string>
+    <string name="sharing_value_mixed">Rôzne</string>
+    <string name="sharing_sec_playlists">Playlisty</string>
+    <string name="sharing_sec_backup_channels">Záložné kanály</string>
+    <string name="sharing_sec_channel_list_look">Vzhľad zoznamu kanálov</string>
+    <string name="sharing_sec_play_bar">Lišta prehrávania a Rýchle kanály</string>
+    <string name="sharing_sec_search">Hľadanie</string>
+    <string name="sharing_sec_start_up">Spustenie a prepínanie kanálov</string>
+    <string name="sharing_sec_tv_home_screen">Domovská obrazovka TV</string>
+    <string name="sharing_sec_audio_output">Zvukový výstup</string>
+    <string name="sharing_sec_video_hdr">Video a HDR</string>
+    <string name="sharing_sec_sources_autoplay">Zdroje, automatické prehrávanie a ďalšia časť</string>
+    <string name="sharing_sec_subtitle_look">Vzhľad titulkov</string>
+    <string name="sharing_f_live_search_start_guide">Karta vyhľadávania z programu</string>
+    <string name="sharing_f_live_search_start_ondemand">Karta vyhľadávania z Na požiadanie</string>
+    <string name="sharing_f_live_search_everything_catalog">Všetko zahŕňa filmy a seriály</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Čiara nad nuTube</string>
 </resources>

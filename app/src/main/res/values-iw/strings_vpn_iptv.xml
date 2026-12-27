@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV מחוץ ל-VPN"</string>
+    <string name="vpn_iptv_outside_detail">"הערוצים, המדריך, הצפייה החוזרת ו-On Demand של ספק ה-IPTV מתחברים ישירות, לספקים שחוסמים כתובות VPN. כל השאר עדיין עובר דרך ה-VPN."</string>
+    <string name="vpn_iptv_outside_failed">"לא ניתן לשמור את ההגדרה של Live TV. נסו שוב."</string>
+</resources>

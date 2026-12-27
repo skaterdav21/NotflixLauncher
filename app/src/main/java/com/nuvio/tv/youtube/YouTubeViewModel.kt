@@ -42,6 +42,8 @@ data class YtItem(
     val channelId: String?,
     /** How much YouTube says you've watched (0-100), from your account. */
     val percentWatched: Int,
+    /** A subscribed channel with videos you haven't seen yet (YouTube's dot). */
+    val hasNew: Boolean = false,
     internal val source: MediaItem
 )
 
@@ -51,6 +53,8 @@ data class YtRow(
     /** Where this row's next page comes from, so scrolling to its end can load more. */
     internal val group: MediaGroup? = null,
     val canLoadMore: Boolean = false,
+    /** On the You page: the list of yours this is the start of. */
+    val all: YtYours? = null
 )
 
 /** The feeds along the top. Grid feeds are one long list; the others are rows of videos. */
@@ -62,18 +66,41 @@ enum class YtTab(
     val grid: Boolean = false
 ) {
     // No Trending: YouTube retired that page, and its requests are now refused.
-    HOME("Home", R.string.onetube_tab_home),
-    SUBSCRIPTIONS("Subscriptions", R.string.onetube_tab_subscriptions, needsSignIn = true, grid = true),
-    HISTORY("History", R.string.onetube_tab_history, needsSignIn = true, grid = true),
-    PLAYLISTS("Playlists", R.string.onetube_tab_playlists, needsSignIn = true, grid = true),
-    LIVE("Live", R.string.onetube_tab_live),
-    MUSIC("Music", R.string.onetube_tab_music),
-    GAMING("Gaming", R.string.onetube_tab_gaming),
-    NEWS("News", R.string.onetube_tab_news),
-    SPORTS("Sports", R.string.onetube_tab_sports),
-    SHORTS("Shorts", R.string.onetube_tab_shorts, grid = true),
-    CHANNELS("Channels", R.string.onetube_tab_channels, needsSignIn = true, grid = true)
+    // No Channels: Subscriptions lists your channels (YouTubeSettings.hiddenTabs moves people over).
+    // No History or Playlists: Library has them (YouTubeSettings.tabNamed).
+    HOME("Home", R.string.nutube_tab_home),
+    SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
+    /** Your history, playlists and saved videos on one page (NuTubeLibrary.kt); on an upright phone it is the You page. */
+    LIBRARY("Library", R.string.library_title, needsSignIn = true),
+    LIVE("Live", R.string.nutube_tab_live),
+    MUSIC("Music", R.string.nutube_tab_music),
+    GAMING("Gaming", R.string.nutube_tab_gaming),
+    NEWS("News", R.string.nutube_tab_news),
+    SPORTS("Sports", R.string.nutube_tab_sports),
+    SHORTS("Shorts", R.string.nutube_tab_shorts, grid = true)
 }
+
+/** The filter chips over search results, in the order they show. */
+enum class YtSearchFilter(@StringRes val labelRes: Int) {
+    ALL(R.string.nutube_search_all),
+    VIDEOS(R.string.nutube_search_videos),
+    CHANNELS(R.string.nutube_tab_channels),
+    LIVE(R.string.nutube_tab_live),
+    SHORTS(R.string.nutube_tab_shorts)
+}
+
+data class YtSearch(val query: String, val filter: YtSearchFilter = YtSearchFilter.ALL)
+
+/** What YouTube's Subscriptions page has besides its newest-first videos. */
+data class YtSubsPage(
+    /** YouTube's own (translated) heading for [relevant], when it sent one. */
+    val relevantTitle: String? = null,
+    val relevant: List<YtItem> = emptyList(),
+    val shorts: List<YtItem> = emptyList(),
+    /** The channels YouTube lists first, then every channel A to Z. */
+    val topChannels: List<YtItem> = emptyList(),
+    val channels: List<YtItem> = emptyList()
+)
 
 data class YtUiState(
     val tab: YtTab = YtTab.HOME,
@@ -85,9 +112,24 @@ data class YtUiState(
     val grid: List<YtItem> = emptyList(),
     val canLoadMore: Boolean = false,
     /** Set while looking at a channel, playlist or search opened from a feed; Back returns to the feed. */
-    val subTitle: String? = null
+    val subTitle: String? = null,
+    /** On a channel's page: its header (NuTubeChannelPage.kt). */
+    val channel: NuTubeChannel? = null,
+    /** The Subscriptions page's rows and channel list; null on every other page. */
+    val subs: YtSubsPage? = null,
+    /** What was searched and which filter chip is picked, while the page is a search. */
+    val search: YtSearch? = null,
+    /** The page is an opened playlist: a video started from it plays on through it. */
+    val isPlaylist: Boolean = false,
+    /** A page of your own, opened from your picture or the bell (NuTubeYours.kt). */
+    val yours: YtYours? = null
 ) {
-    val isEmpty get() = rows.isEmpty() && grid.isEmpty()
+    val isEmpty get() = rows.isEmpty() && grid.isEmpty() &&
+        (subs == null || (subs.relevant.isEmpty() && subs.shorts.isEmpty() && subs.channels.isEmpty()))
+
+    /** Everything in the page's grid is a Short, whatever the engine marks it as. */
+    internal val shortsOnly get() = search?.filter == YtSearchFilter.SHORTS || (search == null && subTitle == null && tab == YtTab.SHORTS) ||
+        channel?.tab?.kind == com.liskovsoft.youtubeapi.community.ChannelTab.Kind.SHORTS
 }
 
 /** A card's long-press menu: what it is, and what the menu has found out about it. */
@@ -105,7 +147,11 @@ data class YtItemMenu(
     val pinned: Boolean = false,
     /** The playlist page this card was opened from, when it is one; lets the menu take the video back out. */
     val playlistId: String? = null,
-    val message: String? = null
+    val message: String? = null,
+    /** Opened on the History page (NuTubeHistoryMenu.kt). */
+    val onHistory: Boolean = false,
+    /** Opened with Save under a video: only your playlists. */
+    val saving: Boolean = false
 )
 
 /** What the player needs to start a video. */
@@ -117,6 +163,8 @@ data class YtPlayable(
     val headers: Map<String, String> = emptyMap(),
     /** Whether this is a live stream; live uses VLC when it is the selected engine. */
     val isLive: Boolean = false,
+    /** Opened as a Short, so it plays in the Shorts player. */
+    val isShorts: Boolean = false,
     /** When this was looked up. YouTube's stream links stop working after a few hours. */
     val lookedUpAt: Long = android.os.SystemClock.elapsedRealtime()
 ) {
@@ -171,9 +219,11 @@ class YouTubeViewModel @Inject constructor(
         const val PREFETCH_DELAY_MS = 1_000L
         const val MAX_CACHED = 24
         const val MAX_HISTORY = 50
+        /** Pages looked through for the next Short before giving up. */
+        const val MAX_SHORTS_PAGES = 4
         /** How much of a video counts as watched for hiding it. */
         const val WATCHED_PERCENT = 90
-        /** A feed older than this is reloaded when the app comes back to OneTube. */
+        /** A feed older than this is reloaded when the app comes back to nuTube. */
         const val FEED_MAX_AGE_MS = 60 * 60 * 1000L
 
         /**
@@ -201,18 +251,45 @@ class YouTubeViewModel @Inject constructor(
     val menu: StateFlow<YtItemMenu?> = _menu.asStateFlow()
 
     internal val service: com.liskovsoft.mediaserviceinterfaces.ServiceManager
-        get() = YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+        get() = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
     internal val content: ContentService get() = service.contentService
 
     /** The page being shown: pages opened from it go on top, and Back takes them off. */
-    internal class Page(val state: YtUiState, val group: MediaGroup?, val channelBlockOn: Boolean)
+    internal class Page(
+        val state: YtUiState,
+        val group: MediaGroup?,
+        val channelBlockOn: Boolean,
+        /** Fork: the card that opened the next page, highlighted again on the way back. */
+        val returnKey: String? = null,
+        /** Loads this page again ([reloadPage]). */
+        val reload: (() -> Unit)? = null
+    )
+    /** Fork: the card being opened, for the page [pushPage] saves. */
+    internal var pendingReturnKey: String? = null
+    /** The Home row of the card whose menu is open, for its Hide this row (NuTubePins.kt); null elsewhere. */
+    internal var menuRowTitle: String? = null
     internal val backStack = ArrayDeque<Page>()
+    /** The buttons under a phone's videos (NuTubeQuickActions.kt): what was liked, and whose comments are open. */
+    internal val likes = QuickLikes()
+    internal val commentsOf = MutableStateFlow<YtItem?>(null)
+    /** The bell has something new (NuTubeYours.kt), and when it was last looked for. */
+    internal val bellNew = MutableStateFlow(false)
+    internal var bellCheckedAt = 0L
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null
+    /** Loads the page being shown again, for its Try again; null after going back to an earlier page. */
+    internal var reloadPage: (() -> Unit)? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */
     internal var lastFeedLoadedAt = 0L
+    /** The page was pulled down and loads again (NuTubePullRefresh.kt), and when that last brought new videos. */
+    internal val refreshing = MutableStateFlow(false)
+    internal val refreshedAt = MutableStateFlow(0L)
     /** The nuTube page has asked for its feed (see ensureLoaded). */
     internal var feedRequested = false
+    /** A video was played since the page last loaded (YouTubeAfterWatching). */
+    internal var watchedSinceLoad = false
+    /** Long-press menu lookups started while OK is still held, by video id (YouTubeMenuWarmup). */
+    internal val menuWarmups = java.util.concurrent.ConcurrentHashMap<String, MenuWarmup>()
 
     /**
      * Caption languages kept in YouTube's generated manifest. YouTube offers a translation for
@@ -229,17 +306,17 @@ class YouTubeViewModel @Inject constructor(
     internal val tabCache = mutableMapOf<YtTab, Pair<YtUiState, Long>>()
 
     // Declared before init, which registers it: new links when YouTube refuses the playing ones.
-    private val streamRefreshSource = object : OneTubeStreamRefresh.Source {
+    private val streamRefreshSource = object : NuTubeStreamRefresh.Source {
         // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
         override fun forget(videoId: String) {
             resolved.remove(videoId)
-            runCatching { service.invalidatePlaybackCache() }
+            runCatching { service.invalidateFormatCache() }
         }
 
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
             inflight.remove(videoId)?.cancel()
-            runCatching { service.invalidatePlaybackCache() }
+            runCatching { service.invalidateFormatCache() }
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
                     .onFailure { android.util.Log.w(TAG, "refresh $videoId failed", it) }
@@ -248,10 +325,12 @@ class YouTubeViewModel @Inject constructor(
         }
 
         override suspend fun lookup(videoId: String): Result<YtPlayable> = lookupById(videoId, "", null).await()
+
+        override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = this@YouTubeViewModel.downloadChoices(videoId)
     }
 
     override fun onCleared() {
-        OneTubeStreamRefresh.unregister(streamRefreshSource)
+        NuTubeStreamRefresh.unregister(streamRefreshSource)
         super.onCleared()
     }
 
@@ -266,7 +345,7 @@ class YouTubeViewModel @Inject constructor(
         YouTubeContentRegion.apply(context)
         _state.value = YtUiState(tab = YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
-        OneTubeStreamRefresh.register(streamRefreshSource)
+        NuTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {
@@ -295,6 +374,7 @@ class YouTubeViewModel @Inject constructor(
         val items: List<YtItem> = emptyList(),
         val loading: Boolean = false,
         val canLoadMore: Boolean = false,
+        val failed: Boolean = false,
         internal val group: MediaGroup? = null
     )
 
@@ -306,7 +386,7 @@ class YouTubeViewModel @Inject constructor(
     internal sealed interface Feed {
         data object Nothing : Feed
         class Rows(val rows: List<YtRow>) : Feed
-        class Grid(val group: MediaGroup) : Feed
+        class Grid(val group: MediaGroup, val subs: YtSubsPage? = null) : Feed
     }
 
     internal val deArrow = java.util.concurrent.ConcurrentHashMap<String, Pair<String?, String?>>()
@@ -318,6 +398,8 @@ class YouTubeViewModel @Inject constructor(
     internal var channelBlockOn = true
     internal var hiddenWords: List<String> = emptyList()
     internal var hiddenChannelIds: Set<String> = emptySet()
+    /** The card to take the highlight once the one it was on is taken off the page (YouTubeCardRefocus.kt). */
+    val refocusKey = MutableStateFlow<String?>(null)
 
     internal val resolved = java.util.concurrent.ConcurrentHashMap<String, YtPlayable>()
     internal var prefetchJob: Job? = null
@@ -339,10 +421,32 @@ class YouTubeViewModel @Inject constructor(
     internal var queue: List<YtItem> = emptyList()
     internal val played = HashSet<String>()
 
+    /** The playlist a video was started from, for Previous and Next; empty when it came from anywhere else. */
+    internal var playlist: List<YtItem> = emptyList()
+
     /** What will play after the video on now, once it's been picked. Shown as the "up next" card. */
     internal val _upNext = MutableStateFlow<YtItem?>(null)
     val upNext: StateFlow<YtItem?> = _upNext.asStateFlow()
     internal var upNextFor: String? = null
+    /** What the queue had next when that was picked (NuTubeQueue.kt). */
+    internal var upNextQueued: String? = null
+
+    /** What plays next, once its stream is found: (the video on now, the one after it). Shorts load it early. */
+    internal val _nextReady = MutableStateFlow<Pair<String, YtPlayable>?>(null)
+    val nextReady: StateFlow<Pair<String, YtPlayable>?> = _nextReady.asStateFlow()
+
+    /** The Short on screen in the Shorts player (ShortsPlayer.kt), or null when it's closed. */
+    internal val _short = MutableStateFlow<YtPlayable?>(null)
+    val short: StateFlow<YtPlayable?> = _short.asStateFlow()
+
+    /** Videos opened as Shorts, so what plays after one is another Short. */
+    internal val shortIds: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+    /** Where the list a video was opened from goes on (its row's or page's next page), for Shorts. */
+    internal var queueGroup: MediaGroup? = null
+    /** That list is all Shorts (the Shorts tab, a Shorts row). */
+    internal var queueAllShorts = false
+    /** YouTube's own Shorts feed has already been added after the list ran out. */
+    internal var queueUsedShortsFeed = false
 
     /** Videos played in this session, most recent last, so Previous can walk back. */
     internal val history = ArrayDeque<YtItem>()

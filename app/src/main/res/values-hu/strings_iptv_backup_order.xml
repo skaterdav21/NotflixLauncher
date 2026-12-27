@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Listák és kiegészítők sorrendje"</string>
     <string name="iptv_backup_order_sources_hint">"a nyilak mozgatnak egyet; az újak a végére kerülnek"</string>
     <string name="iptv_backup_order_qualities">"Minőségi sorrend"</string>
-    <string name="iptv_backup_order_qualities_hint">"tedd az FHD-t a 4K fölé, ha a 4K akadozik ezen a tévén"</string>
+    <string name="iptv_backup_order_qualities_hint">"tedd az FHD-t a 4K fölé, ha a 4K akadozik ezen az eszközön"</string>
     <string name="iptv_backup_order_quality_unknown">"A minőség nincs a névben"</string>
     <string name="iptv_backup_order_reset">"Vissza az alapértelmezett sorrendhez"</string>
     <string name="iptv_backup_order_no_sources">"Még nincs lista vagy kiegészítő"</string>

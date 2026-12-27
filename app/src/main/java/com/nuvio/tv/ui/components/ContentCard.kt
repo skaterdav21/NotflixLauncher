@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
@@ -56,7 +57,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -72,6 +72,7 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 import kotlinx.coroutines.delay
 
 private const val BACKDROP_ASPECT_RATIO = 16f / 9f
@@ -320,6 +321,7 @@ fun ContentCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .mobileTap(onClick, onLongPress) // A finger tap and long press on a phone
+                .spokenMore(onLongPress)
                 .onFocusChanged { state ->
                     val focusedNow = state.isFocused
                     if (needsFocusState) {
@@ -386,11 +388,8 @@ fun ContentCard(
                 ),
             shape = cardShape,
             containerColor = Color.Transparent,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = cardShape
-            ),
-            focusedScale = posterCardStyle.focusedScale
+            focusedBorder = nuvioPosterRing(posterCardStyle, cardShape),
+            focusedScale = nuvioPosterLift(posterCardStyle)
         ) {
             Box(
                 modifier = Modifier
@@ -543,6 +542,7 @@ fun ContentCard(
                                 focused = isFocused,
                                 style = MaterialTheme.typography.titleMedium,
                                 color = Color.White,
+                                modifier = Modifier.fillMaxWidth(),
                             )
                         }
                     }
@@ -699,7 +699,7 @@ fun ContentCard(
                                             NuvioTheme.spacing.hairline,
                                             NuvioTheme.extendedColors.textSecondary.copy(alpha = 0.55f)
                                         ),
-                                        shape = RoundedCornerShape(4.dp)
+                                        shape = RoundedCornerShape(NuvioTheme.radii.xs)
                                     )
                                     .padding(horizontal = NuvioTheme.spacing.sm, vertical = 2.dp),
                                 contentAlignment = Alignment.Center
@@ -758,6 +758,7 @@ private fun ContentCardCollapsedLabels(
             focused = focused,
             style = MaterialTheme.typography.titleMedium,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.clearAndSetSemantics {}, // The card above says it
         )
         releaseInfo?.let { info ->
             Spacer(modifier = Modifier.height(2.dp))

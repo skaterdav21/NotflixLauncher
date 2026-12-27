@@ -36,7 +36,7 @@ class ProfileManagerActiveProfileReadyTest {
                 every { confirmExitEnabled } returns flowOf(false)
                 every { startupSplashEnabled } returns flowOf(true)
             }
-            val manager = ProfileManager(store, mockk(relaxed = true), emptySet(), mockk(relaxed = true), StandardTestDispatcher(testScheduler))
+            val manager = ProfileManager(store, mockk(relaxed = true), emptySet(), mockk(relaxed = true), StandardTestDispatcher(testScheduler), mockk(relaxed = true))
             assertEquals(2, subscriptions)
 
             advanceUntilIdle()

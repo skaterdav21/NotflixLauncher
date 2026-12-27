@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"表示しない"</string>
+    <string name="nutube_sb_ask_all">"常に表示"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"オフ"</string>
+    <string name="nutube_hidden_rows_none">"なし"</string>
+    <string name="nutube_channel_pin">"固定する"</string>
+    <string name="nutube_sb_sponsor">"スポンサー"</string>
+    <string name="nutube_sb_selfpromo">"自己宣伝"</string>
+    <string name="nutube_sb_interaction">"高評価と登録のお願い"</string>
+    <string name="nutube_sb_intro">"イントロ"</string>
+    <string name="nutube_sb_outro">"エンディングと終了画面"</string>
+    <string name="nutube_sb_preview">"予告とおさらい"</string>
+    <string name="nutube_sb_music_offtopic">"音楽以外の部分"</string>
+    <string name="nutube_sb_filler">"本筋以外の部分"</string>
+    <string name="nutube_sb_highlight">"ハイライト"</string>
+    <string name="nutube_sb_segment">"区間"</string>
+    <string name="nutube_sb_skipped">"スキップ：%1$s"</string>
+    <string name="nutube_sb_jump_prompt">"ハイライトに移動しますか？"</string>
+    <string name="nutube_sb_ask_title">"スキップ前に確認"</string>
+    <string name="nutube_sb_ask_sub">"これらの種類は、OKを押すとスキップするカードを表示します。それ以外は自動でスキップします。"</string>
+    <string name="nutube_sb_ask_dialog_sub">"先に確認する種類を選ぶ"</string>
+    <string name="nutube_sb_highlight_title">"ハイライトへの移動を提案"</string>
+    <string name="nutube_sb_highlight_sub">"視聴者が動画の一番の見どころを登録していると、最初の数秒間、そこへ移動するカードを表示します"</string>
+    <string name="nutube_still_watching_setting">"視聴中か確認する"</string>
+    <string name="nutube_still_watching_setting_sub">"この時間ボタンが押されていないとき、自動再生で次の動画を始める前に確認します"</string>
+    <string name="nutube_channel_subscribers">"%1$s · 登録者数 %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"登録者数 %1$s"</string>
+    <string name="nutube_channel_play_newest">"最新を再生"</string>
+    <string name="nutube_channel_subscribed">"登録済み"</string>
+    <string name="nutube_channel_newest">"最新：%1$s"</string>
+    <string name="nutube_channel_pinned_toast">"固定しました。タブの下の「固定」の列にあります。"</string>
+    <string name="nutube_channel_unpinned_toast">"「固定」の列から外しました"</string>
+    <string name="nutube_pinned_unpin">"固定を解除"</string>
+    <string name="nutube_hide_row">"この行を非表示"</string>
+    <string name="nutube_hide_row_desc">"「%1$s」はホームに表示されなくなりました"</string>
+    <string name="nutube_hide_row_toast">"行を非表示にしました。設定 › nuTube › 非表示のホーム行で戻せます。"</string>
+    <string name="nutube_hidden_rows_title">"非表示のホーム行"</string>
+    <string name="nutube_hidden_rows_sub">"カードのメニューから非表示にした行です。選ぶと再び表示します。"</string>
+    <string name="nutube_hidden_rows_show">"ホームに再び表示"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="other">"%1$d時間後"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"チャンネル登録"</string>
+    <string name="nutube_channel_pinned">"固定済み"</string>
+    <string name="nutube_upright_title">"動画を縦向きで再生"</string>
+    <string name="nutube_upright_sub">"スマートフォンでは、YouTubeアプリのように動画が上部で再生され、下に詳細と関連動画が表示されます。全画面にするには、横向きにするか全画面ボタンをタップします。"</string>
+    <string name="nutube_full_screen">"全画面"</string>
+    <string name="nutube_full_screen_exit">"全画面を終了"</string>
+</resources>

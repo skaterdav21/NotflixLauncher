@@ -1,11 +1,13 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.util.toAbsoluteAlignment
+import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import android.view.KeyEvent as AndroidKeyEvent
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +60,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -87,6 +88,10 @@ import java.util.Locale
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -132,7 +137,20 @@ internal fun EpisodeCard(
     // when the running session has covered this exact episode.
     val showRewatchBadge = showCompletedBadge && isMarkedRewatched
     val showNotStartedBadge = !showCompletedBadge && !showProgress
-    val isUnavailable = remember(episode.available) { episode.available == false }
+    val releaseAt = remember(episode.released) { parseEpisodeReleaseInstant(episode.released)?.toEpochMilli() }
+    var beforeRelease by remember(releaseAt) {
+        mutableStateOf(releaseAt != null && System.currentTimeMillis() < releaseAt)
+    }
+    val isUnavailable = episode.available == false || beforeRelease
+    if (episode.available != false && beforeRelease && releaseAt != null) {
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        LaunchedEffect(lifecycle, releaseAt) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                delay(releaseAt - System.currentTimeMillis())
+                beforeRelease = false
+            }
+        }
+    }
     val cardBgColor = NuvioTheme.colors.BackgroundCard
     val isFocusedState = remember { mutableStateOf(false) }
     var isFocused by isFocusedState
@@ -261,7 +279,6 @@ internal fun EpisodeCard(
 
     val primaryColor = NuvioTheme.colors.Secondary
     val textPrimary = NuvioTheme.colors.TextPrimary
-    val focusRingBorder = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
 
     LightweightCard(
         onClick = {
@@ -274,6 +291,7 @@ internal fun EpisodeCard(
         modifier = Modifier
             .width(cardMetrics.cardWidth)
             .then(if (verticalPanel) Modifier.testTag("notflix-detail-episode-${episode.id}") else Modifier)
+            .mobileHold(onLongPress)
             .focusRequester(focusRequester)
             .onFocusChanged {
                 isFocused = it.isFocused
@@ -325,10 +343,7 @@ internal fun EpisodeCard(
             },
         shape = shape,
         containerColor = Color.Transparent,
-        focusedBorder = Border(
-            border = focusRingBorder,
-            shape = shape
-        )
+        focusedBorder = nuvioTileRing(shape)
     ) {
         if (verticalPanel) {
             NotflixEpisodeVisual(image = thumbnailRequest, title = episode.title.localizeEpisodeTitle(context),
@@ -356,16 +371,10 @@ internal fun EpisodeCard(
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        compositingStrategy =
-                            CompositingStrategy.Offscreen
-                    }
                     .clipToBounds()
 
                     //Gradient for text legibility
-                    .drawWithContent {
-                        drawContent()
-
+                    .drawWithCache {
                         // Floor-fade text-protection scrim across the whole card: fully transparent
                         // over the artwork up top, easing in gradually (no abrupt onset, which banded
                         // into a visible "line" over smooth/blurred thumbnails) and ramping to ~95%
@@ -384,10 +393,13 @@ internal fun EpisodeCard(
                             startY = 0f,
                             endY = size.height
                         )
-                        drawRect(
-                            brush = localBrush,
-                            alpha = if (isFocusedState.value) 1f else 0.94f
-                        )
+                        onDrawWithContent {
+                            drawContent()
+                            drawRect(
+                                brush = localBrush,
+                                alpha = if (isFocusedState.value) 1f else 0.94f
+                            )
+                        }
                     },
                 contentScale = ContentScale.Crop,
                 placeholder = bgPainter,
@@ -425,16 +437,19 @@ internal fun EpisodeCard(
                     )
                 }
 
+                val episodeName = episode.title.localizeEpisodeTitle(context)
                 FocusMarqueeText(
-                    text = episode.title.localizeEpisodeTitle(context),
+                    text = episodeName,
                     focused = isFocused && !suppressMarquee,
-                    style = titleStyle,
+                    modifier = Modifier.align(episodeName.contentTextDirection().toAbsoluteAlignment()),
+                    style = titleStyle.copy(textDirection = episodeName.contentTextDirection()),
                     color = textPrimary,
                 )
 
                 if (description.isNotBlank()) {
                     Text(
                         text = description,
+                        modifier = Modifier.align(description.contentTextDirection().toAbsoluteAlignment()),
                         style = descriptionStyle.copy(textDirection = description.contentTextDirection()),
                         maxLines = cardMetrics.descriptionMaxLines,
                         overflow = TextOverflow.Ellipsis

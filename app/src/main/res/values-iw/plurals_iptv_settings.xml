@@ -45,19 +45,4 @@
         <item quantity="two">"%1$d שניות"</item>
         <item quantity="other">"%1$d שניות"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"לפני יום"</item>
-        <item quantity="two">"לפני יומיים"</item>
-        <item quantity="other">"לפני %1$d ימים"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"לפני שבוע"</item>
-        <item quantity="two">"לפני שבועיים"</item>
-        <item quantity="other">"לפני %1$d שבועות"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"לפני חודש"</item>
-        <item quantity="two">"לפני חודשיים"</item>
-        <item quantity="other">"לפני %1$d חודשים"</item>
-    </plurals>
 </resources>

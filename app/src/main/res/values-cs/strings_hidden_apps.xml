@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Žádné"</string>
+    <string name="hidden_apps_title">"Skryté aplikace"</string>
+    <string name="hidden_apps_desc">"Aplikace, které jste skryli z řádku na domovské stránce, ze stránky aplikací nebo z rychlého nastavení. Výběrem aplikaci znovu zobrazíte."</string>
+    <string name="hidden_apps_dialog_sub">"Kde je která aplikace skrytá"</string>
+    <string name="hidden_apps_place_home">"Řádek na domovské stránce"</string>
+    <string name="hidden_apps_place_page">"Stránka aplikací"</string>
+    <string name="hidden_apps_place_gear">"Rychlé nastavení"</string>
+    <string name="hidden_apps_show_everywhere">"Zobrazit všude"</string>
+    <string name="hidden_apps_show_home">"Zobrazit v řádku na domovské stránce"</string>
+    <string name="hidden_apps_show_page">"Zobrazit na stránce aplikací"</string>
+    <string name="hidden_apps_show_gear">"Zobrazit v rychlém nastavení"</string>
+    <string name="app_action_hide_from_gear">"Skrýt z rychlého nastavení"</string>
+</resources>

@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">சேமி</string>
+    <string name="live_tv_list_channels_title">"பட்டியல் சேனல்கள்"</string>
+    <string name="live_tv_list_channels_description">"பட்டியல் சேனல், நீங்கள் குறித்த பட்டியல்களில் உள்ளவற்றை நேரலை டிவி போல ஒன்றன்பின் ஒன்றாக இயக்கும். தொடர்களில் அடுத்த எபிசோட் இயங்கும்."</string>
+    <string name="live_tv_list_channel_new">"புதிய பட்டியல் சேனல்"</string>
+    <string name="live_tv_list_channel_edit">"பட்டியல் சேனலைத் திருத்து"</string>
+    <string name="live_tv_list_channel_name_hint">"சேனல் பெயர் (விருப்பம்)"</string>
+    <string name="live_tv_list_channel_lists_heading">"இந்த சேனலில் உள்ள பட்டியல்கள்"</string>
+    <string name="live_tv_list_channel_loading_lists">"உங்கள் பட்டியல்களைத் தேடுகிறது…"</string>
+    <string name="live_tv_list_channel_no_lists">"பட்டியல்கள் இல்லை. கேட்டலாக் உள்ள ஆடானை நிறுவவும் அல்லது தொகுப்பை உருவாக்கவும்."</string>
+    <string name="live_tv_list_channel_delete">"சேனலை நீக்கு"</string>
+    <string name="live_tv_list_channel_none">"பட்டியல் சேனல்கள் இன்னும் இல்லை"</string>
+    <string name="live_tv_list_channel_summary">"%1$d பட்டியல்கள்"</string>
+    <string name="live_tv_list_finding">"%1$s-க்கான ஸ்ட்ரீமைத் தேடுகிறது…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox %1$s-ஐப் பதிவிறக்குகிறது…"</string>
+    <string name="live_tv_list_unavailable_reason">"இந்த சேனலை இயக்க முடியவில்லை: %1$s"</string>
 </resources>

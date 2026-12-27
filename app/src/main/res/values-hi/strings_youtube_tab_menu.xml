@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"छिपाएँ"</string>
+    <string name="nutube_tab_hide_description">"इसे सेटिंग्स › nuTube › दिखने वाले टैब से वापस लाएँ"</string>
+    <string name="nutube_tab_move_hint">"बाएँ और दाएँ से खिसकाएँ, फिर रखने के लिए OK दबाएँ"</string>
+</resources>

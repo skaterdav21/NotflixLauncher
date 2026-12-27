@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Налаштувати для цього телевізора"</string>
-    <string name="tv_setup_desc">"Перевіряє приставку, екран і звукову систему та пропонує налаштування."</string>
-    <string name="tv_setup_intro">"Зчитує, що підтримують приставка, екран і звукова система, і пропонує налаштування, кожне з причиною. Застосовуються лише пропозиції на основі зчитаних даних. «Скасувати» повертає все як було."</string>
-    <string name="tv_setup_checking">"Перевірка телевізора…"</string>
+    <string name="tv_setup_title">"Налаштувати для цього пристрою"</string>
+    <string name="tv_setup_desc">"Перевіряє пристрій, екран і звукову систему та пропонує налаштування."</string>
+    <string name="tv_setup_intro">"Зчитує, що підтримують пристрій, екран і звукова система, і пропонує налаштування, кожне з причиною. Застосовуються лише пропозиції на основі зчитаних даних. «Скасувати» повертає все як було."</string>
+    <string name="tv_setup_checking">"Перевірка пристрою…"</string>
     <string name="tv_setup_fact_memory">"Пам’ять: %1$s ГБ"</string>
     <string name="tv_setup_fact_screen">"Екран: %1$s, %2$s Гц"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"На ваш вибір"</string>
     <string name="tv_setup_check_yourself">"Перевірте самі"</string>
     <string name="tv_setup_apply_title">"Застосувати всі пропозиції"</string>
-    <string name="tv_setup_apply_none">"Усе вже підходить цьому телевізору."</string>
+    <string name="tv_setup_apply_none">"Усе вже підходить цьому пристрою."</string>
     <string name="tv_setup_undo_title">"Скасувати"</string>
     <string name="tv_setup_undo_subtitle">"Повертає налаштування, змінені останнім «Застосувати всі»."</string>
     <string name="tv_setup_recheck_title">"Перевірити знову"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Цей екран підтримує лише %1$s Гц, тож перемикання нічого не дає, але може затемнити картинку."</string>
     <string name="tv_setup_live_afr_title">"Підлаштування частоти кадрів (Live TV)"</string>
     <string name="tv_setup_res_title">"Підлаштування роздільності"</string>
-    <string name="tv_setup_res_choice">"Визначає, хто масштабує низькі роздільності: телевізор чи приставка. Що виглядає краще, залежить від телевізора, тож вирішувати вам."</string>
+    <string name="tv_setup_res_choice">"Визначає, хто масштабує низькі роздільності: телевізор чи пристрій. Що виглядає краще, залежить від телевізора, тож вирішувати вам."</string>
     <string name="tv_setup_res_inert">"У цього екрана одна роздільність, тож це нічого не робить."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision профіль 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Цей екран показує Dolby Vision: «Авто» перетворює профіль 7, щоб він ішов як Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Звук іде через %1$s, що передає вихідні формати. Примусовий Dolby Digital лише знижує якість."</string>
     <string name="tv_setup_ac3_unknown">"Звук іде не через HDMI (або це не зчитується). Лишайте ввімкненим, лише якщо використовуєте оптичний кабель."</string>
     <string name="tv_setup_managed_title">"Хай застосунок вибере буфер"</string>
-    <string name="tv_setup_managed_reason">"Підібрано під %1$s ГБ пам’яті приставки, щоб її завжди вистачало."</string>
+    <string name="tv_setup_managed_reason">"Підібрано під %1$s ГБ пам’яті пристрою, щоб її завжди вистачало."</string>
     <string name="tv_setup_large_title">"Дозволити великий буфер"</string>
-    <string name="tv_setup_large_small_box">"У приставки %1$s ГБ пам’яті, замало для великого буфера."</string>
-    <string name="tv_setup_large_ok">"У приставки %1$s ГБ пам’яті, вистачає в будь-якому разі."</string>
+    <string name="tv_setup_large_small_box">"Пристрій має %1$s ГБ пам’яті, замало для великого буфера."</string>
+    <string name="tv_setup_large_ok">"Пристрій має %1$s ГБ пам’яті, вистачає в будь-якому разі."</string>
     <string name="tv_setup_tunneling_title">"Тунельне відтворення"</string>
     <string name="tv_setup_tunneling_reason">"На деяких приставках із ним бувають проблеми з перемотуванням або синхронізацією звуку, і заздалегідь цього не дізнатися. Вимкніть, якщо помітите."</string>
     <plurals name="tv_setup_apply_count">
@@ -74,4 +74,13 @@
         <item quantity="many">"Змінено %d"</item>
         <item quantity="other">"Змінено %d"</item>
     </plurals>
+    <string name="best_match_title">"Найкращий варіант"</string>
+    <string name="best_match_sub">"Шукає джерела, щойно відкривається сторінка, і вибирає найкраще для цього пристрою, щоб усе було готово, коли ви натиснете «Відтворити». Вибір показано під назвою та як «Відтворити найкраще» вгорі списку джерел. Вимкніть, якщо якийсь адон додає або завантажує вміст під час пошуку."</string>
+    <string name="load_before_play_title">Завантажувати до відтворення</string>
+    <string name="load_before_play_sub">Завантажує перші секунди вибраного відео, поки відкрита сторінка фільму чи серіалу, щоб воно швидше почалося після натискання «Дивитися». Витрачає трохи даних, навіть якщо ви його не ввімкнете. Ніколи через мобільну мережу.</string>
+    <string name="switch_sources_that_stop_title">"Змінювати джерела, що постійно зупиняються"</string>
+    <string name="switch_sources_that_stop_sub">"Якщо джерело зависло або постійно переривається під час перегляду, Nuvio перевіряє інші й продовжує зі швидшого з того самого місця. Якщо джерело вибрали ви, спершу запитує."</string>
+    <string name="source_stops_title">"Це джерело постійно зупиняється"</string>
+    <string name="source_stops_body">"Воно завантажується недостатньо швидко. Інше джерело може грати плавніше, з того самого місця."</string>
+    <string name="source_stopped_switched">"Попереднє джерело постійно зупинялося. Відтворюється інше."</string>
 </resources>

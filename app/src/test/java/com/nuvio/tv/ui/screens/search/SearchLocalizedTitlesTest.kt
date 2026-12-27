@@ -65,7 +65,7 @@ class SearchLocalizedTitlesTest {
         }
         vm = SearchViewModel(
             addonRepository = mockk(relaxed = true), catalogRepository = mockk(relaxed = true),
-            metaRepository = mockk(relaxed = true), discoverSelectionDataStore = mockk(relaxed = true),
+            metaRepository = mockk(relaxed = true),
             layoutPreferenceDataStore = layout,
             searchHistoryDataStore = mockk(relaxed = true) { every { recentSearches } returns flowOf(emptyList()) },
             watchProgressRepository = mockk(relaxed = true) { every { observeWatchedMovieIds() } returns flowOf(emptySet()) },

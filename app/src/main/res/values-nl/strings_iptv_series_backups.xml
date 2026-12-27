@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">Bekeken</string>
     <string name="iptv_recordings_new">NIEUW</string>
     <string name="iptv_recordings_breadcrumb">Opnames  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"En nog %d opname nu bezig"</item>
+        <item quantity="other">"En nog %d opnames nu bezig"</item>
+    </plurals>
 </resources>

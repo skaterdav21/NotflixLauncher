@@ -127,13 +127,13 @@ data class SubtitleStyleSettings(
     val size: Int = 120, // Percentage (50-200)
     val verticalOffset: Int = 5, // Percentage from bottom (-20 to 50)
     val bold: Boolean = false,
-    val textColor: Int = Color.White.toArgb(),
+    val textColor: Int = Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val backgroundColor: Int = Color.Transparent.toArgb(),
     val outlineEnabled: Boolean = true,
-    val outlineColor: Int = Color.Black.toArgb(),
+    val outlineColor: Int = Color.Black.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val outlineWidth: Int = OUTLINE_WIDTH_DEFAULT, // 1-5
     val hdrStyleEnabled: Boolean = false,
-    val hdrTextColor: Int = Color.White.toArgb(),
+    val hdrTextColor: Int = Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
     val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT, // 0-100, see hdrBrightnessFactor
     val hdrDimPlayerControls: Boolean = false,
     val fontId: String = SubtitleFonts.DEFAULT,
@@ -227,7 +227,8 @@ data class BufferSettings(
     companion object {
         const val DEFAULT_MIN_BUFFER_MS = 15_000
         const val DEFAULT_MAX_BUFFER_MS = 45_000
-        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 5_000
+        /** Fork: 5 seconds until 1.3.0 beta 2; a stall still waits for more ([DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS]). */
+        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 1_500
         const val DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS = 3_000
         const val DEFAULT_TARGET_BUFFER_SIZE_MB: Int = 50
         const val DEFAULT_BACK_BUFFER_DURATION_MS = 0
@@ -309,6 +310,10 @@ data class PlayerSettings(
     val libassRenderScale: LibassRenderScale = LibassRenderScale.FULL,
     val libassRenderMode: LibassRenderMode = LibassRenderMode.DEFAULT,
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
+    /** Dual subtitles: the second line's own look (follows the main style where left null). */
+    val secondSubtitleStyle: SecondSubtitleStyle = SecondSubtitleStyle(),
+    /** Dual subtitles: turn the second line on in this language when a video has it (ours). */
+    val secondSubtitleAutoLanguage: String? = null,
     val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     val bufferSettings: BufferSettings = BufferSettings(),
     // Audio settings
@@ -376,7 +381,10 @@ data class PlayerSettings(
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
     val streamAutoPlayNextEpisodeEnabled: Boolean = true, // Notflix: the next episode starts by itself, as on Netflix.
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
-    val streamAutoPlayFallbackOnFailure: Boolean = false,
+    // Fork: on, so a source that fails makes way for the next. Upstream has it off.
+    val streamAutoPlayFallbackOnFailure: Boolean = true,
+    /** A source that keeps stopping while it plays makes way for a smoother one. */
+    val switchSourcesThatStop: Boolean = true,
     val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,
     val streamAutoPlayFallbackStartupTimeoutSeconds: Int = DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
@@ -384,6 +392,7 @@ data class PlayerSettings(
     val streamAutoPlayTimeoutSeconds: Int = 10,
     val preloadNextEpisodeSources: Boolean = true,
     val bestMatch: Boolean = true,
+    val loadBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,

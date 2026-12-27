@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  আরও পড়তে নিচে"</string>
+    <string name="iptv_gt_read_up">"▲  ফিরতে ওপরে"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  পড়তে ওপরে / নিচে"</string>
+    <string name="iptv_gt_kind_show">"অনুষ্ঠান"</string>
+    <string name="iptv_gt_recording">"রেকর্ড হচ্ছে"</string>
+    <string name="iptv_gt_hours_part">"%1$s ঘণ্টা"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$dটি তালিকা"</item>
+        <item quantity="other">"%1$dটি তালিকা"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%2$d-এর %1$dটি বাছা হয়েছে"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. আপনার ফোন এই টিভির একই Wi-Fi-তে রাখুন।\n2. ফোনের ক্যামেরা দিয়ে কোডটি স্ক্যান করুন।\n3. লোগোর ওয়েব ঠিকানা পেস্ট করে টিভিতে পাঠান-এ ট্যাপ করুন।"</string>
+    <string name="iptv_gt_updating">"Live TV আপডেট হচ্ছে…"</string>
+    <string name="iptv_gt_from_time">"%1$s থেকে"</string>
+    <string name="iptv_gt_live_time">"লাইভ %1$s"</string>
+    <string name="iptv_gt_behind_live">"লাইভের %1$s পেছনে"</string>
+    <string name="iptv_gt_key_back">"ব্যাক"</string>
+    <string name="iptv_gt_key_switch_list">"তালিকা বদলান"</string>
+    <string name="iptv_gt_key_pick_list">"তালিকা বাছুন"</string>
+    <string name="iptv_gt_key_next_list">"পরের তালিকা"</string>
+    <string name="iptv_gt_key_games">"খেলা"</string>
+    <string name="iptv_gt_key_channels">"চ্যানেল"</string>
+    <string name="iptv_gt_key_game_info">"খেলার তথ্য বা চ্যানেল বাছুন"</string>
+    <string name="iptv_gt_key_watch">"দেখুন"</string>
+    <string name="iptv_gt_key_close_row">"সারি বন্ধ করুন"</string>
+    <string name="iptv_gt_now_watching">"●  এখন দেখছেন: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s এখন চালানো যাচ্ছে না"</string>
+    <string name="iptv_gt_last_channel">"শেষ চ্যানেল"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" তার টাইম জোন জানায়নি, তাই রিপ্লে ভুল সময়ে শুরু হতে পারে। সেটিংস-এ প্লেলিস্টের মেনুতে ক্যাচ-আপ টাইম জোন থেকে বেছে নিন"</string>
+    <string name="iptv_gt_mono">"মনো"</string>
+    <string name="iptv_gt_stereo">"স্টেরিও"</string>
+    <string name="iptv_gt_sound_channels">"%1$d চ্যানেল"</string>
+</resources>

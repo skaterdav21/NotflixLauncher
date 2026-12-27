@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d utwór"</item>
+        <item quantity="few">"%1$d utwory"</item>
+        <item quantity="many">"%1$d utworów"</item>
+        <item quantity="other">"%1$d utworu"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d folder"</item>
+        <item quantity="few">"%1$d foldery"</item>
+        <item quantity="many">"%1$d folderów"</item>
+        <item quantity="other">"%1$d folderu"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d utwór · wróć tam, gdzie skończyłeś"</item>
+        <item quantity="few">"%1$d utwory · wróć tam, gdzie skończyłeś"</item>
+        <item quantity="many">"%1$d utworów · wróć tam, gdzie skończyłeś"</item>
+        <item quantity="other">"%1$d utworu · wróć tam, gdzie skończyłeś"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d utwór · te, do których wracasz"</item>
+        <item quantity="few">"%1$d utwory · te, do których wracasz"</item>
+        <item quantity="many">"%1$d utworów · te, do których wracasz"</item>
+        <item quantity="other">"%1$d utworu · te, do których wracasz"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playlista · na urządzeniu i w YouTube Music"</item>
+        <item quantity="few">"%1$d playlisty · na urządzeniu i w YouTube Music"</item>
+        <item quantity="many">"%1$d playlist · na urządzeniu i w YouTube Music"</item>
+        <item quantity="other">"%1$d playlisty · na urządzeniu i w YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d wykonawca · których obserwujesz w YouTube Music"</item>
+        <item quantity="few">"%1$d wykonawcy · których obserwujesz w YouTube Music"</item>
+        <item quantity="many">"%1$d wykonawców · których obserwujesz w YouTube Music"</item>
+        <item quantity="other">"%1$d wykonawcy · których obserwujesz w YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d utwór · %2$s · działa offline"</item>
+        <item quantity="few">"%1$d utwory · %2$s · działa offline"</item>
+        <item quantity="many">"%1$d utworów · %2$s · działa offline"</item>
+        <item quantity="other">"%1$d utworu · %2$s · działa offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s na urządzeniu"</string>
+    <string name="music_downloads_size_free">"wolne %1$s"</string>
+    <string name="music_downloads_active_and_saved">"Pobierane: %1$d · na urządzeniu: %2$d"</string>
+    <string name="music_emby_page_title">"Muzyka Emby"</string>
+    <string name="music_emby_reading_albums">"Wczytywanie albumów…"</string>
+    <string name="music_emby_reading_tracks">"Wczytywanie utworów…"</string>
+    <string name="music_emby_albums_error">"Nie udało się wczytać albumów."</string>
+    <string name="music_emby_album_error">"Nie udało się wczytać tego albumu."</string>
+    <string name="music_emby_no_albums">"Brak albumów muzycznych na tym serwerze. Sprawdź, czy biblioteka jest udostępniona Twojemu użytkownikowi."</string>
+    <string name="music_emby_no_tracks">"Ten album nie ma utworów."</string>
+    <string name="music_webdav_root">"Biblioteka muzyki"</string>
+    <string name="music_webdav_folder">"Folder"</string>
+    <string name="music_webdav_folder_error">"Nie udało się odczytać tego folderu."</string>
+    <string name="music_gemini_suggestions_on">"Propozycje włączone"</string>
+    <string name="music_gemini_suggestions_off">"Propozycje wyłączone"</string>
+    <string name="music_gemini_paste_first">"Najpierw wklej klucz API Gemini."</string>
+    <string name="music_gemini_add_first">"Najpierw dodaj klucz API Gemini."</string>
+    <string name="music_gemini_key_saved">"Zapisano klucz Gemini."</string>
+    <string name="music_gemini_key_removed">"Usunięto klucz Gemini."</string>
+    <string name="music_gemini_nothing_playable">"Tym razem Gemini nie zwróciło nic do odtworzenia."</string>
+    <string name="music_gemini_updated">"Zaktualizowano propozycje Gemini."</string>
+    <string name="music_gemini_failed">"Nie udało się pobrać propozycji Gemini."</string>
+    <string name="music_gemini_cleared">"Wyczyszczono propozycje."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"Gotowa %1$d propozycja; nie znaleziono: %2$d."</item>
+        <item quantity="few">"Gotowe %1$d propozycje; nie znaleziono: %2$d."</item>
+        <item quantity="many">"Gotowych %1$d propozycji; nie znaleziono: %2$d."</item>
+        <item quantity="other">"Gotowej %1$d propozycji; nie znaleziono: %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Do wyszukiwania plików muzycznych potrzebny jest dostęp do pamięci."</string>
+    <string name="music_local_scan_failed">"Skanowanie muzyki na urządzeniu nie powiodło się."</string>
+    <string name="music_source_download">"Pobrane"</string>
+    <string name="music_source_addon">"Dodatek"</string>
+    <string name="music_lyrics_none">"Nie znaleziono tekstu tego utworu."</string>
+    <string name="music_quality_low">"Niska"</string>
+    <string name="music_quality_medium">"Średnia"</string>
+    <string name="music_quality_high">"Wysoka"</string>
+    <string name="music_quality_low_detail">"~96 kb/s · oszczędza dane"</string>
+    <string name="music_quality_medium_detail">"~192 kb/s"</string>
+    <string name="music_quality_high_detail">"Najlepsza dostępna"</string>
+    <string name="music_lossless_via">"Wyjście obsługujące dźwięk bezstratny: %1$s"</string>
+    <string name="music_lossless_no">"Bieżące wyjście nie przenosi dźwięku bezstratnego"</string>
+    <string name="music_output_usb">"audio USB"</string>
+    <string name="music_output_wired">"wyjście przewodowe"</string>
+    <string name="music_output_dock">"stacja dokująca"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Gotowe do odtwarzania"</string>
+</resources>

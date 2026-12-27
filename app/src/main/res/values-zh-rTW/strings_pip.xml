@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">子母畫面</string>
+    <string name="pip_full_screen">全螢幕</string>
+    <string name="pip_move">移動視窗</string>
+    <string name="pip_close">關閉</string>
+    <string name="pip_hold_back_hint">長按&lt;b&gt;返回&lt;/b&gt;顯示控制項</string>
+    <string name="pip_size_title">子母畫面大小</string>
+    <string name="pip_size_sub">nuTube 和電視直播小視窗的大小。小視窗在螢幕上時，長按返回可顯示按鈕：暫停、全螢幕、移動和關閉。</string>
+    <string name="pip_size_small">小</string>
+    <string name="pip_size_medium">中</string>
+    <string name="pip_size_large">大</string>
+</resources>

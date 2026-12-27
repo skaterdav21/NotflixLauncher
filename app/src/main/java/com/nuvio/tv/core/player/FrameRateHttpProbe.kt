@@ -79,8 +79,8 @@ fun FrameRateUtils.detectFrameRateWithOkHttpProbe(
             //
             // Pass 1 uses a truncated head range only — never run MediaExtractor timestamp
             // sampling here. Sampling ~350 frames on an incomplete MKV/MP4 can hang for the
-            // full OkHttp preflight budget and starve NextLib/extractor fallbacks (MPV total
-            // AFR await is only ~18s). Declared KEY_FRAME_RATE / NextLib on the head chunk is enough.
+            // full OkHttp preflight budget and starve Ffmpeg/extractor fallbacks (MPV total
+            // AFR await is only ~18s). Declared KEY_FRAME_RATE / Ffmpeg on the head chunk is enough.
             if (isMkvDetected) {
                 val mkvDetection = probeMkvFromHeadAndSparseTracks(
                     context = context,
@@ -91,7 +91,7 @@ fun FrameRateUtils.detectFrameRateWithOkHttpProbe(
                     isCancelled = isCancelled
                 )
                 if (mkvDetection != null) return mkvDetection
-                Log.d(TAG, "MKV OkHttp probe exhausted; aborting for full-URL NextLib/extractor fallback")
+                Log.d(TAG, "MKV OkHttp probe exhausted; aborting for full-URL Ffmpeg/extractor fallback")
                 return null
             }
 
@@ -247,7 +247,7 @@ internal fun FrameRateUtils.probeMkvFromHeadAndSparseTracks(
         return null
     }
 
-    // Tracks already fully in the safe prefix but NextLib still failed — sparse won't help
+    // Tracks already fully in the safe prefix but Ffmpeg still failed — sparse won't help
     // (likely missing DefaultDuration). Fall through to full-URL fallbacks.
     if (layout.tracksCompleteInPrefix) {
         Log.d(TAG, "MKV Tracks already complete in head but FPS not found; skipping sparse probe")

@@ -14,4 +14,7 @@
     <string name="iptv_gp_your_group">"Nhóm của bạn"</string>
     <string name="iptv_gp_group_not_found">"Không tìm thấy nhóm"</string>
     <string name="iptv_gp_not_in_playlists">"Hiện không có trong danh sách phát của bạn"</string>
+    <string name="iptv_gp_nutube_connected">"Tài khoản nuTube của bạn đã được kết nối"</string>
+    <string name="iptv_gp_nutube_get_code">"Lấy mã để nhập tại youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Trên điện thoại hoặc máy tính, truy cập %1$s rồi nhập:"</string>
 </resources>

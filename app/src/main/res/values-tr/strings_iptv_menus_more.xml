@@ -6,8 +6,12 @@
     <string name="iptv_mx_view_label">Görünüm: %1$s</string>
     <string name="iptv_mx_show_more">%1$d tane daha göster</string>
     <string name="iptv_mx_ch_line">KN: %1$s</string>
-    <string name="iptv_mx_tag_playing">OYNATILIYOR</string>
     <string name="iptv_mx_watching">İzleniyor</string>
     <string name="iptv_mx_channels">"Kanallar"</string>
     <string name="iptv_mx_a11y_playing">Oynatılıyor</string>
+    <string name="iptv_mx_tag_upcoming">"YAKINDA"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"%d kanal daha eşleşiyor"</item>
+        <item quantity="other">"%d kanal daha eşleşiyor"</item>
+    </plurals>
 </resources>

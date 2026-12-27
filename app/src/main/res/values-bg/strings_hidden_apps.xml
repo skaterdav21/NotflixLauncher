@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Няма"</string>
+    <string name="hidden_apps_title">"Скрити приложения"</string>
+    <string name="hidden_apps_desc">"Приложения, които сте скрили от реда в Начало, страницата с приложения или бързите настройки. Изберете някое, за да го покажете отново."</string>
+    <string name="hidden_apps_dialog_sub">"Къде е скрито всяко приложение"</string>
+    <string name="hidden_apps_place_home">"Ред в Начало"</string>
+    <string name="hidden_apps_place_page">"Страница с приложения"</string>
+    <string name="hidden_apps_place_gear">"Бързи настройки"</string>
+    <string name="hidden_apps_show_everywhere">"Показване навсякъде"</string>
+    <string name="hidden_apps_show_home">"Показване в реда в Начало"</string>
+    <string name="hidden_apps_show_page">"Показване на страницата с приложения"</string>
+    <string name="hidden_apps_show_gear">"Показване в бързите настройки"</string>
+    <string name="app_action_hide_from_gear">"Скриване от бързите настройки"</string>
+</resources>

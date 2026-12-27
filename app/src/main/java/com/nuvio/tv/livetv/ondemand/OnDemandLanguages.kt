@@ -132,6 +132,35 @@ class OnDemandLanguages @Inject constructor(
         return f
     }
 
+    /** Every name TMDB has for a title, and its year. */
+    data class Names(val names: List<String>, val year: Int?)
+
+    private val namesCache = com.nuvio.tv.livetv.data.boundedCache<String, Names>(200)
+
+    /** The title's original, translated and other names, in one short request (null when TMDB didn't answer). */
+    suspend fun names(kind: VodKind, tmdbId: Int): Names? {
+        val key = "${kind.key}$tmdbId"
+        namesCache[key]?.let { return it }
+        val found = withTimeoutOrNull(NAMES_WAIT_MS) {
+            runCatching {
+                if (kind == VodKind.SERIES) tmdbApi.getTvNames(tmdbId, KEY).body()?.let { r ->
+                    names(listOf(r.name, r.originalName), r.alternativeTitles?.tvTitles, r.translations?.translations?.map { it.data?.name }, r.firstAirDate)
+                } else tmdbApi.getMovieNames(tmdbId, KEY).body()?.let { r ->
+                    names(listOf(r.title, r.originalTitle), r.alternativeTitles?.movieTitles, r.translations?.translations?.map { it.data?.title }, r.releaseDate)
+                }
+            }.rethrowCancel().getOrNull()
+        } ?: return null
+        namesCache[key] = found
+        return found
+    }
+
+    private fun names(own: List<String?>, other: List<com.nuvio.tv.data.remote.api.TmdbAlternativeTitle>?, translated: List<String?>?, date: String?) = Names(
+        // Two-letter nicknames would match far too much.
+        (own + (translated.orEmpty() + other.orEmpty().map { it.title }).filter { (it?.trim()?.length ?: 0) >= 3 })
+            .mapNotNull { it?.trim()?.takeIf { n -> n.isNotEmpty() } }.distinct(),
+        date?.take(4)?.toIntOrNull()
+    )
+
     /** The title's original language ("en", "fr"…), "" when TMDB doesn't know it, null when TMDB couldn't be reached. */
     private suspend fun lookup(item: VodItem): String? {
         val key = OnDemandDatabase.languageKey(item)
@@ -208,6 +237,8 @@ class OnDemandLanguages @Inject constructor(
         private const val TAG = "OnDemandLang"
         private val KEY = BuildConfig.TMDB_API_KEY
         private const val AT_ONCE = 6
+        /** How long a stream list waits for a title's other names. */
+        private const val NAMES_WAIT_MS = 5_000L
         private const val BATCH = 600
         private const val SAVE_EVERY = 30
         /** A title TMDB didn't know is asked about again after a month. */

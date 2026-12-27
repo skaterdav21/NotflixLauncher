@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Οι τίτλοι από τον διακομιστή πολυμέσων σας δεν μπορούν να προστεθούν σε αυτή τη βιβλιοθήκη. Ενεργοποιήστε τη «Χρήση μεταδεδομένων πρόσθετων» για τον διακομιστή, ώστε να αποθηκεύονται εδώ.</string>
     <string name="library_source_servers">Διακομιστές</string>
     <string name="library_servers_empty_title">Δεν έχουν επιλεγεί βιβλιοθήκες</string>
-    <string name="library_servers_empty_message">Επιλέξτε ποιες βιβλιοθήκες θα εμφανίζονται στις Ρυθμίσεις, στην ενότητα Περιεχόμενο &amp; Ανακάλυψη και έπειτα Διακομιστές πολυμέσων.</string>
+    <string name="library_servers_empty_message">Επιλέξτε ποιες βιβλιοθήκες θα εμφανίζονται στις Ρυθμίσεις, στην ενότητα Περιεχόμενο &amp; Πρόσθετα και έπειτα Διακομιστές πολυμέσων.</string>
     <string name="library_server_load_failed">Αποτυχία φόρτωσης: %1$s</string>
     <string name="plex_add_description">Συνδεθείτε με κωδικό στο plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Συνδέστε αυτή την τηλεόραση στον λογαριασμό σας Plex. Ο κωδικός πρόσβασης Plex δεν εισάγεται ποτέ εδώ.</string>
+    <string name="plex_sign_in_subtitle">Συνδέστε αυτή τη συσκευή στον λογαριασμό σας Plex. Ο κωδικός πρόσβασης Plex δεν εισάγεται ποτέ εδώ.</string>
     <string name="servers_code_starting">Λήψη κωδικού…</string>
     <string name="plex_code_instructions">Στο κινητό ή τον υπολογιστή σας, ανοίξτε το %1$s, συνδεθείτε στο Plex και εισαγάγετε αυτόν τον κωδικό.</string>
     <string name="plex_code_waiting">Αναμονή εισαγωγής του κωδικού…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Εκτός σύνδεσης</string>
     <string name="plex_reach_relay_detail">Το Plex Relay περιορίζει την ποιότητα βίντεο</string>
-    <string name="plex_reach_offline_detail">Μη προσβάσιμος από αυτή την τηλεόραση</string>
+    <string name="plex_reach_offline_detail">Μη προσβάσιμος από αυτή τη συσκευή</string>
     <string name="plex_users_title">Επιλέξτε χρήστη Plex Home</string>
     <string name="plex_users_subtitle">Ποιος παρακολουθεί στο %1$s;</string>
     <string name="plex_user_admin">Διαχειριστής</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Εισαγάγετε τη διεύθυνση με την οποία ανοίγετε το Silo σε ένα πρόγραμμα περιήγησης.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Αναζήτηση Silo…</string>
-    <string name="silo_code_subtitle">Εγκρίνετε αυτή την τηλεόραση στο %1$s από το κινητό ή τον υπολογιστή σας.</string>
+    <string name="silo_code_subtitle">Εγκρίνετε αυτή τη συσκευή στο %1$s από το κινητό ή τον υπολογιστή σας.</string>
     <string name="silo_code_instructions">Σαρώστε τον κωδικό ή ανοίξτε αυτή τη διεύθυνση σε συνδεδεμένη συσκευή και εισαγάγετε τον κωδικό.</string>
     <string name="silo_code_waiting">Αναμονή έγκρισης…</string>
     <string name="silo_code_denied">Η σύνδεση απορρίφθηκε.</string>

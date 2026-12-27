@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"الصفحات"</string>
+    <string name="button_mapper_page_discover">"استكشاف"</string>
+    <string name="button_mapper_page_music">"الموسيقى"</string>
+    <string name="button_mapper_page_calendar">"التقويم"</string>
+    <string name="button_mapper_page_sports">"الرياضة"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"التسجيلات"</string>
+    <string name="button_mapper_page_downloads">"التنزيلات"</string>
+    <string name="button_mapper_page_collections">"المجموعات"</string>
+    <string name="button_mapper_open_page">"فتح %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"صفحة التطبيقات"</string>
+    <string name="button_mapper_open_page_subtitle">"فتح صفحة %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"فتح الإعدادات السريعة"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">فتح الإعدادات السريعة فوق ما يظهر على الشاشة</string>
+    <string name="button_mapper_open_google_home">"فتح Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"فتح لوحة Google Home في الإعدادات السريعة (Google TV فقط)"</string>
+    <string name="button_mapper_open_now_playing">"الانتقال إلى ما يُشغَّل الآن"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"فتح ما يتم تشغيله: الموسيقى أو فيديو nuTube أو التطبيق الذي يعمل"</string>
+    <string name="button_mapper_background_audio_play_pause">"تشغيل/إيقاف صوت الخلفية مؤقتًا"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"إيقاف أو استئناف ما تعرضه بطاقة قيد التشغيل الآن في الرئيسية، حتى أثناء عرض فيديو"</string>
+    <string name="button_mapper_open_recent_apps">"فتح التطبيقات الأخيرة"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"فتح شاشة التطبيقات الأخيرة في Android (تحتاج إلى تجاوز زر Home، وليست متوفرة في كل تلفزيون)"</string>
+</resources>

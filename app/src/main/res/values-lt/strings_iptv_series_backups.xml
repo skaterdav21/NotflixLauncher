@@ -23,4 +23,10 @@
     <string name="iptv_recordings_watched">Žiūrėta</string>
     <string name="iptv_recordings_new">NAUJA</string>
     <string name="iptv_recordings_breadcrumb">Įrašai  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Ir dar %d įrašomas dabar"</item>
+        <item quantity="few">"Ir dar %d įrašomi dabar"</item>
+        <item quantity="many">"Ir dar %d įrašomo dabar"</item>
+        <item quantity="other">"Ir dar %d įrašomų dabar"</item>
+    </plurals>
 </resources>

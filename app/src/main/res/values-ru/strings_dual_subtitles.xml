@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Выкл"</string>
+    <string name="dual_sub_size">"Размер"</string>
+    <string name="dual_sub_color">"Цвет"</string>
+    <string name="dual_sub_color_white">"Белый"</string>
+    <string name="dual_sub_color_yellow">"Желтый"</string>
+    <string name="dual_sub_color_cyan">"Голубой"</string>
+    <string name="dual_sub_color_green">"Зеленый"</string>
+    <string name="dual_sub_position">"Позиция"</string>
+    <string name="dual_sub_title">"Вторые субтитры"</string>
+    <string name="dual_sub_slot_1">"Субтитры 1"</string>
+    <string name="dual_sub_slot_2">"Субтитры 2"</string>
+    <string name="dual_sub_same_as_main">"Как основные"</string>
+    <string name="dual_sub_color_soft_yellow">"Мягкий жёлтый"</string>
+    <string name="dual_sub_color_grey">"Серый"</string>
+    <string name="dual_sub_above_main">"Над основными"</string>
+    <string name="dual_sub_top">"Вверху экрана"</string>
+    <string name="dual_sub_auto">"Показывать автоматически"</string>
+    <string name="dual_sub_auto_desc">"Включает вторые субтитры на этом языке, если они есть у видео"</string>
+    <string name="dual_sub_settings_desc">"Показываются вместе с основными в своём стиле. Выбрать их можно в меню субтитров плеера, на вкладке «Субтитры 2». Только ExoPlayer."</string>
+</resources>

@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">حفظ</string>
+    <string name="live_tv_list_channels_title">"قنوات القوائم"</string>
+    <string name="live_tv_list_channels_description">"تشغّل قناة القائمة عناوين القوائم التي تحددها واحدًا تلو الآخر، مثل البث المباشر. وتنتقل المسلسلات إلى حلقتها التالية."</string>
+    <string name="live_tv_list_channel_new">"قناة قائمة جديدة"</string>
+    <string name="live_tv_list_channel_edit">"تعديل قناة القائمة"</string>
+    <string name="live_tv_list_channel_name_hint">"اسم القناة (اختياري)"</string>
+    <string name="live_tv_list_channel_lists_heading">"القوائم في هذه القناة"</string>
+    <string name="live_tv_list_channel_loading_lists">"جارٍ البحث عن قوائمك…"</string>
+    <string name="live_tv_list_channel_no_lists">"لم يتم العثور على قوائم. ثبّت إضافة تحتوي على كتالوجات أو أنشئ مجموعة."</string>
+    <string name="live_tv_list_channel_delete">"حذف القناة"</string>
+    <string name="live_tv_list_channel_none">"لا توجد قنوات قوائم بعد"</string>
+    <string name="live_tv_list_channel_summary">"%1$d قوائم"</string>
+    <string name="live_tv_list_finding">"جارٍ البحث عن بث لـ %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"يقوم Torbox بتنزيل %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"تعذّر تشغيل هذه القناة: %1$s"</string>
 </resources>

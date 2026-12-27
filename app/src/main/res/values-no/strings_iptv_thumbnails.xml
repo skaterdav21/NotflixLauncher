@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Søkeminiatyrer</string>
     <string name="playback_section_seek_thumbnails_desc">Forhåndsvisningsbilder over søkefeltet mens du søker</string>
     <string name="iptv_thumbs_title">Søkeminiatyrer</string>
-    <string name="iptv_thumbs_subtitle">Viser et forhåndsvisningsbilde over søkefeltet mens du søker. Bilder lages på denne TV-en fra selve videoen</string>
-    <string name="iptv_thumbs_works_on">\"Fungerer på: filmer og serier i hovedspilleren (inkludert strømmede HLS-lenker), opptakene dine, sportsrepriser og høydepunkter, catch-up og tilbakespoling av Live TV (pausebufferen).\\nCatch-up: bilder kommer fra delen som er lagret med Raskere catch-up-hopping, eller rett fra leverandøren for strømmet (HLS) catch-up.\\nFungerer ikke på: torrenter, DASH-lenker eller beskyttede strømmer.\"</string>
+    <string name="iptv_thumbs_subtitle">Viser et forhåndsvisningsbilde over søkefeltet mens du søker. Bilder lages på denne enheten fra selve videoen</string>
+    <string name="iptv_thumbs_works_on">"Fungerer på: filmer og serier i hovedspilleren (inkludert strømmede HLS-lenker), opptakene dine, sportsrepriser og høydepunkter, catch-up og tilbakespoling av Live TV (pausebufferen).\nCatch-up: bilder kommer fra delen som er lagret med Raskere catch-up-hopping, eller rett fra leverandøren for strømmet (HLS) catch-up.\nFungerer ikke på: torrenter, DASH-lenker eller beskyttede strømmer."</string>
     <string name="iptv_thumbs_low_memory_note">Denne enheten har begrenset minne. Miniatyrer kan forårsake hakking. Hvis de gjør det, pauser de av seg selv, og søkefeltet sier fra.</string>
     <string name="iptv_thumbs_include_4k">Inkluder 4K og HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Lager også miniatyrer for 4K- og HDR-videoer. Starter på for enheter med rikelig minne og av for enklere enheter, men du kan slå det på overalt og prøve det. 4K-miniatyrer kan hakke eller ikke fungere på enklere enheter, og bruker mer data. Bilder av HDR-videoer kan se utvaskede ut. Strømmede lenker bruker sin minste versjon, så dette betyr sjelden noe for dem</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Formatet til denne videoen kan ikke lage miniatyrer på denne enheten</string>
     <string name="iptv_thumbs_msg_open_failed">Denne videoen kunne ikke åpnes for miniatyrer</string>
     <string name="iptv_thumbs_msg_catchup_stream">Ingen miniatyrer for denne catch-up-strømmen</string>
-    <string name="iptv_thumbs_msg_one_decoder">Ingen miniatyrer: denne TV-en trenger sin eneste videodekoder til videoen</string>
+    <string name="iptv_thumbs_msg_one_decoder">Ingen miniatyrer: denne enheten trenger sin eneste videodekoder til videoen</string>
+    <string name="iptv_thumbs_msg_4k_off">4K-miniatyrbilder av i innstillingene</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Søkeminiatyrbilder pauset for å holde avspillingen jevn (lite minne)</string>
+    <string name="iptv_thumbs_msg_youtube">Ingen miniatyrbilder for YouTube-videoer</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API-nøkkel</string>
+    <string name="iptv_thumbs_seekr_key_desc">Viser ferdige bilder fra seekr.tv når de finnes, også for torrenter. Krever din egen gratis nøkkel fra seekr.tv. Seekr ser hvilke titler du spiller av</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr godtok ikke denne nøkkelen, eller kunne ikke nås</string>
 </resources>

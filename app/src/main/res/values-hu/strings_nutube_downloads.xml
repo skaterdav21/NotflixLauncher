@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Letöltés</string>
+    <string name="nutube_downloaded">Letöltve</string>
+    <string name="nutube_dl_where_shown">Mentve: Letöltések › Videók</string>
+    <string name="nutube_dl_saved">Mentve a Letöltésekbe</string>
+    <string name="nutube_dl_in_progress">Letöltés…</string>
+    <string name="nutube_dl_finding">Minőségek keresése…</string>
+    <string name="nutube_dl_save_to">Mentés ide</string>
+    <string name="nutube_dl_save_videos_to">nuTube-videók mentési helye</string>
+    <string name="nutube_dl_save_videos_hint">Ide kerülnek a nuTube letöltései. Ha nem választasz külön mappát, a többi letöltéssel együtt mentődnek.</string>
+    <string name="nutube_dl_same_as_downloads">Ugyanaz, mint a filmeké és sorozatoké</string>
+    <string name="nutube_dl_own_folder">Külön mappa</string>
+    <string name="nutube_dl_videos">Videók</string>
+    <string name="nutube_dl_none_saved">Még nincs letöltött videó. Használd a Letöltést a nuTube lejátszóban.</string>
+    <string name="nutube_dl_watched">Megnézve: %1$d%%</string>
+    <string name="nutube_dl_resume">Folytatás</string>
+    <string name="nutube_dl_play_from_start">Lejátszás az elejétől</string>
+    <string name="nutube_dl_open_channel">Csatorna megnyitása</string>
+    <string name="nutube_dl_err_expired">A videó letöltési hivatkozása lejárt. Nyisd meg a nuTube-ban, és válaszd újra a Letöltést.</string>
+    <string name="nutube_dl_err_sound">Ennek a videónak nincs menthető hangfájlja.</string>
+    <string name="nutube_dl_err_live">Élő adások nem tölthetők le.</string>
+    <string name="nutube_dl_err_none">Ez a videó nem tölthető le.</string>
+</resources>

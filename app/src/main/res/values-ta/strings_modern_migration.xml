@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">மேலே நகர்த்து</string>
+    <string name="mui_move_to_bottom">கீழே நகர்த்து</string>
+    <string name="mui_checklist_keys">இடது: எதுவுமில்லை · வலது: அனைத்தும் · பின்: சேமி</string>
+    <string name="mui_cups">கோப்பைகள்</string>
+    <string name="mui_highlights_recaps">சிறப்புக் காட்சிகள் &amp; சுருக்கங்கள்</string>
+    <string name="mui_league_hold_ok">விருப்பங்களுக்கு ஒரு லீக்கில் OK-ஐ அழுத்திப் பிடிக்கவும்</string>
+    <string name="mui_where_to_watch">எங்கே பார்ப்பது</string>
+    <string name="mui_trailers_highlights">டிரெய்லர்கள் &amp; சிறப்புக் காட்சிகள்</string>
+    <string name="mui_no_ufc_events">இன்னும் UFC நிகழ்வுகள் இல்லை.</string>
+    <string name="mui_no_video_event">இந்த நிகழ்வுக்கு இன்னும் வீடியோ இல்லை</string>
+    <string name="mui_none_of_channels">உங்கள் எந்த சேனலிலும் இது இன்னும் இல்லை</string>
+    <string name="mui_top_bar">மேல் பட்டி</string>
+    <string name="mui_top_bar_hint">OK பட்டியில் பொத்தானைச் சேர்க்கும் அல்லது நீக்கும். நகர்த்த, பட்டியில் ஒரு விளையாட்டில் OK-ஐ அழுத்திப் பிடிக்கவும்.</string>
+    <string name="mui_remove_sport">விளையாட்டை நீக்கு</string>
+    <string name="sports_row_remove_hint" formatted="true">வரிசையிலிருந்து நீக்கும். திரும்பக் கொண்டுவர “%1$s” என்பதை அழுத்திப் பிடிக்கவும்.</string>
+    <string name="sports_match_vs" formatted="true">%1$s எதிர் %2$s</string>
+    <string name="sports_match_at" formatted="true">%2$s மைதானத்தில் %1$s</string>
+    <string name="sports_no_table_for" formatted="true">%1$s க்கு அட்டவணை இல்லை</string>
+    <string name="sports_pick_day">ஒரு நாளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="side_menu_apps_sub">இந்தச் சாதனத்தில் உள்ள எல்லா ஆப்ஸும்</string>
+    <string name="side_menu_nutube_sub">YouTube: முகப்பு, சந்தாக்கள், பிளேலிஸ்ட்கள், தேடல்</string>
+    <string name="side_menu_music_sub">YouTube Music: பாடல்கள், வரிகள், பதிவிறக்கங்கள், உங்கள் நூலகம்</string>
+    <string name="side_menu_pinned_sub">பின் செய்த ஆப்ஸ். பென்சில் மெனுவில் அதன் பெயரை மாற்றும்.</string>
+    <string name="touch_thumbs_sub">மதிப்பீட்டை மாற்ற அல்லது அழிக்க ஒரு தலைப்பைத் தட்டவும்</string>
+    <string name="touch_spoiler">ஸ்பாய்லரைக் காட்டத் தட்டவும்.</string>
+    <string name="touch_ambient_sub">சிறிது நேரம் தொடாதபோது திரையைப் பின்னணிப் படங்களால் நிரப்பும்</string>
+    <string name="touch_profile_idle_sub">சிறிது நேரம் Nuvio பயன்படுத்தப்படாதபோது சுயவிவரத் தேர்வுக்குத் திரும்பும்.</string>
+    <string name="mui_remove_from_top_bar">மேல் பட்டியிலிருந்து நீக்கு</string>
+    <string name="mui_unpin_league">%1$s-ஐ பின் நீக்கு</string>
+    <string name="mui_stop_following_league">%1$s-ஐப் பின்தொடர்வதை நிறுத்து</string>
+    <string name="mui_pin_league">%1$s-ஐப் பின் செய்</string>
+    <string name="mui_league_off_hint">என் விளையாட்டு மற்றும் அட்டவணைகளிலிருந்து நீக்கும்</string>
+    <string name="mui_league_on_hint">என் விளையாட்டு மற்றும் அட்டவணைகளில் காட்டும்</string>
+    <string name="mui_league_from_team">%1$s நீங்கள் பின்தொடரும் அணியிலிருந்து வருகிறது</string>
+    <string name="mui_unfollow_team_hint">நீக்க, அணியைப் பின்தொடர்வதை நிறுத்தவும்</string>
+    <string name="mui_no_league_matches">%1$s போட்டிகள் இல்லை</string>
+    <string name="mui_league_unpinned">%1$s பின் நீக்கப்பட்டது</string>
+    <string name="mui_league_pinned">%1$s பின் செய்யப்பட்டது</string>
+    <string name="mui_league_removed">%1$s நீக்கப்பட்டது</string>
+</resources>

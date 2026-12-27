@@ -6,10 +6,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.core.debrid.AllDebridSignIn
 import com.nuvio.tv.core.debrid.DebridDeviceAuthorization
 import com.nuvio.tv.core.debrid.DebridDeviceAuthorizationTokenResult
 import com.nuvio.tv.core.debrid.DebridProviderCapability
 import com.nuvio.tv.core.debrid.DebridProviders
+import com.nuvio.tv.core.debrid.RealDebridSignIn
+import com.nuvio.tv.core.debrid.resolvesStreams
 import com.nuvio.tv.core.debrid.supports
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DebridFormatterConfigServer
@@ -48,7 +51,9 @@ class DebridSettingsViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val dataStore: DebridSettingsDataStore,
     private val torboxApi: TorboxApi,
-    private val premiumizeApi: PremiumizeApi
+    private val premiumizeApi: PremiumizeApi,
+    private val realDebridSignIn: RealDebridSignIn,
+    private val allDebridSignIn: AllDebridSignIn
 ) : ViewModel() {
     private var formatterServer: DebridFormatterConfigServer? = null
     private val logoBytes: ByteArray? by lazy { context.readAppLogoBytes() }
@@ -287,6 +292,8 @@ class DebridSettingsViewModel @Inject constructor(
                     expiresAt = data.expiresIn?.takeIf { it > 0 }?.let { "${it}s" }
                 )
             }
+            DebridProviders.REAL_DEBRID_ID -> realDebridSignIn.start()
+            DebridProviders.ALL_DEBRID_ID -> allDebridSignIn.start()
             else -> null
         }
     }
@@ -307,6 +314,8 @@ class DebridSettingsViewModel @Inject constructor(
                 )
                 premiumizeDeviceAuthorizationTokenResult(response)
             }
+            DebridProviders.REAL_DEBRID_ID -> realDebridSignIn.redeem(normalized)
+            DebridProviders.ALL_DEBRID_ID -> allDebridSignIn.redeem(normalized)
             else -> DebridDeviceAuthorizationTokenResult.Unsupported
         }
     }
@@ -390,6 +399,7 @@ data class DebridSettingsUiState(
     val torboxApiKey: String = "",
     val premiumizeApiKey: String = "",
     val realDebridApiKey: String = "",
+    val allDebridApiKey: String = "",
     val preferredResolverProviderId: String = "",
     val instantPlaybackPreparationLimit: Int = 0,
     val streamMaxResults: Int = 0,
@@ -411,7 +421,8 @@ data class DebridSettingsUiState(
         get() = mapOf(
             DebridProviders.TORBOX_ID to torboxApiKey,
             DebridProviders.PREMIUMIZE_ID to premiumizeApiKey,
-            DebridProviders.REAL_DEBRID_ID to realDebridApiKey
+            DebridProviders.REAL_DEBRID_ID to realDebridApiKey,
+            DebridProviders.ALL_DEBRID_ID to allDebridApiKey
         )
 
     val hasAnyApiKey: Boolean
@@ -420,9 +431,7 @@ data class DebridSettingsUiState(
     val resolverProviders: List<com.nuvio.tv.core.debrid.DebridProvider>
         get() = DebridProviders.visible()
             .filter { provider ->
-                apiKeyFor(provider.id).isNotBlank() &&
-                    (provider.supports(DebridProviderCapability.ClientResolve) ||
-                        provider.supports(DebridProviderCapability.LocalTorrentResolve))
+                apiKeyFor(provider.id).isNotBlank() && provider.resolvesStreams
             }
 
     val activeResolverProvider: com.nuvio.tv.core.debrid.DebridProvider?
@@ -457,6 +466,7 @@ data class DebridSettingsUiState(
         torboxApiKey = settings.torboxApiKey,
         premiumizeApiKey = settings.premiumizeApiKey,
         realDebridApiKey = settings.realDebridApiKey,
+        allDebridApiKey = settings.allDebridApiKey,
         preferredResolverProviderId = settings.preferredResolverProviderId,
         instantPlaybackPreparationLimit = settings.instantPlaybackPreparationLimit,
         streamMaxResults = settings.streamMaxResults,

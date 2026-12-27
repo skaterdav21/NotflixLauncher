@@ -71,6 +71,34 @@ class VodDownloadMediaTest {
         }
     }
 
+    @Test fun aNuTubePartFollowsYouTubeToItsOtherServerWithTheSameAgentAndRange() {
+        val calls = OkHttpClient.Builder().followRedirects(false).build()
+        MockWebServer().use { first ->
+            MockWebServer().use { second ->
+                first.enqueue(MockResponse().setResponseCode(302).setHeader("Location", second.url("/videoplayback?r=2")))
+                second.enqueue(MockResponse().setResponseCode(206).setHeader("Content-Range", "bytes 5-9/20").setBody("fghij"))
+                openStreamPart(calls, first.url("/videoplayback").toString(), "youtube client", 5, 9) {}.use {
+                    assertEquals(206, it.code)
+                    assertEquals("fghij", it.body!!.string())
+                    // The next part goes straight there.
+                    assertEquals(second.url("/videoplayback?r=2"), it.request.url)
+                }
+                for (server in listOf(first, second)) server.takeRequest().let {
+                    assertEquals("youtube client", it.getHeader("User-Agent"))
+                    assertEquals("bytes=5-9", it.getHeader("Range"))
+                }
+            }
+        }
+    }
+
+    @Test fun aNuTubePartSentRoundInCirclesStops() {
+        val calls = OkHttpClient.Builder().followRedirects(false).build()
+        MockWebServer().use { server ->
+            repeat(11) { server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "/again")) }
+            assertThrows(VodDownloadError::class.java) { openStreamPart(calls, server.url("/a").toString(), "", 0, 9) {} }
+        }
+    }
+
     @Test fun catalogRequestsKeepCredentialsOnlyOnTheOriginalOrigin() = runBlocking {
         val calls = OkHttpClient.Builder().followRedirects(false).build()
         MockWebServer().use { portal ->

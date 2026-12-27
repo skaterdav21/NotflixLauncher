@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.parkMain
 import io.mockk.every
 import io.mockk.mockk
 import java.util.concurrent.CopyOnWriteArrayList
@@ -22,7 +23,6 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -69,7 +69,7 @@ class WatchProgressSaveDispatchTest {
 
     @After fun tearDown() = runBlocking {
         storeJobs.forEach { it.cancelAndJoin() }
-        Dispatchers.resetMain()
+        parkMain()
         caller.close()
     }
 

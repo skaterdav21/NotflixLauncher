@@ -36,4 +36,12 @@ class AppTileShapeTest {
         assertEquals(90.dp, AppTileShapeStore.widthFor(banner, AppTileShape.SQUARE))
         assertEquals(90.dp, AppTileShapeStore.widthFor(banner, AppTileShape.ROUNDED_SQUARE))
     }
+
+    @Test
+    fun `sizes go up in order, from Small at half of Compact`() {
+        val widths = AppsRowSize.values().map { it.widthDp }
+        assertEquals(widths.sorted(), widths)
+        assertEquals(AppsRowSize.SMALL, AppsRowSize.values().first())
+        assertEquals(AppsRowSize.COMPACT.widthDp, AppsRowSize.SMALL.widthDp * 2)
+    }
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV trực tiếp trên Trang chủ hiện đại</string>
+    <string name="home_live_keep">Giữ TV trực tiếp phát trên Trang chủ</string>
+    <string name="home_live_keep_hint">Bản xem trước lịch phát sóng ở bên phải khi bạn duyệt phim lẻ và phim bộ.</string>
+    <string name="home_live_rows">Xem trước kênh trên Trang chủ</string>
+    <string name="home_live_rows_hint">Nhấn OK trên một kênh để xem trước. Nhấn OK lần nữa để xem toàn màn hình. Quay lại để về lịch phát sóng.</string>
+    <string name="home_live_mute">Tắt tiếng xem trước trên Trang chủ</string>
+    <string name="home_live_mute_hint">Âm thanh trở lại khi bạn quay về TV trực tiếp.</string>
+    <string name="home_live_timeout">Giới hạn thời gian xem trước</string>
+    <string name="home_live_timeout_hint">Dừng luồng trực tiếp sau khoảng thời gian này trên Trang chủ.</string>
+    <string name="home_live_never">Không bao giờ</string>
+    <string name="home_live_error">Kênh không khả dụng. Hãy chọn lại kênh.</string>
+</resources>

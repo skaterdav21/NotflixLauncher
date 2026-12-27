@@ -16,10 +16,7 @@
     <string name="iptv_bar_quick_tab_hint">The tab under the bar (▼ opens it)</string>
     <string name="iptv_bar_bell">Bell</string>
     <string name="iptv_bar_bell_hint">Follow the show, or put the movie on your Calendar</string>
-    <string name="iptv_bar_tag_live">● LIVE</string>
     <string name="iptv_bar_tag_catchup">CATCH-UP</string>
-    <string name="iptv_bar_tag_paused">PAUSED LIVE</string>
-    <string name="iptv_bar_up_next_heading">UP NEXT</string>
     <string name="iptv_bar_mv_back_all">Back: all panes</string>
     <string name="iptv_bar_mv_hold_full">Hold OK: full screen</string>
     <string name="iptv_bar_mv_pick_game_again">OK: pick another game</string>

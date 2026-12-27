@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Glasba</string>
+    <string name="media_music_hint">Brskajte po skladbah, albumih in seznamih ali predvajajte glasbo z USB in lastnih strežnikov.</string>
+    <string name="media_keep_video_playing">Videi naj igrajo po pritisku Nazaj</string>
+    <string name="media_keep_video_playing_hint">Ko zapustite video na YouTubu, zvok igra naprej, medtem ko brskate. Če je izklopljeno, se video ustavi, razen če uporabite gumb za ozadje v predvajalniku.</string>
+    <string name="media_one_credit">NuTube in Glasba sta prirejena po izvirnih TV-funkcijah za video in glasbo avtorjev zoga2o3-ops, samde in sodelavcev Nuvio One. Njihova izvirna koda je pod licenco GPLv3. YouTube je blagovna znamka podjetja Google LLC. Ta aplikacija je neodvisna in je Google ne podpira.</string>
+    <string name="media_bitchord_credit">Glasbena knjižnica, besedila, prepoznavanje skladb in oblika predvajanja iz BitChorda (Kushagra Singh in sodelavci), prirejeno prek Nuvio One (GPLv3). Viri besedil so med drugim LRCLIB, Better Lyrics, Bini Lyrics in YouTube Music.</string>
+    <string name="media_smarttube_credit">Skupni predstavnostni pogon izhaja iz SmartTube (Yurii Liskov in sodelavci), prek Nuvio One. MediaServiceCore in SharedModules uporabljata licenco MIT. Pogon vključuje Apache Commons IO, EclipseSource J2V8 in pogon JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Podatki o odsekih iz SponsorBlock avtorja Ajay Ramachandran in skupnosti (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Nadomestni naslovi in sličice iz DeArrow avtorja Ajay Ramachandran in skupnosti (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Glasba uporablja pisavo Schibsted Grotesk avtorjev projekta Schibsted-Grotesk pod licenco SIL Open Font License 1.1.</string>
+</resources>

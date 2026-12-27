@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Izklopljeno"</string>
+    <string name="dual_sub_size">"Velikost"</string>
+    <string name="dual_sub_color">"Barva"</string>
+    <string name="dual_sub_color_white">"Bela"</string>
+    <string name="dual_sub_title">"Drugi podnapisi"</string>
+    <string name="dual_sub_slot_1">"Podnapisi 1"</string>
+    <string name="dual_sub_slot_2">"Podnapisi 2"</string>
+    <string name="dual_sub_same_as_main">"Enako kot glavni"</string>
+    <string name="dual_sub_color_soft_yellow">"Nežno rumena"</string>
+    <string name="dual_sub_color_grey">"Siva"</string>
+    <string name="dual_sub_above_main">"Nad glavnimi"</string>
+    <string name="dual_sub_top">"Na vrhu zaslona"</string>
+    <string name="dual_sub_auto">"Prikaži samodejno"</string>
+    <string name="dual_sub_auto_desc">"Vklopi druge podnapise v tem jeziku, kadar jih video ima"</string>
+    <string name="dual_sub_settings_desc">"Prikazani so skupaj z glavnimi podnapisi v svojem slogu. Izberite jih v meniju podnapisov predvajalnika, na zavihku Podnapisi 2. Samo ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Rumena"</string>
+    <string name="dual_sub_color_cyan">"Cijan"</string>
+    <string name="dual_sub_color_green">"Zelena"</string>
+    <string name="dual_sub_position">"Položaj"</string>
+</resources>

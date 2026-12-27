@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_emby_username">"Användarnamn"</string>
+    <string name="music_mx_emby_password">"Lösenord"</string>
+    <string name="music_mx_connecting">"Ansluter…"</string>
+    <string name="music_mx_connect">"Anslut"</string>
+    <string name="music_mx_cancel">"Avbryt"</string>
+    <string name="music_mx_disconnect">"Koppla från"</string>
+    <string name="music_mx_open">"Öppen"</string>
+    <string name="music_mx_setup">"Installation"</string>
+    <string name="music_mx_off">"Av"</string>
+    <string name="music_mx_on">"På"</string>
+    <string name="music_mx_h_playback">"Uppspelning"</string>
+    <string name="music_mx_h_downloads">"Nedladdningar"</string>
+    <string name="music_mx_h_home">"Hem"</string>
+    <string name="launcher_mx_save">"Spara"</string>
+    <string name="launcher_mx_close">"Stäng"</string>
+    <string name="music_mx_emby_couldnt_connect">"Kunde inte ansluta."</string>
+    <string name="music_mx_emby_title">"Musik från Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Loggar in på din server och visar dess musikalbum i Bibliotek. Lösenordet används en gång och sparas inte; bara åtkomsttoken behålls."</string>
+    <string name="music_mx_emby_connected">"Ansluten till %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Din musik på en Emby- eller Jellyfin-server. Videodelen av servrarna finns under Källor; här lägger du till musiken."</string>
+    <string name="music_mx_gapless">"Utan avbrott"</string>
+    <string name="music_mx_fade">"Övertoning %1$d s"</string>
+    <string name="music_mx_eq_detail">"EQ med sju band · Musikprofil"</string>
+    <string name="music_mx_eq_hint">"Välj ett band och tryck Upp/Ner för att justera · OK återställer bandet"</string>
+    <string name="music_mx_h_sound">"Ljud"</string>
+    <string name="music_mx_h_timer">"Tidsinställning"</string>
+    <string name="music_mx_quality_detail">"%1$s · gäller nya nedladdningar."</string>
+    <string name="music_mx_folder_title">"Spara kopior i en mapp"</string>
+    <string name="music_mx_folder_on">"På · nya nedladdningar kopieras också hit"</string>
+    <string name="music_mx_folder_off">"Av · välj en mapp för att nå nedladdningar utanför appen"</string>
+    <string name="music_mx_folder_stop">"Sluta spara kopior i mappen"</string>
+    <string name="music_mx_folder_stop_detail">"Nedladdningarna finns kvar i appen. Filer som redan kopierats behålls."</string>
+    <string name="launcher_mx_tab_order_hint">"Upp och Ner väljer flik. Tryck OK för att lyfta den, flytta den och tryck OK för att släppa. Bakåt när du är klar."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Byt namn i sidomenyn"</string>
+    <string name="launcher_mx_menu_name_title">"Namn i sidomenyn"</string>
+    <string name="launcher_mx_use_app_name">"Använd appens namn"</string>
+    <string name="music_mx_timer_minutes">"%1$d m"</string>
+</resources>

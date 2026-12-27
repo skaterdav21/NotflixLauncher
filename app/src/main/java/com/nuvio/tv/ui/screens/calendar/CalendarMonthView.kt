@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.theme.faded
 import android.text.format.DateFormat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -54,7 +56,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -72,6 +73,8 @@ import com.nuvio.tv.ui.screens.home.NextUpInfo
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
+import com.nuvio.tv.ui.util.isRtlLayout
+import com.nuvio.tv.ui.util.spokenHeading
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -267,7 +270,7 @@ private fun MonthNavigation(
             color = NuvioTheme.colors.TextPrimary,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            modifier = Modifier
+            modifier = Modifier.spokenHeading()
                 .padding(horizontal = NuvioTheme.spacing.sm)
                 .widthIn(min = 180.dp)
         )
@@ -337,6 +340,7 @@ private fun MonthGrid(
 ) {
     val slideDistancePx = with(LocalDensity.current) { MonthSlideDistance.toPx() }
     val slide = remember { Animatable(0f) }
+    val slideSign = if (isRtlLayout()) -1f else 1f
     var shownMonth by remember { mutableStateOf(month) }
     LaunchedEffect(month) {
         val direction = month.compareTo(shownMonth).sign
@@ -349,7 +353,7 @@ private fun MonthGrid(
         modifier = modifier
             .fillMaxWidth()
             .graphicsLayer {
-                translationX = slide.value * slideDistancePx
+                translationX = slide.value * slideDistancePx * slideSign
                 alpha = 1f - abs(slide.value) * 0.6f
             },
         verticalArrangement = Arrangement.spacedBy(CellGap)
@@ -400,13 +404,13 @@ private fun RowScope.MonthCell(
         focused -> NuvioTheme.colors.FocusBackground
         !cell.inMonth -> Color.Transparent
         cell.day != null -> NuvioTheme.colors.BackgroundCard
-        else -> NuvioTheme.colors.BackgroundCard.copy(alpha = 0.45f)
+        else -> NuvioTheme.colors.BackgroundCard.faded(0.45f)
     }
     LightweightCard(
         onClick = { onClick(cell) },
         shape = shape,
         containerColor = containerColor,
-        focusedBorder = Border(border = NuvioTheme.focusRing.border(2.dp), shape = shape),
+        focusedBorder = nuvioTileRing(shape),
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()

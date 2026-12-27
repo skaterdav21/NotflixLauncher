@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Tất cả</string>
+    <string name="nutube_search_videos">Video</string>
+    <string name="nutube_subs_all">Tất cả</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Mới nhất</string>
+    <string name="nutube_subs_latest_videos">Video mới nhất</string>
+    <string name="nutube_subs_most_relevant">Liên quan nhất</string>
+    <string name="nutube_like">Thích</string>
+    <string name="nutube_video_actions">Thao tác video, bình luận và danh sách phát</string>
+    <string name="media_music_open_failed">Không mở được Nhạc. Hãy thử lại.</string>
+    <string name="nutube_comment_likes">Lượt thích</string>
+    <string name="nutube_comment_liked">Bạn đã thích</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="other">%1$s câu trả lời</item>
+    </plurals>
+</resources>

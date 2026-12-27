@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">Synchron</string>
     <string name="iptv_audio_sync_reset">Tonsynchronisation zurücksetzen</string>
     <string name="iptv_audio_sync_settings">Tonsynchronisation pro Sender</string>
-    <string name="iptv_audio_sync_settings_hint">Beim Zuschauen einstellen: ⚙ › Audio › Tonsynchronisation. Wird pro Sender auf diesem Fernseher gespeichert</string>
+    <string name="iptv_audio_sync_settings_hint">Beim Zuschauen einstellen: ⚙ › Audio › Tonsynchronisation. Wird pro Sender auf diesem Gerät gespeichert</string>
     <string name="iptv_audio_sync_none">Keine</string>
     <string name="iptv_audio_sync_reset_all">%1$d Sender · Alle zurücksetzen</string>
 </resources>

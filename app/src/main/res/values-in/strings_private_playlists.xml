@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Batal"</string>
+    <string name="iptv_private_playlists_title">"Playlist di Profil Ini"</string>
+    <string name="iptv_private_playlists_shared_sub">"Dibagikan dengan profil lain. Pilih Milik Sendiri agar playlist, data masuk, dan panduan profil ini hanya untuk profil ini."</string>
+    <string name="iptv_private_playlists_own_sub">"Hanya profil ini yang melihat playlist, data masuk, dan panduannya, dan ia tidak melihat yang dibagikan."</string>
+    <string name="iptv_private_playlists_shared">"Dibagikan"</string>
+    <string name="iptv_private_playlists_own">"Milik Sendiri"</string>
+    <string name="iptv_private_playlists_to_own_message">"Profil ini hanya akan melihat playlist dan panduan yang ditambahkan saat profil ini dipakai, dan profil lain tidak akan melihatnya, di Live TV atau di Pengaturan ini. Nomor saluran, nama, dan pencocokan panduan tetap dibagikan."</string>
+    <string name="iptv_private_playlists_copy">"Milik Sendiri, Mulai dengan Salinan yang Dibagikan"</string>
+    <string name="iptv_private_playlists_empty">"Milik Sendiri, Mulai Kosong"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Profil ini akan melihat playlist yang dibagikan lagi. Playlist yang ditambahkannya sendiri tetap ada, masih hanya untuknya."</string>
+    <string name="iptv_private_playlists_share">"Gunakan Playlist yang Dibagikan"</string>
+</resources>

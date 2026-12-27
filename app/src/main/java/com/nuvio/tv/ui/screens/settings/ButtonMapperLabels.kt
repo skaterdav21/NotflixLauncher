@@ -29,6 +29,7 @@ internal fun formatButtonActionLabel(
     ButtonAction.OpenAppDrawer -> stringResource(R.string.button_mapper_open_app_drawer)
     ButtonAction.OpenLiveTv -> stringResource(R.string.button_mapper_open_live_tv)
     ButtonAction.OpenTvGuide -> stringResource(R.string.button_mapper_open_tv_guide)
+    ButtonAction.PreviousChannel -> stringResource(R.string.button_mapper_previous_channel)
     ButtonAction.MediaPlayPause -> stringResource(R.string.button_mapper_play_pause)
     ButtonAction.MediaRewind -> stringResource(R.string.button_mapper_rewind)
     ButtonAction.MediaFastForward -> stringResource(R.string.button_mapper_fast_forward)
@@ -49,7 +50,8 @@ internal fun formatButtonActionLabel(
     ButtonAction.OpenQuickSettings,
     ButtonAction.OpenGoogleHome,
     ButtonAction.OpenNowPlaying,
-    ButtonAction.BackgroundAudioPlayPause -> extraButtonActionLabel(action).orEmpty()
+    ButtonAction.BackgroundAudioPlayPause,
+    ButtonAction.OpenRecentApps -> extraButtonActionLabel(action).orEmpty()
 }
 
 @Composable

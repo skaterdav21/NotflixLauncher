@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Субтитри</string>
     <string name="iptv_pl_si_buffered">Буферирано</string>
     <string name="iptv_pl_si_source">Източник</string>
+    <string name="iptv_pl_no_channel">"Няма канал %1$s"</string>
+    <string name="iptv_pl_no_sources">"Няма намерени източници"</string>
+    <string name="iptv_pl_switching_source">"Смяна на източника…"</string>
+    <string name="iptv_pl_source_failed">"Този източник не можа да се пусне"</string>
+    <string name="iptv_pl_si_shape_ignored">"(форматът на потока е пренебрегнат: посочва %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(форматът на потока)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

@@ -15,14 +15,42 @@ import kotlinx.coroutines.withTimeoutOrNull
 import com.nuvio.tv.livetv.data.removeRecent
 import com.nuvio.tv.livetv.data.updateHiddenChannels
 import com.nuvio.tv.livetv.data.updateHiddenGroups
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
-fun LiveTvViewModel.previewGuideChannel(channel: LiveChannel) {
+internal fun LiveTvViewModel.previewGuideChannel(channel: LiveChannel, startFullscreen: Boolean = false) {
     val feeds = uiState.value.alternatives(channel.key)
     val picked = guideProbe?.checkedGuideFeed(channel, feeds) ?: channel
-    preview(if (picked.key == channel.key) channel else picked)
+    if (picked.key == channel.key) preview(channel, startFullscreen = startFullscreen)
+    else previewBackup(picked, channel, startFullscreen)
 }
 /** [watchedIn] is the group used for a selection outside the guide, such as Quick Channels. */
-fun LiveTvViewModel.preview(channel: LiveChannel, watchedIn: String? = null) {
+internal fun LiveTvViewModel.preview(channel: LiveChannel, watchedIn: String? = null, startFullscreen: Boolean = false) {
+    startPreview(channel, watchedIn, startFullscreen, null)
+}
+
+/** Keep the guide position separate from the actual feed used for playback and history. */
+internal fun LiveTvViewModel.previewBackup(channel: LiveChannel, station: LiveChannel? = playback.playingChannel, startFullscreen: Boolean = false) {
+    val origin = station?.let {
+        uiState.value.backupReturnFor(activeProfileId.value, it.key, channel.key, session.backupReturn)
+    }
+    startPreview(channel, null, startFullscreen, origin)
+}
+
+internal fun LiveTvViewModel.backupReturn(key: String?, ui: LiveTvUiState = uiState.value): BackupGuideReturn? =
+    session.backupReturn?.validFor(activeProfileId.value, key, ui)
+
+internal fun LiveTvViewModel.startPreview(channel: LiveChannel, watchedIn: String?, startFullscreen: Boolean, origin: BackupGuideReturn?) {
+    session.backupReturn = origin
     guideProbe?.stop()
     _catchup.value = null
     // Another channel from a provider that's recording: the recording holds a connection.
@@ -37,7 +65,7 @@ fun LiveTvViewModel.preview(channel: LiveChannel, watchedIn: String? = null) {
             )
         }
     }
-    playback.play(channel)
+    playback.play(channel, startFullscreen = startFullscreen)
     // Remember the group you watched in, so Live TV reopens there (Favorites and your own
     // groups included). Only a group you were really looking at is saved: starting straight
     // in full screen, or playing from Sports / the Calendar / a launcher row, no longer
@@ -51,7 +79,9 @@ fun LiveTvViewModel.preview(channel: LiveChannel, watchedIn: String? = null) {
         }
         prefs.recordWatched(channel.key, addToRecent = addToRecent)
         val user = prefs.userState.first()
-        if (shown != null) {
+        if (origin != null) {
+            if (origin.profile == activeProfileId.value) prefs.setLastGroup(origin.group)
+        } else if (shown != null) {
             if (channelInGroup(channel, shown, user)) {
                 prefs.setLastGroup(shown)
                 // Recently Watched brings you back to this group later (not to Recently
@@ -93,8 +123,13 @@ fun LiveTvViewModel.removeFromRecent(key: String) {
     session.heldRecent.update { held -> held?.filter { it != key } }
     viewModelScope.launch { prefs.removeRecent(key) }
 }
-/** Recently Watched moves to its saved order: called when Live TV is left. */
-fun LiveTvViewModel.releaseRecentOrder() { session.heldRecent.value = null }
+/** Remember the group being browsed independently of the last channel watched. */
+internal fun LiveTvViewModel.leaveLiveTv(profile: Int) {
+    session.heldRecent.value = null
+    session.browseReturn = session.currentGroupId.value?.takeIf { profile == activeProfileId.value }?.let {
+        GuideBrowseReturn(profile, it, playbackState.value.channelKey)
+    }
+}
 /**
  * The channels in one of the Channel Row's lists (under the full play bar): recently watched
  * (never the channel playing), your favorites (in your favorites order), or one of your
@@ -113,7 +148,7 @@ fun LiveTvViewModel.rowListChannels(listId: String, currentKey: String?): List<L
             }
             .take(ROW_LIST_MAX)
             .toList()
-        else -> buildUi(displayChannels.value, user, s, listId, "", true, exactGroup = true)
+        else -> buildUi(displayChannels.value, user, s, listId, "", true, exactGroup = true, context = recorder.appContext)
             .channels.distinctBy { it.key }.take(ROW_LIST_MAX)
     }
 }
@@ -122,13 +157,14 @@ fun LiveTvViewModel.channelsWithHidden(): List<LiveChannel> {
     val user = userState.value.copy(hiddenChannels = emptySet())
     return buildUi(
         displayChannels.value, user, settings.value,
-        session.currentGroupId.value ?: uiState.value.selectedGroupId, "", true
+        session.currentGroupId.value ?: uiState.value.selectedGroupId, "", true,
+        context = recorder.appContext
     ).channels
 }
 /** Every group you can hide (not Favorites, Recently watched or All), hidden ones included. */
 fun LiveTvViewModel.groupsWithHidden(): List<ChannelGroup> {
     val user = userState.value.copy(hiddenGroups = emptySet())
-    return buildUi(displayChannels.value, user, settings.value, uiState.value.selectedGroupId, "", true)
+    return buildUi(displayChannels.value, user, settings.value, uiState.value.selectedGroupId, "", true, context = recorder.appContext)
         .groups.filter { !it.special && !it.id.startsWith(ChannelGroup.CUSTOM_PREFIX) }
 }
 suspend fun LiveTvViewModel.saveGroupVisibility(inList: List<ChannelGroup>, hidden: Set<String>) {
@@ -145,7 +181,8 @@ fun LiveTvViewModel.updateSettings(transform: (LiveTvSettings) -> LiveTvSettings
 }
 /** Every group that can go in Quick Channels (the same list Settings shows). */
 fun LiveTvViewModel.rowGroupOptions(): List<RowGroupOption> =
-    buildRowGroupOptions(userState.value, playlistList.value, repository.channels.value)
+    buildRowGroupOptions(userState.value, playlistList.value, repository.channels.value,
+        string(R.string.iptv_settings_support_playlist_fallback))
 fun LiveTvViewModel.requestGroupsOnReturn() {
     session.openGroupsOnReturn = true
 }
@@ -158,8 +195,22 @@ fun LiveTvViewModel.isReturningFromFullscreen(): Boolean = session.returningFrom
  * watched it in (a custom group, Favorites…) if it's still there, otherwise the group on
  * screen, otherwise its own playlist group.
  */
-suspend fun LiveTvViewModel.groupToShow(channel: LiveChannel): String? {
+internal suspend fun LiveTvViewModel.groupToShow(channel: LiveChannel, fromMenu: Boolean = false): String? {
+    val profile = activeProfileId.value
+    val requested = session.currentGroupId.value
     val ui = awaitGroups() ?: uiState.value
+    if (fromMenu) {
+        // Do not let a late preview lookup replace a newer choice made while the guide loaded.
+        if (profile != activeProfileId.value || requested != session.currentGroupId.value) return null
+        if (session.browseReturn?.keepsGroup(profile, requested, channel.key, settings.value.openGroup, ui.groups) == true) return null
+    }
+    backupReturn(channel.key, ui)?.let { return it.group }
+    // A channel started from a Sports match card: its own category (the playlist group it belongs to), with it
+    // selected. It used to land on All channels: the last group (often All channels, which holds every channel) or
+    // groupFor(), which answers All channels whenever that group is shown.
+    if (com.nuvio.tv.livetv.sports.SportsLaunch.pickedGame(channel.key) != null) {
+        ui.groups.firstOrNull { it.id == channel.groupId && !it.special && !it.locked }?.let { return it.id }
+    }
     val user = prefs.userState.first()
     val last = user.lastGroupId
     if (last != null && ui.groups.any { it.id == last } && channelInGroup(channel, last, user)) return last

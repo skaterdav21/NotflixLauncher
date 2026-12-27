@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Sembunyikan"</string>
+    <string name="nutube_tab_hide_description">"Kembalikan di Pengaturan › nuTube › Tab yang Terlihat"</string>
+    <string name="nutube_tab_move_hint">"Pindahkan dengan kiri dan kanan, lalu tekan OK untuk meletakkannya"</string>
+</resources>

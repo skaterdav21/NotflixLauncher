@@ -173,7 +173,7 @@ def size_problems():
 def write_baseline():
     big = sorted(((n, f) for f, n in line_counts().items() if n > MAX_LINES), key=lambda x: (-x[0], x[1]))
     BASELINE.write_text(
-        f"# Files already over {MAX_LINES} lines (the Exceptions in docs/CLEANUP_PLAN.md), with their size when recorded.\n"
+        f"# Files already over {MAX_LINES} lines (docs/LAUNCHER_RULES.md section 4), with their size when recorded.\n"
         f"# gen_map.py --check fails if one grows past it, or another file passes {MAX_LINES}. After a split, run\n"
         f"# gen_map.py --sizes-update.\n"
         + "".join(f"{n} {f}\n" for n, f in big), encoding="utf-8")

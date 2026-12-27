@@ -9,12 +9,12 @@ import org.junit.Test
 class HomeButtonRegressionTest {
 
     @Test
-    fun `factory default Home mapping has Single GoToTopOfHome Double OpenProfileSwitcher Long None`() {
+    fun `factory default Home mapping has Single GoToTopOfHome Double OpenProfileSwitcher Long gear panel`() {
         val defaults = ButtonMapping.defaultHomeMapping()
         assertEquals(KeyEvent.KEYCODE_HOME, defaults.keyCode)
         assertEquals(ButtonAction.GoToTopOfHome, defaults.singleAction)
         assertEquals(ButtonAction.OpenProfileSwitcher, defaults.doubleAction)
-        assertEquals(ButtonAction.None, defaults.longAction)
+        assertEquals(ButtonAction.OpenQuickSettings, defaults.longAction)
         assertTrue(defaults.enabled)
         assertTrue(defaults.matchesFactoryHomeDefaults())
     }
@@ -121,6 +121,33 @@ class HomeButtonRegressionTest {
         scheduler.advanceTimeTo(2_700L)
         engine.onKeyEvent(KeyEvent.KEYCODE_HOME, KeyEvent.ACTION_UP, eventTimeMs = 2_700L, source = ButtonEventSource.FOREGROUND, mapping = customHome)
         assertEquals(1, resolved.size)
+    }
+
+    @Test
+    fun `releasing Home after the panel it opened took the focus does not go Home`() {
+        val scheduler = FakeButtonGestureScheduler()
+        val resolved = mutableListOf<ResolvedButtonGesture>()
+        val engine = ButtonMappingEngine(scheduler = scheduler, onActionResolved = resolved::add)
+        val home = ButtonMapping.defaultHomeMapping()
+
+        scheduler.advanceTimeTo(2_000L)
+        engine.onKeyEvent(KeyEvent.KEYCODE_HOME, KeyEvent.ACTION_DOWN, eventTimeMs = 2_000L, source = ButtonEventSource.FOREGROUND, mapping = home)
+        scheduler.advanceTimeTo(2_600L)
+        engine.cancelAll() // The activity lost window focus to the panel.
+        engine.onKeyEvent(KeyEvent.KEYCODE_HOME, KeyEvent.ACTION_UP, eventTimeMs = 2_900L, source = ButtonEventSource.FOREGROUND, mapping = home)
+        assertEquals(listOf(ButtonAction.OpenQuickSettings), resolved.map { it.action })
+
+        // The next press is a normal one.
+        engine.onKeyEvent(KeyEvent.KEYCODE_HOME, KeyEvent.ACTION_DOWN, eventTimeMs = 4_000L, source = ButtonEventSource.FOREGROUND, mapping = home)
+        engine.onKeyEvent(KeyEvent.KEYCODE_HOME, KeyEvent.ACTION_UP, eventTimeMs = 4_050L, source = ButtonEventSource.FOREGROUND, mapping = home)
+        assertEquals(ButtonAction.GoToTopOfHome, resolved.last().action)
+    }
+
+    @Test
+    fun `the Home service is kept for holding Home and not needed once that is cleared`() {
+        val cleared = ButtonMapping.defaultHomeMapping().copy(longAction = ButtonAction.None)
+        assertTrue(HomeOverridePolicy.needsService(ButtonMapperPersistedState()))
+        assertFalse(HomeOverridePolicy.needsService(ButtonMapperPersistedState(mappings = listOf(cleared))))
     }
 
     @Test

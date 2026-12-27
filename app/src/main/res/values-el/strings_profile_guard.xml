@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Ενεργό"</string>
+    <string name="profile_guard_off">"Ανενεργό"</string>
+    <string name="profile_guard_add_title">"Κλείδωμα προσθήκης προφίλ"</string>
+    <string name="profile_guard_add_description">"Τα νέα προφίλ χρειάζονται το PIN του %1$s"</string>
+    <string name="profile_guard_settings_title">"Κλείδωμα Ρυθμίσεων"</string>
+    <string name="profile_guard_settings_description">"Οι Ρυθμίσεις σε αυτό το προφίλ χρειάζονται το PIN του %1$s"</string>
+    <string name="profile_guard_needs_pin">"Χρειάζεται PIN"</string>
+    <string name="profile_guard_add_locked">"Η προσθήκη προφίλ κλειδώθηκε με το PIN του %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Οποιοσδήποτε μπορεί τώρα να προσθέσει προφίλ."</string>
+    <string name="profile_guard_settings_locked">"Οι Ρυθμίσεις του %1$s κλειδώθηκαν με το PIN του %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"Το προφίλ %1$s μπορεί να ανοίξει ξανά τις Ρυθμίσεις."</string>
+    <string name="profile_guard_pin_heading">"Πληκτρολογήστε το PIN του %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Η προσθήκη προφίλ χρειάζεται το PIN του κύριου προφίλ."</string>
+    <string name="profile_guard_pin_settings_support">"Οι Ρυθμίσεις σε αυτό το προφίλ είναι κλειδωμένες. Πληκτρολογήστε το PIN του κύριου προφίλ για να ανοίξουν."</string>
+    <string name="profile_guard_pin_change_support">"Πληκτρολογήστε το PIN του κύριου προφίλ για να αφαιρέσετε το κλείδωμα."</string>
+</resources>

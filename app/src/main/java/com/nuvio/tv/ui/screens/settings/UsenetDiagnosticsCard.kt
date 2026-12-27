@@ -16,6 +16,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.usenet.UsenetStartupDiagnostics
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import org.json.JSONObject
 import java.text.DateFormat
 import java.util.Date
@@ -161,6 +162,6 @@ internal fun UsenetDiagnosticsCard(section: Int, reportOverride: String? = null)
 
 @Composable
 private fun UsenetDiagnosticHeader(title: String) {
-    Text(title.uppercase(), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.Primary)
+    Text(title.uppercase(), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.Primary, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(NuvioTheme.spacing.xs))
 }

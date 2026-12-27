@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Joaktiv"</string>
+    <string name="dual_sub_size">"Madhësia"</string>
+    <string name="dual_sub_color">"Ngjyra"</string>
+    <string name="dual_sub_color_white">"E bardhë"</string>
+    <string name="dual_sub_title">"Titrat e dyta"</string>
+    <string name="dual_sub_slot_1">"Titrat 1"</string>
+    <string name="dual_sub_slot_2">"Titrat 2"</string>
+    <string name="dual_sub_same_as_main">"Si kryesoret"</string>
+    <string name="dual_sub_color_soft_yellow">"E verdhë e butë"</string>
+    <string name="dual_sub_color_grey">"Gri"</string>
+    <string name="dual_sub_above_main">"Mbi kryesoret"</string>
+    <string name="dual_sub_top">"Në krye të ekranit"</string>
+    <string name="dual_sub_auto">"Shfaq automatikisht"</string>
+    <string name="dual_sub_auto_desc">"Aktivizon titrat e dyta në këtë gjuhë kur videoja i ka"</string>
+    <string name="dual_sub_settings_desc">"Shfaqen bashkë me titrat kryesore me stilin e tyre. Zgjidhi te menuja e titrave të luajtësit, në skedën Titrat 2. Vetëm ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"E verdhë"</string>
+    <string name="dual_sub_color_cyan">"Cian"</string>
+    <string name="dual_sub_color_green">"E gjelbër"</string>
+    <string name="dual_sub_position">"Pozicioni"</string>
+</resources>

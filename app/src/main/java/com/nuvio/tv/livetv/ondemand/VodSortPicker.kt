@@ -1,25 +1,11 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.settings.SettingsActionRow
-import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Display resources are independent of the persisted enum names and shuffle seed. */
 @StringRes
@@ -63,29 +49,15 @@ internal fun VodSortPicker(
     onPick: (VodSort?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(80)
-        runCatching { first.requestFocus() }
-    }
     val choices: List<VodSort?> = (if (useDefaultLabel != null) listOf<VodSort?>(null) else emptyList()) + VodSort.entries
-    // The current choice gets the focus, so OK alone keeps it.
-    val focusIndex = choices.indexOf(current).coerceAtLeast(0)
-    NuvioDialog(onDismiss = onDismiss, title = title, width = 480.dp) {
-        LazyColumn(
-            modifier = Modifier.heightIn(max = 420.dp),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
-        ) {
-            itemsIndexed(choices) { i, sort ->
-                val selected = sort == current
-                SettingsActionRow(
-                    title = if (sort != null) stringResource(vodSortLabelResource(sort)) else useDefaultLabel.orEmpty(),
-                    subtitle = stringResource(if (sort != null) vodSortHintResource(sort) else R.string.iptv_vod_sort_default_hint),
-                    onClick = { onPick(sort) },
-                    trailingIcon = if (selected) Icons.Default.Check else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    modifier = if (i == focusIndex) Modifier.focusRequester(first) else Modifier
-                )
-            }
-        }
-    }
+    NuvioChoiceMenu(
+        title = title,
+        choices = choices.map { sort ->
+            NuvioChoice(
+                sort, if (sort != null) stringResource(vodSortLabelResource(sort)) else useDefaultLabel.orEmpty(),
+                stringResource(if (sort != null) vodSortHintResource(sort) else R.string.iptv_vod_sort_default_hint)
+            )
+        },
+        selected = current, onPick = onPick, onDismiss = onDismiss
+    )
 }

@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Tillbaka: välj gruppen</string>
     <string name="iptv_gx_reading_epg_lists">Läser guidernas kanallistor…</string>
     <string name="iptv_gx_save">Spara</string>
-    <string name="iptv_gx_pin_wrong">\"Fel PIN-kod, försök igen\"</string>
+    <string name="iptv_gx_pin_wrong">"Fel PIN-kod, försök igen"</string>
     <string name="iptv_gx_pin_remove">Ange din PIN-kod för att ta bort låset</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" är låst. Ange din PIN-kod</string>
     <string name="iptv_gx_remove_lock">Ta bort lås</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Visa alla kanaler?</string>
     <string name="iptv_gx_cancel">Avbryt</string>
     <string name="iptv_gx_hide_all">Dölj alla</string>
-    <string name="iptv_gx_show_all">\"Visa alla\"</string>
+    <string name="iptv_gx_show_all">"Visa alla"</string>
     <string name="iptv_gx_clear_recent">Rensa nyligen sedda</string>
     <string name="iptv_gx_rename_group">Byt namn på grupp…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Lämna tomt för att använda spellistans namn</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">Radera grupp</string>
     <string name="iptv_gx_no_program_info">Ingen programinformation</string>
     <string name="iptv_gx_tag_new">NY</string>
-    <string name="iptv_gx_a11y_moving">\"Flyttar\"</string>
+    <string name="iptv_gx_a11y_moving">"Flyttar"</string>
     <string name="iptv_gx_a11y_can_move">Kan flyttas</string>
     <string name="iptv_gx_a11y_picked">Vald</string>
     <string name="iptv_gx_a11y_shown">Visas</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">Lägg till i favoriter</string>
     <string name="iptv_gx_h_edit_channel">Redigera kanal</string>
     <string name="iptv_gx_h_hide_arrange">Dölj &amp; ordna</string>
-    <string name="iptv_gx_h_guide">\"TV-guide\"</string>
+    <string name="iptv_gx_h_guide">"TV-guide"</string>
     <string name="iptv_gx_assigned">Tilldelad: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatiskt: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatiskt: ingen guide hittades</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">Logotyp för %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Klistra in logotypens webbadress (en bildlänk som slutar på .png, .jpg, .svg…), och tryck sedan på Skicka till TV.</string>
     <string name="iptv_gx_logo_not_address">Det är inte en webbadress (den bör börja med http:// eller https://). Försök igen från din telefon.</string>
+    <string name="iptv_gx_logo_src_library">"Bibliotek för %1$s"</string>
+    <string name="iptv_gx_tag_live">"DIREKT"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorit i den här gruppen"</item>
+        <item quantity="other">"%d favoriter i den här gruppen"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopiera %d kanal till…"</item>
+        <item quantity="other">"Kopiera %d kanaler till…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Kopierade %1$d kanal till %2$s"</item>
+        <item quantity="other">"Kopierade %1$d kanaler till %2$s"</item>
+    </plurals>
 </resources>

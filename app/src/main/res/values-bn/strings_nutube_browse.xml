@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">সব</string>
+    <string name="nutube_search_videos">ভিডিও</string>
+    <string name="nutube_subs_all">সব</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">সবচেয়ে নতুন</string>
+    <string name="nutube_subs_latest_videos">সর্বশেষ ভিডিও</string>
+    <string name="nutube_subs_most_relevant">সবচেয়ে প্রাসঙ্গিক</string>
+    <string name="nutube_like">লাইক</string>
+    <string name="nutube_video_actions">ভিডিও অ্যাকশন, মন্তব্য ও প্লেলিস্ট</string>
+    <string name="media_music_open_failed">মিউজিক খোলা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="nutube_comment_likes">লাইক</string>
+    <string name="nutube_comment_liked">আপনি এটি লাইক করেছেন</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$sটি উত্তর</item>
+        <item quantity="other">%1$sটি উত্তর</item>
+    </plurals>
+</resources>

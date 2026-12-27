@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Watch Stats</string>
     <string name="watch_stats_entry_detail">Watched totals and viewing activity by profile</string>
     <string name="watch_stats_track">Track viewing activity</string>
-    <string name="watch_stats_track_detail">Save play counts and viewing time on this TV for all profiles. Off by default.</string>
+    <string name="watch_stats_track_detail">Save play counts and viewing time on this device for all profiles. Off by default.</string>
     <string name="watch_stats_profile">Profile</string>
     <string name="watch_stats_check_access">Checking profile access…</string>
     <string name="watch_stats_pin_required">PIN required</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Loading stats…</string>
     <string name="watch_stats_read_failed">Could not load stats.</string>
     <string name="watch_stats_watched_totals">Lifetime watched totals</string>
-    <string name="watch_stats_watched_detail">From this profile’s watched history on this TV. Trakt or Simkl history may be incomplete here.</string>
+    <string name="watch_stats_watched_detail">From this profile’s watched history on this device. Trakt or Simkl history may be incomplete here.</string>
     <string name="watch_stats_movies">Movies watched</string>
     <string name="watch_stats_episodes">Episodes watched</string>
     <string name="watch_stats_shows">Shows watched</string>
-    <string name="watch_stats_activity">Viewing activity on this TV</string>
+    <string name="watch_stats_activity">Viewing activity on this device</string>
     <string name="watch_stats_paused">Tracking is off. Previously tracked activity is still available.</string>
     <string name="watch_stats_no_activity">No viewing activity recorded for this period.</string>
     <string name="watch_stats_live_time">Live TV time</string>

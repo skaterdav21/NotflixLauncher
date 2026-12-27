@@ -10,6 +10,7 @@ import com.nuvio.tv.data.repository.SponsorsRepository
 import com.nuvio.tv.data.repository.SupporterMember
 import com.nuvio.tv.data.repository.SupportersRepository
 import com.nuvio.tv.domain.model.MembershipOverviewState
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -163,7 +164,7 @@ class SupportersContributorsViewModel @Inject constructor(
                             isSupportersLoading = false,
                             hasLoadedSupporters = false,
                             supporters = emptyList(),
-                            supportersErrorMessage = error.message ?: appContext.getString(com.nuvio.tv.R.string.supporters_error_load)
+                            supportersErrorMessage = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.supporters_error_load))
                         )
                     }
                 }
@@ -200,7 +201,7 @@ class SupportersContributorsViewModel @Inject constructor(
                             isContributorsLoading = false,
                             hasLoadedContributors = false,
                             contributors = emptyList(),
-                            contributorsErrorMessage = error.message ?: appContext.getString(com.nuvio.tv.R.string.contributors_error_load)
+                            contributorsErrorMessage = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.contributors_error_load))
                         )
                     }
                 }
@@ -237,7 +238,7 @@ class SupportersContributorsViewModel @Inject constructor(
                             isSponsorsLoading = false,
                             hasLoadedSponsors = false,
                             sponsors = emptyList(),
-                            sponsorsErrorMessage = error.message ?: appContext.getString(com.nuvio.tv.R.string.sponsors_error_load)
+                            sponsorsErrorMessage = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.sponsors_error_load))
                         )
                     }
                 }

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Flytt til toppen</string>
+    <string name="mui_move_to_bottom">Flytt til bunnen</string>
+    <string name="mui_checklist_keys">Venstre: ingen · Høyre: alle · Tilbake: lagre</string>
+    <string name="mui_cups">Cuper</string>
+    <string name="mui_highlights_recaps">Høydepunkter og sammendrag</string>
+    <string name="mui_league_hold_ok">Hold OK på en liga for valgene</string>
+    <string name="mui_where_to_watch">Hvor du kan se</string>
+    <string name="mui_trailers_highlights">Trailere og høydepunkter</string>
+    <string name="mui_no_ufc_events">Ingen UFC-arrangementer ennå.</string>
+    <string name="mui_no_video_event">Ingen video for dette arrangementet ennå</string>
+    <string name="mui_none_of_channels">Ingen av kanalene dine viser dette ennå</string>
+    <string name="mui_top_bar">Øverste linje</string>
+    <string name="mui_top_bar_hint">OK legger til eller fjerner en knapp. Hold OK på en sport i linjen for å flytte den.</string>
+    <string name="mui_remove_sport">Fjern sport</string>
+    <string name="sports_row_remove_hint" formatted="true">Fjerner den fra raden. Hold inne «%1$s» for å hente den tilbake.</string>
+    <string name="sports_match_vs" formatted="true">%1$s mot %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s borte mot %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Ingen tabell for %1$s</string>
+    <string name="sports_pick_day">Velg en dag</string>
+    <string name="side_menu_apps_sub">Alle apper på denne enheten</string>
+    <string name="side_menu_nutube_sub">YouTube: hjem, abonnementer, spillelister og søk</string>
+    <string name="side_menu_music_sub">YouTube Music: sanger, tekster, nedlastinger og biblioteket ditt</string>
+    <string name="side_menu_pinned_sub">Festet app. Blyanten gir den nytt navn i menyen.</string>
+    <string name="touch_thumbs_sub">Trykk på en tittel for å endre eller fjerne vurderingen</string>
+    <string name="touch_spoiler">Trykk for å vise spoileren.</string>
+    <string name="touch_ambient_sub">Fyller skjermen med bakgrunner når den ikke er rørt på en stund</string>
+    <string name="touch_profile_idle_sub">Går tilbake til profilvalget når Nuvio ikke er brukt på en stund.</string>
+    <string name="mui_remove_from_top_bar">Fjern fra øverste linje</string>
+    <string name="mui_unpin_league">Løsne %1$s</string>
+    <string name="mui_stop_following_league">Slutt å følge %1$s</string>
+    <string name="mui_pin_league">Fest %1$s</string>
+    <string name="mui_league_off_hint">Fjerner den fra Min sport og Tabeller</string>
+    <string name="mui_league_on_hint">Viser den i Min sport og Tabeller</string>
+    <string name="mui_league_from_team">%1$s kommer fra et lag du følger</string>
+    <string name="mui_unfollow_team_hint">Slutt å følge laget for å fjerne den</string>
+    <string name="mui_no_league_matches">Ingen kamper i %1$s</string>
+    <string name="mui_league_unpinned">%1$s løsnet</string>
+    <string name="mui_league_pinned">%1$s festet</string>
+    <string name="mui_league_removed">%1$s fjernet</string>
+</resources>

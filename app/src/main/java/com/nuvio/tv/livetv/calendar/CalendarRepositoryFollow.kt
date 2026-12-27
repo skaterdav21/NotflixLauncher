@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.core.calendar.isPausedOrDropped
 import com.nuvio.tv.domain.model.LibraryEntry
@@ -23,6 +24,8 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.compare
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.yearOf
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
 
 /** Text in the app's chosen language, for notices the Calendar shows. */
 fun CalendarRepository.text(@androidx.annotation.StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
@@ -62,7 +65,7 @@ fun CalendarRepository.start() {
                 autoShows.value = emptyList()
                 baseEntries = emptyList()
                 _state.value = CalendarState()
-                CalendarHomeFeed.publish(emptyList(), emptyList())
+                CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
             }
             // Let this profile's bells and hidden shows load first.
             delay(500)
@@ -150,13 +153,22 @@ internal fun CalendarRepository.dropped(id: String): Boolean = runCatching { pro
 internal suspend fun CalendarRepository.candidates(): List<Candidate> {
     val out = LinkedHashMap<String, Candidate>()
     fun keyOf(id: String, imdb: String?) = imdb?.takeIf { it.startsWith("tt") } ?: id
-    fun add(c: Candidate) {
+    fun add(c0: Candidate) {
+        // A show known only by its TMDB id (watch history, list sync) joins its IMDb copy once
+        // TMDB has told us the IMDb id, so it isn't on the Calendar twice.
+        val c = if (c0.imdb == null && c0.tmdb != null) c0.copy(imdb = sources.knownImdbForTmdb(c0.tmdb)) else c0
         val k = keyOf(c.id, c.imdb)
         val old = out[k]
         if (old == null) out[k] = c
         else {
             old.reasons += c.reasons
-            if (old.poster == null && c.poster != null) out[k] = old.copy(poster = c.poster, reasons = old.reasons)
+            old.ids += c.ids
+            var merged = old
+            if (old.poster == null && c.poster != null) merged = merged.copy(poster = c.poster)
+            if (idLike(old.name, old.id) && !idLike(c.name, c.id)) merged = merged.copy(name = c.name)
+            if (merged.tmdb == null && c.tmdb != null) merged = merged.copy(tmdb = c.tmdb)
+            if (merged.lastWatched < c.lastWatched) merged = merged.copy(lastWatched = c.lastWatched)
+            if (merged !== old) out[k] = merged
         }
     }
     follows.value.filter { !it.isAiring }.forEach { f ->
@@ -198,7 +210,7 @@ internal suspend fun CalendarRepository.candidates(): List<Candidate> {
             null, mutableSetOf(CalendarReason.LISTS), null))
     }
     val hidden = hiddenShows.value.map { it.id }.toSet()
-    return out.values.filter { it.id !in hidden && (it.imdb == null || it.imdb !in hidden) }
+    return out.values.filter { it.id !in hidden && (it.imdb == null || it.imdb !in hidden) && it.ids.none { id -> id in hidden } }
 }
 internal suspend fun CalendarRepository.seenEpisodes(): Map<String, Seen> {
     val prog: List<WatchProgress> = withTimeoutOrNull(15_000) { progress.allProgress.first() }.orEmpty()

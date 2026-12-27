@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Otkaži"</string>
+    <string name="iptv_private_playlists_title">"Plejliste na ovom profilu"</string>
+    <string name="iptv_private_playlists_shared_sub">"Dele se sa drugim profilima. Izaberi Sopstvene da plejliste, prijave i vodiči ovog profila budu samo njegovi."</string>
+    <string name="iptv_private_playlists_own_sub">"Samo ovaj profil vidi svoje plejliste, prijave i vodiče, a ne vidi deljene."</string>
+    <string name="iptv_private_playlists_shared">"Deljene"</string>
+    <string name="iptv_private_playlists_own">"Sopstvene"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ovaj profil će videti samo plejliste i vodiče dodate dok se koristi, a nijedan drugi profil ih neće videti u Live TV ili ovde u Podešavanjima. Brojevi i nazivi kanala i podudaranja sa vodičem ostaju zajednički."</string>
+    <string name="iptv_private_playlists_copy">"Sopstvene, uz kopiju deljenih"</string>
+    <string name="iptv_private_playlists_empty">"Sopstvene, počni od praznog"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ovaj profil će opet videti deljene plejliste. One koje je dodao kao sopstvene ostaju, i dalje samo za njega."</string>
+    <string name="iptv_private_playlists_share">"Koristi deljene plejliste"</string>
+</resources>

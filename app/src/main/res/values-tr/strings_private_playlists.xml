@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"İptal"</string>
+    <string name="iptv_private_playlists_title">"Bu Profildeki Oynatma Listeleri"</string>
+    <string name="iptv_private_playlists_shared_sub">"Diğer profillerle paylaşılıyor. Bu profilin listelerini, girişlerini ve rehberlerini kendine saklamak için Kendine Ait\'i seç."</string>
+    <string name="iptv_private_playlists_own_sub">"Listelerini, girişlerini ve rehberlerini yalnızca bu profil görür; paylaşılanları görmez."</string>
+    <string name="iptv_private_playlists_shared">"Paylaşılan"</string>
+    <string name="iptv_private_playlists_own">"Kendine Ait"</string>
+    <string name="iptv_private_playlists_to_own_message">"Bu profil yalnızca kendisi kullanılırken eklenen listeleri ve rehberleri görecek; başka hiçbir profil bunları Canlı TV\'de veya burada Ayarlar\'da görmeyecek. Kanal numaraları, adları ve rehber eşleşmeleri paylaşılmaya devam eder."</string>
+    <string name="iptv_private_playlists_copy">"Kendine Ait, Paylaşılanların Kopyasıyla Başlasın"</string>
+    <string name="iptv_private_playlists_empty">"Kendine Ait, Boş Başlasın"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Bu profil yeniden paylaşılan listeleri görecek. Kendine eklediği listeler kalır, yine yalnızca ona ait olur."</string>
+    <string name="iptv_private_playlists_share">"Paylaşılan Listeleri Kullan"</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"每个页面都可以有自己的卡片。先选页面，再选大小和圆角。"</string>
+    <string name="page_cards_page">"页面"</string>
+    <string name="page_cards_same">"与首页相同"</string>
+</resources>

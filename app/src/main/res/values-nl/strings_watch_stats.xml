@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Kijkstatistieken</string>
     <string name="watch_stats_entry_detail">Bekeken totalen en kijkactiviteit per profiel</string>
     <string name="watch_stats_track">Kijkgedrag bijhouden</string>
-    <string name="watch_stats_track_detail">Sla afspeelaantallen en kijktijd op deze tv op voor alle profielen. Standaard uit.</string>
+    <string name="watch_stats_track_detail">Sla afspeelaantallen en kijktijd op dit apparaat op voor alle profielen. Standaard uit.</string>
     <string name="watch_stats_profile">Profiel</string>
     <string name="watch_stats_check_access">Profieltoegang controleren…</string>
     <string name="watch_stats_pin_required">Pincode vereist</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Statistieken laden…</string>
     <string name="watch_stats_read_failed">Statistieken konden niet worden geladen.</string>
     <string name="watch_stats_watched_totals">Levenslang bekeken totalen</string>
-    <string name="watch_stats_watched_detail">Uit de kijkgeschiedenis van dit profiel op deze tv. Trakt- of Simkl-geschiedenis kan hier onvolledig zijn.</string>
+    <string name="watch_stats_watched_detail">Uit de kijkgeschiedenis van dit profiel op dit apparaat. Trakt- of Simkl-geschiedenis kan hier onvolledig zijn.</string>
     <string name="watch_stats_movies">Bekeken films</string>
     <string name="watch_stats_episodes">Bekeken afleveringen</string>
     <string name="watch_stats_shows">Bekeken series</string>
-    <string name="watch_stats_activity">Kijkactiviteit op deze tv</string>
+    <string name="watch_stats_activity">Kijkactiviteit op dit apparaat</string>
     <string name="watch_stats_paused">Tracking staat uit. Eerder getrackte activiteit is nog beschikbaar.</string>
     <string name="watch_stats_no_activity">Geen kijkactiviteit vastgelegd voor deze periode.</string>
     <string name="watch_stats_live_time">Live tv-tijd</string>

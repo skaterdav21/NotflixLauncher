@@ -8,6 +8,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.parkMain
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -15,7 +16,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -35,7 +35,7 @@ class HomePosterWatchedTest {
     fun tearDown() {
         created.forEach { it.viewModelScope.cancel() }
         created.clear()
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     @Test

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">جارٍ تسجيل \"%1$s\" حتى %2$s</string>
     <string name="iptv_vm_storage_unavailable">التخزين غير متاح</string>
     <string name="iptv_vm_rec_start_failed">تعذّر بدء تسجيل \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"أن توقفه"</string>
 </resources>

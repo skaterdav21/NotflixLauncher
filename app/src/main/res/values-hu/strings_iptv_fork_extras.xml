@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Felvételek optimalizálása</string>
     <string name="main_settings_search_title">Beállítások keresése</string>
     <string name="main_settings_search_hint">Adj meg beállításnevet vagy kulcsszót</string>
-    <string name="main_settings_search_submit">Keresés</string>
     <string name="main_settings_search_empty">Nem találhatók beállítások.</string>
 </resources>

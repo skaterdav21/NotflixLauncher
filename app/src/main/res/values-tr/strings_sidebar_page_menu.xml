@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Taşımak için yukarı ve aşağı kullan, bırakmak için OK\'e bas"</string>
+    <string name="sidebar_page_hide">"Menüden Gizle"</string>
+    <string name="sidebar_page_hide_default">"Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_discover">"Keşfet, Ara\'nın içine taşınır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_calendar">"Dizilerinin yaklaşan bölümleri olunca kendiliğinden geri gelir. Ayarlar › Kenar Çubuğu\'den tamamen kapat"</string>
+    <string name="sidebar_page_hide_live_tv">"Ana sayfadaki Canlı TV satırını ve Ara\'daki kanalları da kapatır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_sports">"Maç hatırlatmalarını ve skorları da kapatır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmler ve diziler Ara\'da görünmeye devam eder. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_recordings">"Kayıtlar Canlı TV\'de kalır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hide_downloads">"İndirilenler, İsteğe Bağlı\'da ve Kütüphane\'de kalır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s menüden çıkarıldı. Ayarlar › Kenar Çubuğu\'den geri getir."</string>
+</resources>

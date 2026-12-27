@@ -23,4 +23,7 @@
     <string name="iptv_recordings_watched">已觀看</string>
     <string name="iptv_recordings_new">新</string>
     <string name="iptv_recordings_breadcrumb">錄製 › %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="other">"另有 %d 個正在錄影"</item>
+    </plurals>
 </resources>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Für diesen Fernseher einrichten"</string>
-    <string name="tv_setup_desc">"Prüft diese Box, den Bildschirm und das Soundsystem und schlägt Einstellungen vor."</string>
-    <string name="tv_setup_intro">"Liest aus, was diese Box, der Bildschirm und das Soundsystem unterstützen, und schlägt Einstellungen vor, jeweils mit Begründung. Nur Vorschläge, die auf Ausgelesenem beruhen, werden übernommen. Rückgängig stellt alles wieder her."</string>
-    <string name="tv_setup_checking">"Fernseher wird geprüft…"</string>
+    <string name="tv_setup_title">"Für dieses Gerät einrichten"</string>
+    <string name="tv_setup_desc">"Prüft dieses Gerät, den Bildschirm und das Soundsystem und schlägt Einstellungen vor."</string>
+    <string name="tv_setup_intro">"Liest aus, was dieses Gerät, der Bildschirm und das Soundsystem unterstützen, und schlägt Einstellungen vor, jeweils mit Begründung. Nur Vorschläge, die auf Ausgelesenem beruhen, werden übernommen. Rückgängig stellt alles wieder her."</string>
+    <string name="tv_setup_checking">"Gerät wird geprüft…"</string>
     <string name="tv_setup_fact_memory">"Arbeitsspeicher: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Bildschirm: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Deine Wahl"</string>
     <string name="tv_setup_check_yourself">"Selbst prüfen"</string>
     <string name="tv_setup_apply_title">"Alle Vorschläge übernehmen"</string>
-    <string name="tv_setup_apply_none">"Alles passt bereits zu diesem Fernseher."</string>
+    <string name="tv_setup_apply_none">"Alles passt bereits zu diesem Gerät."</string>
     <string name="tv_setup_undo_title">"Rückgängig"</string>
     <string name="tv_setup_undo_subtitle">"Stellt die Einstellungen wieder her, die das letzte „Alle übernehmen“ geändert hat."</string>
     <string name="tv_setup_recheck_title">"Erneut prüfen"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Dieser Bildschirm bietet nur %1$s Hz, Umschalten bringt also nichts, kann aber das Bild kurz schwarz machen."</string>
     <string name="tv_setup_live_afr_title">"Bildwiederholrate anpassen (Live TV)"</string>
     <string name="tv_setup_res_title">"Auflösung anpassen"</string>
-    <string name="tv_setup_res_choice">"Entscheidet, ob der Fernseher oder diese Box niedrigere Auflösungen hochskaliert. Was besser aussieht, hängt von deinem Fernseher ab, also entscheidest du."</string>
+    <string name="tv_setup_res_choice">"Entscheidet, ob der Fernseher oder dieses Gerät niedrigere Auflösungen hochskaliert. Was besser aussieht, hängt von deinem Fernseher ab, also entscheidest du."</string>
     <string name="tv_setup_res_inert">"Dieser Bildschirm hat nur eine Auflösung, daher bewirkt das nichts."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision Profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Dieser Bildschirm zeigt Dolby Vision: Auto wandelt Profil 7 um, damit es als Dolby Vision läuft."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Der Ton läuft über %1$s, das die Originalformate überträgt. Dolby Digital zu erzwingen senkt nur die Qualität."</string>
     <string name="tv_setup_ac3_unknown">"Der Ton läuft nicht über HDMI (oder lässt sich nicht auslesen). Lass es nur an, wenn du ein optisches Kabel nutzt."</string>
     <string name="tv_setup_managed_title">"Puffergröße von der App bestimmen lassen"</string>
-    <string name="tv_setup_managed_reason">"Bemessen nach den %1$s GB Arbeitsspeicher dieser Box, damit er nie ausgeht."</string>
+    <string name="tv_setup_managed_reason">"Bemessen nach den %1$s GB Arbeitsspeicher dieses Geräts, damit er nie ausgeht."</string>
     <string name="tv_setup_large_title">"Großen Puffer erlauben"</string>
-    <string name="tv_setup_large_small_box">"Diese Box hat %1$s GB Arbeitsspeicher, zu wenig für einen großen Puffer."</string>
-    <string name="tv_setup_large_ok">"Diese Box hat %1$s GB Arbeitsspeicher, genug für beides."</string>
+    <string name="tv_setup_large_small_box">"Dieses Gerät hat %1$s GB Arbeitsspeicher, zu wenig für einen großen Puffer."</string>
+    <string name="tv_setup_large_ok">"Dieses Gerät hat %1$s GB Arbeitsspeicher, genug für beides."</string>
     <string name="tv_setup_tunneling_title">"Tunneled Playback"</string>
     <string name="tv_setup_tunneling_reason">"Manche Boxen haben damit Probleme beim Spulen oder mit der Tonsynchronität, und das lässt sich nicht vorab auslesen. Schalte es aus, wenn du sie bemerkst."</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">"%d geändert"</item>
         <item quantity="other">"%d geändert"</item>
     </plurals>
+    <string name="best_match_title">"Beste Wahl"</string>
+    <string name="best_match_sub">"Sucht nach Quellen, sobald die Seite eines Titels geöffnet wird, und wählt die beste für dieses Gerät, damit sie beim Drücken auf Abspielen bereit ist. Die Wahl steht unter dem Titel und als Beste abspielen oben in der Quellenliste. Schalte das aus, wenn ein Add-on beim Suchen Inhalte hinzufügt oder herunterlädt."</string>
+    <string name="load_before_play_title">Vor dem Abspielen laden</string>
+    <string name="load_before_play_sub">Lädt die ersten Sekunden des gewählten Videos, während die Titelseite offen ist, damit es beim Drücken von Abspielen schneller startet. Verbraucht etwas Daten, auch wenn du es nicht abspielst. Nie über mobile Daten.</string>
+    <string name="switch_sources_that_stop_title">"Stockende Quellen wechseln"</string>
+    <string name="switch_sources_that_stop_sub">"Wenn eine Quelle beim Ansehen stehen bleibt oder immer wieder stockt, testet Nuvio andere und macht mit einer schnelleren an derselben Stelle weiter. Hast du die Quelle selbst ausgewählt, fragt es zuerst."</string>
+    <string name="source_stops_title">"Diese Quelle stockt immer wieder"</string>
+    <string name="source_stops_body">"Sie lädt nicht schnell genug. Eine andere Quelle läuft vielleicht flüssiger, ab derselben Stelle."</string>
+    <string name="source_stopped_switched">"Die letzte Quelle stockte immer wieder. Eine andere wird abgespielt."</string>
 </resources>

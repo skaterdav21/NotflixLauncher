@@ -27,13 +27,4 @@
     <plurals name="iptv_settings_seconds">
         <item quantity="other">"%1$d 秒"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="other">"%1$d 天前"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="other">"%1$d 周前"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="other">"%1$d 個月前"</item>
-    </plurals>
 </resources>

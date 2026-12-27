@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_leave_out_languages">ভাষা বাদ দিন</string>
+    <string name="discover_leave_out_languages_sub">যে ভাষাগুলো কখনো দেখতে চান না</string>
+    <string name="discover_language_indian">ভারতীয় ভাষা</string>
+</resources>

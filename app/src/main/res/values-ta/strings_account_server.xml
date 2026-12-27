@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_subtitle">"%1$s பயன்பாட்டில் உள்ளது. சொந்த Nuvio சேவையகத்துடன் இணைக்கவும் அல்லது திரும்பவும்."</string>
+    <string name="account_server_official">"அதிகாரப்பூர்வ Nuvio சேவையகம்"</string>
+    <string name="account_server_title">"சேவையகம்"</string>
+</resources>

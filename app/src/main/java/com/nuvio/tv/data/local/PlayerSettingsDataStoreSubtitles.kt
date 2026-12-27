@@ -18,6 +18,19 @@ internal fun PlayerSettingsDataStore.clearShowOnlyPreferredWithoutLanguage(prefs
         prefs[subtitleShowOnlyPreferredLanguagesKey] = false
     }
 }
+suspend fun PlayerSettingsDataStore.setSecondSubtitleStyle(style: SecondSubtitleStyle) {
+    store().edit { it[subtitleSecondStyleKey] = style.encode() }
+}
+/** Settings -> Subtitles -> Second Subtitle: changes the stored style, not a copy that may be out of date. */
+suspend fun PlayerSettingsDataStore.updateSecondSubtitleStyle(change: (SecondSubtitleStyle) -> SecondSubtitleStyle) {
+    store().edit { it[subtitleSecondStyleKey] = change(SecondSubtitleStyle.decode(it[subtitleSecondStyleKey])).encode() }
+}
+suspend fun PlayerSettingsDataStore.setSecondSubtitleAutoLanguage(language: String?) {
+    store().edit { prefs ->
+        val code = language?.takeIf { it.isNotBlank() }?.let(::normalizeSelectableLanguageCode)
+        if (code != null) prefs[subtitleSecondAutoLanguageKey] = code else prefs.remove(subtitleSecondAutoLanguageKey)
+    }
+}
 suspend fun PlayerSettingsDataStore.setSubtitleVerticalOffset(offset: Int, ass: Boolean = false) {
     store().edit { it[if (ass) assSubtitleVerticalOffsetKey else subtitleVerticalOffsetKey] = offset.coerceIn(-20, 50) }
 }

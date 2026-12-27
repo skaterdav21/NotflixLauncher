@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">इस टीवी के लिए सेटअप करें</string>
-    <string name="tv_setup_desc">इस बॉक्स, स्क्रीन और ध्वनि प्रणाली की जाँच करता है और सेटिंग्स सुझाता है।</string>
-    <string name="tv_setup_intro">यह पढ़ता है कि यह बॉक्स, स्क्रीन और साउंड सिस्टम क्या समर्थित करते हैं और सेटिंग्स सुझाता है, हर एक के कारण के साथ। केवल वे सुझाव लागू होते हैं जो इसके पढ़े हुए पर आधारित हैं। Undo सब कुछ वापस कर देता है।</string>
-    <string name="tv_setup_checking">इस टीवी की जाँच हो रही है…</string>
+    <string name="tv_setup_title">इस डिवाइस के लिए सेटअप करें</string>
+    <string name="tv_setup_desc">इस डिवाइस, स्क्रीन और ध्वनि प्रणाली की जाँच करता है और सेटिंग्स सुझाता है।</string>
+    <string name="tv_setup_intro">यह पढ़ता है कि यह डिवाइस, स्क्रीन और साउंड सिस्टम क्या समर्थित करते हैं और सेटिंग्स सुझाता है, हर एक के कारण के साथ। केवल वे सुझाव लागू होते हैं जो इसके पढ़े हुए पर आधारित हैं। Undo सब कुछ वापस कर देता है।</string>
+    <string name="tv_setup_checking">इस डिवाइस की जाँच हो रही है…</string>
     <string name="tv_setup_fact_memory">मेमोरी: %1$s GB</string>
     <string name="tv_setup_fact_screen">स्क्रीन: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">आपकी पसंद</string>
     <string name="tv_setup_check_yourself">इसे खुद जाँचें</string>
     <string name="tv_setup_apply_title">सभी सुझाव लागू करें</string>
-    <string name="tv_setup_apply_none">सब कुछ पहले से ही इस टीवी से मेल खाता है।</string>
+    <string name="tv_setup_apply_none">सब कुछ पहले से ही इस डिवाइस से मेल खाता है।</string>
     <string name="tv_setup_undo_title">पूर्ववत करें</string>
     <string name="tv_setup_undo_subtitle">पिछले Apply all द्वारा बदली गई सेटिंग्स वापस रखता है।</string>
     <string name="tv_setup_recheck_title">फिर से जाँचें</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">यह स्क्रीन केवल %1$s Hz देती है, इसलिए स्विच करने से कुछ नहीं होता लेकिन चित्र खाली हो सकता है।</string>
     <string name="tv_setup_live_afr_title">फ्रेम रेट मिलान (Live TV)</string>
     <string name="tv_setup_res_title">रिज़ॉल्यूशन मैचिंग</string>
-    <string name="tv_setup_res_choice">यह तय करता है कि टीवी या यह बॉक्स कम रिज़ॉल्यूशन को अपस्केल करेगा। कौन सा बेहतर दिखता है यह आपके टीवी पर निर्भर करता है, इसलिए यह आप पर है।</string>
+    <string name="tv_setup_res_choice">यह तय करता है कि टीवी या यह डिवाइस कम रिज़ॉल्यूशन को अपस्केल करेगा। कौन सा बेहतर दिखता है यह आपके टीवी पर निर्भर करता है, इसलिए यह आप पर है।</string>
     <string name="tv_setup_res_inert">इस स्क्रीन का एक रिज़ॉल्यूशन है, इसलिए यह कुछ नहीं करता।</string>
     <string name="tv_setup_dv7_title">Dolby Vision प्रोफ़ाइल 7</string>
     <string name="tv_setup_dv7_dv_screen">यह स्क्रीन Dolby Vision दिखाती है: Auto Profile 7 को बदलता है ताकि यह Dolby Vision के रूप में चले।</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">ध्वनि %1$s के ज़रिए जाती है, जो मूल फ़ॉर्मैट ले जाता है। Dolby Digital को मजबूर करना केवल क्वालिटी घटाता है।</string>
     <string name="tv_setup_ac3_unknown">ध्वनि HDMI से नहीं जाती (या पढ़ी नहीं जा सकती)। इसे केवल तभी चालू रखें जब आप ऑप्टिकल केबल उपयोग करते हैं।</string>
     <string name="tv_setup_managed_title">ऐप को बफर का आकार तय करने दें</string>
-    <string name="tv_setup_managed_reason">इस बॉक्स की %1$s GB मेमोरी से आकार तय किया गया है, ताकि यह कभी खत्म न हो।</string>
+    <string name="tv_setup_managed_reason">इस डिवाइस की %1$s GB मेमोरी से आकार तय किया गया है, ताकि यह कभी खत्म न हो।</string>
     <string name="tv_setup_large_title">बड़े बफर की अनुमति दें</string>
-    <string name="tv_setup_large_small_box">इस बॉक्स में %1$s GB मेमोरी है, जो बड़े बफर के लिए बहुत कम है।</string>
-    <string name="tv_setup_large_ok">इस बॉक्स में %1$s GB मेमोरी है, दोनों तरह से काफ़ी है।</string>
+    <string name="tv_setup_large_small_box">इस डिवाइस में %1$s GB मेमोरी है, जो बड़े बफर के लिए बहुत कम है।</string>
+    <string name="tv_setup_large_ok">इस डिवाइस में %1$s GB मेमोरी है, दोनों तरह से काफ़ी है।</string>
     <string name="tv_setup_tunneling_title">टनल किया गया प्लेबैक</string>
     <string name="tv_setup_tunneling_reason">कुछ बॉक्स में इसके साथ सीक या ध्वनि सिंक समस्याएँ होती हैं, और यह पहले से नहीं जाना जा सकता। यदि आप इन्हें देखते हैं तो इसे बंद कर दें।</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">%d बदली गई</item>
         <item quantity="other">%d बदली गईं</item>
     </plurals>
+    <string name="best_match_title">"सबसे अच्छा मिलान"</string>
+    <string name="best_match_sub">"टाइटल का पेज खुलते ही सोर्स खोजता है और इस डिवाइस के लिए सबसे अच्छा चुनता है, ताकि चलाएँ दबाने पर वह तैयार हो। चुना गया सोर्स टाइटल के नीचे और सोर्स सूची में सबसे ऊपर \"सबसे अच्छा चलाएँ\" के रूप में दिखता है। अगर कोई ऐड-ऑन खोजने पर कंटेंट जोड़ता या डाउनलोड करता है तो इसे बंद करें।"</string>
+    <string name="load_before_play_title">चलाने से पहले लोड करें</string>
+    <string name="load_before_play_sub">शीर्षक का पेज खुला होने पर चुने गए वीडियो के पहले कुछ सेकंड लोड करता है, ताकि चलाएँ दबाने पर वह जल्दी शुरू हो। न चलाने पर भी थोड़ा डेटा लगता है। मोबाइल डेटा पर कभी नहीं।</string>
+    <string name="switch_sources_that_stop_title">"बार-बार रुकने वाले स्रोत बदलें"</string>
+    <string name="switch_sources_that_stop_sub">"देखते समय कोई स्रोत अटक जाए या बार-बार रुके, तो Nuvio दूसरे स्रोत जाँचता है और उसी जगह से किसी तेज़ स्रोत पर जारी रखता है। स्रोत आपने खुद चुना हो, तो पहले पूछता है।"</string>
+    <string name="source_stops_title">"यह स्रोत बार-बार रुक रहा है"</string>
+    <string name="source_stops_body">"यह पर्याप्त तेज़ी से लोड नहीं हो रहा। कोई दूसरा स्रोत उसी जगह से बेहतर चल सकता है।"</string>
+    <string name="source_stopped_switched">"पिछला स्रोत बार-बार रुक रहा था। दूसरा चल रहा है।"</string>
 </resources>

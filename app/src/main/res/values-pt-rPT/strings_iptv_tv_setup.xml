@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Configurar para Esta TV</string>
-    <string name="tv_setup_desc">Verifica esta box, o ecrã e o sistema de som e sugere definições.</string>
-    <string name="tv_setup_intro">Lê o que esta box, o ecrã e o sistema de som suportam e sugere definições, cada uma com o motivo. Só são aplicadas sugestões baseadas no que conseguiu ler. Anular repõe tudo.</string>
-    <string name="tv_setup_checking">A verificar esta TV…</string>
+    <string name="tv_setup_title">Configurar para Este dispositivo</string>
+    <string name="tv_setup_desc">Verifica este dispositivo, o ecrã e o sistema de som e sugere definições.</string>
+    <string name="tv_setup_intro">Lê o que este dispositivo, o ecrã e o sistema de som suportam e sugere definições, cada uma com o motivo. Só são aplicadas sugestões baseadas no que conseguiu ler. Anular repõe tudo.</string>
+    <string name="tv_setup_checking">A verificar este dispositivo…</string>
     <string name="tv_setup_fact_memory">Memória: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ecrã: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">A sua escolha</string>
     <string name="tv_setup_check_yourself">Verifique por si</string>
     <string name="tv_setup_apply_title">Aplicar todas as sugestões</string>
-    <string name="tv_setup_apply_none">Tudo já corresponde a esta TV.</string>
+    <string name="tv_setup_apply_none">Tudo já corresponde a este dispositivo.</string>
     <string name="tv_setup_undo_title">Anular</string>
     <string name="tv_setup_undo_subtitle">Repõe as definições alteradas pela última vez que aplicou todas.</string>
     <string name="tv_setup_recheck_title">Verificar novamente</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Este ecrã oferece apenas %1$s Hz, por isso mudar não faz nada, mas pode deixar a imagem em branco.</string>
     <string name="tv_setup_live_afr_title">Correspondência da taxa de fotogramas (Live TV)</string>
     <string name="tv_setup_res_title">Correspondência de resolução</string>
-    <string name="tv_setup_res_choice">Decide se é a TV ou esta box que faz upscale das resoluções mais baixas. Qual parece melhor depende da sua TV, por isso fica ao seu critério.</string>
+    <string name="tv_setup_res_choice">Decide se é a TV ou este dispositivo que faz upscale das resoluções mais baixas. Qual parece melhor depende da sua TV, por isso fica ao seu critério.</string>
     <string name="tv_setup_res_inert">Este ecrã tem uma única resolução, por isso isto não faz nada.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Este ecrã mostra Dolby Vision: Automático converte o Profile 7 para reproduzir como Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">O som vai por %1$s, que transporta os formatos originais. Forçar Dolby Digital só reduz a qualidade.</string>
     <string name="tv_setup_ac3_unknown">O som não vai por HDMI (ou não pode ser lido). Mantenha-o ligado apenas se usar um cabo ótico.</string>
     <string name="tv_setup_managed_title">Deixar a app dimensionar o buffer</string>
-    <string name="tv_setup_managed_reason">Dimensionado a partir dos %1$s GB de memória desta box, para nunca esgotar.</string>
+    <string name="tv_setup_managed_reason">Dimensionado a partir dos %1$s GB de memória deste dispositivo, para nunca esgotar.</string>
     <string name="tv_setup_large_title">Permitir um buffer grande</string>
-    <string name="tv_setup_large_small_box">Esta box tem %1$s GB de memória, demasiado pouco para um buffer grande.</string>
-    <string name="tv_setup_large_ok">Esta box tem %1$s GB de memória, suficiente em qualquer caso.</string>
+    <string name="tv_setup_large_small_box">Este dispositivo tem %1$s GB de memória, demasiado pouco para um buffer grande.</string>
+    <string name="tv_setup_large_ok">Este dispositivo tem %1$s GB de memória, suficiente em qualquer caso.</string>
     <string name="tv_setup_tunneling_title">Reprodução em túnel</string>
     <string name="tv_setup_tunneling_reason">Algumas boxes têm problemas de procura ou de sincronização de som com isto, e isso não pode ser lido antecipadamente. Desligue-o se os notar.</string>
     <plurals name="tv_setup_apply_count">
@@ -72,4 +72,13 @@
         <item quantity="many">%d alteradas</item>
         <item quantity="other">%d alteradas</item>
     </plurals>
+    <string name="best_match_title">"Melhor resultado"</string>
+    <string name="best_match_sub">"Procura fontes assim que a página de um título abre e escolhe a melhor para este dispositivo, para estar pronta quando premir Reproduzir. A escolha aparece sob o título e como Reproduzir a melhor no topo da lista de fontes. Desligue se um addon adicionar ou transferir conteúdo quando é pesquisado."</string>
+    <string name="load_before_play_title">Carregar antes de reproduzir</string>
+    <string name="load_before_play_sub">Carrega os primeiros segundos do vídeo escolhido enquanto a página do título está aberta, para começar mais depressa quando prime Reproduzir. Usa alguns dados mesmo que não o reproduza. Nunca com dados móveis.</string>
+    <string name="switch_sources_that_stop_title">"Mudar as fontes que param constantemente"</string>
+    <string name="switch_sources_that_stop_sub">"Se uma fonte ficar parada ou parar constantemente enquanto vê, o Nuvio testa outras e continua com uma mais rápida a partir do mesmo ponto. Se escolheu a fonte, pergunta primeiro."</string>
+    <string name="source_stops_title">"Esta fonte para constantemente"</string>
+    <string name="source_stops_body">"Não carrega com rapidez suficiente. Outra fonte pode reproduzir melhor, a partir do mesmo ponto."</string>
+    <string name="source_stopped_switched">"A fonte anterior parava constantemente. A reproduzir outra."</string>
 </resources>

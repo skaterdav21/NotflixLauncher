@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">Skladbe shranjuj v</string>
+    <string name="music_dl_save_songs_hint">Kam gredo prenesene skladbe. Če ne izberete ločene mape, so z drugimi prenosi.</string>
+    <string name="music_dl_downloaded">Preneseno</string>
+    <string name="music_dl_downloading_pct">Prenašanje %1$d %%</string>
+    <string name="music_dl_on_this_tv">Na tem televizorju</string>
+    <string name="music_dl_remove_album">Odstrani prenesene skladbe (%1$d) albuma %2$s.</string>
+    <string name="music_dl_local_subtitle">Prenesene skladbe in glasba na tem televizorju in pogonih USB</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">%d skladba</item>
+        <item quantity="two">%d skladbi</item>
+        <item quantity="few">%d skladbe</item>
+        <item quantity="other">%d skladb</item>
+    </plurals>
+</resources>

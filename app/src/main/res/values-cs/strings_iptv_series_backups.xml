@@ -23,4 +23,10 @@
     <string name="iptv_recordings_watched">Zhlédnuto</string>
     <string name="iptv_recordings_new">NOVÉ</string>
     <string name="iptv_recordings_breadcrumb">Nahrávky  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"A teď se nahrává ještě %d"</item>
+        <item quantity="few">"A teď se nahrávají ještě %d"</item>
+        <item quantity="many">"A teď se nahrává ještě %d"</item>
+        <item quantity="other">"A teď se nahrává ještě %d"</item>
+    </plurals>
 </resources>

@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optymalizacja nagrań</string>
     <string name="main_settings_search_title">Szukaj ustawień</string>
     <string name="main_settings_search_hint">Wpisz nazwę ustawienia lub słowo kluczowe</string>
-    <string name="main_settings_search_submit">Wyszukiwanie</string>
     <string name="main_settings_search_empty">Nie znaleziono ustawień.</string>
 </resources>

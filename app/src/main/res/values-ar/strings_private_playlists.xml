@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"إلغاء"</string>
+    <string name="iptv_private_playlists_title">"قوائم التشغيل في هذا الملف الشخصي"</string>
+    <string name="iptv_private_playlists_shared_sub">"مشتركة مع الملفات الشخصية الأخرى. اختر خاصة به لتبقى قوائم التشغيل وبيانات الدخول والأدلة لهذا الملف وحده."</string>
+    <string name="iptv_private_playlists_own_sub">"هذا الملف الشخصي وحده يرى قوائم التشغيل وبيانات الدخول والأدلة الخاصة به، ولا يرى المشتركة."</string>
+    <string name="iptv_private_playlists_shared">"مشتركة"</string>
+    <string name="iptv_private_playlists_own">"خاصة به"</string>
+    <string name="iptv_private_playlists_to_own_message">"سيرى هذا الملف الشخصي فقط قوائم التشغيل والأدلة المضافة أثناء استخدامه، ولن يراها أي ملف آخر في Live TV أو هنا في الإعدادات. تبقى أرقام القنوات وأسماؤها ومطابقات الدليل مشتركة."</string>
+    <string name="iptv_private_playlists_copy">"خاصة به، بدءًا بنسخة من المشتركة"</string>
+    <string name="iptv_private_playlists_empty">"خاصة به، بدءًا من الصفر"</string>
+    <string name="iptv_private_playlists_to_shared_message">"سيرى هذا الملف الشخصي قوائم التشغيل المشتركة مجددًا. وتبقى القوائم التي أضافها لنفسه خاصة به وحده."</string>
+    <string name="iptv_private_playlists_share">"استخدام قوائم التشغيل المشتركة"</string>
+</resources>

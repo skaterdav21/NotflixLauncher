@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live-tv buiten de VPN"</string>
+    <string name="vpn_iptv_outside_detail">"De zenders, gids, terugkijken en On Demand van je IPTV-provider verbinden rechtstreeks, voor providers die VPN-adressen blokkeren. Al het andere gaat nog steeds via de VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Kan de live-tv-instelling niet opslaan. Probeer het opnieuw."</string>
+</resources>

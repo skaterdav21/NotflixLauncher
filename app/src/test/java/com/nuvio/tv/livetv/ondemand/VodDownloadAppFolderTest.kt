@@ -41,6 +41,26 @@ class VodDownloadAppFolderTest {
         assertNull(reopened.saved(movie))
     }
 
+    @Test fun partialSurvivesReopeningAndCannotAppendAtTheWrongOffset() {
+        val context = RuntimeEnvironment.getApplication()
+        val target = VodDownloadFolder(VodDownloadFiles.APP_PREFIX + "primary", "This Device")
+        val movie = SavedVod(VodDownload(UUID.randomUUID().toString(), "Movie"), "fixture", null, null, null, target, "mp4")
+        val files = VodDownloadFiles(context, target.id)
+        val part = files.createPart(movie)
+        try {
+            files.output(part).use { it.write(byteArrayOf(1, 2, 3)) }
+            val reopened = VodDownloadFiles(context, target.id)
+            assertEquals(part, reopened.partial(movie))
+            assertThrows(VodDownloadError::class.java) { reopened.append(part, 2).close() }
+            reopened.append(part, 3).use { it.write(byteArrayOf(4, 5)) }
+            assertArrayEquals(byteArrayOf(1, 2, 3, 4, 5), File(checkNotNull(part.path)).readBytes())
+            assertNull(reopened.saved(movie))
+        } finally {
+            files.clean(movie, includeSaved = false)
+        }
+        assertNull(files.partial(movie))
+    }
+
     @Test fun unknownAppDriveRefuses() {
         val context = RuntimeEnvironment.getApplication()
         assertThrows(VodDownloadError::class.java) { VodDownloadFiles(context, VodDownloadFiles.APP_PREFIX + "no-such-drive") }

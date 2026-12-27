@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Sakrij"</string>
+    <string name="nutube_tab_hide_description">"Vrati u Postavke › nuTube › Vidljive kartice"</string>
+    <string name="nutube_tab_move_hint">"Pomakni lijevo i desno, pa pritisni OK da spustiš"</string>
+</resources>

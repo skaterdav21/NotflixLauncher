@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Sağlayıcı yayını reddetti (HTTP %1$s): hesap sınırı dolmuş, süresi bitmiş veya engellenmiş</string>
+    <string name="iptv_player_err_not_found">Yayın bulunamadı (HTTP 404). Oynatma listesinin ayarlarında başka bir yayın biçimi dene</string>
+    <string name="iptv_player_err_too_many">Bu hesapta çok fazla bağlantı var (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Sağlayıcının sunucusunda hata (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Sağlayıcı şu anda bu kanalı düzgün göndermiyor</string>
+    <string name="iptv_player_err_unreachable">Sağlayıcıya şu anda ulaşılamıyor</string>
+    <string name="iptv_player_err_no_stream">Sağlayıcıda şu anda bu kanalın yayını yok</string>
+    <string name="iptv_player_err_protected">Bu kanal korumalı ve kilidi açılamadı</string>
+    <string name="iptv_player_err_cant_play">Bu cihaz, kanalın görüntüsünü veya sesini oynatamadı</string>
+    <string name="iptv_player_err_not_playing">Bu kanal şu anda çalışmıyor</string>
+    <string name="iptv_player_err_ended">Yayın sona erdi</string>
+    <string name="iptv_player_err_catchup_nothing">Geriye dönük yayın başlamadı: sağlayıcı bu program için bir şey göndermedi</string>
+    <string name="iptv_player_err_catchup_stopped">Sağlayıcı bu programı göndermeyi bıraktı. Tekrar dene veya başka bir noktaya geç</string>
+    <string name="iptv_player_err_recording_stopped">Bu kaydın oynatılması durdu</string>
+    <string name="iptv_player_err_addon_damaged">Bu kanalın eklenti bilgileri bozulmuş. Oynatma listesini güncelle.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s için şu anda bağlantı yok. Daha sonra tekrar dene veya başka bir kanal seç.</string>
+    <string name="iptv_player_err_addon_unreachable">%1$s eklentisine ulaşılamadı. Bu cihazdaki bir uygulamaysa (CNCVerse Bridge gibi), uygulamayı aç ve tekrar dene.</string>
+    <string name="iptv_player_err_addon_no_answer">%1$s eklentisi yanıt vermedi. Bu cihazdaki bir uygulamaysa (CNCVerse Bridge gibi), çalıştığından emin ol ve tekrar dene.</string>
+    <string name="iptv_player_err_list_gone">Kanal artık yok</string>
+    <string name="iptv_player_err_list_empty">Listelerinden hiçbir içerik yüklenemedi</string>
+    <string name="iptv_player_err_list_no_stream">%1$s için oynatılabilir yayın bulunamadı</string>
+    <string name="iptv_player_err_list_idle">Kanal bir şey oynatmıyor</string>
+    <string name="iptv_player_err_source_not_ready">Bu kaynak hazır değil (debrid hizmetinde önbelleğe alınmamış)</string>
+</resources>

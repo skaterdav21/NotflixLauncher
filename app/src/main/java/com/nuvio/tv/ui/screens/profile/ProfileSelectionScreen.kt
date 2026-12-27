@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.profile
 
 import androidx.compose.runtime.produceState
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -51,7 +52,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -141,7 +141,12 @@ internal sealed interface ProfilePinOverlayState {
         val targetProfileId: Int,
         val newAgeLimit: com.nuvio.tv.core.profile.AgeLevel?
     ) : ProfilePinOverlayState
+    /** Fork: the primary profile's PIN, asked for by a lock it set ([AdminPinPurpose]). */
+    data class AdminUnlock(override val profile: UserProfile, val purpose: AdminPinPurpose) : ProfilePinOverlayState
 }
+
+/** Why the primary profile's PIN is being asked for. */
+internal enum class AdminPinPurpose { AddProfile, Settings, ChangeLock }
 
 internal enum class ProfilePinEntryStage {
     Create,
@@ -183,6 +188,12 @@ fun ProfileSelectionScreen(
     val profilePinEnabled by viewModel.profilePinEnabled.collectAsState()
     val activeAgeLimit by viewModel.activeAgeLimit.collectAsState()
     val isPinOperationInProgress by viewModel.isPinOperationInProgress.collectAsState()
+    // Fork: locks opened with the primary profile's PIN (Add Profile, a profile's Settings).
+    val guard: com.nuvio.tv.core.profile.ProfileGuardViewModel = hiltViewModel()
+    val guardWorking by guard.working.collectAsState()
+    val addProfileLockSetting by guard.addProfileLockSetting.collectAsState()
+    val settingsLockSetting by guard.settingsLockSetting.collectAsState()
+    val primaryHasPin by guard.primaryHasPin.collectAsState()
     val avatarImageUrlsById = remember(avatarCatalog, profiles) {
         buildMap {
             avatarCatalog.forEach { avatar -> put(avatar.id, avatar.imageUrl) }
@@ -210,6 +221,9 @@ fun ProfileSelectionScreen(
     var pinOverlayError by remember { mutableStateOf<String?>(null) }
     var pendingProfileSelection by remember { mutableStateOf<Int?>(null) }
     var profileActionMessage by remember { mutableStateOf<String?>(null) }
+    // Fork: what to do once the primary profile's PIN is entered, or once it has a PIN at all.
+    var afterAdminPin by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var afterPinSet by remember { mutableStateOf<(() -> Unit)?>(null) }
     val onProfileFocusedChange = remember(onProfileFocusChanged) {
         { profile: UserProfile? ->
             focusedProfileId = profile?.id
@@ -403,12 +417,21 @@ fun ProfileSelectionScreen(
                         suppressOptionsDialogFirstKeyUp = true
                         longPressedProfile = profile
                     },
-                    onAddProfileClick = { showCreateProfile = true }
+                    onAddProfileClick = {
+                        val primary = guard.primaryProfile.value
+                        if (guard.isAddProfileLocked() && primary != null) {
+                            pinOverlayError = null
+                            afterAdminPin = { showCreateProfile = true }
+                            pinOverlayState = ProfilePinOverlayState.AdminUnlock(primary, AdminPinPurpose.AddProfile)
+                        } else {
+                            showCreateProfile = true
+                        }
+                    }
                 )
             } else {
                 ProfilePinOverlay(
                     state = activePinOverlay,
-                    isWorking = isPinOperationInProgress,
+                    isWorking = isPinOperationInProgress || guardWorking,
                     notflixSkin = notflixSkin,
                     errorMessage = pinOverlayError,
                     onClearError = { pinOverlayError = null },
@@ -416,9 +439,32 @@ fun ProfileSelectionScreen(
                         pinOverlayState = null
                         pinOverlayError = null
                         pendingProfileSelection = null
+                        afterAdminPin = null
+                        afterPinSet = null
                     },
                     onSubmit = { pin ->
                         when (activePinOverlay) {
+                            is ProfilePinOverlayState.AdminUnlock -> {
+                                guard.verifyAdminPin(pin) { result ->
+                                    result.onSuccess { verify ->
+                                        if (verify.unlocked) {
+                                            pinOverlayError = null
+                                            pinOverlayState = null
+                                            afterAdminPin?.invoke()
+                                            afterAdminPin = null
+                                        } else {
+                                            pinOverlayError = if (verify.retryAfterSeconds > 0) {
+                                                context.getString(R.string.profile_pin_locked, verify.retryAfterSeconds)
+                                            } else {
+                                                context.getString(R.string.profile_pin_incorrect)
+                                            }
+                                        }
+                                    }.onFailure {
+                                        pinOverlayError = context.getString(R.string.profile_pin_verify_error)
+                                    }
+                                }
+                            }
+
                             is ProfilePinOverlayState.Set -> {
                                 viewModel.setProfilePin(
                                     activePinOverlay.profile.id,
@@ -430,6 +476,8 @@ fun ProfileSelectionScreen(
                                             pinOverlayState = null
                                             pinOverlayError = null
                                             profileActionMessage = context.getString(R.string.profile_pin_saved_for_profile, activePinOverlay.profile.name)
+                                            afterPinSet?.invoke() // Fork: a lock that waited for this PIN
+                                            afterPinSet = null
                                         }
                                         is SetProfilePinResult.CurrentPinRequired -> {
                                             pinOverlayState = ProfilePinOverlayState.VerifyCurrentForChange(
@@ -860,6 +908,59 @@ fun ProfileSelectionScreen(
                     )
                 }
 
+                // Fork: locks opened with the primary profile's PIN.
+                val primaryForLocks = profiles.firstOrNull { it.isPrimary }
+                if (primaryForLocks != null) {
+                    val lockedNow = if (profile.isPrimary) addProfileLockSetting else profile.id in settingsLockSetting
+                    NuvioMenuRow(
+                        stringResource(if (profile.isPrimary) R.string.profile_guard_add_title else R.string.profile_guard_settings_title),
+                        value = stringResource(
+                            when {
+                                !lockedNow -> R.string.profile_guard_off
+                                !primaryHasPin -> R.string.profile_guard_needs_pin
+                                else -> R.string.profile_guard_on
+                            }
+                        ),
+                        description = if (profile.isPrimary) {
+                            stringResource(R.string.profile_guard_add_description, primaryForLocks.name)
+                        } else {
+                            stringResource(R.string.profile_guard_settings_description, primaryForLocks.name)
+                        },
+                        onClick = {
+                            longPressedProfile = null
+                            pinOverlayError = null
+                            val apply: (Boolean) -> Unit = { locked ->
+                                if (profile.isPrimary) guard.setAddProfileLocked(locked)
+                                else guard.setSettingsLocked(profile.id, locked)
+                                profileActionMessage = context.getString(
+                                    when {
+                                        !locked && profile.isPrimary -> R.string.profile_guard_add_unlocked
+                                        !locked -> R.string.profile_guard_settings_unlocked
+                                        profile.isPrimary -> R.string.profile_guard_add_locked
+                                        else -> R.string.profile_guard_settings_locked
+                                    },
+                                    if (profile.isPrimary) primaryForLocks.name else profile.name,
+                                    primaryForLocks.name
+                                )
+                            }
+                            when {
+                                // Turning a lock off needs the primary profile's PIN.
+                                lockedNow && primaryHasPin -> {
+                                    afterAdminPin = { apply(false) }
+                                    pinOverlayState = ProfilePinOverlayState.AdminUnlock(primaryForLocks, AdminPinPurpose.ChangeLock)
+                                }
+                                lockedNow -> apply(false)
+                                // Nothing to lock with yet: give the primary profile a PIN first.
+                                !primaryHasPin -> {
+                                    afterPinSet = { apply(true) }
+                                    pinOverlayState = ProfilePinOverlayState.Set(primaryForLocks)
+                                }
+                                else -> apply(true)
+                            }
+                        }
+                    )
+                }
+
                 if (!profile.isPrimary) {
                     NuvioMenuRow(
                         stringResource(R.string.profile_delete),
@@ -981,7 +1082,8 @@ fun ProfileSelectionScreen(
                 width = 420.dp,
                 suppressFirstKeyUp = false
             ) {
-                com.nuvio.tv.mobile.MobileButton(
+                NuvioActionButton(
+                    text = stringResource(R.string.profile_delete_btn),
                     onClick = {
                         viewModel.deleteProfile(profile.id)
                         profileToDelete = null
@@ -989,13 +1091,8 @@ fun ProfileSelectionScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(primaryDialogFocusRequester),
-                    colors = ButtonDefaults.colors(
-                        containerColor = Color(0xFF4A2323),
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    Text(stringResource(R.string.profile_delete_btn))
-                }
+                    danger = true
+                )
             }
         }
     }

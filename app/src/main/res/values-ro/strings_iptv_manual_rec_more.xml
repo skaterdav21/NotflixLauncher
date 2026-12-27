@@ -15,4 +15,8 @@
     <string name="iptv_mr_time_passed">Ora respectivă a trecut deja. Alege o zi sau o oră ulterioară.</string>
     <string name="iptv_mr_bad_time">Nu s-a putut citi „%1$s” ca oră. Încearcă 8:30 PM sau 20:30.</string>
     <string name="iptv_mr_set">Setează</string>
+    <string name="iptv_mr_repeat_note">"Înregistrează săptămânal în aceste zile până oprești din Înregistrări."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
 </resources>

@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">देखा गया</string>
     <string name="iptv_recordings_new">नया</string>
     <string name="iptv_recordings_breadcrumb">रिकॉर्डिंग  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"और %d अभी रिकॉर्ड हो रहा है"</item>
+        <item quantity="other">"और %d अभी रिकॉर्ड हो रहे हैं"</item>
+    </plurals>
 </resources>

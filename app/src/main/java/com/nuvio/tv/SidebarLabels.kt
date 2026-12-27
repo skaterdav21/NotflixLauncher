@@ -62,15 +62,21 @@ internal fun SidebarLabel(
         val fit = remember(text, avail, maxSize, style) {
             if (avail <= 0 || avail == Constraints.Infinity) maxSize.value
             else {
-                val width = measurer.measure(
+                fun widthAt(sp: Float) = measurer.measure(
                     text = text,
-                    style = style.copy(fontSize = maxSize),
+                    style = style.copy(fontSize = sp.sp),
                     maxLines = 1,
                     softWrap = false
                 ).size.width
+                val width = widthAt(maxSize.value)
                 // Rounded down to half sizes, so tiny width changes don't keep resizing everything.
                 if (width <= avail) maxSize.value
-                else (floor(maxSize.value * avail / width.toFloat() * 2f) / 2f).coerceAtLeast(MIN_LABEL_SP)
+                else {
+                    // The gaps between letters don't shrink with the text, so the first guess can still be a little wide.
+                    var size = floor(maxSize.value * avail / width.toFloat() * 2f) / 2f
+                    while (size > MIN_LABEL_SP && widthAt(size) > avail) size -= 0.5f
+                    size.coerceAtLeast(MIN_LABEL_SP)
+                }
             }
         }
         DisposableEffect(key, fit, sharesSize) {

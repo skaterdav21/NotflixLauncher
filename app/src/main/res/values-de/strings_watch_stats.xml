@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Sehstatistik</string>
     <string name="watch_stats_entry_detail">Gesehene Gesamtzahlen und Sehaktivität nach Profil</string>
     <string name="watch_stats_track">Sehverhalten erfassen</string>
-    <string name="watch_stats_track_detail">Speichere Abspielzahlen und Sehzeit auf diesem Fernseher für alle Profile. Standardmäßig aus.</string>
+    <string name="watch_stats_track_detail">Speichere Abspielzahlen und Sehzeit auf diesem Gerät für alle Profile. Standardmäßig aus.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Profilzugriff wird geprüft…</string>
     <string name="watch_stats_pin_required">PIN erforderlich</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Statistiken werden geladen…</string>
     <string name="watch_stats_read_failed">Statistiken konnten nicht geladen werden.</string>
     <string name="watch_stats_watched_totals">Gesamtzahlen der gesamten Sehzeit</string>
-    <string name="watch_stats_watched_detail">Aus dem Sehverlauf dieses Profils auf diesem Fernseher. Der Trakt- oder Simkl-Verlauf kann hier unvollständig sein.</string>
+    <string name="watch_stats_watched_detail">Aus dem Sehverlauf dieses Profils auf diesem Gerät. Der Trakt- oder Simkl-Verlauf kann hier unvollständig sein.</string>
     <string name="watch_stats_movies">Gesehene Filme</string>
     <string name="watch_stats_episodes">Gesehene Folgen</string>
     <string name="watch_stats_shows">Gesehene Serien</string>
-    <string name="watch_stats_activity">Sehaktivität auf diesem Fernseher</string>
+    <string name="watch_stats_activity">Sehaktivität auf diesem Gerät</string>
     <string name="watch_stats_paused">Verfolgung ist aus. Zuvor verfolgte Aktivität ist weiterhin verfügbar.</string>
     <string name="watch_stats_no_activity">Keine Sehaktivität für diesen Zeitraum aufgezeichnet.</string>
     <string name="watch_stats_live_time">Live-TV-Zeit</string>

@@ -10,6 +10,7 @@ class ButtonMapperExtraActionsTest {
         var googleHome: Boolean = true,
         var external: Boolean = false,
         var audio: Boolean = true,
+        var recents: Boolean = true,
     ) : ButtonActionPlatformBridge {
         val nuvioIntentActions = mutableListOf<ButtonAction>()
         override fun dispatchMediaKey(keyCode: Int) = true
@@ -20,6 +21,7 @@ class ButtonMapperExtraActionsTest {
         override fun openGoogleHome() = googleHome
         override fun openExternalNowPlaying() = external
         override fun toggleBackgroundAudio() = audio
+        override fun openRecentApps() = recents
     }
 
     @Test
@@ -29,6 +31,8 @@ class ButtonMapperExtraActionsTest {
             ButtonAction.OpenGoogleHome,
             ButtonAction.OpenNowPlaying,
             ButtonAction.BackgroundAudioPlayPause,
+            ButtonAction.OpenRecentApps,
+            ButtonAction.PreviousChannel,
         )
         actions.forEach { assertEquals(it, ButtonAction.fromStorageKey(it.storageKey)) }
     }
@@ -42,7 +46,7 @@ class ButtonMapperExtraActionsTest {
     fun `pages and the gear menu run inside Nuvio, or launch it`() {
         val bridge = Bridge()
         val executor = ButtonActionExecutor(bridge)
-        val page = ButtonAction.OpenPage(MappablePage.ONETUBE)
+        val page = ButtonAction.OpenPage(MappablePage.NUTUBE)
         assertEquals(ActionExecutionResult.ExecutedViaLauncherIntent(page), executor.execute(page))
         assertEquals(
             ActionExecutionResult.ExecutedViaLauncherIntent(ButtonAction.OpenQuickSettings),
@@ -94,5 +98,18 @@ class ButtonMapperExtraActionsTest {
         )
         bridge.audio = false
         assert(executor.execute(ButtonAction.BackgroundAudioPlayPause) is ActionExecutionResult.Failed)
+    }
+
+    @Test
+    fun `recent apps opens through the override and fails where the TV has none`() {
+        val bridge = Bridge()
+        val executor = ButtonActionExecutor(bridge)
+        assertEquals(
+            ActionExecutionResult.ExecutedViaLauncherIntent(ButtonAction.OpenRecentApps),
+            executor.execute(ButtonAction.OpenRecentApps),
+        )
+        bridge.recents = false
+        assert(executor.execute(ButtonAction.OpenRecentApps) is ActionExecutionResult.Failed)
+        assert(bridge.nuvioIntentActions.isEmpty())
     }
 }

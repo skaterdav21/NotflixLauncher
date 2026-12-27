@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Parcourez et lisez les fichiers de votre cloud %1$s.</string>
+    <string name="cloud_library_sign_in_again">Votre connexion à %1$s a expiré. Reconnectez le compte dans « %2$s ».</string>
+</resources>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher name. Overrides Nuvio's app_name for the "full" build. -->
-<resources>
-    <string name="app_name">Notflix + IPTV</string>
-</resources>

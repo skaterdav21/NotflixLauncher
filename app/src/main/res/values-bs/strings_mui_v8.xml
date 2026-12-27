@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s u %2$s</string>
+    <string name="mui8_min_left">Još %1$d min</string>
+    <string name="mui8_remind_at_start">Podsjetit ću te %1$s, kad počne.</string>
+    <string name="mui8_remind_when">Podsjetit ću te %1$s, %2$d min prije početka.</string>
+    <string name="mui8_today_at">danas u %1$s</string>
+</resources>

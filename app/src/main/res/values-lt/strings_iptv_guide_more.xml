@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Atgal: pasirinkti grupę</string>
     <string name="iptv_gx_reading_epg_lists">Skaitomi programų kanalų sąrašai…</string>
     <string name="iptv_gx_save">Išsaugoti</string>
-    <string name="iptv_gx_pin_wrong">\"Neteisingas PIN, bandykite dar kartą\"</string>
+    <string name="iptv_gx_pin_wrong">"Neteisingas PIN, bandykite dar kartą"</string>
     <string name="iptv_gx_pin_remove">Įveskite PIN kodą, kad pašalintumėte užraktą</string>
     <string name="iptv_gx_pin_locked">„%1$s“ užrakinta. Įveskite PIN kodą</string>
     <string name="iptv_gx_remove_lock">Pašalinti užraktą</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Rodyti visus kanalus?</string>
     <string name="iptv_gx_cancel">Atšaukti</string>
     <string name="iptv_gx_hide_all">Slėpti viską</string>
-    <string name="iptv_gx_show_all">\"Rodyti visus\"</string>
+    <string name="iptv_gx_show_all">"Rodyti visus"</string>
     <string name="iptv_gx_clear_recent">Išvalyti neseniai žiūrėtus</string>
     <string name="iptv_gx_rename_group">Pervadinti grupę…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Palikite tuščią, kad būtų naudojamas grojaraščio pavadinimas</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Programos informacijos nėra</string>
     <string name="iptv_gx_tag_live">TIESIOGIAI</string>
     <string name="iptv_gx_tag_new">NAUJA</string>
-    <string name="iptv_gx_a11y_moving">\"Perkeliama\"</string>
+    <string name="iptv_gx_a11y_moving">"Perkeliama"</string>
     <string name="iptv_gx_a11y_can_move">Galima perkelti</string>
     <string name="iptv_gx_a11y_picked">Pasirinkta</string>
     <string name="iptv_gx_a11y_shown">Rodoma</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Įtraukti į mėgstamus</string>
     <string name="iptv_gx_h_edit_channel">Redaguoti kanalą</string>
     <string name="iptv_gx_h_hide_arrange">Slėpti ir tvarkyti</string>
-    <string name="iptv_gx_h_guide">\"Gidas\"</string>
+    <string name="iptv_gx_h_guide">"Gidas"</string>
     <string name="iptv_gx_assigned">Priskirta: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatiškai: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatiškai: programos nerasta</string>
@@ -126,4 +126,23 @@
     <string name="iptv_gx_logo_phone_title">Logotipas: %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Įklijuokite logotipo žiniatinklio adresą (paveikslėlio nuorodą, besibaigiančią .png, .jpg, .svg…), tada palieskite „Siųsti į TV“.</string>
     <string name="iptv_gx_logo_not_address">Tai nėra žiniatinklio adresas (jis turėtų prasidėti http:// arba https://). Bandykite dar kartą iš telefono.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteka %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d mėgstamas šioje grupėje"</item>
+        <item quantity="few">"%d mėgstami šioje grupėje"</item>
+        <item quantity="many">"%d mėgstamo šioje grupėje"</item>
+        <item quantity="other">"%d mėgstamų šioje grupėje"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopijuoti %d kanalą į…"</item>
+        <item quantity="few">"Kopijuoti %d kanalus į…"</item>
+        <item quantity="many">"Kopijuoti %d kanalo į…"</item>
+        <item quantity="other">"Kopijuoti %d kanalų į…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Nukopijuotas %1$d kanalas į %2$s"</item>
+        <item quantity="few">"Nukopijuoti %1$d kanalai į %2$s"</item>
+        <item quantity="many">"Nukopijuota %1$d kanalo į %2$s"</item>
+        <item quantity="other">"Nukopijuota %1$d kanalų į %2$s"</item>
+    </plurals>
 </resources>

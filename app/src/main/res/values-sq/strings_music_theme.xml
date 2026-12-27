@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d këngë"</item>
+        <item quantity="other">"%1$d këngë"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d dosje"</item>
+        <item quantity="other">"%1$d dosje"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d këngë · vazhdo aty ku e le"</item>
+        <item quantity="other">"%1$d këngë · vazhdo aty ku e le"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d këngë · ajo tek e cila kthehesh"</item>
+        <item quantity="other">"%1$d këngë · ato tek të cilat kthehesh"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d listë · në këtë pajisje dhe në YouTube Music"</item>
+        <item quantity="other">"%1$d lista · në këtë pajisje dhe në YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d artist · që e ndjek në YouTube Music"</item>
+        <item quantity="other">"%1$d artistë · që i ndjek në YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d këngë · %2$s · luhet jashtë linje"</item>
+        <item quantity="other">"%1$d këngë · %2$s · luhen jashtë linje"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s në këtë pajisje"</string>
+    <string name="music_downloads_size_free">"%1$s të lira"</string>
+    <string name="music_downloads_active_and_saved">"%1$d po shkarkohen · %2$d në këtë pajisje"</string>
+    <string name="music_emby_page_title">"Muzika e Emby"</string>
+    <string name="music_emby_reading_albums">"Po lexohen albumet…"</string>
+    <string name="music_emby_reading_tracks">"Po lexohen këngët…"</string>
+    <string name="music_emby_albums_error">"Albumet nuk u lexuan dot."</string>
+    <string name="music_emby_album_error">"Ky album nuk u lexua dot."</string>
+    <string name="music_emby_no_albums">"S\'ka albume muzikore në këtë server. Kontrollo që biblioteka të jetë ndarë me përdoruesin tënd."</string>
+    <string name="music_emby_no_tracks">"Ky album s\'ka këngë."</string>
+    <string name="music_webdav_root">"Biblioteka muzikore"</string>
+    <string name="music_webdav_folder">"Dosja"</string>
+    <string name="music_webdav_folder_error">"Ajo dosje nuk u lexua dot."</string>
+    <string name="music_gemini_suggestions_on">"Sugjerimet aktive"</string>
+    <string name="music_gemini_suggestions_off">"Sugjerimet joaktive"</string>
+    <string name="music_gemini_paste_first">"Ngjit më parë një çelës API të Gemini."</string>
+    <string name="music_gemini_add_first">"Shto më parë një çelës API të Gemini."</string>
+    <string name="music_gemini_key_saved">"Çelësi i Gemini u ruajt."</string>
+    <string name="music_gemini_key_removed">"Çelësi i Gemini u hoq."</string>
+    <string name="music_gemini_nothing_playable">"Gemini nuk ktheu asgjë për t\'u luajtur këtë herë."</string>
+    <string name="music_gemini_updated">"Sugjerimet e Gemini u përditësuan."</string>
+    <string name="music_gemini_failed">"Sugjerimet e Gemini nuk u morën dot."</string>
+    <string name="music_gemini_cleared">"Sugjerimet u pastruan."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d sugjerim gati; %2$d nuk u gjetën."</item>
+        <item quantity="other">"%1$d sugjerime gati; %2$d nuk u gjetën."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Duhet qasje te memoria për të skanuar skedarët muzikorë."</string>
+    <string name="music_local_scan_failed">"Skanimi i muzikës lokale dështoi."</string>
+    <string name="music_source_download">"Shkarko"</string>
+    <string name="music_source_addon">"Shtesa"</string>
+    <string name="music_lyrics_none">"Nuk u gjet tekst për këtë këngë."</string>
+    <string name="music_quality_low">"E ulët"</string>
+    <string name="music_quality_medium">"Mesatare"</string>
+    <string name="music_quality_high">"E lartë"</string>
+    <string name="music_quality_low_detail">"~96 kbps · kursen të dhëna"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Më e mira e disponueshme"</string>
+    <string name="music_lossless_via">"Dalje që mbështet lossless: %1$s"</string>
+    <string name="music_lossless_no">"Dalja aktuale s\'mund të bartë audio lossless"</string>
+    <string name="music_output_usb">"Audio USB"</string>
+    <string name="music_output_wired">"dalje me kabllo"</string>
+    <string name="music_output_dock">"stacion lidhës"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Gati për luajtje"</string>
+</resources>

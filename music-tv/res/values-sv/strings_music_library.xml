@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Låtar</string>
+    <string name="music_lib_albums">Album</string>
+    <string name="music_lib_artists">Artister</string>
+    <string name="music_lib_playlist">Spellista</string>
+    <string name="music_lib_recent">Senaste aktivitet</string>
+    <string name="music_lib_az">A–Ö</string>
+    <string name="music_lib_most">Mest spelade</string>
+    <string name="music_lib_show_list">Visa som lista</string>
+    <string name="music_lib_show_grid">Visa som rutnät</string>
+    <string name="music_lib_liked_where">YouTube Music + den här tv:n</string>
+    <string name="music_lib_offline">spelar utan internet</string>
+    <string name="music_lib_history">Historik</string>
+    <string name="music_lib_history_sub">Allt du spelat på sistone</string>
+    <string name="music_lib_empty">Inget här än. Gilla låtar, gör spellistor eller spela musik så visas det här.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Alla</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">Den här tv:n</string>
+    <string name="music_lib_download_all">Ladda ned alla</string>
+    <string name="music_lib_search">Sök i listan</string>
+    <string name="music_lib_sort">Sortera</string>
+    <string name="music_lib_sort_added">Nyligen tillagda</string>
+    <string name="music_lib_sort_title">Titel A–Ö</string>
+    <string name="music_lib_sort_artist">Artist A–Ö</string>
+    <string name="music_lib_sorted_by">Sorterat efter %s</string>
+    <string name="music_lib_no_match">Inga låtar matchar</string>
+    <string name="music_lib_open">Öppna</string>
+    <string name="music_lib_finding">Söker låtar…</string>
+    <string name="music_lib_downloading_n">Laddar ned %d låtar</string>
+    <string name="music_lib_none_found">Inga låtar hittades</string>
+    <string name="music_stat_plays">"Spelade låtar"</string>
+    <string name="music_stat_artists">"Artister du hört"</string>
+    <string name="music_stat_top_artist">"Toppartist"</string>
+    <string name="music_stat_top_song">"Topplåt"</string>
+</resources>

@@ -138,7 +138,7 @@ public class YouTubeAccountManager {
         // Use initial account to create auth header and fetch the accounts below
         mStorageSynced = true; // the account list is fetched below, with retries
         mSignInService.invalidateCache();
-        mSignInService.checkAuth();
+        checkAuthQuietly();
 
         // Remove initial account (with only refresh key)
         mAccounts.remove(tempAccount); // multi thread fix
@@ -191,12 +191,21 @@ public class YouTubeAccountManager {
         fixSelectedAccount();
 
         // Apply merged tokens
-        mSignInService.checkAuth();
+        checkAuthQuietly();
 
         persistAccounts();
         onAccountChanged();
 
         return getSelectedAccount() != null;
+    }
+
+    /** The code can only be used once, so losing the connection right after it was approved must not lose the sign-in. */
+    private void checkAuthQuietly() {
+        try {
+            mSignInService.checkAuth();
+        } catch (IllegalStateException e) {
+            Log.e(TAG, "Signed in, but couldn't get access yet: %s", e.getMessage());
+        }
     }
 
     private void addAccount(Account newAccount) {

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhook-ët e luajtjes</string>
+    <string name="webhook_summary">Dërgo ngjarjet e luajtjes te Home Assistant ose një shërbim tjetër automatizimi.</string>
+    <string name="webhook_local">Vetëm në këtë pajisje. Vlen për të gjitha profilet. Përdor një adresë të besueshme.</string>
+    <string name="webhook_enable">Dërgo ngjarjet e luajtjes</string>
+    <string name="webhook_privacy">Ndan titujt, kohët e luajtjes dhe disa të dhëna kapitujsh. Fshi URL-në për ta shkëputur.</string>
+    <string name="webhook_url">URL-ja e webhook-ut</string>
+    <string name="webhook_prompt">Shkruaj URL-në private të webhook-ut</string>
+    <string name="webhook_configured">U ruajt në këtë pajisje. Zgjidh për ta zëvendësuar ose fshirë.</string>
+    <string name="webhook_invalid">Përdor HTTPS ose një adresë lokale HTTP si http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Filma</string>
+    <string name="webhook_episodes">Episode serialesh</string>
+    <string name="webhook_live">TV direkt</string>
+    <string name="webhook_live_detail">Përfshin emrin e kanalit. Parapamjet e udhëzuesit dhe Multiview përjashtohen.</string>
+    <string name="webhook_chapters">Ndryshimet e kapitujve</string>
+    <string name="webhook_credits">Fillimi i titrave përmbyllëse</string>
+    <string name="webhook_credits_detail">Kërkohet një shenjë e njohur titrash përmbyllëse. Koha e luajtjes nuk përdoret kurrë e vetme.</string>
+    <string name="webhook_continuous">Mbaji episodet bashkë</string>
+    <string name="webhook_continuous_detail">Gjatë luajtjes automatike, dërgo ndërrim episodi në vend të ndalimit dhe nisjes.</string>
+    <string name="webhook_test">Testo webhook-un</string>
+    <string name="webhook_test_detail">Dërgo një ngjarje provë pa të dhëna shikimi, edhe kur ngjarjet janë joaktive.</string>
+    <string name="webhook_sending">Po dërgohet prova…</string>
+    <string name="webhook_sent">Prova u dorëzua</string>
+    <string name="webhook_failed">Prova dështoi. Kontrollo URL-në, rrjetin dhe qasjen VPN te pajisjet lokale.</string>
+</resources>

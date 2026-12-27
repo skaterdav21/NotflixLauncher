@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Премахване от любимите категории</string>
+    <string name="live_category_favorite">Добавяне към любимите категории</string>
+    <string name="live_leagues_top">Водещи лиги</string>
+    <string name="live_leagues_international">Международни и континентални купи</string>
+    <string name="live_leagues_club_cups">Клубни купи</string>
+    <string name="live_leagues_national">Турнири за национални отбори</string>
+    <string name="live_leagues_domestic">Водещи лиги и купи по държави</string>
+    <string name="live_leagues_womens_football">Женски футбол</string>
+    <string name="live_leagues_all_mens">Всички мъжки състезания</string>
+    <string name="live_leagues_all_womens">Всички женски състезания</string>
+    <string name="live_leagues_mens">Мъжки състезания</string>
+    <string name="live_leagues_womens">Женски състезания</string>
+    <string name="live_leagues_hide_all">Скриване на всички състезания</string>
+    <string name="live_leagues_show_all">Показване на всички състезания</string>
+    <string name="live_in_the_bar">В лентата</string>
+    <string name="live_not_in_the_bar">Не е в лентата</string>
+    <string name="live_official_trailer">Официален трейлър</string>
+    <string name="live_next_event">СЛЕДВАЩО СЪБИТИЕ · %1$s</string>
+    <string name="live_showing_it">ИЗЛЪЧВА ГО</string>
+    <string name="live_maybe_showing">МОЖЕ БИ</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Това устройство няма системен избор на файлове. Опитайте „На това устройство“.</string>
+</resources>

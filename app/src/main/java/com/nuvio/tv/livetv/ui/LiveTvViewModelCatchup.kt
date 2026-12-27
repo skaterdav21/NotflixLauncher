@@ -20,6 +20,17 @@ import com.nuvio.tv.livetv.player.seekArchiveTo
 import com.nuvio.tv.livetv.player.setCatchupTitle
 import com.nuvio.tv.livetv.ui.LiveTvViewModel.CatchupSession
 import com.nuvio.tv.livetv.ui.LiveTvViewModel.RecordingEnd
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 /** Plays [program] from the archive, starting [offsetMs] into it. */
 fun LiveTvViewModel.playCatchup(channel: LiveChannel, program: EpgProgram, offsetMs: Long = 0L): Boolean {
@@ -129,7 +140,7 @@ internal fun LiveTvViewModel.warnZoneUnknown(sourceId: String?, url: String) {
     viewModelScope.launch {
         val name = prefs.currentPlaylists().firstOrNull { it.id == sourceId }?.name ?: return@launch
         com.nuvio.tv.livetv.record.LiveTvNotice.show(
-            "\"$name\" didn't say its time zone, so replays may start at the wrong time. Pick it under Catch-up time zone in the playlist's menu in Settings"
+            repository.text(R.string.iptv_gt_no_time_zone, name)
         )
     }
 }
@@ -204,8 +215,9 @@ fun LiveTvViewModel.canWatchFromStart(channel: LiveChannel): Boolean =
 internal fun LiveTvViewModel.vmText(id: Int, vararg args: Any): String =
     repository.localeContext().let { if (args.isEmpty()) it.getString(id) else it.getString(id, *args) }
 /** What "from the beginning" means here: the whole show (catch-up), or from where the recording began. */
-fun LiveTvViewModel.restartLabel(channel: LiveChannel): String =
-    if (catchupStartPossible(channel)) vmText(R.string.iptv_gx_watch_from_beginning) else vmText(R.string.iptv_vm_watch_from_rec_start)
+@androidx.annotation.StringRes
+fun LiveTvViewModel.restartLabel(channel: LiveChannel): Int =
+    if (catchupStartPossible(channel)) R.string.iptv_gx_watch_from_beginning else R.string.iptv_vm_watch_from_rec_start
 /** Restarts the show that's on now, from its beginning (catch-up), or from the start of the running recording. */
 fun LiveTvViewModel.watchFromStart(channel: LiveChannel): Boolean {
     if (catchupStartPossible(channel)) {

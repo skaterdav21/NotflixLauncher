@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Muzika</string>
+    <string name="media_music_hint">Pregledaj pjesme, albume i liste ili slušaj muziku s USB-a i vlastitih servera.</string>
+    <string name="media_keep_video_playing">Nastavi videozapise nakon Nazad</string>
+    <string name="media_keep_video_playing_hint">Kad izađeš iz YouTube videa, zvuk svira dok pregledavaš. Kad je isključeno, video se zaustavlja, osim ako upotrijebiš dugme za pozadinu u playeru.</string>
+    <string name="media_one_credit">NuTube i Muzika prilagođeni su iz izvornih TV značajki za video i muziku autora zoga2o3-ops, samde i saradnika Nuvio One. Njihov izvorni kod licenciran je pod GPLv3. YouTube je zaštitni znak kompanije Google LLC. Ova je aplikacija neovisna i Google je ne podržava.</string>
+    <string name="media_bitchord_credit">Muzička biblioteka, tekstovi, prepoznavanje pjesama i dizajn reprodukcije iz BitChorda (Kushagra Singh i saradnici), prilagođeni preko Nuvio One (GPLv3). Izvori tekstova uključuju LRCLIB, Better Lyrics, Bini Lyrics i YouTube Music.</string>
+    <string name="media_smarttube_credit">Zajednički medijski pogon dolazi iz SmartTubea (Yurii Liskov i saradnici), preko Nuvio One. MediaServiceCore i SharedModules koriste licenciju MIT. Pogon uključuje Apache Commons IO, EclipseSource J2V8 i JavaScript pogon V8.</string>
+    <string name="media_sponsorblock_credit">Podaci o segmentima iz SponsorBlocka, autor Ajay Ramachandran i saradnici zajednice (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternativni naslovi i minijature iz DeArrowa, autor Ajay Ramachandran i saradnici zajednice (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Muzika koristi Schibsted Grotesk autora projekta Schibsted-Grotesk pod licencijom SIL Open Font License 1.1.</string>
+</resources>

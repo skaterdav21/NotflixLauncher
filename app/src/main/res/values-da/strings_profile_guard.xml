@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Til"</string>
+    <string name="profile_guard_off">"Fra"</string>
+    <string name="profile_guard_add_title">"Lås Tilføj profil"</string>
+    <string name="profile_guard_add_description">"Nye profiler kræver pinkoden for %1$s"</string>
+    <string name="profile_guard_settings_title">"Lås Indstillinger"</string>
+    <string name="profile_guard_settings_description">"Indstillinger på denne profil kræver pinkoden for %1$s"</string>
+    <string name="profile_guard_needs_pin">"Kræver en pinkode"</string>
+    <string name="profile_guard_add_locked">"Tilføj profil er låst med pinkoden for %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Alle kan nu tilføje en profil."</string>
+    <string name="profile_guard_settings_locked">"Indstillinger for %1$s er låst med pinkoden for %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s kan åbne Indstillinger igen."</string>
+    <string name="profile_guard_pin_heading">"Indtast pinkoden for %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Det kræver hovedprofilens pinkode at tilføje en profil."</string>
+    <string name="profile_guard_pin_settings_support">"Indstillinger på denne profil er låst. Indtast hovedprofilens pinkode for at åbne dem."</string>
+    <string name="profile_guard_pin_change_support">"Indtast hovedprofilens pinkode for at slå låsen fra."</string>
+</resources>

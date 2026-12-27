@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.content.Context
@@ -66,10 +67,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -92,6 +91,7 @@ import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 private data class EpisodeOverlayAction(
     val label: String,
@@ -512,8 +512,9 @@ internal fun EpisodeOptionsOverlay(
 
                     Text(
                         text = title,
-                        modifier = Modifier.align(title.contentTextDirection().toAbsoluteAlignment()),
-                        style = if (isNoneStyle) MaterialTheme.typography.displayLarge else titleStyle,
+                        modifier = Modifier.spokenHeading().align(title.contentTextDirection().toAbsoluteAlignment()),
+                        style = (if (isNoneStyle) MaterialTheme.typography.displayLarge else titleStyle)
+                            .copy(textDirection = title.contentTextDirection()),
                         color = Color.White,
                         maxLines = if (isNoneStyle) 3 else Int.MAX_VALUE,
                         overflow = TextOverflow.Ellipsis
@@ -522,6 +523,7 @@ internal fun EpisodeOptionsOverlay(
                     if (description.isNotBlank()) {
                         Text(
                             text = description,
+                            modifier = Modifier.align(description.contentTextDirection().toAbsoluteAlignment()),
                             style = (if (isNoneStyle) {
                                 MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Normal)
                             } else {
@@ -573,7 +575,8 @@ internal fun EpisodeOptionsOverlay(
                             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                         ) {
                             actions.forEachIndexed { index, action ->
-                                Button(
+                                NuvioActionButton(
+                                    text = action.label,
                                     onClick = action.onClick,
                                     enabled = action.enabled,
                                     modifier = Modifier
@@ -604,14 +607,8 @@ internal fun EpisodeOptionsOverlay(
                                             } else {
                                                 Modifier
                                             }
-                                        ),
-                                    colors = ButtonDefaults.colors(
-                                        containerColor = NuvioTheme.colors.BackgroundCard,
-                                        contentColor = NuvioTheme.colors.TextPrimary
-                                    )
-                                ) {
-                                    Text(action.label)
-                                }
+                                        )
+                                )
                             }
                         }
                     }

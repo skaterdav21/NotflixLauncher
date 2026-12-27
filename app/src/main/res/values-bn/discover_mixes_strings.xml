@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_mixes_title">চ্যানেলগুলি</string>
+    <string name="discover_mixes_add">চ্যানেলে যোগ করুন</string>
+    <string name="discover_mixes_add_title">%1$s চ্যানেলে যোগ করুন</string>
+    <string name="discover_mixes_already_in">এই চ্যানেলে আগে থেকেই আছে</string>
+    <string name="discover_mixes_new">নতুন কাস্টম চ্যানেল</string>
+    <string name="discover_mixes_name_title">এই চ্যানেলের নাম দিন</string>
+    <string name="discover_mixes_name_label">চ্যানেলের নাম</string>
+    <string name="discover_mixes_name_default">%1$s চ্যানেল</string>
+    <string name="discover_mixes_name_two">%1$s ও %2$s</string>
+    <plurals name="discover_mixes_name_more">
+        <item quantity="one">%1$s, %2$s ও আরও %3$dটি</item>
+        <item quantity="other">%1$s, %2$s ও আরও %3$dটি</item>
+    </plurals>
+    <string name="discover_mixes_save">সংরক্ষণ করুন</string>
+    <string name="discover_mixes_cancel">বাতিল</string>
+    <plurals name="discover_mixes_shows">
+        <item quantity="one">%1$dটি শিরোনাম</item>
+        <item quantity="other">%1$dটি শিরোনাম</item>
+    </plurals>
+    <string name="discover_mixes_kind">চ্যানেল</string>
+    <string name="discover_mixes_about">%1$s থেকে এলোমেলো পর্ব, একটির পর একটি।</string>
+    <string name="discover_mixes_fits">এই চ্যানেলে মানানসই শো</string>
+    <string name="discover_mixes_add_show">যোগ করুন</string>
+    <string name="discover_mixes_watch_again">আবার দেখুন</string>
+    <string name="discover_mixes_find_show">শো খুঁজুন</string>
+    <string name="discover_mixes_up_next">এরপর</string>
+    <string name="discover_mixes_episode">S%1$d E%2$d • %3$s</string>
+    <string name="discover_mixes_episode_short">S%1$d E%2$d</string>
+    <string name="discover_mixes_choosing">পর্ব বাছা হচ্ছে…</string>
+    <string name="discover_mixes_play">চালান</string>
+    <string name="discover_mixes_remix">আবার এলোমেলো করুন</string>
+    <string name="discover_mixes_unwatched_only">শুধু না-দেখা</string>
+    <string name="discover_mixes_keep_playing">চালিয়ে যান</string>
+    <string name="discover_mixes_pick_sources">আমার জন্য উৎস বাছুন</string>
+    <string name="discover_mixes_edit">চ্যানেল সম্পাদনা</string>
+    <string name="discover_mixes_next_in">%1$s-এ এরপর</string>
+    <plurals name="discover_mixes_starts_in">
+        <item quantity="one">%1$d সেকেন্ডে শুরু</item>
+        <item quantity="other">%1$d সেকেন্ডে শুরু</item>
+    </plurals>
+    <string name="discover_mixes_play_now">এখনই চালান</string>
+    <string name="discover_mixes_stop">থামান</string>
+    <string name="discover_mixes_all_seen">আপনি এই চ্যানেলের সব পর্ব দেখে ফেলেছেন</string>
+    <string name="discover_mixes_all_seen_hint">চালিয়ে যেতে একটি শো যোগ করুন, বা প্রিয়গুলো আবার দেখুন।</string>
+    <string name="discover_mixes_no_shows">এই চ্যানেলে এখনো কোনো শো নেই</string>
+    <string name="discover_mixes_add_hint">দীর্ঘ-চাপ মেনু থেকে আরও সিনেমা ও শো যোগ করুন</string>
+    <string name="discover_mixes_unavailable">কোনো পর্ব লোড করা যায়নি</string>
+    <string name="discover_mixes_unavailable_hint">এই শোগুলোর জন্য আপনার অ্যাড-অন সাড়া দেয়নি। আবার চেষ্টা করতে \'আবার এলোমেলো করুন\' চাপুন।</string>
+    <string name="discover_mixes_edit_title">%1$s সম্পাদনা</string>
+    <string name="discover_mixes_rename">নাম বদলান</string>
+    <string name="discover_mixes_remove">%1$s সরান</string>
+    <string name="discover_mixes_delete">এই চ্যানেল মুছুন</string>
+    <string name="discover_mixes_delete_title">%1$s মুছবেন?</string>
+    <string name="discover_mixes_delete_detail">আপনার শো ও দেখার ইতিহাস যেমন আছে তেমনই থাকবে</string>
+    <string name="discover_mixes_delete_confirm">মুছুন</string>
+    <string name="discover_mixes_menu_subtitle">চ্যানেলের অ্যাকশন</string>
+    <string name="discover_mixes_menu_open">চ্যানেল খুলুন</string>
+    <string name="discover_mixes_menu_remove">আমার চ্যানেল থেকে সরান</string>
+    <string name="discover_mixes_menu_hide">আগামী বছর পর্যন্ত লুকান</string>
+</resources>

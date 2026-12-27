@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.activity.compose.BackHandler
@@ -17,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
@@ -49,18 +53,21 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.multiview.MultiviewNeutralTag
 import com.nuvio.tv.livetv.multiview.multiviewPanel
 import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
-import com.nuvio.tv.R
 
 /** Browsing this panel never tunes a channel or changes the audible pane. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -95,6 +102,7 @@ internal fun SportsGameStrip(
     val streamListState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val inputModeManager = LocalInputModeManager.current
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     val focusGeneration = remember { intArrayOf(0) }
     val gameFocus = remember { mutableMapOf<String, FocusRequester>() }
     val streamFocus = remember { mutableMapOf<String, FocusRequester>() }
@@ -143,6 +151,7 @@ internal fun SportsGameStrip(
     suspend fun requestKeyboardFocus(requester: FocusRequester?): Boolean {
         if (requester == null) return false
         val generation = ++focusGeneration[0]
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) return false // Touch: nothing to highlight
         inputModeManager.requestInputMode(InputMode.Keyboard)
         repeat(4) {
             withFrameNanos { }
@@ -214,7 +223,7 @@ internal fun SportsGameStrip(
         add(StripControl("add", sportsText(R.string.sportsui_add_pane), false, enabled = paneCount < 4, onClick = onAdd))
         add(StripControl("remove", sportsText(R.string.sportsui_remove_pane), false, enabled = paneCount > 1, onClick = ::removeSelectedPane))
         for (pane in 0 until visiblePanes) {
-            add(StripControl("pane$pane", "P${pane + 1}", pane == focusedPane) {
+            add(StripControl("pane$pane", stringResource(R.string.iptv_sports_pane_number, pane + 1), pane == focusedPane) {
                 onPane(pane)
                 showGames()
             })
@@ -366,8 +375,10 @@ internal fun SportsGameStrip(
                         onClick = {
                             // The header is already attached. Do not queue a focus request that
                             // could outlive the mode change and take focus from its new cards.
-                            inputModeManager.requestInputMode(InputMode.Keyboard)
-                            runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) {
+                                inputModeManager.requestInputMode(InputMode.Keyboard)
+                                runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            }
                             control.onClick()
                         },
                         modifier = Modifier.focusRequester(controlFocus.getValue(control.id))
@@ -410,7 +421,7 @@ internal fun SportsGameStrip(
                 }
             } else {
                 LazyRow(
-                    Modifier.fillMaxWidth().weight(1f),
+                    Modifier.fillMaxWidth().weight(1f).rowEdgeFade(streamListState),
                     state = streamListState,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(horizontal = 3.dp, vertical = 3.dp),
@@ -463,7 +474,7 @@ internal fun SportsGameStrip(
             }
         } else {
             LazyRow(
-                Modifier.fillMaxWidth().weight(1f),
+                Modifier.fillMaxWidth().weight(1f).rowEdgeFade(listState),
                 state = listState,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(horizontal = 3.dp, vertical = 3.dp),
@@ -568,26 +579,9 @@ private class StripControl(
 )
 
 @Composable
-private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    LiveText(
-        control.label,
-        modifier = modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (control.selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!control.enabled) disabled() }
-            .focusProperties { canFocus = true }
-            .clickable { if (control.enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        color = when {
-            control.selected -> NuvioTheme.colors.OnSecondary
-            control.enabled -> NuvioTheme.colors.TextPrimary
-            else -> NuvioTheme.colors.TextSecondary
-        },
-        size = SportsType.Small,
-        weight = if (control.selected) FontWeight.Bold else FontWeight.Medium,
-    )
-}
+private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) = NuvioActionButton(
+    control.label, { if (control.enabled) onClick() }, modifier.semantics { if (!control.enabled) disabled() }, selected = control.selected, compact = true
+)
 
 @Composable
 private fun StripStreamCard(
@@ -605,7 +599,7 @@ private fun StripStreamCard(
             .onFocusChanged { focused = it.isFocused }
             .sportsFrame(focused, accent = accent, radius = 10.dp, chosen = playing)
             .focusProperties { canFocus = true }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
@@ -632,9 +626,9 @@ private fun StripStreamCard(
             LiveText(match.channel.sourceName, Modifier.weight(1f), size = SportsType.Tiny,
                 color = NuvioTheme.colors.TextSecondary)
         }
-        val reason = match.how.takeIf { it.isNotBlank() }
-        LiveText(if (!match.sure && reason != null) sportsText(R.string.sportsui_guess, reason) else reason.orEmpty(),
-            size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
+        val reason = match.how.text().takeIf { it.isNotBlank() }
+        LiveText(if (!match.sure && reason != null) stringResource(R.string.iptv_sports_guess_reason, reason) else reason.orEmpty(),
+            size = 10.sp, color = NuvioTheme.colors.TextSecondary)
     }
 }
 
@@ -668,13 +662,46 @@ internal fun StripGameCard(
     }
     val channel = game.channels.firstOrNull { it.channel.key == paneChannelKeys.getOrNull(focusedPane) }
         ?: game.channels.firstOrNull()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val available = channel != null
     val chosen = selected || assignedPanes.isNotEmpty()
     val status = when (event.state) {
-        GameState.LIVE -> if (!hideScores && event.hasScore) event.status ?: sportsText(R.string.sportsui_live_word) else sportsText(R.string.sportsui_live_word)
-        GameState.PRE -> upcoming ?: sportsText(R.string.sportsui_starting_soon)
-        GameState.POST -> if (hideScores) sportsText(R.string.sportsui_ended) else event.status ?: sportsText(R.string.sportsui_final)
-        GameState.OFF -> event.status ?: sportsText(R.string.sportsui_unavailable)
+        GameState.LIVE -> if (!hideScores && event.hasScore) displayStatus(context, event) ?: stringResource(R.string.iptv_sports_status_live) else stringResource(R.string.iptv_sports_status_live)
+        GameState.PRE -> upcoming ?: stringResource(R.string.iptv_sports_status_starting_soon)
+        GameState.POST -> if (hideScores) stringResource(R.string.iptv_sports_status_ended) else displayStatus(context, event) ?: stringResource(R.string.iptv_sports_status_final)
+        GameState.OFF -> displayStatus(context, event) ?: stringResource(R.string.iptv_sports_status_unavailable)
+    }
+    // Modern Interface: a game between two sides is the design's match card (team-colour glow,
+    // both logos, the channel along the bottom). Same focus, click and long press as below.
+    if (sides.size == 2) {
+        val foot = channel?.channel?.name?.let { if (otherStreams > 0) "$it  +$otherStreams" else it }
+            ?: if (upcoming != null) upcoming else "No matched channel"
+        Box(
+            modifier.then(if (cardHeight != null) Modifier.fillMaxWidth().height(cardHeight) else Modifier.width(250.dp).fillMaxHeight())
+                .onFocusChanged { ownFocus = it.isFocused }
+                .semantics(mergeDescendants = true) { if (!available) disabled() }
+                .focusProperties { canFocus = cursorOn == null }
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+        ) {
+            com.nuvio.tv.livetv.modern.ModernMatchCard(
+                ev = event,
+                use24h = android.text.format.DateFormat.is24HourFormat(androidx.compose.ui.platform.LocalContext.current),
+                hideScores = hideScores,
+                focused = focused,
+                modifier = Modifier.fillMaxSize(),
+                playing = selected || assignedPanes.isNotEmpty(),
+                fill = true,
+                footer = foot
+            )
+            if (assignedPanes.isNotEmpty()) {
+                SportsBadge(
+                    assignedPanes.joinToString(" · ") { "P${it + 1}" },
+                    NuvioTheme.colors.Secondary, NuvioTheme.colors.OnSecondary,
+                    modifier = Modifier.align(Alignment.TopStart).padding(6.dp)
+                )
+            }
+        }
+        return
     }
     Column(
         modifier.then(if (cardHeight != null) Modifier.fillMaxWidth().height(cardHeight) else Modifier.width(250.dp).fillMaxHeight())
@@ -685,7 +712,7 @@ internal fun StripGameCard(
             // Unmatched games remain focusable so their status can be read; OK cannot tune them.
             .semantics(mergeDescendants = true) { if (!available) disabled() }
             .focusProperties { canFocus = cursorOn == null }
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+            .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick),
     ) {
         Row(
             Modifier.fillMaxWidth().height(24.dp)
@@ -695,12 +722,12 @@ internal fun StripGameCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             EventMark(event, league, 17.dp)
-            LiveText(league?.short ?: sport.label, Modifier.weight(1f),
-                color = if (chosen) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary.copy(alpha = 0.78f),
-                size = SportsType.Tiny, weight = if (chosen) FontWeight.Bold else FontWeight.SemiBold)
+            LiveText(league?.short ?: stringResource(sport.labelRes), Modifier.weight(1f),
+                color = if (chosen) NuvioTheme.colors.OnSecondary else Color.White.copy(alpha = 0.78f),
+                size = 10.sp, weight = if (chosen) FontWeight.Bold else FontWeight.SemiBold)
             SportsBadge(
-                if (assignedPanes.isNotEmpty()) assignedPanes.joinToString(" · ") { "P${it + 1}" }
-                else if (event.state == GameState.LIVE) sportsText(R.string.sportsui_live) else if (upcoming != null) sportsText(R.string.sportsui_next) else sportsText(R.string.sportsui_soon),
+                if (assignedPanes.isNotEmpty()) androidx.compose.ui.platform.LocalContext.current.let { c -> assignedPanes.joinToString(" · ") { c.getString(R.string.iptv_sports_pane_number, it + 1) } }
+                else if (event.state == GameState.LIVE) stringResource(R.string.home_hero_live) else if (upcoming != null) stringResource(R.string.home_hero_next) else stringResource(R.string.iptv_sports_badge_soon),
                 // On the solid top line the pane tag is drawn the other way round so it still shows.
                 if (assignedPanes.isNotEmpty()) NuvioTheme.colors.OnSecondary
                 else if (upcoming != null && event.state != GameState.LIVE) NuvioColors.TextPrimary.copy(alpha = 0.14f)

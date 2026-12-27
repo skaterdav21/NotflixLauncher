@@ -15,6 +15,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.libraryToggleMessage
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -170,7 +171,7 @@ fun HomeViewModel.openPosterListPicker(item: MetaPreview, addonBaseUrl: String?)
                 state.copy(
                     showPosterListPicker = true,
                     posterListPickerPending = false,
-                    posterListPickerError = error.message ?: appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_load_failed)
+                    posterListPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_load_failed))
                 )
             }
         }
@@ -229,7 +230,7 @@ fun HomeViewModel.savePosterListPickerMembership() {
             _uiState.update { state ->
                 state.copy(
                     posterListPickerPending = false,
-                    posterListPickerError = error.message ?: appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_update_failed)
+                    posterListPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_update_failed))
                 )
             }
         }
@@ -286,8 +287,7 @@ fun HomeViewModel.confirmPosterListPickerRemoval() {
                 it.copy(
                     posterListPickerPending = false,
                     posterListPickerRemovalConfirmations = emptyList(),
-                    posterListPickerError = error.message
-                        ?: appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_update_failed)
+                    posterListPickerError = plainError(appContext, error, appContext.getString(com.nuvio.tv.R.string.home_poster_lists_error_update_failed))
                 )
             }
         }
@@ -472,11 +472,11 @@ private suspend fun HomeViewModel.markSeriesWatched(item: MetaPreview, profileId
         )
     }
     watchProgressRepository.markAsCompletedBatch(progressList)
-    fullyWatchedSeriesIds.updateWithValidation(
-        fullyWatchedSeriesIds.fullyWatchedSeriesIds.value + item.id,
-        setOf(item.id),
-        profileId = profileId
-    )
+    fullyWatchedSeriesIds.updateIdsWithValidation(
+        validatedIds = setOf(item.id),
+        profileId = profileId,
+        forceValidation = true
+    ) { ids -> ids + item.id }
 }
 
 private suspend fun HomeViewModel.unmarkSeriesWatched(item: MetaPreview, profileId: Int) {
@@ -491,11 +491,11 @@ private suspend fun HomeViewModel.unmarkSeriesWatched(item: MetaPreview, profile
         videoId = item.imdbId,
         episodes = episodes.map { Triple(it.season!!, it.episode!!, it.id) }
     )
-    fullyWatchedSeriesIds.updateWithValidation(
-        fullyWatchedSeriesIds.fullyWatchedSeriesIds.value - item.id,
-        setOf(item.id),
-        profileId = profileId
-    )
+    fullyWatchedSeriesIds.updateIdsWithValidation(
+        validatedIds = setOf(item.id),
+        profileId = profileId,
+        forceValidation = true
+    ) { ids -> ids - item.id }
 }
 
 private suspend fun HomeViewModel.fetchSeriesEpisodes(item: MetaPreview): List<com.nuvio.tv.domain.model.Video> {

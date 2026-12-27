@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Απόκρυψη"</string>
+    <string name="nutube_tab_hide_description">"Επαναφέρετέ την στις Ρυθμίσεις › nuTube › Ορατές καρτέλες"</string>
+    <string name="nutube_tab_move_hint">"Μετακινήστε το με αριστερά και δεξιά και πατήστε OK για να το αφήσετε"</string>
+</resources>

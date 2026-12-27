@@ -24,13 +24,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalContext
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.streams.StreamBadgeSettings
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.livetv.ondemand.rememberCatalogDownloadAction
@@ -38,6 +41,7 @@ import com.nuvio.tv.livetv.ondemand.rememberPlaylistDownloadAction
 import com.nuvio.tv.ui.components.P2pConsentDialog
 import com.nuvio.tv.ui.components.RewatchPromptOverlay
 import com.nuvio.tv.ui.screens.player.LoadingOverlay
+import com.nuvio.tv.ui.util.ignoreHeldSelect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay as coroutineDelay
@@ -65,6 +69,8 @@ fun StreamScreen(
     onNavigateToAddons: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val mixHasNoSources by viewModel.mixHasNoSources.collectAsStateWithLifecycle()
+    LaunchedEffect(mixHasNoSources) { if (mixHasNoSources) onBackPress() }
     val downloadMode = viewModel.downloadMode
     val downloadAction = if (downloadMode) rememberCatalogDownloadAction() else null
     val onDemandDownloadAction = if (downloadMode) rememberPlaylistDownloadAction("stream-list") else null
@@ -124,7 +130,7 @@ fun StreamScreen(
     }
 
     val streamHazeState = remember {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) HazeState() else null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !PerformanceMode.active.value) HazeState() else null
     }
 
     LaunchedEffect(restoreSourceSelection) {
@@ -375,7 +381,7 @@ fun StreamScreen(
     }
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().ignoreHeldSelect() // Holding Play opens this page
     ) {
         // Starts a stream from the list: plays it, saves it for offline viewing (Notflix), or hands it
         // to the download picker when Sources was opened from a poster's Download.
@@ -432,6 +438,16 @@ fun StreamScreen(
         StreamScreenContent(
             uiState = uiState,
             downloadMode = downloadMode,
+            findCopy = {
+                if (!uiState.isLoading && sharedStream == null) com.nuvio.tv.livetv.ondemand.FindInOnDemandButton(
+                    title = com.nuvio.tv.livetv.ondemand.FindCopyTitle(
+                        uiState.videoId, uiState.contentType, viewModel.contentName ?: uiState.title, uiState.season, uiState.episode
+                    ),
+                    hasCopy = uiState.addonStreams.any { it.addonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME },
+                    onDemandShown = uiState.selectedAddonFilter == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME,
+                    onChanged = { viewModel.onEvent(StreamScreenEvent.OnRefresh) }
+                )
+            },
             resumeText = resumeText,
             badgeSettings = streamBadgeSettings,
             sharedStream = sharedStream.takeUnless { downloadSelection },

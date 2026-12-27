@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">பதிவிறக்கு</string>
+    <string name="nutube_downloaded">பதிவிறக்கப்பட்டது</string>
+    <string name="nutube_dl_where_shown">பதிவிறக்கங்கள் › வீடியோக்களில் சேமிக்கப்பட்டது</string>
+    <string name="nutube_dl_saved">பதிவிறக்கங்களில் சேமிக்கப்பட்டது</string>
+    <string name="nutube_dl_in_progress">பதிவிறக்கப்படுகிறது…</string>
+    <string name="nutube_dl_finding">தரங்கள் தேடப்படுகின்றன…</string>
+    <string name="nutube_dl_save_to">சேமிக்கும் இடம்</string>
+    <string name="nutube_dl_save_videos_to">nuTube வீடியோக்களைச் சேமிக்கும் இடம்</string>
+    <string name="nutube_dl_save_videos_hint">nuTube பதிவிறக்கங்கள் செல்லும் இடம். தனிக் கோப்புறை தேர்ந்தெடுக்காவிட்டால், மற்ற பதிவிறக்கங்களுடன் செல்லும்.</string>
+    <string name="nutube_dl_same_as_downloads">திரைப்படங்கள் &amp; டிவி போலவே</string>
+    <string name="nutube_dl_own_folder">தனிக் கோப்புறை</string>
+    <string name="nutube_dl_videos">வீடியோக்கள்</string>
+    <string name="nutube_dl_none_saved">இன்னும் வீடியோக்கள் பதிவிறக்கப்படவில்லை. nuTube பிளேயரில் \'பதிவிறக்கு\' பயன்படுத்தவும்.</string>
+    <string name="nutube_dl_watched">%1$d%% பார்க்கப்பட்டது</string>
+    <string name="nutube_dl_resume">தொடர்</string>
+    <string name="nutube_dl_play_from_start">தொடக்கத்திலிருந்து இயக்கு</string>
+    <string name="nutube_dl_open_channel">சேனலைத் திற</string>
+    <string name="nutube_dl_err_expired">இந்த வீடியோவின் பதிவிறக்க இணைப்பு காலாவதியானது. nuTube-இல் திறந்து மீண்டும் பதிவிறக்கு என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="nutube_dl_err_sound">இந்த வீடியோவில் சேமிக்க ஆடியோ கோப்பு இல்லை.</string>
+    <string name="nutube_dl_err_live">நேரலை ஸ்ட்ரீம்களைப் பதிவிறக்க முடியாது.</string>
+    <string name="nutube_dl_err_none">இந்த வீடியோவைப் பதிவிறக்க முடியாது.</string>
+</resources>

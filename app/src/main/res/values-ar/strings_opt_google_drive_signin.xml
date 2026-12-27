@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"سجّل Google دخولك لكن لم يُسمح بالوصول إلى Drive. أعد الاتصال وحدد مربع Google Drive في شاشة الأذونات."</string>
+</resources>

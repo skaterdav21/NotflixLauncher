@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Twoje motywy</string>
+    <string name="my_themes_about">Motywy stworzone przez ciebie lub kogoś innego, zapisane z tym profilem</string>
+    <string name="my_themes_add">Dodaj lub stwórz motyw</string>
+    <string name="my_themes_yours">Twój własny motyw</string>
+    <string name="my_themes_by">Autor: %1$s</string>
+    <string name="my_themes_scan">Zeskanuj telefonem lub otwórz ten adres na komputerze w tej samej sieci</string>
+    <string name="my_themes_added">Motyw %1$s został dodany i jest używany</string>
+    <string name="my_themes_full">Profil nie może mieć więcej motywów. Najpierw usuń jeden.</string>
+    <string name="my_themes_remove_about">Jeśli jest używany, zastąpi go Classic.</string>
+    <string name="my_themes_web_file">Dodaj plik motywu</string>
+    <string name="my_themes_web_choose">Wybierz plik</string>
+    <string name="my_themes_web_wrong">To nie jest plik motywu.</string>
+    <string name="my_themes_web_make">Stwórz własny</string>
+    <string name="my_themes_web_make_about">Telewizor zmienia się po naciśnięciu Dodaj. Naciśnij ponownie z tą samą nazwą, aby zmieniać dalej.</string>
+    <string name="my_themes_web_start">Zacznij od</string>
+    <string name="my_themes_web_name">Nazwa motywu</string>
+    <string name="my_themes_web_maker">Autor</string>
+    <string name="my_themes_web_colors">Kolory</string>
+    <string name="my_themes_web_page">Strona</string>
+    <string name="my_themes_web_panel">Menu i okna</string>
+    <string name="my_themes_web_card">Karty</string>
+    <string name="my_themes_web_accent">Kolor akcentu</string>
+    <string name="my_themes_web_ring">Ramka zaznaczenia</string>
+    <string name="my_themes_web_menu">Zaznaczony wiersz menu</string>
+    <string name="my_themes_web_quiet">Tekst drugorzędny</string>
+    <string name="my_themes_web_corners">Rogi</string>
+    <string name="my_themes_web_buttons">Przyciski</string>
+    <string name="my_themes_web_rows">Wiersze</string>
+    <string name="my_themes_web_windows">Okna</string>
+    <string name="my_themes_web_glow">Poświata wokół zaznaczenia</string>
+    <string name="my_themes_web_add">Dodaj do Nuvio</string>
+    <string name="my_themes_web_save">Zapisz, aby udostępnić</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Favori kategorilerden çıkar</string>
+    <string name="live_category_favorite">Favori kategorilere ekle</string>
+    <string name="live_leagues_top">Büyük ligler</string>
+    <string name="live_leagues_international">Uluslararası ve kıta kupaları</string>
+    <string name="live_leagues_club_cups">Kulüp kupaları</string>
+    <string name="live_leagues_national">Milli takım turnuvaları</string>
+    <string name="live_leagues_domestic">Büyük ulusal ligler ve kupalar</string>
+    <string name="live_leagues_womens_football">Kadın futbolu</string>
+    <string name="live_leagues_all_mens">Tüm erkek müsabakaları</string>
+    <string name="live_leagues_all_womens">Tüm kadın müsabakaları</string>
+    <string name="live_leagues_mens">Erkek müsabakaları</string>
+    <string name="live_leagues_womens">Kadın müsabakaları</string>
+    <string name="live_leagues_hide_all">Tüm müsabakaları gizle</string>
+    <string name="live_leagues_show_all">Tüm müsabakaları göster</string>
+    <string name="live_in_the_bar">Çubukta</string>
+    <string name="live_not_in_the_bar">Çubukta değil</string>
+    <string name="live_official_trailer">Resmi fragman</string>
+    <string name="live_next_event">SONRAKİ ETKİNLİK · %1$s</string>
+    <string name="live_showing_it">YAYINLIYOR</string>
+    <string name="live_maybe_showing">BELKİ</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Bu cihazda sistem dosya seçicisi yok. Bu cihazda seçeneğini deneyin.</string>
+</resources>

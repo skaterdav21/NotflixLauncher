@@ -1,11 +1,13 @@
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,6 +39,7 @@ import com.nuvio.tv.domain.model.parseHexColor
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioButtonSurface
 
 @Composable
 internal fun HexColorDialog(
@@ -107,7 +110,7 @@ internal fun HexColorEditor(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NuvioTheme.colors.Background, RoundedCornerShape(12.dp))
+                .background(NuvioTheme.colors.Inset, RoundedCornerShape(NuvioTheme.radii.md))
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -115,15 +118,15 @@ internal fun HexColorEditor(
             Box(
                 Modifier
                     .size(32.dp)
-                    .background(Color((color ?: initialColor) or 0xFF000000.toInt()), RoundedCornerShape(8.dp))
+                    .background(Color((color ?: initialColor) or 0xFF000000.toInt()), RoundedCornerShape(NuvioTheme.radii.sm))
             )
             Text(
                 text = "#" + digits.padEnd(6, '–'),
-                style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace),
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace), // theme-check: ok: a colour code
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier.background(
                     if (replaceOnInput) Color.White.copy(alpha = 0.14f) else Color.Transparent,
-                    RoundedCornerShape(4.dp)
+                    RoundedCornerShape(NuvioTheme.radii.xs)
                 )
             )
         }
@@ -135,15 +138,16 @@ internal fun HexColorEditor(
             "0123456789ABCDEF".chunked(4).forEachIndexed { rowIndex, row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEachIndexed { columnIndex, character ->
-                        Button(
+                        NuvioButtonSurface( // theme-check: ok: short, so the page fits without scrolling
                             onClick = { enter(character) },
-                            modifier = Modifier.mobileTap(onClick = { enter(character) }) // A finger tap in the mobile view
+                            modifier = Modifier
                                 .weight(1f)
                                 .height(36.dp)
                                 .then(
                                     if (rowIndex == 0 && columnIndex == 0) Modifier.focusRequester(firstKeyFocusRequester)
                                     else Modifier
-                                )
+                                ),
+                            contentPadding = ShortButtonPadding
                         ) {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 Text(character.toString(), style = MaterialTheme.typography.bodyMedium)
@@ -158,11 +162,12 @@ internal fun HexColorEditor(
             modifier = Modifier.settingsOptionRow(clearFocusRequester),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Button(
+            NuvioButtonSurface( // theme-check: ok: short, so the page fits without scrolling
                 onClick = { digits = ""; replaceOnInput = false },
-                modifier = Modifier.mobileTap(onClick = { digits = ""; replaceOnInput = false }).weight(1f).height(36.dp).focusRequester(clearFocusRequester)
+                modifier = Modifier.weight(1f).height(36.dp).focusRequester(clearFocusRequester),
+                contentPadding = ShortButtonPadding
             ) { Text(stringResource(R.string.custom_theme_hex_clear)) }
-            Button(onClick = ::delete, modifier = Modifier.weight(1f).height(36.dp)) {
+            NuvioButtonSurface(onClick = ::delete, modifier = Modifier.weight(1f).height(36.dp), contentPadding = ShortButtonPadding) { // theme-check: ok: short, as above
                 Text(stringResource(R.string.custom_theme_hex_delete))
             }
         }
@@ -170,23 +175,28 @@ internal fun HexColorEditor(
             modifier = Modifier.settingsOptionRow(cancelFocusRequester),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Button(
+            NuvioButtonSurface( // theme-check: ok: short, so the page fits without scrolling
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f).height(36.dp).focusRequester(cancelFocusRequester)
+                modifier = Modifier.weight(1f).height(36.dp).focusRequester(cancelFocusRequester),
+                contentPadding = ShortButtonPadding
             ) {
                 Text(stringResource(R.string.action_cancel))
             }
-            Button(
+            Button( // theme-check: ok: white, or the theme's highlight: the accent is being changed
                 onClick = { color?.let(onConfirm) },
                 enabled = color != null,
                 modifier = Modifier.weight(1f).height(36.dp),
+                contentPadding = ShortButtonPadding,
                 colors = ButtonDefaults.colors(
-                    containerColor = Color.White,
-                    contentColor = Color.Black,
-                    focusedContainerColor = Color.White,
-                    focusedContentColor = Color.Black
+                    containerColor = skinNavFill(true, Color.White),
+                    contentColor = skinNavContent(true, Color.Black),
+                    focusedContainerColor = skinNavFill(true, Color.White),
+                    focusedContentColor = skinNavContent(true, Color.Black)
                 )
             ) { Text(stringResource(R.string.custom_theme_use_color)) }
         }
     }
 }
+
+/** A 36dp button's padding: the usual sides, and no top or bottom, which cut letters off when the system text is bigger. */
+internal val ShortButtonPadding = PaddingValues(horizontal = 16.dp)

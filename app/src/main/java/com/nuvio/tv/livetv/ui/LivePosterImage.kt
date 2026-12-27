@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 
 /**
@@ -31,7 +30,7 @@ fun LivePosterImage(
     var wide by remember(url) { mutableStateOf(false) }
     var loaded by remember(url) { mutableStateOf(false) }
     Box(
-        modifier = modifier.then(if (wide && loaded) Modifier.background(Color.Black) else Modifier),
+        modifier = modifier.then(if (wide && loaded) Modifier.background(LiveLook.Shade) else Modifier),
         contentAlignment = Alignment.Center
     ) {
         if (!loaded) fallback()

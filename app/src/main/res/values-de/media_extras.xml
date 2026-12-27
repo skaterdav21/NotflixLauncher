@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Musik</string>
+    <string name="media_music_hint">Titel, Alben und Playlists durchstöbern oder Musik von USB und eigenen Servern abspielen.</string>
+    <string name="media_keep_video_playing">Videos beim Zurückgehen weiterspielen</string>
+    <string name="media_keep_video_playing_hint">Wenn du ein YouTube-Video verlässt, läuft der Ton beim Stöbern weiter. Ist dies aus, stoppt das Video, außer du nutzt die Hintergrund-Taste des Players.</string>
+    <string name="media_one_credit">NuTube und Musik basieren auf den ursprünglichen TV-Video- und Musikfunktionen von zoga2o3-ops, samde und den Mitwirkenden von Nuvio One. Ihr Originalcode steht unter GPLv3. YouTube ist eine Marke von Google LLC. Diese App ist unabhängig und wird nicht von Google unterstützt.</string>
+    <string name="media_bitchord_credit">Musikbibliothek, Songtexte, Titelabgleich und Wiedergabedesign aus BitChord von Kushagra Singh und Mitwirkenden, angepasst über Nuvio One (GPLv3). Songtextquellen sind unter anderem LRCLIB, Better Lyrics, Bini Lyrics und YouTube Music.</string>
+    <string name="media_smarttube_credit">Die gemeinsame Medien-Engine stammt aus SmartTube von Yurii Liskov und Mitwirkenden, über Nuvio One. MediaServiceCore und SharedModules stehen unter der MIT-Lizenz. Die Engine enthält Apache Commons IO, EclipseSource J2V8 und die JavaScript-Engine V8.</string>
+    <string name="media_sponsorblock_credit">Segmentdaten von SponsorBlock von Ajay Ramachandran und Community-Mitwirkenden (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternative Titel und Vorschaubilder von DeArrow von Ajay Ramachandran und Community-Mitwirkenden (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Musik verwendet Schibsted Grotesk von den Schibsted-Grotesk Project Authors unter der SIL Open Font License 1.1.</string>
+</resources>

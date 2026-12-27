@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">A sáv alatti lap (a ▼ megnyitja)</string>
     <string name="iptv_bar_bell">Csengő</string>
     <string name="iptv_bar_bell_hint">A műsor követése, vagy a film felvétele a Naptárra</string>
-    <string name="iptv_bar_tag_live">● ÉLŐ</string>
     <string name="iptv_bar_tag_catchup">VISSZAJÁTSZÁS</string>
-    <string name="iptv_bar_tag_paused">SZÜNETELTETETT ÉLŐ</string>
-    <string name="iptv_bar_up_next_heading">KÖVETKEZŐ</string>
     <string name="iptv_bar_mv_back_all">Vissza: összes ablak</string>
     <string name="iptv_bar_mv_hold_full">OK lenyomva: teljes képernyő</string>
     <string name="iptv_bar_mv_pick_game_again">OK: másik meccs választása</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Visszanézés</string>
     <string name="iptv_bar_mv_exit">Kilépés</string>
     <string name="iptv_bar_tied">holtverseny</string>
+    <string name="iptv_bar_mv_live_tv">"ÉLŐ TV"</string>
 </resources>

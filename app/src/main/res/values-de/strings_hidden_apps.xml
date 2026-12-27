@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Keine"</string>
+    <string name="hidden_apps_title">"Ausgeblendete Apps"</string>
+    <string name="hidden_apps_desc">"Apps, die du in der Reihe auf der Startseite, auf der Apps-Seite oder in den Schnelleinstellungen ausgeblendet hast. Wähle eine aus, um sie wieder anzuzeigen."</string>
+    <string name="hidden_apps_dialog_sub">"Wo jede App ausgeblendet ist"</string>
+    <string name="hidden_apps_place_home">"Reihe auf der Startseite"</string>
+    <string name="hidden_apps_place_page">"Apps-Seite"</string>
+    <string name="hidden_apps_place_gear">"Schnelleinstellungen"</string>
+    <string name="hidden_apps_show_everywhere">"Überall anzeigen"</string>
+    <string name="hidden_apps_show_home">"In der Reihe auf der Startseite anzeigen"</string>
+    <string name="hidden_apps_show_page">"Auf der Apps-Seite anzeigen"</string>
+    <string name="hidden_apps_show_gear">"In den Schnelleinstellungen anzeigen"</string>
+    <string name="app_action_hide_from_gear">"Aus den Schnelleinstellungen ausblenden"</string>
+</resources>

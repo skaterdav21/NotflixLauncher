@@ -1,35 +1,21 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.theme.NuvioColors
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import com.nuvio.tv.ui.components.NuvioActionButton
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.nuvio.tv.livetv.model.LiveChannel
-import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.delay
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.model.LiveChannel
 
 /**
  * "Channels from": which region's (or language's) channels a game's list shows.
@@ -63,6 +49,32 @@ internal object ChannelRegions {
 
     fun name(code: String): String = all.firstOrNull { it.first == code }?.second ?: code
 
+    /** [name] as a resource; null for a code with no known name (the caller keeps the code). */
+    @androidx.annotation.StringRes
+    fun nameRes(code: String): Int? = when {
+        code.isBlank() -> R.string.iptv_sports_region_all
+        code == ENGLISH -> R.string.iptv_sports_region_english_long
+        code == "UK" -> R.string.iptv_sports_region_uk
+        code == "US" -> R.string.iptv_sports_region_us
+        code == "IE" -> R.string.iptv_sports_region_ie
+        code == "CA" -> R.string.iptv_sports_region_ca
+        code == "AU" -> R.string.iptv_sports_region_au
+        code.startsWith("lang:") -> when (code.removePrefix("lang:")) {
+            "es" -> R.string.iptv_sports_lang_es
+            "fr" -> R.string.iptv_sports_lang_fr
+            "de" -> R.string.iptv_sports_lang_de
+            "it" -> R.string.iptv_sports_lang_it
+            "pt" -> R.string.iptv_sports_lang_pt
+            "nl" -> R.string.iptv_sports_lang_nl
+            "pl" -> R.string.iptv_sports_lang_pl
+            "tr" -> R.string.iptv_sports_lang_tr
+            "ar" -> R.string.iptv_sports_lang_ar
+            "ru" -> R.string.iptv_sports_lang_ru
+            else -> null
+        }
+        else -> null
+    }
+
     /** The short form, for the button on the game page. */
     fun shortName(code: String): String = when (code) {
         "" -> sportsText(R.string.sportsui_all_regions)
@@ -71,6 +83,17 @@ internal object ChannelRegions {
         "US" -> sportsText(R.string.sportsui_region_usa_short)
         "AU" -> sportsText(R.string.sportsui_region_australia_short)
         else -> name(code)
+    }
+
+    /** [shortName] as a resource; null for a code with no known short name. */
+    @androidx.annotation.StringRes
+    fun shortNameRes(code: String): Int? = when (code) {
+        "" -> R.string.iptv_sports_region_all
+        ENGLISH -> R.string.iptv_sports_region_english_short
+        "UK" -> R.string.iptv_sports_region_uk_short
+        "US" -> R.string.iptv_sports_region_us_short
+        "AU" -> R.string.iptv_sports_region_au_short
+        else -> nameRes(code)
     }
 
     /** Does a channel from [channelCode] (see [SportsMatcher.channelRegionCode]) belong to [choice]? */
@@ -145,27 +168,10 @@ internal object ChannelRegions {
 
 /** The small "🌐 UK ▾" button beside WATCH ON YOUR CHANNELS. */
 @Composable
-internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    // Same size and look as the Sort channels button beside it (SportsAction).
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        ChannelRegions.shortName(choice) + "  ▾",
-        modifier = modifier
-            .clip(shape)
-            .background(if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(2.dp)
-                else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.35f) else SportsLook.Border),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        color = NuvioColors.TextPrimary,
-        size = SportsType.Small, weight = FontWeight.ExtraBold
-    )
-}
+internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
+    ChannelRegions.shortNameRes(choice)?.let { stringResource(it) } ?: ChannelRegions.shortName(choice), onClick, modifier, selected = choice.isNotBlank(),
+    trailing = { androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(16.dp)) }
+)
 
 /** Pick which region's channels the game page shows (remembered for every game). */
 @Composable
@@ -176,27 +182,16 @@ internal fun RegionDialog(
     onDismiss: () -> Unit
 ) {
     val choices = remember(codes, current) { ChannelRegions.choicesFor(codes, current) }
-    val selected = remember { FocusRequester() }
-    fun count(n: Int) = sportsText(R.string.sportsui_channels_count, n)
-    SportsDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(sportsText(R.string.sportsui_channels_from), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Bold)
-        LiveText(
-            sportsText(R.string.sportsui_region_explainer),
-            color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
-        )
-        Spacer(Modifier.height(10.dp))
-        SportsMenuRow(
-            (if (current.isBlank()) "✓  " else "     ") + sportsText(R.string.sportsui_all_regions),
-            if (current.isBlank()) Modifier.focusRequester(selected) else Modifier,
-            detail = count(codes.size)
-        ) { onPick("") }
-        choices.forEach { (code, n) ->
-            SportsMenuRow(
-                (if (code == current) "✓  " else "     ") + ChannelRegions.name(code),
-                if (code == current) Modifier.focusRequester(selected) else Modifier,
-                detail = if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
-            ) { onPick(code) }
-        }
-    }
-    LaunchedEffect(Unit) { delay(80); runCatching { selected.requestFocus() } }
+    @Composable fun count(n: Int) = pluralStringResource(R.plurals.iptv_quick_channels_count, n, n)
+    NuvioChoiceMenu(
+        title = sportsText(R.string.sportsui_channels_from),
+        subtitle = sportsText(R.string.sportsui_region_explainer),
+        choices = listOf(NuvioChoice("", sportsText(R.string.sportsui_all_regions), count(codes.size))) + choices.map { (code, n) ->
+            NuvioChoice(
+                code, ChannelRegions.nameRes(code)?.let { stringResource(it) } ?: ChannelRegions.name(code),
+                if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
+            )
+        },
+        selected = current, onPick = onPick, onDismiss = onDismiss
+    )
 }

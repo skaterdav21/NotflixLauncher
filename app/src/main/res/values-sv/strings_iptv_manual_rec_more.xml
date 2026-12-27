@@ -16,4 +16,7 @@
     <string name="iptv_mr_time_passed">Den tiden har redan passerat. Välj en senare dag eller tid.</string>
     <string name="iptv_mr_bad_time">Kunde inte läsa \"%1$s\" som en tid. Prova 20:30 eller 8:30 PM.</string>
     <string name="iptv_mr_set">Ange</string>
+    <string name="iptv_mr_repeat_note">"Spelar in varje vecka de här dagarna tills du stoppar det i Inspelningar."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h_min">"%1$d tim %2$d min"</string>
 </resources>

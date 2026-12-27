@@ -13,7 +13,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.core.player.cacheFrameRate
 import com.nuvio.tv.core.player.detectFrameRateFromExtractor
-import com.nuvio.tv.core.player.detectFrameRateFromNextLib
+import com.nuvio.tv.core.player.detectFrameRateFromFfmpeg
 import com.nuvio.tv.core.player.detectFrameRateWithOkHttpProbe
 import com.nuvio.tv.core.player.extractorProbeHeaders
 import com.nuvio.tv.core.player.getCachedFrameRate
@@ -25,17 +25,17 @@ import com.nuvio.tv.core.player.streamHeadersForAfrProbe
  * AFR preflight probe budgets.
  *
  * Keep user-facing wait short. Cold debrid/CDN TTFB is handled by a tiny Range warmup
- * inside the OkHttp probe (not by inflating these ceilings). NextLib/extractor only use
+ * inside the OkHttp probe (not by inflating these ceilings). Ffmpeg/extractor only use
  * whatever remains of the total deadline after OkHttp.
  */
 // A movie waits for this check before it starts, so it gets 6 seconds in all (it was 18, and a
 // source that never answered the check held the movie back that long). When the check runs out,
 // the movie starts anyway and the frame rate is matched from the playing video instead.
 internal const val AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS = 4_000L
-internal const val AFR_PREFLIGHT_NEXTLIB_TIMEOUT_MS = 2_000L
+internal const val AFR_PREFLIGHT_FFMPEG_TIMEOUT_MS = 2_000L
 internal const val AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS = 2_000L
 internal const val AFR_PREFLIGHT_TOTAL_TIMEOUT_MS = 6_000L
-/** Minimum remaining time to attempt NextLib / extractor after OkHttp. */
+/** Minimum remaining time to attempt Ffmpeg / extractor after OkHttp. */
 internal const val AFR_PREFLIGHT_MIN_STAGE_MS = 2_000L
 
 /** A stream switch or a player release: a preflight still running for the old stream stands down. */
@@ -78,8 +78,8 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
         it.clearFrameRateDetection().copy(afrProbeRunning = true)
     }
 
-    // Original stream headers (without Range) – used for NextLib bypass decision.
-    // If these contain auth/custom headers, NextLib is skipped (MediaInfoBuilder cannot forward them).
+    // Original stream headers (without Range) – used for Ffmpeg bypass decision.
+    // If these contain auth/custom headers, Ffmpeg is skipped (it is given only the link).
     val streamHeaders = FrameRateUtils.streamHeadersForAfrProbe(headers)
     // Extractor fallback headers – add Connection: close for proper connection teardown.
     val probeHeaders = FrameRateUtils.extractorProbeHeaders(headers)
@@ -170,11 +170,11 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
             Log.d(PlayerRuntimeController.TAG, "AFR preflight: OkHttp probe succeeded! FPS=${okHttpDetection.snapped}")
             okHttpDetection
         } else {
-            val nextLibBudget = minOf(AFR_PREFLIGHT_NEXTLIB_TIMEOUT_MS, remainingMs())
+            val nextLibBudget = minOf(AFR_PREFLIGHT_FFMPEG_TIMEOUT_MS, remainingMs())
             val nextLibDetection = if (nextLibBudget >= AFR_PREFLIGHT_MIN_STAGE_MS) {
                 withTimeoutOrNull(nextLibBudget) {
                     withContext(Dispatchers.IO) {
-                        FrameRateUtils.detectFrameRateFromNextLib(
+                        FrameRateUtils.detectFrameRateFromFfmpeg(
                             context = context,
                             sourceUrl = url,
                             headers = streamHeaders,
@@ -201,7 +201,7 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
                 } else {
                     Log.w(
                         PlayerRuntimeController.TAG,
-                        "AFR preflight NextLib probe failed/timed out; trying extractor fallback (${fallbackBudget}ms)"
+                        "AFR preflight Ffmpeg probe failed/timed out; trying extractor fallback (${fallbackBudget}ms)"
                     )
                     withTimeoutOrNull(fallbackBudget) {
                         withContext(Dispatchers.IO) {
@@ -221,7 +221,7 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
         if (detection == null) {
             Log.w(
                 PlayerRuntimeController.TAG,
-                "AFR preflight probe timed out/failed (OkHttp + NextLib + extractor fallback)"
+                "AFR preflight probe timed out/failed (OkHttp + Ffmpeg + extractor fallback)"
             )
             return
         }

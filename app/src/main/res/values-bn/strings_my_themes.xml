@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">আপনার থিম</string>
+    <string name="my_themes_about">আপনার বা অন্য কারও তৈরি থিম, এই প্রোফাইলের সঙ্গে রাখা</string>
+    <string name="my_themes_add">থিম যোগ করুন বা তৈরি করুন</string>
+    <string name="my_themes_yours">আপনার নিজের থিম</string>
+    <string name="my_themes_by">%1$s-এর তৈরি</string>
+    <string name="my_themes_scan">ফোন দিয়ে স্ক্যান করুন, অথবা একই নেটওয়ার্কের কম্পিউটারে এই ঠিকানা খুলুন</string>
+    <string name="my_themes_added">%1$s যোগ হয়েছে এবং ব্যবহার হচ্ছে</string>
+    <string name="my_themes_full">একটি প্রোফাইলে এর বেশি থিম রাখা যায় না। আগে একটি সরান।</string>
+    <string name="my_themes_remove_about">এটি ব্যবহারে থাকলে তার জায়গায় Classic আসবে।</string>
+    <string name="my_themes_web_file">থিম ফাইল যোগ করুন</string>
+    <string name="my_themes_web_choose">ফাইল বেছে নিন</string>
+    <string name="my_themes_web_wrong">এটি থিম ফাইল নয়।</string>
+    <string name="my_themes_web_make">নিজের থিম তৈরি করুন</string>
+    <string name="my_themes_web_make_about">যোগ করুন চাপলে আপনার টিভি বদলে যায়। আরও বদলাতে একই নামে আবার চাপুন।</string>
+    <string name="my_themes_web_start">যেটি থেকে শুরু</string>
+    <string name="my_themes_web_name">থিমের নাম</string>
+    <string name="my_themes_web_maker">নির্মাতা</string>
+    <string name="my_themes_web_colors">রং</string>
+    <string name="my_themes_web_page">পৃষ্ঠা</string>
+    <string name="my_themes_web_panel">মেনু ও উইন্ডো</string>
+    <string name="my_themes_web_card">কার্ড</string>
+    <string name="my_themes_web_accent">অ্যাকসেন্ট</string>
+    <string name="my_themes_web_ring">হাইলাইটের বর্ডার</string>
+    <string name="my_themes_web_menu">হাইলাইট করা মেনু সারি</string>
+    <string name="my_themes_web_quiet">গৌণ লেখা</string>
+    <string name="my_themes_web_corners">কোণ</string>
+    <string name="my_themes_web_buttons">বোতাম</string>
+    <string name="my_themes_web_rows">সারি</string>
+    <string name="my_themes_web_windows">উইন্ডো</string>
+    <string name="my_themes_web_glow">হাইলাইটের চারপাশে আভা</string>
+    <string name="my_themes_web_add">Nuvio-তে যোগ করুন</string>
+    <string name="my_themes_web_save">শেয়ার করতে সংরক্ষণ করুন</string>
+</resources>

@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.record.LiveTvNotice
@@ -113,15 +112,15 @@ internal fun BackupChannelMenu(
                     LiveText(
                         listOfNotNull(from.takeIf { it.isNotBlank() }, channel.group.takeIf { it.isNotBlank() }, if (playing) stringResource(R.string.iptv_mx_watching) else null)
                             .joinToString(" · "),
-                        color = NuvioTheme.colors.TextSecondary, size = 13.sp
+                        color = NuvioTheme.colors.TextSecondary, size = LiveType.Body
                     )
-                    program?.let { LiveText(stringResource(R.string.iptv_backup_menu_now, titleMarks(it.title).title), color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 1) }
+                    program?.let { LiveText(stringResource(R.string.iptv_backup_menu_now, titleMarks(it.title).title), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 1) }
                 }
             ) {
                 if (!playing || canRestart) MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
                 if (!playing) MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), Modifier.focusRequester(first), onClick = onSwitch)
                 if (canRestart) {
-                    MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
+                    MenuItem(stringResource(viewModel.restartLabel(channel)), if (playing) Modifier.focusRequester(first) else Modifier) {
                         if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
                     }
                 }

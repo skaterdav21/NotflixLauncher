@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">Set</string>
     <string name="iptv_recordings_new">NY</string>
     <string name="iptv_recordings_breadcrumb">Optagelser  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Og %d mere optager nu"</item>
+        <item quantity="other">"Og %d mere optager nu"</item>
+    </plurals>
 </resources>

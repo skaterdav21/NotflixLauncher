@@ -54,22 +54,4 @@
         <item quantity="many">"%1$d sekundy"</item>
         <item quantity="other">"%1$d sekund"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"před %1$d dnem"</item>
-        <item quantity="few">"před %1$d dny"</item>
-        <item quantity="many">"před %1$d dne"</item>
-        <item quantity="other">"před %1$d dny"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"před %1$d týdnem"</item>
-        <item quantity="few">"před %1$d týdny"</item>
-        <item quantity="many">"před %1$d týdne"</item>
-        <item quantity="other">"před %1$d týdny"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"před %1$d měsícem"</item>
-        <item quantity="few">"před %1$d měsíci"</item>
-        <item quantity="many">"před %1$d měsíce"</item>
-        <item quantity="other">"před %1$d měsíci"</item>
-    </plurals>
 </resources>

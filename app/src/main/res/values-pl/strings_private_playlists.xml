@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Anuluj"</string>
+    <string name="iptv_private_playlists_title">"Playlisty w tym profilu"</string>
+    <string name="iptv_private_playlists_shared_sub">"Wspólne z innymi profilami. Wybierz Własne, aby playlisty, dane logowania i przewodniki tego profilu były tylko jego."</string>
+    <string name="iptv_private_playlists_own_sub">"Tylko ten profil widzi swoje playlisty, dane logowania i przewodniki, a wspólnych nie widzi."</string>
+    <string name="iptv_private_playlists_shared">"Wspólne"</string>
+    <string name="iptv_private_playlists_own">"Własne"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ten profil będzie widzieć tylko playlisty i przewodniki dodane podczas jego używania, a żaden inny profil ich nie zobaczy, ani w TV na żywo, ani tutaj w Ustawieniach. Numery i nazwy kanałów oraz dopasowania przewodnika pozostają wspólne."</string>
+    <string name="iptv_private_playlists_copy">"Własne, zaczynając od kopii wspólnych"</string>
+    <string name="iptv_private_playlists_empty">"Własne, zaczynając od zera"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ten profil znów zobaczy wspólne playlisty. Dodane jako własne zostają, nadal tylko dla niego."</string>
+    <string name="iptv_private_playlists_share">"Użyj wspólnych playlist"</string>
+</resources>

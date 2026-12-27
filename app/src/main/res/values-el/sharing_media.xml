@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Ήχος και αναπαραγωγή</string>
+    <string name="sharing_music_audio_quality">Ποιότητα ήχου</string>
+    <string name="sharing_music_autoplay">Αυτόματη αναπαραγωγή</string>
+    <string name="sharing_music_skip_silence">Παράλειψη σιωπής</string>
+    <string name="sharing_music_playback_speed">Ταχύτητα αναπαραγωγής</string>
+    <string name="sharing_music_fade_seconds">Μετάβαση μεταξύ κομματιών</string>
+    <string name="sharing_music_equalizer_preset">Ισοσταθμιστής</string>
+    <string name="sharing_music_prefer_addon_sources">Προτίμηση πηγών πρόσθετων</string>
+    <string name="sharing_media_downloads">Λήψεις</string>
+    <string name="sharing_music_download_quality">Ποιότητα λήψης</string>
+    <string name="sharing_music_wifi_only_downloads">Μόνο με Wi-Fi</string>
+    <string name="sharing_media_video_playback">Αναπαραγωγή βίντεο</string>
+    <string name="sharing_media_feed_and_layout">Ροή και διάταξη</string>
+    <string name="sharing_media_tabs">Καρτέλες</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Ζωντανή συνομιλία</string>
+</resources>

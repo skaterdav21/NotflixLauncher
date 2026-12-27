@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher s-a oprit</string>
     <string name="iptv_crash_restart">Repornește aplicația</string>
     <string name="iptv_crash_close">Închide</string>
+    <string name="iptv_crash_how_to_send">"Ca să trimiți raportul: conectează telefonul la același Wi-Fi ca acest TV, scanează codul cu camera, atinge Copiază raportul scurt și lipește-l în mesaj. Nu ai Wi-Fi? Fă o poză acestui ecran. Derulează cu sus/jos."</string>
 </resources>

@@ -192,7 +192,7 @@ private fun ColumnScope.PackIcons(
                         ),
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                         border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(NuvioTheme.focusRing.border(2.dp), shape = RoundedCornerShape(NuvioTheme.radii.md))
+                            focusedBorder = Border(skinControlRing(2.dp), shape = RoundedCornerShape(NuvioTheme.radii.md))
                         ),
                         modifier = Modifier.fillMaxWidth().height(72.dp)
                             .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)
@@ -200,7 +200,7 @@ private fun ColumnScope.PackIcons(
                         Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
                             Image(
                                 bitmap = entry.icon,
-                                contentDescription = entry.drawableName,
+                                contentDescription = entry.drawableName.replace('_', ' '),
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier.size(width = 100.dp, height = 60.dp)
                             )

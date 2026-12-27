@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">I tuoi temi</string>
+    <string name="my_themes_about">Temi creati da te o da altri, salvati con questo profilo</string>
+    <string name="my_themes_add">Aggiungi o crea un tema</string>
+    <string name="my_themes_yours">Il tuo tema</string>
+    <string name="my_themes_by">Di %1$s</string>
+    <string name="my_themes_scan">Scansiona con il telefono o apri questo indirizzo su un computer nella stessa rete</string>
+    <string name="my_themes_added">%1$s è stato aggiunto ed è in uso</string>
+    <string name="my_themes_full">Un profilo non può avere altri temi. Prima rimuovine uno.</string>
+    <string name="my_themes_remove_about">Se è in uso, al suo posto torna Classic.</string>
+    <string name="my_themes_web_file">Aggiungi un file di tema</string>
+    <string name="my_themes_web_choose">Scegli un file</string>
+    <string name="my_themes_web_wrong">Non è un file di tema.</string>
+    <string name="my_themes_web_make">Crea il tuo</string>
+    <string name="my_themes_web_make_about">La TV cambia quando premi Aggiungi. Premi di nuovo con lo stesso nome per modificarlo ancora.</string>
+    <string name="my_themes_web_start">Parti da</string>
+    <string name="my_themes_web_name">Nome del tema</string>
+    <string name="my_themes_web_maker">Creato da</string>
+    <string name="my_themes_web_colors">Colori</string>
+    <string name="my_themes_web_page">Pagina</string>
+    <string name="my_themes_web_panel">Menu e finestre</string>
+    <string name="my_themes_web_card">Schede</string>
+    <string name="my_themes_web_accent">Colore di risalto</string>
+    <string name="my_themes_web_ring">Bordo della selezione</string>
+    <string name="my_themes_web_menu">Riga di menu selezionata</string>
+    <string name="my_themes_web_quiet">Testo secondario</string>
+    <string name="my_themes_web_corners">Angoli</string>
+    <string name="my_themes_web_buttons">Pulsanti</string>
+    <string name="my_themes_web_rows">Righe</string>
+    <string name="my_themes_web_windows">Finestre</string>
+    <string name="my_themes_web_glow">Bagliore intorno alla selezione</string>
+    <string name="my_themes_web_add">Aggiungi a Nuvio</string>
+    <string name="my_themes_web_save">Salva per condividere</string>
+</resources>

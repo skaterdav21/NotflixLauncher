@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Each page can have its own cards. Pick a page, then choose its size and corners."</string>
+    <string name="page_cards_page">"Page"</string>
+    <string name="page_cards_same">"Same as Home"</string>
+</resources>

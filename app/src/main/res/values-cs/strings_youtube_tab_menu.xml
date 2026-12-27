@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Skrýt"</string>
+    <string name="nutube_tab_hide_description">"Vrátíte ji v Nastavení › nuTube › Viditelné karty"</string>
+    <string name="nutube_tab_move_hint">"Přesouvejte doleva a doprava, pak stiskněte OK a položte"</string>
+</resources>

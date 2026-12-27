@@ -51,7 +51,9 @@ class LiveTvReplayReleaseTest {
         val context = mockk<Context> {
             every { cacheDir } returns temporary.root
             every { getSharedPreferences("livetv_start_guard", Context.MODE_PRIVATE) } returns preferences
+            every { getSharedPreferences("livetv_audio_sync", Context.MODE_PRIVATE) } returns preferences
         }
+        every { context.applicationContext } returns context
         gateway = mockk(relaxed = true)
         controller = LiveTvPlaybackController(context, gateway)
         originalReplayCache = field(controller, "replayCache") as LiveTvTimeshift

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"पेज"</string>
+    <string name="button_mapper_page_discover">"डिस्कवर"</string>
+    <string name="button_mapper_page_calendar">"कैलेंडर"</string>
+    <string name="button_mapper_page_sports">"स्पोर्ट्स"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"रिकॉर्डिंग"</string>
+    <string name="button_mapper_page_downloads">"डाउनलोड"</string>
+    <string name="button_mapper_page_collections">"कलेक्शन"</string>
+    <string name="button_mapper_open_page">"%1$s खोलें"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"ऐप्स पेज"</string>
+    <string name="button_mapper_open_page_subtitle">"%1$s पेज खोलें"</string>
+    <string name="button_mapper_open_quick_settings">"क्विक सेटिंग्स खोलें"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">स्क्रीन पर जो भी हो, उसके ऊपर क्विक सेटिंग्स खोलें</string>
+    <string name="button_mapper_open_google_home">"Google Home खोलें"</string>
+    <string name="button_mapper_open_google_home_subtitle">"क्विक सेटिंग्स का Google Home पैनल खोलें (सिर्फ़ Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"अभी चल रहे पर जाएँ"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"जो चल रहा है उसे खोलें: म्यूज़िक, nuTube वीडियो या चल रहा ऐप"</string>
+    <string name="button_mapper_background_audio_play_pause">"बैकग्राउंड ऑडियो चलाएँ/रोकें"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"होम के \"अभी चल रहा है\" कार्ड में जो है उसे रोकें या फिर चलाएँ, वीडियो के नीचे भी"</string>
+    <string name="button_mapper_open_recent_apps">"हाल के ऐप्स खोलें"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Android की हाल के ऐप्स वाली स्क्रीन खोलें (होम बटन ओवरराइड ज़रूरी; हर टीवी में यह नहीं होती)"</string>
+    <string name="button_mapper_page_music">"संगीत"</string>
+</resources>

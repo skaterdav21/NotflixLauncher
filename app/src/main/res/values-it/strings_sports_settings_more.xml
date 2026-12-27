@@ -36,15 +36,21 @@
     <string name="sportsui_sx_check_preview_desc">Controlla mentre il video in diretta è in riproduzione, se quell\'accesso IPTV ha una connessione libera.</string>
     <string name="sportsui_sx_turn_on">"Attiva"</string>
     <string name="sportsui_sx_follow_nothing">Ancora niente. Segui squadre e leghe per vederle in Il mio Sport.</string>
-    <string name="sportsui_sx_and_more">\" e altri %1$d\"</string>
+    <string name="sportsui_sx_and_more">" e altri %1$d"</string>
     <string name="sportsui_sx_region_sub">Ogni partita elenca solo i canali di questa regione (o lingua), con gli altri a un clic. Anche sulla pagina di ogni partita</string>
     <string name="sportsui_sx_groups_sub">I canali di questi gruppi vanno in cima all\'elenco di ogni partita (per esempio i tuoi canali sportivi UK). Senza nessuno, vengono prima i canali della tua regione</string>
     <string name="sportsui_sx_none">Nessuno</string>
     <string name="sportsui_sx_about">Punteggi, calendari, loghi e colori delle squadre arrivano dal feed pubblico gratuito di ESPN. Alcune date degli eventi arrivano da sporting-events.org, e il calendario e i loghi del wrestling da TheSportsDB. Freccette, snooker, rugby e altri sport che non coprono si trovano nella tua guida TV.</string>
-    <string name="sportsui_sx_same_as_tv">Come questa TV (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Come questo dispositivo (%1$s)</string>
     <string name="sportsui_sx_forget_them">Dimenticale</string>
     <string name="sportsui_sx_cancel">Annulla</string>
     <string name="sportsui_sx_from_guide">Dalla tua guida</string>
     <string name="sportsui_sx_channel_gone">Canale non più nelle tue playlist</string>
     <string name="sportsui_sx_forget_all">Dimentica tutte le correzioni ai canali</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Avvisi dei risultati durante la visione"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minuto prima"</item>
+        <item quantity="many">"%d minuti prima"</item>
+        <item quantity="other">"%d minuti prima"</item>
+    </plurals>
 </resources>

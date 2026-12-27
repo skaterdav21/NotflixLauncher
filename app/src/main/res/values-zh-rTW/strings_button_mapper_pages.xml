@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"頁面"</string>
+    <string name="button_mapper_page_discover">"探索"</string>
+    <string name="button_mapper_page_music">"音樂"</string>
+    <string name="button_mapper_page_calendar">"日曆"</string>
+    <string name="button_mapper_page_sports">"體育"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"錄影"</string>
+    <string name="button_mapper_page_downloads">"下載"</string>
+    <string name="button_mapper_page_collections">"收藏"</string>
+    <string name="button_mapper_open_page">"開啟 %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"應用程式頁面"</string>
+    <string name="button_mapper_open_page_subtitle">"開啟「%1$s」頁面"</string>
+    <string name="button_mapper_open_quick_settings">"開啟快速設定"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">在目前畫面上開啟快速設定</string>
+    <string name="button_mapper_open_google_home">"開啟 Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"開啟快速設定中的 Google Home 面板（僅限 Google TV）"</string>
+    <string name="button_mapper_open_now_playing">"跳至正在播放"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"開啟正在播放的內容：音樂、nuTube 影片或正在播放的應用程式"</string>
+    <string name="button_mapper_background_audio_play_pause">"播放/暫停背景音訊"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"暫停或繼續首頁「正在播放」卡片中的內容，即使上方有影片"</string>
+    <string name="button_mapper_open_recent_apps">"開啟最近使用的應用程式"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"開啟 Android 的最近應用程式畫面（需要主畫面鍵接管；並非每台電視都有）"</string>
+</resources>

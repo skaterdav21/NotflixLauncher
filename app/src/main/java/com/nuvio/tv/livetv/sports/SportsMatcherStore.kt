@@ -8,6 +8,8 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.DAYS_FILE
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.DAYS_KIND
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.SLOTS_FILE
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.SLOTS_KIND
+import androidx.collection.IntList
+import androidx.collection.MutableIntList
 
 internal fun SportsMatcher.esc(v: String?): String {
     if (v == null) return "\\0"
@@ -79,7 +81,7 @@ internal fun SportsMatcher.saveSlots(key: Long, cache: Map<Long, List<SlotFind>>
     cache.values.forEach { finds -> finds.forEach { x -> at[x] = writeShow(w, shows, x.program) } }
     cache.forEach { (sig, finds) ->
         w.write("S\t$sig\n")
-        finds.forEach { x -> w.write("F\t${esc(x.eventId)}\t${esc(x.key)}\t${x.score}\t${esc(x.how)}\t${at.getValue(x)}\n") }
+        finds.forEach { x -> w.write("F\t${esc(x.eventId)}\t${esc(x.key)}\t${x.score}\t${esc(x.how.encode())}\t${at.getValue(x)}\n") }
     }
 }
 /** The saved half-hour finds, when they were saved for [key] (same guide, channels and time shift). */
@@ -93,7 +95,7 @@ internal fun SportsMatcher.loadSlots(key: Long): Map<Long, List<SlotFind>>? = lo
         when (x[0]) {
             "P" -> shows += readShow(x)
             "S" -> current = ArrayList<SlotFind>().also { out[x[1].toLong()] = it }
-            "F" -> current?.add(SlotFind(unesc(x[1]).orEmpty(), unesc(x[2]).orEmpty(), x[3].toInt(), unesc(x[4]).orEmpty(), shows[x[5].toInt()]))
+            "F" -> current?.add(SlotFind(unesc(x[1]).orEmpty(), unesc(x[2]).orEmpty(), x[3].toInt(), MatchReason.decode(unesc(x[4]).orEmpty()), shows[x[5].toInt()]))
         }
     }
     out

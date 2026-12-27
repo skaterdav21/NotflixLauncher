@@ -130,7 +130,6 @@ fun BackgroundTrailerLayer(
                         latestRequest.onFirstFrameRendered()
                     },
                     muted = request.muted,
-                    takesSound = request.takesSound,
                     seekRequestToken = request.seekRequestToken,
                     seekDeltaMs = request.seekDeltaMs,
                     onProgressChanged = { position, duration -> latestRequest.onProgressChanged(position, duration) },

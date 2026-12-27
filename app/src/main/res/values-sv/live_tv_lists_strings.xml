@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Spara</string>
+    <string name="live_tv_list_channels_title">"Listkanaler"</string>
+    <string name="live_tv_list_channels_description">"En listkanal spelar titlarna i listorna du markerar, en efter en, som direktsänd TV. Serier fortsätter med nästa avsnitt."</string>
+    <string name="live_tv_list_channel_new">"Ny listkanal"</string>
+    <string name="live_tv_list_channel_edit">"Redigera listkanal"</string>
+    <string name="live_tv_list_channel_name_hint">"Kanalnamn (valfritt)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Listor i den här kanalen"</string>
+    <string name="live_tv_list_channel_loading_lists">"Söker efter dina listor…"</string>
+    <string name="live_tv_list_channel_no_lists">"Inga listor hittades. Installera ett tillägg med kataloger eller skapa en samling."</string>
+    <string name="live_tv_list_channel_delete">"Ta bort kanal"</string>
+    <string name="live_tv_list_channel_none">"Inga listkanaler än"</string>
+    <string name="live_tv_list_channel_summary">"%1$d listor"</string>
+    <string name="live_tv_list_finding">"Söker en ström för %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox laddar ner %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Kunde inte spela den här kanalen: %1$s"</string>
 </resources>

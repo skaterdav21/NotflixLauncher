@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -52,15 +53,21 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.livetv.model.ChannelPlacement
 
 private data class EpgRow(
     val source: com.nuvio.tv.livetv.model.EpgSourceChannels,
@@ -206,14 +213,14 @@ internal fun EpgSidePanel(
     )
 
     // Panel surface, matching Nuvio's side menu for the chosen menu appearance.
-    val amoled = NuvioTheme.colors.BackgroundElevated == Color.Black
+    val amoled = NuvioTheme.colors.BackgroundElevated == NuvioPrimitives.black
     val classic = style == LiveMenuStyle.CLASSIC
     val panelShape = if (classic) androidx.compose.ui.graphics.RectangleShape
     else RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioComponents.tokens.sidebar.panelRadius)
     // The theme's own surfaces (they carry its tint), like the rest of the guide.
     val panelBackground = when {
         classic -> NuvioTheme.colors.Background
-        amoled -> Color.Black
+        amoled -> NuvioPrimitives.black
         style == LiveMenuStyle.MODERN_BLUR -> NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.65f)
         else -> NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.97f)
     }
@@ -232,21 +239,24 @@ internal fun EpgSidePanel(
                 scaleY = sc
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
             }
-            .clip(panelShape)
             .then(
-                if (style == LiveMenuStyle.MODERN_BLUR) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        blurRadius = panelBlur
-                        noiseFactor = 0.04f
-                        inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
-                    }
-                } else Modifier
-            )
-            .background(panelBackground, panelShape)
-            .then(
-                if (!classic) {
-                    Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
-                } else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                    .clip(panelShape)
+                    .then(
+                        if (style == LiveMenuStyle.MODERN_BLUR) {
+                            Modifier.hazeEffect(state = hazeState) {
+                                blurRadius = panelBlur
+                                noiseFactor = 0.04f
+                                inputScale = dev.chrisbanes.haze.HazeInputScale.Fixed(0.66f)
+                            }
+                        } else Modifier
+                    )
+                    .background(panelBackground, panelShape)
+                    .then(
+                        if (!classic) {
+                            Modifier.border(1.dp, NuvioTheme.colors.Border.faded(0.9f), panelShape)
+                        } else Modifier
+                    )
             )
             .padding(
                 horizontal = if (classic) NuvioTheme.spacing.card.outer else 16.dp,
@@ -254,7 +264,7 @@ internal fun EpgSidePanel(
             )
     ) {
         // Header
-        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.padding(start = 12.dp), size = 24.sp, weight = FontWeight.ExtraBold)
+        LiveText(stringResource(R.string.iptv_guide_assign_epg), modifier = Modifier.spokenHeading().padding(start = 12.dp), size = LiveType.Headline, weight = FontWeight.ExtraBold)
         val filterName = sources.firstOrNull { it.sourceId == sourceFilter }?.name
         // What the channel uses now: your pick, or the automatic match (handy when a channel shows
         // the wrong listings, e.g. a guide's "Programming" placeholder).
@@ -274,16 +284,16 @@ internal fun EpgSidePanel(
             filterName,
             query.takeIf { it.isNotBlank() }?.let { "\"$it\"" }
         ).joinToString("  ·  ")
-        LiveText(sub, modifier = Modifier.padding(start = 12.dp, top = 2.dp), color = NuvioTheme.colors.TextSecondary, size = 13.sp, marquee = true)
+        LiveText(sub, modifier = Modifier.padding(start = 12.dp, top = 2.dp), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, marquee = true)
         Spacer(Modifier.height(14.dp))
 
         // Buttons, as pills like Nuvio's menu items
         val buttons = listOf<Triple<androidx.compose.ui.graphics.vector.ImageVector, String, () -> Unit>>(
             Triple(Icons.Default.Search, stringResource(R.string.iptv_guide_assign_search)) { searchOpen = true },
             // Toggles the guide's channel list and this list between everything and unassigned only.
-            Triple(Icons.Default.FilterAlt, if (unassignedOnly) stringResource(R.string.iptv_guide_assign_all_channels) else stringResource(R.string.iptv_guide_assign_unassigned)) { onToggleUnassigned() },
-            Triple(Icons.Default.Refresh, stringResource(R.string.iptv_guide_assign_full_scan)) { onFullScan() },
-            Triple(Icons.Default.LinkOff, if (current?.isNone == true) stringResource(R.string.iptv_gx_automatic) else stringResource(R.string.iptv_gx_unassign)) { onUnassign() }
+            Triple(Icons.Default.FilterAlt, androidx.compose.ui.res.stringResource(if (unassignedOnly) com.nuvio.tv.R.string.iptv_settings_all_channels else com.nuvio.tv.R.string.iptv_guide_unassigned)) { onToggleUnassigned() },
+            Triple(Icons.Default.Refresh, androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_full_scan)) { onFullScan() },
+            Triple(Icons.Default.LinkOff, androidx.compose.ui.res.stringResource(if (current?.isNone == true) com.nuvio.tv.R.string.iptv_settings_automatic else com.nuvio.tv.R.string.iptv_guide_unassign)) { onUnassign() }
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
@@ -322,6 +332,7 @@ internal fun EpgSidePanel(
             Spacer(Modifier.height(8.dp))
             val chips = listOf<Pair<String?, String>>(null to stringResource(R.string.iptv_gx_all_guides)) +
                 sources.map { it.sourceId to "${it.name} (${it.channels.size})" }
+            // clip-check: ok: its buttons keep their size when highlighted
             androidx.compose.foundation.lazy.LazyRow(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -354,18 +365,18 @@ internal fun EpgSidePanel(
             Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.5f))
+                .background(NuvioTheme.colors.Border.faded(0.5f))
         )
         Spacer(Modifier.height(8.dp))
 
         if (rows.isEmpty()) {
             LiveText(
-                when {
-                    loading && sources.isEmpty() -> stringResource(R.string.iptv_gx_epg_still_loading)
-                    rowsReady == null && sources.isNotEmpty() -> stringResource(R.string.iptv_gx_epg_loading_channels)
-                    sources.isEmpty() -> stringResource(R.string.iptv_gx_epg_none)
-                    else -> stringResource(R.string.iptv_gx_epg_no_match)
-                },
+                androidx.compose.ui.res.stringResource(when {
+                    loading && sources.isEmpty() -> com.nuvio.tv.R.string.iptv_guide_guides_loading
+                    rowsReady == null && sources.isNotEmpty() -> com.nuvio.tv.R.string.iptv_guide_loading_guide_channels
+                    sources.isEmpty() -> com.nuvio.tv.R.string.iptv_guide_no_guides_loaded
+                    else -> com.nuvio.tv.R.string.iptv_guide_no_guide_channels_match
+                }),
                 modifier = Modifier.padding(12.dp),
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = 3
@@ -424,10 +435,11 @@ internal fun EpgSidePanel(
         )
     }
     if (filterOpen) {
+        val allGuidesText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_all_guides)
         ActionMenuDialog(
             title = stringResource(R.string.iptv_guide_show_channels_from),
             actions = buildList<Pair<String, () -> Unit>> {
-                add((stringResource(R.string.iptv_gx_all_guides) + if (sourceFilter == null) "  ✓" else "") to { sourceFilter = null; filterOpen = false })
+                add((allGuidesText + if (sourceFilter == null) "  ✓" else "") to { sourceFilter = null; filterOpen = false })
                 sources.forEach { src ->
                     add(("${src.name} · ${src.label} (${src.channels.size})" + if (sourceFilter == src.sourceId) "  ✓" else "") to {
                         sourceFilter = src.sourceId
@@ -472,6 +484,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             )
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -488,7 +501,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             LiveText(
                 row.entry.displayName,
                 color = colors.text,
-                size = 15.sp,
+                size = LiveType.Title,
                 weight = if (marked) FontWeight.Bold else FontWeight.SemiBold,
                 marquee = focused
             )
@@ -496,7 +509,7 @@ private fun EpgPanelRow(row: EpgRow, selected: Boolean, autoMatch: Boolean = fal
             LiveText(
                 if (row.entry.id.isNotBlank()) row.entry.id + "  ·  " + row.source.label else row.source.label,
                 color = focusedSecondaryTextColor(focused),
-                size = 12.sp,
+                size = LiveType.Small,
                 marquee = focused
             )
         }
@@ -533,6 +546,7 @@ internal fun EpgPanelButton(
             .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -540,9 +554,9 @@ internal fun EpgPanelButton(
             .padding(vertical = 10.dp, horizontal = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(icon, contentDescription = label, tint = colors.text, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = null, tint = colors.text, modifier = Modifier.size(20.dp))
         Spacer(Modifier.height(4.dp))
-        LiveText(label, color = colors.text, size = 12.sp)
+        LiveText(label, color = colors.text, size = LiveType.Small)
     }
 }
 

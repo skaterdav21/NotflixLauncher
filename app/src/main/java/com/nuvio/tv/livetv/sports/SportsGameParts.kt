@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioTileLook
+import android.content.Context
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -39,6 +42,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +51,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * Pieces of the game page: the row of the day's other games across the top, the tabs, and what
@@ -75,7 +80,7 @@ internal fun guideColor(kind: GuideKind, accent: Color): Color = when (kind) {
  * now, from the guide (null: nothing listed). [m]'s own programme is the listing the game was
  * matched to, when there is one.
  */
-internal fun guideLine(ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now: Long, use24h: Boolean): GuideLine {
+internal fun guideLine(context: Context, ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now: Long, use24h: Boolean): GuideLine {
     val p = m.program
     val nowTitle = onNow?.title?.takeIf { it.isNotBlank() }
     fun differs(a: EpgProgram?, b: EpgProgram?) = a == null || b == null || a.startMs != b.startMs || a.title != b.title
@@ -146,7 +151,7 @@ internal fun GamesStrip(
     val at = games.indexOfFirst { it.id == openId }
     LaunchedEffect(openId, games.size) { if (at > 1) runCatching { state.scrollToItem(at - 1) } }
     LazyRow(
-        modifier.fillMaxWidth().focusRestorer { openReq }.keepFocusWhileHeld(vertical = false),
+        modifier.fillMaxWidth().rowEdgeFade(state).focusRestorer { openReq }.keepFocusWhileHeld(vertical = false),
         state = state,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 3.dp)
@@ -160,6 +165,7 @@ internal fun GamesStrip(
 @Composable
 private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24h: Boolean, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val accent = NuvioTheme.colors.Secondary
     val league = SportsCatalog.league(ev.leagueId)
     val sport = league?.sport ?: Sport.OTHER
@@ -170,25 +176,19 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
         modifier
             .width(164.dp)
             .height(50.dp)
-            .clip(shape)
-            .background(if (open) accent.copy(alpha = 0.16f) else SportsLook.Card)
-            .border(
-                when {
-                    focused -> NuvioTheme.focusRing.border(2.dp)
-                    open -> androidx.compose.foundation.BorderStroke(1.5.dp, accent)
-                    else -> androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border)
-                },
-                shape
+            .nuvioTileLook( // theme-check: ok: a small score button
+                focused, shape, if (open) accent.copy(alpha = 0.16f) else SportsLook.Card,
+                if (open) androidx.compose.foundation.BorderStroke(1.5.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border)
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 5.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             LiveText(league?.name ?: "", color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             val live = ev.state == GameState.LIVE
-            val status = cornerStatus(ev, use24h, hideScores)
+            val status = cornerStatus(context, ev, use24h, hideScores)
             LiveText(
                 if (live) "● $status" else status,
                 color = if (live) SportsLook.Live else SportsLook.Soft, size = SportsType.Tiny, weight = FontWeight.Black
@@ -216,30 +216,15 @@ private fun teamShort(t: TeamInfo): String = t.abbr.takeIf { it.isNotBlank() && 
 
 // ------------------------------------------------------------------ tabs
 
-/** A tab on the game page: Overview, Stats, Line-ups, Table, Head to Head… */
+/** A tab on the game page (Overview, Stats, Line-ups, Table, Head to Head…): Nuvio's tab, ui/components/NuvioTabs.kt. */
 @Composable
 internal fun GameTabButton(text: String, selected: Boolean, modifier: Modifier = Modifier, onSelect: () -> Unit, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        text,
-        modifier = modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-            // Moving onto a tab shows it (no OK needed); OK does the tab's own thing (Table: the whole table).
-            .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect() }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary,
-        size = SportsType.Small, weight = FontWeight.ExtraBold
+    com.nuvio.tv.ui.components.NuvioTab(
+        text = text,
+        selected = selected,
+        onClick = onClick,
+        // Moving onto a tab shows it (no OK needed); OK does the tab's own thing (Table: the whole table).
+        modifier = modifier.onFocusChanged { if (it.isFocused) onSelect() }
     )
 }
 
@@ -260,10 +245,12 @@ internal fun GameChannelsDialog(
     onDismiss: () -> Unit,
     /** Headings and their order (Channel Order); null: one list as before. */
     settings: com.nuvio.tv.livetv.model.LiveTvSettings? = null,
-    playlistNames: Map<String, String> = emptyMap()
+    playlistNames: Map<String, String> = emptyMap(),
+    visibleChannels: @Composable (List<com.nuvio.tv.livetv.model.LiveChannel>, Int) -> Unit = { _, _ -> }
 ) {
     val ev = game.event
     val league = SportsCatalog.league(ev.leagueId)
+    val context = androidx.compose.ui.platform.LocalContext.current
     val sides = ev.ordered(league?.sport ?: Sport.OTHER)
     val first = remember { FocusRequester() }
     // One row per channel: its other copies (HD, SD) folded in, as on the game page.
@@ -291,16 +278,20 @@ internal fun GameChannelsDialog(
             size = SportsType.Large, weight = FontWeight.Bold
         )
         LiveText(
-            listOfNotNull(league?.name, cornerStatus(ev, use24h, hideScores = true), sportsText(R.string.sportsui_choose_channel)).joinToString("  ·  "),
-            color = SportsLook.Dim, size = SportsType.Small
+            listOfNotNull(league?.name, cornerStatus(context, ev, use24h, hideScores = true), androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_sports_choose_channel)).joinToString("  ·  "),
+            color = SportsLook.Dim, size = 12.sp
         )
         Spacer(Modifier.height(10.dp))
         if (rows.isEmpty()) {
             LiveText(sportsText(R.string.sportsui_none_show_game), color = SportsLook.Dim, size = SportsType.Body)
             return@SportsDialog
         }
+        val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
+        val guideBlock = remember(guideList) { androidx.compose.runtime.derivedStateOf { guideList.firstVisibleItemIndex / 8 } }
+        visibleChannels(remember(rows) { rows.map { it.first().channel } }, guideBlock.value * 8)
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.heightIn(max = 360.dp).keepFocusWhileHeld(horizontal = false),
+            state = guideList,
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             itemsIndexed(rows, key = { _, g -> g[0].channel.key }) { i, g ->
@@ -308,7 +299,7 @@ internal fun GameChannelsDialog(
                 androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth()) {
                 if (headed) headingAt[i]?.let { sec ->
                     Row(Modifier.fillMaxWidth().padding(start = 2.dp, top = if (i == 0) 0.dp else 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.spokenHeading().weight(1f, fill = false))
                         if (sec.addon) {
                             Spacer(Modifier.width(6.dp))
                             LiveText(
@@ -320,7 +311,7 @@ internal fun GameChannelsDialog(
                         LiveText("${sec.channels.size}", color = SportsLook.Dim, size = SportsType.Tiny)
                     }
                 }
-                val guide = if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) null else guideLine(ev, m, onNow(m.channel.key), now, use24h)
+                val guide = if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) null else guideLine(context, ev, m, onNow(m.channel.key), now, use24h)
                 Row(
                     Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary, radius = 12.dp)
                         .padding(horizontal = 12.dp, vertical = 8.dp),
@@ -340,8 +331,10 @@ internal fun GameChannelsDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     SportsAction("▶  " + sportsText(R.string.sportsui_watch), modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) { onWatch(m) }
-                    Spacer(Modifier.width(6.dp))
-                    SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
+                    if (com.nuvio.tv.mobile.rememberMultiviewOffered()) {
+                        Spacer(Modifier.width(6.dp))
+                        SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
+                    }
                 }
                 }
             }

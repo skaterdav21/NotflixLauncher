@@ -1,11 +1,14 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.OpenLinkButton
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.NuvioRowButton
+import androidx.compose.foundation.layout.PaddingValues
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -33,15 +36,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
@@ -53,6 +51,7 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -106,12 +105,7 @@ internal fun QrCodeOverlay(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (serverUrl != null) {
-                Text(
-                    text = serverUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary,
-                    textAlign = TextAlign.Center
-                )
+                OpenLinkButton(serverUrl, page = serverUrl)
             }
 
             if (status != null) {
@@ -126,38 +120,27 @@ internal fun QrCodeOverlay(
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-            Surface(
+            NuvioRowButton(
                 onClick = onClose,
                 modifier = Modifier
-                    .focusRequester(focusRequester)
-                    .semantics { role = Role.Button },
-                colors = ClickableSurfaceDefaults.colors(
-                    containerColor = NuvioTheme.colors.Surface,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground
-                ),
-                border = ClickableSurfaceDefaults.border(
-                    focusedBorder = Border(
-                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                        shape = RoundedCornerShape(50)
-                    )
-                ),
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
-                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
+                    .focusRequester(focusRequester),
+                fill = NuvioTheme.colors.Surface,
+                ink = NuvioTheme.colors.TextPrimary,
+                shape = skinControlShape(),
+                contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
+                lift = false
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = NuvioTheme.colors.TextPrimary
+                        modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
                     Text(
                         text = stringResource(R.string.addon_qr_close),
-                        color = NuvioTheme.colors.TextPrimary,
                         style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
                     )
                 }
@@ -208,6 +191,7 @@ internal fun ConfirmAddonChangesDialog(
                     text = stringResource(R.string.addon_confirm_title),
                     style = MaterialTheme.typography.headlineSmall.copy(textDirection = TextDirection.Content),
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -452,61 +436,40 @@ internal fun ConfirmAddonChangesDialog(
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                     ) {
-                        Surface(
+                        NuvioRowButton(
                             onClick = onReject,
-                            modifier = Modifier.semantics { role = Role.Button },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(50)
-                                )
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
+                            fill = NuvioTheme.colors.Surface,
+                            ink = NuvioTheme.colors.TextPrimary,
+                            shape = skinControlShape(),
+                            contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md)
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
                                     contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                    tint = NuvioTheme.colors.TextPrimary
+                                    modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
                                 Text(
                                     text = stringResource(R.string.addon_confirm_reject),
-                                    color = NuvioTheme.colors.TextPrimary,
                                     style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
                                 )
                             }
                         }
 
-                        Surface(
+                        NuvioRowButton(
                             onClick = onConfirm,
                             modifier = Modifier
-                                .focusRequester(focusRequester)
-                                .semantics { role = Role.Button },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Secondary,
-                                focusedContainerColor = NuvioTheme.colors.SecondaryVariant
-                            ),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(50)
-                                )
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
+                                .focusRequester(focusRequester),
+                            strong = true,
+                            shape = skinControlShape(),
+                            contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md)
                         ) {
                             Text(
-                                text = stringResource(R.string.addon_confirm_confirm),
-                                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                                color = NuvioTheme.colors.OnSecondary
+                                text = stringResource(R.string.addon_confirm_confirm)
+
                             )
                         }
                     }

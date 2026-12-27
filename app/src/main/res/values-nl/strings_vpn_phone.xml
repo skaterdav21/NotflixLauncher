@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Toevoegen via je telefoon"</string>
+    <string name="vpn_phone_send">"Naar tv sturen"</string>
+    <string name="vpn_phone_add_detail">"Scan een QR-code en kies op je telefoon het WireGuard-.conf-, OpenVPN-.ovpn- of certificaat-ZIP-bestand"</string>
+    <string name="vpn_phone_dialog_title">"Een VPN-profiel toevoegen vanaf je telefoon"</string>
+    <string name="vpn_phone_steps">"1. Verbind je telefoon met dezelfde wifi als deze tv.\n2. Scan de code met de camera van je telefoon.\n3. Kies het bestand en tik op Naar tv sturen."</string>
+    <string name="vpn_phone_no_network">"Verbind deze tv met je wifi of thuisnetwerk om een VPN-profiel vanaf je telefoon toe te voegen."</string>
+    <string name="vpn_phone_waiting">"Wachten op je telefoon…"</string>
+    <string name="vpn_phone_received_tv">"Profiel ontvangen. Opslaan…"</string>
+    <string name="vpn_phone_title">"Een VPN-profiel toevoegen"</string>
+    <string name="vpn_phone_heading">"Een VPN-profiel naar je tv sturen"</string>
+    <string name="vpn_phone_instructions">"Kies een WireGuard-.conf, een OpenVPN-.ovpn of een certificaat-ZIP van je VPN-provider. De tv controleert het en slaat het versleuteld op."</string>
+    <string name="vpn_phone_choose">"Bestand kiezen"</string>
+    <string name="vpn_phone_received">"Verzonden. Kijk op je tv."</string>
+    <string name="vpn_phone_too_large">"Dat bestand is te groot. VPN-profielen zijn kleiner dan 1 MB."</string>
+    <string name="vpn_phone_nothing">"Kies eerst een bestand."</string>
+    <string name="vpn_phone_private_note">"Het bestand bevat je VPN-sleutels. Het gaat rechtstreeks naar je tv en wordt nergens anders opgeslagen."</string>
+</resources>

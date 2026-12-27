@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Blader door de bestanden in je %1$s-cloud en speel ze af.</string>
+    <string name="cloud_library_sign_in_again">Je aanmelding bij %1$s is verlopen. Verbind het account opnieuw via %2$s.</string>
+</resources>

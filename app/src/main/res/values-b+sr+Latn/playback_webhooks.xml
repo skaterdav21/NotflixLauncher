@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhookovi reprodukcije</string>
+    <string name="webhook_summary">Šalji događaje reprodukcije u Home Assistant ili drugu uslugu automatizacije.</string>
+    <string name="webhook_local">Samo na ovom uređaju. Vredi za sve profile. Koristi pouzdanu adresu.</string>
+    <string name="webhook_enable">Šalji događaje reprodukcije</string>
+    <string name="webhook_privacy">Deli naslove, vremena reprodukcije i pojedinosti odabranih poglavlja. Izbriši URL za odspajanje.</string>
+    <string name="webhook_url">URL webhooka</string>
+    <string name="webhook_prompt">Unesi privatni URL webhooka</string>
+    <string name="webhook_configured">Sačuvano na ovom uređaju. Odaberi za zamenu ili brisanje.</string>
+    <string name="webhook_invalid">Koristi HTTPS ili lokalnu HTTP adresu poput http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Filmovi</string>
+    <string name="webhook_episodes">Epizode serija</string>
+    <string name="webhook_live">TV uživo</string>
+    <string name="webhook_live_detail">Uključuje naziv kanala. Pregledi u vodiču i Multiview su izuzeti.</string>
+    <string name="webhook_chapters">Promene poglavlja</string>
+    <string name="webhook_credits">Početak odjavne špice</string>
+    <string name="webhook_credits_detail">Potrebna je prepoznata oznaka odjavne špice. Samo vreme reprodukcije nikad se ne koristi.</string>
+    <string name="webhook_continuous">Drži epizode zajedno</string>
+    <string name="webhook_continuous_detail">Pri automatskoj reprodukciji pošalji promenu epizode umesto zaustavljanja i pokretanja.</string>
+    <string name="webhook_test">Testiraj webhook</string>
+    <string name="webhook_test_detail">Pošalji testni događaj bez podataka o gledanju, čak i ako su događaji isključeni.</string>
+    <string name="webhook_sending">Slanje testa…</string>
+    <string name="webhook_sent">Test isporučen</string>
+    <string name="webhook_failed">Test nije uspio. Proveri URL, mrežu i VPN pristup lokalnim uređajima.</string>
+</resources>

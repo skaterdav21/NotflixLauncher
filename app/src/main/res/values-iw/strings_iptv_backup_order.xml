@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"סדר רשימות ותוספים"</string>
     <string name="iptv_backup_order_sources_hint">"החצים מזיזים פריט; חדשים נכנסים בסוף"</string>
     <string name="iptv_backup_order_qualities">"סדר איכות"</string>
-    <string name="iptv_backup_order_qualities_hint">"שימו FHD מעל 4K אם 4K נתקע בטלוויזיה הזו"</string>
+    <string name="iptv_backup_order_qualities_hint">"שימו FHD מעל 4K אם 4K נתקע במכשיר הזה"</string>
     <string name="iptv_backup_order_quality_unknown">"האיכות לא מופיעה בשם"</string>
     <string name="iptv_backup_order_reset">"חזרה לסדר ברירת המחדל"</string>
     <string name="iptv_backup_order_no_sources">"אין עדיין רשימות או תוספים"</string>

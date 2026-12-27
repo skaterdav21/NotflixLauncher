@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Скасувати"</string>
+    <string name="iptv_private_playlists_title">"Плейлисти цього профілю"</string>
+    <string name="iptv_private_playlists_shared_sub">"Спільні з іншими профілями. Виберіть «Власні», щоб плейлисти, дані входу й телегіди цього профілю були лише його."</string>
+    <string name="iptv_private_playlists_own_sub">"Лише цей профіль бачить свої плейлисти, дані входу й телегіди та не бачить спільних."</string>
+    <string name="iptv_private_playlists_shared">"Спільні"</string>
+    <string name="iptv_private_playlists_own">"Власні"</string>
+    <string name="iptv_private_playlists_to_own_message">"Цей профіль бачитиме лише плейлисти й телегіди, додані під час його використання, і жоден інший профіль не побачить їх у Live TV чи тут, у Налаштуваннях. Номери, назви каналів і відповідності телегіда лишаються спільними."</string>
+    <string name="iptv_private_playlists_copy">"Власні, почати з копії спільних"</string>
+    <string name="iptv_private_playlists_empty">"Власні, почати з порожніх"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Цей профіль знову бачитиме спільні плейлисти. Плейлисти, які він додав як власні, залишаться, і далі лише для нього."</string>
+    <string name="iptv_private_playlists_share">"Використовувати спільні плейлисти"</string>
+</resources>

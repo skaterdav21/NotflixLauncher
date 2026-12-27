@@ -31,7 +31,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.DateFormat
 import java.util.Date
 
-/** Sections of Settings › Profiles & Sync; the names are also the search catalogue's section keys. */
+/** Sections of Settings › Account & Profiles; the names are also the search catalogue's section keys. */
 internal object SharingSections {
     const val PROFILES = "profiles"
     const val SYNC = "sync"
@@ -45,14 +45,13 @@ private enum class SharingView { MAIN, COPY, REVIEW }
 private sealed interface SyncDialog {
     data class Confirm(val title: String, val message: String, val label: String, val action: () -> Unit) : SyncDialog
     data class LoginPin(val then: () -> Unit) : SyncDialog
-    data object DriveRestore : SyncDialog
     data object BackupPhone : SyncDialog
     data object BackupsOnTv : SyncDialog
     data class RestoreBackup(val backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) : SyncDialog
 }
 
 /**
- * Settings › Profiles & Sync: everything about profiles, sync to other devices and backups in one
+ * Settings › Account & Profiles: everything about profiles, sync to other devices and backups in one
  * place. Sections open in place like Nuvio's other settings pages, and the remote's Back leaves the
  * page (only the copy steps use Back to go back a step). One setting's choices open in a pop-up.
  */
@@ -60,6 +59,8 @@ private sealed interface SyncDialog {
 internal fun SharingSettingsContent(
     onBack: () -> Unit,
     onManageProfiles: () -> Unit = {},
+    /** The Nuvio account's rows under the four folders; null leaves them out. */
+    accountItems: (LazyListScope.() -> Unit)? = null,
     initialFocusRequester: FocusRequester? = null,
     allowDetailAutofocus: Boolean = true,
     vm: SharingViewModel = hiltViewModel(),
@@ -69,7 +70,11 @@ internal fun SharingSettingsContent(
     val rules by vm.rules.collectAsState(); val profiles by vm.profileList.collectAsState()
     val active by vm.profileManager.activeProfileId.collectAsState(); val busy by vm.busy.collectAsState(); val message by vm.message.collectAsState()
     val cloud by live.cloudSync.state.collectAsStateWithLifecycle(); val parts by live.cloudSync.enabledParts.collectAsStateWithLifecycle()
-    val drive by live.driveSync.state.collectAsStateWithLifecycle()
+    val drive by live.cloudSync.connection.collectAsStateWithLifecycle()
+    val vault = live.cloudSync.vault
+    val vaultErasedAt = vault?.erasedAt?.collectAsStateWithLifecycle()?.value
+    val noCode = vault?.hasCode?.collectAsStateWithLifecycle()?.value == false
+    var vaultPage by remember { mutableStateOf<String?>(null) }
     val liveSettings by live.settings.collectAsStateWithLifecycle()
     val primary = active == 1
     val jump = LocalSettingsSearchJump.current
@@ -79,6 +84,7 @@ internal fun SharingSettingsContent(
     var openCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var copyCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var field by remember { mutableStateOf<SharingField?>(null) }
+    var group by remember { mutableStateOf<SharingCategory?>(null) }
     var source by remember { mutableIntStateOf(active) }
     var targets by remember { mutableStateOf(setOf<Int>()) }; var selected by remember { mutableStateOf(setOf<String>()) }
     var preview by remember { mutableStateOf<SharingCopyPreview?>(null) }; var picker by remember { mutableStateOf<String?>(null) }
@@ -89,6 +95,8 @@ internal fun SharingSettingsContent(
     val copyRow = remember { FocusRequester() }
     val viewFirst = remember { FocusRequester() }
     val sectionRows = remember { mutableMapOf<String, FocusRequester>() }
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView()
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     fun sectionRequester(key: String) = sectionRows.getOrPut(key) { FocusRequester() }
 
     fun startCopy(target: Int?) {
@@ -125,7 +133,14 @@ internal fun SharingSettingsContent(
     }
 
     fun label(f: SharingField) = context.getString(SharingStrings.label(f))
-    fun section(f: SharingField) = context.getString(SharingStrings.section(f.section))
+    fun section(f: SharingField) = context.getString(SharingStrings.section(SharingOrder.section(f)))
+    // A–Z by heading, then by name, in the language the app is shown in.
+    fun ordered(fields: List<SharingField>): List<SharingField> {
+        val collator = java.text.Collator.getInstance(context.settingsLocale)
+        return fields.filter(SharingOrder::shown).map { Triple(it, section(it), label(it)) }
+            .sortedWith(compareBy<Triple<SharingField, String, String>, String>(collator) { it.second }.thenBy(collator) { it.third })
+            .map { it.first }
+    }
     fun categoryTitle(c: SharingCategory) = context.getString(SharingStrings.category(c))
     fun partTitle(p: SyncPart) = syncPartLabels(context, p).first
     fun count(n: Int) = context.resources.getQuantityString(R.plurals.sharing_settings_count, n, n)
@@ -137,18 +152,23 @@ internal fun SharingSettingsContent(
     }
     fun toggle(key: String) { open = if (key in open) open - key else open + key }
     fun lastSynced(ms: Long) = context.getString(R.string.iptv_settings_last_synced_at, DateFormat.getTimeInstance(DateFormat.SHORT, context.settingsLocale).format(Date(ms)))
+    fun mixedOr(values: Set<String>, empty: String) = when (values.size) {
+        0 -> empty
+        1 -> values.first()
+        else -> context.getString(R.string.sharing_value_mixed)
+    }
+    fun groupScope(fs: List<SharingField>) = mixedOr(fs.filter { it.canCopy }.map { scopeValue(it) }.toSet(), context.getString(R.string.sharing_all_profiles))
+    fun groupSyncs(fs: List<SharingField>) = fs.filter { !it.ownerManaged && it.deviceOnly == null }.map { rules.canSync(it, active) }.toSet()
+    fun groupValue(fs: List<SharingField>): String {
+        val syncs = groupSyncs(fs)
+        val sync = mixedOr(syncs.map { context.getString(if (it) R.string.sharing_syncs else R.string.sharing_no_sync) }.toSet(), context.getString(R.string.sharing_device_only))
+        return context.getString(R.string.sharing_value_pair, groupScope(fs), sync)
+    }
     val syncStatus = when {
         cloud.available -> when {
-            !cloud.signedIn -> context.getString(R.string.iptv_settings_sign_in_to_nuvio_to_use_it)
             !cloud.enabled -> context.getString(R.string.playback_afr_off)
             cloud.busy -> context.getString(R.string.iptv_settings_syncing)
             cloud.lastSyncMs > 0 -> lastSynced(cloud.lastSyncMs)
-            else -> context.getString(R.string.iptv_settings_on)
-        }
-        drive.available -> when {
-            !drive.connected -> context.getString(R.string.playback_afr_off)
-            drive.busy -> context.getString(R.string.iptv_settings_syncing)
-            drive.lastSyncMs > 0 -> lastSynced(drive.lastSyncMs)
             else -> context.getString(R.string.iptv_settings_on)
         }
         else -> context.getString(R.string.iptv_settings_not_available_in_this_build)
@@ -191,14 +211,14 @@ internal fun SharingSettingsContent(
                             onClick = { picker = "targets" }, enabled = !busy)
                     }
                     item(key = "copy_label") { SettingsSectionLabel(context.getString(R.string.sharing_copy_choose_label)) }
-                    SharingCategory.entries.filter { c -> SharingCatalog.fields.any { it.category == c && it.canCopy } }.forEach { c ->
+                    SharingOrder.categories.filter { c -> SharingCatalog.fields.any { it.category == c && it.canCopy && SharingOrder.shown(it) } }.forEach { c ->
                         val isOpen = c in copyCategories
                         val chosen = SharingCatalog.fields.count { it.category == c && it.id in selected }
                         item(key = "copy_cat_" + c.name) {
                             ExpandRow(categoryTitle(c), context.getString(R.string.sharing_selected_count, chosen), isOpen, null,
                                 onClick = { copyCategories = if (isOpen) copyCategories - c else copyCategories + c })
                         }
-                        if (isOpen) items(SharingCatalog.fields.filter { it.category == c && it.canCopy }, key = { "copy_" + it.id }) { f ->
+                        if (isOpen) items(ordered(SharingOrder.fields(c).filter { it.canCopy }), key = { "copy_" + it.id }) { f ->
                             SettingsToggleRow(label(f), section(f), f.id in selected, { selected = if (f.id in selected) selected - f.id else selected + f.id }, modifier = indent, enabled = !busy)
                         }
                     }
@@ -220,13 +240,24 @@ internal fun SharingSettingsContent(
                             SettingsActionRow(context.getString(R.string.sharing_copy_title), context.getString(if (primary) R.string.sharing_copy_row_summary else R.string.sharing_copy_main_only),
                                 onClick = { startCopy(null) }, enabled = primary && !busy, modifier = indent.focusRequester(copyRow))
                         }
+                        // The phone has no picker to go back to.
+                        if (!phone) {
+                            item(key = "picker_after") { ProfilePickerAfterRow(indent) }
+                            item(key = "picker_standby") { ProfilePickerStandbyRow(indent) }
+                        }
                     }
                     // ------------------------------------------------ Sync to your other devices
                     sectionHeader(SharingSections.SYNC, context.getString(R.string.sharing_group_sync), syncStatus, Icons.Default.Sync, open, sectionRequester(SharingSections.SYNC), ::toggle)
                     if (SharingSections.SYNC in open) {
                         if (cloud.available) {
                             when {
-                                !cloud.signedIn -> item(key = "cloud_sign_in") { SettingsNote(context.getString(R.string.iptv_settings_sign_in_to_your_nuvio_account_settings_account), indent) }
+                                !drive.connected -> {
+                                    item(key = "drive_about") { SettingsNote(context.getString(if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
+                                    item(key = "drive_connect") {
+                                        if (vault != null) SettingsActionRow(context.getString(R.string.iptv_settings_turn_on), context.getString(R.string.iptv_settings_save_this_tv_s_setup_and_keep_every), onClick = { live.cloudSync.connect() }, enabled = !drive.busy, modifier = indent)
+                                        else SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.cloudSync.connect() }, modifier = indent)
+                                    }
+                                }
                                 !cloud.enabled -> {
                                     item(key = "cloud_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_including_their_logins_guides_favorites_sports), indent) }
                                     item(key = "cloud_on") {
@@ -235,8 +266,26 @@ internal fun SharingSettingsContent(
                                 }
                                 else -> {
                                     item(key = "cloud_account") {
-                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_nuvio_sign_in_this_setup_follows),
-                                            cloud.email ?: context.getString(R.string.iptv_settings_signed_in), onClick = {}, modifier = indent)
+                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(if (vault != null) R.string.setup_vault_account else R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
+                                            cloud.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
+                                    }
+                                    if (vaultErasedAt != null) {
+                                        item(key = "vault_replaced") {
+                                            SettingsNote(context.getString(R.string.setup_vault_replaced, DateFormat.getDateInstance(DateFormat.MEDIUM, context.settingsLocale).format(Date(vaultErasedAt))), indent)
+                                        }
+                                        item(key = "vault_keep") { SettingsActionRow(context.getString(R.string.setup_vault_keep), null, onClick = { vault.keep() }, modifier = indent) }
+                                    }
+                                    if (vault != null) {
+                                        item(key = "vault_add") {
+                                            SettingsActionRow(context.getString(R.string.setup_vault_add), context.getString(R.string.setup_vault_add_note), onClick = { vaultPage = "add" }, modifier = indent)
+                                        }
+                                        item(key = "vault_devices") {
+                                            SettingsActionRow(context.getString(R.string.setup_vault_devices), context.getString(R.string.setup_vault_devices_note), onClick = { vaultPage = "devices" }, modifier = indent)
+                                        }
+                                        if (noCode) item(key = "vault_no_code") { SettingsNote(context.getString(R.string.setup_vault_no_code), indent, SettingsNoteTone.Warning) }
+                                        item(key = "vault_code") {
+                                            SettingsActionRow(context.getString(R.string.setup_vault_code), context.getString(R.string.setup_vault_code_note), onClick = { vaultPage = "code" }, modifier = indent)
+                                        }
                                     }
                                     item(key = "parts_label") { SettingsSectionLabel(context.getString(R.string.iptv_settings_what_to_sync), indent) }
                                     items(SyncPart.values().toList(), key = { "part_" + it.name }) { p ->
@@ -254,59 +303,17 @@ internal fun SharingSettingsContent(
                                     }
                                 }
                             }
-                            if (cloud.signedIn && drive.available) item(key = "import_drive") {
-                                SettingsActionRow(context.getString(R.string.iptv_settings_import_from_google_drive_2), context.getString(R.string.iptv_settings_bring_your_google_drive_backup_over_to_this), modifier = indent, onClick = {
-                                    confirm(context.getString(R.string.iptv_settings_import_from_google_drive),
-                                        context.getString(if (drive.connected) R.string.iptv_settings_your_google_drive_backup_is_combined_with_this else R.string.iptv_settings_you_sign_in_to_google_with_a_code),
-                                        context.getString(R.string.iptv_settings_import)) { live.cloudSync.importFromDrive() }
-                                })
-                            }
-                            if (cloud.signedIn && cloud.enabled) {
-                                item(key = "cloud_off") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_turn_off_setup_sync), context.getString(R.string.iptv_settings_stop_syncing_on_this_tv_the_saved_copy), onClick = { live.cloudSync.turnOff() }, modifier = indent)
-                                }
-                                item(key = "cloud_delete") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_delete_saved_setup), context.getString(R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing), modifier = indent, onClick = {
-                                        confirm(context.getString(R.string.iptv_settings_delete_the_saved_setup), context.getString(R.string.iptv_settings_the_saved_copy_is_deleted_and_this_tv), context.getString(R.string.action_delete)) { live.cloudSync.deleteCloudCopy() }
-                                    })
-                                }
-                            }
-                            cloud.message?.let { m -> item(key = "cloud_message") { SettingsNote(m, indent) } }
-                            // Still connected to Google Drive from before Setup Sync: say so, with a way to stop.
                             if (drive.connected) {
-                                item(key = "drive_account") {
-                                    SettingsActionRow(context.getString(R.string.sharing_google_drive), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
-                                        drive.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
-                                }
-                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
-                            }
-                        } else if (drive.available) {
-                            // Builds without Setup Sync keep the Google Drive sync.
-                            if (!drive.connected) {
-                                item(key = "drive_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
-                                item(key = "drive_connect") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.driveSync.beginSignIn() }, modifier = indent)
-                                }
-                            } else {
-                                item(key = "drive_account") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
-                                        drive.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
-                                }
-                                item(key = "drive_auto") {
-                                    SettingsToggleRow(context.getString(R.string.iptv_settings_sync_automatically), context.getString(R.string.iptv_settings_back_up_changes_and_pick_up_changes_made),
-                                        drive.autoSync, { live.driveSync.setAutoSync(!drive.autoSync) }, modifier = indent)
-                                }
-                                item(key = "drive_backup") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_back_up_now_2), context.getString(R.string.iptv_settings_save_this_tv_s_setup_to_google_drive), modifier = indent, onClick = {
-                                        confirm(context.getString(R.string.iptv_settings_back_up_now), context.getString(R.string.iptv_settings_the_copy_in_your_google_drive_is_replaced), context.getString(R.string.iptv_settings_back_up)) { live.driveSync.backUpNow() }
+                                if (vault != null) item(key = "vault_off") {
+                                    SettingsActionRow(context.getString(R.string.setup_vault_turn_off), context.getString(R.string.setup_vault_turn_off_note), onClick = { vault.disconnect() }, modifier = indent)
+                                } else item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
+                                if (cloud.enabled) item(key = "cloud_delete") {
+                                    SettingsActionRow(context.getString(R.string.iptv_settings_delete_saved_setup), context.getString(R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing), modifier = indent, onClick = {
+                                        confirm(context.getString(R.string.iptv_settings_delete_the_saved_setup), context.getString(if (vault != null) R.string.setup_vault_delete_body else R.string.iptv_settings_the_saved_copy_is_deleted_and_this_tv), context.getString(R.string.action_delete)) { live.cloudSync.deleteCloudCopy() }
                                     })
                                 }
-                                item(key = "drive_restore") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_restore_from_google_drive_2), context.getString(R.string.iptv_settings_replace_this_tv_s_setup_with_the_saved), onClick = { dialog = SyncDialog.DriveRestore }, modifier = indent)
-                                }
-                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
                             }
-                            drive.message?.let { m -> item(key = "drive_message") { SettingsNote(m, indent) } }
+                            (cloud.message ?: drive.message)?.let { m -> item(key = "cloud_message") { SettingsNote(m, indent) } }
                         } else {
                             item(key = "sync_unavailable") { SettingsNote(context.getString(R.string.iptv_settings_google_drive_sync_needs_to_be_set_up), indent) }
                         }
@@ -321,7 +328,7 @@ internal fun SharingSettingsContent(
                                 withLogins {
                                     backupMessage = context.getString(R.string.iptv_backup_saving)
                                     live.saveBackupOnTv { where ->
-                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else context.getString(R.string.iptv_backup_save_failed)
+                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_save_failed))
                                     }
                                 }
                             })
@@ -329,7 +336,7 @@ internal fun SharingSettingsContent(
                         item(key = "backup_restore") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_restore_on_tv), context.getString(R.string.iptv_backup_restore_on_tv_description), onClick = { dialog = SyncDialog.BackupsOnTv }, modifier = indent)
                         }
-                        item(key = "backup_phone") {
+                        if (!onPhone) item(key = "backup_phone") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
                         }
                     }
@@ -337,15 +344,21 @@ internal fun SharingSettingsContent(
                     sectionHeader(SharingSections.CHOICES, context.getString(R.string.sharing_section_choices), context.getString(R.string.sharing_section_choices_summary),
                         Icons.Default.Tune, open, sectionRequester(SharingSections.CHOICES), ::toggle)
                     if (SharingSections.CHOICES in open) {
-                        SharingCategory.entries.filter { c -> SharingCatalog.fields.any { it.category == c } }.forEach { c ->
+                        SharingOrder.categories.forEach { c ->
+                            val all = SharingOrder.fields(c)
+                            if (all.isEmpty()) return@forEach
                             val isOpen = c in openCategories
-                            val fields = SharingCatalog.fields.filter { it.category == c }
                             item(key = "cat_" + c.name) {
-                                ExpandRow(categoryTitle(c), count(fields.size), isOpen, indent,
+                                ExpandRow(categoryTitle(c), count(all.count(SharingOrder::shown)), isOpen, indent,
                                     onClick = { openCategories = if (isOpen) openCategories - c else openCategories + c })
                             }
-                            if (isOpen) fields.forEachIndexed { i, f ->
-                                if (i == 0 || fields[i - 1].section != f.section) item(key = "sec_" + c.name + "_" + i) { SettingsSectionLabel(section(f), deeper) }
+                            if (!isOpen) return@forEach
+                            item(key = "all_" + c.name) {
+                                SettingsActionRow(context.getString(R.string.sharing_group_all), null, value = groupValue(all), onClick = { group = c }, modifier = deeper)
+                            }
+                            val fields = ordered(all)
+                            fields.forEachIndexed { i, f ->
+                                if (i == 0 || section(fields[i - 1]) != section(f)) item(key = "sec_" + c.name + "_" + i) { SettingsSectionLabel(section(f), deeper) }
                                 item(key = "f_" + f.id) {
                                     val value = when {
                                         f.ownerManaged -> context.getString(R.string.sharing_managed_separately)
@@ -356,6 +369,11 @@ internal fun SharingSettingsContent(
                                 }
                             }
                         }
+                    }
+                    // ------------------------------------------------ The Nuvio account
+                    if (accountItems != null) {
+                        item(key = "account_label") { SettingsSectionLabel(context.getString(R.string.settings_account)) }
+                        accountItems()
                     }
                 }
             }
@@ -372,7 +390,27 @@ internal fun SharingSettingsContent(
         onDismiss = { field = null }
     ) }
 
+    group?.let { c ->
+        val all = SharingOrder.fields(c)
+        val syncs = groupSyncs(all)
+        GroupChoicesDialog(
+            title = context.getString(R.string.sharing_group_all), where = categoryTitle(c), busy = busy,
+            scopeValue = groupScope(all), canScope = all.any { it.canCopy }, onScope = { picker = "group_scope" },
+            canSync = syncs.isNotEmpty(), syncOn = syncs == setOf(true),
+            onSync = { vm.run { setSyncAll(all, syncs != setOf(true)) } },
+            onDismiss = { group = null }
+        )
+    }
+
     when (picker) {
+        "group_scope" -> group?.let { c ->
+            val all = SharingOrder.fields(c).filter { it.canCopy }
+            val current = all.map { rules.scope(it, active) }.toSet().singleOrNull()
+            SettingsSingleChoiceDialog<SharingScope?>(context.getString(R.string.sharing_use_for),
+                options = SharingScope.entries.filter { it == SharingScope.THIS_PROFILE || primary }
+                    .map { SettingsPickerOption<SharingScope?>(it, context.getString(if (it == SharingScope.THIS_PROFILE) R.string.sharing_this_profile else R.string.sharing_all_profiles)) },
+                selectedValue = current, onOptionSelected = { value -> picker = null; if (value != null) vm.run { setScopeAll(all, value) } }, onDismiss = { picker = null })
+        }
         "scope" -> field?.let { f -> SettingsSingleChoiceDialog(context.getString(R.string.sharing_use_for),
             options = SharingScope.entries.filter { it == SharingScope.THIS_PROFILE || primary || f.id in rules.allProfiles }
                 .map { SettingsPickerOption(it, context.getString(if (it == SharingScope.THIS_PROFILE) R.string.sharing_this_profile else R.string.sharing_all_profiles)) },
@@ -385,6 +423,11 @@ internal fun SharingSettingsContent(
 
     // ---------------------------------------------------------------- sync and backup dialogs
     drive.signIn?.let { prompt -> DriveSignInDialog(prompt = prompt, onCancel = { live.driveSync.cancelSignIn() }) }
+    if (vault != null) when (vaultPage) {
+        "add" -> com.nuvio.tv.livetv.sync.SetupApproveDialog(vault) { vaultPage = null }
+        "devices" -> com.nuvio.tv.livetv.sync.SetupDevicesDialog(vault) { vaultPage = null }
+        "code" -> com.nuvio.tv.livetv.sync.SetupCodeDialog(vault) { vaultPage = null }
+    }
     val close = { dialog = null }
     when (val d = dialog) {
         null -> Unit
@@ -398,13 +441,6 @@ internal fun SharingSettingsContent(
                 else pinWrong = true
             }
         )
-        SyncDialog.DriveRestore -> {
-            var loaded by remember { mutableStateOf(false) }
-            var info by remember { mutableStateOf<com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?>(null) }
-            LaunchedEffect(Unit) { info = runCatching { live.driveSync.backupInfo() }.getOrNull(); loaded = true }
-            ConfirmDeleteDialog(title = context.getString(R.string.iptv_settings_restore_from_google_drive), message = restoreMessage(context, loaded, info, live.driveSync.localChangedAt()),
-                onDismiss = close, onConfirm = { live.driveSync.restoreNow(); close() }, confirmLabel = context.getString(R.string.iptv_settings_restore))
-        }
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         is SyncDialog.RestoreBackup -> {
@@ -451,6 +487,27 @@ private fun ExpandRow(
 private fun DriveDisconnectRow(modifier: Modifier, onClick: () -> Unit) {
     val context = LocalContext.current
     SettingsActionRow(context.getString(R.string.sharing_drive_disconnect), context.getString(R.string.iptv_settings_stop_syncing_on_this_tv_your_backup_stays), onClick = onClick, modifier = modifier)
+}
+
+/** "All settings in this group": the same two choices as one setting, applied to the whole group. */
+@Composable
+private fun GroupChoicesDialog(
+    title: String, where: String, busy: Boolean, scopeValue: String, canScope: Boolean, onScope: () -> Unit,
+    canSync: Boolean, syncOn: Boolean, onSync: () -> Unit, onDismiss: () -> Unit
+) {
+    val context = LocalContext.current
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(80); runCatching { first.requestFocus() } }
+    NuvioDialog(onDismiss = onDismiss, title = title, subtitle = where, width = 600.dp) {
+        SettingsActionRow(context.getString(R.string.sharing_use_for),
+            context.getString(if (canScope) R.string.sharing_use_for_note else R.string.sharing_use_for_device_wide),
+            value = scopeValue, onClick = onScope, enabled = canScope && !busy, modifier = Modifier.focusRequester(first))
+        if (canSync) SettingsToggleRow(context.getString(R.string.sharing_sync_devices), context.getString(R.string.sharing_sync_note), syncOn, onSync, enabled = !busy)
+        SettingsNote(context.getString(R.string.sharing_group_all_note), Modifier)
+        SettingsDialogActionRow {
+            SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss, primary = true)
+        }
+    }
 }
 
 /** One setting's choices: which profiles use it and whether it goes to your other devices. */

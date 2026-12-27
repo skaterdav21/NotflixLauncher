@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Išsaugoti</string>
+    <string name="live_tv_list_channels_title">"Sąrašų kanalai"</string>
+    <string name="live_tv_list_channels_description">"Sąrašo kanalas vieną po kito rodo pažymėtų sąrašų įrašus, kaip tiesioginė televizija. Serialams leidžiama kita serija."</string>
+    <string name="live_tv_list_channel_new">"Naujas sąrašo kanalas"</string>
+    <string name="live_tv_list_channel_edit">"Redaguoti sąrašo kanalą"</string>
+    <string name="live_tv_list_channel_name_hint">"Kanalo pavadinimas (nebūtina)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Šio kanalo sąrašai"</string>
+    <string name="live_tv_list_channel_loading_lists">"Ieškoma jūsų sąrašų…"</string>
+    <string name="live_tv_list_channel_no_lists">"Sąrašų nerasta. Įdiekite priedą su katalogais arba sukurkite kolekciją."</string>
+    <string name="live_tv_list_channel_delete">"Ištrinti kanalą"</string>
+    <string name="live_tv_list_channel_none">"Sąrašų kanalų dar nėra"</string>
+    <string name="live_tv_list_channel_summary">"Sąrašų: %1$d"</string>
+    <string name="live_tv_list_finding">"Ieškoma srauto: %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox atsisiunčia %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Nepavyko paleisti šio kanalo: %1$s"</string>
 </resources>

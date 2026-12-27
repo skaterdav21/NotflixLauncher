@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -57,6 +58,7 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Glow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.apps.InstalledApp
@@ -87,10 +89,8 @@ fun InstalledAppCard(
     quietFocus: Boolean = false,
     /** Applied to the whole tile (e.g. Modifier.animateItem() so a reorder slides it), not just its card. */
     rootModifier: Modifier = Modifier,
-    /** The same corner, focus ring and focus zoom as the poster cards, so an app tile is not bigger than its neighbours. */
+    /** The same corner as the poster cards; the ring, the growth and the glow are the theme's, as theirs. */
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
-    focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
-    focusedScale: Float = PosterCardDefaults.Style.focusedScale,
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
     menu: Boolean = false,
     /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
@@ -136,7 +136,7 @@ fun InstalledAppCard(
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
-            modifier = modifier
+            modifier = modifier.knownToMenu()
                 .onFocusChanged { focused = it.isFocused }
                 .fillMaxSize()
                 .then(if (isPill && pillHeight != null) Modifier.height(pillHeight) else Modifier.aspectRatio(
@@ -162,11 +162,12 @@ fun InstalledAppCard(
                     else -> Border.None
                 },
                 focusedBorder = if (quietFocus) Border.None else Border(
-                    BorderStroke(if (moving) 4.dp else focusedBorderWidth, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
+                    BorderStroke(if (moving) 4.dp else NuvioTheme.skin.parts.tileRing, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
                     shape = cardShape
                 )
             ),
-            scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else focusedScale)
+            scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else nuvioTileLift(width, NuvioTheme.skin.parts.tileLift)),
+            glow = CardDefaults.glow(focusedGlow = if (quietFocus) Glow.None else nuvioCardGlow())
         ) {
             Box(Modifier.fillMaxSize().alpha(if (dimmed) DIMMED_ALPHA else 1f), contentAlignment = Alignment.Center) {
                 if (isPill) {
@@ -180,12 +181,11 @@ fun InstalledAppCard(
                                 Image(bitmap = it.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                             }
                         }
-                        Text(
+                        WholeWordText(
                             text = app.label,
                             style = MaterialTheme.typography.titleSmall,
                             color = NuvioTheme.colors.TextPrimary,
                             maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(end = if (showHiddenBadges) 0.dp else 10.dp)
                         )
                         // Inside the pill, after the name: over its corner they sat on the focus ring.
@@ -221,6 +221,7 @@ fun InstalledAppCard(
             overflow = TextOverflow.Ellipsis,
             textAlign = if (tileShape.usesIcon) TextAlign.Center else TextAlign.Start,
             modifier = Modifier
+                .then(if (image != null) Modifier.clearAndSetSemantics {} else Modifier) // The tile's picture says it; this is still here when it is not shown
                 .then(if (nameOverflows) Modifier.wrapContentWidth(unbounded = true).widthIn(max = 260.dp) else Modifier)
                 .padding(top = 8.dp, start = 2.dp, end = 2.dp)
                 .alpha(if (nameShown) 1f else 0f)

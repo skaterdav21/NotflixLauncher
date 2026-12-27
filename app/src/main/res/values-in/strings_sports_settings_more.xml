@@ -36,15 +36,19 @@
     <string name="sportsui_sx_check_preview_desc">Periksa saat video live diputar jika login IPTV itu punya koneksi cadangan.</string>
     <string name="sportsui_sx_turn_on">"Aktifkan"</string>
     <string name="sportsui_sx_follow_nothing">Belum ada. Ikuti tim dan liga untuk melihatnya di Olahragaku.</string>
-    <string name="sportsui_sx_and_more">\" dan %1$d lagi\"</string>
+    <string name="sportsui_sx_and_more">" dan %1$d lagi"</string>
     <string name="sportsui_sx_region_sub">Tiap pertandingan hanya menampilkan channel wilayah (atau bahasa) ini, yang lainnya sekali klik. Juga di halaman tiap pertandingan</string>
     <string name="sportsui_sx_groups_sub">Channel dalam grup ini naik ke atas daftar tiap pertandingan (misalnya channel olahraga UK-mu). Tanpa grup, channel dari wilayahmu didahulukan</string>
     <string name="sportsui_sx_none">Tidak Ada</string>
     <string name="sportsui_sx_about">Skor, jadwal, logo, dan warna tim berasal dari feed publik gratis ESPN. Beberapa tanggal acara berasal dari sporting-events.org, dan jadwal serta logo gulat dari TheSportsDB. Dart, snooker, rugby, dan olahraga lain yang tidak mereka liput ditemukan di panduan TV-mu sendiri.</string>
-    <string name="sportsui_sx_same_as_tv">Sama seperti TV ini (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Sama seperti perangkat ini (%1$s)</string>
     <string name="sportsui_sx_forget_them">Lupakan</string>
     <string name="sportsui_sx_cancel">Batal</string>
     <string name="sportsui_sx_from_guide">Dari panduanmu</string>
     <string name="sportsui_sx_channel_gone">Channel sudah tidak ada di playlist-mu</string>
     <string name="sportsui_sx_forget_all">Lupakan Semua Perbaikan Channel</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Pop-up Skor Saat Menonton"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="other">"%d menit sebelumnya"</item>
+    </plurals>
 </resources>

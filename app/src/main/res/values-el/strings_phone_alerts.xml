@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Για τι σας ενημερώνει αυτή η συσκευή όσο το Nuvio είναι κλειστό.</string>
+    <string name="alerts_allow">Να επιτρέπονται οι ειδοποιήσεις</string>
+    <string name="alerts_allow_sub">Το Nuvio ψάχνει για νέα κάθε λίγες ώρες. Αυτές οι επιλογές μένουν σε αυτή τη συσκευή.</string>
+    <string name="alerts_blocked">Το Android αποκλείει τις ειδοποιήσεις του Nuvio</string>
+    <string name="alerts_blocked_sub">Ανοίξτε τις ρυθμίσεις του Android και επιτρέψτε τες εκεί.</string>
+    <string name="alerts_about">Για τι να σας ενημερώνει</string>
+    <string name="alerts_episodes_sub">Όταν βγαίνει νέο επεισόδιο μιας σειράς με ενεργό καμπανάκι στο Ημερολόγιο.</string>
+    <string name="alerts_videos">Νέα βίντεο nuTube</string>
+    <string name="alerts_videos_sub">Από τα κανάλια στα οποία έχετε εγγραφεί.</string>
+    <string name="alerts_channels">Κανάλια nuTube</string>
+    <string name="alerts_channels_sub">Επιλέξτε για ποια κανάλια θέλετε ειδοποιήσεις. Χωρίς επιλογή, ισχύουν όλα.</string>
+    <string name="alerts_channels_sign_in">Συνδεθείτε στο nuTube για να επιλέξετε κανάλια.</string>
+    <string name="alerts_reminders_sub">Εκπομπές με υπενθύμιση και αγώνες που αρχίζουν σύντομα.</string>
+    <string name="alerts_scores_sub">Γκολ και τελικά σκορ των ομάδων σας. Μπορεί να αργήσουν λίγα λεπτά όσο το Nuvio είναι κλειστό. Αθλήματα με πολλούς πόντους, όπως το μπάσκετ, στέλνουν μόνο το τελικό σκορ.</string>
+    <string name="alerts_scores_hidden">Ανενεργό όσο η επιλογή «Απόκρυψη σκορ» είναι ενεργή στις ρυθμίσεις αθλητικών.</string>
+    <string name="alerts_recordings">Εγγραφές και λήψεις</string>
+    <string name="alerts_recordings_sub">Όταν κάποια ολοκληρωθεί ή αποτύχει.</string>
+    <string name="alerts_quiet">Ώρες ησυχίας</string>
+    <string name="alerts_quiet_sub">Οι ειδοποιήσεις συνεχίζουν να έρχονται, χωρίς ήχο ή δόνηση.</string>
+    <string name="alerts_quiet_from">Έναρξη</string>
+    <string name="alerts_quiet_to">Λήξη</string>
+    <string name="alerts_starts_at">Αρχίζει στις %1$s</string>
+    <string name="alerts_new_episode">Νέο επεισόδιο: %1$s</string>
+    <string name="alerts_scored">Σκόραρε: %1$s</string>
+    <string name="alerts_final_score">Τελικό σκορ</string>
+    <string name="alerts_recording_done">Η εγγραφή ολοκληρώθηκε</string>
+    <string name="alerts_recording_failed">Η εγγραφή απέτυχε</string>
+    <string name="alerts_download_done">Η λήψη ολοκληρώθηκε</string>
+</resources>

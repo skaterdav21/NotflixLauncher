@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copy Settings switches -->
+    <string name="profile_copy_api_keys_title">Copy API Keys</string>
+    <string name="profile_copy_api_keys_subtitle">Fills in keys this profile is missing. Keys it already has are kept.</string>
+    <string name="profile_copy_live_tv_title">Copy Live TV</string>
+    <string name="profile_keep_matched_title">Keep Matched</string>
+</resources>

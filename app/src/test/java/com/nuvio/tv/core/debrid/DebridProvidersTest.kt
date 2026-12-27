@@ -8,17 +8,28 @@ import org.junit.Test
 
 class DebridProvidersTest {
     @Test
-    fun `configured services only include visible providers`() {
-        val settings = DebridSettings(
-            enabled = true,
-            torboxApiKey = "tb",
-            realDebridApiKey = "rd"
+    fun `Real-Debrid and AllDebrid are for cloud files and never open streams`() {
+        val settings = DebridSettings(enabled = true, torboxApiKey = "tb", realDebridApiKey = "rd", allDebridApiKey = "ad", preferredResolverProviderId = "realdebrid")
+
+        assertEquals(
+            listOf(DebridProviders.Torbox, DebridProviders.RealDebrid, DebridProviders.AllDebrid),
+            DebridProviders.configuredServices(settings).map { it.provider }
         )
+        assertEquals(listOf(DebridProviders.Torbox), DebridProviders.configuredResolverServices(settings).map { it.provider })
+        assertEquals("torbox", settings.activeResolverProviderId)
+    }
 
-        val services = DebridProviders.configuredServices(settings)
+    @Test
+    fun `only Real-Debrid connected leaves stream links off but the cloud library on`() {
+        val settings = DebridSettings(enabled = true, realDebridApiKey = "rd")
+        assertFalse(settings.canResolvePlayableLinks)
+        assertTrue(settings.canUseCloudLibrary)
+    }
 
-        assertEquals(listOf(DebridProviders.Torbox), services.map { it.provider })
-        assertTrue(DebridProviders.isVisible(DebridProviders.TORBOX_ID))
-        assertFalse(DebridProviders.isVisible(DebridProviders.REAL_DEBRID_ID))
+    @Test
+    fun `the Nuvio account is not sent a service it doesn't know`() {
+        assertFalse(DebridProviders.AllDebrid in DebridProviders.accountSynced())
+        assertFalse(DebridProviders.isSupported("alldebrid"))
+        assertTrue(DebridProviders.isSupported("realdebrid"))
     }
 }

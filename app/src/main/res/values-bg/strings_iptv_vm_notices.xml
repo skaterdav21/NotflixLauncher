@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Записва се \"%1$s\" до %2$s</string>
     <string name="iptv_vm_storage_unavailable">паметта не е налична</string>
     <string name="iptv_vm_rec_start_failed">Записът на \"%1$s\" не можа да започне: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"ръчно спиране"</string>
 </resources>

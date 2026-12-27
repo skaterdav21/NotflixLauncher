@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"タップ：試合情報  ·  長押し：視聴"</string>
+    <string name="sportsui_hint_touch_window">"タップ：試合情報  ·  長押し：プレーヤーで視聴"</string>
+    <string name="sportsui_hold_game_touch">"試合を長押しするか、開いてチャンネルを選んでください"</string>
+</resources>

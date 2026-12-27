@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhooks för uppspelning</string>
+    <string name="webhook_summary">Skicka uppspelningshändelser till Home Assistant eller en annan automationstjänst.</string>
+    <string name="webhook_local">Endast på den här enheten. Gäller alla profiler. Använd en betrodd adress.</string>
+    <string name="webhook_enable">Skicka uppspelningshändelser</string>
+    <string name="webhook_privacy">Delar titlar, uppspelningstider och uppgifter om vissa kapitel. Rensa URL:en för att koppla från.</string>
+    <string name="webhook_url">Webhook-URL</string>
+    <string name="webhook_prompt">Ange din privata webhook-URL</string>
+    <string name="webhook_configured">Sparad på den här enheten. Välj för att ersätta eller rensa.</string>
+    <string name="webhook_invalid">Använd HTTPS eller en lokal HTTP-adress som http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Filmer</string>
+    <string name="webhook_episodes">Serieavsnitt</string>
+    <string name="webhook_live">Live-tv</string>
+    <string name="webhook_live_detail">Innehåller kanalnamnet. Förhandsvisningar i guiden och Multiview räknas inte.</string>
+    <string name="webhook_chapters">Kapitelbyten</string>
+    <string name="webhook_credits">Eftertexter börjar</string>
+    <string name="webhook_credits_detail">Kräver en igenkänd markör för eftertexter. Enbart speltiden används aldrig.</string>
+    <string name="webhook_continuous">Håll ihop avsnitt</string>
+    <string name="webhook_continuous_detail">Skicka ett avsnittsbyte i stället för stopp och start vid automatisk uppspelning.</string>
+    <string name="webhook_test">Testa webhook</string>
+    <string name="webhook_test_detail">Skicka en testhändelse utan tittaruppgifter, även när uppspelningshändelser är av.</string>
+    <string name="webhook_sending">Skickar test…</string>
+    <string name="webhook_sent">Test levererat</string>
+    <string name="webhook_failed">Testet misslyckades. Kontrollera URL:en, nätverket och VPN-åtkomsten till lokala enheter.</string>
+</resources>

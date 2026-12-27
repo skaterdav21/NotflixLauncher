@@ -1,11 +1,13 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.graphics.ColorSpace
@@ -73,6 +75,7 @@ import coil3.request.ImageRequest
 import coil3.request.colorSpace
 import coil3.request.crossfade
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
@@ -82,7 +85,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.snapshotFlow
 
-private const val AUTO_ADVANCE_INTERVAL_MS = 10000L
+/** How long a hero stays on one title before the next. */
+internal const val HERO_ADVANCE_MS = 10000L
 private val YEAR_REGEX = Regex("""\b\d{4}\b""")
 
 internal fun resolveHeroActiveIndex(activeIndex: Int, itemCount: Int): Int {
@@ -112,8 +116,6 @@ fun HeroCarousel(
     mdbListShowOnHero: Boolean = false,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     descriptionAutoScrollEnabled: Boolean = false,
-    /** Draws the theme's focus ring while the carousel has focus (Grid Home, where nothing else shows it). */
-    showFocusRing: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     if (items.isEmpty()) return
@@ -147,7 +149,7 @@ fun HeroCarousel(
     // Auto-advance, focused or not; each slide change restarts the interval.
     LaunchedEffect(safeActiveIndex, items.size) {
         if (items.size <= 1) return@LaunchedEffect
-        delay(AUTO_ADVANCE_INTERVAL_MS)
+        delay(HERO_ADVANCE_MS)
         // Let a long description finish scrolling before the slide is replaced.
         snapshotFlow { descriptionScrollHoldIndex == safeActiveIndex }.first { !it }
         activeIndex = (safeActiveIndex + 1) % items.size
@@ -155,6 +157,7 @@ fun HeroCarousel(
 
     Box(
         modifier = modifier
+            .mobileHeroSwipe { forward -> activeIndex = Math.floorMod(safeActiveIndex + if (forward) 1 else -1, items.size) }
             .then(
                 if (fullWidth != Dp.Unspecified)
                     Modifier.requiredWidth(fullWidth)
@@ -167,11 +170,6 @@ fun HeroCarousel(
                 isFocused = it.hasFocus || it.isFocused
             }
             .focusable()
-            .then(
-                if (showFocusRing && isFocused) {
-                    Modifier.border(NuvioTheme.focusRing.border(2.dp), RoundedCornerShape(NuvioTheme.spacing.md))
-                } else Modifier
-            )
             .semantics {
                 role = Role.Button
                 contentDescription = items.getOrNull(safeActiveIndex)?.name.orEmpty()
@@ -232,39 +230,25 @@ fun HeroCarousel(
             )
         }
 
-        // Indicator dots — optimized to minimize recompositions and layout passes
-        val focusRingBrush = NuvioTheme.focusRing.brush()
-        val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
-        val dotShape = remember { RoundedCornerShape(3.dp) }
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = NuvioTheme.spacing.lg),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) {
-            repeat(items.size) { index ->
-                val isActive = index == safeActiveIndex
-                val useGradient = isActive
-                val dotColor = when {
-                    isActive -> null // use gradient brush
-                    else -> dotColorInactive
-                }
-                val dotWidth = when {
-                    isActive -> NuvioTheme.spacing.xxl
-                    else -> NuvioTheme.spacing.md
-                }
-                val dotHeight = if (isActive) 6.dp else NuvioTheme.spacing.xs
-                
-                Box(
-                    modifier = Modifier
-                        .size(width = dotWidth, height = dotHeight)
-                        .clip(dotShape)
-                        .then(
-                            if (useGradient) Modifier.background(focusRingBrush)
-                            else Modifier.background(dotColor!!)
-                        )
-                )
-            }
+        HeroDots(items.size, safeActiveIndex, Modifier.align(Alignment.BottomCenter).padding(bottom = NuvioTheme.spacing.lg))
+    }
+}
+
+/** A hero's row of dots, one a title, the one showing longer and in the theme's colour. */
+@Composable
+internal fun HeroDots(count: Int, active: Int, modifier: Modifier = Modifier) {
+    val focusRingBrush = NuvioTheme.focusRing.brush()
+    val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
+    val dotShape = NuvioTheme.shapes.chip
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        repeat(count) { index ->
+            val isActive = index == active
+            Box(
+                modifier = Modifier
+                    .size(width = if (isActive) NuvioTheme.spacing.xxl else NuvioTheme.spacing.md, height = if (isActive) 6.dp else NuvioTheme.spacing.xs)
+                    .clip(dotShape)
+                    .then(if (isActive) Modifier.background(focusRingBrush) else Modifier.background(dotColorInactive))
+            )
         }
     }
 }
@@ -500,12 +484,12 @@ internal fun HeroCarouselBackdrop(
     val context = LocalContext.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
-    val requestWidthPx = remember(configuration.screenWidthDp, density) {
-        with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
-    }
-    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage) {
+    val lighterArt by PerformanceMode.active.collectAsState()
+    val screenWidthPx = with(density) { configuration.screenWidthDp.dp.roundToPx() }.coerceAtLeast(1)
+    val requestWidthPx = PerformanceMode.backdropPx(screenWidthPx, screenWidthPx, lighterArt)
+    val requestHeightPx = remember(configuration.screenHeightDp, density, fullPage, screenWidthPx, lighterArt) {
         val height = if (fullPage) configuration.screenHeightDp.dp else 400.dp
-        with(density) { height.roundToPx() }.coerceAtLeast(1)
+        PerformanceMode.backdropPx(with(density) { height.roundToPx() }, screenWidthPx, lighterArt).coerceAtLeast(1)
     }
     val backdropUrl = item.backdropUrl
     val backgroundModel = remember(context, backdropUrl, requestWidthPx, requestHeightPx, fullPage) {

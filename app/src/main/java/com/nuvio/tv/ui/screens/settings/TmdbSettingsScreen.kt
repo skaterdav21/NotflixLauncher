@@ -75,7 +75,7 @@ fun TmdbSettingsContent(
             Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = tmdbListState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(tmdbListState),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {

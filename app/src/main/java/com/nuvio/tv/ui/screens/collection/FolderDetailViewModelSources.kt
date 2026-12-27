@@ -37,7 +37,7 @@ internal fun FolderDetailViewModel.loadTmdbSourceForTab(tabIndex: Int, source: T
                     val released = result.data.filteredForRelease(
                             hideUnreleased = _uiState.value.hideUnreleasedContent,
                             treatMissingDateAsUnreleased = true
-                        )
+                        ).let { it.copy(items = discoverVisible(it.items)) }
                     var skipEmpty = false
                     publishAgeFilteredPage(released) { filteredData, complete ->
                         val current = _uiState.value.tabs.getOrNull(tabIndex)
@@ -85,8 +85,9 @@ internal fun FolderDetailViewModel.loadTmdbSourceForTab(tabIndex: Int, source: T
                         if (current != null) {
                             tabs[tabIndex] = current.copy(
                                 isLoading = false,
-                                error = result.message,
-                                catalogRow = current.catalogRow?.copy(isLoading = false)
+                                // Titles already there stay: only a source with nothing says what went wrong.
+                                error = result.message.takeIf { current.catalogRow?.afterFailure() == null },
+                                catalogRow = current.catalogRow?.afterFailure()
                             )
                         }
                         s.copy(tabs = tabs)
@@ -155,8 +156,9 @@ internal fun FolderDetailViewModel.loadTraktSourceForTab(tabIndex: Int, source: 
                         if (current != null) {
                             tabs[tabIndex] = current.copy(
                                 isLoading = false,
-                                error = result.message,
-                                catalogRow = current.catalogRow?.copy(isLoading = false)
+                                // Titles already there stay: only a source with nothing says what went wrong.
+                                error = result.message.takeIf { current.catalogRow?.afterFailure() == null },
+                                catalogRow = current.catalogRow?.afterFailure()
                             )
                         }
                         s.copy(tabs = tabs)

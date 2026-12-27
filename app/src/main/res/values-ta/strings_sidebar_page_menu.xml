@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"மேல், கீழ் மூலம் நகர்த்தி, வைக்க OK அழுத்தவும்"</string>
+    <string name="sidebar_page_hide">"மெனுவிலிருந்து மறை"</string>
+    <string name="sidebar_page_hide_default">"அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_discover">"\"கண்டறிதல்\" தேடலுக்குள் நகரும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_calendar">"உங்கள் தொடர்களில் வரவிருக்கும் எபிசோடுகள் இருந்தால் தானாகத் திரும்பும். முழுவதும் முடக்க: அமைப்புகள் › பக்கப்பட்டி"</string>
+    <string name="sidebar_page_hide_live_tv">"முகப்பின் Live TV வரிசையையும் தேடலில் சேனல்களையும் முடக்கும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_sports">"போட்டி நினைவூட்டல்களையும் ஸ்கோர்களையும் முடக்கும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_on_demand">"திரைப்படங்களும் தொடர்களும் தேடலில் தெரியும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_recordings">"பதிவுகள் Live TV-இல் இருக்கும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hide_downloads">"பதிவிறக்கங்கள் On Demand மற்றும் நூலகத்தில் இருக்கும். அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s மெனுவில் இல்லை. அமைப்புகள் › பக்கப்பட்டி பகுதியில் மீட்கலாம்."</string>
+</resources>

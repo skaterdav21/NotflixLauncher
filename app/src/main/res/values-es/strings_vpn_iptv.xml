@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"TV en directo fuera de la VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Los canales, la guía, el catch-up y el contenido a la carta de tu proveedor de IPTV se conectan directamente, para proveedores que bloquean direcciones de VPN. Todo lo demás sigue pasando por la VPN."</string>
+    <string name="vpn_iptv_outside_failed">"No se pudo guardar el ajuste de TV en directo. Inténtalo de nuevo."</string>
+</resources>

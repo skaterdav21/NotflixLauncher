@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Ακύρωση"</string>
+    <string name="iptv_private_playlists_title">"Λίστες αναπαραγωγής σε αυτό το προφίλ"</string>
+    <string name="iptv_private_playlists_shared_sub">"Κοινόχρηστες με τα άλλα προφίλ. Επιλέξτε Δικές του για να μένουν οι λίστες, οι συνδέσεις και οι οδηγοί μόνο σε αυτό το προφίλ."</string>
+    <string name="iptv_private_playlists_own_sub">"Μόνο αυτό το προφίλ βλέπει τις λίστες, τις συνδέσεις και τους οδηγούς του, και δεν βλέπει τα κοινόχρηστα."</string>
+    <string name="iptv_private_playlists_shared">"Κοινόχρηστες"</string>
+    <string name="iptv_private_playlists_own">"Δικές του"</string>
+    <string name="iptv_private_playlists_to_own_message">"Αυτό το προφίλ θα βλέπει μόνο τις λίστες και τους οδηγούς που προστίθενται όσο χρησιμοποιείται και κανένα άλλο προφίλ δεν θα τα βλέπει, στο Live TV ή εδώ στις Ρυθμίσεις. Αριθμοί, ονόματα και αντιστοιχίσεις οδηγού μένουν κοινά."</string>
+    <string name="iptv_private_playlists_copy">"Δικές του, ξεκινώντας με αντίγραφο των κοινόχρηστων"</string>
+    <string name="iptv_private_playlists_empty">"Δικές του, ξεκινώντας από το μηδέν"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Αυτό το προφίλ θα βλέπει ξανά τις κοινόχρηστες λίστες. Όσες πρόσθεσε ως δικές του παραμένουν, πάντα μόνο για αυτό."</string>
+    <string name="iptv_private_playlists_share">"Χρήση των κοινόχρηστων λιστών"</string>
+</resources>

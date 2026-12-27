@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Przeglądaj i odtwarzaj pliki w swojej chmurze %1$s.</string>
+    <string name="cloud_library_sign_in_again">Twoje logowanie do %1$s wygasło. Połącz konto ponownie w sekcji %2$s.</string>
+</resources>

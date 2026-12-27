@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Nessuno"</string>
+    <string name="hidden_apps_title">"App nascoste"</string>
+    <string name="hidden_apps_desc">"App che hai nascosto dalla riga della Home, dalla pagina App o dalle impostazioni rapide. Selezionane una per mostrarla di nuovo."</string>
+    <string name="hidden_apps_dialog_sub">"Dove è nascosta ogni app"</string>
+    <string name="hidden_apps_place_home">"Riga della Home"</string>
+    <string name="hidden_apps_place_page">"Pagina App"</string>
+    <string name="hidden_apps_place_gear">"Impostazioni rapide"</string>
+    <string name="hidden_apps_show_everywhere">"Mostra ovunque"</string>
+    <string name="hidden_apps_show_home">"Mostra nella riga della Home"</string>
+    <string name="hidden_apps_show_page">"Mostra nella pagina App"</string>
+    <string name="hidden_apps_show_gear">"Mostra nelle impostazioni rapide"</string>
+    <string name="app_action_hide_from_gear">"Nascondi dalle impostazioni rapide"</string>
+</resources>

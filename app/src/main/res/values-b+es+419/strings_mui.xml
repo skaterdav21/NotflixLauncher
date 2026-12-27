@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_ok_plays_it_here_ok_again_opens_it_ful">OK lo reproduce aquí. OK de nuevo lo abre a pantalla completa.</string>
+    <string name="mui_add_to_multiview">Agregar a Multiview</string>
+    <string name="mui_looking_for_videos">Buscando videos…</string>
+    <string name="mui_add_playlist_hint">Agrega una lista en los ajustes de TV en vivo</string>
+    <string name="mui_live_matches">Partidos en vivo</string>
+</resources>

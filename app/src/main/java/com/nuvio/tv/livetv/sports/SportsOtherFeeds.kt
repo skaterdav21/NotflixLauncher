@@ -511,11 +511,13 @@ internal object OtherFeeds {
             )
             val text = scorer + (if (assists.isNotEmpty()) " (" + assists.joinToString(", ") + ")" else " (unassisted)") +
                 (if (tags.isNotEmpty()) " · " + tags.joinToString(" ") else "")
-            plays.put(JSONObject()
+            val play = JSONObject()
                 .put("period", JSONObject().put("number", g.optString("period_id").toIntOrNull() ?: 0))
                 .put("clock", JSONObject().put("displayValue", g.optString("time")))
                 .put("team", JSONObject().put("abbreviation", g.optJSONObject("goal_scorer")?.optString("team_code")?.takeIf { it.isNotBlank() && it != "null" } ?: if (isHome) homeCode else visCode))
-                .put("text", text).put("awayScore", vs).put("homeScore", hs))
+                .put("text", text).put("awayScore", vs).put("homeScore", hs)
+            if (assists.isEmpty()) play.put("unassisted", true)
+            plays.put(play)
         }
         out.put("scoringPlays", plays)
 

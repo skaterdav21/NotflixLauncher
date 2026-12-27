@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.animation.core.animateFloatAsState
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.focusGroup
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.Icons
@@ -42,6 +42,7 @@ import androidx.tv.material3.IconButtonDefaults as TvIconButtonDefaults
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -94,7 +95,8 @@ internal fun RecentSearchesSection(
             Text(
                 text = stringResource(R.string.search_recent_title),
                 style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Button(
                 onClick = onClearHistory,
@@ -107,9 +109,9 @@ internal fun RecentSearchesSection(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                shape = ButtonDefaults.shape(skinShape(NuvioTheme.skin.parts.rowCorner))
             ) {
                 Text(text = stringResource(R.string.search_recent_clear))
             }
@@ -167,10 +169,10 @@ internal fun RecentSearchesSection(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextPrimary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         scale = ButtonDefaults.scale(focusedScale = 1f),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        shape = ButtonDefaults.shape(skinShape(NuvioTheme.skin.parts.rowCorner))
                     ) {
                         Text(
                             text = recentQuery,
@@ -217,7 +219,7 @@ internal fun RecentSearchesSection(
                                     Modifier.border(
                                         width = NuvioTheme.spacing.xxs,
                                         color = NuvioTheme.colors.FocusRing,
-                                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                                        shape = skinShape(NuvioTheme.skin.parts.rowCorner)
                                     )
                                 } else {
                                     Modifier
@@ -231,7 +233,7 @@ internal fun RecentSearchesSection(
                         ),
                         scale = TvIconButtonDefaults.scale(focusedScale = 1f),
                         shape = TvIconButtonDefaults.shape(
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
+                            shape = skinShape(NuvioTheme.skin.parts.rowCorner)
                         )
                     ) {
                         Icon(

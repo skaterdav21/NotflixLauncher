@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_some">"%1$d de %2$d"</string>
+    <string name="nutube_still_watching_never">"Desactivado"</string>
+    <string name="nutube_channel_pinned">"Fijado"</string>
+    <string name="nutube_hidden_rows_none">"Ninguno"</string>
+    <string name="nutube_channel_pin">"Fijar"</string>
+    <string name="nutube_sb_sponsor">"Patrocinador"</string>
+    <string name="nutube_sb_selfpromo">"Autopromoción"</string>
+    <string name="nutube_sb_interaction">"Recordatorios de me gusta y suscripción"</string>
+    <string name="nutube_sb_intro">"Introducciones"</string>
+    <string name="nutube_sb_outro">"Cierres y pantallas finales"</string>
+    <string name="nutube_sb_preview">"Avances y resúmenes"</string>
+    <string name="nutube_sb_music_offtopic">"Partes sin música"</string>
+    <string name="nutube_sb_filler">"Relleno"</string>
+    <string name="nutube_sb_highlight">"Momento destacado"</string>
+    <string name="nutube_sb_segment">"Segmento"</string>
+    <string name="nutube_sb_skipped">"Omitido: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"¿Ir al momento destacado?"</string>
+    <string name="nutube_sb_ask_title">"Preguntar antes de omitir"</string>
+    <string name="nutube_sb_ask_sub">"Estos tipos muestran una tarjeta que los omite al presionar OK. El resto se omite solo."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Elige los tipos que preguntan primero"</string>
+    <string name="nutube_sb_highlight_title">"Ofrecer ir al momento destacado"</string>
+    <string name="nutube_sb_highlight_sub">"Cuando los espectadores han marcado la mejor parte de un video, los primeros segundos muestran una tarjeta que lleva a ella"</string>
+    <string name="nutube_still_watching_setting">"Preguntar si sigues viendo"</string>
+    <string name="nutube_still_watching_setting_sub">"Antes de que la reproducción automática inicie otro video, si no se ha presionado ningún botón durante este tiempo"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s suscriptores"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s suscriptores"</string>
+    <string name="nutube_channel_play_newest">"Ver lo último"</string>
+    <string name="nutube_channel_subscribed">"Suscrito"</string>
+    <string name="nutube_channel_newest">"Más nuevo: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fijado. Está en la línea Fijados, bajo las pestañas."</string>
+    <string name="nutube_channel_unpinned_toast">"Quitado de la línea Fijados"</string>
+    <string name="nutube_pinned_unpin">"Dejar de fijar"</string>
+    <string name="nutube_hide_row">"Ocultar esta fila"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” dejará de aparecer en Inicio"</string>
+    <string name="nutube_hide_row_toast">"Fila oculta. Recupérala en Configuración › nuTube › Filas de Inicio ocultas."</string>
+    <string name="nutube_hidden_rows_title">"Filas de Inicio ocultas"</string>
+    <string name="nutube_hidden_rows_sub">"Filas que ocultaste desde el menú de una tarjeta. Elige una para volver a mostrarla."</string>
+    <string name="nutube_hidden_rows_show">"Volver a mostrar en Inicio"</string>
+    <string name="nutube_sb_ask_none">"Nunca"</string>
+    <string name="nutube_sb_ask_all">"Siempre"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Tras %1$d hora"</item>
+        <item quantity="many">"Tras %1$d horas"</item>
+        <item quantity="other">"Tras %1$d horas"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Suscribirse"</string>
+    <string name="nutube_upright_title">"Reproducir videos en vertical"</string>
+    <string name="nutube_full_screen">"Pantalla completa"</string>
+    <string name="nutube_full_screen_exit">"Salir de pantalla completa"</string>
+    <string name="nutube_upright_sub">"En un teléfono, el video se reproduce arriba con sus detalles y videos relacionados debajo, como en la app de YouTube. Gira el teléfono o toca el botón de pantalla completa para verlo completo."</string>
+</resources>

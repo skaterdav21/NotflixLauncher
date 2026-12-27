@@ -3,7 +3,7 @@
     <string name="watch_stats_title">பார்வைப் புள்ளிவிவரம்</string>
     <string name="watch_stats_entry_detail">சுயவிவரம் வாரியாகப் பார்த்த மொத்தங்களும் பார்வைச் செயல்பாடும்</string>
     <string name="watch_stats_track">பார்ப்பதைப் பதிவுசெய்</string>
-    <string name="watch_stats_track_detail">எல்லாச் சுயவிவரங்களுக்கும் இந்த TV இல் இயக்க எண்ணிக்கைகளையும் பார்வை நேரத்தையும் சேமிக்கவும். இயல்புநிலையில் அணைக்கப்பட்டுள்ளது.</string>
+    <string name="watch_stats_track_detail">எல்லாச் சுயவிவரங்களுக்கும் இந்த சாதனத்தில் இயக்க எண்ணிக்கைகளையும் பார்வை நேரத்தையும் சேமிக்கவும். இயல்புநிலையில் அணைக்கப்பட்டுள்ளது.</string>
     <string name="watch_stats_profile">சுயவிவரம்</string>
     <string name="watch_stats_check_access">சுயவிவர அணுகலைச் சரிபார்க்கிறது…</string>
     <string name="watch_stats_pin_required">PIN தேவை</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">புள்ளிவிவரங்களை ஏற்றுகிறது…</string>
     <string name="watch_stats_read_failed">புள்ளிவிவரங்களை ஏற்ற முடியவில்லை.</string>
     <string name="watch_stats_watched_totals">வாழ்நாள் பார்த்த மொத்தங்கள்</string>
-    <string name="watch_stats_watched_detail">இந்த TV இல் உள்ள இந்தச் சுயவிவரத்தின் பார்த்த வரலாற்றில் இருந்து. Trakt அல்லது Simkl வரலாறு இங்கே முழுமையற்றதாக இருக்கலாம்.</string>
+    <string name="watch_stats_watched_detail">இந்த சாதனத்தில் உள்ள இந்தச் சுயவிவரத்தின் பார்த்த வரலாற்றில் இருந்து. Trakt அல்லது Simkl வரலாறு இங்கே முழுமையற்றதாக இருக்கலாம்.</string>
     <string name="watch_stats_movies">பார்த்த திரைப்படங்கள்</string>
     <string name="watch_stats_episodes">பார்த்த எபிசோடுகள்</string>
     <string name="watch_stats_shows">பார்த்த நிகழ்ச்சிகள்</string>
-    <string name="watch_stats_activity">இந்த TV இல் பார்வைச் செயல்பாடு</string>
+    <string name="watch_stats_activity">இந்த சாதனத்தில் பார்வைச் செயல்பாடு</string>
     <string name="watch_stats_paused">கண்காணிப்பு அணைக்கப்பட்டுள்ளது. முன்பு கண்காணிக்கப்பட்ட செயல்பாடு இன்னும் கிடைக்கிறது.</string>
     <string name="watch_stats_no_activity">இந்தக் காலத்திற்குப் பார்வைச் செயல்பாடு எதுவும் பதிவு செய்யப்படவில்லை.</string>
     <string name="watch_stats_live_time">நேரலை டிவி நேரம்</string>

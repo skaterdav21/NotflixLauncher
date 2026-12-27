@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Tocca: informazioni sulla partita  ·  Tieni premuto: guardala"</string>
+    <string name="sportsui_hint_touch_window">"Tocca: informazioni sulla partita  ·  Tieni premuto: guardala nel lettore"</string>
+    <string name="sportsui_hold_game_touch">"Tieni premuta una partita, oppure aprila e scegli un canale"</string>
+</resources>

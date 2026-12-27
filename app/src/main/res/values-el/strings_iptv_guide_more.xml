@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Back: επιλογή ομάδας</string>
     <string name="iptv_gx_reading_epg_lists">Ανάγνωση των λιστών καναλιών των οδηγών…</string>
     <string name="iptv_gx_save">Αποθήκευση</string>
-    <string name="iptv_gx_pin_wrong">\"Λάθος PIN, δοκιμάστε ξανά\"</string>
+    <string name="iptv_gx_pin_wrong">"Λάθος PIN, δοκιμάστε ξανά"</string>
     <string name="iptv_gx_pin_remove">Εισαγάγετε το PIN σας για να αφαιρέσετε το κλείδωμα</string>
     <string name="iptv_gx_pin_locked">Το \"%1$s\" είναι κλειδωμένο. Εισαγάγετε το PIN σας</string>
     <string name="iptv_gx_remove_lock">Αφαίρεση κλειδώματος</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Εμφάνιση όλων των καναλιών;</string>
     <string name="iptv_gx_cancel">Ακύρωση</string>
     <string name="iptv_gx_hide_all">Απόκρυψη όλων</string>
-    <string name="iptv_gx_show_all">\"Εμφάνιση όλων\"</string>
+    <string name="iptv_gx_show_all">"Εμφάνιση όλων"</string>
     <string name="iptv_gx_clear_recent">Εκκαθάριση πρόσφατων προβολών</string>
     <string name="iptv_gx_rename_group">Μετονομασία ομάδας…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Αφήστε κενό για να χρησιμοποιηθεί το όνομα της λίστας αναπαραγωγής</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Δεν υπάρχουν πληροφορίες προγράμματος</string>
     <string name="iptv_gx_tag_live">ΖΩΝΤΑΝΑ</string>
     <string name="iptv_gx_tag_new">ΝΕΟ</string>
-    <string name="iptv_gx_a11y_moving">\"Μετακίνηση\"</string>
+    <string name="iptv_gx_a11y_moving">"Μετακίνηση"</string>
     <string name="iptv_gx_a11y_can_move">Μπορεί να μετακινηθεί</string>
     <string name="iptv_gx_a11y_picked">Επιλέχθηκε</string>
     <string name="iptv_gx_a11y_shown">Εμφανίζονται</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="iptv_gx_h_edit_channel">Επεξεργασία καναλιού</string>
     <string name="iptv_gx_h_hide_arrange">Απόκρυψη &amp; τακτοποίηση</string>
-    <string name="iptv_gx_h_guide">\"Οδηγός\"</string>
+    <string name="iptv_gx_h_guide">"Οδηγός"</string>
     <string name="iptv_gx_assigned">Ανατέθηκε: %1$s</string>
     <string name="iptv_gx_automatic_is">Αυτόματα: %1$s</string>
     <string name="iptv_gx_automatic_none">Αυτόματα: δεν βρέθηκε οδηγός</string>
@@ -126,4 +126,17 @@
     <string name="iptv_gx_logo_phone_title">Λογότυπο για %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Επικολλήστε τη διεύθυνση ιστού του λογοτύπου (σύνδεσμος εικόνας που τελειώνει σε .png, .jpg, .svg…), και μετά πατήστε Αποστολή στην τηλεόραση.</string>
     <string name="iptv_gx_logo_not_address">Αυτό δεν είναι διεύθυνση ιστού (θα έπρεπε να ξεκινά με http:// ή https://). Δοκιμάστε ξανά από το τηλέφωνό σας.</string>
+    <string name="iptv_gx_logo_src_library">"Βιβλιοθήκη %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d αγαπημένο σε αυτή την ομάδα"</item>
+        <item quantity="other">"%d αγαπημένα σε αυτή την ομάδα"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Αντιγραφή %d καναλιού σε…"</item>
+        <item quantity="other">"Αντιγραφή %d καναλιών σε…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Αντιγράφηκε %1$d κανάλι σε %2$s"</item>
+        <item quantity="other">"Αντιγράφηκαν %1$d κανάλια σε %2$s"</item>
+    </plurals>
 </resources>

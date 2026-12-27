@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Estatísticas de visualização</string>
+    <string name="watch_stats_title">Estatísticas</string>
     <string name="watch_stats_entry_detail">Totais vistos e atividade de visualização por perfil</string>
     <string name="watch_stats_track">Registar atividade de visualização</string>
-    <string name="watch_stats_track_detail">Guarde as contagens de reproduções e o tempo de visualização nesta TV para todos os perfis. Desligado por predefinição.</string>
+    <string name="watch_stats_track_detail">Guarde as contagens de reproduções e o tempo de visualização neste dispositivo para todos os perfis. Desligado por predefinição.</string>
     <string name="watch_stats_profile">Perfil</string>
     <string name="watch_stats_check_access">A verificar o acesso ao perfil…</string>
     <string name="watch_stats_pin_required">PIN necessário</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">A carregar estatísticas…</string>
     <string name="watch_stats_read_failed">Não foi possível carregar as estatísticas.</string>
     <string name="watch_stats_watched_totals">Totais de visualização de sempre</string>
-    <string name="watch_stats_watched_detail">A partir do histórico de visualização deste perfil nesta TV. O histórico do Trakt ou do Simkl pode estar incompleto aqui.</string>
+    <string name="watch_stats_watched_detail">A partir do histórico de visualização deste perfil neste dispositivo. O histórico do Trakt ou do Simkl pode estar incompleto aqui.</string>
     <string name="watch_stats_movies">Filmes vistos</string>
     <string name="watch_stats_episodes">Episódios vistos</string>
     <string name="watch_stats_shows">Séries vistas</string>
-    <string name="watch_stats_activity">Atividade de visualização nesta TV</string>
+    <string name="watch_stats_activity">Atividade de visualização neste dispositivo</string>
     <string name="watch_stats_paused">O registo está desligado. A atividade registada anteriormente continua disponível.</string>
     <string name="watch_stats_no_activity">Não foi registada atividade de visualização neste período.</string>
     <string name="watch_stats_live_time">Tempo de Live TV</string>

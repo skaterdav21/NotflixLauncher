@@ -338,7 +338,7 @@ private fun NotflixAmbientCopy(slide: NotflixAmbientLoaded, alpha: Float) {
         movieLabel = stringResource(R.string.notflix_ambient_type_movie),
         seriesLabel = stringResource(R.string.notflix_ambient_type_series),
         kind = slide.slide.kind,
-        year = slide.slide.year,
+        year = slide.slide.year?.toIntOrNull(),
         genres = slide.slide.genres
     )
     Column(

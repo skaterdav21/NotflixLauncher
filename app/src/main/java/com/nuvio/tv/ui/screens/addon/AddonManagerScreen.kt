@@ -1,12 +1,17 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +68,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -73,6 +77,7 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -84,10 +89,12 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
+import com.nuvio.tv.ui.util.textBoxKeys
 
 private sealed interface AddonExperienceModeState {
     data object Loading : AddonExperienceModeState
@@ -187,7 +194,7 @@ fun AddonManagerScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(NuvioTheme.colors.Background),
+                .pageBackground(),
             contentAlignment = Alignment.Center
         ) {
             LoadingIndicator()
@@ -422,7 +429,7 @@ fun AddonManagerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(NuvioTheme.colors.Background)
+            .pageBackground()
     ) {
         TvReorderList(
             items = addonRows,
@@ -435,21 +442,22 @@ fun AddonManagerScreen(
             onCancelMove = viewModel::cancelAddonMove,
             modifier = Modifier
                 .fillMaxSize()
-                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester),
+                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester).settingsArrowRoom(addonOrderScrollState),
             scrollState = addonOrderScrollState,
-            contentPadding = PaddingValues(horizontal = 36.dp, vertical = 28.dp),
+            contentPadding = PaddingValues(horizontal = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.lg else 36.dp, vertical = 28.dp),
             header = {
                 Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Text(
                 text = stringResource(R.string.addon_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
+                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
+                modifier = Modifier.spokenHeading()
             )
 
             if (viewModel.isReadOnly) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A3A5C)),
+                        colors = CardDefaults.cardColors(containerColor = skinRestFill(Color(0xFF1A3A5C))),
                         shape = RoundedCornerShape(NuvioTheme.radii.md)
                     ) {
                         Text(
@@ -489,7 +497,7 @@ fun AddonManagerScreen(
                                         .focusRequester(surfaceFocusRequester),
                                     colors = ClickableSurfaceDefaults.colors(
                                         containerColor = NuvioTheme.colors.BackgroundElevated,
-                                        focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+                                        focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
                                     ),
                                     border = ClickableSurfaceDefaults.border(
                                         border = Border(
@@ -497,7 +505,7 @@ fun AddonManagerScreen(
                                             shape = RoundedCornerShape(NuvioTheme.radii.md)
                                         ),
                                         focusedBorder = Border(
-                                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                            border = skinControlRing(NuvioTheme.spacing.xxs),
                                             shape = RoundedCornerShape(NuvioTheme.radii.md)
                                         )
                                     ),
@@ -517,7 +525,8 @@ fun AddonManagerScreen(
                                                             isEditing = false
                                                             keyboardController?.hide()
                                                         }
-                                                    },
+                                                    }
+                                                    .textBoxKeys(),
                                                 singleLine = true,
                                                 keyboardOptions = KeyboardOptions(
                                                     keyboardType = KeyboardType.Uri,
@@ -551,7 +560,7 @@ fun AddonManagerScreen(
                                     }
                                 }
 
-                                Button(
+                                NuvioRowButton(
                                     onClick = {
                                         viewModel.installAddon()
                                         isEditing = false
@@ -562,13 +571,8 @@ fun AddonManagerScreen(
                                     modifier = Modifier
                                         .focusRequester(installButtonFocusRequester)
                                         .semantics { role = Role.Button },
-                                    colors = ButtonDefaults.colors(
-                                        containerColor = NuvioTheme.colors.BackgroundCard,
-                                        contentColor = NuvioTheme.colors.TextPrimary,
-                                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        focusedContentColor = NuvioTheme.colors.Primary
-                                    ),
-                                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                                    ink = NuvioTheme.colors.TextPrimary,
+                                    classicRing = false
                                 ) {
                                     Text(text = if (uiState.isInstalling) stringResource(R.string.addon_installing) else stringResource(R.string.addon_install_btn))
                                 }
@@ -634,6 +638,7 @@ fun AddonManagerScreen(
                             text = stringResource(R.string.addon_installed_section),
                             style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Content),
                             color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
                         if (uiState.isLoading && uiState.installedAddons.isEmpty()) {
@@ -753,15 +758,14 @@ fun AddonManagerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
                 ) {
-                    Button(
+                    NuvioActionButton(
+                        text = stringResource(R.string.addon_delete_no),
                         onClick = dismissDeleteDialog,
                         modifier = Modifier
                             .focusRequester(deleteDialogFocusRequester)
-                            .semantics { role = Role.Button }
-                    ) {
-                        Text(stringResource(R.string.addon_delete_no))
-                    }
-                    Button(
+                    )
+                    NuvioActionButton(
+                        text = stringResource(R.string.addon_delete_yes),
                         onClick = {
                             val currentAddons = uiState.installedAddons
                             val deletedIndex = currentAddons.indexOfFirst { it.baseUrl == addonUrl }
@@ -773,11 +777,8 @@ fun AddonManagerScreen(
                             )
                             viewModel.removeAddon(addonUrl)
                             addonUrlPendingDeletion = null
-                        },
-                        modifier = Modifier.semantics { role = Role.Button }
-                    ) {
-                        Text(stringResource(R.string.addon_delete_yes))
-                    }
+                        }
+                    )
                 }
             }
         }

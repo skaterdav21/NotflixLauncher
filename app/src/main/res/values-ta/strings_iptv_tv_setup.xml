@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">இந்த TV-க்கு அமைக்கவும்</string>
-    <string name="tv_setup_desc">இந்தப் பெட்டி, திரை மற்றும் ஒலி அமைப்பைச் சரிபார்த்து அமைப்புகளைப் பரிந்துரைக்கும்.</string>
-    <string name="tv_setup_intro">இந்தப் பெட்டி, திரை மற்றும் ஒலி அமைப்பு எதை ஆதரிக்கின்றன என்பதைப் படித்து அமைப்புகளைப் பரிந்துரைக்கும், ஒவ்வொன்றும் காரணத்துடன். அது படிக்க முடிந்ததை அடிப்படையாகக் கொண்ட பரிந்துரைகள் மட்டுமே பயன்படுத்தப்படும். செயல்தவிர்ப்பு அனைத்தையும் மீண்டும் வைக்கும்.</string>
-    <string name="tv_setup_checking">இந்த TV-ஐச் சரிபார்க்கிறது…</string>
+    <string name="tv_setup_title">இந்த சாதனம்-க்கு அமைக்கவும்</string>
+    <string name="tv_setup_desc">இந்தச் சாதனம், திரை மற்றும் ஒலி அமைப்பைச் சரிபார்த்து அமைப்புகளைப் பரிந்துரைக்கும்.</string>
+    <string name="tv_setup_intro">இந்தச் சாதனம், திரை மற்றும் ஒலி அமைப்பு எதை ஆதரிக்கின்றன என்பதைப் படித்து அமைப்புகளைப் பரிந்துரைக்கும், ஒவ்வொன்றும் காரணத்துடன். அது படிக்க முடிந்ததை அடிப்படையாகக் கொண்ட பரிந்துரைகள் மட்டுமே பயன்படுத்தப்படும். செயல்தவிர்ப்பு அனைத்தையும் மீண்டும் வைக்கும்.</string>
+    <string name="tv_setup_checking">இந்த சாதனம்-ஐச் சரிபார்க்கிறது…</string>
     <string name="tv_setup_fact_memory">நினைவகம்: %1$s GB</string>
     <string name="tv_setup_fact_screen">திரை: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">உங்கள் தேர்வு</string>
     <string name="tv_setup_check_yourself">நீங்களே சரிபார்க்கவும்</string>
     <string name="tv_setup_apply_title">அனைத்து பரிந்துரைகளையும் பயன்படுத்தவும்</string>
-    <string name="tv_setup_apply_none">அனைத்தும் ஏற்கனவே இந்த TV-உடன் பொருந்துகிறது.</string>
+    <string name="tv_setup_apply_none">அனைத்தும் ஏற்கனவே இந்த சாதனம்-உடன் பொருந்துகிறது.</string>
     <string name="tv_setup_undo_title">செயல்தவிர்க்கவும்</string>
     <string name="tv_setup_undo_subtitle">கடைசி அனைத்தையும் பயன்படுத்துதல் மாற்றிய அமைப்புகளை மீண்டும் வைக்கும்.</string>
     <string name="tv_setup_recheck_title">மீண்டும் சரிபார்க்கவும்</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">இந்தத் திரை %1$s Hz மட்டுமே வழங்குகிறது, எனவே மாற்றுவது எதையும் செய்யாது ஆனால் படத்தை வெற்றாக்கலாம்.</string>
     <string name="tv_setup_live_afr_title">ஃபிரேம் விகிதப் பொருத்தம் (Live TV)</string>
     <string name="tv_setup_res_title">தீர்மான பொருத்தம்</string>
-    <string name="tv_setup_res_choice">TV அல்லது இந்தப் பெட்டி குறைந்த தெளிவுத்திறன்களை உயர்த்துகிறதா என்பதைத் தீர்மானிக்கும். எது சிறப்பாகத் தோன்றும் என்பது உங்கள் TV-ஐப் பொறுத்தது, எனவே அது உங்கள் விருப்பம்.</string>
+    <string name="tv_setup_res_choice">TV அல்லது இந்தச் சாதனம் குறைந்த தெளிவுத்திறன்களை உயர்த்துகிறதா என்பதைத் தீர்மானிக்கும். எது சிறப்பாகத் தோன்றும் என்பது உங்கள் TV-ஐப் பொறுத்தது, எனவே அது உங்கள் விருப்பம்.</string>
     <string name="tv_setup_res_inert">இந்தத் திரையில் ஒரு தெளிவுத்திறன் உள்ளது, எனவே இது எதையும் செய்யாது.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">இந்தத் திரை Dolby Vision-ஐக் காட்டுகிறது: தானியங்கு Profile 7-ஐ மாற்றுகிறது, எனவே அது Dolby Vision ஆக இயங்கும்.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">ஒலி %1$s வழியாகச் செல்கிறது, அது அசல் வடிவங்களைக் கொண்டுசெல்கிறது. Dolby Digital-ஐக் கட்டாயப்படுத்துவது தரத்தை மட்டுமே குறைக்கும்.</string>
     <string name="tv_setup_ac3_unknown">ஒலி HDMI வழியாகச் செல்லாது (அல்லது படிக்க முடியாது). நீங்கள் ஒளியியல் கேபிளைப் பயன்படுத்தினால் மட்டுமே அதை இயக்கத்தில் வைக்கவும்.</string>
     <string name="tv_setup_managed_title">பஃபர் அளவை செயலியே தீர்மானிக்கட்டும்</string>
-    <string name="tv_setup_managed_reason">இந்தப் பெட்டியின் %1$s GB நினைவகத்திலிருந்து அளவிடப்பட்டது, எனவே அது ஒருபோதும் தீராது.</string>
+    <string name="tv_setup_managed_reason">இந்தச் சாதனத்தின் %1$s GB நினைவகத்திலிருந்து அளவிடப்பட்டது, எனவே அது ஒருபோதும் தீராது.</string>
     <string name="tv_setup_large_title">பெரிய பஃபரை அனுமதிக்கவும்</string>
-    <string name="tv_setup_large_small_box">இந்தப் பெட்டியில் %1$s GB நினைவகம் உள்ளது, பெரிய பஃபருக்கு மிகக் குறைவு.</string>
-    <string name="tv_setup_large_ok">இந்தப் பெட்டியில் %1$s GB நினைவகம் உள்ளது, எப்படியும் போதுமானது.</string>
+    <string name="tv_setup_large_small_box">இந்தச் சாதனத்தில் %1$s GB நினைவகம் உள்ளது, பெரிய பஃபருக்கு மிகக் குறைவு.</string>
+    <string name="tv_setup_large_ok">இந்தச் சாதனத்தில் %1$s GB நினைவகம் உள்ளது, எப்படியும் போதுமானது.</string>
     <string name="tv_setup_tunneling_title">டனல் செய்யப்பட்ட இயக்கம்</string>
     <string name="tv_setup_tunneling_reason">சில பெட்டிகளில் அதனுடன் நகர்வு அல்லது ஒலி ஒத்திசைவு சிக்கல்கள் உள்ளன, அதை முன்கூட்டியே படிக்க முடியாது. அவற்றைக் கண்டால் அதை முடக்கவும்.</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">%d மாற்றப்பட்டது</item>
         <item quantity="other">%d மாற்றப்பட்டன</item>
     </plurals>
+    <string name="best_match_title">"சிறந்த பொருத்தம்"</string>
+    <string name="best_match_sub">"பக்கம் திறந்ததுமே மூலங்களைத் தேடி இந்த சாதனத்திற்குச் சிறந்ததைத் தேர்ந்தெடுக்கும்; \"இயக்கு\" அழுத்தும்போது அது தயாராக இருக்கும். தேர்வு தலைப்பின் கீழும், மூலப் பட்டியலின் மேலே \"சிறந்ததை இயக்கு\" எனவும் காட்டப்படும். தேடும்போது ஏதேனும் ஆடான் உள்ளடக்கத்தைச் சேர்த்தால் அல்லது பதிவிறக்கினால் இதை முடக்கவும்."</string>
+    <string name="load_before_play_title">இயக்கும் முன் ஏற்று</string>
+    <string name="load_before_play_sub">தலைப்பின் பக்கம் திறந்திருக்கும்போது தேர்ந்தெடுக்கப்பட்ட வீடியோவின் முதல் சில நொடிகளை ஏற்றும், இதனால் இயக்கு என்பதை அழுத்தும்போது விரைவாகத் தொடங்கும். இயக்காவிட்டாலும் சிறிது தரவைப் பயன்படுத்தும். மொபைல் தரவில் ஒருபோதும் இல்லை.</string>
+    <string name="switch_sources_that_stop_title">"அடிக்கடி நிற்கும் மூலங்களை மாற்று"</string>
+    <string name="switch_sources_that_stop_sub">"பார்க்கும்போது ஒரு மூலம் நின்றுவிட்டால் அல்லது அடிக்கடி நின்றால், Nuvio மற்ற மூலங்களைச் சோதித்து அதே இடத்திலிருந்து வேகமான ஒன்றில் தொடரும். மூலத்தை நீங்களே தேர்ந்தெடுத்திருந்தால், முதலில் கேட்கும்."</string>
+    <string name="source_stops_title">"இந்த மூலம் அடிக்கடி நிற்கிறது"</string>
+    <string name="source_stops_body">"இது போதுமான வேகத்தில் ஏற்றப்படவில்லை. வேறொரு மூலம் அதே இடத்திலிருந்து சீராக இயங்கக்கூடும்."</string>
+    <string name="source_stopped_switched">"முந்தைய மூலம் அடிக்கடி நின்றது. வேறொன்று இயங்குகிறது."</string>
 </resources>

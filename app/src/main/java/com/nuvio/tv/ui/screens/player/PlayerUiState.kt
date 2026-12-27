@@ -23,7 +23,8 @@ import com.nuvio.tv.ui.components.SourceChipItem
 import java.util.Locale
 
 enum class PlayerExitReason {
-    StillWatchingPrompt
+    StillWatchingPrompt,
+    DiscoverMixNext
 }
 
 enum class PlaybackIssueReportStatus {
@@ -131,6 +132,8 @@ data class PlayerUiState(
     val youTubePanelStartWithComments: Boolean = false,
     /** The panel was opened by the player's Save to playlist button. */
     val youTubePanelStartWithPlaylists: Boolean = false,
+    /** The panel was opened by the player's Description button. */
+    val youTubePanelStartWithDescription: Boolean = false,
     /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
     val youTubeScrollFraction: Float = 0f,
     val showSubtitleOverlay: Boolean = false,
@@ -163,6 +166,9 @@ data class PlayerUiState(
     val addonSubtitles: List<Subtitle> = emptyList(),
     val isLoadingAddonSubtitles: Boolean = false,
     val selectedAddonSubtitle: Subtitle? = null,
+    /** Dual subtitles: the second track shown above (or at the top), null when off. */
+    val secondAddonSubtitle: Subtitle? = null,
+    val secondSubtitleStyle: com.nuvio.tv.data.local.SecondSubtitleStyle = com.nuvio.tv.data.local.SecondSubtitleStyle(),
     val addonSubtitlesError: String? = null,
     val installedSubtitleAddonOrder: List<String> = emptyList(),
     // Episodes/streams side panel (for series)
@@ -200,6 +206,8 @@ data class PlayerUiState(
     // Stream sources side panel (for switching streams during playback)
     /** The link that is playing stopped like a placeholder: the card offers the next best source. */
     val deadLinkCardVisible: Boolean = false,
+    /** The card is about a source that keeps stopping, not about a placeholder. */
+    val deadLinkCardStops: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,
@@ -376,7 +384,10 @@ data class NextEpisodeInfo(
     val hasAired: Boolean,
     val available: Boolean? = null,
     val unairedMessage: String?,
-    val isOtherType: Boolean = false
+    val isOtherType: Boolean = false,
+    /** Set when a mix chose this episode, possibly from another show. */
+    val mixName: String? = null,
+    val showName: String? = null
 )
 
 data class SubtitleSyncCue(
@@ -417,6 +428,7 @@ sealed class PlayerEvent {
     data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
     data object OnShowYouTubePlaylists : PlayerEvent()
+    data object OnShowYouTubeDescription : PlayerEvent()
     data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
     data object OnOpenSubtitleStylePanel : PlayerEvent()

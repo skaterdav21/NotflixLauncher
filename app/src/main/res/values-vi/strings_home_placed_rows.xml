@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_placed_row_type">"Có sẵn"</string>
+    <string name="home_placed_row_note">"Có sẵn trên Trang chủ. Nằm ở đầu cho đến khi bạn di chuyển."</string>
+</resources>

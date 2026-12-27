@@ -89,7 +89,7 @@
   - **Your order:** choose which results come first.
   - **Preview behind search:** live channels play in the background while you search.
 - **Find & stream in Nuvio:** see a movie in the guide, and stream it through your own addons and debrid.
-- **Setup Sync** (or Google Drive sync): your setup on every TV and phone, combined correctly when you use more than one.
+- **Setup Sync** (locked, so only your own devices can open it): your setup on every TV and phone, combined correctly when you use more than one.
 - **Settings in order:** Live TV, On Demand, Sports and Calendar sit together under Playback.
 
 ---

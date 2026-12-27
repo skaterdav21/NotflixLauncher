@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Dodaj s telefona"</string>
+    <string name="vpn_phone_send">"Pošalji na TV"</string>
+    <string name="vpn_phone_add_detail">"Skeniraj QR kod, pa na telefonu odaberi WireGuard .conf, OpenVPN .ovpn ili ZIP s certifikatima"</string>
+    <string name="vpn_phone_dialog_title">"Dodaj VPN profil s telefona"</string>
+    <string name="vpn_phone_steps">"1. Poveži telefon na isti Wi‑Fi kao ovaj TV.\n2. Skeniraj kod kamerom telefona.\n3. Odaberi fajl i dodirni Pošalji na TV."</string>
+    <string name="vpn_phone_no_network">"Poveži ovaj TV na kućni Wi‑Fi ili mrežu da dodaš VPN profil s telefona."</string>
+    <string name="vpn_phone_waiting">"Čekamo tvoj telefon…"</string>
+    <string name="vpn_phone_received_tv">"Profil je primljen. Čuvanje…"</string>
+    <string name="vpn_phone_title">"Dodaj VPN profil"</string>
+    <string name="vpn_phone_heading">"Pošalji VPN profil na TV"</string>
+    <string name="vpn_phone_instructions">"Odaberi WireGuard .conf, OpenVPN .ovpn ili ZIP s certifikatima od svog VPN provajdera. TV ga provjerava i čuva šifrovanog."</string>
+    <string name="vpn_phone_choose">"Odaberi fajl"</string>
+    <string name="vpn_phone_received">"Poslano. Pogledaj TV."</string>
+    <string name="vpn_phone_too_large">"Taj fajl je prevelik. VPN profili su manji od 1 MB."</string>
+    <string name="vpn_phone_nothing">"Prvo odaberi fajl."</string>
+    <string name="vpn_phone_private_note">"Fajl sadrži tvoje VPN ključeve. Ide pravo na TV i ne čuva se nigdje drugo."</string>
+</resources>

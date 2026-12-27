@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV خارج VPN"</string>
+    <string name="vpn_iptv_outside_detail">"تتصل قنوات مزوّد IPTV ودليله والمشاهدة اللاحقة وOn Demand مباشرة، للمزوّدين الذين يحظرون عناوين VPN. ويمر كل شيء آخر عبر VPN."</string>
+    <string name="vpn_iptv_outside_failed">"تعذّر حفظ إعداد Live TV. أعد المحاولة."</string>
+</resources>

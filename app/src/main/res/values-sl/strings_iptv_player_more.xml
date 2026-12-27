@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Podnapisi</string>
     <string name="iptv_pl_si_buffered">Medpomnilnik</string>
     <string name="iptv_pl_si_source">Vir</string>
+    <string name="iptv_pl_no_channel">"Ni kanala %1$s"</string>
+    <string name="iptv_pl_no_sources">"Ni najdenih virov"</string>
+    <string name="iptv_pl_switching_source">"Menjava vira…"</string>
+    <string name="iptv_pl_source_failed">"Tega vira ni bilo mogoče predvajati"</string>
+    <string name="iptv_pl_si_shape_ignored">"(razmerje slike v pretoku je prezrto: navaja %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(razmerje slike v pretoku)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

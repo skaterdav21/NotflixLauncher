@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Postavi za ovaj TV</string>
+    <string name="tv_setup_title">Postavi za ovaj uređaj</string>
     <string name="tv_setup_desc">Provjerava ovaj uređaj, ekran i zvučni sistem i predlaže postavke.</string>
     <string name="tv_setup_intro">Čita šta ovaj uređaj, ekran i zvučni sistem podržavaju i predlaže postavke, svaku s razlogom. Primjenjuju se samo prijedlozi zasnovani na onome što je mogao pročitati. Poništi vraća sve nazad.</string>
-    <string name="tv_setup_checking">Provjera ovog TV-a…</string>
+    <string name="tv_setup_checking">Provjera ovog uređaja…</string>
     <string name="tv_setup_fact_memory">Memorija: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekran: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Vaš izbor</string>
     <string name="tv_setup_check_yourself">Provjerite sami</string>
     <string name="tv_setup_apply_title">Primijeni sve prijedloge</string>
-    <string name="tv_setup_apply_none">Sve već odgovara ovom TV-u.</string>
+    <string name="tv_setup_apply_none">Sve već odgovara ovom uređaju.</string>
     <string name="tv_setup_undo_title">Poništi</string>
     <string name="tv_setup_undo_subtitle">Vraća postavke koje je zadnje Primijeni sve promijenilo.</string>
     <string name="tv_setup_recheck_title">Provjeri ponovo</string>
@@ -72,4 +72,13 @@
         <item quantity="few">%d promijenjeno</item>
         <item quantity="other">%d promijenjeno</item>
     </plurals>
+    <string name="best_match_title">"Najbolji izbor"</string>
+    <string name="best_match_sub">"Traži izvore čim se otvori stranica naslova i bira najbolji za ovaj uređaj, da bude spreman kad pritisneš Pusti. Izbor se prikazuje ispod naslova i kao Pusti najbolji na vrhu liste izvora. Isključi ovo ako neki addon pri pretrazi dodaje ili preuzima sadržaj."</string>
+    <string name="load_before_play_title">Učitaj prije puštanja</string>
+    <string name="load_before_play_sub">Učitava prve sekunde odabranog videa dok je stranica naslova otvorena, pa počinje brže kad pritisnete Pusti. Troši nešto podataka i ako ga ne pustite. Nikad na mobilnim podacima.</string>
+    <string name="switch_sources_that_stop_title">"Zamijeni izvore koji stalno zastaju"</string>
+    <string name="switch_sources_that_stop_sub">"Ako izvor stane ili stalno zastaje dok gledaš, Nuvio testira druge izvore i nastavlja bržim s istog mjesta. Ako si izvor sam odabrao, prvo pita."</string>
+    <string name="source_stops_title">"Ovaj izvor stalno zastaje"</string>
+    <string name="source_stops_body">"Ne učitava se dovoljno brzo. Drugi izvor bi mogao raditi bolje, s istog mjesta."</string>
+    <string name="source_stopped_switched">"Prethodni izvor je stalno zastajao. Pušta se drugi."</string>
 </resources>

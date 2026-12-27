@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Înapoi: alege grupul</string>
     <string name="iptv_gx_reading_epg_lists">Se citesc listele de canale ale ghidurilor…</string>
     <string name="iptv_gx_save">Salvează</string>
-    <string name="iptv_gx_pin_wrong">\"PIN greșit, încearcă din nou\"</string>
+    <string name="iptv_gx_pin_wrong">"PIN greșit, încearcă din nou"</string>
     <string name="iptv_gx_pin_remove">Introdu PIN-ul pentru a elimina blocarea</string>
     <string name="iptv_gx_pin_locked">„%1$s” este blocat. Introdu PIN-ul</string>
     <string name="iptv_gx_remove_lock">Elimină blocarea</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Afișezi toate canalele?</string>
     <string name="iptv_gx_cancel">Anulează</string>
     <string name="iptv_gx_hide_all">Ascunde tot</string>
-    <string name="iptv_gx_show_all">\"Arată tot\"</string>
+    <string name="iptv_gx_show_all">"Arată tot"</string>
     <string name="iptv_gx_clear_recent">Șterge vizionatele recent</string>
     <string name="iptv_gx_rename_group">Redenumește grupul…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Lasă gol pentru a folosi numele listei de redare</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">Șterge grupul</string>
     <string name="iptv_gx_no_program_info">Nicio informație despre program</string>
     <string name="iptv_gx_tag_new">NOU</string>
-    <string name="iptv_gx_a11y_moving">\"Se mută\"</string>
+    <string name="iptv_gx_a11y_moving">"Se mută"</string>
     <string name="iptv_gx_a11y_can_move">Poate fi mutat</string>
     <string name="iptv_gx_a11y_picked">Ales</string>
     <string name="iptv_gx_a11y_shown">Afișate</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">Adaugă la favorite</string>
     <string name="iptv_gx_h_edit_channel">Editează canalul</string>
     <string name="iptv_gx_h_hide_arrange">Ascunde și aranjează</string>
-    <string name="iptv_gx_h_guide">\"Ghid\"</string>
+    <string name="iptv_gx_h_guide">"Ghid"</string>
     <string name="iptv_gx_assigned">Atribuit: %1$s</string>
     <string name="iptv_gx_automatic_is">Automat: %1$s</string>
     <string name="iptv_gx_automatic_none">Automat: niciun ghid găsit</string>
@@ -125,4 +125,21 @@
     <string name="iptv_gx_logo_phone_title">Siglă pentru %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Lipește adresa web a siglei (un link de imagine care se termină în .png, .jpg, .svg…), apoi atinge Trimite la TV.</string>
     <string name="iptv_gx_logo_not_address">Aceasta nu este o adresă web (ar trebui să înceapă cu http:// sau https://). Încearcă din nou de pe telefon.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteca %1$s"</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorit în acest grup"</item>
+        <item quantity="few">"%d favorite în acest grup"</item>
+        <item quantity="other">"%d de favorite în acest grup"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copiază %d canal în…"</item>
+        <item quantity="few">"Copiază %d canale în…"</item>
+        <item quantity="other">"Copiază %d de canale în…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d canal copiat în %2$s"</item>
+        <item quantity="few">"%1$d canale copiate în %2$s"</item>
+        <item quantity="other">"%1$d de canale copiate în %2$s"</item>
+    </plurals>
 </resources>

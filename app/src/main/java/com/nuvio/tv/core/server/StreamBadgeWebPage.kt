@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -14,10 +15,10 @@ object StreamBadgeWebPage {
             if (!tag.isNullOrEmpty()) {
                 val config = Configuration(base.resources.configuration)
                 config.setLocale(Locale.forLanguageTag(tag))
-                base.createConfigurationContext(config)
+                base.localizedContext(config)
             } else base
         }
-        val appName = context?.getString(R.string.app_name) ?: "NuvioTV"
+        val appName = context?.getString(R.string.app_name) ?: "Nuvio Launcher"
         val title = context?.getString(R.string.settings_stream_badges_section) ?: "Fusion Style"
         val urlsTitle = context?.getString(R.string.settings_stream_badge_urls_title) ?: "Fusion badge URLs"
         val badgePositionTitle = context?.getString(R.string.settings_stream_badge_position_title) ?: "Badge position"
@@ -64,7 +65,7 @@ object StreamBadgeWebPage {
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #000; color: #fff; min-height: 100vh; line-height: 1.5; }
   .page { max-width: 600px; margin: 0 auto; padding: 0 1.5rem 6rem; }
   .header { text-align: center; padding: 3rem 0 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 2.5rem; }
-  .header-logo { height: 40px; width: auto; margin-bottom: 0.5rem; filter: brightness(0) invert(1); opacity: 0.9; }
+  .header-logo { height: 40px; width: auto; margin-bottom: 0.5rem; }
   .header p { font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.42); letter-spacing: 0.02em; }
   .intro { margin-bottom: 2rem; }
   .intro-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }

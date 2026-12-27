@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Xóa khỏi danh mục yêu thích</string>
+    <string name="live_category_favorite">Thêm vào danh mục yêu thích</string>
+    <string name="live_leagues_top">Giải hàng đầu</string>
+    <string name="live_leagues_international">Cúp quốc tế và châu lục</string>
+    <string name="live_leagues_club_cups">Cúp câu lạc bộ</string>
+    <string name="live_leagues_national">Giải đấu đội tuyển quốc gia</string>
+    <string name="live_leagues_domestic">Giải vô địch và cúp quốc gia hàng đầu</string>
+    <string name="live_leagues_womens_football">Bóng đá nữ</string>
+    <string name="live_leagues_all_mens">Mọi giải nam</string>
+    <string name="live_leagues_all_womens">Mọi giải nữ</string>
+    <string name="live_leagues_mens">Giải nam</string>
+    <string name="live_leagues_womens">Giải nữ</string>
+    <string name="live_leagues_hide_all">Ẩn mọi giải đấu</string>
+    <string name="live_leagues_show_all">Hiện mọi giải đấu</string>
+    <string name="live_in_the_bar">Trên thanh</string>
+    <string name="live_not_in_the_bar">Không trên thanh</string>
+    <string name="live_official_trailer">Trailer chính thức</string>
+    <string name="live_next_event">SỰ KIỆN TIẾP THEO · %1$s</string>
+    <string name="live_showing_it">ĐANG PHÁT</string>
+    <string name="live_maybe_showing">CÓ THỂ</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Thiết bị này không có trình chọn tệp hệ thống. Hãy thử Trên thiết bị này.</string>
+</resources>

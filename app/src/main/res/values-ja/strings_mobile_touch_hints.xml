@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"試合を長押しすると、一覧を見ながらここで視聴できます。タップすると試合情報を開きます。"</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"試合を長押しすると、一覧を見ながらここで視聴できます。"</string>
+    <string name="sportsui_on_channel_hold_touch">"%1$sで放送  ·  長押しでここで視聴"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"%1$dチャンネルで放送  ·  長押しでここで視聴"</string>
+    <string name="sportsui_finished_ok_results_touch">"終了  ·  タップ：結果、ハイライト、リプレイ"</string>
+    <string name="sportsui_not_found_ok_page_touch">"登録チャンネルでは未検出  ·  タップ：試合ページ"</string>
+    <string name="sportsui_team_card_touch">"チームをタップするとカードを表示します"</string>
+    <string name="sportsui_networks_hint_touch">"タップ：視聴  ·  長押し：他のコピー、チャンネルを選択"</string>
+    <string name="sportsui_ok_stop_following_touch">"タップするとフォローを解除します"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"予約はありません。番組表で番組を長押しし、「録画」を選んでください。"</string>
+    <string name="iptv_recui_empty_series_touch">"録画するシリーズはありません。番組表で番組を長押しし、「シリーズ録画」を選んでください。"</string>
+    <string name="iptv_recordings_guide_hold_touch">"Live TVの番組表で番組を長押しし、「録画」か「シリーズ録画」を選びます。時刻やキーワードで予約するには「+ 新しい録画」を使います。"</string>
+    <string name="iptv_recordings_cancel_hold_touch">"キャンセルするにはこの録画を長押し"</string>
+    <string name="iptv_calendar_hold_more_touch">"長押し  その他のオプション"</string>
+    <string name="iptv_calendar_show_again_touch">"タップ：カレンダーに再び表示"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"タップで視聴(まだ始まっていない場合は録画) · 長押しで録画"</string>
+    <string name="iptv_calendar_forget_touch">"タップ：選択を忘れる(カレンダーが再び自動でチャンネルを選びます)"</string>
+    <string name="iptv_gx_empty_search_touch">"チャンネルの上の「グループ」をタップし、「検索」を選んでください。"</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"アプリの起動以降。"</string>
+    <string name="nutube_hold_like_touch">"コメントを長押しすると高く評価できます。"</string>
+    <string name="home_rows_option_hold_page_touch">"長押しで試合ページ"</string>
+    <string name="home_rows_option_hold_play_touch">"長押しですぐに試合を再生"</string>
+    <string name="nutube_tab_order_hint_touch">"タブをタップして選び、移動先をタップします。"</string>
+    <string name="mobile_more">"その他"</string>
+    <string name="mobile_switch_profile">"プロフィール切替"</string>
+    <string name="mobile_move_hint_touch">移動先をタップします。</string>
+    <string name="mobile_order_hint_touch">項目をタップして選び、移動先をタップします。</string>
+    <string name="pip_size_sub_touch">nuTube とライブTVの小さいウィンドウの大きさ。タップするとボタン（一時停止、全画面、移動、閉じる）が出ます。</string>
+</resources>

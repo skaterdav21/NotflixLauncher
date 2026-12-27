@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nikdy"</string>
+    <string name="nutube_sb_ask_all">"Vždy"</string>
+    <string name="nutube_sb_ask_some">"%1$d z %2$d"</string>
+    <string name="nutube_still_watching_never">"Vypnuté"</string>
+    <string name="nutube_channel_pinned">"Pripnuté"</string>
+    <string name="nutube_hidden_rows_none">"Žiadne"</string>
+    <string name="nutube_channel_pin">"Pripnúť"</string>
+    <string name="nutube_sb_sponsor">"Sponzor"</string>
+    <string name="nutube_sb_selfpromo">"Vlastná propagácia"</string>
+    <string name="nutube_sb_interaction">"Výzvy na páči sa mi a odber"</string>
+    <string name="nutube_sb_intro">"Úvody"</string>
+    <string name="nutube_sb_outro">"Závery a záverečné karty"</string>
+    <string name="nutube_sb_preview">"Ukážky a zhrnutia"</string>
+    <string name="nutube_sb_music_offtopic">"Časti bez hudby"</string>
+    <string name="nutube_sb_filler">"Vata"</string>
+    <string name="nutube_sb_highlight">"Najlepší moment"</string>
+    <string name="nutube_sb_segment">"Úsek"</string>
+    <string name="nutube_sb_skipped">"Preskočené: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Prejsť na najlepší moment?"</string>
+    <string name="nutube_sb_ask_title">"Opýtať sa pred preskočením"</string>
+    <string name="nutube_sb_ask_sub">"Tieto druhy ukážu kartu, ktorá po stlačení OK preskočí. Ostatné sa preskočia samy."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Vyberte druhy, ktoré sa najprv opýtajú"</string>
+    <string name="nutube_sb_highlight_title">"Ponúknuť najlepší moment"</string>
+    <string name="nutube_sb_highlight_sub">"Keď diváci označili najlepšiu časť videa, v prvých sekundách sa ukáže karta, ktorá na ňu prejde"</string>
+    <string name="nutube_still_watching_setting">"Pýtať sa, či ešte pozeráte"</string>
+    <string name="nutube_still_watching_setting_sub">"Predtým, než automatické prehrávanie spustí ďalšie video, ak sa tak dlho nestlačilo žiadne tlačidlo"</string>
+    <string name="nutube_channel_subscribers">"%1$s · odberatelia: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Odberatelia: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Prehrať najnovšie"</string>
+    <string name="nutube_channel_subscribed">"Odoberané"</string>
+    <string name="nutube_channel_newest">"Najnovšie: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Pripnuté. Nájdete to v riadku Pripnuté pod kartami."</string>
+    <string name="nutube_channel_unpinned_toast">"Odstránené z riadka Pripnuté"</string>
+    <string name="nutube_pinned_unpin">"Odopnúť"</string>
+    <string name="nutube_hide_row">"Skryť tento riadok"</string>
+    <string name="nutube_hide_row_desc">"„%1$s“ sa už na Domov nezobrazí"</string>
+    <string name="nutube_hide_row_toast">"Riadok je skrytý. Vrátite ho v Nastavenia › nuTube › Skryté riadky na Domov."</string>
+    <string name="nutube_hidden_rows_title">"Skryté riadky na Domov"</string>
+    <string name="nutube_hidden_rows_sub">"Riadky, ktoré ste skryli z menu karty. Vyberte niektorý a znova sa zobrazí."</string>
+    <string name="nutube_hidden_rows_show">"Znova zobraziť na Domov"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Po %1$d hodine"</item>
+        <item quantity="few">"Po %1$d hodinách"</item>
+        <item quantity="many">"Po %1$d hodiny"</item>
+        <item quantity="other">"Po %1$d hodinách"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Odoberať"</string>
+    <string name="nutube_upright_title">"Videá na výšku"</string>
+    <string name="nutube_upright_sub">"Na telefóne sa video prehráva hore a pod ním sú podrobnosti a súvisiace videá, ako v aplikácii YouTube. Na celú obrazovku otočte telefón na šírku alebo ťuknite na tlačidlo celej obrazovky."</string>
+    <string name="nutube_full_screen">"Celá obrazovka"</string>
+    <string name="nutube_full_screen_exit">"Ukončiť celú obrazovku"</string>
+</resources>

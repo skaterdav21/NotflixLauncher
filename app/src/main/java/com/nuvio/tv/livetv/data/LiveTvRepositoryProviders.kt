@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.isPlaceholderTitle
+import com.nuvio.tv.livetv.data.LiveTvRepository.HttpStatusException
 import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
@@ -29,6 +31,12 @@ import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.ZONE_RECHECK_MS
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.ZONE_RETRY_MS
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.isVodEntry
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.normalize
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 /**
  * Loads an Xtream login through the Xtream API (player_api.php), the way TiviMate does:
@@ -78,10 +86,14 @@ internal suspend fun LiveTvRepository.downloadStalker(pl: PlaylistSource, file: 
 }
 /** Feed portal guide data through the same storage, assignment and time-shift pipeline as XMLTV. */
 internal suspend fun LiveTvRepository.downloadStalkerGuide(pl: PlaylistSource, file: File, settings: LiveTvSettings): Boolean {
-    val hours = maxOf(168, settings.epgFutureDays.coerceAtLeast(1) * 24 + settings.epgPastHours.coerceAtLeast(1))
     val client = stalker.client(pl)
     val identity = com.nuvio.tv.livetv.stalker.StalkerGateway.identity(pl)
     val channels = _channels.value.filter { it.sourceId == pl.id && it.stalkerRef != null }
+    if (channels.isEmpty()) return false
+    val ids = channels.mapTo(HashSet()) { it.stalkerRef!!.providerId }
+    val now = System.currentTimeMillis()
+    val from = now - settings.epgPastHours.coerceAtLeast(1) * HOUR
+    val to = now + settings.epgFutureDays.coerceAtLeast(1) * 24L * HOUR
     // A portal added as the first source: no guide has made the folder yet.
     file.parentFile?.mkdirs()
     val tmp = File(file.parentFile, file.name + ".tmp")
@@ -97,7 +109,11 @@ internal suspend fun LiveTvRepository.downloadStalkerGuide(pl: PlaylistSource, f
                 xml.startTag(null, "channel"); xml.attribute(null, "id", channel.stalkerRef!!.providerId)
                 text("display-name", channel.name); xml.endTag(null, "channel")
             }
-            client.forEachProgramme(hours) { p ->
+            val populated = client.streamUsableGuide(settings.epgPastHours, settings.epgFutureDays,
+                accept = { p -> p.channelId in ids && p.stopMillis > from && p.startMillis < to &&
+                    p.title.isNotBlank() && !(p.description.isNullOrBlank() && isPlaceholderTitle(p.title)) },
+                report = { LIVE_REPORT.add(it) }
+            ) { p ->
                 xml.startTag(null, "programme"); xml.attribute(null, "channel", p.channelId)
                 xml.attribute(null, "start", timestamp(p.startMillis))
                 xml.attribute(null, "stop", timestamp(p.stopMillis))
@@ -107,6 +123,11 @@ internal suspend fun LiveTvRepository.downloadStalkerGuide(pl: PlaylistSource, f
                 }
                 text("title", p.title); text("desc", p.description); text("category", p.category)
                 xml.endTag(null, "programme")
+            }
+            if (!populated) {
+                LIVE_REPORT.add("Stalker guide: no usable listings. " +
+                    if (file.exists()) "Kept the saved guide." else "No saved guide yet.")
+                return false
             }
             xml.endTag(null, "tv"); xml.endDocument(); xml.flush()
         }
@@ -180,6 +201,7 @@ internal suspend fun LiveTvRepository.downloadXtream(pl: PlaylistSource, target:
     }
     val error = apiResult.exceptionOrNull() ?: return@withContext
     if (error is XtreamLoginError) throw error
+    if (error is HttpStatusException && (error.code == 401 || error.code == 403)) throw error
     Log.w(TAG, "Xtream API failed for ${pl.name}, trying get.php: ${error.message}")
     // Fallback: the classic one-shot playlist. If that fails too, report the API error.
     runCatching { download(pl.resolvedUrl(), target, pl.userAgent) }
@@ -278,8 +300,8 @@ internal fun LiveTvRepository.writeXtreamPlaylist(pl: PlaylistSource, url: Strin
     // An import cut off part-way leaves nothing half-written behind (the saved list stays).
     try {
         http.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) error(httpError(response.code))
-            val body = response.body ?: error("Empty response")
+            if (!response.isSuccessful) throw HttpStatusException(response.code, httpError(response.code))
+            val body = response.body ?: error(statusText(R.string.iptv_repository_empty_response))
             // Written zipped straight away (like downloads), instead of saved plain and zipped
             // again afterwards, which read and wrote the whole list a second time.
             fastGzip(tmp.outputStream()).bufferedWriter().use { out ->
@@ -581,17 +603,18 @@ internal suspend fun LiveTvRepository.refreshM3uAccount(pl: PlaylistSource) = wi
 internal fun LiveTvRepository.scanPlaylistLinks(file: File): Pair<Triple<String, String, String>?, Boolean>? = runCatching {
     var login: Triple<String, String, String>? = null
     var vod = false
+    val loginMatcher = XTREAM_CHANNEL_LINK.toPattern().matcher("")
     openMaybeGzip(file).reader(Charsets.UTF_8).buffered(64 * 1024).useLines { lines ->
         for (raw in lines) {
             val line = raw.trim()
             if (line.isEmpty() || line[0] == '#') continue
             val link = line.substringBefore('|')
             if (!vod && isVodEntry(link)) vod = true
-            if (login == null) XTREAM_CHANNEL_LINK.matchEntire(link)?.let { m ->
+            if (login == null && loginMatcher.reset(link).matches()) {
                 fun dec(v: String) = runCatching { java.net.URLDecoder.decode(v.replace("+", "%2B"), "UTF-8") }.getOrDefault(v)
-                val server = PlaylistSource.cleanXtreamServer(m.groupValues[1])
-                val user = dec(m.groupValues[2])
-                val pass = dec(m.groupValues[3])
+                val server = PlaylistSource.cleanXtreamServer(loginMatcher.group(1).orEmpty())
+                val user = dec(loginMatcher.group(2).orEmpty())
+                val pass = dec(loginMatcher.group(3).orEmpty())
                 if (server.isNotBlank() && user.isNotBlank() && pass.isNotBlank()) login = Triple(server, user, pass)
             }
             if (vod && login != null) break

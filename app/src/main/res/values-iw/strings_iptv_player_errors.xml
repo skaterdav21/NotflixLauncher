@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">הספק סירב לזרם (HTTP %1$s): מגבלת חשבון, חשבון שפג תוקפו או חסום</string>
+    <string name="iptv_player_err_not_found">הזרם לא נמצא (HTTP 404). נסו פורמט זרם אחר בהגדרות הפלייליסט</string>
+    <string name="iptv_player_err_too_many">יותר מדי חיבורים בחשבון הזה (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">שגיאה בשרת של הספק (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">הספק לא שולח את הערוץ הזה כראוי כרגע</string>
+    <string name="iptv_player_err_unreachable">אי אפשר להתחבר לספק כרגע</string>
+    <string name="iptv_player_err_no_stream">לספק אין כרגע זרם של הערוץ הזה</string>
+    <string name="iptv_player_err_protected">הערוץ הזה מוגן ולא ניתן היה לפתוח אותו</string>
+    <string name="iptv_player_err_cant_play">המכשיר הזה לא הצליח לנגן את התמונה או הקול של הערוץ</string>
+    <string name="iptv_player_err_not_playing">הערוץ הזה לא פועל כרגע</string>
+    <string name="iptv_player_err_ended">הזרם הסתיים</string>
+    <string name="iptv_player_err_catchup_nothing">הצפייה החוזרת לא התחילה: הספק לא שלח דבר עבור התוכנית הזו</string>
+    <string name="iptv_player_err_catchup_stopped">הספק הפסיק לשלוח את התוכנית הזו. נסו שוב, או דלגו לנקודה אחרת</string>
+    <string name="iptv_player_err_recording_stopped">ההקלטה הזו הפסיקה להתנגן</string>
+    <string name="iptv_player_err_addon_damaged">פרטי התוסף של הערוץ הזה פגומים. עדכנו את הפלייליסט.</string>
+    <string name="iptv_player_err_addon_no_link">אין כרגע קישור ל־%1$s. נסו שוב מאוחר יותר או בחרו ערוץ אחר.</string>
+    <string name="iptv_player_err_addon_unreachable">לא ניתן היה להתחבר לתוסף של %1$s. אם זו אפליקציה במכשיר הזה (כמו CNCVerse Bridge), פתחו אותה ונסו שוב.</string>
+    <string name="iptv_player_err_addon_no_answer">התוסף של %1$s לא הגיב. אם זו אפליקציה במכשיר הזה (כמו CNCVerse Bridge), ודאו שהיא פועלת ונסו שוב.</string>
+    <string name="iptv_player_err_list_gone">הערוץ כבר לא קיים</string>
+    <string name="iptv_player_err_list_empty">לא ניתן היה לטעון כותרים מהרשימות שלו</string>
+    <string name="iptv_player_err_list_no_stream">לא נמצא זרם שאפשר לנגן עבור %1$s</string>
+    <string name="iptv_player_err_list_idle">הערוץ לא מנגן דבר</string>
+    <string name="iptv_player_err_source_not_ready">המקור הזה לא מוכן (לא שמור במטמון של שירות ה־debrid שלכם)</string>
+</resources>

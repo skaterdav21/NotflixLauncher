@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stops new hard-coding in our own files (docs/THEME.md, "No new hard-coding").
 
-Three things are counted in each Kotlin file of the app (Nuvio's files too: an upstream merge brings its own,
+Three things are counted in each Kotlin file of the app and of Music (Nuvio's files too: an upstream merge brings its own,
 so after a merge run --update, which takes them in as they came):
   text     English written into the UI: Text("..."), label = "...", contentDescription = "..." and the like,
            instead of a string resource (stringResource / R.string), so it can be translated.
@@ -26,12 +26,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "scripts/hardcoded_baseline.txt"
-SOURCES = ("app/src/main/java/", "app/src/full/java/", "app/src/playstore/java/")
+SOURCES = ("app/src/main/java/", "app/src/full/java/", "app/src/playstore/java/", "music-tv/kotlin/")
 KINDS = ("text", "sizes", "colours")
 
 # A string handed to something that shows it. Group 1 is the literal's body.
 TEXT = re.compile(
-    r'(?:\b\w*Text\(\s*|\bOneLine\(\s*|\bToast\.makeText\([^,]+,\s*'
+    r'(?:\b(?!(?:get|read|write|append|child)Text\()\w*Text\(\s*|\bOneLine\(\s*|\bToast\.makeText\([^,]+,\s*'
     r'|\b(?:text|label|title|subtitle|description|contentDescription|hint|placeholder|message|confirmText|dismissText)\s*=\s*)'
     r'"((?:[^"\\]|\\.)*)"'
 )
@@ -43,6 +43,7 @@ COLOUR = re.compile(
     r"|\bColor\(\s*(?:red|0\.\d+f?|\d+)\s*[,=]"
     r"|\bColor\.(?:White|Black|Red|Green|Blue|Yellow|Gray|Grey|LightGray|DarkGray|Cyan|Magenta)\b"
 )
+ANIMATION_NAME = re.compile(r"[a-z]+(?:[A-Z]\w*|(?:-[a-z]+)+)$")
 LINE_OK = "theme-check: ok"
 FILE_OFF = "theme-check: off"
 
@@ -101,6 +102,9 @@ def counts(text):
         if line.lstrip().startswith(("import ", "package ")):
             continue
         for m in TEXT.finditer(line):
+            # An animation's name ("sidebarItemScale", "page-scroll") or a web page's script is never shown as it is.
+            if ANIMATION_NAME.match(m.group(1)) or m.group(1).startswith("' + "):
+                continue
             if WORD.search(TEMPLATE.sub("", m.group(1))):
                 n["text"] += 1
         n["sizes"] += len(SIZE.findall(line))
@@ -112,37 +116,49 @@ def current():
     return {f: counts((ROOT / f).read_text(encoding="utf-8", errors="replace")) for f in sources()}
 
 
-def read_baseline():
+def read_counts(path, kinds):
     known = {}
-    if BASELINE.exists():
-        for l in BASELINE.read_text(encoding="utf-8").splitlines():
+    if path.exists():
+        for l in path.read_text(encoding="utf-8").splitlines():
             if l.strip() and not l.startswith("#"):
-                t, s, c, f = l.split(maxsplit=3)
-                known[f] = {"text": int(t), "sizes": int(s), "colours": int(c)}
+                *n, f = l.split(maxsplit=len(kinds))
+                known[f] = dict(zip(kinds, map(int, n)))
     return known
 
 
-def write_baseline(now):
+def write_counts(path, kinds, now, what, script):
     rows = sorted((f, n) for f, n in now.items() if any(n.values()))
-    BASELINE.write_text(
-        "# Hard-coded UI text, text sizes and colours in the app's files when last recorded (scripts/check_hardcoded.py).\n"
+    path.write_text(
+        f"# {what} in the app's files when last recorded (scripts/{script}).\n"
         "# The check fails if a file has more than this, or a file not listed has any. Lower it with --update.\n"
-        "# text sizes colours file\n"
-        + "".join(f"{n['text']} {n['sizes']} {n['colours']} {f}\n" for f, n in rows), encoding="utf-8")
-    total = {k: sum(n[k] for _, n in rows) for k in KINDS}
-    print(f"Wrote {BASELINE.relative_to(ROOT).as_posix()}: {len(rows)} files; "
-          f"{total['text']} text, {total['sizes']} sizes, {total['colours']} colours.")
+        f"# {' '.join(kinds)} file\n"
+        + "".join(" ".join(str(n[k]) for k in kinds) + f" {f}\n" for f, n in rows), encoding="utf-8")
+    print(f"Wrote {path.relative_to(ROOT).as_posix()}: {len(rows)} files; "
+          + ", ".join(f"{sum(n[k] for _, n in rows)} {k}" for k in kinds) + ".")
+
+
+def grown(now, known, kinds):
+    """One line for each file that has more of a kind than it had."""
+    out = []
+    zero = dict.fromkeys(kinds, 0)
+    for f, n in sorted(now.items()):
+        was = known.get(f, zero)
+        more = [f"{k} {was[k]} -> {n[k]}" for k in kinds if n[k] > was[k]]
+        if more:
+            out.append(f"  {f}: " + ", ".join(more))
+    return out
+
+
+def read_baseline():
+    return read_counts(BASELINE, KINDS)
+
+
+def write_baseline(now):
+    write_counts(BASELINE, KINDS, now, "Hard-coded UI text, text sizes and colours", "check_hardcoded.py")
 
 
 def problems(now, known):
-    out = []
-    zero = dict.fromkeys(KINDS, 0)
-    for f, n in sorted(now.items()):
-        was = known.get(f, zero)
-        grew = [f"{k} {was[k]} -> {n[k]}" for k in KINDS if n[k] > was[k]]
-        if grew:
-            out.append(f"  {f}: " + ", ".join(grew))
-    return out
+    return grown(now, known, KINDS)
 
 
 if __name__ == "__main__":

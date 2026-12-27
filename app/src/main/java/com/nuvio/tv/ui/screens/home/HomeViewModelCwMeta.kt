@@ -572,8 +572,6 @@ internal fun HomeViewModel.publishBadgeUpdate(
             }
         }
     }
-    val current = fullyWatchedSeriesIds.fullyWatchedSeriesIds.value
-    val merged = (current - expandedNotFullyWatched) + expandedFullyWatched
     val allValidatedIds = expandedFullyWatched + expandedNotFullyWatched
     val revalidateAt = buildMap {
         for (contentId in expandedFullyWatched) {
@@ -584,7 +582,14 @@ internal fun HomeViewModel.publishBadgeUpdate(
             put(contentId, Long.MAX_VALUE)
         }
     }
-    fullyWatchedSeriesIds.updateWithValidation(merged, allValidatedIds, revalidateAt, profileId = pipelineProfileId)
+    fullyWatchedSeriesIds.updateIdsWithValidation(
+        validatedIds = allValidatedIds,
+        profileId = pipelineProfileId,
+        revalidateAt = revalidateAt,
+        forceValidation = true
+    ) { ids ->
+        (ids - expandedNotFullyWatched) + expandedFullyWatched
+    }
 }
 
 internal fun String?.normalizeImageUrl(): String? = this

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Vše</string>
+    <string name="nutube_search_videos">Videa</string>
+    <string name="nutube_subs_all">Vše</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Nejnovější</string>
+    <string name="nutube_subs_latest_videos">Nejnovější videa</string>
+    <string name="nutube_subs_most_relevant">Nejrelevantnější</string>
+    <string name="nutube_like">To se mi líbí</string>
+    <string name="nutube_video_actions">Akce videa, komentáře a playlisty</string>
+    <string name="media_music_open_failed">Hudbu se nepodařilo otevřít. Zkuste to znovu.</string>
+    <string name="nutube_comment_likes">Lajky</string>
+    <string name="nutube_comment_liked">Líbí se vám</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s odpověď</item>
+        <item quantity="few">%1$s odpovědi</item>
+        <item quantity="many">%1$s odpovědi</item>
+        <item quantity="other">%1$s odpovědí</item>
+    </plurals>
+</resources>

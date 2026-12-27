@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Obraz v obraze</string>
+    <string name="pip_full_screen">Celá obrazovka</string>
+    <string name="pip_move">Přesunout okno</string>
+    <string name="pip_close">Zavřít</string>
+    <string name="pip_hold_back_hint">Podržte &lt;b&gt;Zpět&lt;/b&gt; pro ovládání</string>
+    <string name="pip_size_title">Velikost obrazu v obraze</string>
+    <string name="pip_size_sub">Velikost malého okna pro nuTube a živou TV. Dokud je na obrazovce, podržte Zpět pro tlačítka: pauza, celá obrazovka, přesun a zavření.</string>
+    <string name="pip_size_small">Malé</string>
+    <string name="pip_size_medium">Střední</string>
+    <string name="pip_size_large">Velké</string>
+</resources>

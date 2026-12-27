@@ -13,33 +13,61 @@ import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.components.LaunchAnimation
 import com.nuvio.tv.ui.components.LaunchAnimationState
 import com.nuvio.tv.ui.components.StartupDestination
+import android.view.ViewTreeObserver
+import com.nuvio.tv.livetv.record.LiveTvRecordingService
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Movie
+import com.nuvio.tv.mediaextras.LocalMediaAccess
+import com.nuvio.tv.mediaextras.rememberMediaAccess
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.colorResource
+import com.nuvio.tv.ui.components.StartupSplashScreen
+import androidx.core.view.doOnAttach
+import androidx.lifecycle.Lifecycle
+import kotlin.math.roundToInt
 
 /**
- * The start-up splash over the app: the launch animation on a cold start, otherwise the profile's
- * splash screen, which fades in over the profile picker once a profile is picked. Fades out once
- * [showSplash] turns false (NuvioTV 1.2.0-beta.7).
+ * The start-up splash over the app: the launch animation on a cold start and again, whole, once a profile is picked
+ * in the profile picker; otherwise the profile's splash screen. Fades out once [showSplash] turns false.
  */
 @Composable
 internal fun StartupSplashOverlay(
+    /** The app isn't ready yet. On the way to Home a replayed animation also plays to its end. */
     showSplash: Boolean,
     startupDestination: StartupDestination,
     splashBackground: SplashBackground,
     intro: LaunchAnimationState? = null,
+    /** The animation to play after the profile picker; null leaves the profile's splash screen (animations are off). */
+    replay: (() -> LaunchAnimationState)? = null,
+    /** Whether the splash hides the app, so the remote's keys must not reach it. */
+    onCovering: (Boolean) -> Unit = {},
     onSplashHidden: () -> Unit,
     /** Runs every composition: true once the splash has fully faded (the Notflix intro waits for it). */
     onVisibleChange: (Boolean) -> Unit = {}
 ) {
+    val picked = remember { PickedProfileSplash() }
+    if (startupDestination == StartupDestination.ProfileSelection) {
+        picked.pickerSeen = true
+    } else if (showSplash && picked.pickerSeen && picked.animation == null && intro?.playing != true) {
+        picked.animation = replay?.invoke()?.also { it.windowEntered.complete(Unit) }
+    }
+    val covering = showSplash || ((startupDestination == StartupDestination.Loading || startupDestination == StartupDestination.Home) && picked.animation?.playing == true)
+    androidx.compose.runtime.SideEffect { onCovering(covering) }
     val animatedSplashAlpha = animateFloatAsState(
-        targetValue = if (showSplash) 1f else 0f,
+        targetValue = if (covering) 1f else 0f,
         // In over the profile picker (which looks the same under its profiles), out over Home.
-        animationSpec = tween(if (showSplash) 200 else 400),
+        animationSpec = tween(if (covering) 200 else 400),
         label = "startupSplashAlpha" // theme-check: ok: animation debug label
     )
-    val splashVisible by remember(showSplash) {
-        derivedStateOf { showSplash || animatedSplashAlpha.value > 0f }
+    val splashVisible by remember(covering) {
+        derivedStateOf { covering || animatedSplashAlpha.value > 0f }
     }
-    LaunchedEffect(splashVisible, showSplash, startupDestination) {
-        if (!splashVisible && !showSplash && startupDestination != StartupDestination.ProfileSelection) {
+    LaunchedEffect(splashVisible, covering, startupDestination) {
+        if (!splashVisible && !covering) picked.animation = null
+        if (!splashVisible && !covering && startupDestination != StartupDestination.ProfileSelection) {
+            picked.pickerSeen = false
             onSplashHidden()
         }
     }
@@ -50,7 +78,13 @@ internal fun StartupSplashOverlay(
         }
         val initialLaunch = remember { intro?.playing == true }
         if (initialLaunch && intro != null) {
-            LaunchAnimation(intro, fadingOut = !showSplash, modifier = modifier)
+            // Live TV fork: the intro stays on its last frame (with the loading spinner) until the
+            // app is ready, then fades straight into it; no second "Nuvio + IPTV" splash after it.
+            LaunchAnimation(intro, fadingOut = !covering, modifier = modifier)
+            return
+        }
+        picked.animation?.let {
+            LaunchAnimation(it, fadingOut = !covering, modifier = modifier)
             return
         }
         com.nuvio.tv.ui.components.StartupSplashScreen(
@@ -63,4 +97,10 @@ internal fun StartupSplashOverlay(
             modifier = modifier
         )
     }
+}
+
+/** What the splash remembers between the picker and Home. */
+private class PickedProfileSplash {
+    var pickerSeen = false
+    var animation: LaunchAnimationState? = null
 }

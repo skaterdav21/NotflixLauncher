@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -45,9 +44,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -58,6 +54,8 @@ import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinFocusFill
 
 /**
  * Picking a tile style, each shown with three of the user's own apps drawn in it, so the choice is seen
@@ -85,20 +83,13 @@ internal fun AppTileStyleDialog(
             items(options, key = { it.key }) { shape ->
                 val isSelected = shape == selected
                 val ring = NuvioTheme.colors.FocusRing
-                val cardShape = RoundedCornerShape(14.dp)
-                Card(
+                NuvioRowCard(
                     onClick = { onSelect(shape) },
-                    modifier = Modifier.mobileTap(onClick = { onSelect(shape) }).fillMaxWidth().then(if (isSelected) Modifier.focusRequester(first) else Modifier),
-                    shape = CardDefaults.shape(cardShape),
-                    colors = CardDefaults.colors(
-                        containerColor = Color.White.copy(alpha = if (isSelected) 0.09f else 0.05f),
-                        focusedContainerColor = ring.copy(alpha = 0.14f)
-                    ),
-                    border = CardDefaults.border(
-                        border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.07f)), shape = cardShape),
-                        focusedBorder = Border(BorderStroke(2.dp, ring), shape = cardShape)
-                    ),
-                    scale = CardDefaults.scale(focusedScale = 1f)
+                    modifier = Modifier.fillMaxWidth().then(if (isSelected) Modifier.focusRequester(first) else Modifier),
+                    shape = RoundedCornerShape(NuvioTheme.radii.lg),
+                    fill = Color.White.copy(alpha = if (isSelected) 0.09f else 0.05f),
+                    focusFill = skinFocusFill(ring.copy(alpha = 0.14f)), // theme-check: ok: Classic keeps its own tint
+                    edge = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.07f))
                 ) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
@@ -127,10 +118,10 @@ private fun PreviewTile(app: InstalledApp, shape: AppTileShape, load: suspend (I
     val bitmap by produceState<Bitmap?>(null, app.packageName, app.iconKey, shape) { value = load(app, shape) }
     val height: Dp = 40.dp
     val (width, clip: Shape) = when (shape) {
-        AppTileShape.BANNER -> height * (16f / 9f) to RoundedCornerShape(8.dp)
+        AppTileShape.BANNER -> height * (16f / 9f) to RoundedCornerShape(8.dp) // theme-check: ok: the tile's own shape
         AppTileShape.PILL -> 104.dp to RoundedCornerShape(50)
         AppTileShape.CIRCLE -> height to CircleShape
-        AppTileShape.ROUNDED_SQUARE -> height to RoundedCornerShape(11.dp)
+        AppTileShape.ROUNDED_SQUARE -> height to RoundedCornerShape(11.dp) // theme-check: ok: the tile's own shape
         AppTileShape.SQUARE -> height to RectangleShape
     }
     Box(

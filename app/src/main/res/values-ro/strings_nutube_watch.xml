@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Niciodată"</string>
+    <string name="nutube_sb_ask_all">"Întotdeauna"</string>
+    <string name="nutube_sb_ask_some">"%1$d din %2$d"</string>
+    <string name="nutube_still_watching_never">"Oprit"</string>
+    <string name="nutube_channel_pinned">"Fixat"</string>
+    <string name="nutube_hidden_rows_none">"Niciunul"</string>
+    <string name="nutube_channel_pin">"Fixează"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Autopromovare"</string>
+    <string name="nutube_sb_interaction">"Îndemnuri la apreciere și abonare"</string>
+    <string name="nutube_sb_intro">"Introduceri"</string>
+    <string name="nutube_sb_outro">"Încheieri și ecrane finale"</string>
+    <string name="nutube_sb_preview">"Previzualizări și recapitulări"</string>
+    <string name="nutube_sb_music_offtopic">"Părți fără muzică"</string>
+    <string name="nutube_sb_filler">"Umplutură"</string>
+    <string name="nutube_sb_highlight">"Momentul principal"</string>
+    <string name="nutube_sb_segment">"Segment video"</string>
+    <string name="nutube_sb_skipped">"Omis: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Sari la momentul principal?"</string>
+    <string name="nutube_sb_ask_title">"Întreabă înainte de a omite"</string>
+    <string name="nutube_sb_ask_sub">"Aceste tipuri arată un card care omite când apeși OK. Restul se omit singure."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Alege tipurile care întreabă întâi"</string>
+    <string name="nutube_sb_highlight_title">"Oferă saltul la momentul principal"</string>
+    <string name="nutube_sb_highlight_sub">"Când spectatorii au marcat cea mai bună parte a unui videoclip, în primele secunde apare un card care te duce la ea"</string>
+    <string name="nutube_still_watching_setting">"Întreabă dacă încă te uiți"</string>
+    <string name="nutube_still_watching_setting_sub">"Înainte ca redarea automată să pornească alt videoclip, dacă nu s-a apăsat niciun buton atâta timp"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abonați"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abonați"</string>
+    <string name="nutube_channel_play_newest">"Redă cel mai nou"</string>
+    <string name="nutube_channel_subscribed">"Abonat"</string>
+    <string name="nutube_channel_newest">"Cel mai nou: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fixat. Îl găsești în linia Fixate de sub file."</string>
+    <string name="nutube_channel_unpinned_toast">"Scos din linia Fixate"</string>
+    <string name="nutube_pinned_unpin">"Anulează fixarea"</string>
+    <string name="nutube_hide_row">"Ascunde acest rând"</string>
+    <string name="nutube_hide_row_desc">"„%1$s” nu mai apare în Acasă"</string>
+    <string name="nutube_hide_row_toast">"Rând ascuns. Îl readuci din Setări › nuTube › Rânduri ascunse din Acasă."</string>
+    <string name="nutube_hidden_rows_title">"Rânduri ascunse din Acasă"</string>
+    <string name="nutube_hidden_rows_sub">"Rândurile ascunse din meniul unui card. Alege unul ca să-l afișezi din nou."</string>
+    <string name="nutube_hidden_rows_show">"Afișează din nou în Acasă"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"După %1$d oră"</item>
+        <item quantity="few">"După %1$d ore"</item>
+        <item quantity="other">"După %1$d de ore"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Abonează-te"</string>
+    <string name="nutube_upright_title">"Videoclipuri pe verticală"</string>
+    <string name="nutube_upright_sub">"Pe telefon, videoclipul se redă sus, cu detaliile și videoclipurile similare dedesubt, ca în aplicația YouTube. Întoarce telefonul pe orizontală sau apasă butonul de ecran complet pentru ecran complet."</string>
+    <string name="nutube_full_screen">"Ecran complet"</string>
+    <string name="nutube_full_screen_exit">"Ieși din ecran complet"</string>
+</resources>

@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Vissza: csoport választása</string>
     <string name="iptv_gx_reading_epg_lists">A műsorújságok csatornalistáinak olvasása…</string>
     <string name="iptv_gx_save">Mentés</string>
-    <string name="iptv_gx_pin_wrong">\"Hibás PIN, próbáld újra\"</string>
+    <string name="iptv_gx_pin_wrong">"Hibás PIN, próbáld újra"</string>
     <string name="iptv_gx_pin_remove">Add meg a PIN-kódodat a zár eltávolításához</string>
     <string name="iptv_gx_pin_locked">„%1$s” zárolva van. Add meg a PIN-kódodat</string>
     <string name="iptv_gx_remove_lock">Zár eltávolítása</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Minden csatorna megjelenítése?</string>
     <string name="iptv_gx_cancel">Mégse</string>
     <string name="iptv_gx_hide_all">Mind elrejtése</string>
-    <string name="iptv_gx_show_all">\"Összes mutatása\"</string>
+    <string name="iptv_gx_show_all">"Összes mutatása"</string>
     <string name="iptv_gx_clear_recent">Nemrég nézett törlése</string>
     <string name="iptv_gx_rename_group">Csoport átnevezése…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Hagyd üresen a lejátszási lista nevének használatához</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Nincs műsorinformáció</string>
     <string name="iptv_gx_tag_live">ÉLŐ</string>
     <string name="iptv_gx_tag_new">ÚJ</string>
-    <string name="iptv_gx_a11y_moving">\"Mozgatás\"</string>
+    <string name="iptv_gx_a11y_moving">"Mozgatás"</string>
     <string name="iptv_gx_a11y_can_move">Mozgatható</string>
     <string name="iptv_gx_a11y_picked">Kiválasztva</string>
     <string name="iptv_gx_a11y_shown">Látható</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Hozzáadás a kedvencekhez</string>
     <string name="iptv_gx_h_edit_channel">Csatorna szerkesztése</string>
     <string name="iptv_gx_h_hide_arrange">Elrejtés és rendezés</string>
-    <string name="iptv_gx_h_guide">\"Műsorújság\"</string>
+    <string name="iptv_gx_h_guide">"Műsorújság"</string>
     <string name="iptv_gx_assigned">Hozzárendelve: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatikus: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatikus: nem található műsorújság</string>
@@ -126,4 +126,17 @@
     <string name="iptv_gx_logo_phone_title">Logó ehhez: %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Illeszd be a logó webcímét (egy képhivatkozást, amely .png, .jpg, .svg… végződésű), majd koppints a Küldés a tévére lehetőségre.</string>
     <string name="iptv_gx_logo_not_address">Ez nem webcím (http:// vagy https:// előtaggal kell kezdődnie). Próbáld újra a telefonodról.</string>
+    <string name="iptv_gx_logo_src_library">"%1$s könyvtár"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d kedvenc ebben a csoportban"</item>
+        <item quantity="other">"%d kedvenc ebben a csoportban"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d csatorna másolása ide…"</item>
+        <item quantity="other">"%d csatorna másolása ide…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d csatorna átmásolva ide: %2$s"</item>
+        <item quantity="other">"%1$d csatorna átmásolva ide: %2$s"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Pritisni i drži utakmicu da je gledaš ovde dok pregledaš. Dodir otvara informacije o utakmici."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Pritisni i drži utakmicu da je gledaš ovde dok pregledaš."</string>
+    <string name="sportsui_on_channel_hold_touch">"Na %1$s  ·  Pritisni i drži za gledanje ovde"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Na tvojim kanalima: %1$d  ·  Pritisni i drži za gledanje ovde"</string>
+    <string name="sportsui_finished_ok_results_touch">"Završeno  ·  Dodir: rezultati, najbolji trenuci i snimci"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Još nije pronađeno na tvojim kanalima  ·  Dodir: stranica utakmice"</string>
+    <string name="sportsui_team_card_touch">"Dodirni tim za njegovu karticu"</string>
+    <string name="sportsui_networks_hint_touch">"Dodir: gledaj  ·  Pritisni i drži: druge kopije, izbor kanala"</string>
+    <string name="sportsui_ok_stop_following_touch">"Dodirni neki da prestaneš da ga pratiš"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Ništa nije zakazano. U vodiču pritisni i drži emisiju, pa izaberi Snimi."</string>
+    <string name="iptv_recui_empty_series_touch">"Nema serija za snimanje. U vodiču pritisni i drži emisiju, pa izaberi Snimi seriju."</string>
+    <string name="iptv_recordings_guide_hold_touch">"U Live TV vodiču pritisni i drži emisiju, pa izaberi Snimi ili Snimi seriju. Uz + Novi snimak zakazuješ po vremenu ili ključnoj reči."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Za otkazivanje pritisni i drži ovaj snimak"</string>
+    <string name="iptv_calendar_hold_more_touch">"Pritisni i drži  Više opcija"</string>
+    <string name="iptv_calendar_show_again_touch">"Dodir: ponovo prikaži u Kalendaru"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Dodir ga pušta (ili snima, ako još nije počelo) · Pritisni i drži za snimanje"</string>
+    <string name="iptv_calendar_forget_touch">"Dodir: zaboravi (Kalendar opet sam bira kanal)"</string>
+    <string name="iptv_gx_empty_search_touch">"Dodirni Grupe iznad kanala, pa Pretraga."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Otkad je aplikacija pokrenuta."</string>
+    <string name="nutube_hold_like_touch">"Pritisni i drži komentar da ti se svidi."</string>
+    <string name="home_rows_option_hold_page_touch">"Pritisni i drži za stranicu utakmice"</string>
+    <string name="home_rows_option_hold_play_touch">"Pritisni i drži da odmah pustiš utakmicu"</string>
+    <string name="nutube_tab_order_hint_touch">"Dodirnite karticu da je uzmete, pa dodirnite mesto gde ide."</string>
+    <string name="mobile_more">"Više"</string>
+    <string name="mobile_switch_profile">"Promeni profil"</string>
+    <string name="mobile_move_hint_touch">Dodirnite mesto na koje treba da ide.</string>
+    <string name="mobile_order_hint_touch">Dodirnite stavku da je uzmete, pa mesto na koje treba da ide.</string>
+    <string name="pip_size_sub_touch">Koliko je velik mali prozor, za nuTube i TV uživo. Dodirnite ga za dugmad: pauza, ceo ekran, pomeranje i zatvaranje.</string>
+</resources>

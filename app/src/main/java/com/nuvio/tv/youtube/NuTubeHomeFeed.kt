@@ -41,7 +41,7 @@ object NuTubeHomeFeed {
     fun load(context: Context, source: String): List<NuTubeHomeVideo> {
         cache[source]?.takeIf { System.currentTimeMillis() - it.first < FRESH_MS }?.let { return it.second }
         val videos = runCatching {
-            val engine = YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+            val engine = YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
             if ((source == SUBSCRIPTIONS || source == HISTORY) && !engine.signInService.isSigned) return@runCatching emptyList()
             val content = engine.contentService
             val items = when (source) {

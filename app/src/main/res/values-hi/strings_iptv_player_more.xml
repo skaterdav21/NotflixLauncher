@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_audio">ऑडियो</string>
     <string name="iptv_pl_si_captions">कैप्शन</string>
     <string name="iptv_pl_si_buffered">बफ़र किया गया</string>
+    <string name="iptv_pl_no_channel">"चैनल %1$s नहीं है"</string>
+    <string name="iptv_pl_no_sources">"कोई सोर्स नहीं मिला"</string>
+    <string name="iptv_pl_switching_source">"सोर्स बदला जा रहा है…"</string>
+    <string name="iptv_pl_source_failed">"वह सोर्स नहीं चल सका"</string>
+    <string name="iptv_pl_si_shape_ignored">"(स्ट्रीम का आकार अनदेखा किया गया: इसमें %1$s लिखा है)"</string>
+    <string name="iptv_pl_si_shape_stream">"(स्ट्रीम का आकार)"</string>
+    <string name="iptv_pl_si_full_hd">"फ़ुल HD"</string>
+    <string name="iptv_pl_si_video">"वीडियो"</string>
+    <string name="iptv_pl_si_source">"सोर्स"</string>
 </resources>

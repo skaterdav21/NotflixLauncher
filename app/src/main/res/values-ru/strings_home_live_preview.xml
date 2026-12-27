@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Прямой эфир на современной главной</string>
+    <string name="home_live_keep">Не останавливать эфир на главной</string>
+    <string name="home_live_keep_hint">Превью телегида остаётся справа, пока вы смотрите фильмы и сериалы.</string>
+    <string name="home_live_rows">Превью каналов на главной</string>
+    <string name="home_live_rows_hint">Нажмите OK на канале для превью. Ещё раз OK — на весь экран. «Назад» вернёт в телегид.</string>
+    <string name="home_live_mute">Без звука в превью на главной</string>
+    <string name="home_live_mute_hint">Звук вернётся, когда вы вернётесь в прямой эфир.</string>
+    <string name="home_live_timeout">Длительность превью на главной</string>
+    <string name="home_live_timeout_hint">Останавливать трансляцию через это время на главной.</string>
+    <string name="home_live_never">Никогда</string>
+    <string name="home_live_error">Канал недоступен. Выберите его ещё раз, чтобы повторить.</string>
+</resources>

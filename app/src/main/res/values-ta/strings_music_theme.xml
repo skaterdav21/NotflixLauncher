@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_quality_low">"குறைவு"</string>
+    <string name="music_quality_high">"அதிகம்"</string>
+    <string name="music_quality_medium">"நடுத்தரம்"</string>
+    <string name="music_notification_ready">"இயக்கத் தயார்"</string>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d பாடல்"</item>
+        <item quantity="other">"%1$d பாடல்கள்"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d கோப்புறை"</item>
+        <item quantity="other">"%1$d கோப்புறைகள்"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d பாடல் · விட்ட இடத்தில் தொடருங்கள்"</item>
+        <item quantity="other">"%1$d பாடல்கள் · விட்ட இடத்தில் தொடருங்கள்"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d பாடல் · நீங்கள் திரும்பத் திரும்பக் கேட்பது"</item>
+        <item quantity="other">"%1$d பாடல்கள் · நீங்கள் திரும்பத் திரும்பக் கேட்பவை"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d பிளேலிஸ்ட் · இந்தச் சாதனத்திலும் YouTube Music இலும்"</item>
+        <item quantity="other">"%1$d பிளேலிஸ்ட்கள் · இந்தச் சாதனத்திலும் YouTube Music இலும்"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d கலைஞர் · YouTube Music இல் நீங்கள் பின்தொடர்பவர்"</item>
+        <item quantity="other">"%1$d கலைஞர்கள் · YouTube Music இல் நீங்கள் பின்தொடர்பவர்கள்"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d பாடல் · %2$s · ஆஃப்லைனில் ஒலிக்கும்"</item>
+        <item quantity="other">"%1$d பாடல்கள் · %2$s · ஆஃப்லைனில் ஒலிக்கும்"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"இந்தச் சாதனத்தில் %1$s"</string>
+    <string name="music_downloads_size_free">"%1$s காலி"</string>
+    <string name="music_downloads_active_and_saved">"%1$d பதிவிறங்குகிறது · %2$d இந்தச் சாதனத்தில்"</string>
+    <string name="music_emby_page_title">"Emby இசை"</string>
+    <string name="music_emby_reading_albums">"உங்கள் ஆல்பங்களைப் படிக்கிறது…"</string>
+    <string name="music_emby_reading_tracks">"பாடல்களைப் படிக்கிறது…"</string>
+    <string name="music_emby_albums_error">"ஆல்பங்களைப் படிக்க முடியவில்லை."</string>
+    <string name="music_emby_album_error">"இந்த ஆல்பத்தைப் படிக்க முடியவில்லை."</string>
+    <string name="music_emby_no_albums">"இந்தச் சேவையகத்தில் இசை ஆல்பங்கள் இல்லை. நூலகம் உங்கள் பயனருடன் பகிரப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."</string>
+    <string name="music_emby_no_tracks">"இந்த ஆல்பத்தில் பாடல்கள் இல்லை."</string>
+    <string name="music_webdav_root">"இசை நூலகம்"</string>
+    <string name="music_webdav_folder">"கோப்புறை"</string>
+    <string name="music_webdav_folder_error">"அந்தக் கோப்புறையைப் படிக்க முடியவில்லை."</string>
+    <string name="music_gemini_suggestions_on">"பரிந்துரைகள் ஆன்"</string>
+    <string name="music_gemini_suggestions_off">"பரிந்துரைகள் ஆஃப்"</string>
+    <string name="music_gemini_paste_first">"முதலில் Gemini API விசையை ஒட்டவும்."</string>
+    <string name="music_gemini_add_first">"முதலில் Gemini API விசையைச் சேர்க்கவும்."</string>
+    <string name="music_gemini_key_saved">"Gemini விசை சேமிக்கப்பட்டது."</string>
+    <string name="music_gemini_key_removed">"Gemini விசை அகற்றப்பட்டது."</string>
+    <string name="music_gemini_nothing_playable">"Gemini இம்முறை இயக்கக்கூடிய எதையும் தரவில்லை."</string>
+    <string name="music_gemini_updated">"Gemini பரிந்துரைகள் புதுப்பிக்கப்பட்டன."</string>
+    <string name="music_gemini_failed">"Gemini பரிந்துரைகளைப் பெற முடியவில்லை."</string>
+    <string name="music_gemini_cleared">"பரிந்துரைகள் அழிக்கப்பட்டன."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d பரிந்துரை தயார்; %2$d கிடைக்கவில்லை."</item>
+        <item quantity="other">"%1$d பரிந்துரைகள் தயார்; %2$d கிடைக்கவில்லை."</item>
+    </plurals>
+    <string name="music_local_needs_access">"இசைக் கோப்புகளை ஸ்கேன் செய்யச் சேமிப்பக அணுகல் தேவை."</string>
+    <string name="music_local_scan_failed">"உள்ளூர் இசை ஸ்கேன் தோல்வி."</string>
+    <string name="music_source_download">"பதிவிறக்கு"</string>
+    <string name="music_source_addon">"ஆடான்"</string>
+    <string name="music_lyrics_none">"இப்பாடலுக்கு வரிகள் இல்லை."</string>
+    <string name="music_quality_low_detail">"~96 kbps · தரவு சேமிப்பு"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"கிடைப்பதில் சிறந்தது"</string>
+    <string name="music_lossless_via">"lossless திறனுள்ள வெளியீடு: %1$s"</string>
+    <string name="music_lossless_no">"தற்போதைய வெளியீடு lossless ஒலியை ஏற்காது"</string>
+    <string name="music_output_usb">"USB ஒலி"</string>
+    <string name="music_output_wired">"கம்பி வெளியீடு"</string>
+    <string name="music_output_dock">"டாக்"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+</resources>

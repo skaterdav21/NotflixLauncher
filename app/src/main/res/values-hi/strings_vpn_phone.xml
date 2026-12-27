@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"अपने फ़ोन से जोड़ें"</string>
+    <string name="vpn_phone_send">"टीवी पर भेजें"</string>
+    <string name="vpn_phone_add_detail">"QR कोड स्कैन करें, फिर फ़ोन पर WireGuard .conf, OpenVPN .ovpn या सर्टिफ़िकेट ZIP चुनें"</string>
+    <string name="vpn_phone_dialog_title">"अपने फ़ोन से VPN प्रोफ़ाइल जोड़ें"</string>
+    <string name="vpn_phone_steps">"1. फ़ोन को इसी टीवी वाले Wi‑Fi से जोड़ें।\n2. फ़ोन के कैमरे से कोड स्कैन करें।\n3. फ़ाइल चुनें और \"टीवी पर भेजें\" पर टैप करें।"</string>
+    <string name="vpn_phone_no_network">"फ़ोन से VPN प्रोफ़ाइल जोड़ने के लिए इस टीवी को घर के Wi‑Fi या नेटवर्क से कनेक्ट करें।"</string>
+    <string name="vpn_phone_waiting">"आपके फ़ोन का इंतज़ार…"</string>
+    <string name="vpn_phone_received_tv">"प्रोफ़ाइल मिल गई। सहेजी जा रही है…"</string>
+    <string name="vpn_phone_title">"VPN प्रोफ़ाइल जोड़ें"</string>
+    <string name="vpn_phone_heading">"अपने टीवी पर VPN प्रोफ़ाइल भेजें"</string>
+    <string name="vpn_phone_instructions">"अपने VPN प्रोवाइडर की WireGuard .conf, OpenVPN .ovpn या सर्टिफ़िकेट ZIP चुनें। टीवी उसे जाँचकर एन्क्रिप्ट करके सहेजता है।"</string>
+    <string name="vpn_phone_choose">"फ़ाइल चुनें"</string>
+    <string name="vpn_phone_received">"भेज दिया। अपना टीवी देखें।"</string>
+    <string name="vpn_phone_too_large">"वह फ़ाइल बहुत बड़ी है। VPN प्रोफ़ाइल 1 MB से छोटी होती हैं।"</string>
+    <string name="vpn_phone_nothing">"पहले फ़ाइल चुनें।"</string>
+    <string name="vpn_phone_private_note">"फ़ाइल में आपकी VPN की हैं। यह सीधे आपके टीवी पर जाती है और कहीं और नहीं सहेजी जाती।"</string>
+</resources>

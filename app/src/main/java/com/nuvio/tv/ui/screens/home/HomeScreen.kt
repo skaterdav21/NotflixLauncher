@@ -36,7 +36,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -77,6 +76,8 @@ private data class HomePosterOptionsTarget(
 
 internal val LocalHomeContinueWatchingDownload = compositionLocalOf<(ContinueWatchingItem) -> (() -> Unit)?> { { null } }
 
+/** Under the splash: time for the first cards to draw their pictures. */
+private const val HOME_SETTLE_MS = 600L
 private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -100,7 +101,8 @@ fun HomeScreen(
     onOpenMusic: () -> Unit = {},
     onOpenLibrary: () -> Unit = {}, // The gear panel's Library button
     /** Empty Home without add-ons: shortcut to the add-on manager (install by link or QR). */
-    onNavigateToAddons: () -> Unit = {}
+    onNavigateToAddons: () -> Unit = {},
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {} // Watch Party in the gear panel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val notflix = LocalNotflixPresentation.current.active
@@ -206,6 +208,7 @@ fun HomeScreen(
             onHide = { item -> viewModel.hideTitle(item) }
         )
     }
+    val onFolderLongPress = homeMixMenu(onOpen = onNavigateToFolderDetail)
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -382,10 +385,22 @@ fun HomeScreen(
         sharedSplashEnabled = LocalStartupSplashEnabled.current,
         startupComplete = startupLoadingState?.complete != false
     )
-    LaunchedEffect(showStartupLoader, startupLoadingState, notflix, uiState.notflixCatalog.configured) {
-        if (!showStartupLoader || (notflix && uiState.layoutPreferencesReady && uiState.notflixCatalog.configured)) {
+    // The full hero loads along with the rows, and the splash stays until its picture is up and the rows' first
+    // pictures have had a moment (HeroLandingViewModel gives up waiting by itself). Notflix has no full hero.
+    val heroReady = if (!notflix && uiState.homeLayout == HomeLayout.MODERN && !com.nuvio.tv.mobile.rememberIsMobileView()) {
+        hiltViewModel<HeroLandingViewModel>().ready.collectAsStateWithLifecycle().value
+    } else {
+        true
+    }
+    LaunchedEffect(showStartupLoader, heroReady, startupLoadingState, notflix, uiState.notflixCatalog.configured) {
+        // Notflix shows its own loading state, so its splash ends once its catalog is set up.
+        if (notflix && uiState.layoutPreferencesReady && uiState.notflixCatalog.configured) {
             startupLoadingState?.complete = true
+            return@LaunchedEffect
         }
+        if (showStartupLoader || !heroReady) return@LaunchedEffect
+        delay(HOME_SETTLE_MS)
+        startupLoadingState?.complete = true
     }
 
     HiddenTitleUndoScope(active = notflix) {
@@ -510,7 +525,10 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
+                        // Every catalog failed (no connection, say): that and Retry, not "no catalogs".
+                        val failure by viewModel.catalogsFailure.collectAsStateWithLifecycle()
+                        failure?.let { ErrorState(message = it, onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }) }
+                        if (failure == null) Text(
                             text = stringResource(R.string.web_no_catalogs),
                             style = MaterialTheme.typography.bodyLarge,
                             color = NuvioTheme.colors.TextSecondary
@@ -586,7 +604,8 @@ fun HomeScreen(
                                 // Hero Landing (HeroLanding.kt): a full-screen hero over the rows, when the setting is on.
                                 HomeLayout.MODERN -> HeroLandingHost(
                                     onOpen = { itemId, apiType -> onNavigateToDetailStable(itemId, apiType, "") },
-                                    scrollToTopTrigger = scrollToTopTrigger
+                                    scrollToTopTrigger = scrollToTopTrigger,
+                                    actions = rememberHeroTitleActions(viewModel, uiState)
                                 ) {
                                     ModernHomeRoute(
                                         viewModel = viewModel,
@@ -599,7 +618,8 @@ fun HomeScreen(
                                         showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
                                         onNavigateToFolderDetail = onNavigateToFolderDetailStable,
                                         isCatalogItemWatched = isCatalogItemWatched,
-                                        onCatalogItemLongPress = onCatalogItemLongPress
+                                        onCatalogItemLongPress = onCatalogItemLongPress,
+                                        onFolderLongPress = onFolderLongPress
                                     )
                                 }
                             }
@@ -626,8 +646,8 @@ fun HomeScreen(
                     .align(Alignment.TopCenter)
                     .padding(top = NuvioTheme.spacing.xl)
                     .background(
-                        color = Color(0xFF5A1C1C),
-                        shape = RoundedCornerShape(10.dp)
+                        color = NuvioTheme.colors.ErrorContainer,
+                        shape = RoundedCornerShape(NuvioTheme.skin.parts.overlayCorner)
                     )
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             ) {
@@ -645,14 +665,15 @@ fun HomeScreen(
         // Top-right buttons (Downloads now lives in Library, as in Nuvio One). Notflix has its own top bar.
         // Notflix Launcher: the Notflix home keeps them too (clock, weather, notifications, quick settings, inputs,
         // music); Up from the billboard reaches the bar and Down returns to Home.
-        if (!notflix) LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
+        if (!notflix) LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary, onOpenWatchParty = onOpenWatchParty)
         else if (!com.nuvio.tv.mobile.rememberIsMobileView()) {
             val notflixNavigation = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.navigation
             // The classic loader flag can stay up under Notflix, which shows its own loading state.
             LauncherHomeOverlays(scrollToTopTrigger, false, onNavigateToSettings, onOpenMusic, onOpenLibrary,
                 headerFocusRequester = notflixHeaderFocus,
                 headerVisible = notflixNavigation?.homeBrowsing != true,
-                onHeaderDown = { notflixNavigation?.homeDown?.invoke() })
+                onHeaderDown = { notflixNavigation?.homeDown?.invoke() },
+                onOpenWatchParty = onOpenWatchParty)
         }
         uiState.hiddenTitleUndo?.takeIf { !notflix || it.profileId == viewModel.profileManager.activeProfileId.value }?.let { undo ->
             HiddenTitleUndoNotice(
@@ -691,6 +712,8 @@ fun HomeScreen(
             isLibraryPending = statusKey in uiState.posterLibraryPending,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
+            discoverItem = item.takeIf { playlist == null },
+            discoverAddonBaseUrl = selectedPoster.addonBaseUrl,
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
                 posterOptionsTarget = null
@@ -879,7 +902,8 @@ private fun ModernHomeRoute(
     showContinueWatchingManualPlayOption: Boolean,
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
     isCatalogItemWatched: (MetaPreview) -> Boolean,
-    onCatalogItemLongPress: (MetaPreview, String) -> Unit
+    onCatalogItemLongPress: (MetaPreview, String) -> Unit,
+    onFolderLongPress: (String, String) -> Unit
 ) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
@@ -1010,6 +1034,7 @@ private fun ModernHomeRoute(
         isCatalogItemWatched = isCatalogItemWatched,
         onCatalogItemLongPress = onCatalogItemLongPress,
         onNavigateToFolderDetail = onNavigateToFolderDetail,
+        onFolderLongPress = onFolderLongPress,
         onItemFocus = remember(viewModel) {
             { item -> viewModel.onItemFocus(item) }
         },

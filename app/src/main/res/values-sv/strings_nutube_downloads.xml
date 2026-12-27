@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Ladda ned</string>
+    <string name="nutube_downloaded">Nedladdad</string>
+    <string name="nutube_dl_where_shown">Sparad i Nedladdningar › Videor</string>
+    <string name="nutube_dl_saved">Sparad i Nedladdningar</string>
+    <string name="nutube_dl_in_progress">Laddar ned…</string>
+    <string name="nutube_dl_finding">Hämtar kvaliteter…</string>
+    <string name="nutube_dl_save_to">Spara i</string>
+    <string name="nutube_dl_save_videos_to">Spara nuTube-videor i</string>
+    <string name="nutube_dl_save_videos_hint">Hit går nedladdningar från nuTube. Väljer du ingen egen mapp hamnar de med dina andra nedladdningar.</string>
+    <string name="nutube_dl_same_as_downloads">Samma som Filmer och serier</string>
+    <string name="nutube_dl_own_folder">En egen mapp</string>
+    <string name="nutube_dl_videos">Videor</string>
+    <string name="nutube_dl_none_saved">Inga videor nedladdade än. Använd Ladda ned i nuTube-spelaren.</string>
+    <string name="nutube_dl_watched">Sett %1$d %%</string>
+    <string name="nutube_dl_resume">Fortsätt</string>
+    <string name="nutube_dl_play_from_start">Spela från början</string>
+    <string name="nutube_dl_open_channel">Öppna kanal</string>
+    <string name="nutube_dl_err_expired">Nedladdningslänken för videon har gått ut. Öppna den i nuTube och välj Ladda ned igen.</string>
+    <string name="nutube_dl_err_sound">Videon har ingen ljudfil att spara.</string>
+    <string name="nutube_dl_err_live">Livesändningar kan inte laddas ned.</string>
+    <string name="nutube_dl_err_none">Den här videon kan inte laddas ned.</string>
+</resources>

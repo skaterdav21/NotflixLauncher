@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -25,20 +27,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import com.nuvio.tv.R
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The Sports page's right side when nothing is playing in the video window: the highlighted game
@@ -49,33 +56,38 @@ import com.nuvio.tv.R
  * the picked league has nothing on the day ("Showing the next match day").
  */
 
-/** A league's button on All Events' league row: its mark and name, filled with the theme colour when picked. */
+/** A league's button on All Events' league row: its mark and name. */
 @Composable
 internal fun LeagueChip(league: League?, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    Row(
+    // Modern Interface: the design's league circle (its logo in a round tile, the name under it).
+    val ring = NuvioTheme.colors.FocusRing
+    val accent = NuvioTheme.colors.Secondary
+    Column(
         modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> SportsLook.CardRaised
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
+            .width(70.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = if (league != null) 5.dp else 12.dp, end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (league != null) {
-            LeagueMark(league, 22.dp)
-            Spacer(Modifier.width(7.dp))
+        Box(
+            Modifier.size(50.dp).clip(CircleShape)
+                .background(if (selected) com.nuvio.tv.livetv.ui.ModernLook.CardRaised else com.nuvio.tv.livetv.ui.ModernLook.Card)
+                .border(
+                    if (focused) 3.dp else if (selected) 2.dp else 1.dp,
+                    if (focused) ring else if (selected) accent else com.nuvio.tv.livetv.ui.ModernLook.Divider,
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (league != null) LeagueMark(league, 30.dp)
+            else LiveText(stringResource(R.string.sportsui_all), color = Color.White, size = 13.sp, weight = FontWeight.Black)
         }
-        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(3.dp))
+        LiveText(
+            label, color = if (selected || focused) Color.White else SportsLook.Dim, size = 10.sp,
+            weight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1, align = TextAlign.Center
+        )
     }
 }
 
@@ -103,6 +115,7 @@ internal fun NextMatchDayNote(text: String, sub: String) {
 @Composable
 internal fun HubIdlePanel(
     focusedId: State<String?>,
+    listState: LazyListState,
     shown: List<SportsEvent>,
     matches: Map<String, List<ChannelMatch>>,
     settings: SportsSettings,
@@ -112,8 +125,17 @@ internal fun HubIdlePanel(
     viewModel: SportsViewModel,
     modifier: Modifier = Modifier
 ) {
-    val id = focusedId.value
-    val ev = shown.firstOrNull { it.id == id } ?: shown.firstOrNull()
+    var previewId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(focusedId, listState) {
+        // Keep the highlight responsive without rebuilding the scoreboard and standings
+        // for every card passed while the game list is being scrolled.
+        snapshotFlow { focusedId.value }.collectLatest { id ->
+            delay(ROW_PREVIEW_DELAY_MS)
+            snapshotFlow { !listState.isScrollInProgress }.first { it }
+            previewId = id
+        }
+    }
+    val ev = shown.firstOrNull { it.id == previewId } ?: shown.firstOrNull()
     Column(modifier) {
         if (ev == null) {
             Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(16.dp)) {
@@ -132,11 +154,13 @@ internal fun HubIdlePanel(
         Spacer(Modifier.height(6.dp))
         LiveText(
             when {
-                !hasChannels -> sportsText(R.string.sportsui_no_playlist_yet)
-                ms.isEmpty() && ev.state == GameState.POST -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_finished_ok_results, R.string.sportsui_finished_ok_results_touch))
-                ms.isEmpty() -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_not_found_ok_page, R.string.sportsui_not_found_ok_page_touch))
-                ms.size == 1 -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_channel_hold, R.string.sportsui_on_channel_hold_touch), ms[0].channel.name)
-                else -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), ms.size)
+                !hasChannels -> stringResource(R.string.iptv_sports_no_playlist_watch_here)
+                ms.isEmpty() && ev.state == GameState.POST -> stringResource(R.string.iptv_sports_finished_ok_results)
+                ev.state == GameState.LIVE && settings.gameAutoplay != SportsAutoplayMode.OFF ->
+                    stringResource(R.string.iptv_sports_hub_live_autoplay)
+                ms.isEmpty() -> stringResource(R.string.iptv_sports_not_found_ok_page)
+                ms.size == 1 -> stringResource(R.string.iptv_sports_on_channel_hold_ok, ms[0].channel.name)
+                else -> stringResource(R.string.iptv_sports_on_channels_hold_ok, ms.size)
             },
             color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)
@@ -196,6 +220,7 @@ private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: Spo
         return
     }
     val shown = remember(ms) { ms.take(5) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val clock = if (now > 0L) now else System.currentTimeMillis()
     var guideNow by remember(ev.id) { mutableStateOf<Map<String, com.nuvio.tv.livetv.model.EpgProgram?>>(emptyMap()) }
     val keys = remember(shown) { shown.filter { it.channel.sourceId != SportsAddonSource.SOURCE_ID }.map { it.channel.key }.distinct() }
@@ -206,7 +231,7 @@ private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: Spo
     LiveText(sportsText(R.string.sportsui_on_your_channels), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
     shown.forEach { m ->
         val line = if (ev.state == GameState.POST || m.channel.sourceId == SportsAddonSource.SOURCE_ID) null
-        else guideLine(ev, m, guideNow[m.channel.key], clock, use24h)
+        else guideLine(context, ev, m, guideNow[m.channel.key], clock, use24h)
         Row(
             Modifier.fillMaxWidth().padding(bottom = 4.dp).sportsFrame(false, accent = NuvioTheme.colors.Secondary, radius = 10.dp)
                 .padding(horizontal = 12.dp, vertical = if (line != null) 5.dp else 8.dp),
@@ -251,15 +276,18 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
         Column(Modifier.fillMaxHeight()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)) {
                 LiveText(
-                    if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_league_standings, league?.name ?: sportsText(R.string.sportsui_league)) else sportsText(R.string.sportsui_league_table, league?.name ?: sportsText(R.string.sportsui_league)),
-                    color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Black
+                    stringResource(
+                        if (table.kind == StandingsKind.RACING) R.string.iptv_sports_league_standings else R.string.iptv_sports_league_table,
+                        league?.name ?: stringResource(R.string.iptv_sports_league)
+                    ),
+                    color = Color.White, size = 13.sp, weight = FontWeight.Black
                 )
             }
             Row(Modifier.fillMaxWidth().padding(end = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(POS_W))
                 LiveText(
-                    if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_driver_caps) else sportsText(R.string.sportsui_col_team),
-                    color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
+                    stringResource(if (table.kind == StandingsKind.RACING) R.string.iptv_sports_table_driver else R.string.iptv_sports_table_team),
+                    color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black,
                     modifier = Modifier.weight(1f).padding(start = 28.dp)
                 )
                 columns.forEach { c ->
@@ -271,7 +299,7 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
                 if (w.title != null) {
                     LiveText(
                         w.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
-                        modifier = Modifier.padding(start = 6.dp, top = if (wi == 0) 2.dp else 6.dp, bottom = 2.dp)
+                        modifier = Modifier.spokenHeading().padding(start = 6.dp, top = if (wi == 0) 2.dp else 6.dp, bottom = 2.dp)
                     )
                 } else if (wi > 0) {
                     LiveText("···", color = SportsLook.Faint, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 12.dp))

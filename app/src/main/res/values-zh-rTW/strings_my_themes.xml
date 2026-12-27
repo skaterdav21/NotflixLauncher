@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">你的主題</string>
+    <string name="my_themes_about">你或他人製作的主題，隨此個人檔案儲存</string>
+    <string name="my_themes_add">新增或製作主題</string>
+    <string name="my_themes_yours">你自己的主題</string>
+    <string name="my_themes_by">作者：%1$s</string>
+    <string name="my_themes_scan">用手機掃描，或在同一網路的電腦上開啟此網址</string>
+    <string name="my_themes_added">已新增並套用 %1$s</string>
+    <string name="my_themes_full">一個個人檔案無法再新增更多主題。請先移除一個。</string>
+    <string name="my_themes_remove_about">如果正在使用，將換回 Classic。</string>
+    <string name="my_themes_web_file">新增主題檔案</string>
+    <string name="my_themes_web_choose">選擇檔案</string>
+    <string name="my_themes_web_wrong">這不是主題檔案。</string>
+    <string name="my_themes_web_make">自己製作</string>
+    <string name="my_themes_web_make_about">按「新增」後電視會隨之改變。用相同名稱再按一次即可繼續修改。</string>
+    <string name="my_themes_web_start">起始主題</string>
+    <string name="my_themes_web_name">主題名稱</string>
+    <string name="my_themes_web_maker">作者</string>
+    <string name="my_themes_web_colors">顏色</string>
+    <string name="my_themes_web_page">頁面</string>
+    <string name="my_themes_web_panel">選單和視窗</string>
+    <string name="my_themes_web_card">卡片</string>
+    <string name="my_themes_web_accent">強調色</string>
+    <string name="my_themes_web_ring">醒目提示邊框</string>
+    <string name="my_themes_web_menu">醒目提示的選單列</string>
+    <string name="my_themes_web_quiet">次要文字</string>
+    <string name="my_themes_web_corners">圓角</string>
+    <string name="my_themes_web_buttons">按鈕</string>
+    <string name="my_themes_web_rows">列</string>
+    <string name="my_themes_web_windows">視窗</string>
+    <string name="my_themes_web_glow">醒目提示周圍的光暈</string>
+    <string name="my_themes_web_add">新增到 Nuvio</string>
+    <string name="my_themes_web_save">儲存以分享</string>
+</resources>

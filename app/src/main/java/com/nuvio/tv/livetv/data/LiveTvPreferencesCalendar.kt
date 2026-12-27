@@ -9,6 +9,12 @@ import com.nuvio.tv.livetv.model.OpenGroup
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Keys
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.GuideChannelFilters
+import com.nuvio.tv.livetv.model.GuideListings
+import kotlinx.coroutines.flow.onEach
 
 // Each Nuvio profile has its own followed and hidden shows, and a profile starts with none.
 // The first profile keeps the original keys; the others use the same names with "_p<id>".
@@ -43,7 +49,7 @@ suspend fun LiveTvPreferences.saveListChannelDefs(profileId: Int, json: String) 
 
 // ---------- settings ----------
 internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSettings) {
-    // Menu & Features choices belong to the profile in use (matched profiles: their group's
+    // Sidebar choices belong to the profile in use (matched profiles: their group's
     // one copy). Every other setting stays shared, exactly as before. A menu choice is only
     // written to a profile's own copy when it changed, so saving some other setting never
     // freezes today's menu into that profile or touches another profile's menu.
@@ -58,10 +64,15 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     putMenuBool(Keys.showInSidebar, s.showInSidebar, seenMenu.showInSidebar)
     p[Keys.showNames] = s.showChannelNames
     p[Keys.twoLineNames] = s.twoLineChannelNames
+    p[Keys.detailedRows] = s.detailedGuideRows
     p[Keys.showNumbers] = s.showChannelNumbers
     p[Keys.markPlaying] = s.markPlayingChannel
     p[Keys.showLogos] = s.showChannelLogos
     p[Keys.showPreview] = s.showPreview
+    p[Keys.keepLiveOnHome] = s.keepLiveOnHome
+    p[Keys.previewHomeChannels] = s.previewHomeChannels
+    p[Keys.muteHomePreview] = s.muteHomePreview
+    p[Keys.homePreviewMinutes] = s.homePreviewMinutes
     p[Keys.showDetails] = s.showProgramDetails
     p[Keys.showFavGroup] = s.showFavoritesGroup
     p[Keys.showRecentGroup] = s.showRecentGroup
@@ -98,6 +109,8 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.showAllGroup] = s.showAllChannelsGroup
     p[Keys.resumeInPreview] = s.resumeLastInPreview
     p[Keys.showGroupCounts] = s.showGroupCounts
+    p[Keys.groupIcons] = s.groupIcons
+    p[Keys.openLiveTvTab] = s.openLiveTvTab
     p[Keys.groupsOnHoldLeft] = s.groupsOnHoldLeft
     p[Keys.smallHeader] = s.smallHeader
     p[Keys.aspectMode] = s.aspectMode
@@ -131,6 +144,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     putMenuString(Keys.sideMenuHidden, s.sideMenuHidden, seenMenu.sideMenuHidden)
     putMenuBool(Keys.calendarInMenu, s.calendarInMenu, seenMenu.calendarInMenu)
     putMenuBool(Keys.sideMenuLine, s.sideMenuLine, seenMenu.sideMenuLine)
+    putMenuBool(Keys.sideMenuNuTubeLine, s.sideMenuNuTubeLine, seenMenu.sideMenuNuTubeLine)
     putMenuBool(Keys.sideMenuFit, s.sideMenuFit, seenMenu.sideMenuFit)
     p[Keys.calendarUpcomingRow] = s.calendarUpcomingRow
     p[Keys.calendarNewEpisodeCards] = s.calendarNewEpisodeCards
@@ -148,15 +162,25 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.searchOrder] = s.searchOrder
     p[Keys.searchPreview] = s.searchPreview
     p[Keys.searchResultsView] = s.searchResultsView
+    p[Keys.searchStartGuide] = s.searchStartGuide
+    p[Keys.searchStartOnDemand] = s.searchStartOnDemand
+    p[Keys.searchEverythingCatalog] = s.searchEverythingCatalog
     p[Keys.onDemandAddonPosters] = s.onDemandAddonPosters
     p[Keys.groupPlaylistHeadings] = s.groupPlaylistHeadings
     p[Keys.nameRemovals] = s.nameRemovals
     p[Keys.cleanGroupNames] = s.cleanGroupNames
+    p[Keys.cleanChannelNames] = s.cleanChannelNames
     p[Keys.cleanVodGroupNames] = s.cleanVodGroupNames
     p[Keys.developerTools] = s.developerTools
     p[Keys.browseByChannelName] = s.browseByChannelName
     p[Keys.showPlaylistInInfo] = s.showPlaylistInInfo
     p[Keys.showNowLine] = s.showNowLine
+    p[Keys.modernInterface] = s.modernInterface
+    p[Keys.modernMotion] = s.modernMotion
+    p[Keys.modernCardGradient] = s.modernCardGradient
+    p[Keys.modernFullBar] = s.modernFullBar
+    p[Keys.modernFlags] = s.modernFlags
+    p[Keys.modernSize] = s.modernSize
     p[Keys.audioPassthrough] = s.audioPassthrough
     p[Keys.showPosters] = s.showPosters
     p[Keys.vodMergeDuplicates] = s.vodMergeDuplicates

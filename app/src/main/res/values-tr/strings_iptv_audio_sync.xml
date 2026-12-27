@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">Senkron</string>
     <string name="iptv_audio_sync_reset">Ses senkronizasyonunu sıfırla</string>
     <string name="iptv_audio_sync_settings">Kanal başına ses senkronizasyonu</string>
-    <string name="iptv_audio_sync_settings_hint">İzlerken ayarlanır: ⚙ › Ses › Ses senkronizasyonu. Bu TV\'de her kanal için saklanır</string>
+    <string name="iptv_audio_sync_settings_hint">İzlerken ayarlanır: ⚙ › Ses › Ses senkronizasyonu. Bu cihazda her kanal için saklanır</string>
     <string name="iptv_audio_sync_none">Yok</string>
     <string name="iptv_audio_sync_reset_all">%1$d kanal · Tümünü sıfırla</string>
 </resources>

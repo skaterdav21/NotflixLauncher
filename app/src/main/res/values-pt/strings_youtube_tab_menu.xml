@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Ocultar"</string>
+    <string name="nutube_tab_hide_description">"Recupere em Configurações › nuTube › Abas visíveis"</string>
+    <string name="nutube_tab_move_hint">"Use esquerda e direita para mover e pressione OK para soltar"</string>
+</resources>

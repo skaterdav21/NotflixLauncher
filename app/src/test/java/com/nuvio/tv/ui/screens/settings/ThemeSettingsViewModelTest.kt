@@ -4,6 +4,7 @@ import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
+import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.MemberAccess
@@ -40,6 +41,8 @@ class ThemeSettingsViewModelTest {
         every { selectedFont } returns flowOf(AppFont.INTER)
         every { amoledMode } returns flowOf(false)
         every { amoledSurfacesMode } returns flowOf(false)
+        every { skins } returns flowOf(AppSkin.CLASSIC to AppSkin.CLASSIC)
+        every { myThemes } returns flowOf(emptyList())
         every { settingsUiStyle } returns flowOf(SettingsUiStyle.CLASSIC)
         coEvery { setCustomTheme(any()) } coAnswers {
             selection.value = ThemeSelection(AppTheme.CUSTOM, firstArg())

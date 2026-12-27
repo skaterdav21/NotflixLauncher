@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">تحسين التسجيلات</string>
     <string name="main_settings_search_title">البحث في الإعدادات</string>
     <string name="main_settings_search_hint">أدخل اسم إعداد أو كلمة مفتاحية</string>
-    <string name="main_settings_search_submit">بحث</string>
     <string name="main_settings_search_empty">لم يتم العثور على إعدادات.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.currentProgramsAt
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
@@ -20,19 +21,17 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.isLive
 import com.nuvio.tv.livetv.data.nowNext
 import com.nuvio.tv.livetv.data.range
 import com.nuvio.tv.livetv.data.revision
+import androidx.collection.IntList
+import androidx.collection.MutableIntList
 
 /**
  * The show on at [atMs] (guide time) on each of [keys]: the earliest-starting show that's
- * still on then. Asks the guide for each channel's current show directly (two rows a
- * channel), instead of reading six hours of listings for every network channel once per
- * half-hour, which took most of a minute on big playlists. If that can't be read, the old
- * way is used.
+ * still on then. Read just the active listing with an indexed lookup. Fall back to the
+ * guide's range reader if the query fails.
  */
 internal fun SportsMatcher.showsOnAt(atMs: Long, keys: List<String>): Map<String, EpgProgram> {
     sportsCatching {
-        return db.nowNext(atMs, channels = keys, checkpoint = checkpoint)
-            .mapNotNull { (k, l) -> l.firstOrNull()?.takeIf { it.startMs <= atMs && it.stopMs > atMs }?.let { k to it } }
-            .toMap()
+        return db.currentProgramsAt(atMs, keys, checkpoint)
     }
     return sportsCatching {
         db.range(atMs, atMs + 1, light = true, channels = keys, checkpoint = checkpoint)
@@ -73,8 +72,19 @@ internal fun SportsMatcher.guideListingsDays(
     for (w in titleWords.sorted()) key = key * 31 + w.hashCode()
     key = key * 17
     for (w in followed.sorted()) key = key * 31 + w.hashCode()
-    fun listings(hits: Map<Long, List<Pair<String, EpgProgram>>>) = GuideListings { exclusions ->
-        days.associate { (ds, _) -> ds to guideEventsFrom(hits[ds].orEmpty(), leagueWords, followedWords, channels, shiftMs, now, exclusions) }
+    fun listings(hits: Map<Long, List<Pair<String, EpgProgram>>>): GuideListings {
+        // The exclusions collector outlives this match. Capture only channels
+        // with hits, using the same resolved channel as the original lookup.
+        val selected = HashMap<String, LiveChannel>()
+        for (bucket in hits.values) bucket.forEachIndexed { index, (id, _) ->
+            if (index % 256 == 0) checkpoint()
+            channels[id]?.let { selected[id] = it }
+        }
+        return GuideListings { exclusions ->
+            days.associate { (ds, _) ->
+                ds to guideEventsFrom(hits[ds].orEmpty(), leagueWords, followedWords, selected, shiftMs, now, exclusions)
+            }
+        }
     }
     if (savedOnly) {
         // Doesn't use up the one disk read at start: the words may not all be known yet.
@@ -391,16 +401,34 @@ internal fun SportsMatcher.hitsBySlot(
     // Every word looked for, by its first word, so a show only needs checking against the few that start like one of its own words.
     val wordIndex = SportsGuideWords(words)
     val seen = List(slots.size) { HashSet<String>() }
+    val matchingSlots = IntArray(slots.size)
     // The part that has to run in the guide's order (who gets which show); the text matching before it doesn't.
     fun place(channels: List<String>, start: Long, stop: Long, title: String, descr: String?, cat: String?, m: Set<String>) {
+        var matchingCount = 0
         for (i in slots.indices) {
             val s = slots[i]
             if (start < s.fromMs || start >= s.toMs || stop <= s.minStopMs) continue
             if (s.words.none { it in m }) continue
-            val program = EpgProgram(startMs = start, stopMs = stop, title = title, description = descr, category = cat)
+            matchingSlots[matchingCount++] = i
+        }
+        if (matchingCount == 0) return
+
+        // Overlapping windows keep independent duplicate checks, but share the listing and
+        // each alias hit. Appending one listing at a time preserves the order in every slot.
+        var program: EpgProgram? = null
             for (ch in channels) {
-                if (!seen[i].add("$ch|$start")) continue
-                out[i] += ch to program
+            val key = "$ch|$start"
+            var hit: Pair<String, EpgProgram>? = null
+            for (index in 0 until matchingCount) {
+                val slot = matchingSlots[index]
+                if (!seen[slot].add(key)) continue
+                if (hit == null) {
+                    val listing = program ?: EpgProgram(
+                        startMs = start, stopMs = stop, title = title, description = descr, category = cat
+                    ).also { program = it }
+                    hit = ch to listing
+                }
+                out[slot] += hit
             }
         }
     }

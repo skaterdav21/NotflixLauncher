@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Ζωντανή τηλεόραση στη σύγχρονη Αρχική</string>
+    <string name="home_live_keep">Συνέχιση ζωντανής τηλεόρασης στην Αρχική</string>
+    <string name="home_live_keep_hint">Η προεπισκόπηση του οδηγού μένει δεξιά ενώ περιηγείστε σε ταινίες και σειρές.</string>
+    <string name="home_live_rows">Προεπισκόπηση καναλιών στην Αρχική</string>
+    <string name="home_live_rows_hint">Πατήστε OK σε ένα κανάλι για προεπισκόπηση. Ξανά OK για πλήρη οθόνη. Το Πίσω επιστρέφει στον οδηγό.</string>
+    <string name="home_live_mute">Σίγαση προεπισκόπησης στην Αρχική</string>
+    <string name="home_live_mute_hint">Ο ήχος επανέρχεται όταν γυρίσετε στη ζωντανή τηλεόραση.</string>
+    <string name="home_live_timeout">Όριο χρόνου προεπισκόπησης</string>
+    <string name="home_live_timeout_hint">Διακοπή της ζωντανής ροής μετά από αυτό το διάστημα στην Αρχική.</string>
+    <string name="home_live_never">Ποτέ</string>
+    <string name="home_live_error">Το κανάλι δεν είναι διαθέσιμο. Επιλέξτε το ξανά.</string>
+</resources>

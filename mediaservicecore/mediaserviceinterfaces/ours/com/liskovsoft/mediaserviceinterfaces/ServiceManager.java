@@ -10,13 +10,13 @@ public interface ServiceManager {
     NotificationsService getNotificationsService();
     ChannelGroupService getChannelGroupService();
     void invalidateCache();
-    void refreshCacheIfNeeded();
+    void invalidateFormatCache();
+    void warmUpCacheIfNeeded();
     void switchNextClient();
     void switchNextClientNow();
     /** Back to the engine's default playback client, which has HLS for live streams. */
     void resetPlaybackClient();
-    /** Forgets the stream links kept for the last video, so its next lookup asks YouTube again. */
-    void invalidatePlaybackCache();
     void switchNextSubsFormat();
     void reloadPlayerResponse(String videoId, String reloadPlaybackToken);
+    void allowRestrictedVideos(boolean allow);
 }

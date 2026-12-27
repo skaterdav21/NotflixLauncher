@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">உங்கள் %1$s கிளவுடில் உள்ள கோப்புகளைப் பார்த்து இயக்கவும்.</string>
+    <string name="cloud_library_sign_in_again">உங்கள் %1$s உள்நுழைவு முடிந்துவிட்டது. %2$s பகுதியில் மீண்டும் இணைக்கவும்.</string>
+</resources>

@@ -1,6 +1,11 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.mobileDialogMargin
+import com.nuvio.tv.mobile.mobileDialogScroll
+import com.nuvio.tv.ui.theme.AppColors
+import com.nuvio.tv.mobile.KeepStatusBar
 import com.nuvio.tv.mobile.mobileSemanticTapFork
+import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
@@ -26,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
@@ -39,6 +45,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -53,41 +60,41 @@ fun NuvioDialog(
     containerBrush: Brush? = null,
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
-    containerCornerRadius: Dp = NuvioTheme.radii.xl,
-    contentPadding: Dp = NuvioTheme.spacing.xl,
+    containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
+    contentPadding: Dp = NuvioTheme.skin.parts.panelRoom,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
-) {
+) = AppColors {
     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
     val maxDialogHeight = (LocalConfiguration.current.screenHeightDp.dp - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
     val containerShape = RoundedCornerShape(containerCornerRadius)
-    val backgroundModifier = if (containerBrush == null) {
-        Modifier.background(NuvioTheme.colors.BackgroundElevated, containerShape)
-    } else {
-        Modifier.background(containerBrush, containerShape)
-    }
-
+    val barShown = rememberStatusBarShown()
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = usePlatformDefaultWidth)
     ) {
+        KeepStatusBar(barShown)
         AmbientDialogEffect(onDismiss)
         Box(
             modifier = Modifier
                 .mobileSemanticTapFork()
+                .mobileDialogMargin()
                 // Unspecified: as wide as the content (a menu's longest row), within reason.
                 .then(
                     if (width != Dp.Unspecified) Modifier.width(width)
                     else Modifier.widthIn(min = 280.dp, max = 460.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)
                 )
                 .heightIn(max = maxDialogHeight)
-                .clip(containerShape)
-                .then(backgroundModifier)
-                .border(
-                    containerBorderWidth,
-                    containerBorderColor ?: NuvioTheme.colors.Border,
-                    containerShape
+                .then(
+                    if (containerBrush == null && containerBorderColor == null) {
+                        Modifier.skinPanel(containerShape, fill = NuvioTheme.colors.BackgroundElevated, borderWidth = containerBorderWidth)
+                    } else {
+                        Modifier
+                            .clip(containerShape)
+                            .background(containerBrush ?: SolidColor(NuvioTheme.colors.BackgroundElevated), containerShape)
+                            .border(containerBorderWidth, containerBorderColor ?: NuvioTheme.colors.Border, containerShape)
+                    }
                 )
                 .onPreviewKeyEvent { event ->
                     val native = event.nativeKeyEvent
@@ -106,6 +113,7 @@ fun NuvioDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .mobileDialogScroll()
                     .padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(contentSpacing)
             ) {
@@ -116,7 +124,7 @@ fun NuvioDialog(
                             textDirection = title.contentTextDirection()
                         ),
                         color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.spokenHeading().fillMaxWidth(),
                         textAlign = titleTextAlign,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

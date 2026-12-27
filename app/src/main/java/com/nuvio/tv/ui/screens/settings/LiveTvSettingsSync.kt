@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.readAppLogoBytes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,12 +35,14 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
+import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
+import androidx.compose.material.icons.filled.Download
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** A spinner and what's happening, while playlists, guides or On Demand are downloading. */
 @Composable
@@ -87,7 +91,8 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit
             )
         }
-        Text(
+        // One line at any width: a phone broke the code in two.
+        AutoResizeText(
             text = prompt.userCode,
             style = MaterialTheme.typography.displaySmall,
             color = NuvioTheme.colors.Secondary,
@@ -109,6 +114,7 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
             modifier = Modifier.fillMaxWidth()
         )
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            OpenLinkButton(prompt.qrUrl, copy = prompt.userCode)
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(cancelFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onCancel)
             }
@@ -133,7 +139,6 @@ internal fun BackupPhoneDialog(
     val closeFocus = remember { FocusRequester() }
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.BackupPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
-    val logoRes = com.nuvio.tv.livetv.branding.LiveTvBranding.iptvWordmark(NuvioTheme.currentTheme.brandWordmarkResource)
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val tvName = remember(context) {
         runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }
@@ -141,9 +146,7 @@ internal fun BackupPhoneDialog(
             ?: context.getString(R.string.iptv_settings_your_tv)
     }
     val phoneTexts = remember(context, tvName) { com.nuvio.tv.livetv.crash.BackupPhoneServer.Texts.from(context.resources, tvName) }
-    val logoBytes = remember(context, logoRes) {
-        runCatching { context.resources.openRawResource(logoRes).use { it.readBytes() } }.getOrNull()
-    }
+    val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     val checkTv = remember(context) { context.getString(R.string.iptv_backup_phone_check_tv) }
     val currentOnBackup by androidx.compose.runtime.rememberUpdatedState(onBackup)
     androidx.compose.runtime.DisposableEffect(phoneTexts, logoBytes, accentArgb, viewModel) {
@@ -151,7 +154,7 @@ internal fun BackupPhoneDialog(
         val h = com.nuvio.tv.livetv.crash.BackupPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes },
+            logo = { logoBytes.value },
             backup = { runCatching { kotlinx.coroutines.runBlocking { viewModel.backupFile() } }.getOrNull() },
             onRestore = { b ->
                 main.post { currentOnBackup(b) }
@@ -216,6 +219,7 @@ internal fun BackupPhoneDialog(
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss)
             }
@@ -223,7 +227,7 @@ internal fun BackupPhoneDialog(
     }
 }
 
-/** The backups saved on this TV (Downloads › Nuvio + IPTV), newest first: pick one to restore. */
+/** The backups saved on this TV (Downloads › Nuvio Launcher), newest first: pick one to restore. */
 @Composable
 internal fun BackupsOnTvDialog(
     viewModel: LiveTvSettingsViewModel,
@@ -249,7 +253,7 @@ internal fun BackupsOnTvDialog(
         val list = saved
         if (list != null && list.isEmpty()) {
             Text(
-                text = context.getString(R.string.iptv_backup_none_on_tv),
+                text = com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_none_on_tv)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.fillMaxWidth()
@@ -257,7 +261,7 @@ internal fun BackupsOnTvDialog(
         }
         if (!list.isNullOrEmpty()) {
             LazyColumn(
-                modifier = Modifier.heightIn(max = 360.dp),
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 360.dp), // Close keeps its room under a full list
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
                 itemsIndexed(list, key = { _, s -> s.ref }) { i, s ->
@@ -335,7 +339,6 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.AddFromPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     var added by remember { mutableStateOf(listOf<String>()) }
-    val logoRes = com.nuvio.tv.livetv.branding.LiveTvBranding.iptvWordmark(NuvioTheme.currentTheme.brandWordmarkResource)
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val phoneLocale = context.settingsLocale
     val tvName = remember(context) {
@@ -346,9 +349,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
     val phoneTexts = remember(context, tvName) {
         com.nuvio.tv.livetv.crash.AddFromPhoneServer.Texts.from(context.resources, tvName)
     }
-    val logoBytes = remember(context, logoRes) {
-        runCatching { context.resources.openRawResource(logoRes).use { it.readBytes() } }.getOrNull()
-    }
+    val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     // The server holds immutable text/bytes only, so no Activity survives in its callbacks.
     val receiptTemplates = remember(context) {
         listOf(
@@ -359,6 +360,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
             R.string.iptv_settings_playlist_1_s,
             R.string.iptv_settings_tv_guide_1_s,
             R.string.iptv_settings_xtream_login_1_s,
+            R.string.iptv_settings_stalker_portal,
             R.string.iptv_settings_stalker_portal_1_s,
             R.string.iptv_settings_1_s_and_its_guide
         ).associateWith { context.getString(it) }
@@ -370,7 +372,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
         val h = com.nuvio.tv.livetv.crash.AddFromPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes }
+            logo = { logoBytes.value }
         ) { e ->
             val line = when (e.kind) {
                 "xtream" -> {
@@ -381,7 +383,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
                     }
                 }
                 "stalker" -> {
-                    val name = e.name.ifBlank { "Stalker portal" }
+                    val name = e.name.ifBlank { receipt(R.string.iptv_settings_stalker_portal) }
                     val config = e.stalker ?: error("no portal")
                     viewModel.addStalker(name, config, importVod = e.includeVod, importLive = e.includeLive, epgUrl = e.epgUrl)
                     receipt(R.string.iptv_settings_stalker_portal_1_s, name).let {
@@ -471,6 +473,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = if (added.isEmpty()) context.getString(R.string.action_close) else context.getString(R.string.iptv_settings_done), onClick = onDismiss)
             }

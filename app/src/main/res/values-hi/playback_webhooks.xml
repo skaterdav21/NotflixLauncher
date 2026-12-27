@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">प्लेबैक वेबहुक</string>
+    <string name="webhook_summary">प्लेबैक इवेंट Home Assistant या किसी अन्य ऑटोमेशन सेवा को भेजें।</string>
+    <string name="webhook_local">केवल इस डिवाइस पर। सभी प्रोफ़ाइल पर लागू। भरोसेमंद पता इस्तेमाल करें।</string>
+    <string name="webhook_enable">प्लेबैक इवेंट भेजें</string>
+    <string name="webhook_privacy">शीर्षक, प्लेबैक समय और कुछ अध्याय जानकारी साझा करता है। डिस्कनेक्ट करने के लिए URL हटाएँ।</string>
+    <string name="webhook_url">वेबहुक URL</string>
+    <string name="webhook_prompt">अपना निजी वेबहुक URL डालें</string>
+    <string name="webhook_configured">इस डिवाइस पर सहेजा गया। बदलने या हटाने के लिए चुनें।</string>
+    <string name="webhook_invalid">HTTPS या कोई लोकल HTTP पता इस्तेमाल करें, जैसे http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">फ़िल्में</string>
+    <string name="webhook_episodes">सीरीज़ के एपिसोड</string>
+    <string name="webhook_live">लाइव टीवी</string>
+    <string name="webhook_live_detail">चैनल का नाम शामिल है। गाइड प्रीव्यू और मल्टीव्यू शामिल नहीं हैं।</string>
+    <string name="webhook_chapters">अध्याय बदलना</string>
+    <string name="webhook_credits">क्रेडिट की शुरुआत</string>
+    <string name="webhook_credits_detail">पहचाना गया क्रेडिट मार्कर ज़रूरी है। केवल प्लेबैक समय का कभी उपयोग नहीं होता।</string>
+    <string name="webhook_continuous">एपिसोड एक साथ रखें</string>
+    <string name="webhook_continuous_detail">ऑटोप्ले के दौरान रोकने और शुरू करने के बजाय एपिसोड बदलाव भेजें।</string>
+    <string name="webhook_test">वेबहुक जाँचें</string>
+    <string name="webhook_test_detail">बिना देखने की जानकारी वाला टेस्ट इवेंट भेजें, प्लेबैक इवेंट बंद होने पर भी।</string>
+    <string name="webhook_sending">टेस्ट भेजा जा रहा है…</string>
+    <string name="webhook_sent">टेस्ट पहुँच गया</string>
+    <string name="webhook_failed">टेस्ट विफल। URL, नेटवर्क और लोकल डिवाइस तक VPN पहुँच जाँचें।</string>
+</resources>

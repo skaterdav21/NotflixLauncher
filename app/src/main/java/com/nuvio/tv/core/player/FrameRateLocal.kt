@@ -5,8 +5,7 @@ import android.media.MediaExtractor
 import android.net.Uri
 import android.util.Log
 import androidx.media3.common.MimeTypes
-import io.github.anilbeesetti.nextlib.mediainfo.MediaInfo
-import io.github.anilbeesetti.nextlib.mediainfo.MediaInfoBuilder
+import com.nuvio.tv.livetv.thumbs.NativeThumbs
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.util.Locale
@@ -23,7 +22,7 @@ internal fun FrameRateUtils.detectFrameRateFromLocalFile(
     isCancelled: () -> Boolean = NEVER_CANCELLED
 ): FrameRateDetection? {
     if (isCancelled()) return null
-    detectFrameRateWithNextLibFromLocalFile(context, file)?.let { return it }
+    detectFrameRateWithFfmpegFromLocalFile(file)?.let { return it }
 
     return detectFrameRateWithExtractor(
         context = context,
@@ -33,44 +32,37 @@ internal fun FrameRateUtils.detectFrameRateFromLocalFile(
         isCancelled = isCancelled
     )
 }
-internal fun FrameRateUtils.detectFrameRateWithNextLibFromLocalFile(
-    context: Context,
-    file: java.io.File
-): FrameRateDetection? {
-    try {
-        val uri = Uri.fromFile(file)
-        val mediaInfo = MediaInfoBuilder().from(context = context, uri = uri).build()
-        if (mediaInfo != null) {
-            try {
-                val video = mediaInfo.videoStream
-                if (video != null) {
-                    val measured = video.frameRate.toFloat()
-                    if (isValidVideoFrameRate(measured)) {
-                        return FrameRateDetection(
-                            raw = measured,
-                            snapped = snapToStandardRate(measured),
-                            videoWidth = video.frameWidth.takeIf { it > 0 },
-                            videoHeight = video.frameHeight.takeIf { it > 0 }
-                        )
-                    }
-                }
-            } finally {
-                runCatching { mediaInfo.release() }
-            }
-        }
-    } catch (e: Throwable) {
-        Log.d(TAG, "Local NextLib probe failed: ${e.message}")
-    }
-    return null
+internal fun FrameRateUtils.detectFrameRateWithFfmpegFromLocalFile(file: java.io.File): FrameRateDetection? =
+    NativeThumbs.videoFacts(file.absolutePath)?.toDetection()
+
+private fun NativeThumbs.VideoFacts.toDetection(): FrameRateDetection? {
+    if (!FrameRateUtils.isValidVideoFrameRate(frameRate)) return null
+    return FrameRateDetection(
+        raw = frameRate,
+        snapped = FrameRateUtils.snapToStandardRate(frameRate),
+        videoWidth = width.takeIf { it > 0 },
+        videoHeight = height.takeIf { it > 0 }
+    )
 }
-internal fun FrameRateUtils.detectFrameRateWithNextLib(
+
+/** Reads [url] with FFmpeg; a content:// link through its open file. */
+private fun videoFacts(context: Context, url: String): NativeThumbs.VideoFacts? {
+    val scheme = FrameRateUtils.parseUriScheme(url)
+    if (scheme == "file") return Uri.parse(url).path?.let(NativeThumbs::videoFacts)
+    if (scheme != "content") return NativeThumbs.videoFacts(url)
+    return context.contentResolver.openFileDescriptor(Uri.parse(url), "r")?.use {
+        NativeThumbs.videoFacts("/proc/self/fd/${it.fd}") ?: NativeThumbs.videoFacts("pipe:${it.fd}")
+    }
+}
+
+internal fun FrameRateUtils.detectFrameRateWithFfmpeg(
     context: Context,
     sourceUrl: String,
     headers: Map<String, String>,
     mimeType: String? = null,
     filename: String? = null
 ): FrameRateDetection? {
-    if (!shouldUseNextLibProbe(sourceUrl, headers, mimeType, filename)) return null
+    if (!shouldUseFfmpegProbe(sourceUrl, headers, mimeType, filename)) return null
 
     val embeddedResolveUrl = extractEmbeddedResolveUrl(sourceUrl)
     val shouldPreferEmbedded = isResolveProxyUrl(sourceUrl)
@@ -88,30 +80,15 @@ internal fun FrameRateUtils.detectFrameRateWithNextLib(
     }
 
     candidates.forEach { candidateUrl ->
-        var mediaInfo: MediaInfo? = null
         try {
-            val uri = Uri.parse(candidateUrl)
-            val builder = MediaInfoBuilder().from(context = context, uri = uri)
-            mediaInfo = builder.build() ?: return@forEach
-
-            val video = mediaInfo.videoStream ?: return@forEach
-            val measured = video.frameRate.toFloat()
-            if (!isValidVideoFrameRate(measured)) return@forEach
-
-            return FrameRateDetection(
-                raw = measured,
-                snapped = snapToStandardRate(measured),
-                videoWidth = video.frameWidth.takeIf { it > 0 },
-                videoHeight = video.frameHeight.takeIf { it > 0 }
-            )
+            videoFacts(context, candidateUrl)?.toDetection()?.let { return it }
         } catch (e: Throwable) {
-            Log.w(TAG, "NextLib frame rate probe failed: ${e.message}")
-        } finally {
-            runCatching { mediaInfo?.release() }
+            Log.w(TAG, "Ffmpeg frame rate probe failed: ${e.message}")
         }
     }
     return null
 }
+
 internal fun FrameRateUtils.detectFrameRateWithExtractor(
     context: Context,
     sourceUrl: String,
@@ -205,10 +182,10 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
     }
 }
 /**
- * Whether NextLib MediaInfo probe should run for this source.
+ * Whether Ffmpeg probe should run for this source.
  * Exposed as internal for regression tests (0.7.10 parity + header bypass).
  */
-internal fun FrameRateUtils.shouldUseNextLibProbe(
+internal fun FrameRateUtils.shouldUseFfmpegProbe(
     sourceUrl: String,
     headers: Map<String, String>,
     mimeType: String? = null,
@@ -217,14 +194,14 @@ internal fun FrameRateUtils.shouldUseNextLibProbe(
     if (sourceUrl.isBlank()) return false
     if (isLiveStreamUrl(sourceUrl)) return false
 
-    // Bypass NextLib when auth/custom headers are present: MediaInfoBuilder cannot forward them.
-    if (hasNextLibBlockingHeaders(headers)) return false
+    // Bypass Ffmpeg when auth/custom headers are present: it is given only the link.
+    if (hasFfmpegBlockingHeaders(headers)) return false
 
     if (isMkvSource(sourceUrl, mimeType, filename)) return true
 
     val scheme = parseUriScheme(sourceUrl)
     return when (scheme) {
-        in NEXTLIB_HTTP_SCHEMES -> true
+        in FFMPEG_HTTP_SCHEMES -> true
         "file", "content" -> true
         null -> true
         else -> false

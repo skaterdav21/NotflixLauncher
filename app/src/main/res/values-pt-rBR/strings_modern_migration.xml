@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Mover para o topo</string>
+    <string name="mui_move_to_bottom">Mover para o fim</string>
+    <string name="mui_checklist_keys">Esquerda: nenhum · Direita: todos · Voltar: salvar</string>
+    <string name="mui_cups">Copas</string>
+    <string name="mui_highlights_recaps">Melhores momentos e resumos</string>
+    <string name="mui_league_hold_ok">Segure OK em uma liga para ver as opções</string>
+    <string name="mui_where_to_watch">Onde assistir</string>
+    <string name="mui_trailers_highlights">Trailers e melhores momentos</string>
+    <string name="mui_no_ufc_events">Ainda não há eventos do UFC.</string>
+    <string name="mui_no_video_event">Ainda não há vídeo deste evento</string>
+    <string name="mui_none_of_channels">Nenhum dos seus canais mostra isso ainda</string>
+    <string name="mui_top_bar">Barra superior</string>
+    <string name="mui_top_bar_hint">OK coloca ou tira um botão da barra. Segure OK em um esporte da barra para movê-lo.</string>
+    <string name="mui_remove_sport">Remover esporte</string>
+    <string name="sports_row_remove_hint" formatted="true">Tira da linha. Para trazer de volta, mantenha “%1$s” pressionado.</string>
+    <string name="sports_match_vs" formatted="true">%1$s x %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s na casa de %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Sem tabela para %1$s</string>
+    <string name="sports_pick_day">Escolha um dia</string>
+    <string name="side_menu_apps_sub">Todos os apps deste dispositivo</string>
+    <string name="side_menu_nutube_sub">YouTube: início, inscrições, playlists e busca</string>
+    <string name="side_menu_music_sub">YouTube Music: músicas, letras, downloads e sua biblioteca</string>
+    <string name="side_menu_pinned_sub">App fixado. O lápis muda o nome dele no menu.</string>
+    <string name="touch_thumbs_sub">Toque em um título para mudar ou limpar a avaliação</string>
+    <string name="touch_spoiler">Toque para mostrar o spoiler.</string>
+    <string name="touch_ambient_sub">Preenche a tela com imagens de fundo quando ela não é tocada por um tempo</string>
+    <string name="touch_profile_idle_sub">Volta à escolha de perfil quando o Nuvio não é usado por um tempo.</string>
+    <string name="mui_remove_from_top_bar">Remover da barra superior</string>
+    <string name="mui_unpin_league">Desafixar %1$s</string>
+    <string name="mui_stop_following_league">Deixar de seguir %1$s</string>
+    <string name="mui_pin_league">Fixar %1$s</string>
+    <string name="mui_league_off_hint">Tira de Meus esportes e Tabelas</string>
+    <string name="mui_league_on_hint">Mostra em Meus esportes e Tabelas</string>
+    <string name="mui_league_from_team">%1$s vem de um time que você segue</string>
+    <string name="mui_unfollow_team_hint">Deixe de seguir o time para removê-la</string>
+    <string name="mui_no_league_matches">Nenhum jogo de %1$s</string>
+    <string name="mui_league_unpinned">%1$s desafixada</string>
+    <string name="mui_league_pinned">%1$s fixada</string>
+    <string name="mui_league_removed">%1$s removida</string>
+</resources>

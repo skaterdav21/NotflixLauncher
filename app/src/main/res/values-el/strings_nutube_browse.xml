@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Όλα</string>
+    <string name="nutube_search_videos">Βίντεο</string>
+    <string name="nutube_subs_all">Όλα</string>
+    <string name="nutube_subs_az">Α–Ω</string>
+    <string name="nutube_subs_latest">Πιο πρόσφατα</string>
+    <string name="nutube_subs_latest_videos">Πιο πρόσφατα βίντεο</string>
+    <string name="nutube_subs_most_relevant">Πιο σχετικά</string>
+    <string name="nutube_like">Μου αρέσει</string>
+    <string name="nutube_video_actions">Ενέργειες βίντεο, σχόλια και λίστες</string>
+    <string name="media_music_open_failed">Η Μουσική δεν άνοιξε. Δοκιμάστε ξανά.</string>
+    <string name="nutube_comment_likes">Μου αρέσει</string>
+    <string name="nutube_comment_liked">Σας άρεσε</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s απάντηση</item>
+        <item quantity="other">%1$s απαντήσεις</item>
+    </plurals>
+</resources>

@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">Shikuar</string>
     <string name="iptv_recordings_new">E RE</string>
     <string name="iptv_recordings_breadcrumb">Regjistrimet  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Edhe %d po regjistrohet tani"</item>
+        <item quantity="other">"Edhe %d po regjistrohen tani"</item>
+    </plurals>
 </resources>

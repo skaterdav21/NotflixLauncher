@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">O čemu vas ovaj uređaj obavještava dok je Nuvio zatvoren.</string>
+    <string name="alerts_allow">Dozvoli obavijesti</string>
+    <string name="alerts_allow_sub">Nuvio traži novosti svakih nekoliko sati. Ovi izbori ostaju na ovom uređaju.</string>
+    <string name="alerts_blocked">Android blokira obavijesti aplikacije Nuvio</string>
+    <string name="alerts_blocked_sub">Otvorite postavke Androida i dozvolite ih tamo.</string>
+    <string name="alerts_about">O čemu da vas obavijesti</string>
+    <string name="alerts_episodes_sub">Kada izađe nova epizoda serije čije ste zvono uključili u odjeljku Kalendar.</string>
+    <string name="alerts_videos">Novi nuTube videozapisi</string>
+    <string name="alerts_videos_sub">S kanala na koje ste pretplaćeni.</string>
+    <string name="alerts_channels">nuTube kanali</string>
+    <string name="alerts_channels_sub">Izaberite kanale o kojima želite obavijesti. Ako ne izaberete nijedan, važe svi.</string>
+    <string name="alerts_channels_sign_in">Prijavite se na nuTube da izaberete kanale.</string>
+    <string name="alerts_reminders_sub">Emisije za koje ste postavili podsjetnik i utakmice koje uskoro počinju.</string>
+    <string name="alerts_scores_sub">Golovi i konačni rezultati vaših timova. Mogu kasniti nekoliko minuta dok je Nuvio zatvoren. Sportovi s mnogo poena, poput košarke, šalju samo konačan rezultat.</string>
+    <string name="alerts_scores_hidden">Isključeno dok je u postavkama sporta uključeno „Sakrij rezultate“.</string>
+    <string name="alerts_recordings">Snimanja i preuzimanja</string>
+    <string name="alerts_recordings_sub">Kada se neko završi ili ne uspije.</string>
+    <string name="alerts_quiet">Tihi sati</string>
+    <string name="alerts_quiet_sub">Obavijesti i dalje stižu, bez zvuka i vibracije.</string>
+    <string name="alerts_quiet_from">Početak</string>
+    <string name="alerts_quiet_to">Kraj</string>
+    <string name="alerts_starts_at">Počinje u %1$s</string>
+    <string name="alerts_new_episode">Nova epizoda: %1$s</string>
+    <string name="alerts_scored">Pogodak: %1$s</string>
+    <string name="alerts_final_score">Konačan rezultat</string>
+    <string name="alerts_recording_done">Snimanje je završeno</string>
+    <string name="alerts_recording_failed">Snimanje nije uspjelo</string>
+    <string name="alerts_download_done">Preuzimanje je završeno</string>
+</resources>

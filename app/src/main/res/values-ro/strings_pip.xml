@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Picture-in-Picture</string>
+    <string name="pip_full_screen">Ecran complet</string>
+    <string name="pip_move">Mută fereastra</string>
+    <string name="pip_close">Închide</string>
+    <string name="pip_hold_back_hint">Ține apăsat &lt;b&gt;Înapoi&lt;/b&gt; pentru comenzi</string>
+    <string name="pip_size_title">Dimensiunea Picture-in-Picture</string>
+    <string name="pip_size_sub">Cât de mare e fereastra mică, pentru nuTube și TV în direct. Ține apăsat Înapoi cât e pe ecran pentru butoane: pauză, ecran complet, mutare și închidere.</string>
+    <string name="pip_size_small">Mică</string>
+    <string name="pip_size_medium">Medie</string>
+    <string name="pip_size_large">Mare</string>
+</resources>

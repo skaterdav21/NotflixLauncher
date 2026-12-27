@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Use cima e baixo para mover e prima OK para largar"</string>
+    <string name="sidebar_page_hide">"Ocultar do menu"</string>
+    <string name="sidebar_page_hide_default">"Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_discover">"Descobrir passa para dentro da Pesquisa. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_calendar">"Volta sozinho quando as suas séries tiverem episódios a chegar. Desligue de vez em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_live_tv">"Também desliga a fila Live TV no Início e os canais na Pesquisa. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_sports">"Também desliga os lembretes e resultados de jogos. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_on_demand">"Os filmes e séries continuam a aparecer na Pesquisa. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_recordings">"Gravações continua em Live TV. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hide_downloads">"Transferências continua em On Demand e na Biblioteca. Recupere em Definições › Barra lateral"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s saiu do menu. Recupere em Definições › Barra lateral."</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV fora da VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Os canais, o guia, a reposição e o On Demand do seu fornecedor de IPTV ligam-se diretamente, para fornecedores que bloqueiam endereços de VPN. Tudo o resto continua a passar pela VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Não foi possível guardar a definição de Live TV. Tente de novo."</string>
+</resources>

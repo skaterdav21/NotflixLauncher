@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Duyệt và phát các tệp trong đám mây %1$s của bạn.</string>
+    <string name="cloud_library_sign_in_again">Phiên đăng nhập %1$s của bạn đã hết hạn. Hãy kết nối lại trong %2$s.</string>
+</resources>

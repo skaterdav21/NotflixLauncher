@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">Záložka pod lištou (▼ ji otevře)</string>
     <string name="iptv_bar_bell">Zvonek</string>
     <string name="iptv_bar_bell_hint">Sledovat pořad, nebo dát film do Kalendáře</string>
-    <string name="iptv_bar_tag_live">● ŽIVĚ</string>
     <string name="iptv_bar_tag_catchup">ZPĚTNÉ SLEDOVÁNÍ</string>
-    <string name="iptv_bar_tag_paused">POZASTAVENÉ ŽIVÉ</string>
-    <string name="iptv_bar_up_next_heading">DALŠÍ</string>
     <string name="iptv_bar_mv_back_all">Zpět: všechna okna</string>
     <string name="iptv_bar_mv_hold_full">Podržte OK: celá obrazovka</string>
     <string name="iptv_bar_mv_pick_game_again">OK: vybrat jiný zápas</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Archiv</string>
     <string name="iptv_bar_mv_exit">Ukončit</string>
     <string name="iptv_bar_tied">shodně</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

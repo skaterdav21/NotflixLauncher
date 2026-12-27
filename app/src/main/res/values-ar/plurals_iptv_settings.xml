@@ -72,28 +72,4 @@
         <item quantity="many">"%1$d ثانية"</item>
         <item quantity="other">"%1$d ثانية"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="zero">"قبل %1$d يوم"</item>
-        <item quantity="one">"قبل يوم (%1$d)"</item>
-        <item quantity="two">"قبل يومين (%1$d)"</item>
-        <item quantity="few">"قبل %1$d أيام"</item>
-        <item quantity="many">"قبل %1$d يومًا"</item>
-        <item quantity="other">"قبل %1$d يوم"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="zero">"قبل %1$d أسبوع"</item>
-        <item quantity="one">"قبل أسبوع (%1$d)"</item>
-        <item quantity="two">"قبل أسبوعين (%1$d)"</item>
-        <item quantity="few">"قبل %1$d أسابيع"</item>
-        <item quantity="many">"قبل %1$d أسبوعًا"</item>
-        <item quantity="other">"قبل %1$d أسبوع"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="zero">"قبل %1$d شهر"</item>
-        <item quantity="one">"قبل شهر (%1$d)"</item>
-        <item quantity="two">"قبل شهرين (%1$d)"</item>
-        <item quantity="few">"قبل %1$d أشهر"</item>
-        <item quantity="many">"قبل %1$d شهرًا"</item>
-        <item quantity="other">"قبل %1$d شهر"</item>
-    </plurals>
 </resources>

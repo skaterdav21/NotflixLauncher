@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Ukryj"</string>
+    <string name="nutube_tab_hide_description">"Przywrócisz to w Ustawienia › nuTube › Widoczne karty"</string>
+    <string name="nutube_tab_move_hint">"Przesuń lewo i prawo, a potem naciśnij OK, aby odłożyć"</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"انقر: معلومات المباراة  ·  اضغط مطوّلًا: مشاهدتها"</string>
+    <string name="sportsui_hint_touch_window">"انقر: معلومات المباراة  ·  اضغط مطوّلًا: مشاهدتها في المشغّل"</string>
+    <string name="sportsui_hold_game_touch">"اضغط مطوّلًا على مباراة، أو افتحها واختر قناة"</string>
+</resources>

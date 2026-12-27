@@ -25,6 +25,34 @@ class SportsRowsTest {
             away?.let { side(it, false) }, home?.let { side(it, true) }, word = word)
     }
 
+    @Test
+    fun onlyTwoSidedGamesOutsideEventLeaguesSkipPosterLookups() {
+        val league = SportsCatalog.league("football/nfl")
+        assertFalse(SportsPosters.wants(event("teams"), league))
+        assertTrue(SportsPosters.wants(event("home", away = null), league))
+        assertTrue(SportsPosters.wants(event("away", home = null), league))
+        assertTrue(SportsPosters.wants(event("event", away = null, home = null), null))
+        val eventLeague = SportsCatalog.leagues.first { it.kind == LeagueKind.EVENT }
+        assertTrue(SportsPosters.wants(event("event teams", league = eventLeague.id), eventLeague))
+    }
+
+    @Test
+    fun resultPillKeepsLastTwoSidedFinalBeforeOpeningCard() {
+        val games = listOf(
+            event("first", state = GameState.POST),
+            event("second", state = GameState.POST),
+            event("one side", state = GameState.POST, home = null),
+            event("cancelled", state = GameState.OFF),
+            event("latest", state = GameState.POST),
+        )
+        val row = SportsRow("q", "League", SportsRow.Kind.LEAGUE, events = games)
+        for (start in 0..games.size) {
+            val expected = games.take(start).lastOrNull { it.state == GameState.POST && it.away != null && it.home != null }
+            assertSame(expected, row.lastResultBefore(start))
+        }
+        assertNull(SportsRow("empty", "", SportsRow.Kind.TEAM, events = emptyList()).lastResultBefore(0))
+    }
+
     private fun equivalent(known: List<SportsEvent>, follows: SportsFollows, sport: Sport? = null): MyTeamsPage {
         val expected = ReferenceSportsRows.build(known, follows, now, sport) { isMine(it, follows) }
         val actual = SportsRows.build(known, follows, now, sport) { isMine(it, follows) }
@@ -217,6 +245,18 @@ class SportsRowsTest {
         assertEquals(80, row.startIndex)
         assertEquals("card-80", row.events.first().id)
         assertEquals("next-card", row.events.last().id)
+    }
+
+    @Test
+    fun `the top row keeps live and today's games and leaves later days to the rows`() {
+        val noon = java.time.LocalDate.of(2026, 12, 22).atTime(12, 0).toInstant(java.time.ZoneOffset.UTC).toEpochMilli()
+        val live = event("live", at = noon - 20 * hour, state = GameState.LIVE)
+        val tonight = event("tonight", at = noon + 8 * hour)
+        val later = event("later", at = noon + 6 * day)
+        val page = MyTeamsPage(listOf(live, tonight, later), emptyList())
+        assertEquals(listOf("live", "tonight"), page.todayOnTop(noon, java.time.ZoneOffset.UTC).heroes.map { it.id })
+        val today = MyTeamsPage(listOf(tonight), emptyList())
+        assertTrue(today === today.todayOnTop(noon, java.time.ZoneOffset.UTC))
     }
 
     @Test

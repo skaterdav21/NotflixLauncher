@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
@@ -30,8 +29,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -41,6 +38,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.profile.ProfileIdleStore
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
 
 @Composable
 private fun idleLabel(minutes: Int): String = when {
@@ -49,12 +48,24 @@ private fun idleLabel(minutes: Int): String = when {
     else -> androidx.compose.ui.res.pluralStringResource(R.plurals.profile_idle_minutes, minutes, minutes)
 }
 
-/**
- * "Return to Profile Picker After", a row in Settings -> Launcher -> Home (TV only, like that page). The limit
- * itself is read by ProfileIdleReturn.
- */
+/** "Return to Profile Picker on Standby", in Settings › Account & Profiles (TV only). */
 @Composable
-fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector) {
+internal fun ProfilePickerStandbyRow(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val saved by ProfileIdleStore.onStandby.collectAsState()
+    val onStandby = saved ?: ProfileIdleStore.onStandby(context)
+    SettingsToggleRow(
+        title = stringResource(R.string.profile_standby_title),
+        subtitle = stringResource(R.string.profile_standby_subtitle),
+        checked = onStandby,
+        onToggle = { ProfileIdleStore.setOnStandby(context, !onStandby) },
+        modifier = modifier
+    )
+}
+
+/** "Return to Profile Picker After", in Settings › Account & Profiles (TV only). ProfileIdleReturn reads the limit. */
+@Composable
+internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val saved by ProfileIdleStore.minutes.collectAsState()
     val current = remember(saved) { ProfileIdleStore.get(context) }
@@ -62,10 +73,13 @@ fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector
 
     SettingsActionRow(
         title = stringResource(R.string.profile_idle_title),
-        subtitle = stringResource(R.string.profile_idle_subtitle),
+        subtitle = stringResource(R.string.profile_idle_subtitle).let {
+            if (com.nuvio.tv.mobile.keyHintsShown) it
+            else stringResource(R.string.touch_profile_idle_sub) + " " + com.nuvio.tv.mobile.afterFirstSentence(it)
+        },
         value = idleLabel(current),
         onClick = { showDialog = true },
-        leadingIcon = icon
+        modifier = modifier
     )
 
     if (showDialog) {
@@ -85,7 +99,7 @@ fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector
             ) {
                 ProfileIdleStore.OPTIONS_MINUTES.forEach { option ->
                     val isSelected = option == current
-                    Card(
+                    NuvioRowCard(
                         onClick = {
                             ProfileIdleStore.set(context, option)
                             showDialog = false
@@ -97,12 +111,8 @@ fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector
                                 role = Role.RadioButton
                                 selected = isSelected
                             },
-                        colors = CardDefaults.colors(
-                            containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                        scale = CardDefaults.scale(focusedScale = 1f)
+                        shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+                        fill = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg),

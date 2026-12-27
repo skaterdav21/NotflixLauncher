@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Εικόνα σε εικόνα</string>
+    <string name="pip_full_screen">Πλήρης οθόνη</string>
+    <string name="pip_move">Μετακίνηση παραθύρου</string>
+    <string name="pip_close">Κλείσιμο</string>
+    <string name="pip_hold_back_hint">Κρατήστε το &lt;b&gt;Πίσω&lt;/b&gt; για χειριστήρια</string>
+    <string name="pip_size_title">Μέγεθος εικόνας σε εικόνα</string>
+    <string name="pip_size_sub">Πόσο μεγάλο είναι το μικρό παράθυρο, για nuTube και ζωντανή τηλεόραση. Όσο φαίνεται, κρατήστε το Πίσω για τα κουμπιά του: παύση, πλήρης οθόνη, μετακίνηση και κλείσιμο.</string>
+    <string name="pip_size_small">Μικρό</string>
+    <string name="pip_size_medium">Μεσαίο</string>
+    <string name="pip_size_large">Μεγάλο</string>
+</resources>

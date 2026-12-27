@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Fra"</string>
+    <string name="dual_sub_size">"Størrelse"</string>
+    <string name="dual_sub_color">"Farve"</string>
+    <string name="dual_sub_color_white">"Hvid"</string>
+    <string name="dual_sub_title">"Andet undertekstspor"</string>
+    <string name="dual_sub_slot_1">"Undertekst 1"</string>
+    <string name="dual_sub_slot_2">"Undertekst 2"</string>
+    <string name="dual_sub_same_as_main">"Samme som hoved"</string>
+    <string name="dual_sub_color_soft_yellow">"Blød gul"</string>
+    <string name="dual_sub_color_grey">"Grå"</string>
+    <string name="dual_sub_above_main">"Over hovedteksten"</string>
+    <string name="dual_sub_top">"Øverst på skærmen"</string>
+    <string name="dual_sub_auto">"Vis automatisk"</string>
+    <string name="dual_sub_auto_desc">"Slår en ekstra undertekst til på dette sprog, når en video har en"</string>
+    <string name="dual_sub_settings_desc">"Vises sammen med hovedunderteksten i sin egen stil. Vælg en i afspillerens undertekstmenu på fanen Undertekst 2. Kun ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Gul"</string>
+    <string name="dual_sub_color_cyan">"Cyan"</string>
+    <string name="dual_sub_color_green">"Grøn"</string>
+    <string name="dual_sub_position">"Position"</string>
+</resources>

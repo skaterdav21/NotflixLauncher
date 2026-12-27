@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"الخادم"</string>
+    <string name="music_mx_emby_username">"اسم المستخدم"</string>
+    <string name="music_mx_emby_password">"كلمة المرور"</string>
+    <string name="music_mx_connecting">"جارٍ الاتصال…"</string>
+    <string name="music_mx_connect">"اتصال"</string>
+    <string name="music_mx_cancel">"إلغاء"</string>
+    <string name="music_mx_disconnect">"قطع الاتصال"</string>
+    <string name="music_mx_open">"مفتوح"</string>
+    <string name="music_mx_setup">"الإعداد"</string>
+    <string name="music_mx_off">"معطّل"</string>
+    <string name="music_mx_on">"مفعّل"</string>
+    <string name="music_mx_h_playback">"التشغيل"</string>
+    <string name="music_mx_h_downloads">"التنزيلات"</string>
+    <string name="music_mx_h_home">"الرئيسية"</string>
+    <string name="launcher_mx_save">"حفظ"</string>
+    <string name="launcher_mx_close">"إغلاق"</string>
+    <string name="music_mx_emby_couldnt_connect">"تعذّر الاتصال."</string>
+    <string name="music_mx_emby_title">"موسيقى Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"يسجّل الدخول إلى خادمك ويعرض ألبوماته الموسيقية في المكتبة. تُستخدم كلمة المرور مرة واحدة ولا تُحفظ، ويُحتفظ برمز الوصول فقط."</string>
+    <string name="music_mx_emby_connected">"متصل بـ %1$s ‏(%2$s)"</string>
+    <string name="music_mx_emby_card">"موسيقاك على خادم Emby أو Jellyfin. قسم الفيديو في هذه الخوادم موجود ضمن المصادر، وهذا يضيف موسيقاها."</string>
+    <string name="music_mx_gapless">"بلا فواصل"</string>
+    <string name="music_mx_fade">"تلاشٍ %1$dث"</string>
+    <string name="music_mx_eq_detail">"معادل صوت بسبعة نطاقات · ملف تعريف الموسيقى"</string>
+    <string name="music_mx_eq_hint">"حدد نطاقًا واضغط أعلى/أسفل لضبطه · OK يعيد ضبط النطاق"</string>
+    <string name="music_mx_h_sound">"الصوت"</string>
+    <string name="music_mx_h_timer">"المؤقت"</string>
+    <string name="music_mx_quality_detail">"%1$s · ينطبق على التنزيلات الجديدة."</string>
+    <string name="music_mx_folder_title">"حفظ نسخ في مجلد"</string>
+    <string name="music_mx_folder_on">"مفعّل · تُنسخ التنزيلات الجديدة إلى هنا أيضًا"</string>
+    <string name="music_mx_folder_off">"معطّل · اختر مجلدًا للوصول إلى التنزيلات من خارج التطبيق"</string>
+    <string name="music_mx_folder_stop">"إيقاف حفظ النسخ في المجلد"</string>
+    <string name="music_mx_folder_stop_detail">"تبقى التنزيلات في التطبيق. ويُحتفظ بالملفات المنسوخة سابقًا."</string>
+    <string name="launcher_mx_tab_order_hint">"اختر تبويبًا بأعلى وأسفل. اضغط OK لالتقاطه وحرّكه ثم OK لوضعه. اضغط رجوع عند الانتهاء."</string>
+    <string name="launcher_mx_menu_rename_a11y">"إعادة التسمية في القائمة الجانبية"</string>
+    <string name="launcher_mx_menu_name_title">"الاسم في القائمة الجانبية"</string>
+    <string name="launcher_mx_use_app_name">"استخدام اسم التطبيق"</string>
+    <string name="music_mx_timer_minutes">"%1$d د"</string>
+</resources>

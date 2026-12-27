@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">מקליט את \"%1$s\" עד %2$s</string>
     <string name="iptv_vm_storage_unavailable">אחסון לא זמין</string>
     <string name="iptv_vm_rec_start_failed">לא ניתן היה להתחיל להקליט את \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"שתעצרו"</string>
 </resources>

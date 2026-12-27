@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Whether the Apps row shows on Home, for each profile on its own (Settings → Launcher → Apps row).
- * Hiding rows in Content & Discovery isn't enough: a profile that uses the main profile's add-ons also shares its row
+ * Hiding rows in Layout → Home Content isn't enough: a profile that uses the main profile's add-ons also shares its row
  * order and hidden rows, so only the main profile could hide the Apps row there.
  */
 object AppsRowVisibility {

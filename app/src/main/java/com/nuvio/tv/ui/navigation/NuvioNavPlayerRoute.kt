@@ -39,7 +39,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave room for the bottom bar
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -63,7 +63,6 @@ import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
-import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.AboutScreen
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
@@ -81,6 +80,8 @@ import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import com.nuvio.tv.music.MusicVideoSession
+import kotlinx.coroutines.flow.first
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
 import com.nuvio.tv.youtube.YouTubeChatOverlay
@@ -98,10 +99,15 @@ import com.nuvio.tv.youtube.openChannel
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.playNext
 import com.nuvio.tv.youtube.playPrevious
+import com.nuvio.tv.youtube.playsFromPlaylist
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The Player route, split out of NuvioNavHost.kt. */
-internal fun NavGraphBuilder.playerDestination(navController: NavHostController, openPartyMedia: (PartyMedia) -> Unit) {
+internal fun NavGraphBuilder.playerDestination(
+    navController: NavHostController,
+    discoverMixNav: com.nuvio.tv.ui.screens.discover.DiscoverMixNavViewModel,
+    openPartyMedia: (PartyMedia) -> Unit
+) {
     composable(
         route = Screen.Player.route,
         arguments = listOf(
@@ -270,7 +276,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                 nullable = true
                 defaultValue = null
             },
-            navArgument("youtubeLive") { // OneTube
+            navArgument("youtubeLive") { // nuTube
                 type = NavType.StringType
                 nullable = true
                 defaultValue = "false"
@@ -337,8 +343,8 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
         val upNextVideoId = backStackEntry.arguments?.getString("contentId")
             ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
             ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
-        // The OneTube page's view model when it's underneath; otherwise (Continue Watching on Home)
-        // the player's own, so the OneTube controls still work. Only for OneTube videos.
+        // The nuTube page's view model when it's underneath; otherwise (Continue Watching on Home)
+        // the player's own, so the nuTube controls still work. Only for nuTube videos.
         val youtubeVm: com.nuvio.tv.youtube.YouTubeViewModel? = when {
             youtubeEntry != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>(youtubeEntry)
             upNextVideoId != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>()
@@ -363,14 +369,41 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
 
         // Live chat on or off, and the OK press that has just answered the "skip?" card.
         val chatOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        // A song's music video: Previous, Next and the end of the video follow Music's queue (MusicVideoSession).
+        val musicVideo = androidx.compose.runtime.remember { MusicVideoSession.owns(upNextVideoId) }
         val repeat = androidx.compose.runtime.remember {
-            androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.NuTubeRepeat.initial(playerContext))
+            androidx.compose.runtime.mutableStateOf(
+                when {
+                    !musicVideo -> com.nuvio.tv.youtube.NuTubeRepeat.initial(playerContext)
+                    MusicVideoSession.repeatsOne -> com.nuvio.tv.youtube.NuTubeRepeat.ONE
+                    else -> com.nuvio.tv.youtube.NuTubeRepeat.NEXT
+                }
+            )
         }
+        fun moveMusicVideo(direction: Int, ended: Boolean, onNone: () -> Unit) = MusicVideoSession.move(
+            direction, ended,
+            onVideo = { video ->
+                navController.navigate(musicVideoRoute(video)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
+            },
+            onLeave = { navController.popBackStack() },
+            onNone = onNone
+        )
         // The chat's look, and the settings panel that changes it while the chat is on screen.
         val chatAppearance = androidx.compose.runtime.remember {
             androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
         }
+        androidx.compose.runtime.LaunchedEffect(musicVideo) {
+            if (!musicVideo) return@LaunchedEffect
+            upNextPlayerVm.playbackTimeline.first { it.duration > 0 } // The player is there by then
+            upNextPlayerVm.setRepeatOne(repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE)
+        }
+        // Videos queued to play next (NuTubeQueue.kt), unless Stop After This Video was pressed here.
+        val queued = com.nuvio.tv.youtube.rememberNuTubeQueue()
+        val stopHere = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val downloadOpen = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
+        val stillWatching = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<(() -> Unit)?>(null) }
         val consumeConfirmUp = androidx.compose.runtime.remember { booleanArrayOf(false) }
         androidx.compose.runtime.DisposableEffect(upNextVideoId) {
             onDispose {
@@ -378,10 +411,17 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                 ytPlayerVm.stopChat()
             }
         }
-        // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
-        com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
+        // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
+        com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
-        PlayerScreen(
+        // TV: the row of other videos under the player's buttons
+        val moreVideos = androidx.compose.runtime.remember(ytState.related) { com.nuvio.tv.youtube.playerRowVideos(ytState.related) }
+        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated, ytState.relatedRows, ytPlayerVm::loadMoreRelated) { item ->
+            youtubeVm.start(item, ytState.related) { picked ->
+                navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
+            }
+        }
+        CompositionLocalProvider(com.nuvio.tv.youtube.LocalNuTubePlayerRow provides moreVideosRow) { PlayerScreen(
             previewKeyHook = hook@{ e ->
                 val key = e.key
                 val confirm = key == androidx.compose.ui.input.key.Key.DirectionCenter ||
@@ -404,13 +444,28 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             youtubeRepeat = repeat.value,
             onYouTubeLoop = if (upNextVideoId != null) ({
                 repeat.value = repeat.value.next()
+                stopHere.value = repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.STOP
                 upNextPlayerVm.setRepeatOne(repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE)
                 // Play Next and Stop After are the Autoplay setting, kept for the next video as SmartTube keeps it.
-                if (repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
+                if (!musicVideo && repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
                     com.nuvio.tv.youtube.YouTubeSettings.setAutoplayNext(playerContext, repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.NEXT)
                 }
             }) else null,
-            onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
+            // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
+            onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
+                if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
+                    // A music video's sound alone is its song: Music carries on with that, and its queue.
+                    if (!musicVideo || mode == com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) {
+                        MusicVideoSession.end()
+                        com.nuvio.tv.youtube.NuTubeBackground.carryOnAs(mode)
+                    }
+                    navController.popBackStack()
+                }
+            }) else null,
+            // Previous and Next are a playlist's, or Music's queue's: a single video has neither.
+            onYouTubePrevious = if (musicVideo) ({
+                moveMusicVideo(-1, ended = false) { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_previous_video) }
+            }) else if (upNextVideoId != null && youtubeVm?.playsFromPlaylist(upNextVideoId) == true) ({
                 youtubeVm.playPrevious(
                     currentVideoId = upNextVideoId,
                     onReady = { v ->
@@ -418,14 +473,12 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             popUpTo(backStackEntry.destination.id) { inclusive = true }
                         }
                     },
-                    onNone = {
-                        android.widget.Toast.makeText(
-                            playerContext, "No previous video", android.widget.Toast.LENGTH_SHORT
-                        ).show()
-                    }
+                    onNone = { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_previous_video) }
                 )
             }) else null,
-            onYouTubeNext = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
+            onYouTubeNext = if (musicVideo) ({
+                moveMusicVideo(1, ended = false) { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_next_video) }
+            }) else if (upNextVideoId != null && youtubeVm != null && (queued.any { it.videoId != upNextVideoId } || youtubeVm.playsFromPlaylist(upNextVideoId))) ({
                 youtubeVm.playNext(
                     currentVideoId = upNextVideoId,
                     onReady = { v ->
@@ -433,11 +486,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             popUpTo(backStackEntry.destination.id) { inclusive = true }
                         }
                     },
-                    onNone = {
-                        android.widget.Toast.makeText(
-                            playerContext, "No next video", android.widget.Toast.LENGTH_SHORT
-                        ).show()
-                    }
+                    onNone = { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_next_video) }
                 )
             }) else null,
             onYouTubeChat = if (ytState.info?.liveChatKey != null) ({
@@ -474,6 +523,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             onYouTubeSavePlaylist = if (upNextVideoId != null) ({
                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists)
             }) else null,
+            onYouTubeDownload = if (upNextVideoId != null && youtubeVm != null && ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
             onYouTubeChannel = ytState.info?.channelId?.let { channel ->
                 {
                     youtubeVm?.openChannel(channel, ytState.info?.author.orEmpty())
@@ -482,6 +532,39 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             },
             onYouTubeHideChannel = if (upNextVideoId != null) ({ ytPlayerVm.toggleHideChannel() }) else null,
             youtubeChannelHidden = ytState.channelHidden,
+            youtubeUprightPage = {
+                if (upNextVideoId != null && youtubeVm != null) {
+                    val playerUi by upNextPlayerVm.uiState.collectAsState()
+                    val openChannel: (String, String) -> Unit = { id, name ->
+                        youtubeVm.openChannel(id, name)
+                        navController.popBackStack()
+                    }
+                    com.nuvio.tv.youtube.NuTubeUprightPage(
+                        state = ytState,
+                        fallbackTitle = playerUi.title,
+                        actions = com.nuvio.tv.youtube.NuTubeUprightActions(
+                            onLoadRelated = ytPlayerVm::loadRelated,
+                            onLoadComments = { ytPlayerVm.loadComments() },
+                            onChannel = { ytState.info?.let { info -> info.channelId?.let { openChannel(it, info.author) } } },
+                            onSubscribe = ytPlayerVm::toggleSubscribe,
+                            onLike = ytPlayerVm::toggleLike,
+                            onDislike = ytPlayerVm::toggleDislike,
+                            onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
+                            onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
+                            onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
+                            onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
+                            onPlay = { item ->
+                                youtubeVm.start(item, ytState.related) { picked ->
+                                    navController.navigate(youtubeStartRoute(picked)) {
+                                        popUpTo(backStackEntry.destination.id) { inclusive = true }
+                                    }
+                                }
+                            },
+                            onOpenChannel = openChannel,
+                        ),
+                    )
+                }
+            },
             extraOverlay = {
                 if (upNextVideoId != null && youtubeVm != null) {
                     val timeline by upNextPlayerVm.playbackTimeline.collectAsState()
@@ -502,7 +585,9 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         youtubeVm,
                         timeline,
                         isLiveStream = ytState.info?.isLive == true,
-                        looping = repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE
+                        looping = if (musicVideo) repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.NEXT else stopHere.value || repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE,
+                        musicVideo = musicVideo,
+                        nextSong = if (musicVideo) MusicVideoSession.nextSong else null
                     )
                     if (ytState.info?.isLive == true && (playerUi.showControls || !playerUi.isPlaying)) {
                         com.nuvio.tv.youtube.YouTubeLiveBadge(
@@ -510,6 +595,12 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                         )
                     }
                     SponsorSkipCard()
+                    stillWatching.value?.let { playNext ->
+                        com.nuvio.tv.youtube.NuTubeStillWatchingDialog(
+                            onKeepWatching = { stillWatching.value = null; playNext() },
+                            onStop = { stillWatching.value = null; navController.popBackStack() }
+                        )
+                    }
                     if (chatOn.value) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
                     if (chatSettingsOn.value) {
                         com.nuvio.tv.youtube.YouTubeChatSettingsPanel(
@@ -521,6 +612,17 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             onClose = { chatSettingsOn.value = false }
                         )
                     }
+                    if (downloadOpen.value) com.nuvio.tv.youtube.NuTubeDownloadSheet(
+                        com.nuvio.tv.youtube.YtDownloadTarget(
+                            videoId = upNextVideoId,
+                            title = ytState.info?.title?.takeIf { it.isNotBlank() } ?: backStackEntry.arguments?.getString("title").orEmpty(),
+                            channel = ytState.info?.author,
+                            channelId = ytState.info?.channelId,
+                            thumbnail = null,
+                            durationSec = (timeline.duration / 1000L).toInt()
+                        ),
+                        youtubeVm
+                    ) { downloadOpen.value = false }
                     if (playerUi.showYouTubePanel) {
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
@@ -553,6 +655,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                             startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
                             startInComments = playerUi.youTubePanelStartWithComments,
                             startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
+                            startInDescription = playerUi.youTubePanelStartWithDescription,
                             scrollFraction = playerUi.youTubeScrollFraction,
                             onScrollFractionChange = { fraction ->
                                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
@@ -568,6 +671,7 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                     navController.popBackStack()
                     return@PlayerScreen
                 }
+                if (discoverMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
                 val initialSeason = args?.getString("season")?.toIntOrNull()
                 val initialEpisode = args?.getString("episode")?.toIntOrNull()
                 val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -684,30 +788,42 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
             },
             onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                 val args = backStackEntry.arguments
+                if (discoverMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                 // A video that ends by itself carries on with the next one, if autoplay is on.
                 val endedYouTubeId = args?.getString("contentId")
                     ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
                     ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
+                if (musicVideo && exitReason == null) {
+                    if (repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.STOP) navController.popBackStack()
+                    else moveMusicVideo(1, ended = true) { navController.popBackStack() }
+                    return@PlayerScreen
+                }
                 if (endedYouTubeId != null && exitReason == null && youtubeVm != null &&
-                    com.nuvio.tv.youtube.YouTubeSettings.autoplayNext(playerContext)
+                    (com.nuvio.tv.youtube.YouTubeSettings.autoplayNext(playerContext) ||
+                        (!stopHere.value && com.nuvio.tv.youtube.NuTubeQueue.after(endedYouTubeId) != null))
                 ) {
                     android.util.Log.i(
                         "YouTubeAutoplay",
                         "ended video=$endedYouTubeId, moving to next"
                     )
-                    youtubeVm.playNext(
-                        currentVideoId = endedYouTubeId,
-                        onReady = { v ->
-                            android.util.Log.i(
-                                "YouTubeAutoplay",
-                                "next ready video=${v.videoId} title=${v.title}"
-                            )
-                            navController.navigate(youtubePlayerRoute(v)) {
-                                popUpTo(backStackEntry.destination.id) { inclusive = true }
-                            }
-                        },
-                        onNone = { navController.popBackStack() }
-                    )
+                    val playNext = {
+                        youtubeVm.playNext(
+                            currentVideoId = endedYouTubeId,
+                            onReady = { v ->
+                                android.util.Log.i(
+                                    "YouTubeAutoplay",
+                                    "next ready video=${v.videoId} title=${v.title}"
+                                )
+                                navController.navigate(youtubePlayerRoute(v)) {
+                                    popUpTo(backStackEntry.destination.id) { inclusive = true }
+                                }
+                            },
+                            onNone = { navController.popBackStack() }
+                        )
+                    }
+                    // Nobody has touched the remote for a long while: ask before carrying on.
+                    if (com.nuvio.tv.youtube.NuTubeStillWatching.shouldAsk(playerContext)) stillWatching.value = { playNext() }
+                    else playNext()
                     return@PlayerScreen
                 }
                 // A recording that finishes goes back to Recordings.
@@ -881,6 +997,10 @@ internal fun NavGraphBuilder.playerDestination(navController: NavHostController,
                     }
                 }
             }
-        )
+        ) }
     }
 }
+
+/** Says there is no video that way. */
+private fun toastNoVideo(context: android.content.Context, message: Int) =
+    android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_SHORT).show()

@@ -1,11 +1,13 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.DEFAULT_UA
 import android.content.Context
 import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport as LIVE_REPORT
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.async
@@ -13,6 +15,12 @@ import java.io.File
 import kotlinx.coroutines.flow.combine
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.HOUR
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.TAG
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 internal suspend fun LiveTvRepository.refreshInternal(
     forcePlaylists: Boolean,
@@ -20,17 +28,26 @@ internal suspend fun LiveTvRepository.refreshInternal(
     forceIds: Set<String> = emptySet(),
     quiet: Boolean = false,
     rebuildChannels: Boolean = false,
+    forceGuideRead: Boolean = forceEpg,
 ) {
     val automatic = !rebuildChannels && !forcePlaylists && !forceEpg && forceIds.isEmpty()
     if (!automatic) manualQueued.value = true
     refreshQueue.submit(GuideRefreshRequest(
         rebuildChannels = rebuildChannels, forcePlaylists = forcePlaylists,
         forceEpg = forceEpg, forceIds = forceIds, automatic = automatic,
+        forceGuideRead = forceGuideRead,
         quiet = quiet || (rebuildChannels && _channels.value.isNotEmpty()),
     ))
 }
 internal suspend fun LiveTvRepository.waitForUpdateWindow(automatic: Boolean) {
-    if (!automatic || !(BackgroundWork.nuvioPlaying.value || BackgroundWork.liveHold.value) || manualQueued.value) return
+    if (!automatic || manualQueued.value) return
+    BackgroundWork.awaitRemoteStill(urgent = { manualQueued.value })
+    if (manualQueued.value) return
+    if (_channels.value.isNotEmpty()) {
+        BackgroundWork.awaitLiveTune(manualQueued)
+        BackgroundWork.awaitRemoteIdle(manualQueued)
+    }
+    if (!(BackgroundWork.nuvioPlaying.value || BackgroundWork.liveHold.value) || manualQueued.value) return
     LIVE_REPORT.add("Update check waiting while a channel is playing full screen or Nuvio's player is open")
     kotlinx.coroutines.flow.combine(BackgroundWork.nuvioPlaying, BackgroundWork.liveHold, manualQueued) { playing, hold, manual -> (!playing && !hold) || manual }
         .first { it }
@@ -48,7 +65,11 @@ internal suspend fun LiveTvRepository.sweepLeftoverFiles() {
     val oldEnough = now - 14L * 24 * HOUR
     val guideIds = collectEpgTargets().mapTo(HashSet()) { it.fileId }
     prefs.currentEpgSources().forEach { guideIds += it.id }
-    val playlistIds = prefs.currentPlaylists().mapTo(HashSet()) { it.id }
+    val playlistIds = HashSet<String>()
+    for (playlist in prefs.currentPlaylists()) {
+        playlistIds += playlist.id
+        xtreamLineupFile(playlist)?.let { playlistIds += it.nameWithoutExtension }
+    }
     var freed = 0L
     var count = 0
     fun sweep(dir: File, idOf: (String) -> String, keep: Set<String>) {
@@ -125,8 +146,9 @@ internal suspend fun LiveTvRepository.refreshBody(
             if (!pl.hasCatalog && !pl.isAddon) refreshM3uAccount(pl)
             val err = result.exceptionOrNull()?.let { e ->
                 if (pl.isStalker) com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateError(e) else when (e) {
-                    is java.net.UnknownHostException -> "Couldn't find the provider's server (${e.message?.substringAfter("\"")?.substringBefore("\"") ?: "address"}). Check the address, your internet, or try again later."
-                    is java.net.SocketTimeoutException -> "The provider took too long to answer (timeout). It may be busy; try again later."
+                    is java.net.UnknownHostException -> statusText(R.string.iptv_repository_status_unknown_host_address,
+                        e.message?.substringAfter("\"")?.substringBefore("\"") ?: statusText(R.string.iptv_repository_status_address))
+                    is java.net.SocketTimeoutException -> statusText(R.string.iptv_repository_status_provider_timeout)
                     else -> e.message ?: e.javaClass.simpleName
                 }
             }
@@ -136,7 +158,9 @@ internal suspend fun LiveTvRepository.refreshBody(
                 }
             }
             if (err != null) {
-                LiveTvNotice.show(statusText(R.string.iptv_repository_status_playlist_update_failed, pl.name, if (pl.isStalker || pl.isAddon) err else result.exceptionOrNull()?.let { playlistNoticeError(it) }.orEmpty()))
+                // Stored lastError stays English (reports); the notice shows the user's language.
+                val noticeErr = if (pl.isStalker) result.exceptionOrNull()?.let { com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateErrorRes(it).resolve(context.withAppLocale()) } ?: err else err
+                LiveTvNotice.show(statusText(R.string.iptv_repository_status_playlist_update_failed, pl.name, if (pl.isStalker || pl.isAddon) noticeErr else result.exceptionOrNull()?.let { playlistNoticeError(it) }.orEmpty()), retry = true)
                 Log.w(TAG, "Playlist ${pl.name} failed: $err")
                 LIVE_REPORT.add("Playlist \"${pl.name}\" failed: $err" + if (pl.isXtream) " (Xtream login: server ${if (pl.xtreamServer.isBlank()) "missing" else "set"}, user ${if (pl.xtreamUsername.isBlank()) "missing" else "set"}, password ${if (pl.xtreamPassword.isBlank()) "missing" else "set"})" else "")
             }
@@ -146,6 +170,26 @@ internal suspend fun LiveTvRepository.refreshBody(
             // Playlists saved before movies, series and logins were read from their links:
             // looked at once per start, so On Demand doesn't wait for the next playlist update.
             refreshM3uAccount(pl)
+        }
+
+        val lineup = xtreamLineupFile(pl) ?: continue
+        val forceLineup = forcePlaylists || pl.id in forceIds
+        val lineupStale = !lineup.exists() ||
+            now - lineup.lastModified() > settings.playlistRefreshHours.coerceAtLeast(1) * HOUR
+        if (forceLineup || lineupStale) {
+            try {
+                val updated = download(
+                    pl.lineupM3uUrl.orEmpty(), lineup, DEFAULT_UA,
+                    full = forceLineup, checkPlaylist = true
+                )
+                changed = changed || updated
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                val message = statusText(R.string.iptv_repository_xtream_lineup_failed, pl.name)
+                LIVE_REPORT.add(message)
+                if (forceLineup || !lineup.exists()) LiveTvNotice.show(message)
+            }
         }
     }
 
@@ -201,7 +245,9 @@ internal suspend fun LiveTvRepository.refreshBody(
                 }
             }
             if (err != null) {
-                LiveTvNotice.show(statusText(R.string.iptv_repository_status_guide_update_failed, target.name, if (isStalkerGuide || isAddonGuide) err else result.exceptionOrNull()?.let { plainDownloadError(it) }.orEmpty()))
+                // Stored lastError stays English (reports); the notice shows the user's language.
+                val noticeErr = if (isStalkerGuide) result.exceptionOrNull()?.let { com.nuvio.tv.livetv.stalker.StalkerGateway.safeUpdateErrorRes(it).resolve(context.withAppLocale()) } ?: err else err
+                LiveTvNotice.show(statusText(R.string.iptv_repository_status_guide_update_failed, target.name, if (isStalkerGuide || isAddonGuide) noticeErr else result.exceptionOrNull()?.let { plainDownloadError(it) }.orEmpty()), retry = true)
                 Log.w(TAG, "EPG ${target.name} failed: $err")
                 LIVE_REPORT.add("Guide \"${target.name}\" failed: $err")
             }
@@ -210,22 +256,26 @@ internal suspend fun LiveTvRepository.refreshBody(
 
     LIVE_REPORT.add("Guide update: guide downloads took ${System.currentTimeMillis() - guidesT0} ms")
 }
-internal suspend fun LiveTvRepository.finishGuideRefresh(forceRead: Boolean, automatic: Boolean) {
+internal suspend fun LiveTvRepository.finishGuideRefresh(forceMatch: Boolean, forceRead: Boolean, automatic: Boolean) {
     val settings = prefs.currentSettings()
     val targets = collectEpgTargets()
     // Source/account timestamps and playback URLs are not matching inputs. Explicit guide
     // repair still reads every file, even if the downloaded XML was unchanged.
     val stored = runCatching { guideDb.fingerprint() }.getOrNull()
-    if (forceRead || guideHoles || stored != guideFingerprint(settings, targets) ||
+    if (forceMatch || guideHoles || stored != guideFingerprint(settings, targets) ||
         (_programs.value.isEmpty() && (!guideInDb || storedGuideEmpty))) {
+        // Always rematch manual updates, so a new channel, override or time window can
+        // invalidate a stored source. Preserve recovery from missing or rejected data.
+        val reread = forceRead || (forceMatch &&
+            (guideHoles || storedGuideEmpty || stored == null || readGuideCollapse() != null))
         storedGuideEmpty = false
         guideHoles = false
         waitForUpdateWindow(automatic)
         setStatus(loading = true, message = statusText(R.string.iptv_repository_status_matching_data))
         val t0 = System.currentTimeMillis()
-        if (!forceRead && dropRemovedPlaylistsFromGuide(settings, targets)) {
+        if (!forceMatch && dropRemovedPlaylistsFromGuide(settings, targets)) {
             LIVE_REPORT.add("Guide update: kept unaffected playlists' listings")
-        } else buildPrograms(settings, targets, forceRead = forceRead)
+        } else buildPrograms(settings, targets, forceRead = reread)
         LIVE_REPORT.add("Guide update: final matching/storage took ${System.currentTimeMillis() - t0} ms")
     } else LIVE_REPORT.add("Guide update: matching inputs unchanged; kept the stored guide")
     _status.value = LiveTvStatus(loading = false, loadedOnce = true)
@@ -337,7 +387,7 @@ internal fun LiveTvRepository.playlistNoticeError(e: Throwable): String = when (
     is java.net.UnknownHostException -> statusText(R.string.iptv_repository_status_unknown_host_address,
         e.message?.substringAfter("\"")?.substringBefore("\"") ?: statusText(R.string.iptv_repository_status_address))
     is java.net.SocketTimeoutException -> statusText(R.string.iptv_repository_status_provider_timeout)
-    else -> e.message ?: e.javaClass.simpleName
+    else -> plainError(context, e, statusText(R.string.iptv_repository_status_generic_error))
 }
 /** What went wrong with a download, in plain words (for the pill). */
 internal fun LiveTvRepository.plainDownloadError(e: Throwable): String = when {
@@ -347,7 +397,7 @@ internal fun LiveTvRepository.plainDownloadError(e: Throwable): String = when {
 internal fun LiveTvRepository.plainNetworkError(e: Throwable): String = when (e) {
     is java.net.UnknownHostException -> statusText(R.string.iptv_repository_status_unknown_host_short)
     is java.net.SocketTimeoutException -> statusText(R.string.iptv_repository_status_timeout_short)
-    else -> e.message?.takeIf { it.isNotBlank() } ?: statusText(R.string.iptv_repository_status_generic_error)
+    else -> plainError(context, e, statusText(R.string.iptv_repository_status_generic_error))
 }
 /** The device ran out of storage (the database or a file couldn't be written). */
 internal fun LiveTvRepository.isStorageFull(e: Throwable): Boolean {

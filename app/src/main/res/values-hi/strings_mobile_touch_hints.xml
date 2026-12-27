@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"ब्राउज़ करते हुए यहीं देखने के लिए मैच को दबाकर रखें। टैप करने पर मैच की जानकारी खुलती है।"</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"ब्राउज़ करते हुए यहीं देखने के लिए मैच को दबाकर रखें।"</string>
+    <string name="sportsui_on_channel_hold_touch">"%1$s पर  ·  यहाँ देखने के लिए दबाकर रखें"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"आपके %1$d चैनलों पर  ·  यहाँ देखने के लिए दबाकर रखें"</string>
+    <string name="sportsui_finished_ok_results_touch">"खत्म  ·  टैप: नतीजे, हाइलाइट और रीप्ले"</string>
+    <string name="sportsui_not_found_ok_page_touch">"आपके चैनलों पर अभी नहीं मिला  ·  टैप: मैच का पेज"</string>
+    <string name="sportsui_team_card_touch">"टीम का कार्ड देखने के लिए उस पर टैप करें"</string>
+    <string name="sportsui_networks_hint_touch">"टैप: देखें  ·  दबाकर रखें: दूसरी कॉपी, चैनल चुनें"</string>
+    <string name="sportsui_ok_stop_following_touch">"फ़ॉलो करना बंद करने के लिए टैप करें"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"कुछ भी शेड्यूल नहीं है। गाइड में किसी शो को दबाकर रखें और रिकॉर्ड करें चुनें।"</string>
+    <string name="iptv_recui_empty_series_touch">"रिकॉर्ड करने के लिए कोई सीरीज़ सेट नहीं है। गाइड में किसी शो को दबाकर रखें और सीरीज़ रिकॉर्ड करें चुनें।"</string>
+    <string name="iptv_recordings_guide_hold_touch">"Live TV गाइड में किसी शो को दबाकर रखें और रिकॉर्ड करें या सीरीज़ रिकॉर्ड करें चुनें। समय या कीवर्ड से शेड्यूल करने के लिए + नई रिकॉर्डिंग इस्तेमाल करें।"</string>
+    <string name="iptv_recordings_cancel_hold_touch">"रद्द करने के लिए इस रिकॉर्डिंग को दबाकर रखें"</string>
+    <string name="iptv_calendar_hold_more_touch">"दबाकर रखें  और विकल्प"</string>
+    <string name="iptv_calendar_show_again_touch">"टैप: कैलेंडर पर फिर दिखाएँ"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"टैप करने पर चलता है (या शुरू न हुआ हो तो रिकॉर्ड होता है) · रिकॉर्ड करने के लिए दबाकर रखें"</string>
+    <string name="iptv_calendar_forget_touch">"टैप: इसे भूल जाएँ (कैलेंडर फिर खुद चैनल चुनेगा)"</string>
+    <string name="iptv_gx_empty_search_touch">"चैनलों के ऊपर ग्रुप पर, फिर खोज पर टैप करें।"</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"ऐप शुरू होने के बाद से।"</string>
+    <string name="nutube_hold_like_touch">"कमेंट पसंद करने के लिए उसे दबाकर रखें।"</string>
+    <string name="home_rows_option_hold_page_touch">"मैच के पेज के लिए दबाकर रखें"</string>
+    <string name="home_rows_option_hold_play_touch">"मैच सीधे चलाने के लिए दबाकर रखें"</string>
+    <string name="nutube_tab_order_hint_touch">"टैब उठाने के लिए उस पर टैप करें, फिर जहाँ रखना हो वहाँ टैप करें।"</string>
+    <string name="mobile_more">"और"</string>
+    <string name="mobile_switch_profile">"प्रोफ़ाइल बदलें"</string>
+    <string name="mobile_move_hint_touch">जहाँ ले जाना है, वहाँ टैप करें।</string>
+    <string name="mobile_order_hint_touch">उठाने के लिए किसी एक पर टैप करें, फिर जहाँ ले जाना है वहाँ टैप करें।</string>
+    <string name="pip_size_sub_touch">nuTube और लाइव टीवी की छोटी विंडो कितनी बड़ी है। इसके बटन के लिए टैप करें: रोकें, पूर्ण स्क्रीन, हटाएँ और बंद करें।</string>
+</resources>

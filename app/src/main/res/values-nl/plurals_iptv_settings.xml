@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d seconde"</item>
         <item quantity="other">"%1$d seconden"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"%1$d dag geleden"</item>
-        <item quantity="other">"%1$d dagen geleden"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"%1$d week geleden"</item>
-        <item quantity="other">"%1$d weken geleden"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"%1$d maand geleden"</item>
-        <item quantity="other">"%1$d maanden geleden"</item>
-    </plurals>
 </resources>

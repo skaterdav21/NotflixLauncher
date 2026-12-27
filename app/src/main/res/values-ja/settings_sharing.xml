@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">プロフィールと同期</string>
+    <string name="settings_sharing_title">アカウント &amp; プロフィール</string>
     <string name="sharing_subtitle">各設定を使うプロフィールと、他のデバイスへ送る設定を選べます。</string>
     <string name="sharing_copy_subtitle">選んだ設定を他のプロフィールへ一度だけコピーします。変更前に内容を確認できます。</string>
     <string name="sharing_back">戻る</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">コピーを適用</string>
     <string name="sharing_managed_separately">個別に管理</string>
     <string name="sharing_use_for">この設定を使う範囲</string>
-    <string name="sharing_use_for_device_wide">このテレビの全プロフィールで既に同じ設定です。</string>
+    <string name="sharing_use_for_device_wide">このデバイスの全プロフィールで既に同じ設定です。</string>
     <string name="sharing_use_for_note">全プロフィールで1つの値を共有します。「このプロフィールのみ」にしたプロフィールは独自の値を保持します。</string>
     <string name="sharing_all_profiles">全プロフィール</string>
     <string name="sharing_this_profile">このプロフィールのみ</string>
-    <string name="sharing_kept_on_device">このテレビに保持</string>
+    <string name="sharing_kept_on_device">このデバイスに保持</string>
     <string name="sharing_sync_devices">他のデバイスへ同期</string>
     <string name="sharing_sync_performance_note">オフが初期値です。速度、メモリ、ストレージ、再生できる内容に影響することがあります。</string>
     <string name="sharing_sync_note">この設定を他のテレビとスマホの同じプロフィールへ送信します。</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">名前で設定を探します。</string>
     <string name="sharing_search_hint">設定名</string>
     <string name="sharing_search_confirm">検索</string>
-    <string name="sharing_device_only">このテレビのみ</string>
+    <string name="sharing_device_only">このデバイスのみ</string>
     <string name="sharing_syncs">同期する</string>
     <string name="sharing_no_sync">同期しない</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">設定</string>
     <string name="sharing_group_sync">他のデバイスへ同期</string>
     <string name="sharing_group_sync_off">セットアップ同期はオフです。デバイス間で同期するには Live TV 設定でオンにしてください。</string>
-    <string name="sharing_group_profiles">このテレビのプロフィール</string>
+    <string name="sharing_group_profiles">このデバイスのプロフィール</string>
     <string name="sharing_group_settings">すべての設定</string>
     <string name="sharing_part_open">個別の設定を選ぶ</string>
     <string name="sharing_part_whole">これらをすべて同期</string>
     <string name="sharing_choose_what_syncs">同期するものを選ぶ</string>
-    <string name="sharing_choose_what_syncs_summary">プロフィールと同期を開きます。個別の設定も選べます。</string>
+    <string name="sharing_choose_what_syncs_summary">アカウント &amp; プロフィールを開きます。個別の設定も選べます。</string>
     <string name="sharing_choose_settings">設定を選ぶ…</string>
-    <string name="sharing_choose_settings_summary">一部の設定だけをコピーするには、設定 › プロフィールと同期 から行えます。</string>
+    <string name="sharing_choose_settings_summary">一部の設定だけをコピーするには、設定 › アカウント &amp; プロフィール から行えます。</string>
     <string name="sharing_err_main_profile_change">他のプロフィールを変更するにはメインプロフィールを開いてください。</string>
     <string name="sharing_err_profile_removed">このプロフィールは削除されました。</string>
     <string name="sharing_err_not_saved">設定を保存できませんでした。</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">コピー中にアカウントまたはプロフィールが変わりました。</string>
     <string name="sharing_err_busy">設定の復元またはコピー中です。もう一度お試しください。</string>
     <string name="sharing_err_try_again">選択内容が変わりました。もう一度お試しください。</string>
-    <string name="sharing_err_not_saved_device">選択内容をこのテレビに保存できませんでした。</string>
+    <string name="sharing_err_not_saved_device">選択内容をこのデバイスに保存できませんでした。</string>
     <string name="sharing_selected_count">%1$d 件選択中</string>
     <string name="sharing_parts_on">%2$d 件中 %1$d 件オン</string>
     <string name="sharing_cat_profiles">プロフィールとペアレンタルコントロール</string>
     <string name="sharing_cat_channels">Live TV とチャンネル</string>
     <string name="sharing_cat_guide">番組表とキャッチアップ</string>
     <string name="sharing_cat_sports">スポーツ</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">ホーム、メニュー、カレンダー</string>
     <string name="sharing_cat_playback">再生</string>
     <string name="sharing_cat_appearance">外観とアクセシビリティ</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">ホームとディスカバー</string>
     <string name="sharing_sec_home_menu_calendar">ホーム、メニュー、カレンダー</string>
     <string name="sharing_sec_image_memory_rendering">画像メモリと描画</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Live TV 再生</string>
     <string name="sharing_sec_memory">メモリ</string>
     <string name="sharing_sec_multiview">マルチビュー</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">全画面ヒーロー背景（モダンビュー）</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">最も進んだエピソードから「次のエピソード」を表示</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">内蔵よりもアドオンの詳細を優先</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">ランダムエピソードボタン</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">検索にディスカバーを表示</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">「次のエピソード」に未放送エピソードを表示</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">最も進んだエピソードから「次のエピソード」（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">評価ソース</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">ディスカバーカタログ</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">詳細ページにコメントを表示</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">「次のエピソード」に未放送エピソードを表示（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl アニメ ID の設定</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Live TV 行の長さ</string>
     <string name="sharing_f_live_home_row_opens_guide">Live TV 行で番組表を開く</string>
     <string name="sharing_f_live_home_row_playlist_names">Live TV 行にプレイリスト名を表示</string>
-    <string name="sharing_f_live_home_row_show_next">\"次の番組を表示\"</string>
+    <string name="sharing_f_live_home_row_show_next">"次の番組を表示"</string>
     <string name="sharing_f_live_home_row_sort">Live TV 行の順序</string>
     <string name="sharing_f_live_home_row_source">Live TV 行のソース</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">音量ブースト（dB）</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">音声出力チャンネル</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">巻き戻しバッファ（ms）</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"バッファをアプリに任せる\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"バッファをアプリに任せる"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">バッファエンジン</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">再生前のバッファ（ms）</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">停止後のバッファ（ms）</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">低画質ストリームグループ</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">ストリーム画質のルール</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">前回のリンクを再利用する時間（時間）</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"HDR10+ データを除去\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"HDR10+ データを除去"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">目標バッファメモリ</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">トンネルサーフェスの塗りつぶし</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">トンネリング</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">プラグイン</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">優先 Debrid サービス</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API キー</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API キー</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API キー</string>
     <string name="sharing_f_profile_plugin_settings_repositories">プラグインリポジトリ</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">スクレイパー設定</string>
@@ -677,4 +676,42 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 件の設定</item>
     </plurals>
+    <string name="sharing_page_subtitle">このデバイスのプロフィール、他のデバイスとの同期、バックアップをひとつの場所で。</string>
+    <string name="sharing_section_profiles">プロフィール</string>
+    <string name="sharing_section_profiles_summary">プロフィールを管理し、設定をコピーします</string>
+    <string name="sharing_manage_profiles_summary">プロフィールの追加、編集、削除、ロック。</string>
+    <string name="sharing_section_backups">バックアップ</string>
+    <string name="sharing_section_choices">各設定の選択</string>
+    <string name="sharing_section_choices_summary">プロフィール間で共有する設定と同期する設定</string>
+    <string name="sharing_more">その他</string>
+    <string name="sharing_copy_choose_label">コピーする設定</string>
+    <string name="sharing_drive_disconnect">Google ドライブの使用をやめる</string>
+    <string name="live_sync_shortcut_title">同期とバックアップ</string>
+    <string name="live_sync_shortcut_on">同期はオンです</string>
+    <string name="live_sync_shortcut_off">同期はオフです</string>
+    <string name="live_sync_shortcut_opens">設定 › プロフィールと同期 を開きます</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHERの文字をアイコンの色に合わせる"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">非表示のグループを含める</string>
+    <string name="sharing_err_dest_removed">送信先プロフィールが削除されました。送信先をもう一度選んでください。</string>
+    <string name="sharing_err_profile_changed_review">プロフィールが変更されました。コピーをもう一度確認してください。</string>
+    <string name="sharing_err_dest_profile_removed">送信先プロフィールが削除されました。</string>
+    <string name="sharing_err_playback_backup_restore">再生設定のバックアップを復元できませんでした。設定を確認してください。</string>
+    <string name="sharing_group_all">このグループのすべての設定</string>
+    <string name="sharing_group_all_note">このグループの設定をまとめて変更します。このデバイスにだけ保存される設定は変わりません。</string>
+    <string name="sharing_value_mixed">混在</string>
+    <string name="sharing_sec_playlists">プレイリスト</string>
+    <string name="sharing_sec_backup_channels">予備チャンネル</string>
+    <string name="sharing_sec_channel_list_look">チャンネル一覧の表示</string>
+    <string name="sharing_sec_play_bar">再生バーとクイックチャンネル</string>
+    <string name="sharing_sec_search">検索</string>
+    <string name="sharing_sec_start_up">起動とチャンネル切り替え</string>
+    <string name="sharing_sec_tv_home_screen">テレビのホーム画面</string>
+    <string name="sharing_sec_audio_output">音声出力</string>
+    <string name="sharing_sec_video_hdr">映像とHDR</string>
+    <string name="sharing_sec_sources_autoplay">ソース・自動再生・次のエピソード</string>
+    <string name="sharing_sec_subtitle_look">字幕の表示</string>
+    <string name="sharing_f_live_search_start_guide">番組表からの検索タブ</string>
+    <string name="sharing_f_live_search_start_ondemand">オンデマンドからの検索タブ</string>
+    <string name="sharing_f_live_search_everything_catalog">「すべて」に映画とシリーズを含める</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTubeの上の区切り線</string>
 </resources>

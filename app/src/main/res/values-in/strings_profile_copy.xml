@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Salin Kunci API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Mengisi kunci yang belum dimiliki profil ini. Kunci yang sudah ada dipertahankan."</string>
+    <string name="profile_copy_live_tv_title">"Salin Live TV"</string>
+    <string name="profile_keep_matched_title">"Jaga Tetap Sama"</string>
+</resources>

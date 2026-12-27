@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.underSideMenu
+import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
+import com.nuvio.tv.livetv.home.LiveTvHomeRow
+import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
+import com.nuvio.tv.livetv.home.rememberLiveTvHomeRowOn
+import com.nuvio.tv.livetv.home.upOpensLiveTvDrawer
+import com.nuvio.tv.ui.util.tryRequestFocus
+import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -81,7 +89,9 @@ private class FocusSnapshot(
 
 private const val CLASSIC_CATALOG_POSTER_SCALE = 1.35f
 private const val CLASSIC_SECONDARY_ROW_POSTER_SCALE = 1.2f
-private val CLASSIC_ROW_HEADER_FOCUS_INSET = 85.dp
+/** Where the highlighted row's tiles rest: its title's top, and the room the title takes above the tiles. */
+private val CLASSIC_ROW_TITLE_TOP = 44.dp
+private val CLASSIC_ROW_TITLE_ROOM = 41.dp
 private val CLASSIC_IMMERSIVE_FADE_DISTANCE = 180.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -114,8 +124,8 @@ fun ClassicHomeContent(
     scrollToTopTrigger: Int = 0,
     onRequestLazyCatalogLoad: (String) -> Unit = {}
 ) {
-    // Where the Live TV row goes (null = hidden).
-    val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
+    // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
+    val liveTvRowOn = rememberLiveTvHomeRowOn()
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val density = LocalDensity.current
     val classicCatalogPosterCardStyle = remember(posterCardStyle) {
@@ -167,8 +177,9 @@ fun ClassicHomeContent(
     )
     // Fork: the launcher's top bar fades while the rows are scrolled under it (HomeTopBarHeader.kt).
     ReportHomeContentScrolled(remember { derivedStateOf { columnListState.firstVisibleItemIndex > 0 || columnListState.firstVisibleItemScrollOffset > 0 } }.value)
-    val verticalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, columnListState) {
-        val topInsetPx = with(density) { CLASSIC_ROW_HEADER_FOCUS_INSET.toPx() }
+    val rowTitleTop = com.nuvio.tv.mobile.underMenuPill(CLASSIC_ROW_TITLE_TOP)
+    val verticalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, columnListState, rowTitleTop) {
+        val topInsetPx = with(density) { (rowTitleTop + CLASSIC_ROW_TITLE_ROOM).toPx() }
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
             override val scrollAnimationSpec: AnimationSpec<Float> =
@@ -284,9 +295,37 @@ fun ClassicHomeContent(
             focusState.verticalScrollIndex == 0 &&
             focusState.verticalScrollOffset == 0
     }
-    val visibleHomeRows = remember(uiState.homeRows, uiState.catalogRows) {
+    // Continue Watching, nuTube's and Upcoming: at the top, or where they were put in Home Screen Rows (left out
+    // when turned off there).
+    val classicHidden = remember(uiState.homeRows) { hiddenPlacedRowKeys(uiState.homeRows) }
+    val showCw = uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty() &&
+        MODERN_CONTINUE_WATCHING_ROW_KEY !in classicHidden
+    val showYouTubeCw = uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty() &&
+        MODERN_YOUTUBE_ROW_KEY !in classicHidden
+    val showUpcoming = uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty() &&
+        MODERN_UPCOMING_ROW_KEY !in classicHidden
+    val placedKeys = remember(uiState.homeRows) {
+        uiState.homeRows.mapNotNullTo(HashSet()) { (it as? HomeRow.Placed)?.key }
+    }
+    val cwPlaced = MODERN_CONTINUE_WATCHING_ROW_KEY in placedKeys
+    val youTubePlaced = MODERN_YOUTUBE_ROW_KEY in placedKeys
+    val upcomingPlaced = MODERN_UPCOMING_ROW_KEY in placedKeys
+    // Fork: the item right under the Live TV drawer; Up there opens it (LiveTvHomeDrawer.kt).
+    val cwUnderLiveTv = liveTvRowOn && showCw && !cwPlaced
+    val youTubeUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && showYouTubeCw && !youTubePlaced
+    val upcomingUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && !youTubeUnderLiveTv && showUpcoming && !upcomingPlaced
+    val firstRowUnderLiveTv = liveTvRowOn && !cwUnderLiveTv && !youTubeUnderLiveTv && !upcomingUnderLiveTv
+    val visibleHomeRows = remember(uiState.homeRows, uiState.catalogRows, showCw, showYouTubeCw, showUpcoming) {
         if (uiState.homeRows.isNotEmpty()) {
-            uiState.homeRows
+            // A placed row stays only where it has something to show.
+            uiState.homeRows.filter { row ->
+                row !is HomeRow.Placed || when (row.key) {
+                    MODERN_CONTINUE_WATCHING_ROW_KEY -> showCw
+                    MODERN_YOUTUBE_ROW_KEY -> showYouTubeCw
+                    MODERN_UPCOMING_ROW_KEY -> showUpcoming
+                    else -> false
+                }
+            }
         } else {
             uiState.catalogRows.filter { it.items.isNotEmpty() }.map { HomeRow.Catalog(it) }
         }
@@ -299,6 +338,7 @@ fun ClassicHomeContent(
                 is HomeRow.InstalledApps -> com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
                 is HomeRow.PlaceholderCatalog -> row.stableCatalogKey
                 is HomeRow.LiveRow -> row.key
+                is HomeRow.Placed -> row.key
             }
         }
     }
@@ -368,9 +408,10 @@ fun ClassicHomeContent(
     val focusTopOfHome: suspend () -> Unit = {
         columnListState.scrollToItem(0, 0)
         val firstKey = visibleRowKeys.firstOrNull()
+        // Fork: the first tile, not the hero (it shows no highlight, so Home seemed to land nowhere); the page is
+        // still scrolled to the top, so the hero shows above.
         val requester = when {
-            heroVisible -> heroFocusRequester
-            uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty() -> {
+            showCw && !cwPlaced -> { // Continue Watching at the top (not placed further down)
                 cwListState.scrollToItem(0, 0)
                 cwRowFocusRequester
             }
@@ -503,8 +544,8 @@ fun ClassicHomeContent(
             val rows = latestVisibleHomeRows.value
             // Offset for hero + CW sections that precede homeRows in LazyColumn
             val heroOffset = if (uiState.heroSectionEnabled && uiState.heroItems.isNotEmpty()) 1 else 0
-            val cwOffset = if (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) 1 else 0
-            val youtubeOffset = if (uiState.youtubeContinueWatchingItems.isNotEmpty()) 1 else 0
+            val cwOffset = if (showCw && !cwPlaced) 1 else 0
+            val youtubeOffset = if (showYouTubeCw && !youTubePlaced) 1 else 0
             val rowsOffset = heroOffset + cwOffset + youtubeOffset
             for (idx in firstVisible.coerceAtLeast(0)..(lastVisible + prefetchAhead)) {
                 val rowIdx = idx - rowsOffset
@@ -561,6 +602,7 @@ fun ClassicHomeContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .underSideMenu()
             .drawBehind {
                 val coverAlpha = 1f - immersiveBackdropAlpha.value
                 if (coverAlpha > 0f && coverAlpha < 1f) {
@@ -573,112 +615,12 @@ fun ClassicHomeContent(
         enabled = uiState.classicFocusGradientEnabled,
         visibleProvider = { catalogFocusBackdropVisible.value },
         updatesPausedProvider = { isVerticalScrollingState.value },
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().underSideMenu()
     )
-    LazyColumn(
-        state = columnListState,
-        modifier = Modifier
-            .fillMaxSize()
-            .onFocusChanged { contentHasFocus.value = it.hasFocus }
-            .focusRequester(contentFocusRequester)
-            .focusRestorer()
-            .dpadVerticalFastScroll(
-                scrollableState = columnListState,
-                onFastScrollingChanged = { isFastScrolling = it },
-                resolveVerticalLanding = { sign ->
-                    // Pick the item currently occupying the leading edge of
-                    // the viewport, then map its LazyColumn key back to the
-                    // matching FocusRequester. Hero has its own requester;
-                    // row items carry requesters in [rowFocusRequesters].
-                    // Continue Watching is a full-width section with no direct
-                    // requester, so if it ends up at the edge we fall through
-                    // to the nearest requester-bearing neighbour instead of
-                    // dropping focus.
-                    val layoutInfo = columnListState.layoutInfo
-                    val visibleItems = layoutInfo.visibleItemsInfo
-                    val lastIdx = layoutInfo.totalItemsCount - 1
-                    val viewportEnd = layoutInfo.viewportEndOffset
-                    val lastItemAtBottom = lastIdx >= 0 &&
-                        visibleItems.lastOrNull { it.index == lastIdx }?.let {
-                            it.offset + it.size <= viewportEnd
-                        } == true
-                    val upwardTopItem = if (sign < 0) {
-                        visibleItems.firstOrNull()?.takeIf {
-                            it.offset > -it.size / 2
-                        }
-                    } else null
-                    val target = when {
-                        lastItemAtBottom -> visibleItems.lastOrNull { it.index == lastIdx }
-                        upwardTopItem != null -> upwardTopItem
-                        else ->
-                            visibleItems.firstOrNull { it.offset >= 0 }
-                                ?: visibleItems.firstOrNull()
-                    }
-                    fun requesterForKey(k: String?): FocusRequester? = when {
-                        k == null -> null
-                        k == "hero_carousel" -> heroFocusRequester
-                        rowFocusRequesters.containsKey(k) -> rowFocusRequesters[k]
-                        else -> {
-                            val baseKey = k.substringBeforeLast('_')
-                            rowFocusRequesters[baseKey]
-                        }
-                    }
-                    val requester = if (target == null) null
-                    else requesterForKey(target.key as? String)
-                        ?: visibleItems.firstNotNullOfOrNull { requesterForKey(it.key as? String) }
-
-                    requester?.let { req ->
-                        scope.launch {
-                            repeat(6) {
-                                val ok = runCatching { req.requestFocus(FocusDirection.Enter) }
-                                    .getOrDefault(false)
-                                if (ok) return@launch
-                                withFrameNanos { }
-                            }
-                        }
-                    }
-                    null // Classic uses imperative requestFocus
-                },
-            ),
-        contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxl)
-    ) {
-        if (heroVisible) {
-            item(key = "hero_carousel", contentType = "hero") {
-                HeroCarousel(
-                    items = uiState.heroItems.asStable(),
-                    focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
-                    showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
-                    mdbListShowOnHero = uiState.mdbListShowOnHero,
-                    mdbListRatingOrder = uiState.mdbListRatingOrder,
-                    descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
-                    onActiveItemChanged = { item ->
-                        activeHeroItem = item
-                        val idx = uiState.heroItems.indexOfFirst { it.id == item.id }
-                        if (idx >= 0) savedHeroIndex.intValue = idx
-                    },
-                    showBackdrop = false,
-                    modifier = Modifier.upToHomeTopBar(), // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
-                    onItemFocus = handleHeroFocus,
-                    initialActiveIndex = savedHeroIndex.intValue,
-                    onItemClick = { item ->
-                        onNavigateToDetail(
-                            item.id,
-                            item.apiType,
-                            ""
-                        )
-                    }
-                )
-            }
-        }
-
-        // The Live TV row, above Continue watching (when set so).
-        if (liveTvRowAbove == true) item(key = "live_tv_home_above", contentType = "live_tv_home") {
-            com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
-        }
-        if (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) {
-            item(key = "continue_watching", contentType = "continue_watching") {
-            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true)) {
+    // Continue Watching, nuTube's and Upcoming: drawn at the top until placed in Home Screen Rows, then where
+    // they were put (a HomeRow.Placed in the row list; HomePlacedRows.kt).
+    val cwSection: @Composable () -> Unit = {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && !cwPlaced)) {
                 LaunchedEffect(cwPendingScrollToStart.intValue) {
                     if (cwPendingScrollToStart.intValue > 0) {
                         cwListState.scrollToItem(0, 0)
@@ -722,7 +664,7 @@ fun ClassicHomeContent(
                     },
                     focusedItemIndex = when {
                         focusState.hasSavedFocus && focusState.focusedRowIndex == -1 -> focusState.focusedItemIndex
-                        shouldRequestInitialFocus && !heroVisible -> 0
+                        shouldRequestInitialFocus && !heroVisible && !cwPlaced -> 0
                         else -> -1
                     },
                     onItemFocused = { itemIndex ->
@@ -750,12 +692,8 @@ fun ClassicHomeContent(
                     listState = cwListState
                 )
             }
-}
-        }
-
-        // Videos started on the YouTube page, in their own row.
-        if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
-            item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
+    }
+    val youTubeSection: @Composable () -> Unit = {
                 val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
                 ContinueWatchingSection(
                     items = uiState.youtubeContinueWatchingItems,
@@ -776,8 +714,8 @@ fun ClassicHomeContent(
                     },
                     focusedItemIndex = if (
                         shouldRequestInitialFocus &&
-                        !heroVisible &&
-                        (!uiState.continueWatchingEnabled || uiState.continueWatchingItems.isEmpty())
+                        !heroVisible && !youTubePlaced &&
+                        !(showCw && !cwPlaced)
                     ) 0 else -1,
                     cardWidth = classicContinueWatchingCardWidth,
                     imageHeight = classicContinueWatchingImageHeight,
@@ -785,14 +723,8 @@ fun ClassicHomeContent(
                     cornerRadius = posterCardStyle.cornerRadius,
                     posterTitleOverride = classicPosterTitleStyle
                 )
-            }
-        }
-        // The Live TV row, below Continue watching (the default).
-        if (liveTvRowAbove == false) item(key = "live_tv_home_below", contentType = "live_tv_home") {
-            com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = NuvioTheme.spacing.xxxl, titleStyle = MaterialTheme.typography.headlineMedium)
-        }
-        if (uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
-            item(key = "upcoming_section", contentType = "upcoming_section") {
+    }
+    val upcomingSection: @Composable () -> Unit = {
                 LaunchedEffect(upcomingPendingScrollToStart.intValue) {
                     if (upcomingPendingScrollToStart.intValue > 0) {
                         upcomingListState.scrollToItem(0, 0)
@@ -859,7 +791,135 @@ fun ClassicHomeContent(
                     posterTitleOverride = classicPosterTitleStyle,
                     listState = upcomingListState
                 )
+    }
+    val firstRowIndex = if (heroVisible) 1 else 0 // the list's item under the drawer
+    LiveTvHomeDrawerHost(
+        enabled = liveTvRowOn,
+        anchorTop = {
+            val info = columnListState.layoutInfo
+            info.visibleItemsInfo.firstOrNull { it.index == firstRowIndex }?.let { it.offset - info.viewportStartOffset }
+        },
+        rowAbove = { heroVisible },
+        focusRows = { contentFocusRequester.tryRequestFocus() },
+        modifier = Modifier.fillMaxSize().onFocusChanged { contentHasFocus.value = it.hasFocus },
+        row = {
+            LiveTvHomeRow(
+                startPadding = NuvioTheme.spacing.xxxl,
+                titleStyle = MaterialTheme.typography.headlineMedium,
+                topGap = 0.dp,
+                titleGap = NuvioTheme.spacing.lg,
+                bottomGap = NuvioTheme.spacing.xxl
+            )
+        }
+    ) { drawerModifier ->
+    LazyColumn(
+        state = columnListState,
+        modifier = drawerModifier
+            .fillMaxSize()
+            .focusRequester(contentFocusRequester)
+            .focusRestorer()
+            .dpadVerticalFastScroll(
+                scrollableState = columnListState,
+                onFastScrollingChanged = { isFastScrolling = it },
+                resolveVerticalLanding = { sign ->
+                    // Pick the item currently occupying the leading edge of
+                    // the viewport, then map its LazyColumn key back to the
+                    // matching FocusRequester. Hero has its own requester;
+                    // row items carry requesters in [rowFocusRequesters].
+                    // Continue Watching is a full-width section with no direct
+                    // requester, so if it ends up at the edge we fall through
+                    // to the nearest requester-bearing neighbour instead of
+                    // dropping focus.
+                    val layoutInfo = columnListState.layoutInfo
+                    val visibleItems = layoutInfo.visibleItemsInfo
+                    val lastIdx = layoutInfo.totalItemsCount - 1
+                    val viewportEnd = layoutInfo.viewportEndOffset
+                    val lastItemAtBottom = lastIdx >= 0 &&
+                        visibleItems.lastOrNull { it.index == lastIdx }?.let {
+                            it.offset + it.size <= viewportEnd
+                        } == true
+                    val upwardTopItem = if (sign < 0) {
+                        visibleItems.firstOrNull()?.takeIf {
+                            it.offset > -it.size / 2
+                        }
+                    } else null
+                    val target = when {
+                        lastItemAtBottom -> visibleItems.lastOrNull { it.index == lastIdx }
+                        upwardTopItem != null -> upwardTopItem
+                        else ->
+                            visibleItems.firstOrNull { it.offset >= 0 }
+                                ?: visibleItems.firstOrNull()
+                    }
+                    fun requesterForKey(k: String?): FocusRequester? = when {
+                        k == null -> null
+                        k == "hero_carousel" -> heroFocusRequester
+                        rowFocusRequesters.containsKey(k) -> rowFocusRequesters[k]
+                        else -> {
+                            val baseKey = k.substringBeforeLast('_')
+                            rowFocusRequesters[baseKey]
+                        }
+                    }
+                    val requester = if (target == null) null
+                    else requesterForKey(target.key as? String)
+                        ?: visibleItems.firstNotNullOfOrNull { requesterForKey(it.key as? String) }
+
+                    requester?.let { req ->
+                        scope.launch {
+                            repeat(6) {
+                                val ok = runCatching { req.requestFocus(FocusDirection.Enter) }
+                                    .getOrDefault(false)
+                                if (ok) return@launch
+                                withFrameNanos { }
+                            }
+                        }
+                    }
+                    null // Classic uses imperative requestFocus
+                },
+            ),
+        contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl), bottom = NuvioTheme.spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxl)
+    ) {
+        if (heroVisible) {
+            item(key = "hero_carousel", contentType = "hero") {
+                HeroCarousel(
+                    items = uiState.heroItems.asStable(),
+                    focusRequester = if (shouldRequestInitialFocus || shouldRestoreHeroFocus) heroFocusRequester else null,
+                    showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
+                    mdbListShowOnHero = uiState.mdbListShowOnHero,
+                    mdbListRatingOrder = uiState.mdbListRatingOrder,
+                    descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                    onActiveItemChanged = { item ->
+                        activeHeroItem = item
+                        val idx = uiState.heroItems.indexOfFirst { it.id == item.id }
+                        if (idx >= 0) savedHeroIndex.intValue = idx
+                    },
+                    showBackdrop = false,
+                    modifier = Modifier.upToHomeTopBar().downFromHomeTopBar(), // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
+                    onItemFocus = handleHeroFocus,
+                    initialActiveIndex = savedHeroIndex.intValue,
+                    onItemClick = { item ->
+                        onNavigateToDetail(
+                            item.id,
+                            item.apiType,
+                            ""
+                        )
+                    }
+                )
             }
+        }
+
+        if (showCw && !cwPlaced) item(key = "continue_watching", contentType = "continue_watching") {
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { liveTvRowOn }) { cwSection() }
+        }
+
+        // Videos started on the YouTube page, in their own row.
+        if (showYouTubeCw && !youTubePlaced) {
+            item(key = "youtube_continue_watching", contentType = "youtube_continue_watching") {
+                androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { youTubeUnderLiveTv }) { youTubeSection() }
+            }
+        }
+        if (showUpcoming && !upcomingPlaced) item(key = "upcoming_section", contentType = "upcoming_section") {
+            androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { upcomingUnderLiveTv }) { upcomingSection() }
         }
 
         itemsIndexed(
@@ -874,6 +934,7 @@ fun ClassicHomeContent(
                     is HomeRow.InstalledApps -> com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
                     is HomeRow.PlaceholderCatalog -> "${item.stableCatalogKey}_$index"
                     is HomeRow.LiveRow -> item.key
+                    is HomeRow.Placed -> item.key
                 }
             },
             contentType = { _, item ->
@@ -883,9 +944,10 @@ fun ClassicHomeContent(
                     is HomeRow.InstalledApps -> "installed_apps_row"
                     is HomeRow.PlaceholderCatalog -> "catalog_row"
                     is HomeRow.LiveRow -> "live_home_row"
+                    is HomeRow.Placed -> "placed_row"
                 }
             }
-        ) { index, homeRow ->
+        ) { index, homeRow -> androidx.compose.foundation.layout.Box(Modifier.upOpensLiveTvDrawer { firstRowUnderLiveTv && index == 0 }) {
             when (homeRow) {
                 is HomeRow.Catalog -> {
                     val catalogRow = homeRow.row
@@ -913,8 +975,8 @@ fun ClassicHomeContent(
                     val shouldInitialFocusFirstCatalogRow =
                         shouldRequestInitialFocus &&
                             !heroVisible &&
-                            (!uiState.continueWatchingEnabled || uiState.continueWatchingItems.isEmpty()) &&
-                            uiState.youtubeContinueWatchingItems.isEmpty() &&
+                            !(showCw && !cwPlaced) &&
+                            !(showYouTubeCw && !youTubePlaced) &&
                             // The first poster row (a Live TV row may be above it).
                             index == visibleHomeRows.indexOfFirst { it is HomeRow.Catalog }
                     val focusedItemIndex = when {
@@ -930,7 +992,7 @@ fun ClassicHomeContent(
                     }
                     val rowFocusRequester = rowFocusRequesters.getOrPut(catalogKey) { FocusRequester() }
 
-                    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.livetv.home.LocalLiveTvHintHere provides (liveTvRowAbove == true && index == 0 && !(uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()))) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalLiveTvHintHere provides (liveTvRowOn && index == 0 && !(uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()))) {
                     CatalogRowSection(
                         catalogRow = catalogRow,
                         posterCardStyle = classicCatalogPosterCardStyle,
@@ -1036,6 +1098,13 @@ fun ClassicHomeContent(
 
                 is HomeRow.PlaceholderCatalog -> { }
 
+                is HomeRow.Placed -> when (homeRow.key) {
+                    MODERN_CONTINUE_WATCHING_ROW_KEY -> cwSection()
+                    MODERN_YOUTUBE_ROW_KEY -> youTubeSection()
+                    MODERN_UPCOMING_ROW_KEY -> upcomingSection()
+                    else -> Unit
+                }
+
                 // A Live TV or Sports row, sized like this layout's posters.
                 is HomeRow.LiveRow -> {
                     com.nuvio.tv.livetv.home.HomeLiveRowSection(
@@ -1051,8 +1120,9 @@ fun ClassicHomeContent(
                     )
                 }
             }
-        }
+        } } // Box (upOpensLiveTvDrawer)
     }
+    } // LiveTvHomeDrawerHost
     }
     } // CompositionLocalProvider
 }
@@ -1066,6 +1136,7 @@ private fun ClassicImmersiveHeroBackdrop(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .underSideMenu()
             .drawWithContent {
                 if (immersiveBackdropVisible.value) {
                     drawContent()

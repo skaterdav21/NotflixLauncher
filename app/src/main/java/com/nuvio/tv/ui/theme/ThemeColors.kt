@@ -66,6 +66,8 @@ object ThemeColors {
     val Amber = ThemeColorPalette(
         secondary = NuvioPrimitives.amber500,
         secondaryVariant = NuvioPrimitives.amber700,
+        onSecondary = NuvioPrimitives.neutral925, // White on amber is too faint to read
+        onSecondaryVariant = NuvioPrimitives.neutral925,
         focusRing = NuvioPrimitives.amber300,
         focusBackground = Color(0xFF3D2D1A),
         background = Color(0xFF0F0D0D),

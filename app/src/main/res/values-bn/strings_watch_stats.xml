@@ -3,7 +3,7 @@
     <string name="watch_stats_title">দেখার পরিসংখ্যান</string>
     <string name="watch_stats_entry_detail">প্রোফাইল অনুযায়ী দেখা মোট এবং দেখার অ্যাক্টিভিটি</string>
     <string name="watch_stats_track">দেখা রেকর্ড করুন</string>
-    <string name="watch_stats_track_detail">সব প্রোফাইলের জন্য এই টিভিতে প্লে কাউন্ট এবং দেখার সময় সেভ করুন। ডিফল্টভাবে বন্ধ।</string>
+    <string name="watch_stats_track_detail">সব প্রোফাইলের জন্য এই ডিভাইসে প্লে কাউন্ট এবং দেখার সময় সেভ করুন। ডিফল্টভাবে বন্ধ।</string>
     <string name="watch_stats_profile">প্রোফাইল</string>
     <string name="watch_stats_check_access">প্রোফাইল অ্যাক্সেস চেক করা হচ্ছে…</string>
     <string name="watch_stats_pin_required">PIN প্রয়োজন</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">স্ট্যাটস লোড হচ্ছে…</string>
     <string name="watch_stats_read_failed">স্ট্যাটস লোড করা যায়নি।</string>
     <string name="watch_stats_watched_totals">সারাজীবনের দেখা মোট</string>
-    <string name="watch_stats_watched_detail">এই টিভিতে এই প্রোফাইলের দেখা হিস্ট্রি থেকে। এখানে Trakt বা Simkl হিস্ট্রি অসম্পূর্ণ হতে পারে।</string>
+    <string name="watch_stats_watched_detail">এই ডিভাইসে এই প্রোফাইলের দেখা হিস্ট্রি থেকে। এখানে Trakt বা Simkl হিস্ট্রি অসম্পূর্ণ হতে পারে।</string>
     <string name="watch_stats_movies">দেখা মুভি</string>
     <string name="watch_stats_episodes">দেখা পর্ব</string>
     <string name="watch_stats_shows">দেখা শো</string>
-    <string name="watch_stats_activity">এই টিভিতে দেখার অ্যাক্টিভিটি</string>
+    <string name="watch_stats_activity">এই ডিভাইসে দেখার অ্যাক্ডিভাইসটি</string>
     <string name="watch_stats_paused">ট্র্যাকিং বন্ধ আছে। আগে ট্র্যাক করা অ্যাক্টিভিটি এখনো উপলব্ধ।</string>
     <string name="watch_stats_no_activity">এই সময়ের জন্য কোনো দেখার অ্যাক্টিভিটি রেকর্ড করা হয়নি।</string>
     <string name="watch_stats_live_time">লাইভ টিভির সময়</string>

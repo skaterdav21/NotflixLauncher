@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -59,6 +61,8 @@ import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.theme.createFocusRingStyle
 import com.nuvio.tv.ui.theme.toColorPalette
+import com.nuvio.tv.ui.components.NuvioButtonSurface
+import com.nuvio.tv.ui.components.skinShape
 
 @Composable
 internal fun CustomThemeDialog(
@@ -205,16 +209,16 @@ internal fun CustomThemeEditor(
                     firstSwatchFocusRequester = firstSwatchFocusRequester
                 )
 
-                Card(
+                Card( // theme-check: ok: white ring: the colour being made is no highlight
                     onClick = { restoreHexFocus = true; showHexEditor = true },
                     modifier = Modifier.mobileTap(onClick = { restoreHexFocus = true; showHexEditor = true }).fillMaxWidth().focusRequester(hexFocusRequester),
                     colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.Background,
-                        focusedContainerColor = NuvioTheme.colors.Background
+                        containerColor = NuvioTheme.colors.Inset,
+                        focusedContainerColor = NuvioTheme.colors.Inset
                     ),
-                    shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
+                    shape = CardDefaults.shape(skinShape(NuvioTheme.skin.parts.overlayCorner)),
                     border = CardDefaults.border(
-                        focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = RoundedCornerShape(10.dp))
+                        focusedBorder = Border(BorderStroke(2.dp, Color.White), shape = skinShape(NuvioTheme.skin.parts.overlayCorner))
                     ),
                     scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
                 ) {
@@ -231,7 +235,7 @@ internal fun CustomThemeEditor(
                         )
                         Text(
                             formatHexColor(selectedColor),
-                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace)
+                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace) // theme-check: ok: a colour code
                         )
                     }
                 }
@@ -251,23 +255,25 @@ internal fun CustomThemeEditor(
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.weight(1f)
             )
-            Button(
+            NuvioButtonSurface( // theme-check: ok: short, so the page fits without scrolling
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .height(36.dp)
                     .focusRequester(cancelFocusRequester)
-                    .focusProperties { up = hexFocusRequester }
+                    .focusProperties { up = hexFocusRequester },
+                contentPadding = ShortButtonPadding
             ) {
                 Text(stringResource(R.string.action_cancel))
             }
-            Button(
+            Button( // theme-check: ok: white, or the theme's highlight: the accent is being changed
                 onClick = { onSave(colors) },
                 modifier = Modifier.mobileTap(onClick = { onSave(colors) }).height(36.dp).focusProperties { up = hexFocusRequester },
+                contentPadding = ShortButtonPadding,
                 colors = ButtonDefaults.colors(
-                    containerColor = Color.White,
-                    contentColor = Color.Black,
-                    focusedContainerColor = Color.White,
-                    focusedContentColor = Color.Black
+                    containerColor = skinNavFill(true, Color.White),
+                    contentColor = skinNavContent(true, Color.Black),
+                    focusedContainerColor = skinNavFill(true, Color.White),
+                    focusedContentColor = skinNavContent(true, Color.Black)
                 )
             ) { Text(stringResource(R.string.custom_theme_save)) }
         }
@@ -293,9 +299,9 @@ private fun ThemeColorSlot(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val label = stringResource(R.string.custom_theme_color_number, index + 1)
-    Card(
+    Card( // theme-check: ok: white ring: the colour being made is no highlight
         onClick = onClick,
         modifier = modifier.mobileTap(onClick = { onClick() }).semantics {
             role = Role.RadioButton
@@ -304,8 +310,8 @@ private fun ThemeColorSlot(
         },
         shape = CardDefaults.shape(shape),
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = NuvioTheme.colors.Inset
         ),
         border = CardDefaults.border(
             border = if (selected) Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.5f)), shape = shape) else Border.None,
@@ -332,10 +338,10 @@ private fun ThemeColorSlot(
 private fun CustomThemeSample(colors: CustomThemeColors, modifier: Modifier = Modifier) {
     val palette = remember(colors) { colors.toColorPalette() }
     val brush = palette.accentBrush()
-    val sampleShape = RoundedCornerShape(12.dp)
+    val sampleShape = RoundedCornerShape(NuvioTheme.radii.md)
     Column(
         modifier = modifier
-            .background(palette.background, RoundedCornerShape(16.dp))
+            .background(palette.background, RoundedCornerShape(NuvioTheme.radii.xl))
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

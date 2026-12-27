@@ -72,7 +72,7 @@ class TitleMatchFixes @Inject constructor(
     /**
      * Shows and movies on TMDB for [text] ([series]: true = shows only, false = movies only,
      * null = both), best known first. An IMDb id ("tt0315288"), a TMDB link or "tmdb:123" typed
-     * into the box finds that exact title instead.
+     * into the box finds that exact title instead. Throws when TMDB couldn't be asked.
      */
     suspend fun search(text: String, series: Boolean?, year: Int?): List<Candidate> = withContext(Dispatchers.IO) {
         val key = com.nuvio.tv.BuildConfig.TMDB_API_KEY
@@ -87,15 +87,20 @@ class TitleMatchFixes @Inject constructor(
         }
         val out = ArrayList<Candidate>()
         val kinds = when (series) { true -> listOf(true); false -> listOf(false); null -> listOf(true, false) }
+        var failure: Exception? = null
         for (isSeries in kinds) {
             val path = if (isSeries) "tv" else "movie"
             val yearParam = year?.let { if (isSeries) "&first_air_date_year=$it" else "&primary_release_year=$it" } ?: ""
-            val o = getJson(
-                "https://api.themoviedb.org/3/search/$path?api_key=$key&include_adult=false&query=" +
-                    java.net.URLEncoder.encode(q, "UTF-8") + yearParam
-            ) ?: continue
+            val o = try {
+                getJson(
+                    "https://api.themoviedb.org/3/search/$path?api_key=$key&include_adult=false&query=" +
+                        java.net.URLEncoder.encode(q, "UTF-8") + yearParam
+                )
+            } catch (e: Exception) { failure = e; null } ?: continue
             out += parse(o.optJSONArray("results"), isSeries)
         }
+        // One of the two answered with something: show that.
+        failure?.let { if (out.isEmpty()) throw it }
         // Same name first, then the best known (like the automatic lookup).
         val wanted = norm(q)
         out.sortedWith(compareByDescending<Candidate> { norm(it.name) == wanted }.thenByDescending { it.votes }).take(30)
@@ -179,13 +184,17 @@ class TitleMatchFixes @Inject constructor(
         )
     }
 
-    private fun getJson(url: String): JSONObject? = runCatching {
+    /** Null when TMDB has no such title; throws when it couldn't be reached or answered with an error. */
+    private fun getJson(url: String): JSONObject? {
         val c = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply { connectTimeout = 8_000; readTimeout = 8_000 }
-        try {
-            if (c.responseCode !in 200..299) null
-            else JSONObject(c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) })
+        return try {
+            when (val code = c.responseCode) {
+                in 200..299 -> JSONObject(c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) })
+                404 -> null
+                else -> throw java.io.IOException("HTTP $code")
+            }
         } finally { c.disconnect() }
-    }.getOrNull()
+    }
 
     private fun decode(raw: String): Map<String, LiveTvPosterResolver.Hit> {
         if (raw.isBlank()) return emptyMap()

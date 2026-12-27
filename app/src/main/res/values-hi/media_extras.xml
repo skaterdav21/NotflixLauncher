@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">संगीत</string>
+    <string name="media_music_hint">गाने, एल्बम और प्लेलिस्ट देखें, या USB और अपने सर्वर से संगीत चलाएँ।</string>
+    <string name="media_keep_video_playing">वापस दबाने पर वीडियो चलता रहे</string>
+    <string name="media_keep_video_playing_hint">YouTube वीडियो से बाहर निकलने पर भी ब्राउज़ करते समय आवाज़ चलती रहती है। बंद होने पर वीडियो रुक जाता है, जब तक आप प्लेयर का बैकग्राउंड बटन न दबाएँ।</string>
+    <string name="media_one_credit">NuTube और संगीत, zoga2o3-ops, samde और Nuvio One के योगदानकर्ताओं की मूल टीवी वीडियो और संगीत सुविधाओं से बनाए गए हैं। उनका मूल कोड GPLv3 के तहत लाइसेंस है। YouTube, Google LLC का ट्रेडमार्क है। यह ऐप स्वतंत्र है और Google द्वारा समर्थित नहीं है।</string>
+    <string name="media_bitchord_credit">संगीत लाइब्रेरी, गीत के बोल, ट्रैक मिलान और प्लेबैक डिज़ाइन Kushagra Singh और योगदानकर्ताओं के BitChord से हैं, जिन्हें Nuvio One के ज़रिए अपनाया गया है (GPLv3)। बोल के स्रोतों में LRCLIB, Better Lyrics, Bini Lyrics और YouTube Music शामिल हैं।</string>
+    <string name="media_smarttube_credit">साझा मीडिया इंजन, Nuvio One के ज़रिए, Yurii Liskov और योगदानकर्ताओं के SmartTube से आता है। MediaServiceCore और SharedModules MIT लाइसेंस का उपयोग करते हैं। इंजन में Apache Commons IO, EclipseSource J2V8 और V8 JavaScript इंजन शामिल हैं।</string>
+    <string name="media_sponsorblock_credit">सेगमेंट डेटा Ajay Ramachandran और समुदाय के योगदानकर्ताओं के SponsorBlock से (CC BY-NC-SA 4.0)।</string>
+    <string name="media_dearrow_credit">वैकल्पिक शीर्षक और थंबनेल Ajay Ramachandran और समुदाय के योगदानकर्ताओं के DeArrow से (CC BY-NC-SA 4.0)।</string>
+    <string name="media_music_font_credit">संगीत, SIL Open Font License 1.1 के तहत Schibsted-Grotesk Project Authors के Schibsted Grotesk फ़ॉन्ट का उपयोग करता है।</string>
+</resources>

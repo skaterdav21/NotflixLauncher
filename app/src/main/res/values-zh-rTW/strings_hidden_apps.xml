@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"無"</string>
+    <string name="hidden_apps_title">"隱藏的應用程式"</string>
+    <string name="hidden_apps_desc">"你從首頁列、應用程式頁面或快速設定中隱藏的應用程式。選取一個即可重新顯示。"</string>
+    <string name="hidden_apps_dialog_sub">"各應用程式的隱藏位置"</string>
+    <string name="hidden_apps_place_home">"首頁列"</string>
+    <string name="hidden_apps_place_page">"應用程式頁面"</string>
+    <string name="hidden_apps_place_gear">"快速設定"</string>
+    <string name="hidden_apps_show_everywhere">"在所有位置顯示"</string>
+    <string name="hidden_apps_show_home">"在首頁列顯示"</string>
+    <string name="hidden_apps_show_page">"在應用程式頁面顯示"</string>
+    <string name="hidden_apps_show_gear">"在快速設定中顯示"</string>
+    <string name="app_action_hide_from_gear">"從快速設定中隱藏"</string>
+</resources>

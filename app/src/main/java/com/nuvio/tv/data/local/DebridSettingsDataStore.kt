@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.gson.Gson
 import com.nuvio.tv.core.debrid.DebridProviders
+import com.nuvio.tv.core.debrid.resolvesStreams
 import com.nuvio.tv.core.debrid.DebridStreamFormatterDefaults
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.DebridSettings
@@ -47,6 +48,7 @@ class DebridSettingsDataStore @Inject constructor(
     private val torboxApiKeyKey = stringPreferencesKey("torbox_api_key")
     private val premiumizeApiKeyKey = stringPreferencesKey("premiumize_api_key")
     private val realDebridApiKeyKey = stringPreferencesKey("real_debrid_api_key")
+    private val allDebridApiKeyKey = stringPreferencesKey("all_debrid_api_key")
     private val preferredResolverProviderIdKey = stringPreferencesKey("preferred_resolver_provider_id")
     private val instantPlaybackPreparationLimitKey = intPreferencesKey("instant_playback_preparation_limit")
     private val streamMaxResultsKey = intPreferencesKey("stream_max_results")
@@ -82,6 +84,7 @@ class DebridSettingsDataStore @Inject constructor(
                 torboxApiKey = prefs[torboxApiKeyKey] ?: "",
                 premiumizeApiKey = prefs[premiumizeApiKeyKey] ?: "",
                 realDebridApiKey = prefs[realDebridApiKeyKey] ?: "",
+                allDebridApiKey = prefs[allDebridApiKeyKey] ?: "",
                 preferredResolverProviderId = preferredResolverProviderId(
                     stored = prefs[preferredResolverProviderIdKey],
                     torboxApiKey = prefs[torboxApiKeyKey] ?: "",
@@ -292,6 +295,7 @@ class DebridSettingsDataStore @Inject constructor(
         DebridProviders.TORBOX_ID -> torboxApiKeyKey
         DebridProviders.PREMIUMIZE_ID -> premiumizeApiKeyKey
         DebridProviders.REAL_DEBRID_ID -> realDebridApiKeyKey
+        DebridProviders.ALL_DEBRID_ID -> allDebridApiKeyKey
         else -> null
     }
 
@@ -299,7 +303,7 @@ class DebridSettingsDataStore @Inject constructor(
         prefs: androidx.datastore.preferences.core.MutablePreferences,
         updatedProviderId: String
     ): Boolean {
-        return DebridProviders.visible().any { provider ->
+        return DebridProviders.visible().filter { it.resolvesStreams }.any { provider ->
             val key = providerKey(provider.id) ?: return@any false
             provider.id != updatedProviderId && !prefs[key].isNullOrBlank()
         }
@@ -317,7 +321,7 @@ class DebridSettingsDataStore @Inject constructor(
             DebridProviders.REAL_DEBRID_ID to realDebridApiKey
         ).mapNotNull { (id, key) ->
             DebridProviders.byId(id)
-                ?.takeIf { provider -> provider.visibleInUi && key.isNotBlank() }
+                ?.takeIf { provider -> provider.visibleInUi && provider.resolvesStreams && key.isNotBlank() }
                 ?.id
         }
         val normalizedStored = DebridProviders.byId(stored)?.id

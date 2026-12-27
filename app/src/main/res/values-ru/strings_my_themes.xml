@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Ваши темы</string>
+    <string name="my_themes_about">Темы, созданные вами или кем-то ещё, хранятся с этим профилем</string>
+    <string name="my_themes_add">Добавить или создать тему</string>
+    <string name="my_themes_yours">Ваша собственная тема</string>
+    <string name="my_themes_by">Автор: %1$s</string>
+    <string name="my_themes_scan">Отсканируйте телефоном или откройте этот адрес на компьютере в той же сети</string>
+    <string name="my_themes_added">Тема «%1$s» добавлена и используется</string>
+    <string name="my_themes_full">Больше тем в профиле быть не может. Сначала удалите одну.</string>
+    <string name="my_themes_remove_about">Если она используется, её заменит Classic.</string>
+    <string name="my_themes_web_file">Добавить файл темы</string>
+    <string name="my_themes_web_choose">Выбрать файл</string>
+    <string name="my_themes_web_wrong">Это не файл темы.</string>
+    <string name="my_themes_web_make">Создайте свою</string>
+    <string name="my_themes_web_make_about">Телевизор меняется, когда вы нажимаете «Добавить». Нажмите ещё раз с тем же названием, чтобы изменить тему дальше.</string>
+    <string name="my_themes_web_start">Начать с</string>
+    <string name="my_themes_web_name">Название темы</string>
+    <string name="my_themes_web_maker">Автор</string>
+    <string name="my_themes_web_colors">Цвета</string>
+    <string name="my_themes_web_page">Страница</string>
+    <string name="my_themes_web_panel">Меню и окна</string>
+    <string name="my_themes_web_card">Карточки</string>
+    <string name="my_themes_web_accent">Акцентный цвет</string>
+    <string name="my_themes_web_ring">Рамка выделения</string>
+    <string name="my_themes_web_menu">Выделенная строка меню</string>
+    <string name="my_themes_web_quiet">Второстепенный текст</string>
+    <string name="my_themes_web_corners">Углы</string>
+    <string name="my_themes_web_buttons">Кнопки</string>
+    <string name="my_themes_web_rows">Строки</string>
+    <string name="my_themes_web_windows">Окна</string>
+    <string name="my_themes_web_glow">Свечение вокруг выделения</string>
+    <string name="my_themes_web_add">Добавить в Nuvio</string>
+    <string name="my_themes_web_save">Сохранить, чтобы поделиться</string>
+</resources>

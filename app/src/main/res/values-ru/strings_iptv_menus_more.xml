@@ -6,8 +6,14 @@
     <string name="iptv_mx_view_label">Вид: %1$s</string>
     <string name="iptv_mx_show_more">Показать ещё %1$d</string>
     <string name="iptv_mx_ch_line">КАНАЛ: %1$s</string>
-    <string name="iptv_mx_tag_playing">ИДЁТ</string>
     <string name="iptv_mx_watching">Смотрю</string>
     <string name="iptv_mx_channels">"Каналы"</string>
     <string name="iptv_mx_a11y_playing">Воспроизводится</string>
+    <string name="iptv_mx_tag_upcoming">"СКОРО"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Ещё %d канал подходит"</item>
+        <item quantity="few">"Ещё %d канала подходят"</item>
+        <item quantity="many">"Ещё %d каналов подходят"</item>
+        <item quantity="other">"Ещё %d канала подходят"</item>
+    </plurals>
 </resources>

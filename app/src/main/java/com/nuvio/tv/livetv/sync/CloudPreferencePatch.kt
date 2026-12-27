@@ -42,11 +42,12 @@ internal object CloudPreferencePatch {
                 "s" -> value is JSONArray && (0 until value.length()).all { value.opt(it) is String }
                 else -> false
             }
-            if (!typed) return@any false
+            if (!typed || DiscoverSync.isKey(key) && !DiscoverSync.hasItems(entry)) return@any false
             if (includeInitialValues) return@any true
             // Launcher settings don't make a TV "already set up": a new TV signing in takes the saved copy straight
             // away rather than asking which to keep over a tile shape or an app order it barely has.
-            if (LauncherSettingsSync.isKey(key)) return@any false
+            // Discover's thumbs and rows are combined with the saved ones there, so nothing made here is lost.
+            if (LauncherSettingsSync.isKey(key) || DiscoverSync.isKey(key)) return@any false
             if (key.startsWith("tv_setting_v1_datastore_")) return@any TvPreferenceSettingsSync.isBootstrapChoice(key, entry)
             // These two choices can be written by startup before the person opens Settings.
             when (key) {

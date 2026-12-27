@@ -38,7 +38,14 @@ private const val CUSTOM_ICON_MAX_PX = 512
  * An app shown in the side menu: its name (the user's own, if they renamed it) and its logo ([MenuIcons]).
  * [glyph]: the logo is one colour, tinted like the menu's own icons; otherwise it is shown grey.
  */
-data class MenuApp(val packageName: String, val label: String, val icon: Bitmap?, val glyph: Boolean)
+data class MenuApp(
+    val packageName: String,
+    val label: String,
+    val icon: Bitmap?,
+    val glyph: Boolean,
+    /** A link to the picture instead of [icon]: a radio station's logo in Quick Settings. */
+    val picture: String? = null
+)
 
 /** One app that can be opened from the launcher. */
 data class InstalledApp(
@@ -58,8 +65,13 @@ data class InstalledApp(
     /** The user hid this app from the Apps page (this profile). The gear panel's Apps still lists it. */
     val hiddenOnPage: Boolean = false,
     /** Pinned to the side menu, like a taskbar shortcut (this profile). */
-    val pinned: Boolean = false
-)
+    val pinned: Boolean = false,
+    /** The user hid this app from the gear panel's Apps (this profile). Settings > Hidden apps brings it back. */
+    val hiddenInGear: Boolean = false
+) {
+    /** Hidden from at least one place: listed in Settings > Hidden apps. */
+    val hiddenAnywhere: Boolean get() = hidden || hiddenOnPage || hiddenInGear
+}
 
 /**
  * The app tiles' pictures, by app and tile shape. Sized by memory (24 MB), not count: Home's row, the Apps page and
@@ -110,6 +122,8 @@ class InstalledAppsRepository @Inject constructor(
     private val savedHidden = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN, null)))
     // Apps the user hid from the Apps page (package names).
     private val savedHiddenPage = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN_PAGE, null)))
+    // Apps the user hid from the gear panel's Apps (package names).
+    private val savedHiddenGear = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN_GEAR, null)))
     // Apps pinned to the side menu (package names), in the order they were pinned.
     private val savedPinned = MutableStateFlow(AppOrder.decode(prefs.getString(KEY_PINNED, null)))
 
@@ -125,10 +139,17 @@ class InstalledAppsRepository @Inject constructor(
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             settingsRestored.collect { if (it > 0) reload() }
         }
+        kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            com.nuvio.tv.mobile.PhoneOwnMenu.state.collect { savedPinned.value = pinnedIn(prefs) }
+        }
     }
 
     /** Settings Sync wrote this profile's arrangement from another TV: read it again. */
     fun reload() = readSaved(prefsFor(com.nuvio.tv.core.profile.ActiveProfile.id))
+
+    /** The pinned apps: a phone's own ones when it keeps its own menu. */
+    private fun pinnedIn(saved: android.content.SharedPreferences) = AppOrder.decode(
+        com.nuvio.tv.mobile.PhoneOwnMenu.of(profileManager.activeProfileId.value)?.pinned ?: saved.getString(KEY_PINNED, null))
 
     private fun readSaved(next: android.content.SharedPreferences) {
         prefs = next
@@ -139,13 +160,14 @@ class InstalledAppsRepository @Inject constructor(
         savedIcons.value = AppLabels.decode(next.getString(KEY_ICONS, null))
         savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
         savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
-        savedPinned.value = AppOrder.decode(next.getString(KEY_PINNED, null))
+        savedHiddenGear.value = AppHidden.decode(next.getString(KEY_HIDDEN_GEAR, null))
+        savedPinned.value = pinnedIn(next)
     }
     val order: StateFlow<List<String>> = savedOrder.asStateFlow()
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
 
     /** Emits the current list at once, then again whenever the set of apps or their order changes. */
-    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned) { values ->
+    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned, savedHiddenGear) { values ->
         @Suppress("UNCHECKED_CAST")
         val list = values[0] as List<InstalledApp>
         @Suppress("UNCHECKED_CAST")
@@ -161,10 +183,12 @@ class InstalledAppsRepository @Inject constructor(
         val hiddenPage = values[6] as Set<String>
         @Suppress("UNCHECKED_CAST")
         val pinned = (values[7] as List<String>).toSet()
+        @Suppress("UNCHECKED_CAST")
+        val hiddenGear = values[8] as Set<String>
         AppOrder.apply(
             list.map { app ->
                 val named = labels[app.packageName]?.let { app.copy(label = it) } ?: app
-                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage, pinned = app.packageName in pinned)
+                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage, pinned = app.packageName in pinned, hiddenInGear = app.packageName in hiddenGear)
             },
             order
         )
@@ -187,6 +211,13 @@ class InstalledAppsRepository @Inject constructor(
         savedHiddenPage.value = updated
     }
 
+    /** Hides [app] from the gear panel's Apps ([hidden] true) or shows it there again, for the active profile. */
+    fun setHiddenInGear(app: InstalledApp, hidden: Boolean) {
+        val updated = AppHidden.set(savedHiddenGear.value, app.packageName, hidden)
+        prefs.edit().putString(KEY_HIDDEN_GEAR, AppHidden.encode(updated)).apply()
+        savedHiddenGear.value = updated
+    }
+
     /** The apps pinned to the side menu (package names, in the order pinned), for the profile in use. Where they sit in the menu is part of the page order (SideMenuPages.orderWithApps). */
     val pinned: StateFlow<List<String>> = savedPinned.asStateFlow()
 
@@ -205,7 +236,8 @@ class InstalledAppsRepository @Inject constructor(
     }
 
     private fun savePinned(list: List<String>) {
-        prefs.edit().putString(KEY_PINNED, AppOrder.encode(list)).apply()
+        val own = com.nuvio.tv.mobile.PhoneOwnMenu.edit(profileManager.activeProfileId.value) { it.copy(pinned = AppOrder.encode(list)) }
+        if (!own) prefs.edit().putString(KEY_PINNED, AppOrder.encode(list)).apply()
         savedPinned.value = list
     }
 
@@ -317,6 +349,7 @@ class InstalledAppsRepository @Inject constructor(
         private const val KEY_ICONS = "icons"
         private const val KEY_HIDDEN = "hidden"
         private const val KEY_HIDDEN_PAGE = "hidden_page"
+        private const val KEY_HIDDEN_GEAR = "hidden_gear"
         private const val KEY_PINNED = "pinned_menu"
 
         /** Ticks when Settings Sync wrote this TV's app arrangement from another TV (LauncherSettingsSync). */
@@ -402,7 +435,7 @@ class InstalledAppsRepository @Inject constructor(
             ?: return false
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.isSuccess
+        }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
     }
 
     /**

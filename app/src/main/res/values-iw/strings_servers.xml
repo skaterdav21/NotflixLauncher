@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">לא ניתן להוסיף לספרייה זו כותרות משרת המדיה שלך. יש להפעיל עבור השרת את \"שימוש במטא-דאטה של התוספים\" כדי לשמור אותן כאן.</string>
     <string name="library_source_servers">שרתים</string>
     <string name="library_servers_empty_title">לא נבחרו ספריות</string>
-    <string name="library_servers_empty_message">ניתן לבחור אילו ספריות יוצגו בהגדרות, תחת \"תוכן וגילוי\" ואז \"שרתי מדיה\".</string>
+    <string name="library_servers_empty_message">ניתן לבחור אילו ספריות יוצגו בהגדרות, תחת \"תוכן &amp; תוספים\" ואז \"שרתי מדיה\".</string>
     <string name="library_server_load_failed">לא ניתן לטעון את %1$s</string>
     <string name="plex_add_description">התחברות באמצעות קוד בכתובת plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">קישור הטלוויזיה הזו לחשבון Plex שלך. סיסמת Plex שלך לעולם אינה מוזנת כאן.</string>
+    <string name="plex_sign_in_subtitle">קישור המכשיר הזה לחשבון Plex שלך. סיסמת Plex שלך לעולם אינה מוזנת כאן.</string>
     <string name="servers_code_starting">מקבל קוד…</string>
     <string name="plex_code_instructions">בטלפון או במחשב, יש לפתוח את %1$s, להתחבר ל-Plex ולהזין את הקוד הזה.</string>
     <string name="plex_code_waiting">ממתין להזנת הקוד…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">לא מחובר</string>
     <string name="plex_reach_relay_detail">Plex Relay מגביל את איכות הווידאו</string>
-    <string name="plex_reach_offline_detail">אין גישה מהטלוויזיה הזו</string>
+    <string name="plex_reach_offline_detail">אין גישה מהמכשיר הזה</string>
     <string name="plex_users_title">בחירת משתמש Plex Home</string>
     <string name="plex_users_subtitle">מי צופה ב-%1$s?</string>
     <string name="plex_user_admin">מנהל</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">יש להזין את הכתובת שבה פותחים את Silo בדפדפן.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">מחפש את Silo…</string>
-    <string name="silo_code_subtitle">יש לאשר את הטלוויזיה הזו ב-%1$s מהטלפון או מהמחשב.</string>
+    <string name="silo_code_subtitle">יש לאשר את המכשיר הזה ב-%1$s מהטלפון או מהמחשב.</string>
     <string name="silo_code_instructions">יש לסרוק את הקוד, או לפתוח את הכתובת הזו במכשיר מחובר ולהזין את הקוד.</string>
     <string name="silo_code_waiting">ממתין לאישור…</string>
     <string name="silo_code_denied">ההתחברות הזו נדחתה.</string>

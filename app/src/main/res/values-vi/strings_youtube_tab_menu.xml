@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Ẩn"</string>
+    <string name="nutube_tab_hide_description">"Hiện lại trong Cài đặt › nuTube › Thẻ hiển thị"</string>
+    <string name="nutube_tab_move_hint">"Dùng trái và phải để di chuyển, rồi nhấn OK để đặt xuống"</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">הכול</string>
+    <string name="nutube_search_videos">סרטונים</string>
+    <string name="nutube_subs_all">הכול</string>
+    <string name="nutube_subs_az">א–ת</string>
+    <string name="nutube_subs_latest">הכי חדשים</string>
+    <string name="nutube_subs_latest_videos">הסרטונים החדשים</string>
+    <string name="nutube_subs_most_relevant">הכי רלוונטיים</string>
+    <string name="nutube_like">לייק</string>
+    <string name="nutube_video_actions">פעולות לסרטון, תגובות ורשימות השמעה</string>
+    <string name="media_music_open_failed">לא ניתן לפתוח את המוזיקה. נסו שוב.</string>
+    <string name="nutube_comment_likes">לייקים</string>
+    <string name="nutube_comment_liked">אהבתם את זה</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">תשובה אחת</item>
+        <item quantity="two">%1$s תשובות</item>
+        <item quantity="other">%1$s תשובות</item>
+    </plurals>
+</resources>

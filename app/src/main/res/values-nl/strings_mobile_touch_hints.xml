@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Houd een wedstrijd ingedrukt om die hier te kijken terwijl je bladert. Tikken opent de wedstrijdinfo."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Houd een wedstrijd ingedrukt om die hier te kijken terwijl je bladert."</string>
+    <string name="sportsui_on_channel_hold_touch">"Op %1$s  ·  Ingedrukt houden om hier te kijken"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Op %1$d van je zenders  ·  Ingedrukt houden om hier te kijken"</string>
+    <string name="sportsui_finished_ok_results_touch">"Afgelopen  ·  Tikken: uitslagen, hoogtepunten en herhalingen"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Nog niet gevonden op je zenders  ·  Tikken: wedstrijdpagina"</string>
+    <string name="sportsui_team_card_touch">"Tik op een team voor de teamkaart"</string>
+    <string name="sportsui_networks_hint_touch">"Tikken: kijken  ·  Ingedrukt houden: andere kopieën, zender kiezen"</string>
+    <string name="sportsui_ok_stop_following_touch">"Tik er een aan om die niet meer te volgen"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Niets gepland. Houd in de gids een programma ingedrukt en kies Opnemen."</string>
+    <string name="iptv_recui_empty_series_touch">"Geen serie ingesteld om op te nemen. Houd in de gids een programma ingedrukt en kies Serie opnemen."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Houd in de live-tv-gids een programma ingedrukt en kies Opnemen of Serie opnemen. Gebruik + Nieuwe opname om te plannen op tijd of trefwoord."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Houd deze opname ingedrukt om te annuleren"</string>
+    <string name="iptv_calendar_hold_more_touch">"Ingedrukt houden  Meer opties"</string>
+    <string name="iptv_calendar_show_again_touch">"Tikken: weer in de Kalender tonen"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Tik om te kijken (of op te nemen, als het nog niet is begonnen) · Ingedrukt houden om op te nemen"</string>
+    <string name="iptv_calendar_forget_touch">"Tikken: vergeten (de Kalender kiest de zender weer zelf)"</string>
+    <string name="iptv_gx_empty_search_touch">"Tik op Groepen boven de zenders en dan op Zoeken."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Sinds de app is gestart."</string>
+    <string name="nutube_hold_like_touch">"Houd een reactie ingedrukt om die leuk te vinden."</string>
+    <string name="home_rows_option_hold_page_touch">"Ingedrukt houden voor de wedstrijdpagina"</string>
+    <string name="home_rows_option_hold_play_touch">"Ingedrukt houden om de wedstrijd meteen af te spelen"</string>
+    <string name="nutube_tab_order_hint_touch">"Tik op een tabblad om het op te pakken en tik daarna op de plek waar het moet komen."</string>
+    <string name="mobile_more">"Meer"</string>
+    <string name="mobile_switch_profile">"Profiel wisselen"</string>
+    <string name="mobile_move_hint_touch">Tik op de plek waar het heen moet.</string>
+    <string name="mobile_order_hint_touch">Tik er een aan om die op te pakken en tik dan op de plek waar die heen moet.</string>
+    <string name="pip_size_sub_touch">Hoe groot het kleine venster is, voor nuTube en Live TV. Tik erop voor de knoppen: pauze, volledig scherm, verplaatsen en sluiten.</string>
+</resources>

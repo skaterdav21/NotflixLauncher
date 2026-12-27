@@ -389,7 +389,6 @@
     <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozloženie</string>
-    <string name="settings_integration">Integrácie</string>
     <string name="settings_playback">Prehrávanie</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
@@ -485,14 +484,12 @@
     <string name="advanced_remember_last_profile">Zapamätať posledný profil</string>
     <string name="advanced_remember_last_profile_subtitle">Zapamätať posledný vybraný profil pri spustení</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Účet a stav synchronizácie</string>
     <string name="account_stat_addons">doplnky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knižnica</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">videné</string>
     <string name="settings_integrations_section">Integrácie</string>
-    <string name="settings_integrations_section_subtitle">Spravujte dostupné integrácie</string>
     <string name="settings_tmdb_subtitle">Ovládanie obohatenia metadát</string>
     <string name="settings_mdblist_subtitle">Externí poskytovatelia hodnotení</string>
     <string name="settings_animeskip_subtitle">Časové značky preskočenia intra/outra anime</string>
@@ -631,7 +628,7 @@
     <string name="sub_not_set">Nenastavené</string>
     <string name="sub_forced_lang">Vynútené</string>
     <string name="sub_preferred_lang">Preferovaný jazyk titulkov</string>
-    <string name="sub_secondary_lang">Sekundárny jazyk titulkov</string>
+    <string name="sub_secondary_lang">Sekundárny preferovaný jazyk</string>
     <string name="sub_use_forced_subtitles">Použiť vynútené titulky</string>
     <string name="sub_use_forced_subtitles_desc">Uprednostniť vynútené titulky, keď sa jazyk audia zhoduje s jazykom titulkov; ak nie sú dostupné, nevyberať nič.</string>
     <string name="sub_show_only_preferred_languages">Zobraziť iba preferované jazyky</string>
@@ -1013,13 +1010,6 @@
     <string name="debug_account_tab_subtitle">Zobraziť kartu Účet v navigácii Nastavenia</string>
     <string name="debug_sync_code_title">Funkcie Sync kódu</string>
     <string name="debug_sync_code_subtitle">Zobraziť tlačidlá Generovať/Zadať Sync kód v nastaveniach účtu</string>
-    <string name="debug_section_account">Účet</string>
-    <string name="debug_manual_signin_title">Manuálne prihlásenie</string>
-    <string name="debug_manual_signin_subtitle">Prihlásiť sa e-mailom a heslom (Supabase auth)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Heslo</string>
-    <string name="debug_signing_in">Prihlasovanie…</string>
-    <string name="debug_sign_in">Prihlásiť sa</string>
     <string name="debug_error_dialog_title">Chyba prehrávania</string>
     <string name="debug_error_dialog_subtitle">Počas prehrávania sa vyskytla chyba.\n\nChyba: Testovaná simulovaná chyba – nejde o reálne zlyhanie. Zdroj vrátil HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Zavrieť</string>
@@ -1031,8 +1021,6 @@
     <string name="debug_generating_library">Generuje sa…</string>
 
         
-    <string name="profile_title">Profily</string>
-    <string name="profile_subtitle">Spravovať používateľské profily pre tento účet</string>
     <string name="profile_manage_button">Spravovať profily</string>
     <string name="profile_manage_title">Spravovať profily</string>
     <string name="profile_manage_subtitle">Vyberte profil na úpravu, prepnutie alebo vytvorenie nového</string>
@@ -1437,9 +1425,6 @@
     <string name="account_sign_out">Odhlásiť sa</string>
 
     
-    <string name="auth_signin_title">Prihlásiť sa</string>
-    <string name="auth_signin_tv_disabled">Zadávanie e-mailu/hesla na TV je vypnuté. Pokračujte prihlásením cez QR.</string>
-    <string name="auth_signin_qr_btn">Pokračovať cez QR</string>
 
     
     <string name="auth_qr_finishing">Dokončuje sa prihlásenie…</string>
@@ -1447,7 +1432,7 @@
     <string name="auth_qr_scan_instruction">Naskenujte QR, schváľte v prehliadači a vráťte sa sem.</string>
     <string name="auth_qr_refresh">Obnoviť QR</string>
     <string name="auth_qr_continue_without_account">Pokračovať bez účtu</string>
-    <string name="auth_qr_connected">Váš účet je pripojený na tomto TV.</string>
+    <string name="auth_qr_connected">Váš účet je pripojený na tomto zariadení.</string>
     <string name="auth_qr_synced_data">Vaše synchronizované údaje</string>
     <string name="auth_qr_generating">Generuje sa QR…</string>
     <string name="auth_qr_unavailable">QR nie je dostupný. Obnovte pre opätovný pokus.</string>
@@ -1456,23 +1441,8 @@
     <string name="auth_qr_back">Späť</string>
 
     
-    <string name="sync_generate_title">Vygenerovať synchronizačný kód</string>
-    <string name="sync_generate_subtitle">Vytvorte PIN na ochranu synchronizačného kódu. Zdieľajte kód s ostatnými zariadeniami.</string>
-    <string name="sync_generate_code_label">Váš synchronizačný kód</string>
-    <string name="sync_generate_instruction">Zadajte tento kód a svoj PIN na druhom zariadení, aby ste ich prepojili.</string>
-    <string name="sync_generate_done">Hotovo</string>
-    <string name="sync_generate_pin_label">Vyberte PIN (4–8 znakov)</string>
-    <string name="sync_generate_pin_placeholder">Zadajte PIN</string>
 
     
-    <string name="sync_claim_title">Prepojiť zariadenie</string>
-    <string name="sync_claim_subtitle">Zadajte synchronizačný kód a PIN z druhého zariadenia, aby ste prepojili toto zariadenie.</string>
-    <string name="sync_claim_success">Zariadenie bolo úspešne prepojené! Vaše doplnky a pluginy sa teraz budú synchronizovať.</string>
-    <string name="sync_claim_done">Hotovo</string>
-    <string name="sync_claim_code_label">Synchronizačný kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Zadajte PIN</string>
 
     
     <string name="plugin_readonly_notice">Používajú sa pluginy primárneho profilu a nemožno ich meniť</string>
@@ -1544,13 +1514,7 @@
     <string name="update_downloading_ellipsis">Sťahuje sa…</string>
     <string name="update_unknown_sources">Povoľte inštalácie z neznámych zdrojov, aby ste mohli pokračovať.</string>
     
-    <string name="account_title">Účet</string>
     <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa Notflix Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo Notflix Sync.</string>
-    <string name="account_sync_code_title">Synchronizačný kód</string>
-    <string name="account_sync_code_description">Synchronizujte medzi zariadeniami bez vytvorenia účtu.</string>
-    <string name="account_linked_devices">Prepojené zariadenia (%1$d)</string>
-    <string name="account_no_linked_devices">Žiadne prepojené zariadenia</string>
-    <string name="account_unlink">Odpojiť</string>
 
     
     <string name="ratings_loading">Načítavajú sa hodnotenia epizód...</string>
@@ -1559,18 +1523,7 @@
     <string name="ratings_season_summary">Séria %1$d - %2$d epizód</string>
 
     
-    <string name="discover_title">Objavovať</string>
-    <string name="discover_load_more">Načítať viac</string>
     <string name="discover_loading">Načítava sa...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalóg</string>
-    <string name="discover_filter_genre">Žáner</string>
-    <string name="discover_select_catalog">Vybrať</string>
-    <string name="discover_genre_default">Predvolené</string>
-    <string name="discover_empty_no_catalog_title">Vyberte katalóg</string>
-    <string name="discover_empty_no_catalog_subtitle">Vyberte katalóg Objavovania na prehliadanie</string>
-    <string name="discover_empty_no_content_title">Nenašiel sa žiadny obsah</string>
-    <string name="discover_empty_no_content_subtitle">Skúste iný žáner alebo katalóg</string>
 
     
     <string name="addon_confirm_total_addons">Celkový počet doplnkov: %1$d</string>
@@ -1594,7 +1547,6 @@
     <string name="nav_library">Knižnica</string>
     <string name="nav_settings">Nastavenia</string>
     <string name="action_select">Vybrať</string>
-    <string name="settings_rounded_ui">Zaoblené UI</string>
 
     <string name="update_download_complete">Sťahovanie dokončené. Pripravené na inštaláciu.</string>
     <string name="update_close">Zavrieť</string>
@@ -1610,24 +1562,12 @@
     <string name="profile_pin_current_required">Tento profil už má PIN. Zadajte aktuálny PIN pre jeho zmenu.</string>
 
     
-    <string name="account_signin_create_title">Prihlásiť sa / Vytvoriť účet</string>
-    <string name="account_signin_create_desc">Použite e-mail a heslo na vytvorenie alebo prihlásenie do účtu.</string>
-    <string name="account_generate_sync_desc">Vytvorte kód na tomto zariadení, aby sa k nemu mohli pripojiť ďalšie zariadenia.</string>
-    <string name="account_enter_sync_desc">Prepojte toto zariadenie s iným zariadením pomocou synchronizačného kódu.</string>
-    <string name="account_signed_in_as">Prihlásený ako</string>
-    <string name="account_generate_sync_signed_in_desc">Vytvorte kód, aby sa ďalšie zariadenia mohli synchronizovať s týmto účtom.</string>
-    <string name="account_unknown_device">Neznáme zariadenie</string>
 
     
-    <string name="sync_claim_linking">Prepája sa…</string>
-    <string name="sync_generate_generating">Generuje sa…</string>
-    <string name="sync_generate_code_btn">Generovať kód</string>
 
     
     <string name="search_no_results_title">Žiadne výsledky</string>
     <string name="search_no_results_subtitle">Skúste vyhľadávať pomocou iných kľúčových slov</string>
-    <string name="discover_disabled_title">Objavovanie je vypnuté</string>
-    <string name="discover_disabled_subtitle">Povoľte Objavovanie v nastaveniach Rozloženia</string>
 
     
     <string name="library_list_create_dialog_title">Vytvoriť zoznam</string>
@@ -1732,7 +1672,6 @@
     <string name="cd_remove">Odstrániť</string>
     <string name="cd_preview">Náhľad</string>
     <string name="cd_test">Testovať</string>
-    <string name="cd_unlink">Odpojiť</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Trakt aktivačné QR</string>
@@ -1746,7 +1685,6 @@
     <string name="cd_nuvio">Notflix</string>
 
     
-    <string name="debug_signin_success">Úspešne prihlásený</string>
     <string name="debug_generate_description">Debugom vygenerovaná položka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Zlyhalo: %1$s</string>
     <string name="debug_generate_library_result_added">Do knižnice bolo pridaných %1$d položiek</string>
@@ -2232,7 +2170,7 @@
 <string name="licenses_attributions_premiumize_body">Nuvio sa pripája k Premiumize na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s Premiumize a nie je ním podporovaný.</string>
 <string name="licenses_attributions_torbox_title">TorBox</string>
 <string name="licenses_attributions_torbox_body">Nuvio sa pripája k TorBox na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s TorBox a nie je ním podporovaný.</string>
-<string name="settings_content_discovery">Obsah a objavovanie</string>
+<string name="settings_content_discovery">Obsah &amp; Doplnky</string>
 <string name="settings_content_discovery_subtitle">Doplnky, pluginy, katalógy a zdroje objavovania</string>
 <string name="settings_content_discovery_plugins_subtitle">Spravovať repozitáre a poskytovateľov streamov</string>
 <string name="external_auto_next_loading">Načítavanie ďalšej epizódy…</string>
@@ -2605,7 +2543,6 @@
 <string name="licenses_attributions_simkl_body">Aplikácia Nuvio sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia Nuvio nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
 <string name="settings_tracking_title">Sledovanie obsahu</string>
 <string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
-<string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
 <string name="tracking_sources_subtitle">Vyberte, odkiaľ má Notflix načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
@@ -3046,8 +2983,6 @@
     <string name="playback_true_black_letterbox_sub">Ponechá pruhy okolo obrazu nevykreslené, aby zostala čierna v HDR skutočne čierna. Ponechajte vypnuté, ak sa na pruhoch zobrazuje svetlý pruh.</string>
     <string name="autoplay_preload_next_episode">Prednačítať zdroje ďalšej epizódy</string>
     <string name="autoplay_preload_next_episode_sub">Spustiť vyhľadávanie zdrojov na pozadí predtým, ako sa zobrazí tlačidlo ďalšej epizódy.</string>
-    <string name="layout_section_sidebar">Bočný panel a navigácia</string>
-    <string name="layout_section_sidebar_desc">Štýl bočného panela a umiestnenie záložky Objaviť.</string>
     <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
     <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
     <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
@@ -3098,25 +3033,10 @@
     <string name="player_torrent_loading_status">Stiahnuté %1$s · %2$s · %3$s</string>
     <string name="torrent_error_start_timeout">Stream torrentu sa nespustil do %1$d s</string>
     <string name="random_episode_title">Náhodný výber</string>
-    <string name="layout_random_episode_sub">Náhodne prehrávať epizódy z akéhokoľvek seriálu. Vypnutím tejto možnosti pozastavíte náhodný výber.</string>
-    <string name="random_episode_unwatched">Nevidené epizódy</string>
-    <string name="random_episode_include_watched">Všetky epizódy</string>
-    <string name="random_episode_empty_subtitle">Nie sú k dispozícii žiadne epizódy na náhodné prehrávanie.</string>
-    <string name="random_episode_caught_up">Pozreli ste si každú epizódu. Ak chcete pozerať znova, zvoľte Všetky epizódy.</string>
-    <string name="random_episode_loading">Načítavajú sa epizódy…</string>
-    <string name="shuffle_starting">Spúšťa sa náhodný výber…</string>
-    <string name="shuffle_choose_episodes">Vyberte, ktoré epizódy sa majú náhodne prehrávať.</string>
-    <string name="shuffle_preview_title">Vaša epizóda</string>
-    <string name="shuffle_play_episode">Prehrať epizódu</string>
-    <string name="shuffle_again">Vybrať znova náhodne</string>
-    <string name="shuffle_only_episode">Toto je jediná epizóda vo vašom výbere.</string>
-    <string name="shuffle_artwork_hidden">Obrázok bol skrytý, aby nedošlo k spoilerom</string>
     <string name="shuffle_stop">Zastaviť náhodný výber</string>
     <string name="shuffle_enabled_all">Náhodný výber zapnutý · Všetky epizódy</string>
     <string name="shuffle_enabled_unwatched">Náhodný výber zapnutý · Nevidené epizódy</string>
     <string name="shuffle_disabled">Náhodný výber vypnutý</string>
-    <string name="shuffle_save_failed">Nepodarilo sa aktualizovať náhodný výber. Skúste to znova.</string>
-    <string name="shuffle_change_selection">Vybrať epizódy</string>
     <string name="shuffle_badge">Náhodný výber epizód zapnutý</string>
     <string name="autosync_setting_title">Automatická synchronizácia titulkov</string>
     <string name="autosync_setting_description">Prispôsobiť časovanie vybraných titulkov z doplnku podľa titulkov vložených vo videu.</string>
@@ -3129,7 +3049,7 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov, kým je TV neaktívny</string>
+    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov alebo vlastné fotky, kým je TV nečinný</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>
@@ -3235,7 +3155,7 @@
     <string name="sub_font_serif">S pätkou (Serif)</string>
     <string name="sub_font_mono">S pevnou šírkou (Monospace)</string>
     <string name="sub_font_import">Importovať z telefónu</string>
-    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto televízore.</string>
+    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto zariadení.</string>
     <string name="sub_font_import_qr">Naskenujte telefónom a pridajte súbor písma .ttf alebo .otf</string>
     <string name="sub_font_missing">Písmo nie je v tomto zariadení k dispozícii. Používa sa predvolené písmo.</string>
     <string name="sub_font_remove">Odstrániť %1$s</string>
@@ -3397,7 +3317,6 @@
     <string name="cd_in_library">V knižnici</string>
     <string name="settings_content_discovery_addons_list_subtitle">Inštalovať, odstraňovať a zoraďovať doplnky</string>
     <string name="settings_content_discovery_section_sources">Zdroje</string>
-    <string name="settings_content_discovery_section_home">Domov</string>
     <string name="layout_show_library_badge">Zobrazovať odznak „V knižnici“</string>
     <string name="layout_show_library_badge_sub">Označiť plagáty titulov vo vašej knižnici odznakom záložky.</string>
     <string name="player_play_without_audio">Prehrať bez zvuku</string>
@@ -3504,4 +3423,102 @@
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Titulky pri pretočení späť</string>
     <string name="sub_on_rewind_desc">Keď sú titulky vypnuté, pretočenie späť najviac o minútu ich zobrazí, kým sa nevrátite tam, kde ste boli</string>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="one">Premiéra o %d deň</item>
+        <item quantity="few">Premiéra o %d dni</item>
+        <item quantity="many">Premiéra o %d dní</item>
+        <item quantity="other">Premiéra o %d dní</item>
+    </plurals>
+    <string name="library_added_to_status">Pridané do %1$s</string>
+    <plurals name="player_report_loading_issue_prompt">
+        <item quantity="one">Stále sa načítava po %1$d sekunde</item>
+        <item quantity="other">Stále sa načítava po %1$d sekundách</item>
+    </plurals>
+    <plurals name="debrid_selection_count_value">
+        <item quantity="one">Vybraté: %d</item>
+        <item quantity="other">Vybraté: %d</item>
+    </plurals>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">%d klip</item>
+        <item quantity="few">%d klipy</item>
+        <item quantity="many">%d klipov</item>
+        <item quantity="other">%d klipov</item>
+    </plurals>
+    <string name="appearance_app_icon_launcher_colour">"LAUNCHER preberá farbu ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Zapnuté: slovo LAUNCHER v úvodnej animácii prevezme farby ikony"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Vypnuté: slovo LAUNCHER v úvodnej animácii je biele"</string>
+    <string name="search_placeholder_live">"Hľadať kanály a relácie"</string>
+    <string name="search_placeholder_on_demand">"Hľadať v On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Hľadať kanály, relácie a On Demand"</string>
+    <string name="search_start_subtitle_live">"Zadajte názov kanála, číslo alebo reláciu"</string>
+    <string name="search_start_subtitle_on_demand">"Zadajte názov filmu alebo seriálu"</string>
+    <string name="search_no_results_live">"Nenašli sa žiadne kanály ani relácie"</string>
+    <string name="search_no_results_on_demand">"V On Demand sa nič nenašlo"</string>
+    <string name="search_no_results_live_on_demand">"Nenašli sa žiadne kanály, relácie ani On Demand"</string>
+    <string name="nav_addons">"Doplnky"</string>
+    <string name="nav_movies">"Filmy"</string>
+    <string name="nav_series">"Seriály"</string>
+    <string name="update_ignore">"Ignorovať"</string>
+    <string name="music_downloads_channel_name">"Sťahovanie hudby"</string>
+    <string name="music_party_channel_name">"Hudobná párty"</string>
+    <string name="music_settings_detail_hide_explicit">"Preskakovať skladby označené ako explicitné v playlistoch, náhodnom výbere, rádiu a poradí. Skladby, ktoré zdroj neoznačil, sa prehrajú."</string>
+    <string name="music_settings_hide_explicit">"Skryť explicitné skladby"</string>
+    <string name="player_zoom_both">"Priblíženie"</string>
+    <string name="player_zoom_height">"Výška"</string>
+    <string name="player_zoom_position_horizontal">"Vodorovná poloha"</string>
+    <string name="player_zoom_position_vertical">"Zvislá poloha"</string>
+    <string name="player_zoom_remember">"Pamätať priblíženie pre každý seriál"</string>
+    <string name="player_zoom_remember_sub">"Ďalšia epizóda sa otvorí s nastaveným priblížením. Pamätajú sa aj filmy."</string>
+    <string name="player_zoom_reset">"Obnoviť priblíženie"</string>
+    <string name="player_zoom_title">"Ručné priblíženie"</string>
+    <string name="player_zoom_unavailable_tunneling">"Ručné priblíženie nie je dostupné, keď je zapnuté tunelovanie"</string>
+    <string name="player_zoom_width">"Šírka"</string>
+    <string name="vod_downloads_title">"Stiahnuté"</string>
+    <string name="youtube_continue_unavailable">"Toto YouTube video sa teraz nepodarilo otvoriť."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Pokračovať v pozeraní na Domov"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Zobraziť rozpozerané videá zo stránky YouTube vo vlastnom riadku na domovskej obrazovke Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Povoliť spustenie šetriča obrazovky, kým na pozadí hrá hudba"</string>
+    <string name="ambient_mode_music_title">"Šetrič počas hudby"</string>
+    <string name="youtube_continue_watching">"Pokračovať v pozeraní - nuTube"</string>
+    <string name="youtube_continue_watching_video">"YouTube video"</string>
+    <string name="sub_libass_mode">"Režim vykresľovania Libass"</string>
+    <string name="debrid_dialog_title">"API kľúč Torbox"</string>
+    <string name="debrid_stream_min_quality_title">"Minimálna kvalita"</string>
+    <string name="player_mark_link_not_working">"Označiť ako nefunkčný"</string>
+    <string name="player_mark_dead_title">"Označiť ako nefunkčný odkaz?"</string>
+    <string name="player_mark_dead_message">"Tento odkaz bude na tomto zariadení označený ako nefunkčný. Zmizne zo zoznamu zdrojov a automatické prehrávanie najlepšej kvality ho bude preskakovať. Na tomto zariadení sa to nedá vrátiť."</string>
+    <string name="player_mark_dead_confirm">"Označiť"</string>
+    <string name="dead_link_title">"Tento odkaz nefunguje"</string>
+    <string name="dead_link_body">"Toto video je oveľa kratšie, než by titul mal byť, takže vyzerá ako náhradné. Znova sa nevyberie."</string>
+    <string name="dead_link_play_next_best">"Prehrať ďalšiu najlepšiu zhodu"</string>
+    <string name="dead_link_keep_watching">"Pozerať ďalej"</string>
+    <string name="stream_play_best">Najlepší zdroj  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Vybrané pre toto zariadenie: prehrá %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet približne %2$s Mb/s</string>
+    <string name="stream_picked_up_to_1080p">až 1080p</string>
+    <string name="stream_picked_and">%1$s a %2$s</string>
+    <string name="detail_finding_best_source">Hľadá sa najlepší zdroj…</string>
+    <string name="detail_ring_bell_long">Zapnúť zvonček: nové časti na domovskej obrazovke a v kalendári</string>
+    <string name="poster_menu_ring_bell">Upozorňovať na nové časti</string>
+    <string name="hero_view_details">Zobraziť podrobnosti</string>
+    <string name="cw_dialog_not_today">Dnes nie</string>
+    <string name="cw_dialog_not_today_desc">Zajtra sa vráti na domovskú obrazovku.</string>
+    <string name="search_still_searching">Stále sa hľadá…</string>
+    <string name="search_looking_on_demand">Prehľadávajú sa vaše filmy a seriály On Demand</string>
+    <string name="player_no_previous_video">Žiadne predchádzajúce video</string>
+    <string name="player_no_next_video">Žiadne ďalšie video</string>
+    <string name="setup_adb_connect_intro">Použite párovaciu adresu a kód v ponuke Pre vývojárov → Bezdrôtové ladenie → Spárovať zariadenie pomocou párovacieho kódu a potom sa pripojte cez adresu na hlavnej obrazovke Bezdrôtového ladenia (port je iný). Nižšie nahraďte PORT týmto portom pripojenia.</string>
+    <string name="setup_adb_wireless">Bezdrôtové ladenie (Android 11 a novší)</string>
+    <string name="setup_adb_network">Ladenie po sieti (staršie televízory, mnohé zariadenia Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Kanály vytvorené z radov domovskej obrazovky, priečinkov zbierok a zoznamov v knižnici: prehrávajú jeden titul za druhým ako živá televízia</string>
+    <string name="home_poster_dialog_subtitle">Akcie s titulom</string>
+    <string name="trakt_unaired_hidden">Skryté</string>
+    <string name="profile_pin_unlock_action">Odomknúť</string>
+    <string name="subtitle_on">Zapnuté</string>
+    <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
+    <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
+    <string name="profile_subtitle">Spravovať používateľské profily pre tento účet</string>
+    <string name="profile_title">Profily</string>
+    <string name="settings_account_section_subtitle">Účet a stav synchronizácie</string>
+    <string name="settings_integration">Integrácie</string>
 </resources>

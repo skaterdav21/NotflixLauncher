@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Çdo faqe mund të ketë kartat e veta. Zgjidhni një faqe, pastaj madhësinë dhe këndet."</string>
+    <string name="page_cards_page">"Faqja"</string>
+    <string name="page_cards_same">"Si Kreu"</string>
+</resources>

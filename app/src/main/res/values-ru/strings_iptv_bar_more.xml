@@ -16,8 +16,6 @@
     <string name="iptv_bar_bell">Колокольчик</string>
     <string name="iptv_bar_bell_hint">Отслеживать шоу или добавить фильм в календарь</string>
     <string name="iptv_bar_tag_catchup">АРХИВ</string>
-    <string name="iptv_bar_tag_paused">ПРЯМОЙ ЭФИР НА ПАУЗЕ</string>
-    <string name="iptv_bar_up_next_heading">ДАЛЕЕ</string>
     <string name="iptv_bar_mv_back_all">Назад: все панели</string>
     <string name="iptv_bar_mv_hold_full">Удерживайте OK: на весь экран</string>
     <string name="iptv_bar_mv_pick_game_again">OK: выбрать другую игру</string>
@@ -32,4 +30,5 @@
     <string name="iptv_bar_catchup">Архив</string>
     <string name="iptv_bar_mv_exit">Выйти</string>
     <string name="iptv_bar_tied">ничья</string>
+    <string name="iptv_bar_mv_live_tv">"ПРЯМОЙ ЭФИР"</string>
 </resources>

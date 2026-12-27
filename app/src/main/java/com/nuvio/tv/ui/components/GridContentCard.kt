@@ -48,8 +48,10 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.CardDepthSurface
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -120,6 +122,7 @@ fun GridContentCard(
             },
             modifier = Modifier
                 .mobileTap(onClick, onLongPress) // A finger tap and long press on a phone
+                .spokenMore(onLongPress)
                 .then(
                     if (globalLandscape) Modifier.fillMaxWidth().aspectRatio(PosterShape.LANDSCAPE.aspectRatio())
                     else Modifier.width(posterCardStyle.width).height(cardHeight)
@@ -177,11 +180,8 @@ fun GridContentCard(
                 },
             shape = cardShape,
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
-            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else Border( // No focus ring on a phone
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = cardShape
-            ),
-            focusedScale = posterCardStyle.focusedScale
+            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else nuvioPosterRing(posterCardStyle, cardShape), // No focus ring on a phone
+            focusedScale = nuvioPosterLift(posterCardStyle)
         ) {
             Box(
                 modifier = Modifier
@@ -361,6 +361,7 @@ fun GridContentCard(
                 style = MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier
+                    .clearAndSetSemantics {} // The card above says it
                     .then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
                     .padding(top = NuvioTheme.spacing.sm, start = NuvioTheme.spacing.xxs, end = NuvioTheme.spacing.xxs)
             )

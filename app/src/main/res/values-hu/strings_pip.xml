@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Kép a képben</string>
+    <string name="pip_full_screen">Teljes képernyő</string>
+    <string name="pip_move">Ablak mozgatása</string>
+    <string name="pip_close">Bezárás</string>
+    <string name="pip_hold_back_hint">A vezérlőkhöz tartsd nyomva a &lt;b&gt;Vissza&lt;/b&gt; gombot</string>
+    <string name="pip_size_title">Kép a képben mérete</string>
+    <string name="pip_size_sub">Mekkora legyen a kis ablak a nuTube és az élő TV számára. Amíg látható, tartsd nyomva a Vissza gombot a gombjaihoz: szünet, teljes képernyő, mozgatás és bezárás.</string>
+    <string name="pip_size_small">Kicsi</string>
+    <string name="pip_size_medium">Közepes</string>
+    <string name="pip_size_large">Nagy</string>
+</resources>

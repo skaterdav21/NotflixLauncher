@@ -11,18 +11,9 @@
     <string name="iptv_rec_hevc_converting">Konvertuojama į HEVC</string>
     <string name="iptv_rec_hevc_saved">Išsaugota %1$s su HEVC</string>
     <string name="iptv_rec_hevc_couldnt_finish">Nepavyko baigti HEVC konvertavimo: %1$s</string>
-    <string name="iptv_rec_hevc_conversion_failed">konvertavimas nepavyko</string>
     <string name="iptv_rec_hevc_temp_files">Laikinų konvertavimo failų nepavyko pašalinti; originalas paliktas</string>
-    <string name="iptv_rec_hevc_why_android">HEVC optimizavimui reikia „Android 10“ ar naujesnės versijos.</string>
-    <string name="iptv_rec_hevc_why_no_encoder">Šis įrenginys neturi palaikomo aparatinio HEVC koduotuvo.</string>
-    <string name="iptv_rec_hevc_why_bitrate">Šio įrašo vaizdo sparta jau maža arba jos negalima išmatuoti.</string>
-    <string name="iptv_rec_hevc_why_resolution">Aparatinis HEVC koduotuvas negali išsaugoti šio įrašo raiškos ir kadrų dažnio.</string>
-    <string name="iptv_rec_hevc_why_space">Nepakanka laikinos vietos šiam įrašui saugiai optimizuoti.</string>
-    <string name="iptv_rec_hevc_why_verify">Konvertuoto įrašo fragmentuoto MP4 nepavyko patvirtinti.</string>
-    <string name="iptv_rec_hevc_why_changed">Originalus įrašas pasikeitė, kol buvo optimizuojamas.</string>
-    <string name="iptv_rec_hevc_why_not_smaller">HEVC šio įrašo reikšmingai nesumažino.</string>
-    <string name="iptv_rec_hevc_why_features">Įrašo negalima optimizuoti neprarandant funkcijų.</string>
     <string name="iptv_rec_notif_channel">Įrašai</string>
     <string name="iptv_rec_notif_channel_desc">Rodoma, kol Live TV įrašinėja</string>
     <string name="iptv_rec_notif_recording">Įrašoma Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konvertavimas nepavyko</string>
 </resources>

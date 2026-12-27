@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">सेटिंग्स</string>
+    <string name="music_settings_applied">म्यूज़िक प्लेयर पर लागू।</string>
+    <string name="music_latest_release">"नई रिलीज़"</string>
+    <string name="music_about_artist">"कलाकार के बारे में"</string>
+    <string name="music_more_from">"%1$s की और रिलीज़"</string>
+</resources>

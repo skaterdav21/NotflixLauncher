@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"O Google fez seu login, mas o acesso ao Drive não foi permitido. Conecte de novo e marque a caixa do Google Drive na tela de permissões."</string>
+</resources>

@@ -6,8 +6,12 @@
     <string name="iptv_mx_view_label">दृश्य: %1$s</string>
     <string name="iptv_mx_show_more">%1$d और दिखाएँ</string>
     <string name="iptv_mx_ch_line">चैनल: %1$s</string>
-    <string name="iptv_mx_tag_playing">चल रहा है</string>
     <string name="iptv_mx_watching">देख रहे हैं</string>
     <string name="iptv_mx_channels">चैनल</string>
     <string name="iptv_mx_a11y_playing">चल रहा है</string>
+    <string name="iptv_mx_tag_upcoming">"आने वाले"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"%d और चैनल मेल खाता है"</item>
+        <item quantity="other">"%d और चैनल मेल खाते हैं"</item>
+    </plurals>
 </resources>

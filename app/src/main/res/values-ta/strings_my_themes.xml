@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">உங்கள் தீம்கள்</string>
+    <string name="my_themes_about">நீங்களோ வேறு ஒருவரோ உருவாக்கிய தீம்கள், இந்தச் சுயவிவரத்துடன் சேமிக்கப்படும்</string>
+    <string name="my_themes_add">தீமைச் சேர் அல்லது உருவாக்கு</string>
+    <string name="my_themes_yours">உங்கள் சொந்தத் தீம்</string>
+    <string name="my_themes_by">உருவாக்கியவர்: %1$s</string>
+    <string name="my_themes_scan">உங்கள் மொபைலால் ஸ்கேன் செய்யவும், அல்லது அதே நெட்வொர்க்கில் உள்ள கணினியில் இந்த முகவரியைத் திறக்கவும்</string>
+    <string name="my_themes_added">%1$s சேர்க்கப்பட்டு பயன்பாட்டில் உள்ளது</string>
+    <string name="my_themes_full">ஒரு சுயவிவரத்தில் இதற்கு மேல் தீம்கள் இருக்க முடியாது. முதலில் ஒன்றை அகற்றவும்.</string>
+    <string name="my_themes_remove_about">இது பயன்பாட்டில் இருந்தால், Classic அதன் இடத்தைப் பிடிக்கும்.</string>
+    <string name="my_themes_web_file">தீம் கோப்பைச் சேர்</string>
+    <string name="my_themes_web_choose">கோப்பைத் தேர்ந்தெடு</string>
+    <string name="my_themes_web_wrong">இது தீம் கோப்பு அல்ல.</string>
+    <string name="my_themes_web_make">சொந்தமாக உருவாக்குங்கள்</string>
+    <string name="my_themes_web_make_about">சேர் என்பதை அழுத்தியதும் உங்கள் டிவி மாறும். மேலும் மாற்ற, அதே பெயரில் மீண்டும் அழுத்தவும்.</string>
+    <string name="my_themes_web_start">இதிலிருந்து தொடங்கு</string>
+    <string name="my_themes_web_name">தீமின் பெயர்</string>
+    <string name="my_themes_web_maker">உருவாக்கியவர்</string>
+    <string name="my_themes_web_colors">நிறங்கள்</string>
+    <string name="my_themes_web_page">பக்கம்</string>
+    <string name="my_themes_web_panel">மெனுக்களும் சாளரங்களும்</string>
+    <string name="my_themes_web_card">கார்டுகள்</string>
+    <string name="my_themes_web_accent">அக்சென்ட் நிறம்</string>
+    <string name="my_themes_web_ring">தேர்வு வளையம்</string>
+    <string name="my_themes_web_menu">தேர்ந்தெடுத்த மெனு வரிசை</string>
+    <string name="my_themes_web_quiet">இரண்டாம் நிலை உரை</string>
+    <string name="my_themes_web_corners">மூலைகள்</string>
+    <string name="my_themes_web_buttons">பொத்தான்கள்</string>
+    <string name="my_themes_web_rows">வரிசைகள்</string>
+    <string name="my_themes_web_windows">சாளரங்கள்</string>
+    <string name="my_themes_web_glow">தேர்வைச் சுற்றி ஒளிர்வு</string>
+    <string name="my_themes_web_add">Nuvio-இல் சேர்</string>
+    <string name="my_themes_web_save">பகிர்வதற்குச் சேமி</string>
+</resources>

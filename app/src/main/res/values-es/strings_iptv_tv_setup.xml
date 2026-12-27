@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configurar para este televisor"</string>
+    <string name="tv_setup_title">"Configurar para este dispositivo"</string>
     <string name="tv_setup_desc">"Revisa este dispositivo, la pantalla y el sistema de sonido y sugiere ajustes."</string>
     <string name="tv_setup_intro">"Lee lo que admiten este dispositivo, la pantalla y el sistema de sonido y sugiere ajustes, cada uno con su motivo. Solo se aplican las sugerencias basadas en lo que pudo leer. Deshacer lo devuelve todo como estaba."</string>
-    <string name="tv_setup_checking">"Revisando este televisor…"</string>
+    <string name="tv_setup_checking">"Revisando este dispositivo…"</string>
     <string name="tv_setup_fact_memory">"Memoria: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Pantalla: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Tú decides"</string>
     <string name="tv_setup_check_yourself">"Compruébalo tú"</string>
     <string name="tv_setup_apply_title">"Aplicar todas las sugerencias"</string>
-    <string name="tv_setup_apply_none">"Todo coincide ya con este televisor."</string>
+    <string name="tv_setup_apply_none">"Todo coincide ya con este dispositivo."</string>
     <string name="tv_setup_undo_title">"Deshacer"</string>
     <string name="tv_setup_undo_subtitle">"Devuelve los ajustes que cambió el último Aplicar todo."</string>
     <string name="tv_setup_recheck_title">"Revisar de nuevo"</string>
@@ -72,4 +72,13 @@
         <item quantity="many">"%d cambiados"</item>
         <item quantity="other">"%d cambiados"</item>
     </plurals>
+    <string name="best_match_title">"Mejor opción"</string>
+    <string name="best_match_sub">"Busca fuentes en cuanto se abre la página de un título y elige la mejor para este dispositivo, para que esté lista al pulsar Reproducir. La elección aparece bajo el título y como Reproducir la mejor al principio de la lista de fuentes. Desactívalo si un complemento añade o descarga contenido al buscarlo."</string>
+    <string name="load_before_play_title">Cargar antes de reproducir</string>
+    <string name="load_before_play_sub">Carga los primeros segundos del vídeo elegido mientras la página del título está abierta, para que empiece antes al pulsar Reproducir. Usa algunos datos aunque no lo reproduzcas. Nunca con datos móviles.</string>
+    <string name="switch_sources_that_stop_title">"Cambiar las fuentes que se paran"</string>
+    <string name="switch_sources_that_stop_sub">"Si una fuente se queda parada o se para una y otra vez mientras ves algo, Nuvio prueba otras y sigue con una más rápida desde el mismo punto. Si elegiste la fuente tú, pregunta primero."</string>
+    <string name="source_stops_title">"Esta fuente se para una y otra vez"</string>
+    <string name="source_stops_body">"No carga lo bastante rápido. Otra fuente podría reproducirse mejor, desde el mismo punto."</string>
+    <string name="source_stopped_switched">"La fuente anterior se paraba una y otra vez. Se reproduce otra."</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Vaizdas vaizde</string>
+    <string name="pip_full_screen">Visas ekranas</string>
+    <string name="pip_move">Perkelti langą</string>
+    <string name="pip_close">Uždaryti</string>
+    <string name="pip_hold_back_hint">Laikykite &lt;b&gt;Atgal&lt;/b&gt; valdikliams</string>
+    <string name="pip_size_title">Vaizdo vaizde dydis</string>
+    <string name="pip_size_sub">Koks didelis mažas langas, skirtas „nuTube“ ir tiesioginei TV. Kol jis ekrane, laikykite „Atgal“, kad pasirodytų mygtukai: pauzė, visas ekranas, perkėlimas ir uždarymas.</string>
+    <string name="pip_size_small">Mažas</string>
+    <string name="pip_size_medium">Vidutinis</string>
+    <string name="pip_size_large">Didelis</string>
+</resources>

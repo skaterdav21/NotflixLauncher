@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"أبدًا"</string>
+    <string name="nutube_sb_ask_all">"دائمًا"</string>
+    <string name="nutube_sb_ask_some">"%1$d من %2$d"</string>
+    <string name="nutube_still_watching_never">"معطّل"</string>
+    <string name="nutube_channel_subscribe">"اشترك"</string>
+    <string name="nutube_channel_pinned">"مثبّت"</string>
+    <string name="nutube_hidden_rows_none">"لا شيء"</string>
+    <string name="nutube_channel_pin">"تثبيت"</string>
+    <string name="nutube_sb_sponsor">"رعاية"</string>
+    <string name="nutube_sb_selfpromo">"ترويج ذاتي"</string>
+    <string name="nutube_sb_interaction">"تذكيرات الإعجاب والاشتراك"</string>
+    <string name="nutube_sb_intro">"المقدمات"</string>
+    <string name="nutube_sb_outro">"الخواتيم وبطاقات النهاية"</string>
+    <string name="nutube_sb_preview">"المعاينات والملخصات"</string>
+    <string name="nutube_sb_music_offtopic">"الأجزاء غير الموسيقية"</string>
+    <string name="nutube_sb_filler">"حشو"</string>
+    <string name="nutube_sb_highlight">"أبرز لقطة"</string>
+    <string name="nutube_sb_segment">"مقطع"</string>
+    <string name="nutube_sb_skipped">"تم تخطي: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"الانتقال إلى أبرز لقطة؟"</string>
+    <string name="nutube_sb_ask_title">"السؤال قبل التخطي"</string>
+    <string name="nutube_sb_ask_sub">"تعرض هذه الأنواع بطاقة تتخطى عند الضغط على OK. ويتم تخطي البقية تلقائيًا."</string>
+    <string name="nutube_sb_ask_dialog_sub">"اختر الأنواع التي تسأل أولًا"</string>
+    <string name="nutube_sb_highlight_title">"عرض الانتقال إلى أبرز لقطة"</string>
+    <string name="nutube_sb_highlight_sub">"عندما يحدد المشاهدون أفضل جزء في الفيديو، تعرض الثواني الأولى بطاقة تنقلك إليه"</string>
+    <string name="nutube_still_watching_setting">"السؤال إن كنت لا تزال تشاهد"</string>
+    <string name="nutube_still_watching_setting_sub">"قبل أن يبدأ التشغيل التلقائي فيديو آخر، عند عدم الضغط على أي زر طوال هذه المدة"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s مشترك"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s مشترك"</string>
+    <string name="nutube_channel_play_newest">"تشغيل الأحدث"</string>
+    <string name="nutube_channel_subscribed">"مشترك"</string>
+    <string name="nutube_channel_newest">"الأحدث: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"تم التثبيت. تجده في سطر المثبّتة أسفل التبويبات."</string>
+    <string name="nutube_channel_unpinned_toast">"أُزيل من سطر المثبّتة"</string>
+    <string name="nutube_pinned_unpin">"إلغاء التثبيت"</string>
+    <string name="nutube_hide_row">"إخفاء هذا الصف"</string>
+    <string name="nutube_hide_row_desc">"لن يظهر “%1$s” في الرئيسية بعد الآن"</string>
+    <string name="nutube_hide_row_toast">"أُخفي الصف. يمكنك استعادته من الإعدادات › nuTube › صفوف الرئيسية المخفية."</string>
+    <string name="nutube_hidden_rows_title">"صفوف الرئيسية المخفية"</string>
+    <string name="nutube_hidden_rows_sub">"الصفوف التي أخفيتها من قائمة إحدى البطاقات. اختر واحدًا لإظهاره مجددًا."</string>
+    <string name="nutube_hidden_rows_show">"إظهار في الرئيسية مجددًا"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="zero">"بعد %1$d ساعة"</item>
+        <item quantity="one">"بعد ساعة واحدة"</item>
+        <item quantity="two">"بعد ساعتين"</item>
+        <item quantity="few">"بعد %1$d ساعات"</item>
+        <item quantity="many">"بعد %1$d ساعة"</item>
+        <item quantity="other">"بعد %1$d ساعة"</item>
+    </plurals>
+    <string name="nutube_upright_title">"تشغيل الفيديو بالوضع العمودي"</string>
+    <string name="nutube_upright_sub">"على الهاتف، يُشغَّل الفيديو في الأعلى وتحته تفاصيله والفيديوهات ذات الصلة، كما في تطبيق YouTube. أدر الهاتف أفقيًا أو اضغط على زر ملء الشاشة للمشاهدة بملء الشاشة."</string>
+    <string name="nutube_full_screen">"ملء الشاشة"</string>
+    <string name="nutube_full_screen_exit">"الخروج من ملء الشاشة"</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Anulo"</string>
+    <string name="iptv_private_playlists_title">"Listat në këtë profil"</string>
+    <string name="iptv_private_playlists_shared_sub">"Të përbashkëta me profilet e tjera. Zgjidh Të vetat që listat, hyrjet dhe udhëzuesit e këtij profili të mbeten vetëm të tij."</string>
+    <string name="iptv_private_playlists_own_sub">"Vetëm ky profil i sheh listat, hyrjet dhe udhëzuesit e vet dhe nuk i sheh të përbashkëtat."</string>
+    <string name="iptv_private_playlists_shared">"Të përbashkëta"</string>
+    <string name="iptv_private_playlists_own">"Të vetat"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ky profil do të shohë vetëm listat dhe udhëzuesit e shtuar ndërsa përdoret dhe asnjë profil tjetër nuk do t\'i shohë, as në Live TV as këtu te Cilësimet. Numrat dhe emrat e kanaleve dhe përputhjet me udhëzuesin mbeten të përbashkëta."</string>
+    <string name="iptv_private_playlists_copy">"Të vetat, duke nisur me një kopje të të përbashkëtave"</string>
+    <string name="iptv_private_playlists_empty">"Të vetat, duke nisur bosh"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ky profil do t\'i shohë sërish listat e përbashkëta. Ato që shtoi si të vetat mbeten, ende vetëm për të."</string>
+    <string name="iptv_private_playlists_share">"Përdor listat e përbashkëta"</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Odstrániť z obľúbených kategórií</string>
+    <string name="live_category_favorite">Pridať do obľúbených kategórií</string>
+    <string name="live_leagues_top">Najlepšie ligy</string>
+    <string name="live_leagues_international">Medzinárodné a kontinentálne poháre</string>
+    <string name="live_leagues_club_cups">Klubové poháre</string>
+    <string name="live_leagues_national">Turnaje reprezentácií</string>
+    <string name="live_leagues_domestic">Najlepšie domáce ligy a poháre</string>
+    <string name="live_leagues_womens_football">Ženský futbal</string>
+    <string name="live_leagues_all_mens">Všetky mužské súťaže</string>
+    <string name="live_leagues_all_womens">Všetky ženské súťaže</string>
+    <string name="live_leagues_mens">Mužské súťaže</string>
+    <string name="live_leagues_womens">Ženské súťaže</string>
+    <string name="live_leagues_hide_all">Skryť všetky súťaže</string>
+    <string name="live_leagues_show_all">Zobraziť všetky súťaže</string>
+    <string name="live_in_the_bar">V lište</string>
+    <string name="live_not_in_the_bar">Nie je v lište</string>
+    <string name="live_official_trailer">Oficiálny trailer</string>
+    <string name="live_next_event">ĎALŠIA UDALOSŤ · %1$s</string>
+    <string name="live_showing_it">VYSIELA</string>
+    <string name="live_maybe_showing">MOŽNO</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Toto zariadenie nemá systémový výber súborov. Skúste Na tomto zariadení.</string>
+</resources>

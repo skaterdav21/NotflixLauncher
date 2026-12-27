@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Los títulos de tu servidor multimedia no se pueden agregar a esta biblioteca. Activa Usar metadatos de addons en la configuración del servidor para guardarlos aquí.</string>
     <string name="library_source_servers">Servidores</string>
     <string name="library_servers_empty_title">No hay bibliotecas seleccionadas</string>
-    <string name="library_servers_empty_message">Elige qué bibliotecas mostrar en Configuración, en Contenido y descubrimiento &gt; Servidores multimedia.</string>
+    <string name="library_servers_empty_message">Elige qué bibliotecas mostrar en Configuración, en Contenido &amp; Addons &gt; Servidores multimedia.</string>
     <string name="library_server_load_failed">No se pudo cargar %1$s</string>
     <string name="plex_add_description">Inicie sesión con un código en plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Vincula este televisor a tu cuenta de Plex. Aquí nunca se te pedirá la contraseña de Plex.</string>
+    <string name="plex_sign_in_subtitle">Vincula este dispositivo a tu cuenta de Plex. Aquí nunca se te pedirá la contraseña de Plex.</string>
     <string name="servers_code_starting">Obteniendo un código...</string>
     <string name="plex_code_instructions">En tu teléfono o computadora, abre %1$s, inicia sesión en Plex e ingresa este código.</string>
     <string name="plex_code_waiting">Esperando a que ingreses el código…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Desconectado</string>
     <string name="plex_reach_relay_detail">Plex Relay limita la calidad del vídeo</string>
-    <string name="plex_reach_offline_detail">No se puede acceder desde este televisor</string>
+    <string name="plex_reach_offline_detail">No se puede acceder desde este dispositivo</string>
     <string name="plex_users_title">Elige un usuario de Plex Home</string>
     <string name="plex_users_subtitle">¿Quién está viendo contenido en %1$s?</string>
     <string name="plex_user_admin">Administrador</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Ingresa la dirección que usas para abrir Silo en un navegador.</string>
     <string name="silo_address_hint">https://silo.ejemplo.com</string>
     <string name="silo_finding">Buscando Silo…</string>
-    <string name="silo_code_subtitle">Aprueba el acceso de este televisor en %1$s desde tu teléfono o computadora.</string>
+    <string name="silo_code_subtitle">Aprueba el acceso de este dispositivo en %1$s desde tu teléfono o computadora.</string>
     <string name="silo_code_instructions">Escanea el código o abre esta dirección en un dispositivo con sesión iniciada e ingresa el código.</string>
     <string name="silo_code_waiting">Esperando aprobación…</string>
     <string name="silo_code_denied">Este inicio de sesión fue rechazado.</string>

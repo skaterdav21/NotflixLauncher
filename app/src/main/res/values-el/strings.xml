@@ -411,7 +411,7 @@
   <string name="about_licenses_attributions">Άδειες &amp; αναγνώριση</string>
   <string name="about_licenses_attributions_subtitle">Πηγές δεδομένων, ευχαριστίες και άδειες Android</string>
   <string name="licenses_attributions_title">Άδειες &amp; αναγνώριση</string>
-  <string name="licenses_attributions_subtitle">Πάροχοι δεδομένων, αναγνώριση υπηρεσιών και άδειες αναπαραγωγής Android που χρησιμοποιεί το Nuvio TV.</string>
+  <string name="licenses_attributions_subtitle">Πάροχοι δεδομένων, αναγνώριση υπηρεσιών και άδειες αναπαραγωγής Android που χρησιμοποιεί το Nuvio Launcher.</string>
   <string name="licenses_attributions_section_app">ΑΔΕΙΑ ΕΦΑΡΜΟΓΗΣ</string>
   <string name="licenses_attributions_section_data">ΔΕΔΟΜΕΝΑ &amp; ΥΠΗΡΕΣΙΕΣ</string>
   <string name="licenses_attributions_section_playback">ΑΔΕΙΕΣ ΑΝΑΠΑΡΑΓΩΓΗΣ ANDROID</string>
@@ -441,7 +441,6 @@
   <string name="settings_account">Λογαριασμός</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
-  <string name="settings_integration">Ενσωματώσεις</string>
   <string name="settings_playback">Αναπαραγωγή</string>
   <string name="settings_advanced">Για προχωρημένους</string>
   <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
@@ -542,14 +541,12 @@
   <string name="advanced_remember_last_profile_subtitle">Απομνημόνευση του τελευταίου επιλεγμένου προφίλ κατά την εκκίνηση</string>
   <string name="confirm_exit_toast">Πατήστε ξανά πίσω για έξοδο</string>
   <string name="settings_debug">Αποσφαλμάτωση</string>
-  <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>
   <string name="account_stat_addons">πρόσθετα</string>
   <string name="account_stat_plugins">πρόσθετα</string>
   <string name="account_stat_library">βιβλιοθήκη</string>
   <string name="account_stat_progress">πρόοδος</string>
   <string name="account_stat_watched">προβληθέντα</string>
   <string name="settings_integrations_section">Ενσωματώσεις</string>
-  <string name="settings_integrations_section_subtitle">Διαχειριστείτε τις διαθέσιμες ενσωματώσεις</string>
   <string name="settings_tmdb_subtitle">Έλεγχοι εμπλουτισμού μεταδεδομένων</string>
   <string name="settings_mdblist_subtitle">Εξωτερικοί πάροχοι βαθμολογιών</string>
   <string name="settings_animeskip_subtitle">Χρονοσημάνσεις παράλειψης εισαγωγής/επιλόγου anime</string>
@@ -711,7 +708,7 @@
   <string name="playback_chapter_title_title">Εμφάνιση τίτλου κεφαλαίου</string>
   <string name="playback_chapter_title_sub">Εμφάνιση του ονόματος του τρέχοντος κεφαλαίου πάνω από τη γραμμή προόδου.</string>
   <string name="audio_autoplay_trailers">Αυτόματη αναπαραγωγή τρέιλερ</string>
-  <string name="audio_autoplay_trailers_sub">Αυτόματη αναπαραγωγή τρέιλερ στην οθόνη λεπτομερειών μετά από περίοδο αδράνειας</string>
+  <string name="audio_autoplay_trailers_sub">Αυτόματη αναπαραγωγή τρέιλερ στην οθόνη λεπτομερειών και στην οθόνη μετά την αναπαραγωγή</string>
   <string name="audio_trailer_delay">Καθυστέρηση τρέιλερ</string>
   <string name="audio_section">Ήχος</string>
   <string name="audio_lang_default">Προεπιλογή (αρχείο πολυμέσου)</string>
@@ -799,7 +796,7 @@
   <string name="sub_font_serif">Με πατούρες (Serif)</string>
   <string name="sub_font_mono">Σταθερού πλάτους (Monospace)</string>
   <string name="sub_font_import">Εισαγωγή από κινητό</string>
-  <string name="sub_font_import_desc">Προσθέστε γραμματοσειρά .ttf ή .otf έως 10 MB. Οι εισαγόμενες γραμματοσειρές παραμένουν σε αυτή την τηλεόραση.</string>
+  <string name="sub_font_import_desc">Προσθέστε γραμματοσειρά .ttf ή .otf έως 10 MB. Οι εισαγόμενες γραμματοσειρές παραμένουν σε αυτή τη συσκευή.</string>
   <string name="sub_font_import_qr">Σαρώστε με το κινητό σας για να προσθέσετε γραμματοσειρά .ttf ή .otf</string>
   <string name="sub_font_missing">Η γραμματοσειρά δεν είναι διαθέσιμη σε αυτή τη συσκευή. Χρήση της προεπιλεγμένης γραμματοσειράς.</string>
   <string name="sub_font_remove">Αφαίρεση %1$s</string>
@@ -902,8 +899,6 @@
   <string name="layout_hero_catalogs_sub">Επιλογή ενός ή περισσότερων καταλόγων για περιεχόμενο ηρωικής ενότητας.</string>
   <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
   <string name="layout_section_content_desc">Έλεγχος τι εμφανίζεται στην αρχική οθόνη και στην αναζήτηση.</string>
-  <string name="layout_section_sidebar">Πλευρική μπάρα &amp; πλοήγηση</string>
-  <string name="layout_section_sidebar_desc">Στυλ πλευρικής μπάρας και πού εμφανίζεται η Ανακάλυψη.</string>
   <string name="layout_section_card_depth_desc">Φωτισμός άκρων και λάμψη στις κάρτες εικόνων.</string>
   <string name="layout_section_custom_poster_desc">Χρήση εικόνων από εξωτερική υπηρεσία αφισών.</string>
   <string name="layout_collapse_sidebar">Σύμπτυξη πλευρικής μπάρας</string>
@@ -1115,7 +1110,7 @@
   <string name="web_custom_poster_placeholders_info">Σύμβολα θέσης: το {id} περνά όλα τα ID περιεχομένου. Τα {imdb_id}, {tmdb_id}, {tvdb_id}, {kitsu_id} στοχεύουν έναν μόνο τύπο ID - αν δεν είναι διαθέσιμος, διατηρείται η αρχική αφίσα. Το {imdb_id|tmdb_id|kitsu_id} δηλώνει τους υποστηριζόμενους τύπους ID - χρησιμοποιείται ο αντίστοιχος ή, αν δεν υπάρχει, διατηρείται η αρχική αφίσα. Προσθέστε ? για να γίνει ένα σύμβολο θέσης προαιρετικό, ώστε να επιλύεται σε κενό αντί να παραλείπεται: {imdb_id?}. Άλλα σύμβολα θέσης: {id_type}, {typed_id}, {type}, {shape}.</string>
   <string name="web_subtitle_font_title">Γραμματοσειρές υποτίτλων</string>
   <string name="web_subtitle_font_subtitle">Επιλέξτε αρχείο .ttf ή .otf για χρήση στους υποτίτλους της τηλεόρασής σας.</string>
-  <string name="web_subtitle_font_choose">Επιλογή αρχείου γραμματοσειράς</string>
+  <string name="web_subtitle_font_choose">Επιλογή γραμματοσειράς</string>
   <string name="web_subtitle_font_uploading">Μεταφόρτωση…</string>
   <string name="web_subtitle_font_added">Προστέθηκε στην τηλεόρασή σας</string>
   <string name="web_subtitle_font_error">Δεν ήταν δυνατή η εισαγωγή αυτής της γραμματοσειράς. Επιλέξτε ένα έγκυρο αρχείο .ttf ή .otf έως 10 MB.</string>
@@ -1255,7 +1250,7 @@
   <string name="tmdb_trailers_title">Τρέιλερ</string>
   <string name="tmdb_trailers_subtitle">Υποψήφια τρέιλερ από βίντεο TMDB για την ενότητα τρέιλερ λεπτομερειών</string>
   <string name="tmdb_more_like_this_title">Παρόμοια</string>
-  <string name="tmdb_more_like_this_subtitle">Backdrop προτάσεων TMDB στην οθόνη λεπτομερειών</string>
+  <string name="tmdb_more_like_this_subtitle">Backdrop προτάσεων TMDB στην οθόνη λεπτομερειών και στην οθόνη μετά την αναπαραγωγή</string>
   <string name="tmdb_collections_title">Συλλογές</string>
   <string name="tmdb_collections_subtitle">Συλλογές ταινιών TMDB με σειρά κυκλοφορίας</string>
   <string name="tmdb_language_dialog_title">Γλώσσα TMDB</string>
@@ -1292,9 +1287,9 @@
   <string name="trakt_comments_now_shown">Οι κριτικές Trakt εμφανίζονται πλέον στις σελίδες μεταδεδομένων</string>
   <string name="trakt_comments_now_hidden">Οι κριτικές Trakt είναι πλέον κρυφές στις σελίδες μεταδεδομένων</string>
   <string name="trakt_more_like_this_source_title">Πηγή Παρόμοια</string>
-  <string name="trakt_more_like_this_source_subtitle">Επιλέξτε από πού προέρχονται οι προτάσεις στις σελίδες λεπτομερειών</string>
+  <string name="trakt_more_like_this_source_subtitle">Επιλέξτε από πού προέρχονται οι προτάσεις στις σελίδες λεπτομερειών και μετά την αναπαραγωγή</string>
   <string name="trakt_more_like_this_source_dialog_title">Πηγή Παρόμοια</string>
-  <string name="trakt_more_like_this_source_dialog_subtitle">Επιλέξτε την πηγή προτάσεων στις σελίδες λεπτομερειών.</string>
+  <string name="trakt_more_like_this_source_dialog_subtitle">Επιλέξτε την πηγή προτάσεων στις σελίδες λεπτομερειών και μετά την αναπαραγωγή.</string>
   <string name="trakt_more_like_this_source_trakt">Trakt</string>
   <string name="trakt_more_like_this_source_tmdb">TMDB</string>
   <string name="trakt_more_like_this_source_simkl">Simkl</string>
@@ -1313,7 +1308,6 @@
   <!-- Tracking (Trakt / Simkl) -->
   <string name="settings_tracking_title">Παρακολούθηση</string>
   <string name="settings_tracking_description">Συνδέστε υπηρεσίες παρακολούθησης και επιλέξτε ποια θα τροφοδοτεί τη Βιβλιοθήκη και τη Συνέχεια παρακολούθησης.</string>
-  <string name="tracking_accounts_title">Λογαριασμοί</string>
   <string name="tracking_accounts_subtitle">Σύνδεση και διαχείριση υπηρεσιών παρακολούθησης</string>
   <string name="tracking_sources_title">Πηγές</string>
   <string name="tracking_sources_subtitle">Επιλέξτε από πού διαβάζει το Notflix τη βιβλιοθήκη και την πρόοδο παρακολούθησης. Το scrobbling γίνεται σε κάθε συνδεδεμένη υπηρεσία.</string>
@@ -1413,13 +1407,6 @@
   <string name="debug_member_tier_none">Κανένα</string>
   <string name="debug_member_tier_one">Υποστηρικτής</string>
   <string name="debug_member_tier_two">Υποστηρικτής+</string>
-  <string name="debug_section_account">Λογαριασμός</string>
-  <string name="debug_manual_signin_title">Χειροκίνητη σύνδεση</string>
-  <string name="debug_manual_signin_subtitle">Σύνδεση με email και κωδικό πρόσβασης (Supabase auth)</string>
-  <string name="debug_email_placeholder">Ηλεκτρονικό ταχυδρομείο</string>
-  <string name="debug_password_placeholder">Κωδικός πρόσβασης</string>
-  <string name="debug_signing_in">Σύνδεση…</string>
-  <string name="debug_sign_in">Σύνδεση</string>
   <string name="debug_error_dialog_title">Σφάλμα αναπαραγωγής</string>
   <string name="debug_error_dialog_subtitle">Προέκυψε σφάλμα κατά την αναπαραγωγή.\n\nΣφάλμα: Προσομοιωμένο σφάλμα δοκιμής – δεν είναι πραγματικό σφάλμα. Η πηγή επέστρεψε HTTP 503 (Service Unavailable).</string>
   <string name="debug_dismiss">Κλείσιμο</string>
@@ -1430,8 +1417,6 @@
   <string name="debug_generate_library_button">Δημιουργία</string>
   <string name="debug_generating_library">Δημιουργία…</string>
   <!-- ProfileSettingsContent -->
-  <string name="profile_title">Προφίλ</string>
-  <string name="profile_subtitle">Διαχείριση προφίλ χρηστών για αυτόν τον λογαριασμό</string>
   <string name="profile_manage_button">Διαχείριση προφίλ</string>
   <string name="profile_manage_title">Διαχείριση προφίλ</string>
   <string name="profile_manage_subtitle">Επιλέξτε προφίλ για επεξεργασία, εναλλαγή ή δημιουργία νέου</string>
@@ -1969,9 +1954,6 @@
   <string name="account_loading_sync">Φόρτωση δεδομένων συγχρονισμού…</string>
   <string name="account_sign_out">Αποσύνδεση</string>
   <!-- AuthSignInScreen -->
-  <string name="auth_signin_title">Σύνδεση</string>
-  <string name="auth_signin_tv_disabled">Η εισαγωγή email/κωδικού στην TV είναι απενεργοποιημένη. Συνεχίστε με QR σύνδεση.</string>
-  <string name="auth_signin_qr_btn">Συνέχεια με QR</string>
   <string name="auth_email_hint">Συνδεθείτε απευθείας με τον λογαριασμό στον αυτοφιλοξενούμενο διακομιστή σας.</string>
   <string name="auth_email_instruction">Εισάγετε το email και τον κωδικό πρόσβασης για να συνεχίσετε.</string>
   <string name="auth_email_placeholder">Διεύθυνση email</string>
@@ -2026,7 +2008,7 @@
   <string name="auth_qr_manual_instruction">Ή μεταβείτε στο %1$s και εισάγετε τον κωδικό</string>
   <string name="auth_qr_refresh">Ανανέωση QR</string>
   <string name="auth_qr_continue_without_account">Συνέχεια χωρίς λογαριασμό</string>
-  <string name="auth_qr_connected">Ο λογαριασμός σας είναι συνδεδεμένος σε αυτή την TV.</string>
+  <string name="auth_qr_connected">Ο λογαριασμός σας είναι συνδεδεμένος σε αυτή τη συσκευή.</string>
   <string name="auth_qr_synced_data">Τα συγχρονισμένα σας δεδομένα</string>
   <string name="auth_qr_generating">Δημιουργία QR…</string>
   <string name="auth_qr_unavailable">Το QR δεν είναι διαθέσιμο. Ανανεώστε για επανάληψη.</string>
@@ -2034,22 +2016,7 @@
   <string name="auth_qr_continue">Συνέχεια</string>
   <string name="auth_qr_back">Πίσω</string>
   <!-- SyncCodeGenerateScreen -->
-  <string name="sync_generate_title">Δημιουργία κωδικού συγχρονισμού</string>
-  <string name="sync_generate_subtitle">Δημιουργήστε PIN για προστασία του κωδικού συγχρονισμού. Μοιραστείτε τον κωδικό με τις άλλες συσκευές σας.</string>
-  <string name="sync_generate_code_label">Ο κωδικός συγχρονισμού σας</string>
-  <string name="sync_generate_instruction">Εισάγετε αυτόν τον κωδικό και το PIN σας σε άλλη συσκευή για σύνδεση.</string>
-  <string name="sync_generate_done">Έτοιμο</string>
-  <string name="sync_generate_pin_label">Επιλέξτε PIN (4-8 χαρακτήρες)</string>
-  <string name="sync_generate_pin_placeholder">Εισάγετε PIN</string>
   <!-- SyncCodeClaimScreen -->
-  <string name="sync_claim_title">Σύνδεση συσκευής</string>
-  <string name="sync_claim_subtitle">Εισάγετε τον κωδικό συγχρονισμού και το PIN από την άλλη συσκευή σας για σύνδεση αυτής της συσκευής.</string>
-  <string name="sync_claim_success">Η συσκευή συνδέθηκε επιτυχώς! Τα πρόσθετά σας θα συγχρονίζονται πλέον.</string>
-  <string name="sync_claim_done">Έτοιμο</string>
-  <string name="sync_claim_code_label">Κωδικός συγχρονισμού</string>
-  <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-  <string name="sync_claim_pin_label">PIN</string>
-  <string name="sync_claim_pin_placeholder">Εισάγετε PIN</string>
   <!-- PluginScreen -->
   <string name="plugin_readonly_notice">Χρησιμοποιείτε τα πρόσθετα του κύριου προφίλ και δεν μπορούν να αλλάξουν</string>
   <string name="plugin_repositories_section">Αποθετήρια (%1$d)</string>
@@ -2122,31 +2089,14 @@
   <string name="update_downloading_ellipsis">Λήψη…</string>
   <string name="update_unknown_sources">Επιτρέψτε εγκαταστάσεις από άγνωστες πηγές για να συνεχίσετε.</string>
   <!-- AccountScreen -->
-  <string name="account_title">Λογαριασμός</string>
   <string name="account_sign_in_description">Συνδεθείτε για να συγχρονίσετε τη βιβλιοθήκη, την πρόοδο και τα πρόσθετά σας σε όλες τις συσκευές. Ο συγχρονισμός βιβλιοθήκης χρησιμοποιεί Notflix Sync όταν δεν είναι συνδεδεμένο το Trakt, ενώ η πρόοδος μπορεί να χρησιμοποιεί είτε Trakt είτε Notflix Sync.</string>
-  <string name="account_sync_code_title">Κωδικός συγχρονισμού</string>
-  <string name="account_sync_code_description">Συγχρονισμός συσκευών χωρίς δημιουργία λογαριασμού.</string>
-  <string name="account_linked_devices">Συνδεδεμένες συσκευές (%1$d)</string>
-  <string name="account_no_linked_devices">Δεν υπάρχουν συνδεδεμένες συσκευές</string>
-  <string name="account_unlink">Αποσύνδεση</string>
   <!-- EpisodeRatingsSection -->
   <string name="ratings_loading">Φόρτωση βαθμολογιών επεισοδίου…</string>
   <string name="ratings_unavailable">Οι βαθμολογίες επεισοδίου δεν είναι διαθέσιμες.</string>
   <string name="ratings_load_error">Δεν ήταν δυνατή η φόρτωση βαθμολογιών επεισοδίου.</string>
   <string name="ratings_season_summary">Σεζόν %1$d - %2$d επεισόδια</string>
   <!-- SearchDiscoverSection -->
-  <string name="discover_title">Ανακάλυψη</string>
-  <string name="discover_load_more">Φόρτωση περισσότερων</string>
   <string name="discover_loading">Φόρτωση…</string>
-  <string name="discover_filter_type">Τύπος</string>
-  <string name="discover_filter_catalog">Κατάλογος</string>
-  <string name="discover_filter_genre">Είδος</string>
-  <string name="discover_select_catalog">Επιλογή</string>
-  <string name="discover_genre_default">Προεπιλογή</string>
-  <string name="discover_empty_no_catalog_title">Επιλέξτε κατάλογο</string>
-  <string name="discover_empty_no_catalog_subtitle">Επιλέξτε κατάλογο Ανακάλυψης για περιήγηση</string>
-  <string name="discover_empty_no_content_title">Δεν βρέθηκε περιεχόμενο</string>
-  <string name="discover_empty_no_content_subtitle">Δοκιμάστε διαφορετικό είδος ή κατάλογο</string>
   <!-- AddonManagerScreen -->
   <string name="addon_confirm_total_addons">Σύνολο πρόσθετων: %1$d</string>
   <string name="addon_confirm_total_catalogs">Σύνολο καταλόγων: %1$d</string>
@@ -2169,7 +2119,6 @@
   <string name="nav_series">Σειρές</string>
   <string name="nav_settings">Ρυθμίσεις</string>
   <string name="action_select">Επιλογή</string>
-  <string name="settings_rounded_ui">Στρογγυλεμένο UI</string>
   <string name="update_waiting_for_stable">Θα λάβετε την επόμενη σταθερή έκδοση όταν γίνει διαθέσιμη</string>
   <string name="update_download_complete">Η λήψη ολοκληρώθηκε. Έτοιμο για εγκατάσταση.</string>
   <string name="update_ready_closes">Η λήψη ολοκληρώθηκε. Η εφαρμογή κλείνει κατά την εγκατάσταση της ενημέρωσης, κάτι που μπορεί να διαρκέσει ένα λεπτό. Ανοίξτε την ξανά μετά.</string>
@@ -2191,22 +2140,10 @@
   <string name="profile_pin_incorrect">Το τρέχον PIN είναι λανθασμένο.</string>
   <string name="profile_pin_current_required">Αυτό το προφίλ έχει ήδη PIN. Εισαγάγετε το τρέχον PIN για να το αλλάξετε.</string>
   <!-- Account Screen -->
-  <string name="account_signin_create_title">Σύνδεση / Δημιουργία λογαριασμού</string>
-  <string name="account_signin_create_desc">Χρησιμοποιήστε email και κωδικό για να δημιουργήσετε ή να συνδεθείτε στον λογαριασμό σας.</string>
-  <string name="account_generate_sync_desc">Δημιουργήστε έναν κωδικό σε αυτή τη συσκευή ώστε άλλες συσκευές να μπορούν να συνδεθούν με αυτήν.</string>
-  <string name="account_enter_sync_desc">Συνδέστε αυτή τη συσκευή με άλλη συσκευή χρησιμοποιώντας έναν κωδικό συγχρονισμού.</string>
-  <string name="account_signed_in_as">Συνδεδεμένος ως</string>
-  <string name="account_generate_sync_signed_in_desc">Δημιουργήστε έναν κωδικό ώστε άλλες συσκευές να συγχρονιστούν με αυτόν τον λογαριασμό.</string>
-  <string name="account_unknown_device">Άγνωστη συσκευή</string>
   <!-- Sync screens -->
-  <string name="sync_claim_linking">Σύνδεση…</string>
-  <string name="sync_generate_generating">Δημιουργία…</string>
-  <string name="sync_generate_code_btn">Δημιουργία κωδικού</string>
   <!-- Search -->
   <string name="search_no_results_title">Δεν υπάρχουν αποτελέσματα</string>
   <string name="search_no_results_subtitle">Δοκιμάστε αναζήτηση με διαφορετικές λέξεις-κλειδιά</string>
-  <string name="discover_disabled_title">Η Ανακάλυψη είναι απενεργοποιημένη</string>
-  <string name="discover_disabled_subtitle">Ενεργοποιήστε την Ανακάλυψη στις ρυθμίσεις διάταξης</string>
   <!-- Library -->
   <string name="library_list_create_dialog_title">Δημιουργία λίστας</string>
   <string name="library_list_edit_dialog_title">Επεξεργασία λίστας</string>
@@ -2313,8 +2250,7 @@
   <string name="cd_emoji_option">Emoji %1$s</string>
   <string name="cd_trailer_controls">Χειριστήρια τρέιλερ</string>
   <string name="cd_seek_bar">Γραμμή προόδου αναπαραγωγής</string>
-  <string name="cd_unlink">Αποσύνδεση</string>
-  <string name="cd_nuvio_logo">NuvioTV</string>
+  <string name="cd_nuvio_logo">Nuvio Launcher</string>
   <string name="cd_trakt_logo">Λογότυπο Trakt</string>
   <string name="cd_trakt_qr">QR ενεργοποίησης Trakt</string>
   <string name="cd_imdb">IMDb</string>
@@ -2326,7 +2262,6 @@
   <string name="cd_qr_login">Κωδικός σύνδεσης QR</string>
   <string name="cd_nuvio">Notflix</string>
   <!-- Debug -->
-  <string name="debug_signin_success">Η σύνδεση ολοκληρώθηκε με επιτυχία</string>
   <string name="debug_generate_description">Δημιουργήθηκε δοκιμαστικά στοιχείο %1$s #%2$d</string>
   <string name="debug_generate_result_failed">Αποτυχία: %1$s</string>
   <string name="debug_generate_library_result_added">Προστέθηκαν %1$d στοιχεία στη βιβλιοθήκη</string>
@@ -2643,7 +2578,7 @@
   <string name="autoplay_regex_preset_no_cam_ts">Χωρίς CAM/TS</string>
   <string name="autoplay_regex_preset_no_remux_hdr">Χωρίς REMUX/HDR</string>
   <!-- Playback settings sections -->
-  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής NuvioTV</string>
+  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής Nuvio Launcher</string>
   <!-- Player runtime: torrent overlay + tracks -->
   <string name="player_torrent_peer_info">%1$d διανομείς · %2$d λήπτες</string>
   <string name="player_torrent_buffered_status">%1$s στην προσωρινή μνήμη · %2$s · %3$s</string>
@@ -3060,7 +2995,7 @@
   <string name="diag_section_outcome">Έκβαση</string>
   <string name="web_debrid_intro_title">Προσαρμογή ροών Debrid</string>
   <string name="action_switch">Εναλλαγή</string>
-  <string name="settings_content_discovery">Περιεχόμενο &amp; Ανακάλυψη</string>
+  <string name="settings_content_discovery">Περιεχόμενο &amp; Πρόσθετα</string>
   <string name="web_debrid_max_size_gb">Μέγιστο μέγεθος (GB)</string>
   <string name="stream_test_error_prefix">Σφάλμα: %1$s</string>
   <string name="web_debrid_status_load_error">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Debrid</string>
@@ -3166,7 +3101,7 @@
   <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
   <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Notflix στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
-  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας όταν η τηλεόραση είναι σε αδράνεια</string>
+  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
   <string name="ambient_mode_timeout">Έναρξη μετά από</string>
   <string name="ambient_mode_timeout_subtitle">Πόση ώρα να περιμένει πριν ξεκινήσει η Λειτουργία περιβάλλοντος</string>
@@ -3227,25 +3162,10 @@
   <string name="usenet_fallback">Αυτόματη μετάβαση σε Usenet</string>
   <string name="usenet_fallback_description">Αν μια ροή Usenet αποτύχει, δοκιμάζονται οι επόμενες πηγές Usenet έως το όριο προσπαθειών που έχετε ορίσει. Οι ροές torrent και άλλες ροές δεν αλλάζουν ποτέ αυτόματα.</string>
   <string name="random_episode_title">Ανακάτεμα</string>
-  <string name="layout_random_episode_sub">Ανακατέψτε επεισόδια από οποιαδήποτε σειρά. Η απενεργοποίηση θέτει σε παύση το ανακάτεμα.</string>
-  <string name="random_episode_unwatched">Μη προβληθέντα επεισόδια</string>
-  <string name="random_episode_include_watched">Όλα τα επεισόδια</string>
-  <string name="random_episode_empty_subtitle">Δεν υπάρχουν διαθέσιμα επεισόδια για ανακάτεμα.</string>
-  <string name="random_episode_caught_up">Έχετε παρακολουθήσει όλα τα επεισόδια. Επιλέξτε «Όλα τα επεισόδια» για να τα δείτε ξανά.</string>
-  <string name="random_episode_loading">Φόρτωση επεισοδίων…</string>
-  <string name="shuffle_starting">Έναρξη ανακατέματος…</string>
-  <string name="shuffle_choose_episodes">Επιλέξτε ποια επεισόδια θα ανακατευτούν.</string>
-  <string name="shuffle_preview_title">Το επεισόδιό σας</string>
-  <string name="shuffle_play_episode">Αναπαραγωγή επεισοδίου</string>
-  <string name="shuffle_again">Ανακατέψτε ξανά</string>
-  <string name="shuffle_only_episode">Αυτό είναι το μόνο επεισόδιο στην επιλογή σας.</string>
-  <string name="shuffle_artwork_hidden">Η εικόνα αποκρύπτεται για αποφυγή spoilers</string>
   <string name="shuffle_stop">Διακοπή ανακατέματος</string>
   <string name="shuffle_enabled_all">Ανακάτεμα ενεργό · Όλα τα επεισόδια</string>
   <string name="shuffle_enabled_unwatched">Ανακάτεμα ενεργό · Μη προβληθέντα επεισόδια</string>
   <string name="shuffle_disabled">Ανακάτεμα ανενεργό</string>
-  <string name="shuffle_save_failed">Δεν ήταν δυνατή η ενημέρωση του ανακατέματος. Δοκιμάστε ξανά.</string>
-  <string name="shuffle_change_selection">Επιλογή επεισοδίων</string>
   <string name="shuffle_badge">Ενεργό ανακάτεμα επεισοδίων</string>
   <string name="autosync_setting_title">Αυτόματος συγχρονισμός υποτίτλων</string>
   <string name="autosync_setting_description">Αντιστοιχίστε τον επιλεγμένο υπότιτλο του πρόσθετου με τον χρονισμό των υποτίτλων που είναι ενσωματωμένοι στο βίντεο.</string>
@@ -3255,7 +3175,7 @@
   <string name="autosync_tolerance_value">%1$d ms</string>
   <string name="autosync_thorough_title">Εξονυχιστική αναζήτηση αυτόματου συγχρονισμού</string>
   <string name="autosync_thorough_description">Συνεχίστε τη σύγκριση άλλων υποτίτλων και ενσωματωμένων κομματιών για ακριβέστερη αντιστοίχιση πριν από τον συγχρονισμό. Όταν είναι ανενεργό, χρησιμοποιείται νωρίτερα η πρώτη ισχυρή αντιστοίχιση. Εφαρμόζονται μόνο αντιστοιχίσεις υψηλής βεβαιότητας.</string>
-  <string name="autosync_label_synced">Αυτόματα συγχρονισμένος</string>
+  <string name="autosync_label_synced">Αυτόματος συγχρονισμός</string>
   <string name="autosync_status_title">Κατάσταση αυτόματου συγχρονισμού</string>
   <string name="autosync_status_synced">Συγχρονισμένος</string>
   <string name="autosync_status_not_needed">Δεν χρειάζεται</string>
@@ -3360,4 +3280,110 @@
     <string name="audio_autoplay_trailers_sub_direct_only">Αυτόματη αναπαραγωγή τρέιλερ στη σελίδα λεπτομερειών και μετά την προβολή. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
     <string name="layout_autoplay_trailer_sub_direct_only">Αναπαραγωγή προεπισκόπησης τρέιλερ για το επιλεγμένο περιεχόμενο, όταν υπάρχει. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Αναπαραγωγή του τρέιλερ μέσα στο διευρυμένο φόντο, όταν υπάρχει. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
+  <string name="cd_in_library">Στη βιβλιοθήκη</string>
+  <string name="library_added_to_status">Προστέθηκε: %1$s</string>
+  <string name="layout_hide_calendar">Απόκρυψη Ημερολογίου</string>
+  <string name="layout_hide_calendar_sub">Αφαίρεση του Ημερολογίου από την πλευρική μπάρα.</string>
+  <string name="layout_show_premieres_in_cw">Εμφάνιση πρεμιερών στη Συνέχεια παρακολούθησης</string>
+  <string name="layout_show_premieres_in_cw_sub">Εμφάνιση του πρώτου επεισοδίου νέων σειρών από τη βιβλιοθήκη σας στη Συνέχεια παρακολούθησης.</string>
+  <string name="layout_show_library_badge">Εμφάνιση σήματος «Στη βιβλιοθήκη»</string>
+  <string name="layout_show_library_badge_sub">Σήμανση των αφισών τίτλων της βιβλιοθήκης σας με σήμα σελιδοδείκτη.</string>
+  <string name="stream_info_dolby_vision">Dolby Vision</string>
+  <string name="settings_content_discovery_addons_list_subtitle">Εγκατάσταση, αφαίρεση και αναδιάταξη των πρόσθετων σας</string>
+  <string name="settings_content_discovery_section_sources">Πηγές</string>
+  <string name="autosync_status_partial">Μερικώς συγχρονισμένος</string>
+  <string name="autosync_status_disabled">Απενεργοποιημένος</string>
+  <string name="subtitle_sync_panel_title">Συγχρονισμός υποτίτλων</string>
+  <string name="subtitle_sync_force_audio">Συγχρονισμός με τον ήχο</string>
+  <string name="subtitle_sync_force_audio_desc">Αγνοήστε τους ενσωματωμένους υποτίτλους και αντιστοιχίστε αυτόν τον υπότιτλο με τον διάλογο.</string>
+  <string name="subtitle_sync_use_embedded">Συγχρονισμός με ενσωματωμένους υποτίτλους</string>
+  <string name="subtitle_sync_use_embedded_desc">Επιστρέψτε στον χρονισμό που αντιστοιχεί στους ενσωματωμένους υποτίτλους του βίντεο.</string>
+  <string name="subtitle_sync_disable">Απενεργοποίηση αυτόματου συγχρονισμού</string>
+  <string name="subtitle_sync_disable_desc">Εμφανίστε αυτόν τον υπότιτλο με τον αρχικό του χρονισμό.</string>
+  <string name="subtitle_sync_enable">Ενεργοποίηση αυτόματου συγχρονισμού</string>
+  <string name="subtitle_sync_enable_desc">Συγχρονίστε ξανά αυτόν τον υπότιτλο.</string>
+  <string name="subtitle_sync_stat_source">Πηγή συγχρονισμού</string>
+  <string name="subtitle_sync_source_embedded">Ενσωματωμένοι υπότιτλοι</string>
+  <string name="subtitle_sync_source_audio">Ήχος</string>
+  <string name="subtitle_sync_stat_offset">Τρέχουσα μετατόπιση</string>
+  <string name="subtitle_sync_stat_offset_kept">Μετρημένη μετατόπιση (δεν εφαρμόστηκε)</string>
+  <string name="subtitle_sync_stat_speed">Διόρθωση ταχύτητας</string>
+  <string name="subtitle_sync_stat_segments">Τμήματα με διαφορετικές μετατοπίσεις</string>
+  <string name="subtitle_sync_stat_coverage">Γραμμές που αντιστοιχίστηκαν</string>
+  <string name="subtitle_sync_stat_user_delay">Η καθυστέρησή σας</string>
+  <string name="player_subtitles_turned_on">Υπότιτλοι ενεργοί</string>
+  <string name="player_subtitles_turned_off">Υπότιτλοι ανενεργοί</string>
+    <string name="appearance_app_icon_launcher_colour">"Το «LAUNCHER» ακολουθεί το χρώμα εικονιδίου"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Ενεργό: η λέξη LAUNCHER στην κινούμενη εικόνα εκκίνησης παίρνει τα χρώματα του εικονιδίου"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Ανενεργό: η λέξη LAUNCHER στην κινούμενη εικόνα εκκίνησης είναι λευκή"</string>
+    <string name="search_placeholder_live">"Αναζήτηση καναλιών &amp; εκπομπών"</string>
+    <string name="search_placeholder_on_demand">"Αναζήτηση στο On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Αναζήτηση καναλιών, εκπομπών &amp; On Demand"</string>
+    <string name="search_start_subtitle_live">"Πληκτρολογήστε όνομα καναλιού, αριθμό ή εκπομπή"</string>
+    <string name="search_start_subtitle_on_demand">"Πληκτρολογήστε τίτλο ταινίας ή σειράς"</string>
+    <string name="search_no_results_live">"Δεν βρέθηκαν κανάλια ή εκπομπές"</string>
+    <string name="search_no_results_on_demand">"Δεν βρέθηκε τίποτα στο On Demand"</string>
+    <string name="search_no_results_live_on_demand">"Δεν βρέθηκαν κανάλια, εκπομπές ή περιεχόμενο On Demand"</string>
+    <string name="music_downloads_channel_name">"Λήψεις μουσικής"</string>
+    <string name="music_party_channel_name">"Μουσικό πάρτι"</string>
+    <string name="music_settings_detail_hide_explicit">"Παράλειψη τραγουδιών με ένδειξη ακατάλληλου περιεχομένου σε λίστες, τυχαία σειρά, ραδιόφωνο και ουρά. Τραγούδια που η πηγή δεν επισημαίνει παίζουν κανονικά."</string>
+    <string name="music_settings_hide_explicit">"Απόκρυψη ακατάλληλων τραγουδιών"</string>
+    <string name="player_zoom_both">"Zoom"</string>
+    <string name="player_zoom_height">"Ύψος"</string>
+    <string name="player_zoom_position_horizontal">"Οριζόντια θέση"</string>
+    <string name="player_zoom_position_vertical">"Κάθετη θέση"</string>
+    <string name="player_zoom_remember">"Απομνημόνευση zoom ανά εκπομπή"</string>
+    <string name="player_zoom_remember_sub">"Το επόμενο επεισόδιο ανοίγει με το zoom που ορίσατε. Απομνημονεύεται και για τις ταινίες."</string>
+    <string name="player_zoom_reset">"Επαναφορά zoom"</string>
+    <string name="player_zoom_title">"Χειροκίνητο zoom"</string>
+    <string name="player_zoom_unavailable_tunneling">"Το χειροκίνητο zoom δεν είναι διαθέσιμο όσο είναι ενεργό το tunneling"</string>
+    <string name="player_zoom_width">"Πλάτος"</string>
+    <string name="vod_downloads_title">"Λήψεις"</string>
+    <string name="youtube_continue_unavailable">"Δεν ήταν δυνατό το άνοιγμα αυτού του βίντεο YouTube τώρα."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Συνέχεια παρακολούθησης στην Αρχική"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Εμφάνιση των βίντεο που ξεκινήσατε στη σελίδα YouTube σε δική τους σειρά στην Αρχική του Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Να ξεκινά η προφύλαξη οθόνης ενώ παίζει μουσική στο παρασκήνιο"</string>
+    <string name="ambient_mode_music_title">"Προφύλαξη οθόνης κατά τη μουσική"</string>
+    <string name="youtube_continue_watching">"Συνέχεια παρακολούθησης - nuTube"</string>
+    <string name="youtube_continue_watching_video">"Βίντεο YouTube"</string>
+    <string name="sub_libass_mode">"Λειτουργία απόδοσης Libass"</string>
+    <string name="debrid_dialog_title">"Κλειδί API Torbox"</string>
+    <string name="debrid_stream_min_quality_title">"Ελάχιστη ποιότητα"</string>
+    <string name="player_mark_link_not_working">"Σήμανση ως νεκρού συνδέσμου"</string>
+    <string name="player_mark_dead_title">"Σήμανση ως νεκρού συνδέσμου;"</string>
+    <string name="player_mark_dead_message">"Ο σύνδεσμος θα σημανθεί ως νεκρός σε αυτή τη συσκευή. Φεύγει από τη λίστα πηγών και η αυτόματη αναπαραγωγή βέλτιστης ποιότητας θα τον παραλείπει στο εξής. Δεν αναιρείται σε αυτή τη συσκευή."</string>
+    <string name="player_mark_dead_confirm">"Σήμανση ως νεκρού"</string>
+    <string name="dead_link_title">"Ο σύνδεσμος δεν λειτουργεί"</string>
+    <string name="dead_link_body">"Αυτό το βίντεο είναι πολύ μικρότερο από όσο θα έπρεπε, οπότε μοιάζει με προσωρινό υποκατάστατο. Δεν θα επιλεγεί ξανά."</string>
+    <string name="dead_link_play_next_best">"Αναπαραγωγή επόμενης καλύτερης"</string>
+    <string name="dead_link_keep_watching">"Συνέχεια παρακολούθησης"</string>
+    <string name="stream_play_best">Καλύτερη πηγή  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Επιλέχθηκε για αυτή τη συσκευή: αναπαράγει %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet περίπου %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">έως 1080p</string>
+    <string name="stream_picked_and">%1$s και %2$s</string>
+    <string name="detail_finding_best_source">Εύρεση της καλύτερης πηγής…</string>
+    <string name="detail_ring_bell_long">Ενεργοποίηση καμπανακιού: νέα επεισόδια στην Αρχική και στο ημερολόγιό σας</string>
+    <string name="poster_menu_ring_bell">Ειδοποίηση για νέα επεισόδια</string>
+    <string name="hero_view_details">Προβολή λεπτομερειών</string>
+    <string name="cw_dialog_not_today">Όχι σήμερα</string>
+    <string name="cw_dialog_not_today_desc">Θα επιστρέψει αύριο στην Αρχική.</string>
+    <string name="search_still_searching">Γίνεται ακόμη αναζήτηση…</string>
+    <string name="search_looking_on_demand">Αναζήτηση στις ταινίες και σειρές On Demand</string>
+    <string name="player_no_previous_video">Δεν υπάρχει προηγούμενο βίντεο</string>
+    <string name="player_no_next_video">Δεν υπάρχει επόμενο βίντεο</string>
+    <string name="setup_adb_connect_intro">Χρησιμοποιήστε τη διεύθυνση και τον κωδικό σύζευξης από τις Επιλογές για προγραμματιστές → Ασύρματος εντοπισμός σφαλμάτων → Σύζευξη συσκευής με κωδικό σύζευξης και μετά συνδεθείτε με τη διεύθυνση της κύριας οθόνης του Ασύρματου εντοπισμού σφαλμάτων (η θύρα είναι διαφορετική). Αντικαταστήστε το PORT παρακάτω με αυτή τη θύρα σύνδεσης.</string>
+    <string name="setup_adb_wireless">Ασύρματος εντοπισμός σφαλμάτων (Android 11 και νεότερο)</string>
+    <string name="setup_adb_network">Εντοπισμός σφαλμάτων μέσω δικτύου (παλιότερες τηλεοράσεις, πολλά Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Κανάλια από τις σειρές της Αρχικής, τους φακέλους συλλογών και τις λίστες της βιβλιοθήκης: παίζουν τον έναν τίτλο μετά τον άλλο, σαν ζωντανή TV</string>
+    <string name="home_poster_dialog_subtitle">Ενέργειες τίτλου</string>
+    <string name="trakt_unaired_hidden">Κρυφό</string>
+    <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
+    <string name="subtitle_on">Ενεργό</string>
+    <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
+    <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Nuvio</string>
+  <string name="profile_subtitle">Διαχείριση προφίλ χρηστών για αυτόν τον λογαριασμό</string>
+  <string name="profile_title">Προφίλ</string>
+  <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>
+  <string name="settings_integration">Ενσωματώσεις</string>
 </resources>

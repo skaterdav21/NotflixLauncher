@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhook phát lại</string>
+    <string name="webhook_summary">Gửi sự kiện phát lại đến Home Assistant hoặc dịch vụ tự động hóa khác.</string>
+    <string name="webhook_local">Chỉ trên thiết bị này. Áp dụng cho mọi hồ sơ. Hãy dùng địa chỉ đáng tin cậy.</string>
+    <string name="webhook_enable">Gửi sự kiện phát lại</string>
+    <string name="webhook_privacy">Chia sẻ tiêu đề, thời gian phát và một số thông tin chương. Xóa URL để ngắt kết nối.</string>
+    <string name="webhook_url">URL webhook</string>
+    <string name="webhook_prompt">Nhập URL webhook riêng của bạn</string>
+    <string name="webhook_configured">Đã lưu trên thiết bị này. Chọn để thay thế hoặc xóa.</string>
+    <string name="webhook_invalid">Dùng HTTPS hoặc địa chỉ HTTP nội bộ như http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Phim lẻ</string>
+    <string name="webhook_episodes">Tập phim bộ</string>
+    <string name="webhook_live">TV trực tiếp</string>
+    <string name="webhook_live_detail">Gồm tên kênh. Không tính bản xem trước lịch phát sóng và Multiview.</string>
+    <string name="webhook_chapters">Chuyển chương</string>
+    <string name="webhook_credits">Bắt đầu phần danh đề</string>
+    <string name="webhook_credits_detail">Cần nhận diện được dấu mốc danh đề. Không bao giờ chỉ dựa vào thời gian phát.</string>
+    <string name="webhook_continuous">Giữ các tập liền mạch</string>
+    <string name="webhook_continuous_detail">Khi tự động phát, gửi sự kiện đổi tập thay vì dừng rồi bắt đầu.</string>
+    <string name="webhook_test">Thử webhook</string>
+    <string name="webhook_test_detail">Gửi sự kiện thử không kèm thông tin xem, kể cả khi sự kiện đang tắt.</string>
+    <string name="webhook_sending">Đang gửi thử…</string>
+    <string name="webhook_sent">Đã gửi bản thử</string>
+    <string name="webhook_failed">Thử không thành công. Hãy kiểm tra URL, mạng và quyền truy cập thiết bị nội bộ qua VPN.</string>
+</resources>

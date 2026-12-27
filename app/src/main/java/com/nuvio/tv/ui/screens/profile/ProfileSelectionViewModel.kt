@@ -404,6 +404,7 @@ class ProfileSelectionViewModel @Inject constructor(
 
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
+            runCatching { liveTvPreferences.stopMatching(id, keepCopy = false) }
             // Not cancellable as a whole: Back mid-delete cancels this scope, and a delete that stops after
             // its local half leaves the profile on the server, so the next pull lists it again, empty.
             withContext(NonCancellable) {

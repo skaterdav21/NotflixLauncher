@@ -36,6 +36,14 @@ class LauncherManifestTest {
     }
 
     @Test
+    fun `the gear panel over other apps has a task of its own`() {
+        val panel = elements("activity").single { it.androidAttribute("name") == ".ui.screens.home.GearPanelActivity" }
+        assertEquals("singleInstance", panel.androidAttribute("launchMode"))
+        assertEquals("", panel.androidAttribute("taskAffinity"))
+        assertTrue(panel.androidAttribute("theme").contains("Translucent"))
+    }
+
+    @Test
     fun `every app icon is an alias of the stable Home activity`() {
         val aliases = elements("activity-alias").filter { it.androidAttribute("name").startsWith(".launcher.AppIcon") }
         assertEquals(6, aliases.size)

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"דפים"</string>
+    <string name="button_mapper_page_discover">"גילוי"</string>
+    <string name="button_mapper_page_music">"מוזיקה"</string>
+    <string name="button_mapper_page_calendar">"לוח שנה"</string>
+    <string name="button_mapper_page_sports">"ספורט"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"הקלטות"</string>
+    <string name="button_mapper_page_downloads">"הורדות"</string>
+    <string name="button_mapper_page_collections">"אוספים"</string>
+    <string name="button_mapper_open_page">"פתיחת %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"עמוד האפליקציות"</string>
+    <string name="button_mapper_open_page_subtitle">"פתיחת העמוד %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"פתיחת ההגדרות המהירות"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">פתיחת ההגדרות המהירות מעל כל מה שמוצג על המסך</string>
+    <string name="button_mapper_open_google_home">"פתיחת Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"פתיחת חלונית Google Home בהגדרות המהירות (Google TV בלבד)"</string>
+    <string name="button_mapper_open_now_playing">"מעבר למה שמתנגן"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"פתיחת מה שמתנגן: מוזיקה, סרטון nuTube או האפליקציה המנגנת"</string>
+    <string name="button_mapper_background_audio_play_pause">"הפעלה/השהיה של שמע ברקע"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"השהיה או המשך של מה שמוצג בכרטיס \"מתנגן כעת\" במסך הבית, גם מתחת לסרטון"</string>
+    <string name="button_mapper_open_recent_apps">"פתיחת האפליקציות האחרונות"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"פתיחת מסך האפליקציות האחרונות של Android (דורש עקיפה של לחצן Home; לא קיים בכל טלוויזיה)"</string>
+</resources>

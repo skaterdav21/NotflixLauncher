@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Dodir: o utakmici  ·  Pritisni i drži: gledaj"</string>
+    <string name="sportsui_hint_touch_window">"Dodir: o utakmici  ·  Pritisni i drži: gledaj u plejeru"</string>
+    <string name="sportsui_hold_game_touch">"Pritisni i drži utakmicu ili je otvori i odaberi kanal"</string>
+</resources>

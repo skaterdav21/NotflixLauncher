@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="other">"%1$d lagu"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="other">"%1$d folder"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="other">"%1$d lagu · lanjutkan dari terakhir"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="other">"%1$d lagu · yang selalu Anda putar lagi"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="other">"%1$d playlist · di perangkat ini dan YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="other">"%1$d artis · yang Anda ikuti di YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="other">"%1$d lagu · %2$s · bisa diputar offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s di perangkat ini"</string>
+    <string name="music_downloads_size_free">"%1$s kosong"</string>
+    <string name="music_downloads_active_and_saved">"%1$d mengunduh · %2$d di perangkat ini"</string>
+    <string name="music_emby_page_title">"Musik Emby"</string>
+    <string name="music_emby_reading_albums">"Membaca album Anda…"</string>
+    <string name="music_emby_reading_tracks">"Membaca lagu…"</string>
+    <string name="music_emby_albums_error">"Tidak dapat membaca album."</string>
+    <string name="music_emby_album_error">"Tidak dapat membaca album ini."</string>
+    <string name="music_emby_no_albums">"Tidak ada album musik di server ini. Pastikan pustakanya dibagikan ke pengguna Anda."</string>
+    <string name="music_emby_no_tracks">"Album ini tidak berisi lagu."</string>
+    <string name="music_webdav_root">"Pustaka musik"</string>
+    <string name="music_webdav_folder">"Folder"</string>
+    <string name="music_webdav_folder_error">"Tidak dapat membaca folder itu."</string>
+    <string name="music_gemini_suggestions_on">"Saran aktif"</string>
+    <string name="music_gemini_suggestions_off">"Saran nonaktif"</string>
+    <string name="music_gemini_paste_first">"Tempel dulu kunci API Gemini."</string>
+    <string name="music_gemini_add_first">"Tambahkan dulu kunci API Gemini."</string>
+    <string name="music_gemini_key_saved">"Kunci Gemini disimpan."</string>
+    <string name="music_gemini_key_removed">"Kunci Gemini dihapus."</string>
+    <string name="music_gemini_nothing_playable">"Gemini tidak mengirim apa pun yang bisa diputar kali ini."</string>
+    <string name="music_gemini_updated">"Saran Gemini diperbarui."</string>
+    <string name="music_gemini_failed">"Tidak dapat memperoleh saran Gemini."</string>
+    <string name="music_gemini_cleared">"Saran dibersihkan."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="other">"%1$d saran siap; %2$d tidak ditemukan."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Akses penyimpanan diperlukan untuk memindai file musik."</string>
+    <string name="music_local_scan_failed">"Pemindaian musik lokal gagal."</string>
+    <string name="music_source_download">"Unduhan"</string>
+    <string name="music_source_addon">"Addon"</string>
+    <string name="music_lyrics_none">"Lirik lagu ini tidak ditemukan."</string>
+    <string name="music_quality_low">"Rendah"</string>
+    <string name="music_quality_medium">"Sedang"</string>
+    <string name="music_quality_high">"Tinggi"</string>
+    <string name="music_quality_low_detail">"~96 kbps · hemat data"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Terbaik yang tersedia"</string>
+    <string name="music_lossless_via">"Keluaran mendukung lossless: %1$s"</string>
+    <string name="music_lossless_no">"Keluaran saat ini tidak dapat membawa audio lossless"</string>
+    <string name="music_output_usb">"Audio USB"</string>
+    <string name="music_output_wired">"keluaran kabel"</string>
+    <string name="music_output_dock">"dok"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Siap diputar"</string>
+</resources>

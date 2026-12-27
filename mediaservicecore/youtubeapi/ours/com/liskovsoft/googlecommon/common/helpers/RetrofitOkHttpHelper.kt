@@ -1,7 +1,5 @@
 package com.liskovsoft.googlecommon.common.helpers
 
-import com.google.net.cronet.okhttptransport.CronetInterceptor
-import com.liskovsoft.sharedutils.cronet.CronetManager
 import com.liskovsoft.sharedutils.okhttp.OkHttpManager
 import com.liskovsoft.youtubeapi.common.helpers.AppConstants
 import com.liskovsoft.youtubeapi.app.AppService
@@ -66,7 +64,6 @@ internal object RetrofitOkHttpHelper {
     private fun createClient(): OkHttpClient {
         val builder = OkHttpManager.instance().client.newBuilder()
         addCommonHeaders(builder)
-        //addCronetInterceptor(builder)
         return builder.build()
     }
 
@@ -136,13 +133,6 @@ internal object RetrofitOkHttpHelper {
 
         newUrlBuilder?.run {
             builder.url(build())
-        }
-    }
-
-    private fun addCronetInterceptor(builder: OkHttpClient.Builder) {
-        val engine = CronetManager.getEngine(AppService.instance().context)
-        if (engine != null) {
-            builder.addInterceptor(CronetInterceptor.newBuilder(engine).build())
         }
     }
 }

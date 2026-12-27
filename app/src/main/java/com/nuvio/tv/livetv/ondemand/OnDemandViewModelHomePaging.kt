@@ -58,7 +58,7 @@ internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
                 }
                 if (failures >= 2) loadNextHomeRow(category.kind)
                 val pending = pendingHomeKinds(_home.value.rows)
-                _home.value = _home.value.copy(loading = _home.value.rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending)
+                _home.value = _home.value.copy(loading = _home.value.rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending, emptyFolders = emptyFolders())
             }
         } finally { if (homeInitialJobs[uid] === coroutineContext[Job]) homeInitialJobs.remove(uid) }
     }

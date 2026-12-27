@@ -17,6 +17,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -24,6 +27,7 @@ import androidx.tv.material3.FilterChip
 import androidx.tv.material3.FilterChipDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.R
 
 enum class SourceChipStatus {
     LOADING,
@@ -82,10 +86,17 @@ fun SourceStatusFilterChip(
         else -> NuvioTheme.colors.TextSecondary
     }
 
+    val spokenStatus = when {
+        isSelected -> null // "Selected" is said instead
+        isError -> stringResource(R.string.episodes_unavailable)
+        isLoading -> stringResource(R.string.discover_loading)
+        else -> null
+    }
     FilterChip(
         selected = isSelected,
         onClick = { if (isSelectable) onClick() },
         modifier = modifier
+            .semantics { if (spokenStatus != null) stateDescription = spokenStatus }
             .graphicsLayer {
                 alpha = alphaPulse.value
                 translationX = shakeOffsetPx.value
@@ -116,7 +127,7 @@ fun SourceStatusFilterChip(
                 border = if (isError) {
                     BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Error.copy(alpha = 0.8f))
                 } else {
-                    NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                    skinControlRing(NuvioTheme.spacing.xxs)
                 },
                 shape = RoundedCornerShape(20.dp)
             ),
@@ -128,7 +139,7 @@ fun SourceStatusFilterChip(
                 border = if (isError) {
                     BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Error.copy(alpha = 0.8f))
                 } else {
-                    NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                    skinControlRing(NuvioTheme.spacing.xxs)
                 },
                 shape = RoundedCornerShape(20.dp)
             )

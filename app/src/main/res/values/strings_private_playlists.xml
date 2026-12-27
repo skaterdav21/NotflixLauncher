@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_title">Playlists on This Profile</string>
+    <string name="iptv_private_playlists_shared_sub">Shared with the other profiles. Choose Its Own to keep this profile\'s playlists, logins and guides to itself.</string>
+    <string name="iptv_private_playlists_own_sub">Only this profile sees its playlists, logins and guides, and it doesn\'t see the shared ones.</string>
+    <string name="iptv_private_playlists_shared">Shared</string>
+    <string name="iptv_private_playlists_own">Its Own</string>
+    <string name="iptv_private_playlists_to_own_message">This profile will see only the playlists and guides added while it\'s in use, and no other profile will see them, in Live TV or here in Settings. Channel numbers, names and guide matches stay shared.</string>
+    <string name="iptv_private_playlists_copy">Its Own, Starting With a Copy of the Shared Ones</string>
+    <string name="iptv_private_playlists_empty">Its Own, Starting Empty</string>
+    <string name="iptv_private_playlists_to_shared_message">This profile will see the shared playlists again. The playlists it added as its own stay, still only for it.</string>
+    <string name="iptv_private_playlists_share">Use the Shared Playlists</string>
+    <string name="iptv_private_playlists_cancel">Cancel</string>
+</resources>

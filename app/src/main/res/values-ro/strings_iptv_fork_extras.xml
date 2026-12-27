@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optimizarea înregistrărilor</string>
     <string name="main_settings_search_title">Caută în setări</string>
     <string name="main_settings_search_hint">Introdu numele unei setări sau un cuvânt-cheie</string>
-    <string name="main_settings_search_submit">Căutare</string>
     <string name="main_settings_search_empty">Nu s-au găsit setări.</string>
 </resources>

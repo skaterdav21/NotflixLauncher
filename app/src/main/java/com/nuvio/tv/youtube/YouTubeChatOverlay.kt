@@ -1,12 +1,14 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.NuvioTypography
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 
@@ -51,24 +52,24 @@ fun BoxScope.YouTubeChatOverlay(viewModel: YouTubePlayerViewModel, appearance: C
     val fontSize: androidx.compose.ui.unit.TextUnit
     val visibleLines: Int
     when (appearance.size) {
-        "small" -> { width = 250.dp; fontSize = 11.sp; visibleLines = 8 }
-        "large" -> { width = 420.dp; fontSize = 14.sp; visibleLines = 16 }
-        else -> { width = 320.dp; fontSize = 12.sp; visibleLines = 12 }
+        "small" -> { width = 250.dp; fontSize = NuvioTypography.labelSmall.fontSize; visibleLines = 8 }
+        "large" -> { width = 420.dp; fontSize = NuvioTypography.bodyMedium.fontSize; visibleLines = 16 }
+        else -> { width = 320.dp; fontSize = NuvioTypography.bodySmall.fontSize; visibleLines = 12 }
     }
     val textColor = Color(appearance.textColor)
-    val background = Color.Black.copy(alpha = appearance.backgroundOpacity / 100f)
+    val background = NuTubeColors.Shade.copy(alpha = appearance.backgroundOpacity / 100f)
 
     Column(
         Modifier
             .align(alignment)
             .padding(24.dp)
             .width(width)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.md))
             .background(background)
             .padding(10.dp)
     ) {
         if (lines.isEmpty()) {
-            Text(stringResource(R.string.onetube_waiting_chat), color = textColor.copy(alpha = 0.6f), fontSize = fontSize)
+            Text(stringResource(R.string.nutube_waiting_chat), color = textColor.copy(alpha = 0.6f), fontSize = fontSize)
         }
         lines.takeLast(visibleLines).forEach { line ->
             Text(

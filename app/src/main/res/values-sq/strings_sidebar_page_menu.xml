@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Lëvize me lart dhe poshtë, pastaj shtyp OK për ta lënë"</string>
+    <string name="sidebar_page_hide">"Fshih nga menuja"</string>
+    <string name="sidebar_page_hide_default">"Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_discover">"Zbulo kalon brenda Kërkimit. Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_calendar">"Kthehet vetë kur serialet e tua kanë episode në ardhje. Çaktivizoje plotësisht te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_live_tv">"Çaktivizon edhe rreshtin Live TV te Faqja kryesore dhe kanalet te Kërkimi. Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_sports">"Çaktivizon edhe kujtesat dhe rezultatet e ndeshjeve. Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmat dhe serialet shfaqen ende te Kërkimi. Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_recordings">"Regjistrimet mbeten te Live TV. Riktheji te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hide_downloads">"Shkarkimet mbeten te On Demand dhe Biblioteka. Riktheji te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s u hoq nga menuja. Riktheje te Cilësimet › Shiriti anësor."</string>
+</resources>

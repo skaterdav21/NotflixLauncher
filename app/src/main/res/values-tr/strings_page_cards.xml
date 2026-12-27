@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Her sayfanın kendi kartları olabilir. Bir sayfa seçin, ardından boyutu ve köşeleri belirleyin."</string>
+    <string name="page_cards_page">"Sayfa"</string>
+    <string name="page_cards_same">"Ana Sayfa ile aynı"</string>
+</resources>

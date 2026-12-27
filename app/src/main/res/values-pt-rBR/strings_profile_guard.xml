@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Ativado"</string>
+    <string name="profile_guard_off">"Desativado"</string>
+    <string name="profile_guard_add_title">"Bloquear Adicionar perfil"</string>
+    <string name="profile_guard_add_description">"Novos perfis precisam do PIN de %1$s"</string>
+    <string name="profile_guard_settings_title">"Bloquear Configurações"</string>
+    <string name="profile_guard_settings_description">"As Configurações neste perfil precisam do PIN de %1$s"</string>
+    <string name="profile_guard_needs_pin">"Precisa de um PIN"</string>
+    <string name="profile_guard_add_locked">"Adicionar perfil está bloqueado com o PIN de %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Agora qualquer pessoa pode adicionar um perfil."</string>
+    <string name="profile_guard_settings_locked">"As Configurações de %1$s estão bloqueadas com o PIN de %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s pode abrir as Configurações de novo."</string>
+    <string name="profile_guard_pin_heading">"Digite o PIN de %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Adicionar um perfil exige o PIN do perfil principal."</string>
+    <string name="profile_guard_pin_settings_support">"As Configurações neste perfil estão bloqueadas. Digite o PIN do perfil principal para abrir."</string>
+    <string name="profile_guard_pin_change_support">"Digite o PIN do perfil principal para desativar este bloqueio."</string>
+</resources>

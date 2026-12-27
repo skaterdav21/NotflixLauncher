@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">マイテーマ</string>
+    <string name="my_themes_about">自分やほかの人が作ったテーマ。このプロフィールに保存されます</string>
+    <string name="my_themes_add">テーマを追加または作成</string>
+    <string name="my_themes_yours">自作のテーマ</string>
+    <string name="my_themes_by">作成者: %1$s</string>
+    <string name="my_themes_scan">スマートフォンでスキャンするか、同じネットワークのパソコンでこのアドレスを開いてください</string>
+    <string name="my_themes_added">%1$s を追加して適用しました</string>
+    <string name="my_themes_full">1つのプロフィールにこれ以上テーマを追加できません。先に1つ削除してください。</string>
+    <string name="my_themes_remove_about">使用中の場合は Classic に戻ります。</string>
+    <string name="my_themes_web_file">テーマファイルを追加</string>
+    <string name="my_themes_web_choose">ファイルを選択</string>
+    <string name="my_themes_web_wrong">テーマファイルではありません。</string>
+    <string name="my_themes_web_make">自分で作る</string>
+    <string name="my_themes_web_make_about">「追加」を押すとテレビに反映されます。同じ名前でもう一度押すと、さらに変更できます。</string>
+    <string name="my_themes_web_start">元にするテーマ</string>
+    <string name="my_themes_web_name">テーマ名</string>
+    <string name="my_themes_web_maker">作成者</string>
+    <string name="my_themes_web_colors">色</string>
+    <string name="my_themes_web_page">ページ</string>
+    <string name="my_themes_web_panel">メニューとウィンドウ</string>
+    <string name="my_themes_web_card">カード</string>
+    <string name="my_themes_web_accent">アクセント</string>
+    <string name="my_themes_web_ring">選択枠</string>
+    <string name="my_themes_web_menu">選択中のメニュー行</string>
+    <string name="my_themes_web_quiet">補助テキスト</string>
+    <string name="my_themes_web_corners">角の丸み</string>
+    <string name="my_themes_web_buttons">ボタン</string>
+    <string name="my_themes_web_rows">行</string>
+    <string name="my_themes_web_windows">ウィンドウ</string>
+    <string name="my_themes_web_glow">選択枠の光彩</string>
+    <string name="my_themes_web_add">Nuvio に追加</string>
+    <string name="my_themes_web_save">共有用に保存</string>
+</resources>

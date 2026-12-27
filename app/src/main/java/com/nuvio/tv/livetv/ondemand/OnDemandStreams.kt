@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.ondemand
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.ProxyHeaders
 import com.nuvio.tv.domain.model.Stream
@@ -37,6 +38,10 @@ object OnDemandStreams {
     /** The label for the provider's copies in Nuvio's stream list. */
     const val GROUP_NAME = "📡 On Demand"
 
+    /** The group label as the stream picker shows it, in the app's language. */
+    fun groupDisplayName(context: Context): String =
+        context.withAppLocale().getString(com.nuvio.tv.R.string.iptv_od_streams_group)
+
     /** Binge group for every provider copy: the next episode is picked from your provider too. */
     const val BINGE_GROUP = "nuvio-iptv-on-demand"
 
@@ -68,6 +73,16 @@ object OnDemandStreams {
         return synchronized(copies) { copies[url] }
     }
 
+    /** Notes which On Demand title [url] plays, for one played without the stream list. */
+    internal fun noteCopy(url: String, pick: PlaylistDownloadPick) = synchronized(copies) { copies[url] = pick }
+
+    /** The On Demand title a playing link belongs to, or null when it isn't one offered or played here. */
+    internal fun copyUid(url: String): String? = synchronized(copies) { copies[url]?.uid }
+
+    /** "Play Straight from My Provider": Continue Watching resumes the copy it was played from. */
+    @Volatile
+    var resumeDirect: Boolean = false
+
     /** Where the On Demand tab goes ("FIRST", "AFTER_FIRST" or "LAST"), kept up to date from settings. */
     @Volatile
     var tabPosition: String = "LAST"
@@ -96,15 +111,19 @@ object OnDemandStreams {
             EntryPointAccessors.fromApplication(context.applicationContext, OnDemandEntryPoint::class.java)
         }.getOrNull() ?: return source
         // Your provider's copies, and where they go in the list (their tab, left to right): set
-        // in Live TV settings, last by default.
+        // in Live TV settings, last by default. The picker shows the translated group name;
+        // the stable key stays GROUP_NAME for the comparisons.
+        val displayName = groupDisplayName(context)
         val onDemand = flow {
             emit(emptyList<Stream>() to "LAST")
             val position = runCatching { entry.liveTvPreferences().settings.first().onDemandStreamsPosition }.getOrDefault("LAST")
-            val found = runCatching { lookup(entry, type, videoId, season, episode, title, year) }.getOrDefault(emptyList())
+            val found = runCatching { lookup(entry, type, videoId, season, episode, title, year, displayName) }.rethrowCancel()
+                .onFailure { android.util.Log.w("OnDemand", "OnDemand left out for \"$title\": the look-up failed (${it.javaClass.simpleName})") }
+                .getOrDefault(emptyList())
             if (found.isNotEmpty()) emit(found to position)
         }
         val label = SourceLookupReport.label(type, season, episode)
-        return combineResults(source, onDemand) { reason ->
+        return combineResults(source, onDemand, displayName) { reason ->
             SourceLookupReport.record(label, "On Demand only: $reason")
         }
     }
@@ -112,6 +131,7 @@ object OnDemandStreams {
     internal fun combineResults(
         source: Flow<NetworkResult<List<AddonStreams>>>,
         onDemand: Flow<Pair<List<Stream>, String>>,
+        groupDisplayName: String = GROUP_NAME,
         reportOnDemandOnly: (String) -> Unit
     ): Flow<NetworkResult<List<AddonStreams>>> = flow {
         var previousReason: String? = null
@@ -126,8 +146,8 @@ object OnDemandStreams {
             previousReason = reason
             when {
                 extra.isEmpty() -> result
-                result is NetworkResult.Success -> NetworkResult.Success(place(result.data, AddonStreams(GROUP_NAME, null, extra), position))
-                result is NetworkResult.Error -> NetworkResult.Success(listOf(AddonStreams(GROUP_NAME, null, extra)))
+                result is NetworkResult.Success -> NetworkResult.Success(place(result.data, AddonStreams(groupDisplayName, null, extra), position))
+                result is NetworkResult.Error -> NetworkResult.Success(listOf(AddonStreams(groupDisplayName, null, extra)))
                 else -> result
             }
         })
@@ -140,7 +160,8 @@ object OnDemandStreams {
         season: Int?,
         episode: Int?,
         title: String,
-        year: String?
+        year: String?,
+        groupDisplayName: String = GROUP_NAME
     ): List<Stream> {
         val show = runCatching { entry.liveTvPreferences().settings.first().let { it.onDemandInStreams && it.onDemandEnabled } }.getOrDefault(true)
         if (!show) return emptyList()
@@ -148,15 +169,8 @@ object OnDemandStreams {
         repo.start()
         // Looked up now if the start-up check hasn't got to it yet (it used to mean "none").
         if (!repo.contentReady()) return emptyList()
-        val base = videoId.substringBefore(':')
-        val tmdbId = when {
-            base.startsWith("tmdb", ignoreCase = true) -> videoId.substringAfter("tmdb:").substringBefore(':').takeIf { it.all(Char::isDigit) }
-            base.startsWith("tt") -> runCatching {
-                entry.tmdbService().imdbToTmdb(base, if (type.equals("movie", true)) "movie" else "tv")?.toString()
-            }.getOrNull()
-            else -> null
-        }
-        val sources = repo.sourcesFor(type, tmdbId, title, year?.take(4)?.toIntOrNull(), season, episode)
+        val tmdbId = entry.tmdbService().tmdbIdFor(videoId, type)
+        val sources = repo.sourcesFor(type, tmdbId, title, year?.take(4)?.toIntOrNull(), season, episode, videoId)
         synchronized(copies) {
             sources.filter { it.uid.isNotEmpty() }.forEach { s ->
                 copies[s.url] = PlaylistDownloadPick(s.uid, s.season, s.episode, s.episodeId)
@@ -167,7 +181,7 @@ object OnDemandStreams {
             // The provider's file info when it sends it, otherwise the quality written in the title.
             val quality = t?.quality ?: nameQuality(s.title)
             Stream(
-                name = listOfNotNull(GROUP_NAME, quality).joinToString("\n"),
+                name = listOfNotNull(groupDisplayName, quality).joinToString("\n"),
                 title = s.label,
                 description = describe(s, quality),
                 url = s.url,

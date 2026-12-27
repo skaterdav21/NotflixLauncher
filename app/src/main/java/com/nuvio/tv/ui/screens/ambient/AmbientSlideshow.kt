@@ -9,6 +9,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -69,7 +73,9 @@ private const val MOTION_DURATION_MS = BACKDROP_FADE_IN_MS + TITLE_DELAY_MS.toIn
 private class LoadedSlide(
     val slide: AmbientSlide,
     val backdrop: ImageBitmap,
-    val logo: ImageBitmap?
+    val logo: ImageBitmap?,
+    /** The second upright photo ([AmbientSlide.secondPhotoUrl]). */
+    val second: ImageBitmap? = null
 )
 
 @Composable
@@ -156,17 +162,26 @@ fun AmbientSlideshow(
             .background(Color.Black)
     ) {
         val loaded = current ?: return@Box
-        Image(
-            bitmap = loaded.backdrop,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+        // One picture filling the screen, or two upright photos filling half of it each.
+        Row(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
                     alpha = backdropAlpha.value
                     applyAmbientMotion(motion, motionProgress.value)
-                }
-        )
+                },
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+        ) {
+            listOfNotNull(loaded.backdrop, loaded.second).forEach { picture ->
+                Image(
+                    bitmap = picture,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
+            }
+        }
+        if (loaded.slide.isPhoto) return@Box
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -237,11 +252,14 @@ private suspend fun loadSlide(
     heightPx: Int
 ): LoadedSlide? = coroutineScope {
     val logo = slide.logoUrl?.let { url -> async { loadBitmap(context, url, null) } }
-    val backdrop = loadBitmap(context, slide.backdropUrl, widthPx to heightPx) ?: run {
+    val pictureSize = (if (slide.secondPhotoUrl != null) widthPx / 2 else widthPx) to heightPx
+    val second = slide.secondPhotoUrl?.let { url -> async { loadBitmap(context, url, pictureSize) } }
+    val backdrop = loadBitmap(context, slide.backdropUrl, pictureSize) ?: run {
         logo?.cancel()
+        second?.cancel()
         return@coroutineScope null
     }
-    LoadedSlide(slide, backdrop, logo?.await())
+    LoadedSlide(slide, backdrop, logo?.await(), second?.await())
 }
 
 private suspend fun loadBitmap(

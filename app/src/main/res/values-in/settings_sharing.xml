@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profil &amp; Sinkronisasi</string>
+    <string name="settings_sharing_title">Akun &amp; Profil</string>
     <string name="sharing_subtitle">Pilih profil mana yang memakai tiap pengaturan dan pengaturan mana yang dikirim ke perangkat lain Anda.</string>
     <string name="sharing_copy_subtitle">Salin pengaturan terpilih ke profil lain satu kali. Anda memeriksanya sebelum ada yang berubah.</string>
     <string name="sharing_back">Kembali</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Terapkan salinan</string>
     <string name="sharing_managed_separately">Dikelola terpisah</string>
     <string name="sharing_use_for">Gunakan pengaturan ini untuk</string>
-    <string name="sharing_use_for_device_wide">Sudah sama untuk semua profil di TV ini.</string>
+    <string name="sharing_use_for_device_wide">Sudah sama untuk semua profil di perangkat ini.</string>
     <string name="sharing_use_for_note">Semua profil berbagi satu nilai. Profil yang diatur ke Profil ini menyimpan nilainya sendiri.</string>
     <string name="sharing_all_profiles">Semua profil</string>
     <string name="sharing_this_profile">Profil ini</string>
-    <string name="sharing_kept_on_device">Disimpan di TV ini</string>
+    <string name="sharing_kept_on_device">Disimpan di perangkat ini</string>
     <string name="sharing_sync_devices">Sinkronkan ke perangkat lain</string>
     <string name="sharing_sync_performance_note">Nonaktif kecuali Anda mengaktifkannya: dapat memengaruhi kecepatan, memori, penyimpanan, atau apa yang dapat diputar TV ini.</string>
     <string name="sharing_sync_note">Kirim pengaturan ini ke profil yang sama di TV dan ponsel lain Anda.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Temukan pengaturan berdasarkan nama.</string>
     <string name="sharing_search_hint">Nama pengaturan</string>
     <string name="sharing_search_confirm">Pencarian</string>
-    <string name="sharing_device_only">Hanya TV ini</string>
+    <string name="sharing_device_only">Hanya perangkat ini</string>
     <string name="sharing_syncs">Tersinkron</string>
     <string name="sharing_no_sync">Tidak tersinkron</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Pengaturan</string>
     <string name="sharing_group_sync">Sinkronkan ke perangkat lain Anda</string>
     <string name="sharing_group_sync_off">Sinkronisasi Pengaturan nonaktif. Aktifkan di pengaturan Live TV untuk menyinkronkan antarperangkat.</string>
-    <string name="sharing_group_profiles">Profil di TV ini</string>
+    <string name="sharing_group_profiles">Profil di perangkat ini</string>
     <string name="sharing_group_settings">Semua pengaturan</string>
     <string name="sharing_part_open">Pilih pengaturan satu per satu</string>
     <string name="sharing_part_whole">Sinkronkan semua ini</string>
     <string name="sharing_choose_what_syncs">Pilih yang disinkronkan</string>
-    <string name="sharing_choose_what_syncs_summary">Membuka Profil &amp; Sinkronisasi, tempat Anda juga dapat memilih pengaturan satu per satu.</string>
+    <string name="sharing_choose_what_syncs_summary">Membuka Akun &amp; Profil, tempat Anda juga dapat memilih pengaturan satu per satu.</string>
     <string name="sharing_choose_settings">Pilih pengaturan…</string>
-    <string name="sharing_choose_settings_summary">Salin hanya sebagian pengaturan, di Pengaturan › Profil &amp; Sinkronisasi.</string>
+    <string name="sharing_choose_settings_summary">Salin hanya sebagian pengaturan, di Pengaturan › Akun &amp; Profil.</string>
     <string name="sharing_err_main_profile_change">Buka profil utama untuk mengubah profil lain.</string>
     <string name="sharing_err_profile_removed">Profil ini telah dihapus.</string>
     <string name="sharing_err_not_saved">Pengaturan tidak dapat disimpan.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">Akun atau profil berubah selama penyalinan.</string>
     <string name="sharing_err_busy">Pengaturan sedang dipulihkan atau disalin. Coba lagi.</string>
     <string name="sharing_err_try_again">Pilihan Anda berubah sementara itu. Coba lagi.</string>
-    <string name="sharing_err_not_saved_device">Pilihan Anda tidak dapat disimpan di TV ini.</string>
+    <string name="sharing_err_not_saved_device">Pilihan Anda tidak dapat disimpan di perangkat ini.</string>
     <string name="sharing_selected_count">%1$d dipilih</string>
     <string name="sharing_parts_on">%1$d dari %2$d aktif</string>
     <string name="sharing_cat_profiles">Profil &amp; kontrol orang tua</string>
     <string name="sharing_cat_channels">Live TV &amp; saluran</string>
     <string name="sharing_cat_guide">Panduan &amp; catch-up</string>
     <string name="sharing_cat_sports">Olahraga</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Beranda, menu &amp; Kalender</string>
     <string name="sharing_cat_playback">Pemutaran</string>
     <string name="sharing_cat_appearance">Tampilan &amp; aksesibilitas</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Beranda &amp; penemuan</string>
     <string name="sharing_sec_home_menu_calendar">Beranda, menu &amp; Kalender</string>
     <string name="sharing_sec_image_memory_rendering">Memori gambar &amp; rendering</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Pemutaran Live TV</string>
     <string name="sharing_sec_memory">Memori</string>
     <string name="sharing_sec_multiview">Multiview</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">Tampilkan progres impor</string>
     <string name="sharing_f_live_show_in_search">Tampilkan Live TV di pencarian</string>
-    <string name="sharing_f_live_show_now_line">Tampilkan garis \\\"sekarang\\\"</string>
+    <string name="sharing_f_live_show_now_line">Tampilkan garis \"sekarang\"</string>
     <string name="sharing_f_live_show_playlist_in_info">Tampilkan nama playlist di info</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">Tampilkan pratinjau</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Latar hero layar penuh (Tata letak Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Berikutnya dari episode terjauh yang ditonton</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Utamakan detail addon daripada bawaan</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Tombol episode acak</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Penemuan di Pencarian</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Tampilkan episode yang belum tayang di Berikutnya</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Berikutnya dari episode terjauh (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Sumber rating</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog Penemuan</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Tampilkan komentar di halaman detail</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Tampilkan episode yang belum tayang di Berikutnya (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Preferensi ID anime Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Panjang baris Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">Baris Live TV membuka panduan</string>
     <string name="sharing_f_live_home_row_playlist_names">Nama playlist pada baris Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"Tampilkan acara berikutnya\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Tampilkan acara berikutnya"</string>
     <string name="sharing_f_live_home_row_sort">Urutan baris Live TV</string>
     <string name="sharing_f_live_home_row_source">Sumber baris Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Peningkatan volume (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Saluran keluaran audio</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Buffer mundur (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Biarkan aplikasi mengatur buffer\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Biarkan aplikasi mengatur buffer"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Mesin buffer</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Buffer sebelum memutar (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Buffer setelah macet (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Grup stream berkualitas rendah</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Aturan kualitas stream</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Gunakan kembali tautan terakhir selama (jam)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"Hapus data HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"Hapus data HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Memori buffer target</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Pengisian permukaan tunneled</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Tunneling</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugin</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Layanan debrid pilihan</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Kunci API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Kunci API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Kunci API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repositori plugin</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Pengaturan scraper</string>
@@ -677,4 +676,42 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d pengaturan</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profil di perangkat ini, sinkronisasi ke perangkat lain, dan cadangan, semua di satu tempat.</string>
+    <string name="sharing_section_profiles">Profil</string>
+    <string name="sharing_section_profiles_summary">Kelola profil dan salin setelan di antaranya</string>
+    <string name="sharing_manage_profiles_summary">Tambah, edit, hapus, dan kunci profil.</string>
+    <string name="sharing_section_backups">Cadangan</string>
+    <string name="sharing_section_choices">Pilihan untuk setiap setelan</string>
+    <string name="sharing_section_choices_summary">Setelan mana yang dibagi profil dan mana yang disinkronkan</string>
+    <string name="sharing_more">Lainnya</string>
+    <string name="sharing_copy_choose_label">Setelan yang disalin</string>
+    <string name="sharing_drive_disconnect">Berhenti menggunakan Google Drive</string>
+    <string name="live_sync_shortcut_title">Sinkronisasi &amp; cadangan</string>
+    <string name="live_sync_shortcut_on">Sinkronisasi aktif</string>
+    <string name="live_sync_shortcut_off">Sinkronisasi nonaktif</string>
+    <string name="live_sync_shortcut_opens">Membuka Setelan › Profil &amp; Sinkronisasi</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER Mengikuti Warna Ikon"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Sertakan grup tersembunyi</string>
+    <string name="sharing_err_dest_removed">Profil tujuan telah dihapus. Pilih lagi tujuannya.</string>
+    <string name="sharing_err_profile_changed_review">Ada profil yang berubah. Periksa lagi salinannya.</string>
+    <string name="sharing_err_dest_profile_removed">Profil tujuan telah dihapus.</string>
+    <string name="sharing_err_playback_backup_restore">Cadangan pengaturan pemutaran gagal dipulihkan. Periksa pengaturannya.</string>
+    <string name="sharing_group_all">Semua setelan di grup ini</string>
+    <string name="sharing_group_all_note">Mengubah semua setelan di grup ini sekaligus. Setelan yang tetap di perangkat ini tidak berubah.</string>
+    <string name="sharing_value_mixed">Campuran</string>
+    <string name="sharing_sec_playlists">Playlist</string>
+    <string name="sharing_sec_backup_channels">Saluran cadangan</string>
+    <string name="sharing_sec_channel_list_look">Tampilan daftar saluran</string>
+    <string name="sharing_sec_play_bar">Bilah putar &amp; Saluran Cepat</string>
+    <string name="sharing_sec_search">Pencarian</string>
+    <string name="sharing_sec_start_up">Mulai &amp; ganti saluran</string>
+    <string name="sharing_sec_tv_home_screen">Layar utama TV</string>
+    <string name="sharing_sec_audio_output">Output audio</string>
+    <string name="sharing_sec_video_hdr">Video &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">Sumber, putar otomatis &amp; episode berikutnya</string>
+    <string name="sharing_sec_subtitle_look">Tampilan subtitel</string>
+    <string name="sharing_f_live_search_start_guide">Tab pencarian dari panduan</string>
+    <string name="sharing_f_live_search_start_ondemand">Tab pencarian dari On Demand</string>
+    <string name="sharing_f_live_search_everything_catalog">Semua mencakup film &amp; serial</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Garis di atas nuTube</string>
 </resources>

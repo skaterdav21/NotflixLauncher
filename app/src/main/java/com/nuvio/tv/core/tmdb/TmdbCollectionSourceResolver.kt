@@ -8,6 +8,7 @@ import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
 import com.nuvio.tv.data.remote.api.TmdbCompanySearchResult
+import com.nuvio.tv.data.remote.api.TmdbDetailsResponse
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import com.nuvio.tv.data.remote.api.TmdbListItem
 import com.nuvio.tv.data.remote.api.TmdbPersonCreditCast
@@ -23,12 +24,15 @@ import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.util.Locale
@@ -45,6 +49,9 @@ data class TmdbSourceImportMetadata(
     val title: String? = null,
     val coverImageUrl: String? = null
 )
+
+private const val IDS_PAGE = 20
+private const val IDS_AT_ONCE = 4
 
 @Singleton
 class TmdbCollectionSourceResolver @Inject constructor(
@@ -76,6 +83,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                     "it" -> "it-IT"
                     else -> rawLanguage
                 }
+                if (source.ids.isNotEmpty()) return@withContext resolveIds(source, language, page)
                 when (source.sourceType) {
                     TmdbCollectionSourceType.LIST -> resolveList(source, language, page)
                     TmdbCollectionSourceType.COLLECTION -> resolveCollection(source, language)
@@ -301,12 +309,13 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 withoutCompanies = filters.withoutCompanies,
                 withoutGenres = filters.withoutGenres,
                 withoutWatchProviders = filters.withoutWatchProviders,
+                voteCountLte = filters.voteCountLte,
                 // M68: certified rows ask TMDB to filter by age on its side.
+                withRuntimeLte = filters.withRuntimeLte ?: filters.runtimeLte,
+                withRuntimeGte = filters.withRuntimeGte ?: filters.runtimeGte,
                 certificationCountry = filters.certificationCountry,
                 certification = filters.certification,
                 certificationLte = filters.certificationLte,
-                runtimeLte = filters.runtimeLte,
-                runtimeGte = filters.runtimeGte,
                 includeAdult = false
             ).body()
             TmdbCollectionMediaType.TV -> tmdbApi.discoverTv(
@@ -323,7 +332,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                     else -> filters.withNetworks
                 },
                 firstAirDateLte = filters.releaseDateLte ?: if (source.sourceType == TmdbCollectionSourceType.NETWORK) today else null,
-                withStatus = if (source.sourceType == TmdbCollectionSourceType.NETWORK) "0|3|4" else null,
+                withStatus = if (source.sourceType == TmdbCollectionSourceType.NETWORK) "0|3|4" else filters.withStatus,
                 voteCountGte = filters.voteCountGte,
                 withGenres = filters.withGenres,
                 firstAirDateGte = filters.releaseDateGte,
@@ -341,7 +350,13 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 withWatchMonetizationTypes = if (!filters.withWatchProviders.isNullOrBlank()) "flatrate|free|ads|rent|buy" else null,
                 withoutCompanies = filters.withoutCompanies,
                 withoutGenres = filters.withoutGenres,
-                withoutWatchProviders = filters.withoutWatchProviders
+                withoutWatchProviders = filters.withoutWatchProviders,
+                voteCountLte = filters.voteCountLte,
+                withRuntimeLte = filters.withRuntimeLte,
+                withRuntimeGte = filters.withRuntimeGte,
+                certificationCountry = filters.certificationCountry,
+                certificationLte = filters.certificationLte,
+                withType = filters.withType
             ).body()
         } ?: error(string(R.string.tmdb_error_discover_no_data))
         val certifiedTp = mediaType == TmdbCollectionMediaType.MOVIE &&
@@ -408,6 +423,56 @@ class TmdbCollectionSourceResolver @Inject constructor(
         val seen = items.mapTo(mutableSetOf()) { it.id }
         return items + extra.asSequence().filter { seen.add(it.id) }
             .take((targetSize - items.size).coerceAtLeast(0)).toList()
+    }
+
+    /** A fixed list of titles, a page at a time. */
+    private suspend fun resolveIds(source: TmdbCollectionSource, language: String, page: Int): CatalogRow {
+        val tv = source.mediaType == TmdbCollectionMediaType.TV
+        val wanted = source.ids.drop((page - 1) * IDS_PAGE).take(IDS_PAGE)
+        val gate = Semaphore(IDS_AT_ONCE)
+        val items = coroutineScope {
+            wanted.map { id ->
+                async {
+                    gate.withPermit {
+                        val body = runCatching {
+                            if (tv) tmdbApi.getTvDetails(id, tmdbKey(), language)
+                            else tmdbApi.getMovieDetails(id, tmdbKey(), language)
+                        }.getOrNull()?.body()
+                        body?.toPreview(source.mediaType)
+                    }
+                }
+            }.awaitAll().filterNotNull()
+        }
+        if (wanted.isNotEmpty() && items.isEmpty()) error(string(R.string.tmdb_error_load_source))
+        return row(source, page, hasMore = page * IDS_PAGE < source.ids.size, items = items)
+    }
+
+    private fun TmdbDetailsResponse.toPreview(mediaType: TmdbCollectionMediaType): MetaPreview? {
+        val shown = title?.takeIf { it.isNotBlank() }
+            ?: name?.takeIf { it.isNotBlank() }
+            ?: originalTitle?.takeIf { it.isNotBlank() }
+            ?: originalName?.takeIf { it.isNotBlank() }
+            ?: return null
+        val series = mediaType == TmdbCollectionMediaType.TV
+        val date = (if (series) firstAirDate else releaseDate)?.takeIf { it.isNotBlank() }
+        return MetaPreview(
+            id = "tmdb:$id",
+            type = if (series) ContentType.SERIES else ContentType.MOVIE,
+            rawType = if (series) "series" else "movie",
+            name = shown,
+            poster = imageUrl(posterPath, "w500") ?: imageUrl(backdropPath, "w780"),
+            posterShape = PosterShape.POSTER,
+            background = imageUrl(backdropPath, "w1280"),
+            logo = null,
+            description = overview?.takeIf { it.isNotBlank() },
+            releaseInfo = date?.take(4),
+            released = date,
+            imdbRating = voteAverage?.toFloat(),
+            voteCount = null,
+            genres = emptyList(),
+            originalLanguage = originalLanguage,
+            tmdbGenreIds = genres?.map { it.id }
+        )
     }
 
     private fun row(source: TmdbCollectionSource, page: Int, hasMore: Boolean, items: List<MetaPreview>): CatalogRow {
@@ -507,7 +572,9 @@ class TmdbCollectionSourceResolver @Inject constructor(
             imdbRating = voteAverage?.toFloat(),
             ratingSource = RatingSource.TMDB,
             voteCount = voteCount,
-            genres = emptyList()
+            genres = emptyList(),
+            originalLanguage = originalLanguage,
+            tmdbGenreIds = genreIds
         )
     }
 
@@ -590,6 +657,10 @@ class TmdbCollectionSourceResolver @Inject constructor(
             filters.hashCode().takeIf { sourceType == TmdbCollectionSourceType.DISCOVER }?.let {
                 append("_")
                 append(it.toUInt().toString(16))
+            }
+            if (ids.isNotEmpty()) {
+                append("_ids_")
+                append(ids.hashCode().toUInt().toString(16))
             }
         }
     }

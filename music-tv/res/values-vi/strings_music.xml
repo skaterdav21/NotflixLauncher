@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Cài đặt</string>
+    <string name="music_settings_applied">Đã áp dụng cho trình phát nhạc.</string>
+    <string name="music_latest_release">"Bản phát hành mới nhất"</string>
+    <string name="music_about_artist">"Giới thiệu nghệ sĩ"</string>
+    <string name="music_more_from">"Thêm từ %1$s"</string>
+</resources>

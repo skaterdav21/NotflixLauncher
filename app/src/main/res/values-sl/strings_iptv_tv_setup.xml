@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Nastavi za ta TV</string>
+    <string name="tv_setup_title">Nastavi za to napravo</string>
     <string name="tv_setup_desc">Preveri to napravo, zaslon in zvočni sistem ter predlaga nastavitve.</string>
     <string name="tv_setup_intro">Prebere, kaj podpirajo ta naprava, zaslon in zvočni sistem, ter predlaga nastavitve, vsako z razlogom. Uveljavijo se le predlogi na podlagi prebranega. Razveljavi povrne vse.</string>
-    <string name="tv_setup_checking">Preverjanje tega TV-ja…</string>
+    <string name="tv_setup_checking">Preverjanje te naprave…</string>
     <string name="tv_setup_fact_memory">Pomnilnik: %1$s GB</string>
     <string name="tv_setup_fact_screen">Zaslon: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Vaša izbira</string>
     <string name="tv_setup_check_yourself">Preverite sami</string>
     <string name="tv_setup_apply_title">Uveljavi vse predloge</string>
-    <string name="tv_setup_apply_none">Vse se že ujema s tem TV-jem.</string>
+    <string name="tv_setup_apply_none">Vse se že ujema s to napravo.</string>
     <string name="tv_setup_undo_title">Razveljavi</string>
     <string name="tv_setup_undo_subtitle">Povrne nastavitve, ki jih je spremenil zadnji Uveljavi vse.</string>
     <string name="tv_setup_recheck_title">Preveri znova</string>
@@ -74,4 +74,13 @@
         <item quantity="few">%d spremenjene</item>
         <item quantity="other">%d spremenjenih</item>
     </plurals>
+    <string name="best_match_title">"Najboljše ujemanje"</string>
+    <string name="best_match_sub">"Vire išče takoj, ko se odpre stran naslova, in izbere najboljšega za to napravo, da je pripravljen, ko pritisnete Predvajaj. Izbira je prikazana pod naslovom in kot Predvajaj najboljše na vrhu seznama virov. Izklopite, če kateri dodatek ob iskanju dodaja ali prenaša vsebino."</string>
+    <string name="load_before_play_title">Naloži pred predvajanjem</string>
+    <string name="load_before_play_sub">Naloži prve sekunde izbranega videa, ko je stran naslova odprta, da se po pritisku na Predvajaj začne hitreje. Porabi nekaj podatkov, tudi če ga ne predvajate. Nikoli prek mobilnih podatkov.</string>
+    <string name="switch_sources_that_stop_title">"Zamenjaj vire, ki se ustavljajo"</string>
+    <string name="switch_sources_that_stop_sub">"Če vir med gledanjem obstane ali se nenehno ustavlja, Nuvio preizkusi druge in nadaljuje s hitrejšim z istega mesta. Če ste vir izbrali sami, prej vpraša."</string>
+    <string name="source_stops_title">"Ta vir se nenehno ustavlja"</string>
+    <string name="source_stops_body">"Ne nalaga se dovolj hitro. Drug vir morda deluje bolj tekoče, z istega mesta."</string>
+    <string name="source_stopped_switched">"Prejšnji vir se je nenehno ustavljal. Predvaja se drug."</string>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"開啟"</string>
+    <string name="profile_guard_off">"關閉"</string>
+    <string name="profile_guard_add_title">"鎖定「新增個人檔案」"</string>
+    <string name="profile_guard_add_description">"新的個人檔案需要 %1$s 的 PIN 碼"</string>
+    <string name="profile_guard_settings_title">"鎖定設定"</string>
+    <string name="profile_guard_settings_description">"此個人檔案的設定需要 %1$s 的 PIN 碼"</string>
+    <string name="profile_guard_needs_pin">"需要 PIN 碼"</string>
+    <string name="profile_guard_add_locked">"「新增個人檔案」已用 %2$s 的 PIN 碼鎖定。"</string>
+    <string name="profile_guard_add_unlocked">"現在任何人都可以新增個人檔案。"</string>
+    <string name="profile_guard_settings_locked">"%1$s 的設定已用 %2$s 的 PIN 碼鎖定。"</string>
+    <string name="profile_guard_settings_unlocked">"%1$s 可以重新開啟設定了。"</string>
+    <string name="profile_guard_pin_heading">"輸入 %1$s 的 PIN 碼"</string>
+    <string name="profile_guard_pin_add_support">"新增個人檔案需要主要個人檔案的 PIN 碼。"</string>
+    <string name="profile_guard_pin_settings_support">"此個人檔案的設定已鎖定。輸入主要個人檔案的 PIN 碼即可開啟。"</string>
+    <string name="profile_guard_pin_change_support">"輸入主要個人檔案的 PIN 碼以關閉此鎖定。"</string>
+</resources>

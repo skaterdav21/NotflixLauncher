@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optimizimi i regjistrimit</string>
     <string name="main_settings_search_title">Kërko cilësime</string>
     <string name="main_settings_search_hint">Fut një emër cilësimi ose fjalë kyçe</string>
-    <string name="main_settings_search_submit">Kërko</string>
     <string name="main_settings_search_empty">Nuk u gjetën cilësime.</string>
 </resources>

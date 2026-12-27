@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Atur untuk TV ini"</string>
-    <string name="tv_setup_desc">"Memeriksa box, layar, dan sistem suara ini lalu menyarankan pengaturan."</string>
-    <string name="tv_setup_intro">"Membaca apa yang didukung box, layar, dan sistem suara ini lalu menyarankan pengaturan, masing-masing dengan alasannya. Hanya saran yang berdasar pada data yang terbaca yang diterapkan. Urungkan mengembalikan semuanya."</string>
-    <string name="tv_setup_checking">"Memeriksa TV ini…"</string>
+    <string name="tv_setup_title">"Atur untuk perangkat ini"</string>
+    <string name="tv_setup_desc">"Memeriksa perangkat, layar, dan sistem suara ini lalu menyarankan pengaturan."</string>
+    <string name="tv_setup_intro">"Membaca apa yang didukung perangkat, layar, dan sistem suara ini lalu menyarankan pengaturan, masing-masing dengan alasannya. Hanya saran yang berdasar pada data yang terbaca yang diterapkan. Urungkan mengembalikan semuanya."</string>
+    <string name="tv_setup_checking">"Memeriksa perangkat ini…"</string>
     <string name="tv_setup_fact_memory">"Memori: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Layar: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Pilihanmu"</string>
     <string name="tv_setup_check_yourself">"Periksa sendiri"</string>
     <string name="tv_setup_apply_title">"Terapkan semua saran"</string>
-    <string name="tv_setup_apply_none">"Semuanya sudah cocok dengan TV ini."</string>
+    <string name="tv_setup_apply_none">"Semuanya sudah cocok dengan perangkat ini."</string>
     <string name="tv_setup_undo_title">"Urungkan"</string>
     <string name="tv_setup_undo_subtitle">"Mengembalikan pengaturan yang diubah Terapkan semua terakhir."</string>
     <string name="tv_setup_recheck_title">"Periksa lagi"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Layar ini hanya menawarkan %1$s Hz, jadi mengganti tidak berguna tapi bisa membuat gambar gelap sesaat."</string>
     <string name="tv_setup_live_afr_title">"Penyesuaian frame rate (Live TV)"</string>
     <string name="tv_setup_res_title">"Penyesuaian resolusi"</string>
-    <string name="tv_setup_res_choice">"Menentukan apakah TV atau box ini yang memperbesar resolusi rendah. Mana yang lebih bagus tergantung TV-mu, jadi kamu yang memilih."</string>
+    <string name="tv_setup_res_choice">"Menentukan apakah TV atau perangkat ini yang memperbesar resolusi rendah. Mana yang lebih bagus tergantung TV-mu, jadi kamu yang memilih."</string>
     <string name="tv_setup_res_inert">"Layar ini hanya punya satu resolusi, jadi ini tidak berpengaruh."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision Profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Layar ini menampilkan Dolby Vision: Otomatis mengonversi Profil 7 agar diputar sebagai Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Suara lewat %1$s, yang membawa format aslinya. Memaksa Dolby Digital hanya menurunkan kualitas."</string>
     <string name="tv_setup_ac3_unknown">"Suara tidak lewat HDMI (atau tidak bisa dibaca). Biarkan aktif hanya jika kamu memakai kabel optik."</string>
     <string name="tv_setup_managed_title">"Biarkan aplikasi mengatur buffer"</string>
-    <string name="tv_setup_managed_reason">"Disesuaikan dengan memori %1$s GB box ini, jadi tidak pernah habis."</string>
+    <string name="tv_setup_managed_reason">"Disesuaikan dengan memori %1$s GB perangkat ini, jadi tidak pernah habis."</string>
     <string name="tv_setup_large_title">"Izinkan buffer besar"</string>
-    <string name="tv_setup_large_small_box">"Box ini punya memori %1$s GB, terlalu kecil untuk buffer besar."</string>
-    <string name="tv_setup_large_ok">"Box ini punya memori %1$s GB, cukup untuk keduanya."</string>
+    <string name="tv_setup_large_small_box">"Perangkat ini punya memori %1$s GB, terlalu kecil untuk buffer besar."</string>
+    <string name="tv_setup_large_ok">"Perangkat ini punya memori %1$s GB, cukup untuk keduanya."</string>
     <string name="tv_setup_tunneling_title">"Pemutaran tunneled"</string>
     <string name="tv_setup_tunneling_reason">"Beberapa box punya masalah seek atau sinkron suara dengan ini, dan itu tidak bisa dibaca sebelumnya. Matikan jika kamu melihatnya."</string>
     <plurals name="tv_setup_apply_count">
@@ -68,4 +68,13 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"%d diubah"</item>
     </plurals>
+    <string name="best_match_title">"Paling Cocok"</string>
+    <string name="best_match_sub">"Mencari sumber begitu halaman judul terbuka dan memilih yang terbaik untuk perangkat ini, sehingga siap saat Anda menekan Putar. Pilihannya tampil di bawah judul dan sebagai Putar Terbaik di atas daftar sumber. Matikan jika ada addon yang menambah atau mengambil konten saat dicari."</string>
+    <string name="load_before_play_title">Muat Sebelum Diputar</string>
+    <string name="load_before_play_sub">Memuat beberapa detik pertama video yang dipilih saat halaman judulnya terbuka, agar lebih cepat mulai ketika Anda menekan Putar. Memakai sedikit data meski tidak diputar. Tidak pernah lewat data seluler.</string>
+    <string name="switch_sources_that_stop_title">"Ganti Sumber yang Terus Berhenti"</string>
+    <string name="switch_sources_that_stop_sub">"Jika sumber macet atau terus berhenti saat Anda menonton, Nuvio menguji sumber lain dan melanjutkan dengan yang lebih cepat dari posisi yang sama. Untuk sumber yang Anda pilih sendiri, Nuvio bertanya dulu."</string>
+    <string name="source_stops_title">"Sumber Ini Terus Berhenti"</string>
+    <string name="source_stops_body">"Pemuatannya kurang cepat. Sumber lain mungkin lebih lancar, dari posisi yang sama."</string>
+    <string name="source_stopped_switched">"Sumber sebelumnya terus berhenti. Memutar yang lain."</string>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Appuyez longuement sur un match pour le regarder ici en naviguant. Touchez pour ouvrir ses infos."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Appuyez longuement sur un match pour le regarder ici en naviguant."</string>
+    <string name="sportsui_on_channel_hold_touch">"Sur %1$s  ·  Appui long pour le regarder ici"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Sur %1$d de vos chaînes  ·  Appui long pour le regarder ici"</string>
+    <string name="sportsui_finished_ok_results_touch">"Terminé  ·  Toucher : résultats, résumés et rediffusions"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Pas encore trouvé sur vos chaînes  ·  Toucher : page du match"</string>
+    <string name="sportsui_team_card_touch">"Touchez une équipe pour voir sa fiche"</string>
+    <string name="sportsui_networks_hint_touch">"Toucher : regarder  ·  Appui long : autres copies, choisir une chaîne"</string>
+    <string name="sportsui_ok_stop_following_touch">"Touchez-en une pour ne plus la suivre"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Rien de programmé. Dans le guide, appuyez longuement sur un programme et choisissez Enregistrer."</string>
+    <string name="iptv_recui_empty_series_touch">"Aucune série à enregistrer. Dans le guide, appuyez longuement sur un programme et choisissez Enregistrer la série."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Dans le guide TV en direct, appuyez longuement sur un programme et choisissez Enregistrer ou Enregistrer la série. Utilisez + Nouvel enregistrement pour programmer par heure ou mot-clé."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Pour annuler, appuyez longuement sur cet enregistrement"</string>
+    <string name="iptv_calendar_hold_more_touch">"Appui long  Plus d\'options"</string>
+    <string name="iptv_calendar_show_again_touch">"Toucher : l\'afficher de nouveau dans le calendrier"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Touchez pour regarder (ou enregistrer, si ce n\'est pas commencé) · Appui long pour enregistrer"</string>
+    <string name="iptv_calendar_forget_touch">"Toucher : l\'oublier (le calendrier choisit de nouveau la chaîne)"</string>
+    <string name="iptv_gx_empty_search_touch">"Touchez Groupes au-dessus des chaînes, puis Recherche."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Depuis le démarrage de l\'appli."</string>
+    <string name="nutube_hold_like_touch">"Appuyez longuement sur un commentaire pour l\'aimer."</string>
+    <string name="home_rows_option_hold_page_touch">"Appui long pour la page du match"</string>
+    <string name="home_rows_option_hold_play_touch">"Appui long pour lancer le match directement"</string>
+    <string name="nutube_tab_order_hint_touch">"Touchez un onglet pour le prendre, puis touchez l’endroit où le placer."</string>
+    <string name="mobile_more">"Plus"</string>
+    <string name="mobile_switch_profile">"Changer de profil"</string>
+    <string name="mobile_move_hint_touch">Touchez l’endroit où le placer.</string>
+    <string name="mobile_order_hint_touch">Touchez un élément pour le prendre, puis l’endroit où le placer.</string>
+    <string name="pip_size_sub_touch">La taille de la petite fenêtre, pour nuTube et la TV en direct. Touchez-la pour afficher ses boutons : pause, plein écran, déplacer et fermer.</string>
+</resources>

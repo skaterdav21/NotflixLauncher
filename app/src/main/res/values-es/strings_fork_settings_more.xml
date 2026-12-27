@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Servidor"</string>
+    <string name="music_mx_emby_username">"Nombre de usuario"</string>
+    <string name="music_mx_emby_password">"Contraseña"</string>
+    <string name="music_mx_connecting">"Conectando…"</string>
+    <string name="music_mx_connect">"Conectar"</string>
+    <string name="music_mx_cancel">"Cancelar"</string>
+    <string name="music_mx_disconnect">"Desconectar"</string>
+    <string name="music_mx_open">"Abierto"</string>
+    <string name="music_mx_setup">"Configuración"</string>
+    <string name="music_mx_off">"Apagado"</string>
+    <string name="music_mx_on">"Activado"</string>
+    <string name="music_mx_h_playback">"Reproducción"</string>
+    <string name="music_mx_h_downloads">"Descargas"</string>
+    <string name="music_mx_h_home">"Inicio"</string>
+    <string name="launcher_mx_save">"Guardar"</string>
+    <string name="launcher_mx_close">"Cerrar"</string>
+    <string name="music_mx_emby_couldnt_connect">"No se pudo conectar."</string>
+    <string name="music_mx_emby_title">"Música de Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Inicia sesión en tu servidor y muestra sus álbumes en la Biblioteca. Tu contraseña se usa una vez y no se guarda; solo se conserva el token de acceso."</string>
+    <string name="music_mx_emby_connected">"Conectado a %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Tu música en un servidor Emby o Jellyfin. El vídeo de estos servidores está en Fuentes; esto añade su música."</string>
+    <string name="music_mx_gapless">"Sin pausas"</string>
+    <string name="music_mx_fade">"Fundido %1$ds"</string>
+    <string name="music_mx_eq_detail">"EQ de siete bandas · Perfil de música"</string>
+    <string name="music_mx_eq_hint">"Selecciona una banda y pulsa Arriba/Abajo para ajustarla · OK restablece esa banda"</string>
+    <string name="music_mx_h_sound">"Sonido"</string>
+    <string name="music_mx_h_timer">"Temporizador"</string>
+    <string name="music_mx_quality_detail">"%1$s · se aplica a las descargas nuevas."</string>
+    <string name="music_mx_folder_title">"Guardar copias en una carpeta"</string>
+    <string name="music_mx_folder_on">"Activado · las descargas nuevas también se copian aquí"</string>
+    <string name="music_mx_folder_off">"Desactivado · elige una carpeta para acceder a las descargas desde fuera de la app"</string>
+    <string name="music_mx_folder_stop">"Dejar de guardar copias en la carpeta"</string>
+    <string name="music_mx_folder_stop_detail">"Las descargas siguen en la app. Los archivos ya copiados se conservan."</string>
+    <string name="launcher_mx_tab_order_hint">"Arriba y Abajo eligen una pestaña. Pulsa OK para cogerla, muévela y pulsa OK para soltarla. Atrás cuando termines."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Cambiar el nombre en el menú lateral"</string>
+    <string name="launcher_mx_menu_name_title">"Nombre en el menú lateral"</string>
+    <string name="launcher_mx_use_app_name">"Usar el nombre de la app"</string>
+    <string name="music_mx_timer_minutes">"%1$d min"</string>
+</resources>

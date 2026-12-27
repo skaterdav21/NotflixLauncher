@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google đã đăng nhập nhưng chưa được cấp quyền Drive. Hãy kết nối lại và đánh dấu ô Google Drive ở màn hình quyền."</string>
+</resources>

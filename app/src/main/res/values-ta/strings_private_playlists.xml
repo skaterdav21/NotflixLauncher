@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"ரத்து செய்"</string>
+    <string name="iptv_private_playlists_title">"இந்தச் சுயவிவரத்தின் பிளேலிஸ்ட்கள்"</string>
+    <string name="iptv_private_playlists_shared_sub">"மற்ற சுயவிவரங்களுடன் பகிரப்படுகிறது. இந்தச் சுயவிவரத்தின் பிளேலிஸ்ட்கள், உள்நுழைவுகள், வழிகாட்டிகளைத் தனியாக வைக்க \"சொந்தம்\" தேர்வுசெய்யவும்."</string>
+    <string name="iptv_private_playlists_own_sub">"இந்தச் சுயவிவரம் மட்டுமே தன் பிளேலிஸ்ட்கள், உள்நுழைவுகள், வழிகாட்டிகளைப் பார்க்கும்; பகிர்ந்தவற்றைப் பார்க்காது."</string>
+    <string name="iptv_private_playlists_shared">"பகிர்ந்தது"</string>
+    <string name="iptv_private_playlists_own">"சொந்தம்"</string>
+    <string name="iptv_private_playlists_to_own_message">"இந்தச் சுயவிவரம் பயன்பாட்டில் இருக்கும்போது சேர்த்த பிளேலிஸ்ட்களையும் வழிகாட்டிகளையும் மட்டுமே பார்க்கும்; வேறு எந்தச் சுயவிவரமும் அவற்றை Live TV-இலோ இங்கே அமைப்புகளிலோ பார்க்காது. சேனல் எண்கள், பெயர்கள், வழிகாட்டிப் பொருத்தங்கள் பகிரப்பட்டே இருக்கும்."</string>
+    <string name="iptv_private_playlists_copy">"சொந்தம், பகிர்ந்தவற்றின் நகலுடன் தொடங்கு"</string>
+    <string name="iptv_private_playlists_empty">"சொந்தம், காலியாகத் தொடங்கு"</string>
+    <string name="iptv_private_playlists_to_shared_message">"இந்தச் சுயவிவரம் பகிர்ந்த பிளேலிஸ்ட்களை மீண்டும் பார்க்கும். சொந்தமாகச் சேர்த்தவை அதற்கு மட்டுமே தொடர்ந்து இருக்கும்."</string>
+    <string name="iptv_private_playlists_share">"பகிர்ந்த பிளேலிஸ்ட்களைப் பயன்படுத்து"</string>
+</resources>

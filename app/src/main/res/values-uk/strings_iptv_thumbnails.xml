@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"Мініатюри перемотування"</string>
     <string name="playback_section_seek_thumbnails_desc">"Кадри попереднього перегляду над смугою перемотування"</string>
     <string name="iptv_thumbs_title">"Мініатюри перемотування"</string>
-    <string name="iptv_thumbs_subtitle">"Показує кадр попереднього перегляду над смугою під час перемотування. Кадри створюються на цьому телевізорі з самого відео"</string>
+    <string name="iptv_thumbs_subtitle">"Показує кадр попереднього перегляду над смугою під час перемотування. Кадри створюються на цьому пристрої з самого відео"</string>
     <string name="iptv_thumbs_works_on">"Працює з: фільмами й передачами в основному плеєрі (зокрема потоковими посиланнями HLS), вашими записами, спортивними повторами й найкращими моментами, архівом і перемотуванням Live TV (буфер паузи).\nАрхів: кадри беруться з частини, збереженої функцією «Швидше перемотування архіву», або прямо від провайдера для потокового (HLS) архіву.\nНе працює з: торентами, посиланнями DASH і захищеними потоками."</string>
     <string name="iptv_thumbs_low_memory_note">"У цього пристрою обмежена пам’ять. Мініатюри можуть спричиняти ривки. Тоді вони самі ставляться на паузу, і смуга перемотування про це повідомляє."</string>
     <string name="iptv_thumbs_include_4k">"Включати 4K і HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"Формат цього відео не дозволяє створювати мініатюри на цьому пристрої"</string>
     <string name="iptv_thumbs_msg_open_failed">"Не вдалося відкрити це відео для мініатюр"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"Для цього потоку архіву мініатюр немає"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Без мініатюр: телевізору потрібен його єдиний відеодекодер для відео"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Без мініатюр: пристрою потрібен його єдиний відеодекодер для відео"</string>
+    <string name="iptv_thumbs_msg_4k_off">Мініатюри 4K вимкнено в налаштуваннях</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Мініатюри перемотування призупинено, щоб відтворення лишалося плавним (мало пам\'яті)</string>
+    <string name="iptv_thumbs_msg_youtube">Немає мініатюр для відео YouTube</string>
+    <string name="iptv_thumbs_seekr_key">API Ключ Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Показує готові кадри з seekr.tv, якщо вони є, зокрема для торентів. Потрібен ваш власний безкоштовний ключ із seekr.tv. Seekr бачить, що ви дивитеся</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr не прийняв цей ключ або недоступний</string>
 </resources>

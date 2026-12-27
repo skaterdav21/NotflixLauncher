@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_local">Solo en este dispositivo. Se aplica a todos los perfiles. Usa un destino confiable.</string>
+    <string name="webhook_prompt">Ingresa la URL privada de tu webhook</string>
+    <string name="webhook_live">TV en vivo</string>
+    <string name="webhook_failed">La prueba falló. Revisa la URL, la red y el acceso por VPN a los dispositivos locales.</string>
+</resources>

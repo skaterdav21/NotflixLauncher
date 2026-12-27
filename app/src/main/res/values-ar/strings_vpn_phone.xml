@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"الإضافة من هاتفك"</string>
+    <string name="vpn_phone_send">"إرسال إلى التلفاز"</string>
+    <string name="vpn_phone_add_detail">"امسح رمز QR ثم اختر من هاتفك ملف WireGuard ‏.conf أو OpenVPN ‏.ovpn أو ملف ZIP للشهادات"</string>
+    <string name="vpn_phone_dialog_title">"إضافة ملف تعريف VPN من هاتفك"</string>
+    <string name="vpn_phone_steps">"1. صِل هاتفك بشبكة Wi‑Fi نفسها المتصل بها هذا التلفزيون.\n2. امسح الرمز بكاميرا هاتفك.\n3. اختر الملف وانقر على إرسال إلى التلفزيون."</string>
+    <string name="vpn_phone_no_network">"صِل هذا التلفزيون بشبكة Wi‑Fi أو شبكة منزلك لإضافة ملف تعريف VPN من هاتفك."</string>
+    <string name="vpn_phone_waiting">"في انتظار هاتفك…"</string>
+    <string name="vpn_phone_received_tv">"تم استلام الملف. جارٍ الحفظ…"</string>
+    <string name="vpn_phone_title">"إضافة ملف تعريف VPN"</string>
+    <string name="vpn_phone_heading">"إرسال ملف تعريف VPN إلى التلفزيون"</string>
+    <string name="vpn_phone_instructions">"اختر ملف WireGuard ‏.conf أو OpenVPN ‏.ovpn أو ملف ZIP للشهادات من مزوّد VPN. يتحقق منه التلفزيون ويحفظه مشفّرًا."</string>
+    <string name="vpn_phone_choose">"اختيار ملف"</string>
+    <string name="vpn_phone_received">"تم الإرسال. تحقق من التلفزيون."</string>
+    <string name="vpn_phone_too_large">"هذا الملف كبير جدًا. حجم ملفات VPN أقل من 1 ميغابايت."</string>
+    <string name="vpn_phone_nothing">"اختر ملفًا أولًا."</string>
+    <string name="vpn_phone_private_note">"يحتوي الملف على مفاتيح VPN. ينتقل مباشرة إلى تلفزيونك ولا يُحفظ في أي مكان آخر."</string>
+</resources>

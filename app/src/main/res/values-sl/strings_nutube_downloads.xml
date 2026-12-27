@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Prenesi</string>
+    <string name="nutube_downloaded">Preneseno</string>
+    <string name="nutube_dl_where_shown">Shranjeno v Prenosi › Videi</string>
+    <string name="nutube_dl_saved">Shranjeno v Prenose</string>
+    <string name="nutube_dl_in_progress">Prenašanje…</string>
+    <string name="nutube_dl_finding">Iskanje kakovosti…</string>
+    <string name="nutube_dl_save_to">Shrani v</string>
+    <string name="nutube_dl_save_videos_to">Kam shraniti videe nuTube</string>
+    <string name="nutube_dl_save_videos_hint">Kam gredo prenosi iz nuTube. Če ne izberete ločene mape, so z drugimi prenosi.</string>
+    <string name="nutube_dl_same_as_downloads">Enako kot Filmi in serije</string>
+    <string name="nutube_dl_own_folder">Lastna mapa</string>
+    <string name="nutube_dl_videos">Videi</string>
+    <string name="nutube_dl_none_saved">Še ni prenesenih videov. V predvajalniku nuTube uporabite Prenesi.</string>
+    <string name="nutube_dl_watched">Ogledano %1$d %%</string>
+    <string name="nutube_dl_resume">Nadaljuj</string>
+    <string name="nutube_dl_play_from_start">Predvajaj od začetka</string>
+    <string name="nutube_dl_open_channel">Odpri kanal</string>
+    <string name="nutube_dl_err_expired">Povezava za prenos tega videa je potekla. Odprite ga v nuTube in znova izberite Prenesi.</string>
+    <string name="nutube_dl_err_sound">Ta video nima zvočne datoteke za shranjevanje.</string>
+    <string name="nutube_dl_err_live">Prenosov v živo ni mogoče prenesti.</string>
+    <string name="nutube_dl_err_none">Tega videa ni mogoče prenesti.</string>
+</resources>

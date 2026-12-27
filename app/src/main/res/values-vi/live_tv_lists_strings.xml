@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Lưu</string>
+    <string name="live_tv_list_channels_title">"Kênh danh sách"</string>
+    <string name="live_tv_list_channels_description">"Kênh danh sách phát lần lượt các tựa phim trong những danh sách bạn chọn, giống như truyền hình trực tiếp. Phim bộ sẽ phát tập tiếp theo."</string>
+    <string name="live_tv_list_channel_new">"Kênh danh sách mới"</string>
+    <string name="live_tv_list_channel_edit">"Sửa kênh danh sách"</string>
+    <string name="live_tv_list_channel_name_hint">"Tên kênh (không bắt buộc)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Danh sách trong kênh này"</string>
+    <string name="live_tv_list_channel_loading_lists">"Đang tìm danh sách của bạn…"</string>
+    <string name="live_tv_list_channel_no_lists">"Không tìm thấy danh sách nào. Hãy cài một tiện ích có danh mục hoặc tạo bộ sưu tập."</string>
+    <string name="live_tv_list_channel_delete">"Xóa kênh"</string>
+    <string name="live_tv_list_channel_none">"Chưa có kênh danh sách nào"</string>
+    <string name="live_tv_list_channel_summary">"%1$d danh sách"</string>
+    <string name="live_tv_list_finding">"Đang tìm luồng phát cho %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox đang tải %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Không phát được kênh này: %1$s"</string>
 </resources>

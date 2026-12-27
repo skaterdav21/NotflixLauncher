@@ -1,6 +1,12 @@
 package com.nuvio.tv.ui.screens.detail
 
 import androidx.compose.material.icons.filled.Check
+import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.mobile.MOBILE_DETAIL_NAME_ROOM
+import com.nuvio.tv.mobile.MobileDetailHero
+import com.nuvio.tv.mobile.mobileActions
+import com.nuvio.tv.mobile.mobileDetailPictureHeight
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -31,10 +37,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -57,7 +63,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -89,16 +94,16 @@ import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.tv.material3.Border
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.platform.LocalConfiguration
@@ -106,13 +111,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.ui.util.localizedGenreLabel
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
+/** Room for the first button's focus ring and growth inside the scrolling row. */
+private val ACTION_ROW_FOCUS_ROOM = 12.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -134,14 +147,16 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
+    /** The id the page was opened with, which Discover may have kept the rating under. */
+    openedWithId: String? = null,
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
     previousSeasonForRecap: Int? = null,
     onPlaySeasonRecap: ((Int) -> Unit)? = null,
     showRandomEpisodeButton: Boolean = false,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
-    shuffleActionPending: Boolean = false,
     onRandomEpisodeClick: () -> Unit = {},
+    shuffleActionPending: Boolean = false,
     randomEpisodeFocusRequester: FocusRequester? = null,
     hideLogoDuringTrailer: Boolean = false,
     mdbListRatings: MDBListRatings? = null,
@@ -228,7 +243,7 @@ fun HeroContentSection(
                 onDownloadMovie?.let {
                     ActionIconButton(
                         icon = Icons.Default.GetApp,
-                        contentDescription = "Download movie",
+                        contentDescription = stringResource(R.string.home_action_download_movie),
                         onClick = it,
                         onFocused = onHeroActionFocused
                     )
@@ -248,12 +263,12 @@ fun HeroContentSection(
                 onFocused = onHeroActionFocused
             )
 
-            // Live TV fork: the bell puts it on your Calendar (new episodes on Home).
+            // The bell puts it on your Calendar (new episodes on Home).
             com.nuvio.tv.livetv.calendar.rememberCalendarBell(meta)?.let { bell ->
                 ActionIconButton(
                     icon = if (bell.on) Icons.Default.NotificationsActive
                     else Icons.Default.NotificationsNone,
-                    contentDescription = if (bell.on) "Turn off the bell" else "Ring the bell: new episodes on Home and in your Calendar",
+                    contentDescription = if (bell.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.detail_ring_bell_long),
                     onClick = bell.toggle,
                     selected = bell.on,
                     selectedContainerColor = Color.White,
@@ -292,6 +307,12 @@ fun HeroContentSection(
                 )
             }
 
+            DiscoverDetailRating(
+                title = DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster),
+                aliasId = openedWithId,
+                onFocused = onHeroActionFocused
+            )
+
             if (trailerAvailable) {
                 ActionIconButtonPainter(
                     painter = trailerPainter,
@@ -312,11 +333,12 @@ fun HeroContentSection(
 
             if (showRandomEpisodeButton) {
                 ActionIconButton(
-                    icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
+                    icon = Icons.Default.Casino,
                     contentDescription = stringResource(
                         if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title
                     ),
                     onClick = { if (!shuffleActionPending) onRandomEpisodeClick() },
+                    selected = episodeShuffle.enabled,
                     focusRequester = randomEpisodeFocusRequester,
                     onFocused = onHeroActionFocused
                 )
@@ -424,15 +446,22 @@ fun HeroContentSection(
     // on screens taller than the hero (lower-density TV boxes).
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val mobileHero = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
+    val mobilePicture = mobileDetailPictureHeight()
+    // A phone's hero starts at the foot of the picture and is as tall as what's in it.
+    val mobileTop by animateDpAsState(
+        targetValue = if (mobileHero && !isTrailerPlaying) mobilePicture - MOBILE_DETAIL_NAME_ROOM else 0.dp,
+        animationSpec = tween(600),
+        label = "heroMobileTop" // theme-check: ok: animation debug label
+    )
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // The phone's picture fills the top of the page
+        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) mobilePicture else 540.dp,
         animationSpec = tween(600),
         label = "heroHeight"
     )
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(heroHeight),
+            .then(if (mobileHero) Modifier.heightIn(min = heroHeight).padding(top = mobileTop) else Modifier.height(heroHeight)),
         verticalArrangement = Arrangement.Bottom
     ) {
         Column(
@@ -472,7 +501,7 @@ fun HeroContentSection(
                         style = MaterialTheme.typography.displayMedium,
                         color = NuvioTheme.colors.TextPrimary,
                         textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
-                        modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
+                        modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.sm)
                     )
                 }
             }
@@ -501,20 +530,28 @@ fun HeroContentSection(
                     transitionSpec = { tween(NuvioMotion.tokens.durations.overlay) },
                     label = "heroActionsAlpha" // theme-check: ok: animation debug label
                 ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
-                Column(
-                    modifier = Modifier.graphicsLayer {
-                        alpha = actionsAlpha
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
-                    }
+                val shown = Modifier.graphicsLayer {
+                    alpha = actionsAlpha
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                }
+                if (mobileHero) MobileDetailHero(
+                    meta = meta, facts = remember(meta, showFullReleaseDate) { heroFacts(context, meta, showFullReleaseDate) },
+                    ratings = mdbListRatings ?: MDBListRatings(imdb = meta.imdbRating?.toDouble().takeIf { !hideMetaInfoImdb }, tmdb = tmdbRating?.toDouble()), ratingOrder = mdbListRatingOrder,
+                    actions = mobileActions(
+                        meta, openedWithId, isInLibrary, onToggleLibrary, onLibraryLongPress, canToggleWatched, isMovieWatched, isMovieWatchedPending, onToggleMovieWatched,
+                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, onRandomEpisodeClick.takeIf { showRandomEpisodeButton }, episodeShuffle.enabled
+                    ),
+                    sourceLine = sourceLine, onShowFullDescription = onShowFullDescription, onTruncationChanged = onTruncationChanged, modifier = shown
                 ) {
+                    PlayButton(
+                        modifier = Modifier.fillMaxWidth(), text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable), enabled = isPlayEnabled,
+                        onClick = onPlayClick, onLongPress = onPlayLongPress, focusRequester = playButtonFocusRequester, restoreFocusToken = restorePlayFocusToken,
+                        onFocusRestored = { onHeroActionFocused(); onPlayFocusRestored() }
+                    )
+                } else Column(modifier = shown) {
                     actions()
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-
-                    if (mobileHero) { // Year, runtime and rating come right after the buttons, like the official app
-                        MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, hideGenres = true)
-                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                    }
 
                     // When the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
@@ -529,7 +566,7 @@ fun HeroContentSection(
                             color = NuvioTheme.extendedColors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.fillMaxWidth(if (mobileHero) 1f else 0.6f)
+                            modifier = Modifier.fillMaxWidth(0.6f)
                         )
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
@@ -550,12 +587,12 @@ fun HeroContentSection(
                             onFocused = onHeroActionFocused,
                             onTruncationChanged = onTruncationChanged,
                             modifier = Modifier
-                                .fillMaxWidth(if (mobileHero) 1f else 0.6f)
+                                .fillMaxWidth(0.6f)
                                 .padding(bottom = NuvioTheme.spacing.md)
                         )
                     }
 
-                    if (!mobileHero) MetaInfoRow(
+                    MetaInfoRow(
                         meta = meta,
                         hideImdbRating = hideMetaInfoImdb,
                         showFullReleaseDate = showFullReleaseDate,
@@ -602,6 +639,7 @@ internal fun PlayButton(
         },
         modifier = modifier
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -658,15 +696,19 @@ internal fun PlayButton(
             disabledContentColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f)
         ),
         shape = ButtonDefaults.shape(
-            shape = RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.spacing.xxl)
+            shape = if (notflix) RoundedCornerShape(4.dp) else skinControlShape()
         ),
         border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.spacing.xxl)
-            )
+            focusedBorder = if (notflix) {
+                Border(
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    shape = RoundedCornerShape(4.dp)
+                )
+            } else {
+                nuvioTileRing(skinControlShape())
+            }
         ),
-        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else 1.1f), // No grow past the screen on a phone
+        scale = ButtonDefaults.scale(focusedScale = if (com.nuvio.tv.mobile.rememberIsMobileView()) 1f else NuvioTheme.skin.parts.buttonLift), // No grow past the screen on a phone
         contentPadding = PaddingValues(horizontal = if (notflix) 16.dp else NuvioTheme.spacing.xl, vertical = if (notflix) 10.dp else 14.dp)
     ) {
         Row(
@@ -720,19 +762,15 @@ private fun ActionIconButtonPainter(
             .focusProperties { up = FocusRequester.Cancel },
         colors = IconButtonDefaults.colors(
             containerColor = if (notflix) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else NuvioTheme.colors.Secondary,
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else heroActionFocusFill(),
             contentColor = if (notflix) androidx.compose.ui.graphics.Color.White else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (notflix) androidx.compose.ui.graphics.Color.White else NuvioTheme.colors.OnSecondary
+            focusedContentColor = if (notflix) androidx.compose.ui.graphics.Color.White else heroActionFocusInk()
         ),
         border = IconButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = CircleShape
-            )
+            focusedBorder = heroActionRing()
         ),
-        shape = IconButtonDefaults.shape(
-            shape = CircleShape
-        )
+        shape = IconButtonDefaults.shape(shape = skinControlShape()),
+        scale = IconButtonDefaults.scale(focusedScale = NuvioTheme.skin.parts.buttonLift)
     ) {
         Icon(
             painter = painter,
@@ -777,6 +815,7 @@ private fun ActionIconButton(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -821,19 +860,15 @@ private fun ActionIconButton(
             },
         colors = IconButtonDefaults.colors(
             containerColor = if (selected) selectedContainerColor else if (notflix) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else NuvioTheme.colors.Secondary,
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else heroActionFocusFill(),
             contentColor = if (selected) selectedContentColor else if (notflix) androidx.compose.ui.graphics.Color.White else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (notflix) androidx.compose.ui.graphics.Color.White else NuvioTheme.colors.OnSecondary
+            focusedContentColor = if (notflix) androidx.compose.ui.graphics.Color.White else heroActionFocusInk()
         ),
         border = IconButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = CircleShape
-            )
+            focusedBorder = heroActionRing()
         ),
-        shape = IconButtonDefaults.shape(
-            shape = CircleShape
-        )
+        shape = IconButtonDefaults.shape(shape = skinControlShape()),
+        scale = IconButtonDefaults.scale(focusedScale = NuvioTheme.skin.parts.buttonLift)
     ) {
         when {
             painter != null -> Icon(
@@ -856,8 +891,7 @@ private fun MetaInfoRow(
     meta: Meta,
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
-    tmdbRating: Float? = null,
-    hideGenres: Boolean = false // The phone shows the genres under the logo instead
+    tmdbRating: Float? = null
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
@@ -866,16 +900,7 @@ private fun MetaInfoRow(
             .joinToString(" • ") { localizedGenreLabel(context, it) }
     }
     val runtimeText = remember(meta.runtime) { meta.runtime?.let { formatRuntime(it) } }
-    val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) {
-        if (showFullReleaseDate && meta.type == ContentType.MOVIE) {
-            meta.released
-                ?.let { runCatching { java.time.OffsetDateTime.parse(it).toLocalDate() }.getOrNull() }
-                ?.let { val locale = java.util.Locale.getDefault(); java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy"), locale).format(java.util.Date(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli())) }
-                ?: formatYearRange(meta.releaseInfo)
-        } else {
-            formatYearRange(meta.releaseInfo)
-        }
-    }
+    val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) { heroYear(meta, showFullReleaseDate) }
     val imdbRating = if (hideImdbRating) null else meta.imdbRating
     val reserveImdbRatingHeight = meta.imdbRating != null
     val shouldShowImdbRating = imdbRating != null
@@ -937,7 +962,7 @@ private fun MetaInfoRow(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (meta.genres.isNotEmpty() && !hideGenres) {
+            if (meta.genres.isNotEmpty()) {
                 Text(
                     text = genresText,
                     modifier = Modifier.weight(1f, fill = false),
@@ -1053,7 +1078,7 @@ private fun HeroMetaBadge(
         modifier = Modifier
             .border(
                 border = BorderStroke(NuvioTheme.spacing.hairline, contentColor.copy(alpha = 0.55f)),
-                shape = RoundedCornerShape(6.dp)
+                shape = RoundedCornerShape(NuvioTheme.skin.parts.badgeCorner)
             )
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
         contentAlignment = Alignment.Center
@@ -1079,7 +1104,7 @@ private fun CombinedMetaBadge(
         modifier = Modifier
             .border(
                 border = BorderStroke(NuvioTheme.spacing.hairline, dividerColor),
-                shape = RoundedCornerShape(6.dp)
+                shape = RoundedCornerShape(NuvioTheme.skin.parts.badgeCorner)
             )
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
@@ -1130,6 +1155,17 @@ private fun isSelectOrMenuKey(keyCode: Int): Boolean {
     return isSelectKey(keyCode) || keyCode == AndroidKeyEvent.KEYCODE_MENU
 }
 
+
+/** When it came out: a film's whole date with [fullDate], otherwise the year or years. */
+private fun heroYear(meta: Meta, fullDate: Boolean): String? = meta.released?.takeIf { fullDate && meta.type == ContentType.MOVIE }
+    ?.let { runCatching { java.time.OffsetDateTime.parse(it).toLocalDate() }.getOrNull() }
+    ?.let { val locale = Locale.getDefault(); java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy"), locale).format(java.util.Date(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli())) }
+    ?: formatYearRange(meta.releaseInfo)
+
+/** A phone's one line about a title: its genre, when it came out, how long it is and who it is for. */
+private fun heroFacts(context: android.content.Context, meta: Meta, fullDate: Boolean): List<String> = listOfNotNull(
+    meta.genres.firstOrNull()?.let { localizedGenreLabel(context, it) }, heroYear(meta, fullDate), meta.runtime?.let(::formatRuntime), meta.ageRating?.trim()
+).filter { it.isNotBlank() }
 
 private fun formatYearRange(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null

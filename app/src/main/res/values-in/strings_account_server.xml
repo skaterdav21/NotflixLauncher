@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_subtitle">"Menggunakan %1$s. Hubungkan ke server Nuvio milik sendiri atau beralih kembali."</string>
+    <string name="account_server_official">"server resmi Nuvio"</string>
+    <string name="account_server_title">"Server"</string>
+</resources>

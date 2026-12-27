@@ -126,4 +126,14 @@
     <string name="iptv_gx_logo_phone_title">%1$s 的標誌</string>
     <string name="iptv_gx_logo_phone_prompt">請貼上標誌的網址（以 .png、.jpg、.svg… 結尾的圖片連結），然後點按“傳送到電視”。</string>
     <string name="iptv_gx_logo_not_address">這不是網址（應以 http:// 或 https:// 開頭）。請在手機上重試。</string>
+    <string name="iptv_gx_logo_src_library">"%1$s 媒體庫"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="other">"此分組中有 %d 個最愛"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="other">"將 %d 個頻道複製到…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="other">"已將 %1$d 個頻道複製到 %2$s"</item>
+    </plurals>
 </resources>

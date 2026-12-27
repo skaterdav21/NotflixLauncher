@@ -126,4 +126,14 @@
     <string name="iptv_gx_logo_phone_title">Logo cho %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Dán địa chỉ web của logo (liên kết hình ảnh kết thúc bằng .png, .jpg, .svg…), rồi chạm Gửi tới TV.</string>
     <string name="iptv_gx_logo_not_address">Đó không phải là địa chỉ web (địa chỉ phải bắt đầu bằng http:// hoặc https://). Hãy thử lại từ điện thoại của bạn.</string>
+    <string name="iptv_gx_logo_src_library">"Thư viện %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="other">"%d mục yêu thích trong nhóm này"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="other">"Sao chép %d kênh vào…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="other">"Đã sao chép %1$d kênh vào %2$s"</item>
+    </plurals>
 </resources>

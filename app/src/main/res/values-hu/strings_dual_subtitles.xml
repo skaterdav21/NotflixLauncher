@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Ki"</string>
+    <string name="dual_sub_size">"Méret"</string>
+    <string name="dual_sub_color">"Szín"</string>
+    <string name="dual_sub_color_white">"Fehér"</string>
+    <string name="dual_sub_title">"Második felirat"</string>
+    <string name="dual_sub_slot_1">"1. felirat"</string>
+    <string name="dual_sub_slot_2">"2. felirat"</string>
+    <string name="dual_sub_same_as_main">"Mint a fő felirat"</string>
+    <string name="dual_sub_color_soft_yellow">"Halványsárga"</string>
+    <string name="dual_sub_color_grey">"Szürke"</string>
+    <string name="dual_sub_above_main">"A fő felirat felett"</string>
+    <string name="dual_sub_top">"Képernyő teteje"</string>
+    <string name="dual_sub_auto">"Automatikus megjelenítés"</string>
+    <string name="dual_sub_auto_desc">"Bekapcsol egy második feliratot ezen a nyelven, ha van a videóhoz"</string>
+    <string name="dual_sub_settings_desc">"A fő felirattal együtt látszik, saját stílussal. A lejátszó feliratmenüjében választhatsz, a 2. felirat lapon. Csak ExoPlayerrel."</string>
+    <string name="dual_sub_color_yellow">"Sárga"</string>
+    <string name="dual_sub_color_cyan">"Cián"</string>
+    <string name="dual_sub_color_green">"Zöld"</string>
+    <string name="dual_sub_position">"Pozíció"</string>
+</resources>

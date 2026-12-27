@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcherが停止しました</string>
     <string name="iptv_crash_restart">アプリを再起動</string>
     <string name="iptv_crash_close">閉じる</string>
+    <string name="iptv_crash_how_to_send">"レポートの送り方：スマホをこのテレビと同じWi-Fiに接続し、カメラでコードをスキャンして「短いレポートをコピー」をタップし、メッセージに貼り付けます。Wi-Fiがない場合はこの画面を撮影してください。上/下でスクロールします。"</string>
 </resources>

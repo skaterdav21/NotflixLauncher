@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Các nội dung từ máy chủ đa phương tiện của bạn không thể được thêm vào thư viện này. Bật “Sử dụng tiện ích siêu dữ liệu” cho máy chủ để lưu chúng vào đây.</string>
     <string name="library_source_servers">Máy chủ</string>
     <string name="library_servers_empty_title">Không có thư viện nào được chọn</string>
-    <string name="library_servers_empty_message">Chọn thư viện nào sẽ hiển thị trong Cài đặt, tại mục Nội dung &amp; Khám phá, rồi đến Máy chủ đa phương tiện.</string>
+    <string name="library_servers_empty_message">Chọn thư viện nào sẽ hiển thị trong Cài đặt, tại mục Nội dung &amp; Tiện ích, rồi đến Máy chủ đa phương tiện.</string>
     <string name="library_server_load_failed">Không thể tải %1$s</string>
     <string name="plex_add_description">Đăng nhập bằng mã tại plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Liên kết TV này với tài khoản Plex của bạn. Mật khẩu Plex của bạn sẽ không bao giờ được nhập tại đây.</string>
+    <string name="plex_sign_in_subtitle">Liên kết thiết bị này với tài khoản Plex của bạn. Mật khẩu Plex của bạn sẽ không bao giờ được nhập tại đây.</string>
     <string name="servers_code_starting">Đang lấy mã…</string>
     <string name="plex_code_instructions">Trên điện thoại hoặc máy tính, mở %1$s, đăng nhập vào Plex và nhập mã này.</string>
     <string name="plex_code_waiting">Đang chờ nhập mã…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Chuyển tiếp Plex</string>
     <string name="plex_reach_offline">Ngoại tuyến</string>
     <string name="plex_reach_relay_detail">Tính năng Chuyển tiếp Plex làm giới hạn chất lượng video</string>
-    <string name="plex_reach_offline_detail">Không thể kết nối từ TV này</string>
+    <string name="plex_reach_offline_detail">Không thể kết nối từ thiết bị này</string>
     <string name="plex_users_title">Chọn người dùng Plex Home</string>
     <string name="plex_users_subtitle">Ai đang xem trên %1$s?</string>
     <string name="plex_user_admin">Quản trị viên</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Nhập địa chỉ bạn dùng để mở Silo trong trình duyệt.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Đang tìm Silo…</string>
-    <string name="silo_code_subtitle">Phê duyệt TV này trên %1$s bằng điện thoại hoặc máy tính.</string>
+    <string name="silo_code_subtitle">Phê duyệt thiết bị này trên %1$s bằng điện thoại hoặc máy tính.</string>
     <string name="silo_code_instructions">Quét mã hoặc mở địa chỉ này trên thiết bị đã đăng nhập rồi nhập mã.</string>
     <string name="silo_code_waiting">Đang chờ phê duyệt…</string>
     <string name="silo_code_denied">Đã từ chối yêu cầu đăng nhập này.</string>

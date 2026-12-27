@@ -6,8 +6,12 @@
     <string name="iptv_mx_view_label">Προβολή: %1$s</string>
     <string name="iptv_mx_show_more">Εμφάνιση %1$d ακόμα</string>
     <string name="iptv_mx_ch_line">ΚΑΝ: %1$s</string>
-    <string name="iptv_mx_tag_playing">ΠΑΙΖΕΙ</string>
     <string name="iptv_mx_watching">Παρακολουθώ</string>
     <string name="iptv_mx_channels">Κανάλια</string>
     <string name="iptv_mx_a11y_playing">Παίζει</string>
+    <string name="iptv_mx_tag_upcoming">"ΠΡΟΣΕΧΩΣ"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Ταιριάζει άλλο %d κανάλι"</item>
+        <item quantity="other">"Ταιριάζουν άλλα %d κανάλια"</item>
+    </plurals>
 </resources>

@@ -154,7 +154,7 @@ private fun update(
                 // YouTube slows down whole-file reads, and reading it for thumbnails took the
                 // speed the video itself needed.
                 url.substringAfter("://").substringBefore('/').endsWith("googlevideo.com", true) ->
-                    SeekThumbs.unsupported(owner, "No thumbnails for YouTube videos")
+                    SeekThumbs.unsupported(owner, SeekThumbs.MSG_YOUTUBE)
                 isHlsLink(url) && seen.durationMs > 0L -> SeekThumbs.open(
                     context, owner,
                     SeekThumbs.Source.Hls(url, c.playingChannel?.headers.orEmpty(), "sports-hls|$file|${url.hashCode()}|${seen.durationMs / 1000}"),
@@ -188,44 +188,4 @@ internal fun isSegmentedLink(url: String): Boolean {
         path.contains("/hls/") || path.contains("/dash/")
 }
 
-/**
- * The seek thumbnail over the Live TV player's seek bar: shown while you're moving through the
- * video (a jump of more than a few seconds, bar selected or not), for 2 seconds after.
- */
-@Composable
-fun LiveTvTimelineThumb(
-    startMs: Long,
-    endMs: Long,
-    positionMs: Long,
-    grabbed: Boolean,
-    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
-) {
-    val last = remember { longArrayOf(Long.MIN_VALUE) }
-    var seekingUntil by remember { androidx.compose.runtime.mutableLongStateOf(0L) }
-    var now by remember { androidx.compose.runtime.mutableLongStateOf(0L) }
-    LaunchedEffect(positionMs, grabbed) {
-        val previous = last[0]
-        last[0] = positionMs
-        // Any jump of more than a few seconds is a seek: Up-to-seek on the bar, or ◀ ▶ with it closed.
-        if (previous != Long.MIN_VALUE && kotlin.math.abs(positionMs - previous) > 6_000L) {
-            seekingUntil = android.os.SystemClock.elapsedRealtime() + 2_000L
-        }
-        now = android.os.SystemClock.elapsedRealtime()
-        val wait = seekingUntil - now
-        if (wait > 0) { delay(wait + 50); now = android.os.SystemClock.elapsedRealtime() }
-    }
-    val span = (endMs - startMs).coerceAtLeast(1L)
-    val rel = (positionMs - startMs).coerceIn(0L, span)
-    // The rewind buffer counts its pictures from its own start (clock time), not the bar's.
-    val origin = SeekThumbs.origin(SeekThumbs.Owner.LIVE)
-    val at = if (origin != null) (positionMs - origin).coerceAtLeast(0L) else rel
-    SeekThumbAbove(
-        owner = SeekThumbs.Owner.LIVE,
-        positionMs = at,
-        fraction = rel.toFloat() / span,
-        timeLabel = seekThumbTime(rel),
-        visible = now < seekingUntil,
-        modifier = modifier,
-    )
-}
 

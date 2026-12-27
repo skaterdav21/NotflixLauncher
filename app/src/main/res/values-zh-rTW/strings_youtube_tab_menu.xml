@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"隱藏"</string>
+    <string name="nutube_tab_hide_description">"可在設定 › nuTube › 可見標籤中恢復"</string>
+    <string name="nutube_tab_move_hint">"用左右鍵移動，然後按 OK 放下"</string>
+</resources>

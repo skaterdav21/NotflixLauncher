@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">Južna Azija</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">AACTA nagrade</string>
+    <string name="discover_award_cesar">Cezar</string>
+    <string name="discover_award_goya">Goja</string>
+    <string name="discover_award_david">David di Donatello</string>
+    <string name="discover_award_german">Nemačke filmske nagrade</string>
+    <string name="discover_award_japan_academy">Nagrada Japanske akademije</string>
+    <string name="discover_award_korea">Korejske filmske nagrade</string>
+    <string name="discover_award_golden_horse">Zlatni konj</string>
+    <string name="discover_award_india">Indijske filmske nagrade</string>
+    <string name="discover_award_ariel">Ariel</string>
+    <string name="discover_award_guldbagge">Guldbage</string>
+    <string name="discover_award_denmark">Danske filmske nagrade</string>
+    <string name="discover_award_amanda">Amanda</string>
+    <string name="discover_award_jussi">Jusi</string>
+    <string name="discover_award_bafta_nominees">BAFTA: nominovani</string>
+    <string name="discover_award_globes_nominees">Zlatni globus: nominovani</string>
+    <string name="discover_award_emmy_nominees">Emmys: nominovani</string>
+    <string name="discover_award_tab_picture">Najbolji film</string>
+    <string name="discover_award_tab_best_film">Najbolji film</string>
+    <string name="discover_award_tab_director">Režija</string>
+    <string name="discover_award_tab_actor">Glumac</string>
+    <string name="discover_award_tab_actress">Glumica</string>
+    <string name="discover_award_tab_international">Međunarodni</string>
+    <string name="discover_award_tab_limited">Miniserija</string>
+    <string name="discover_award_festivals">Pobednici festivala</string>
+    <string name="discover_award_european">Evropske filmske nagrade</string>
+    <string name="discover_award_spirit">Nagrade Independent Spirit</string>
+    <string name="discover_award_canada">Kanadske filmske nagrade</string>
+    <string name="discover_award_hong_kong">Filmske nagrade Hongkonga</string>
+    <string name="discover_award_golden_rooster">Nagrade Zlatni petao</string>
+    <string name="discover_award_silver_condor">Nagrade Srebrni kondor</string>
+    <string name="discover_award_grande_otelo">Nagrade Grande Otelo</string>
+    <string name="discover_award_tab_berlin">Berlin</string>
+    <string name="discover_award_tab_locarno">Lokarno</string>
+    <string name="discover_award_tab_san_sebastian">San Sebastijan</string>
+    <string name="discover_award_tab_karlovy_vary">Karlovi Vari</string>
+    <string name="discover_award_tab_tokyo">Tokio</string>
+    <string name="discover_award_tab_toronto">Toronto</string>
+    <string name="discover_award_tab_sundance">Sandens</string>
+    <string name="discover_slice_lunar_new_year">Filmovi za Lunarnu Novu godinu</string>
+</resources>

@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Prapa: zgjidh grupin</string>
     <string name="iptv_gx_reading_epg_lists">Po lexohen listat e kanaleve të udhëzuesve…</string>
     <string name="iptv_gx_save">Ruaj</string>
-    <string name="iptv_gx_pin_wrong">\"PIN i gabuar, provo përsëri\"</string>
+    <string name="iptv_gx_pin_wrong">"PIN i gabuar, provo përsëri"</string>
     <string name="iptv_gx_pin_remove">Vendosni PIN-in tuaj për të hequr kyçjen</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" është i kyçur. Vendosni PIN-in tuaj</string>
     <string name="iptv_gx_remove_lock">Hiq kyçjen</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Të shfaqen të gjitha kanalet?</string>
     <string name="iptv_gx_cancel">Anulo</string>
     <string name="iptv_gx_hide_all">Fshih të gjitha</string>
-    <string name="iptv_gx_show_all">\"Shfaq të gjitha\"</string>
+    <string name="iptv_gx_show_all">"Shfaq të gjitha"</string>
     <string name="iptv_gx_clear_recent">Pastro të shikuarat së fundi</string>
     <string name="iptv_gx_rename_group">Riemërto grupin…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Lëreni bosh për të përdorur emrin e listës së luajtjes</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">Fshi grupin</string>
     <string name="iptv_gx_no_program_info">Nuk ka informacion programi</string>
     <string name="iptv_gx_tag_new">E RE</string>
-    <string name="iptv_gx_a11y_moving">\"Po zhvendoset\"</string>
+    <string name="iptv_gx_a11y_moving">"Po zhvendoset"</string>
     <string name="iptv_gx_a11y_can_move">Mund të zhvendoset</string>
     <string name="iptv_gx_a11y_picked">Të zgjedhura</string>
     <string name="iptv_gx_a11y_shown">Shfaqur</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">Shto te të preferuarat</string>
     <string name="iptv_gx_h_edit_channel">Modifiko kanalin</string>
     <string name="iptv_gx_h_hide_arrange">Fshih dhe rregullo</string>
-    <string name="iptv_gx_h_guide">\"Udhëzuesi\"</string>
+    <string name="iptv_gx_h_guide">"Udhëzuesi"</string>
     <string name="iptv_gx_assigned">E caktuar: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatike: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatike: nuk u gjet udhëzues</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">Logo për %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Ngjitni adresën web të logos (një lidhje fotografie që mbaron me .png, .jpg, .svg…), pastaj prekni Dërgo te TV.</string>
     <string name="iptv_gx_logo_not_address">Kjo nuk është një adresë web (duhet të fillojë me http:// ose https://). Provoni sërish nga telefoni juaj.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteka %1$s"</string>
+    <string name="iptv_gx_tag_live">"DIREKT"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d i preferuar në këtë grup"</item>
+        <item quantity="other">"%d të preferuar në këtë grup"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopjo %d kanal te…"</item>
+        <item quantity="other">"Kopjo %d kanale te…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"U kopjua %1$d kanal te %2$s"</item>
+        <item quantity="other">"U kopjuan %1$d kanale te %2$s"</item>
+    </plurals>
 </resources>

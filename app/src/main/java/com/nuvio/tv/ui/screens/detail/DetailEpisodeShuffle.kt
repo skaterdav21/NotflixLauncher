@@ -21,7 +21,7 @@ internal fun applyDetailShuffle(
 ): MetaDetailsUiState {
     val meta = state.meta ?: return state
     val settings = profile.settings(meta.id, meta.apiType)
-    val result = state.copy(randomEpisodeEnabled = profile.available, episodeShuffle = settings, shufflePoolEmpty = false)
+    val result = state.copy(episodeShuffle = settings)
     if (!settings.enabled) {
         shuffle.clearSelection(profile.profileId, meta.id, ShuffleSurface.DETAIL)
         return result
@@ -39,17 +39,17 @@ internal fun applyDetailShuffle(
             displayText = context.getString(R.string.detail_btn_resume_episode, resume.season, resume.episode)
         ))
     }
-    val selected = shuffle.select(
-        profile.profileId, meta.id, meta.videos, settings.includeWatched,
+    fun select(includeWatched: Boolean) = shuffle.select(
+        profile.profileId, meta.id, meta.videos, includeWatched,
         state.watchedEpisodes, state.episodeProgressMap, ShuffleSurface.DETAIL, visit = visit
     )
+    // Once every episode has been seen, the ones already watched come round again.
+    val selected = select(settings.includeWatched) ?: select(includeWatched = true) ?: return result
     return result.copy(
-        shufflePoolEmpty = selected == null,
         nextToWatch = NextToWatch(
-            watchProgress = null, isResume = false, nextVideoId = selected?.id,
-            nextSeason = selected?.season, nextEpisode = selected?.episode,
-            displayText = if (selected == null) context.getString(R.string.shuffle_change_selection)
-                else context.getString(R.string.detail_btn_play_episode, selected.season, selected.episode)
+            watchProgress = null, isResume = false, nextVideoId = selected.id,
+            nextSeason = selected.season, nextEpisode = selected.episode,
+            displayText = context.getString(R.string.detail_btn_play_episode, selected.season, selected.episode)
         )
     )
 }

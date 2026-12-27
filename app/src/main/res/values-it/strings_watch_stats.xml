@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Statistiche di visione</string>
+    <string name="watch_stats_title">Statistiche</string>
     <string name="watch_stats_entry_detail">Totali visti e attività di visione per profilo</string>
     <string name="watch_stats_track">Registra l\'attività di visione</string>
-    <string name="watch_stats_track_detail">Salva conteggi riproduzioni e tempo di visione su questa TV per tutti i profili. Disattivato per impostazione predefinita.</string>
+    <string name="watch_stats_track_detail">Salva conteggi riproduzioni e tempo di visione su questo dispositivo per tutti i profili. Disattivato per impostazione predefinita.</string>
     <string name="watch_stats_profile">Profilo</string>
     <string name="watch_stats_check_access">Verifica accesso profilo…</string>
     <string name="watch_stats_pin_required">PIN richiesto</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Caricamento statistiche…</string>
     <string name="watch_stats_read_failed">Impossibile caricare le statistiche.</string>
     <string name="watch_stats_watched_totals">Totali visti a vita</string>
-    <string name="watch_stats_watched_detail">Dalla cronologia vista di questo profilo su questa TV. La cronologia Trakt o Simkl potrebbe essere incompleta qui.</string>
+    <string name="watch_stats_watched_detail">Dalla cronologia vista di questo profilo su questo dispositivo. La cronologia Trakt o Simkl potrebbe essere incompleta qui.</string>
     <string name="watch_stats_movies">Film visti</string>
     <string name="watch_stats_episodes">Episodi visti</string>
     <string name="watch_stats_shows">Serie viste</string>
-    <string name="watch_stats_activity">Attività di visione su questa TV</string>
+    <string name="watch_stats_activity">Attività di visione su questo dispositivo</string>
     <string name="watch_stats_paused">Il monitoraggio è disattivato. L\'attività già tracciata è ancora disponibile.</string>
     <string name="watch_stats_no_activity">Nessuna attività di visione registrata per questo periodo.</string>
     <string name="watch_stats_live_time">Tempo di TV in diretta</string>

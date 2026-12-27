@@ -38,6 +38,7 @@ import androidx.compose.ui.zIndex
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun NextEpisodeEndPromptOverlay(
@@ -79,7 +80,8 @@ fun NextEpisodeEndPromptOverlay(
                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.SemiBold,
                     fontFamily = if (notflix) com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont else null),
                 color = Color.White,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                modifier = Modifier.spokenHeading()
             )
 
             Text(
@@ -94,7 +96,7 @@ fun NextEpisodeEndPromptOverlay(
             Text(
                 text = stringResource(R.string.next_episode_label),
                 style = MaterialTheme.typography.labelLarge,
-                color = Color.White.copy(alpha = 0.46f),
+                color = Color.White.copy(alpha = 0.62f),
                 textAlign = TextAlign.Center
             )
 

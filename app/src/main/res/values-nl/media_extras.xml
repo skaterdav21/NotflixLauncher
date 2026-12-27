@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Muziek</string>
+    <string name="media_music_hint">Blader door nummers, albums en afspeellijsten, of speel muziek van een USB-stick en eigen servers.</string>
+    <string name="media_keep_video_playing">Video\'s laten doorspelen bij Terug</string>
+    <string name="media_keep_video_playing_hint">Als je een YouTube-video verlaat, blijft het geluid spelen terwijl je bladert. Staat dit uit, dan stopt de video, tenzij je de achtergrondknop van de speler gebruikt.</string>
+    <string name="media_one_credit">NuTube en Muziek zijn aangepast van de oorspronkelijke tv-video- en muziekfuncties van zoga2o3-ops, samde en de bijdragers van Nuvio One. Hun oorspronkelijke code valt onder GPLv3. YouTube is een handelsmerk van Google LLC. Deze app is onafhankelijk en wordt niet door Google onderschreven.</string>
+    <string name="media_bitchord_credit">Muziekbibliotheek, songteksten, nummerherkenning en afspeelontwerp uit BitChord van Kushagra Singh en bijdragers, aangepast via Nuvio One (GPLv3). Bronnen voor songteksten zijn onder meer LRCLIB, Better Lyrics, Bini Lyrics en YouTube Music.</string>
+    <string name="media_smarttube_credit">De gedeelde media-engine komt uit SmartTube van Yurii Liskov en bijdragers, via Nuvio One. MediaServiceCore en SharedModules gebruiken de MIT-licentie. De engine bevat Apache Commons IO, EclipseSource J2V8 en de JavaScript-engine V8.</string>
+    <string name="media_sponsorblock_credit">Segmentgegevens van SponsorBlock door Ajay Ramachandran en bijdragers uit de community (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternatieve titels en miniaturen van DeArrow door Ajay Ramachandran en bijdragers uit de community (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Muziek gebruikt Schibsted Grotesk van de Schibsted-Grotesk Project Authors onder de SIL Open Font License 1.1.</string>
+</resources>

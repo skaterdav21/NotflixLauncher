@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Tippen: Spielinfos  ·  Gedrückt halten: ansehen"</string>
+    <string name="sportsui_hint_touch_window">"Tippen: Spielinfos  ·  Gedrückt halten: im Player ansehen"</string>
+    <string name="sportsui_hold_game_touch">"Halte ein Spiel gedrückt oder öffne es und wähle einen Sender"</string>
+</resources>

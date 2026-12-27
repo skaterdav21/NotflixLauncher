@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Kopijuoti API raktus"</string>
+    <string name="profile_copy_api_keys_subtitle">"Papildo raktais, kurių šiam profiliui trūksta. Turimi raktai paliekami."</string>
+    <string name="profile_copy_live_tv_title">"Kopijuoti Live TV"</string>
+    <string name="profile_keep_matched_title">"Laikyti vienodus"</string>
+</resources>

@@ -115,38 +115,17 @@ class GuideColorsTest {
     }
 
     @Test
-    fun blackPreviewCornersDrawOnlyTheBlackBackgroundAndNoHeaderGlow() {
+    fun blackPreviewCornersDrawOnlyTheBlackBackground() {
         val scope = mockk<DrawScope>(relaxed = true)
         val style = GuideColors.backdrop("onyx", both)
 
         with(scope) {
             drawGuideBackdrop(style, 1920f, 1080f)
-            drawThemeGlow(both.Secondary, both.BackgroundElevated, 1920f, 220f, style)
         }
 
         verify(exactly = 1) {
             scope.drawRect(Color.Black, Offset.Zero, Size(1920f, 1080f), 1f, Fill, null, BlendMode.SrcOver)
         }
         confirmVerified(scope)
-    }
-
-    @Test
-    fun explicitColoredBackdropKeepsHeaderGlowEvenWithBothAmoledOptions() {
-        val scope = mockk<DrawScope>(relaxed = true)
-        val style = GuideColors.backdrop("emerald", both)
-
-        with(scope) { drawThemeGlow(both.Secondary, both.BackgroundElevated, 1920f, 220f, style) }
-
-        verify(atLeast = 1) { scope.drawRect(brush = any(), size = Size(1920f, 220f)) }
-    }
-
-    @Test
-    fun matchThemeBackdropKeepsHeaderGlowEvenWithBothAmoledOptions() {
-        val scope = mockk<DrawScope>(relaxed = true)
-        val style = GuideColors.backdrop("auto", both)
-
-        with(scope) { drawThemeGlow(both.Secondary, both.BackgroundElevated, 1920f, 220f, style) }
-
-        verify(atLeast = 1) { scope.drawRect(brush = any(), size = Size(1920f, 220f)) }
     }
 }

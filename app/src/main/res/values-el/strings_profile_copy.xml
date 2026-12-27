@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Αντιγραφή κλειδιών API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Συμπληρώνει όσα κλειδιά λείπουν από αυτό το προφίλ. Όσα έχει ήδη διατηρούνται."</string>
+    <string name="profile_copy_live_tv_title">"Αντιγραφή Live TV"</string>
+    <string name="profile_keep_matched_title">"Διατήρηση ίδιων"</string>
+</resources>

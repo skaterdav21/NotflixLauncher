@@ -16,6 +16,7 @@ import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.SubtitleStyleSettings
@@ -405,7 +406,7 @@ class TrailerPlayerPool @Inject constructor(
 
     /** Trailer cap for this device tier, lowered further when the user set a smaller Target Buffer Size. */
     private fun trailerTargetBufferMb(settings: PlayerSettings?): Int {
-        val tierCapMb = if (MemoryBudget.isLowRamTier) LOW_RAM_TRAILER_BUFFER_MB else TRAILER_BUFFER_MB
+        val tierCapMb = if (PerformanceMode.smallBox || MemoryBudget.isLowRamTier) LOW_RAM_TRAILER_BUFFER_MB else TRAILER_BUFFER_MB
         val userTargetMb = settings
             ?.takeIf { it.bufferEngineEnabled && !it.bufferBudgetManaged }
             ?.let { MemoryBudget.effectiveBufferMb(it.bufferSettings.targetBufferSizeMb) }

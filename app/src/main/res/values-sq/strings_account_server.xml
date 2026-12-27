@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_subtitle">"Po përdoret %1$s. Lidhu me serverin tënd Nuvio ose kthehu mbrapsht."</string>
+    <string name="account_server_official">"serveri zyrtar i Nuvio"</string>
+    <string name="account_server_title">"Serveri"</string>
+</resources>

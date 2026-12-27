@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">一番上へ移動</string>
+    <string name="mui_move_to_bottom">一番下へ移動</string>
+    <string name="mui_checklist_keys">左: なし · 右: すべて · 戻る: 保存</string>
+    <string name="mui_cups">カップ戦</string>
+    <string name="mui_highlights_recaps">ハイライトとまとめ</string>
+    <string name="mui_league_hold_ok">リーグでOKを長押しするとオプション</string>
+    <string name="mui_where_to_watch">視聴できる場所</string>
+    <string name="mui_trailers_highlights">予告編とハイライト</string>
+    <string name="mui_no_ufc_events">UFCのイベントはまだありません。</string>
+    <string name="mui_no_video_event">このイベントの動画はまだありません</string>
+    <string name="mui_none_of_channels">まだこれを放送しているチャンネルはありません</string>
+    <string name="mui_top_bar">上部バー</string>
+    <string name="mui_top_bar_hint">OKでバーにボタンを追加・削除。バーのスポーツでOKを長押しすると移動できます。</string>
+    <string name="mui_remove_sport">スポーツを削除</string>
+    <string name="sports_row_remove_hint" formatted="true">この列から外します。戻すには「%1$s」を長押しします。</string>
+    <string name="sports_match_vs" formatted="true">%1$s 対 %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s @ %2$s</string>
+    <string name="sports_no_table_for" formatted="true">%1$s の順位表はありません</string>
+    <string name="sports_pick_day">日を選択</string>
+    <string name="side_menu_apps_sub">このデバイスのすべてのアプリ</string>
+    <string name="side_menu_nutube_sub">YouTube: ホーム、登録チャンネル、再生リスト、検索</string>
+    <string name="side_menu_music_sub">YouTube Music: 曲、歌詞、ダウンロード、ライブラリ</string>
+    <string name="side_menu_pinned_sub">固定したアプリ。鉛筆でメニューでの名前を変更できます。</string>
+    <string name="touch_thumbs_sub">タイトルをタップして評価を変更または消去</string>
+    <string name="touch_spoiler">タップしてネタバレを表示します。</string>
+    <string name="touch_ambient_sub">しばらく触れないと画面全体に背景画像を表示します</string>
+    <string name="touch_profile_idle_sub">Nuvio をしばらく使わないとプロフィール選択に戻ります。</string>
+    <string name="mui_remove_from_top_bar">上部バーから削除</string>
+    <string name="mui_unpin_league">%1$sの固定を解除</string>
+    <string name="mui_stop_following_league">%1$sのフォローをやめる</string>
+    <string name="mui_pin_league">%1$sを固定</string>
+    <string name="mui_league_off_hint">マイスポーツと順位表から外します</string>
+    <string name="mui_league_on_hint">マイスポーツと順位表に表示します</string>
+    <string name="mui_league_from_team">%1$sはフォロー中のチームによるものです</string>
+    <string name="mui_unfollow_team_hint">削除するにはチームのフォローをやめてください</string>
+    <string name="mui_no_league_matches">%1$sの試合はありません</string>
+    <string name="mui_league_unpinned">%1$sの固定を解除しました</string>
+    <string name="mui_league_pinned">%1$sを固定しました</string>
+    <string name="mui_league_removed">%1$sを削除しました</string>
+</resources>

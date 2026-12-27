@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">பிடித்த வகைகளிலிருந்து அகற்று</string>
+    <string name="live_category_favorite">பிடித்த வகைகளில் சேர்</string>
+    <string name="live_leagues_top">முன்னணி லீகுகள்</string>
+    <string name="live_leagues_international">சர்வதேச &amp; கண்டக் கோப்பைகள்</string>
+    <string name="live_leagues_club_cups">கிளப் கோப்பைகள்</string>
+    <string name="live_leagues_national">தேசிய அணி போட்டித்தொடர்கள்</string>
+    <string name="live_leagues_domestic">முன்னணி உள்நாட்டு லீகுகளும் கோப்பைகளும்</string>
+    <string name="live_leagues_womens_football">மகளிர் கால்பந்து</string>
+    <string name="live_leagues_all_mens">எல்லா ஆண்கள் போட்டிகளும்</string>
+    <string name="live_leagues_all_womens">எல்லா மகளிர் போட்டிகளும்</string>
+    <string name="live_leagues_mens">ஆண்கள் போட்டிகள்</string>
+    <string name="live_leagues_womens">மகளிர் போட்டிகள்</string>
+    <string name="live_leagues_hide_all">எல்லாப் போட்டிகளையும் மறை</string>
+    <string name="live_leagues_show_all">எல்லாப் போட்டிகளையும் காட்டு</string>
+    <string name="live_in_the_bar">பட்டையில்</string>
+    <string name="live_not_in_the_bar">பட்டையில் இல்லை</string>
+    <string name="live_official_trailer">அதிகாரப்பூர்வ ட்ரெய்லர்</string>
+    <string name="live_next_event">அடுத்த நிகழ்வு · %1$s</string>
+    <string name="live_showing_it">ஒளிபரப்புகிறது</string>
+    <string name="live_maybe_showing">ஒருவேளை</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">இந்த சாதனத்தில் கோப்புத் தேர்வி இல்லை. \'இந்த சாதனத்தில்\' என்பதை முயலவும்.</string>
+</resources>

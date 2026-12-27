@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Добавить с телефона"</string>
+    <string name="vpn_phone_add_detail">"Отсканируйте QR-код и выберите на телефоне файл WireGuard .conf, OpenVPN .ovpn или ZIP с сертификатами"</string>
+    <string name="vpn_phone_dialog_title">"Добавить профиль VPN с телефона"</string>
+    <string name="vpn_phone_steps">"1. Подключите телефон к той же сети Wi‑Fi, что и телевизор.\n2. Отсканируйте код камерой телефона.\n3. Выберите файл и нажмите «Отправить на телевизор»."</string>
+    <string name="vpn_phone_no_network">"Подключите телевизор к домашней сети или Wi‑Fi, чтобы добавить профиль VPN с телефона."</string>
+    <string name="vpn_phone_waiting">"Ждём ваш телефон…"</string>
+    <string name="vpn_phone_received_tv">"Профиль получен. Сохраняем…"</string>
+    <string name="vpn_phone_title">"Добавить профиль VPN"</string>
+    <string name="vpn_phone_heading">"Отправить профиль VPN на телевизор"</string>
+    <string name="vpn_phone_instructions">"Выберите WireGuard .conf, OpenVPN .ovpn или ZIP с сертификатами от VPN-провайдера. Телевизор проверит файл и сохранит его в зашифрованном виде."</string>
+    <string name="vpn_phone_choose">"Выбрать файл"</string>
+    <string name="vpn_phone_received">"Отправлено. Проверьте телевизор."</string>
+    <string name="vpn_phone_too_large">"Файл слишком большой. Профили VPN меньше 1 МБ."</string>
+    <string name="vpn_phone_nothing">"Сначала выберите файл."</string>
+    <string name="vpn_phone_private_note">"В файле ваши ключи VPN. Он отправляется прямо на телевизор и больше нигде не сохраняется."</string>
+    <string name="vpn_phone_send">"Отправить на ТВ"</string>
+</resources>

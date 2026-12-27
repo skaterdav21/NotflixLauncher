@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Dodaj s telefona"</string>
+    <string name="vpn_phone_send">"Pošljite na televizor"</string>
+    <string name="vpn_phone_add_detail">"Skenirajte kodo QR, nato na telefonu izberite WireGuard .conf, OpenVPN .ovpn ali ZIP s potrdili"</string>
+    <string name="vpn_phone_dialog_title">"Dodaj profil VPN s telefona"</string>
+    <string name="vpn_phone_steps">"1. Telefon povežite z istim omrežjem Wi‑Fi kot ta televizor.\n2. S kamero telefona skenirajte kodo.\n3. Izberite datoteko in tapnite Pošlji na televizor."</string>
+    <string name="vpn_phone_no_network">"Ta televizor povežite z domačim omrežjem Wi‑Fi ali drugim omrežjem, da dodate profil VPN s telefona."</string>
+    <string name="vpn_phone_waiting">"Čakanje na vaš telefon…"</string>
+    <string name="vpn_phone_received_tv">"Profil je prejet. Shranjevanje…"</string>
+    <string name="vpn_phone_title">"Dodaj profil VPN"</string>
+    <string name="vpn_phone_heading">"Pošljite profil VPN na televizor"</string>
+    <string name="vpn_phone_instructions">"Izberite WireGuard .conf, OpenVPN .ovpn ali ZIP s potrdili svojega ponudnika VPN. Televizor ga preveri in shrani šifriranega."</string>
+    <string name="vpn_phone_choose">"Izberi datoteko"</string>
+    <string name="vpn_phone_received">"Poslano. Poglejte na televizor."</string>
+    <string name="vpn_phone_too_large">"Ta datoteka je prevelika. Profili VPN so manjši od 1 MB."</string>
+    <string name="vpn_phone_nothing">"Najprej izberite datoteko."</string>
+    <string name="vpn_phone_private_note">"Datoteka vsebuje vaše ključe VPN. Gre naravnost na televizor in se ne shrani nikjer drugje."</string>
+</resources>

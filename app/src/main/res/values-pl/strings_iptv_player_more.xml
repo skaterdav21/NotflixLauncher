@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Napisy</string>
     <string name="iptv_pl_si_buffered">Zbuforowano</string>
     <string name="iptv_pl_si_source">Źródło</string>
+    <string name="iptv_pl_no_channel">"Brak kanału %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nie znaleziono źródeł"</string>
+    <string name="iptv_pl_switching_source">"Zmiana źródła…"</string>
+    <string name="iptv_pl_source_failed">"Nie udało się odtworzyć tego źródła"</string>
+    <string name="iptv_pl_si_shape_ignored">"(kształt strumienia pominięty: podaje %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(kształt strumienia)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

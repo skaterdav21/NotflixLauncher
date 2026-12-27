@@ -15,6 +15,7 @@ import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.MetaRepository
+import com.nuvio.tv.parkMain
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -25,9 +26,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -76,7 +77,7 @@ class HomeEnrichmentRetryTest {
     fun tearDown() {
         created.forEach { it.viewModelScope.cancel() }
         created.clear()
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     @Test
@@ -97,10 +98,9 @@ class HomeEnrichmentRetryTest {
         focusAndSettle(viewModel, item(itemId))
 
         awaitCalls(calls, expected = 2, what = "a failed fetch should be retried on a later focus")
-        assertTrue(
-            "the successful retry should be recorded, so it is not fetched a third time",
+        awaitTrue("the successful retry should be recorded, so it is not fetched a third time") {
             itemId in viewModel.prefetchedExternalMetaIds
-        )
+        }
         assertTrue(
             "the item should not be left marked as failed",
             itemId !in viewModel.failedEnrichmentIds.value
@@ -150,7 +150,7 @@ class HomeEnrichmentRetryTest {
         awaitCalls(calls, 1, "TMDB succeeding should not stop the external fetch being attempted")
 
         // The state the second gate reads: TMDB resolved and is cached, external failed and is not.
-        assertTrue("TMDB should be cached after it resolved", itemId in viewModel.prefetchedTmdbIds)
+        awaitTrue("TMDB should be cached after it resolved") { itemId in viewModel.prefetchedTmdbIds }
         assertTrue(
             "a failed external fetch must not be cached",
             itemId !in viewModel.prefetchedExternalMetaIds
@@ -161,10 +161,9 @@ class HomeEnrichmentRetryTest {
         focusAndSettle(viewModel, item(itemId))
 
         awaitCalls(calls, 2, "a TMDB success must not suppress the external retry")
-        assertTrue(
-            "the external retry resolved, so it should now be cached too",
+        awaitTrue("the external retry resolved, so it should now be cached too") {
             itemId in viewModel.prefetchedExternalMetaIds
-        )
+        }
         coVerify(exactly = 1) { tmdbMetadataService.fetchEnrichment(eq("1399"), any(), any()) }
     }
 
@@ -396,6 +395,12 @@ class HomeEnrichmentRetryTest {
             }
         }.isSuccess
         assertEquals(what, expected, if (reached) expected else calls.get())
+    }
+
+    /** A call is counted before its result is recorded, so what the result changes is polled as well. */
+    private suspend fun awaitTrue(what: String, done: () -> Boolean) {
+        withTimeoutOrNull(5_000) { while (!done()) delay(25) }
+        assertTrue(what, done())
     }
 
     /**

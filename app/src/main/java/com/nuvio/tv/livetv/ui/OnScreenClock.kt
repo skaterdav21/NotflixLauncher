@@ -15,10 +15,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import kotlinx.coroutines.delay
 
@@ -51,9 +49,9 @@ internal fun BoxScope.OnScreenClock(settings: LiveTvSettings, visible: Boolean) 
     val left = settings.clockPosition.endsWith("left")
     val top = settings.clockPosition.startsWith("top")
     val size = when (settings.clockSize) {
-        "small" -> 16.sp
-        "large" -> 30.sp
-        else -> 22.sp
+        "small" -> LiveType.Title
+        "large" -> LiveType.Big
+        else -> LiveType.Large
     }
     LiveText(
         formatClock(now, settings.use24HourClock),
@@ -67,7 +65,7 @@ internal fun BoxScope.OnScreenClock(settings: LiveTvSettings, visible: Boolean) 
             .then(
                 if (settings.clockBackground) Modifier
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(LiveLook.Shade.copy(alpha = 0.55f))
                     .padding(horizontal = 12.dp, vertical = 5.dp)
                 else Modifier
             )

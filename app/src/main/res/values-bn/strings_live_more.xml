@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">প্রিয় বিভাগ থেকে সরান</string>
+    <string name="live_category_favorite">প্রিয় বিভাগে যোগ করুন</string>
+    <string name="live_leagues_top">শীর্ষ লিগ</string>
+    <string name="live_leagues_international">আন্তর্জাতিক ও মহাদেশীয় কাপ</string>
+    <string name="live_leagues_club_cups">ক্লাব কাপ</string>
+    <string name="live_leagues_national">জাতীয় দলের টুর্নামেন্ট</string>
+    <string name="live_leagues_domestic">শীর্ষ ঘরোয়া লিগ ও কাপ</string>
+    <string name="live_leagues_womens_football">মহিলা ফুটবল</string>
+    <string name="live_leagues_all_mens">সব পুরুষ প্রতিযোগিতা</string>
+    <string name="live_leagues_all_womens">সব মহিলা প্রতিযোগিতা</string>
+    <string name="live_leagues_mens">পুরুষ প্রতিযোগিতা</string>
+    <string name="live_leagues_womens">মহিলা প্রতিযোগিতা</string>
+    <string name="live_leagues_hide_all">সব প্রতিযোগিতা লুকান</string>
+    <string name="live_leagues_show_all">সব প্রতিযোগিতা দেখান</string>
+    <string name="live_in_the_bar">বারে</string>
+    <string name="live_not_in_the_bar">বারে নেই</string>
+    <string name="live_official_trailer">অফিসিয়াল ট্রেলার</string>
+    <string name="live_next_event">পরের ইভেন্ট · %1$s</string>
+    <string name="live_showing_it">দেখাচ্ছে</string>
+    <string name="live_maybe_showing">হয়তো</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">এই ডিভাইসে সিস্টেম ফাইল পিকার নেই। \'এই ডিভাইসে\' চেষ্টা করুন।</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">சுயவிவரங்கள் &amp; ஒத்திசைவு</string>
+    <string name="settings_sharing_title">அக்கவுண்ட் &amp; புரொஃபைல்கள்</string>
     <string name="sharing_subtitle">ஒவ்வொரு அமைப்பையும் எந்தச் சுயவிவரங்கள் பயன்படுத்தும், எந்த அமைப்புகள் உங்கள் மற்ற சாதனங்களுக்குச் செல்லும் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="sharing_copy_subtitle">தேர்ந்தெடுக்கப்பட்ட அமைப்புகளை மற்ற சுயவிவரங்களுக்கு ஒருமுறை நகலெடுக்கவும். எதுவும் மாறுவதற்கு முன் நீங்கள் அவற்றைச் சரிபார்க்கலாம்.</string>
     <string name="sharing_back">பின்</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">நகலைப் பயன்படுத்தவும்</string>
     <string name="sharing_managed_separately">தனியாக நிர்வகிக்கப்படுகிறது</string>
     <string name="sharing_use_for">இந்த அமைப்பை இதற்குப் பயன்படுத்தவும்</string>
-    <string name="sharing_use_for_device_wide">இந்த TV இல் உள்ள ஒவ்வொரு சுயவிவரத்திற்கும் ஏற்கனவே ஒன்றே.</string>
+    <string name="sharing_use_for_device_wide">இந்த சாதனத்தில் உள்ள ஒவ்வொரு சுயவிவரத்திற்கும் ஏற்கனவே ஒன்றே.</string>
     <string name="sharing_use_for_note">எல்லாச் சுயவிவரங்களும் ஒரு மதிப்பைப் பகிர்கின்றன. இந்தச் சுயவிவரம் என அமைக்கப்பட்ட சுயவிவரம் தனது சொந்த மதிப்பை வைத்திருக்கும்.</string>
     <string name="sharing_all_profiles">எல்லாச் சுயவிவரங்களும்</string>
     <string name="sharing_this_profile">இந்தச் சுயவிவரம்</string>
-    <string name="sharing_kept_on_device">இந்த TV இல் வைக்கப்பட்டுள்ளது</string>
+    <string name="sharing_kept_on_device">இந்த சாதனத்தில் வைக்கப்பட்டுள்ளது</string>
     <string name="sharing_sync_devices">மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
     <string name="sharing_sync_performance_note">நீங்கள் இயக்கும் வரை முடக்கப்பட்டிருக்கும்: இது வேகம், நினைவகம், சேமிப்பு அல்லது இந்த TV இயக்கக்கூடியவற்றைப் பாதிக்கலாம்.</string>
     <string name="sharing_sync_note">உங்கள் மற்ற TVகள் மற்றும் தொலைபேசிகளில் உள்ள அதே சுயவிவரத்திற்கு இந்த அமைப்பை அனுப்பவும்.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">பெயரால் அமைப்பைக் கண்டறியவும்.</string>
     <string name="sharing_search_hint">அமைப்பின் பெயர்</string>
     <string name="sharing_search_confirm">தேடல்</string>
-    <string name="sharing_device_only">இந்த TV மட்டும்</string>
+    <string name="sharing_device_only">இந்த சாதனம் மட்டும்</string>
     <string name="sharing_syncs">ஒத்திசைக்கிறது</string>
     <string name="sharing_no_sync">ஒத்திசைக்காது</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">அமைப்பு</string>
     <string name="sharing_group_sync">உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
     <string name="sharing_group_sync_off">அமைப்பு ஒத்திசைவு முடக்கப்பட்டுள்ளது. சாதனங்களுக்கு இடையில் ஒத்திசைக்க Live TV அமைப்புகளில் இதை இயக்கவும்.</string>
-    <string name="sharing_group_profiles">இந்த TV இல் உள்ள சுயவிவரங்கள்</string>
+    <string name="sharing_group_profiles">இந்த சாதனத்தில் உள்ள சுயவிவரங்கள்</string>
     <string name="sharing_group_settings">எல்லா அமைப்புகளும்</string>
     <string name="sharing_part_open">தனி அமைப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="sharing_part_whole">இவை அனைத்தையும் ஒத்திசைக்கவும்</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">நகலின் போது கணக்கு அல்லது சுயவிவரம் மாறிவிட்டது.</string>
     <string name="sharing_err_busy">அமைப்புகள் மீட்டமைக்கப்படுகின்றன அல்லது நகலெடுக்கப்படுகின்றன. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="sharing_err_try_again">உங்கள் தேர்வுகள் இடையில் மாறிவிட்டன. மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="sharing_err_not_saved_device">உங்கள் தேர்வுகளை இந்த TV இல் சேமிக்க முடியவில்லை.</string>
+    <string name="sharing_err_not_saved_device">உங்கள் தேர்வுகளை இந்த சாதனத்தில் சேமிக்க முடியவில்லை.</string>
     <string name="sharing_selected_count">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="sharing_parts_on">%2$d இல் %1$d இயக்கத்தில்</string>
     <string name="sharing_cat_profiles">சுயவிவரங்கள் &amp; பெற்றோர் கட்டுப்பாடுகள்</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">இறக்குமதி முன்னேற்றத்தைக் காட்டவும்</string>
     <string name="sharing_f_live_show_in_search">தேடலில் Live TV ஐக் காட்டவும்</string>
-    <string name="sharing_f_live_show_now_line">\\\"இப்போது\\\" வரியைக் காட்டவும்</string>
+    <string name="sharing_f_live_show_now_line">\"இப்போது\" வரியைக் காட்டவும்</string>
     <string name="sharing_f_live_show_playlist_in_info">தகவலில் பிளேலிஸ்ட் பெயரைக் காட்டவும்</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">முன்னோட்டத்தைக் காட்டவும்</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">முழுத்திரை ஹீரோ பின்னணி (நவீன அமைப்பு வடிவம்)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">பார்த்த மிகத் தொலைவான அத்தியாயத்திலிருந்து அடுத்து</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">உள்ளமைக்கப்பட்டதை விட ஆடான் விவரங்களுக்கு முன்னுரிமை</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">சீரற்ற அத்தியாயம் பொத்தான்</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">தேடலில் கண்டறிதல்</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">அடுத்ததில் ஒளிபரப்பாகாத அத்தியாயங்களைக் காட்டவும்</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">மிகத் தொலைவான அத்தியாயத்திலிருந்து அடுத்து (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">மதிப்பீட்டு மூலம்</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">கண்டறிதல் கேட்டலாக்</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">விவரப் பக்கங்களில் கருத்துகளைக் காட்டவும்</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">அடுத்ததில் ஒளிபரப்பாகாத அத்தியாயங்களைக் காட்டவும் (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl அனிமே ID விருப்பம்</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">பிளகின்கள்</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">விருப்பமான debrid சேவை</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API விசை</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API விசை</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API விசை</string>
     <string name="sharing_f_profile_plugin_settings_repositories">செருகுநிரல் களஞ்சியங்கள்</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper அமைப்புகள்</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d அமைப்பு</item>
         <item quantity="other">%d அமைப்புகள்</item>
     </plurals>
+    <string name="sharing_page_subtitle">இந்த சாதனத்தின் சுயவிவரங்கள், உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைவு, காப்புப்பிரதிகள் அனைத்தும் ஒரே இடத்தில்.</string>
+    <string name="sharing_section_profiles">சுயவிவரங்கள்</string>
+    <string name="sharing_section_profiles_summary">சுயவிவரங்களை நிர்வகித்து அவற்றுக்கிடையே அமைப்புகளை நகலெடுக்கவும்</string>
+    <string name="sharing_manage_profiles_summary">சுயவிவரங்களைச் சேர்க்கவும், திருத்தவும், நீக்கவும், பூட்டவும்.</string>
+    <string name="sharing_section_backups">காப்புப்பிரதிகள்</string>
+    <string name="sharing_section_choices">ஒவ்வொரு அமைப்புக்கான தேர்வுகள்</string>
+    <string name="sharing_section_choices_summary">சுயவிவரங்கள் எந்த அமைப்புகளைப் பகிர்கின்றன, எவை ஒத்திசைகின்றன</string>
+    <string name="sharing_more">மேலும்</string>
+    <string name="sharing_copy_choose_label">நகலெடுக்க வேண்டிய அமைப்புகள்</string>
+    <string name="sharing_drive_disconnect">Google Drive பயன்படுத்துவதை நிறுத்து</string>
+    <string name="live_sync_shortcut_title">ஒத்திசைவு &amp; காப்புப்பிரதிகள்</string>
+    <string name="live_sync_shortcut_on">ஒத்திசைவு இயக்கத்தில் உள்ளது</string>
+    <string name="live_sync_shortcut_off">ஒத்திசைவு முடக்கத்தில் உள்ளது</string>
+    <string name="live_sync_shortcut_opens">அமைப்புகள் › சுயவிவரங்கள் &amp; ஒத்திசைவு திறக்கும்</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER ஐகான் நிறத்தைப் பின்பற்றும்"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">மறைத்த குழுக்களைச் சேர்க்கவும்</string>
+    <string name="sharing_err_dest_removed">ஒரு இலக்கு சுயவிவரம் அகற்றப்பட்டது. இலக்குகளை மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="sharing_err_profile_changed_review">ஒரு சுயவிவரம் மாறியது. நகலை மீண்டும் சரிபார்க்கவும்.</string>
+    <string name="sharing_err_dest_profile_removed">ஒரு இலக்கு சுயவிவரம் அகற்றப்பட்டது.</string>
+    <string name="sharing_err_playback_backup_restore">இயக்க அமைப்புகளின் காப்புப்பிரதியை மீட்டமைக்க முடியவில்லை. அதன் அமைப்புகளைச் சரிபார்க்கவும்.</string>
+    <string name="sharing_group_all">இந்தக் குழுவின் எல்லா அமைப்புகளும்</string>
+    <string name="sharing_group_all_note">இந்தக் குழுவின் எல்லா அமைப்புகளையும் ஒரே நேரத்தில் மாற்றும். இந்த சாதனத்தில் இருக்கும் அமைப்புகள் மாறாது.</string>
+    <string name="sharing_value_mixed">கலவை</string>
+    <string name="sharing_sec_playlists">பிளேலிஸ்ட்கள்</string>
+    <string name="sharing_sec_backup_channels">மாற்று சேனல்கள்</string>
+    <string name="sharing_sec_channel_list_look">சேனல் பட்டியல் தோற்றம்</string>
+    <string name="sharing_sec_play_bar">பிளே பார் &amp; விரைவு சேனல்கள்</string>
+    <string name="sharing_sec_search">தேடல்</string>
+    <string name="sharing_sec_start_up">தொடக்கம் &amp; சேனல் மாற்றம்</string>
+    <string name="sharing_sec_tv_home_screen">டிவி முகப்புத் திரை</string>
+    <string name="sharing_sec_audio_output">ஆடியோ வெளியீடு</string>
+    <string name="sharing_sec_video_hdr">வீடியோ &amp; HDR</string>
+    <string name="sharing_sec_sources_autoplay">மூலங்கள், தானியங்கி இயக்கம் &amp; அடுத்த எபிசோட்</string>
+    <string name="sharing_sec_subtitle_look">வசனத் தோற்றம்</string>
+    <string name="sharing_f_live_search_start_guide">வழிகாட்டியிலிருந்து தேடல் தாவல்</string>
+    <string name="sharing_f_live_search_start_ondemand">ஆன் டிமாண்டிலிருந்து தேடல் தாவல்</string>
+    <string name="sharing_f_live_search_everything_catalog">அனைத்தும் என்பதில் திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள் சேரும்</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTube-க்கு மேலே கோடு</string>
 </resources>

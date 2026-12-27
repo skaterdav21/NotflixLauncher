@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.util.Log
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
@@ -8,6 +9,7 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.enabledAddons
+import com.nuvio.tv.domain.model.requiredExtraDefaults
 import com.nuvio.tv.domain.model.skipStep
 import com.nuvio.tv.domain.model.supportsExtra
 import com.nuvio.tv.domain.repository.AddonRepository
@@ -24,7 +26,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
-internal const val HOME_EAGER_CATALOG_COUNT = 4
+/** Catalog rows loaded before the page is scrolled: enough to fill the screen. */
+internal val homeEagerCatalogCount: Int get() = if (PerformanceMode.active.value) 2 else 4
 private const val GRID_PREFETCH_CAP = 12
 private const val PREFETCH_ADDONS_TIMEOUT_MS = 1_500L
 
@@ -33,7 +36,7 @@ internal fun selectEagerHomeCatalogs(
     disabledHomeCatalogKeys: Set<String>,
     heroCatalogKeys: Set<String>,
     homeLayout: HomeLayout,
-    eagerCount: Int = HOME_EAGER_CATALOG_COUNT
+    eagerCount: Int = homeEagerCatalogCount
 ): List<Pair<Addon, CatalogDescriptor>> {
     val (catalogsToLoad, heroOnlyCatalogs) = collectHomeCatalogsToLoad(
         addons = addons,
@@ -89,6 +92,8 @@ class HomeCatalogPrefetcher @Inject constructor(
                 )
                 eagerCatalogs.forEach { (addon, catalog) ->
                     if (ServerCatalog.isServerAddon(addon.baseUrl)) return@forEach
+                    // The prefetch cache only serves requests without extras.
+                    if (catalog.requiredExtraDefaults().isNotEmpty()) return@forEach
                     if (profileManager.activeProfileId.value != activeProfileAtStart) return@launch
                     catalogRepository.prefetchCatalog(
                         addonBaseUrl = addon.baseUrl,

@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"プレイリストとアドオンの順番"</string>
     <string name="iptv_backup_order_sources_hint">"矢印で移動、新しいものは最後に追加"</string>
     <string name="iptv_backup_order_qualities">"画質の順番"</string>
-    <string name="iptv_backup_order_qualities_hint">"このテレビで4Kがカクつく場合はFHDを4Kより上に"</string>
+    <string name="iptv_backup_order_qualities_hint">"このデバイスで4Kがカクつく場合はFHDを4Kより上に"</string>
     <string name="iptv_backup_order_quality_unknown">"名前に画質なし"</string>
     <string name="iptv_backup_order_reset">"既定の順番に戻す"</string>
     <string name="iptv_backup_order_no_sources">"プレイリストもアドオンもまだありません"</string>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Mută-l cu sus și jos, apoi apasă OK ca să-l lași"</string>
+    <string name="sidebar_page_hide">"Ascunde din meniu"</string>
+    <string name="sidebar_page_hide_default">"Îl readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_discover">"Descoperă trece în Căutare. O readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_calendar">"Revine singur când se apropie episoade din serialele tale. Oprește-l complet din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_live_tv">"Oprește și rândul Live TV din Acasă și canalele din Căutare. Îl readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_sports">"Oprește și mementourile de meciuri și scorurile. Îl readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmele și serialele apar în continuare în Căutare. Îl readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_recordings">"Înregistrările rămân în Live TV. Le readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hide_downloads">"Descărcările rămân în On Demand și Bibliotecă. Le readuci din Setări › Bară laterală"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s nu mai este în meniu. Readu din Setări › Bară laterală."</string>
+</resources>

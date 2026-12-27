@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">放送中</string>
+    <string name="mobile_live_timeline">タイムライン</string>
+    <string name="mobile_live_all_groups">チャンネルグループ</string>
+</resources>

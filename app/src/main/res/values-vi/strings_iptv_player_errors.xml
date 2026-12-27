@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Nhà cung cấp từ chối luồng (HTTP %1$s): tài khoản đã đạt giới hạn, hết hạn hoặc bị chặn</string>
+    <string name="iptv_player_err_not_found">Không tìm thấy luồng (HTTP 404). Hãy thử định dạng luồng khác trong cài đặt danh sách phát</string>
+    <string name="iptv_player_err_too_many">Tài khoản này có quá nhiều kết nối (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Lỗi máy chủ của nhà cung cấp (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Nhà cung cấp hiện không gửi đúng kênh này</string>
+    <string name="iptv_player_err_unreachable">Hiện không kết nối được với nhà cung cấp</string>
+    <string name="iptv_player_err_no_stream">Nhà cung cấp hiện không có luồng của kênh này</string>
+    <string name="iptv_player_err_protected">Kênh này được bảo vệ và không mở khóa được</string>
+    <string name="iptv_player_err_cant_play">Thiết bị này không phát được hình hoặc tiếng của kênh này</string>
+    <string name="iptv_player_err_not_playing">Kênh này hiện không phát được</string>
+    <string name="iptv_player_err_ended">Luồng đã kết thúc</string>
+    <string name="iptv_player_err_catchup_nothing">Phần xem lại không bắt đầu: nhà cung cấp không gửi gì cho chương trình này</string>
+    <string name="iptv_player_err_catchup_stopped">Nhà cung cấp đã ngừng gửi chương trình này. Hãy thử lại hoặc chuyển đến đoạn khác</string>
+    <string name="iptv_player_err_recording_stopped">Bản ghi này đã ngừng phát</string>
+    <string name="iptv_player_err_addon_damaged">Dữ liệu tiện ích của kênh này bị hỏng. Hãy cập nhật danh sách phát.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s hiện không có liên kết. Hãy thử lại sau hoặc chọn kênh khác.</string>
+    <string name="iptv_player_err_addon_unreachable">Không kết nối được với tiện ích của %1$s. Nếu đó là ứng dụng trên thiết bị này (như CNCVerse Bridge), hãy mở ứng dụng rồi thử lại.</string>
+    <string name="iptv_player_err_addon_no_answer">Tiện ích của %1$s không phản hồi. Nếu đó là ứng dụng trên thiết bị này (như CNCVerse Bridge), hãy đảm bảo ứng dụng đang chạy rồi thử lại.</string>
+    <string name="iptv_player_err_list_gone">Kênh này không còn tồn tại</string>
+    <string name="iptv_player_err_list_empty">Không tải được nội dung nào từ các danh sách của kênh</string>
+    <string name="iptv_player_err_list_no_stream">Không tìm thấy luồng phát được cho %1$s</string>
+    <string name="iptv_player_err_list_idle">Kênh không phát gì cả</string>
+    <string name="iptv_player_err_source_not_ready">Nguồn đó chưa sẵn sàng (chưa có trong bộ nhớ đệm của dịch vụ debrid)</string>
+</resources>

@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -168,9 +169,9 @@ fun SportsSettingsContent(
                         onClick = { com.nuvio.tv.livetv.sports.SportsLaunch.openArrange(); onOpenTeams() }
                     )
                     SettingsActionRow(
-                        title = stringResource(R.string.sportsui_settings_your_region),
-                        subtitle = stringResource(R.string.sportsui_settings_all_events_shows_your_region_s_leagues_plus),
-                        value = SportsCatalog.regionName(region) + if (s.region.isBlank()) " (this TV)" else "",
+                        title = stringResource(R.string.iptv_sports_your_region),
+                        subtitle = stringResource(R.string.iptv_sports_your_region_hint),
+                        value = if (s.region.isBlank()) stringResource(R.string.iptv_sports_region_name_this_tv, stringResource(SportsCatalog.regionNameRes(region))) else stringResource(SportsCatalog.regionNameRes(region)),
                         leadingIcon = Icons.Default.Public,
                         onClick = { dialog = "region" }
                     )
@@ -186,13 +187,24 @@ fun SportsSettingsContent(
                     )
                     if (!s.hideScores) {
                         SettingsActionRow(
-                            title = stringResource(R.string.sportsui_settings_score_delay),
-                            subtitle = stringResource(R.string.sportsui_settings_iptv_runs_behind_the_live_game_scores_game),
-                            value = SportsScoreDelay.label(s.scoreDelaySeconds),
+                            title = stringResource(R.string.iptv_sports_score_delay),
+                            subtitle = stringResource(R.string.iptv_sports_score_delay_hint),
+                            value = stringResource(SportsScoreDelay.labelRes(s.scoreDelaySeconds), SportsScoreDelay.labelArg(s.scoreDelaySeconds)),
                             leadingIcon = Icons.Default.Timer,
                             onClick = { dialog = "scoreDelay" }
                         )
                     }
+                    val designs = listOf(
+                        "gradient" to stringResource(R.string.mui_sports_card_gradient),
+                        "split" to stringResource(R.string.mui_sports_card_split)
+                    )
+                    SettingsActionRow(
+                        title = stringResource(R.string.mui_sports_card_design),
+                        subtitle = stringResource(R.string.mui_sports_card_design_hint),
+                        value = designs.firstOrNull { it.first == s.cardDesign }?.second ?: stringResource(R.string.mui_sports_card_gradient),
+                        leadingIcon = Icons.Default.Tune,
+                        onClick = { update { it.copy(cardDesign = designs[(designs.indexOfFirst { d -> d.first == it.cardDesign } + 1).mod(designs.size)].first) } }
+                    )
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_score_on_the_info_bar),
                         stringResource(R.string.sportsui_sx_t_shows_the_live_score_on_live_tv_s_info),
@@ -232,8 +244,14 @@ fun SportsSettingsContent(
                         { update { it.copy(onlyOnMyChannels = !it.onlyOnMyChannels) } }
                     )
                     SettingsToggleRow(
-                        stringResource(R.string.sportsui_sx_t_best_channel_first),
-                        stringResource(R.string.sportsui_sx_t_sorts_by_resolution_then_fps_with_checks_on_working),
+                        stringResource(R.string.iptv_sports_include_hidden_groups),
+                        stringResource(R.string.iptv_sports_include_hidden_groups_hint),
+                        s.includeHiddenGroups,
+                        { update { it.copy(includeHiddenGroups = !it.includeHiddenGroups) } }
+                    )
+                    SettingsToggleRow(
+                        stringResource(R.string.iptv_sports_best_channel_first),
+                        stringResource(R.string.iptv_sports_best_channel_first_hint),
                         s.bestChannelFirst,
                         { update { it.copy(bestChannelFirst = !it.bestChannelFirst) } }
                     )
@@ -292,16 +310,17 @@ fun SportsSettingsContent(
                         leadingIcon = Icons.Default.Tune,
                         onClick = { dialog = "channelOrder" }
                     )
+                    val updatingSports = stringResource(R.string.iptv_sports_updating)
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_find_channels_again),
                         subtitle = stringResource(R.string.sportsui_settings_looks_through_your_channels_and_guide_for_today),
                         leadingIcon = Icons.Default.Refresh,
-                        onClick = { viewModel.repo.refreshNow(); LiveTvNotice.show(com.nuvio.tv.livetv.sports.sportsText(R.string.sportsui_settings_notice_updating)) }
+                        onClick = { viewModel.repo.refreshNow(); LiveTvNotice.show(updatingSports) }
                     )
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_channels_from),
                         subtitle = stringResource(R.string.sportsui_sx_region_sub),
-                        value = ChannelRegions.shortName(s.channelRegion),
+                        value = ChannelRegions.shortNameRes(s.channelRegion)?.let { stringResource(it) } ?: ChannelRegions.shortName(s.channelRegion),
                         leadingIcon = Icons.Default.Public,
                         onClick = { dialog = "channelRegion" }
                     )
@@ -394,26 +413,34 @@ fun SportsSettingsContent(
         }
 
         "region" -> SettingsSingleChoiceDialog(
-            title = stringResource(R.string.sportsui_settings_your_region),
-            options = listOf(SettingsPickerOption("", stringResource(R.string.sportsui_sx_same_as_tv, SportsCatalog.regionName(SportsCatalog.deviceRegion())))) +
-                SportsCatalog.regions.map { SettingsPickerOption(it.first, it.second) },
+            title = stringResource(R.string.iptv_sports_your_region_dialog),
+            options = listOf(SettingsPickerOption("", stringResource(R.string.iptv_sports_region_same_tv, stringResource(SportsCatalog.regionNameRes(SportsCatalog.deviceRegion()))))) +
+                SportsCatalog.regions.map { SettingsPickerOption(it.first, stringResource(SportsCatalog.regionNameRes(it.first))) },
             selectedValue = s.region,
             onOptionSelected = { v -> update { it.copy(region = v) }; close() },
             onDismiss = close
         )
         "channelRegion" -> SettingsSingleChoiceDialog(
-            title = stringResource(R.string.sportsui_settings_channels_from),
-            options = ChannelRegions.all.map { SettingsPickerOption(it.first, it.second) },
+            title = stringResource(R.string.home_rows_option_channels),
+            options = ChannelRegions.all.map { SettingsPickerOption(it.first, ChannelRegions.nameRes(it.first)?.let { res -> stringResource(res) } ?: it.second) },
             selectedValue = s.channelRegion,
             onOptionSelected = { v -> update { it.copy(channelRegion = v) }; close() },
             onDismiss = close
         )
         "scoreDelay" -> SettingsSingleChoiceDialog(
-            title = stringResource(R.string.sportsui_settings_score_delay),
-            options = SportsScoreDelay.CHOICES.map { SettingsPickerOption(it, SportsScoreDelay.label(it)) },
+            title = stringResource(R.string.iptv_sports_score_delay),
+            options = SportsScoreDelay.CHOICES.map { SettingsPickerOption(it, stringResource(SportsScoreDelay.labelRes(it), SportsScoreDelay.labelArg(it))) },
             selectedValue = s.scoreDelaySeconds,
             onOptionSelected = { v -> update { it.copy(scoreDelaySeconds = v) }; close() },
             onDismiss = close
+        )
+        "tsdbKey" -> com.nuvio.tv.livetv.ui.TextInputDialog(
+            title = stringResource(R.string.mui_sports_artwork_key_title),
+            initial = s.tsdbKey,
+            hint = stringResource(R.string.mui_sports_artwork_key_hint_input),
+            confirmLabel = stringResource(R.string.mui_save),
+            onDismiss = close,
+            onConfirm = { v -> update { it.copy(tsdbKey = v.trim()) }; close() }
         )
         "remind" -> SettingsSingleChoiceDialog(
             title = stringResource(R.string.sportsui_settings_remind_me),
@@ -471,7 +498,7 @@ private fun LeaguesDialog(s: SportsSettings, onToggle: (League) -> Unit, onDismi
                     LiveText(if (on) "✓" else " ", color = focusedTextColor(focused), size = 16.sp, weight = FontWeight.Bold)
                     LiveText("${l.sport.icon}  ${l.name}", color = focusedTextColor(focused), size = 15.sp, modifier = Modifier.weight(1f))
                     LiveText(
-                        if (l.guideOnly) stringResource(R.string.sportsui_sx_from_guide) else l.sport.label,
+                        if (l.guideOnly) stringResource(R.string.iptv_sports_from_your_guide) else stringResource(l.sport.labelRes),
                         color = if (focused) focusedTextColor(true) else NuvioTheme.colors.TextSecondary, size = 12.sp
                     )
                 }
@@ -524,6 +551,7 @@ private fun GroupsDialog(viewModel: SportsViewModel, chosen: Set<String>, onTogg
 /** Your channel links, by kind; OK removes one. */
 @Composable
 private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetAll: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     val links = remember(s.networkChannels, s.teamChannels, s.leagueChannels, s.eventChannels) { viewModel.repo.channelLinks() }
     val requesters = remember(links) { links.map { FocusRequester() } }
     val forgetAll = remember { FocusRequester() }
@@ -544,7 +572,7 @@ private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetA
             links.forEachIndexed { i, l ->
                 if (i == 0 || links[i - 1].kind != l.kind) item(key = "h:" + l.kind.name) {
                     LiveText(
-                        l.kind.heading.uppercase(), color = NuvioTheme.colors.TextSecondary, size = 11.sp, weight = FontWeight.Bold,
+                        stringResource(l.kind.headingRes).uppercase(), color = NuvioTheme.colors.TextSecondary, size = 11.sp, weight = FontWeight.Bold,
                         modifier = Modifier.padding(top = if (i == 0) 0.dp else 10.dp, bottom = 4.dp)
                     )
                 }

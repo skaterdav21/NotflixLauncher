@@ -197,7 +197,7 @@ class ProviderCredentialSyncService @Inject constructor(
         return ProviderCredentialSnapshot(
             profileId = profileId,
             values = buildList {
-                DebridProviders.all().forEach { provider ->
+                DebridProviders.accountSynced().forEach { provider ->
                     add(
                         ProviderCredentialValue(
                             provider = ProviderCredentialIds.debrid(provider.id),
@@ -267,7 +267,7 @@ class ProviderCredentialSyncService @Inject constructor(
                         ProviderCredentialSnapshot(
                             profileId = profileId,
                             values = buildList {
-                                DebridProviders.all().forEach { provider ->
+                                DebridProviders.accountSynced().forEach { provider ->
                                     add(
                                         ProviderCredentialValue(
                                             provider = ProviderCredentialIds.debrid(provider.id),

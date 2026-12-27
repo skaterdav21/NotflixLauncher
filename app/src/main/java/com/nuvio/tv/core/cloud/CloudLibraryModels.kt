@@ -16,7 +16,9 @@ data class CloudLibraryFile(
     val sizeBytes: Long? = null,
     val mimeType: String? = null,
     val playable: Boolean = true,
-    val playbackUrl: String? = null
+    val playbackUrl: String? = null,
+    /** The service's own link to the file, turned into one that plays when it's opened. */
+    val sourceLink: String? = null
 ) {
     val stableKey: String
         get() = id ?: name
@@ -31,7 +33,9 @@ data class CloudLibraryItem(
     val status: String? = null,
     val sizeBytes: Long? = null,
     val progressFraction: Float? = null,
-    val files: List<CloudLibraryFile> = emptyList()
+    val files: List<CloudLibraryFile> = emptyList(),
+    /** The files are only known once the item is opened. */
+    val filesPending: Boolean = false
 ) {
     val stableKey: String
         get() = "$providerId:${type.name}:$id"
@@ -75,6 +79,7 @@ sealed interface CloudLibraryPlaybackResult {
 
     data object MissingCredentials : CloudLibraryPlaybackResult
     data object NotPlayable : CloudLibraryPlaybackResult
+    data object SignInEnded : CloudLibraryPlaybackResult
     data class Failed(val message: String? = null) : CloudLibraryPlaybackResult
 }
 

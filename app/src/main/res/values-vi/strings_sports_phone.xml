@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Chạm: thông tin trận  ·  Nhấn giữ: xem"</string>
+    <string name="sportsui_hint_touch_window">"Chạm: thông tin trận  ·  Nhấn giữ: xem trong trình phát"</string>
+    <string name="sportsui_hold_game_touch">"Nhấn giữ một trận, hoặc mở trận đó và chọn kênh"</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"なし"</string>
+    <string name="hidden_apps_title">"非表示のアプリ"</string>
+    <string name="hidden_apps_desc">"ホーム行、アプリページ、クイック設定で非表示にしたアプリです。選ぶと再び表示します。"</string>
+    <string name="hidden_apps_dialog_sub">"各アプリを非表示にしている場所"</string>
+    <string name="hidden_apps_place_home">"ホーム行"</string>
+    <string name="hidden_apps_place_page">"アプリページ"</string>
+    <string name="hidden_apps_place_gear">"クイック設定"</string>
+    <string name="hidden_apps_show_everywhere">"すべての場所に表示"</string>
+    <string name="hidden_apps_show_home">"ホーム行に表示"</string>
+    <string name="hidden_apps_show_page">"アプリページに表示"</string>
+    <string name="hidden_apps_show_gear">"クイック設定に表示"</string>
+    <string name="app_action_hide_from_gear">"クイック設定で非表示"</string>
+</resources>

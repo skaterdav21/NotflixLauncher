@@ -41,7 +41,10 @@ class CatalogOrderViewModel @Inject constructor(
     private val homeCatalogSettingsSyncService: HomeCatalogSettingsSyncService,
     private val serverCatalog: ServerCatalog,
     // Live TV and Sports rows sit in this list too.
-    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows
+    private val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
+    // For the names of Continue Watching and the other rows Home adds by itself.
+    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
+    private val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CatalogOrderUiState())
@@ -364,10 +367,11 @@ class CatalogOrderViewModel @Inject constructor(
                 combine(
                     addonRepository.getInstalledAddons(),
                     serverCatalog.addons,
-                ) { installed, servers ->
-                    installed.enabledAddons() + servers
+                    builtInCatalogs.addons,
+                ) { installed, servers, builtIn ->
+                    installed.enabledAddons() + servers + builtIn
                 },
-                collectionsDataStore.collections,
+                combine(collectionsDataStore.collections, builtInCatalogs.collections) { saved, builtIn -> saved + builtIn },
                 layoutPreferenceDataStore.homeCatalogOrderKeys,
                 layoutPreferenceDataStore.disabledHomeCatalogKeys,
                 layoutPreferenceDataStore.customCatalogTitles,
@@ -379,7 +383,8 @@ class CatalogOrderViewModel @Inject constructor(
                 @Suppress("UNCHECKED_CAST")
                 val collections = values[1] as List<Collection>
                 @Suppress("UNCHECKED_CAST")
-                val savedOrderKeys = values[2] as List<String>
+                val diskOrderKeys = values[2] as List<String>
+                val savedOrderKeys = builtInCatalogs.withDefaultFirst(diskOrderKeys)
                 @Suppress("UNCHECKED_CAST")
                 val disabledKeys = (values[3] as List<String>).toSet()
                 @Suppress("UNCHECKED_CAST")
@@ -399,7 +404,7 @@ class CatalogOrderViewModel @Inject constructor(
                     liveRows = live.first,
                     liveNames = live.second
                 )
-                Triple(items, followAddons, savedOrderKeys)
+                Triple(items, followAddons, diskOrderKeys)
             }.collectLatest { (orderedItems, followAddons, diskOrderKeys) ->
                 var pendingKeys = pendingSavedOrderKeys
                 if (pendingKeys != null && diskOrderKeys != pendingKeys &&
@@ -463,7 +468,21 @@ class CatalogOrderViewModel @Inject constructor(
             addonName = "Installed apps",
             typeLabel = "apps"
         )
-        val collectionEntries = listOf(appsEntry) + collections.map { collection ->
+        // Continue Watching, nuTube's and Upcoming (ui/screens/home/HomePlacedRows.kt), listed like the Apps row.
+        val placedEntries = listOf(
+            com.nuvio.tv.ui.screens.home.MODERN_CONTINUE_WATCHING_ROW_KEY to com.nuvio.tv.R.string.continue_watching,
+            com.nuvio.tv.ui.screens.home.MODERN_YOUTUBE_ROW_KEY to com.nuvio.tv.R.string.youtube_continue_watching,
+            com.nuvio.tv.ui.screens.home.MODERN_UPCOMING_ROW_KEY to com.nuvio.tv.R.string.upcoming_section_title
+        ).map { (key, name) ->
+            CatalogOrderEntry(
+                key = key,
+                disableKey = key,
+                catalogName = appContext.getString(name),
+                addonName = appContext.getString(com.nuvio.tv.R.string.home_placed_row_note),
+                typeLabel = appContext.getString(com.nuvio.tv.R.string.home_placed_row_type)
+            )
+        }
+        val collectionEntries = placedEntries + listOf(appsEntry) + collections.map { collection ->
             CatalogOrderEntry(
                 key = "collection_${collection.id}",
                 disableKey = "collection_${collection.id}",
@@ -522,9 +541,12 @@ class CatalogOrderViewModel @Inject constructor(
         }
         // Until the user has placed the Apps row, Home shows it first; show it first here too.
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
-        val orderedUnpinned = if (appsKey !in savedOrderKeys && appsKey in unpinnedEffectiveOrder) {
+        val appsFirst = if (appsKey !in savedOrderKeys && appsKey in unpinnedEffectiveOrder) {
             listOf(appsKey) + unpinnedEffectiveOrder.filterNot { it == appsKey }
         } else unpinnedEffectiveOrder
+        // Continue Watching and the like stay at the top (above the Apps row) until they're moved, as on Home.
+        val unplaced = com.nuvio.tv.ui.screens.home.HOME_PLACED_ROW_KEYS.filter { it !in savedOrderKeys && it in appsFirst }
+        val orderedUnpinned = unplaced + appsFirst.filterNot { it in unplaced }
         val effectiveOrder = pinnedKeys + orderedUnpinned
         val firstUnpinnedIndex = pinnedKeySet.size
 
@@ -763,4 +785,5 @@ private data class CatalogOrderEntry(
 
 /** Collections, Live TV rows and Sports rows move between addons' catalogs. */
 private fun String.isMovableKey(): Boolean =
-    startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this)
+    startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this) ||
+        com.nuvio.tv.ui.screens.home.isHomePlacedRowKey(this)

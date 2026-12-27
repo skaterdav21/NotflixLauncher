@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.lists
 
+import com.nuvio.tv.core.util.withAppLocale
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineExceptionHandler
 import android.content.Context
@@ -544,7 +545,7 @@ internal object ListChannels {
         // Everything seen: the show starts over from its first episode not played on this channel.
         val pick = fresh.firstOrNull() ?: episodes.firstOrNull { it.id !in played } ?: episodes.first()
         val minutes = (runtimeOrTmdb(pick.runtime ?: parseRuntimeMinutes(meta.runtime), item.id, "series") ?: DEFAULT_EPISODE_MIN).coerceIn(5, 240)
-        val label = "S${pick.season}E${pick.episode}"
+        val label = "S${pick.season}E${pick.episode}" // theme-check: ok (an episode number)
         return ListSlot(
             itemId = item.id, itemType = item.type, videoId = pick.id, season = pick.season, episode = pick.episode,
             title = "${meta.name.ifBlank { item.name }} · $label ${pick.title}".trim(),
@@ -742,7 +743,8 @@ internal object ListChannels {
         } catch (error: Exception) {
             // Anything unexpected is shown to the viewer, never thrown at the screen that asked.
             Log.w(TAG, "Could not play ${channel.name}", error)
-            val reason = "${error.javaClass.simpleName}: ${error.message.orEmpty()}".trim().take(160)
+            val reason = appContext?.let { com.nuvio.tv.livetv.ui.plainError(it, error, it.withAppLocale().getString(R.string.iptv_multiview_error_failed)) }
+                ?: "${error.javaClass.simpleName}: ${error.message.orEmpty()}".trim().take(160)
             lastFailure = reason
             throw ListChannelUnavailableException(reason)
         }

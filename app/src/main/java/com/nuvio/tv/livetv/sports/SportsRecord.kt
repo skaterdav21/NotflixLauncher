@@ -1,9 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.theme.NuvioColors
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -27,28 +26,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.record.RecordingSchedule
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
-import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import com.nuvio.tv.R
 
 /**
  * Recording a game from Sports: the channel you pick, from a few minutes before the start, for
@@ -150,9 +148,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape, NuvioColors.TextPrimary.copy(alpha = 0.05f))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
@@ -165,7 +161,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
                 }
             }
             .focusable()
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) {
                 onChange(steps[(steps.indexOf(minutes) + 1) % steps.size])
             }
             .padding(horizontal = 14.dp, vertical = 10.dp),

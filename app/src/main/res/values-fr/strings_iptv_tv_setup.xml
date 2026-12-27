@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configurer pour ce téléviseur"</string>
-    <string name="tv_setup_desc">"Vérifie ce boîtier, l’écran et le système audio, et suggère des réglages."</string>
-    <string name="tv_setup_intro">"Lit ce que ce boîtier, l’écran et le système audio prennent en charge et suggère des réglages, chacun avec sa raison. Seules les suggestions fondées sur ce qui a pu être lu sont appliquées. Annuler remet tout comme avant."</string>
-    <string name="tv_setup_checking">"Vérification de ce téléviseur…"</string>
+    <string name="tv_setup_title">"Configurer pour cet appareil"</string>
+    <string name="tv_setup_desc">"Vérifie cet appareil, l’écran et le système audio, et suggère des réglages."</string>
+    <string name="tv_setup_intro">"Lit ce que cet appareil, l’écran et le système audio prennent en charge et suggère des réglages, chacun avec sa raison. Seules les suggestions fondées sur ce qui a pu être lu sont appliquées. Annuler remet tout comme avant."</string>
+    <string name="tv_setup_checking">"Vérification de cet appareil…"</string>
     <string name="tv_setup_fact_memory">"Mémoire : %1$s Go"</string>
     <string name="tv_setup_fact_screen">"Écran : %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR : %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Votre choix"</string>
     <string name="tv_setup_check_yourself">"À vérifier vous-même"</string>
     <string name="tv_setup_apply_title">"Appliquer toutes les suggestions"</string>
-    <string name="tv_setup_apply_none">"Tout correspond déjà à ce téléviseur."</string>
+    <string name="tv_setup_apply_none">"Tout correspond déjà à cet appareil."</string>
     <string name="tv_setup_undo_title">"Annuler"</string>
     <string name="tv_setup_undo_subtitle">"Remet les réglages modifiés par le dernier Tout appliquer."</string>
     <string name="tv_setup_recheck_title">"Vérifier à nouveau"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Cet écran ne propose que %1$s Hz, changer ne sert donc à rien mais peut faire un écran noir."</string>
     <string name="tv_setup_live_afr_title">"Adapter la fréquence d’images (Live TV)"</string>
     <string name="tv_setup_res_title">"Adapter la résolution"</string>
-    <string name="tv_setup_res_choice">"Décide si le téléviseur ou ce boîtier met à l’échelle les résolutions inférieures. Le meilleur rendu dépend de votre téléviseur, c’est donc à vous de choisir."</string>
+    <string name="tv_setup_res_choice">"Décide si le téléviseur ou cet appareil met à l’échelle les résolutions inférieures. Le meilleur rendu dépend de votre téléviseur, c’est donc à vous de choisir."</string>
     <string name="tv_setup_res_inert">"Cet écran n’a qu’une résolution, cela ne change donc rien."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Cet écran affiche le Dolby Vision : Auto convertit le profil 7 pour qu’il soit lu en Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Le son passe par %1$s, qui transporte les formats d’origine. Forcer le Dolby Digital ne fait que baisser la qualité."</string>
     <string name="tv_setup_ac3_unknown">"Le son ne passe pas par HDMI (ou ne peut pas être lu). Gardez-le activé seulement si vous utilisez un câble optique."</string>
     <string name="tv_setup_managed_title">"Laisser l’application régler la mémoire tampon"</string>
-    <string name="tv_setup_managed_reason">"Dimensionnée selon les %1$s Go de mémoire de ce boîtier, pour ne jamais en manquer."</string>
+    <string name="tv_setup_managed_reason">"Dimensionnée selon les %1$s Go de mémoire de cet appareil, pour ne jamais en manquer."</string>
     <string name="tv_setup_large_title">"Autoriser une grande mémoire tampon"</string>
-    <string name="tv_setup_large_small_box">"Ce boîtier a %1$s Go de mémoire, trop peu pour une grande mémoire tampon."</string>
-    <string name="tv_setup_large_ok">"Ce boîtier a %1$s Go de mémoire, assez dans les deux cas."</string>
+    <string name="tv_setup_large_small_box">"Cet appareil a %1$s Go de mémoire, trop peu pour une grande mémoire tampon."</string>
+    <string name="tv_setup_large_ok">"Cet appareil a %1$s Go de mémoire, assez dans les deux cas."</string>
     <string name="tv_setup_tunneling_title">"Lecture tunnelisée"</string>
     <string name="tv_setup_tunneling_reason">"Certains boîtiers ont des problèmes d’avance rapide ou de synchronisation du son avec, et cela ne peut pas être lu à l’avance. Désactivez-la si vous les constatez."</string>
     <plurals name="tv_setup_apply_count">
@@ -72,4 +72,13 @@
         <item quantity="many">"%d modifiés"</item>
         <item quantity="other">"%d modifiés"</item>
     </plurals>
+    <string name="best_match_title">"Meilleur choix"</string>
+    <string name="best_match_sub">"Cherche des sources dès l\'ouverture de la page d\'un titre et choisit la meilleure pour cet appareil, prête quand vous appuyez sur Lecture. Le choix s\'affiche sous le titre et comme Lire la meilleure en haut de la liste des sources. Désactivez-le si une extension ajoute ou récupère du contenu lors d\'une recherche."</string>
+    <string name="load_before_play_title">Charger avant la lecture</string>
+    <string name="load_before_play_sub">Charge les premières secondes de la vidéo choisie pendant que la page du titre est ouverte, pour qu’elle démarre plus vite quand vous appuyez sur Lecture. Utilise un peu de données même si vous ne la lisez pas. Jamais en données mobiles.</string>
+    <string name="switch_sources_that_stop_title">"Changer les sources qui s'arrêtent sans cesse"</string>
+    <string name="switch_sources_that_stop_sub">"Si une source se fige ou s'arrête sans cesse pendant la lecture, Nuvio en teste d'autres et continue avec une plus rapide, au même endroit. Si vous avez choisi la source vous-même, il demande d'abord."</string>
+    <string name="source_stops_title">"Cette source s'arrête sans cesse"</string>
+    <string name="source_stops_body">"Elle ne se charge pas assez vite. Une autre source pourrait être plus fluide, au même endroit."</string>
+    <string name="source_stopped_switched">"La source précédente s'arrêtait sans cesse. Lecture d'une autre."</string>
 </resources>

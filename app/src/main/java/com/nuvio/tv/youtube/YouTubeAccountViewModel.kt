@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -59,7 +61,7 @@ class YouTubeAccountViewModel @Inject constructor(
     private var keyById: Map<Int, String> = emptyMap()
 
     /** Who is asking: nuTube and Music share one sign-in (YouTubeAccountScopes), so this only labels the caller. */
-    private var scope = AccountScope.ONETUBE
+    private var scope = AccountScope.NUTUBE
 
     /** Set by the screen that shows this account (Music uses its own choice). Call before the first [refresh]. */
     fun useScope(newScope: AccountScope) {
@@ -69,7 +71,7 @@ class YouTubeAccountViewModel @Inject constructor(
     private val signInService get() = YouTubeAccountScopes.engine(context, scope).signInService
 
     private fun label(a: Account): String =
-        a.name?.takeIf(String::isNotBlank) ?: a.email?.takeIf(String::isNotBlank) ?: "Account"
+        a.name?.takeIf(String::isNotBlank) ?: a.email?.takeIf(String::isNotBlank) ?: context.withAppLocale().getString(R.string.nutube_account)
 
     fun refresh() = check(attempt = 0)
 
@@ -85,7 +87,7 @@ class YouTubeAccountViewModel @Inject constructor(
                 Schedulers.io().scheduleDirect({ check(attempt + 1) }, RECHECK_DELAY_MS, java.util.concurrent.TimeUnit.MILLISECONDS)
                 return@scheduleDirect
             }
-            // OneTube can have a saved account even when YouTube's engine temporarily reports
+            // nuTube can have a saved account even when YouTube's engine temporarily reports
             // the session as unsigned (for example, after an access-token refresh fails). Try
             // refreshing/restoring that saved session before showing the sign-in prompt.
             if (!signed) {
@@ -125,16 +127,23 @@ class YouTubeAccountViewModel @Inject constructor(
                 { code -> _state.update { it.copy(code = code) } },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
-                    _state.update { it.copy(code = null, error = e.message ?: "Couldn't start sign-in") }
+                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
+                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
                 },
                 {
                     // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.
+                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
                     _state.update { it.copy(code = null) }
                     runCatching { YouTubeAccountScopes.save(context, scope) }
                         .onFailure { Log.e(TAG, "couldn't save the new sign-in", it) }
                     refresh()
                 }
             )
+    }
+
+    /** Back in the app while the code waits: see at once whether it was approved. */
+    fun checkSignIn() {
+        com.liskovsoft.youtubeapi.auth.V2.AuthService.instance().checkNow()
     }
 
     fun cancelSignIn() {

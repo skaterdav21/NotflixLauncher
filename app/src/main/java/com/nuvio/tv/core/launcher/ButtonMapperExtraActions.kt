@@ -5,6 +5,7 @@ import android.content.Intent
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingSource
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.youtube.NuTubeOldNames
 
 /**
  * The side menu's pages a remote button can open (Button Mapper's "Pages" section), beyond the
@@ -14,7 +15,7 @@ import com.nuvio.tv.ui.navigation.Screen
  */
 enum class MappablePage(val id: String, val route: String) {
     DISCOVER("DISCOVER", Screen.Discover.route),
-    ONETUBE("ONETUBE", Screen.YouTube.route),
+    NUTUBE("NUTUBE", Screen.YouTube.route),
     MUSIC("MUSIC", Screen.Music.route),
     APPS("APPS", Screen.Apps.route),
     CALENDAR("CALENDAR", Screen.Calendar.route),
@@ -25,7 +26,8 @@ enum class MappablePage(val id: String, val route: String) {
     COLLECTIONS("COLLECTIONS", Screen.Collections.route);
 
     companion object {
-        fun fromId(id: String): MappablePage? = entries.firstOrNull { it.id == id }
+        fun fromId(id: String): MappablePage? =
+            if (id == NuTubeOldNames.PAGE_ID) NUTUBE else entries.firstOrNull { it.id == id }
     }
 }
 
@@ -42,6 +44,7 @@ internal object ButtonMapperExtraActions {
             ButtonAction.OpenGoogleHome.storageKey -> ButtonAction.OpenGoogleHome
             ButtonAction.OpenNowPlaying.storageKey -> ButtonAction.OpenNowPlaying
             ButtonAction.BackgroundAudioPlayPause.storageKey -> ButtonAction.BackgroundAudioPlayPause
+            ButtonAction.OpenRecentApps.storageKey -> ButtonAction.OpenRecentApps
             else -> null
         }
     }
@@ -70,7 +73,7 @@ internal object ButtonMapperExtraActions {
         }
     }
 
-    /** Nuvio's own audio (Music, a OneTube video carried on as sound): its page or video again. */
+    /** Nuvio's own audio (Music, a nuTube video carried on as sound): its Now Playing or video again. */
     fun openInAppNowPlaying(): Boolean {
         val now = NowPlaying.card.value ?: NowPlaying.current.value ?: return false
         if (now.source == NowPlayingSource.EXTERNAL) return false

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google 已為你登入，但未允許存取雲端硬碟。請重新連線，並在權限畫面勾選 Google Drive 核取方塊。"</string>
+</resources>

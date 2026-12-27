@@ -71,6 +71,8 @@ internal fun PlaybackVideoSection(
         enabled = enabled
     )
 
+    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Not for a phone's screen: PhonePicture.kt
+    if (!phone) {
     SettingsSectionLabel(text = stringResource(R.string.playback_auto_frame_rate))
     SettingsActionRow(
         settingId = "PlaybackVideoSettings.playback_afr_mode",
@@ -109,6 +111,7 @@ internal fun PlaybackVideoSection(
         onDisableResolutionOnly = { onUpdate { setResolutionMatchingEnabled(false) } },
         focusAfterDisable = frameRateFocusRequester
     )
+    }
 
     if (settings.usesExoPlayerEngine) {
         val dv81Conversion = settings.dv7HandlingMode == Dv7HandlingMode.DV81_LIBDOVI
@@ -152,7 +155,7 @@ internal fun PlaybackVideoSection(
             onToggle = { onUpdate { setStripHdr10PlusSei(!settings.stripHdr10PlusSei) } },
             enabled = enabled
         )
-        SettingsToggleRow(
+        if (!phone) SettingsToggleRow(
             settingId = "PlaybackVideoSettings.playback_true_black_letterbox",
             title = stringResource(R.string.playback_true_black_letterbox),
             subtitle = stringResource(R.string.playback_true_black_letterbox_sub),

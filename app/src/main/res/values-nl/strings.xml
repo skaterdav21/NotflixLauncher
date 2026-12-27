@@ -379,7 +379,7 @@
     <string name="appearance_launcher_artwork">Launcher-illustratie</string>
     <string name="appearance_launcher_artwork_subtitle">Kies hoe Notflix op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toon illustraties uit je catalogi wanneer de tv niet wordt gebruikt</string>
+    <string name="ambient_mode_subtitle">Toon artwork uit je catalogi of je eigen foto\'s terwijl de tv niets doet</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -478,17 +478,14 @@
     <string name="settings_account">Account</string>
     <string name="settings_profiles">Profielen</string>
     <string name="settings_layout">Indeling</string>
-    <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
+    <string name="settings_content_discovery">Inhoud &amp; Add-ons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plug-ins, catalogi en ontdekkingsbronnen</string>
     <string name="settings_content_discovery_addons_list_subtitle">Installeer, verwijder en orden je add-ons</string>
     <string name="settings_content_discovery_section_sources">Bronnen</string>
-    <string name="settings_content_discovery_section_home">Home</string>
     <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
-    <string name="settings_integration">Integraties</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Verbind trackingproviders en kies welke je bibliotheek en Verder kijken aanstuurt.</string>
-    <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Trackingservices verbinden en beheren</string>
     <string name="tracking_sources_title">Bronnen</string>
     <string name="tracking_sources_subtitle">Kies waar Notflix je bibliotheek en kijkvoortgang uitleest. Tijdens het afspelen wordt naar elke verbonden service gescrobbeld.</string>
@@ -655,14 +652,12 @@
     <string name="advanced_remember_last_profile_subtitle">Onthoud bij het opstarten het laatst gekozen profiel</string>
     <string name="confirm_exit_toast">Druk nogmaals op terug om af te sluiten</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Account- en synchronisatiestatus</string>
     <string name="account_stat_addons">add-ons</string>
     <string name="account_stat_plugins">plug-ins</string>
     <string name="account_stat_library">bibliotheek</string>
     <string name="account_stat_progress">voortgang</string>
     <string name="account_stat_watched">bekeken</string>
     <string name="settings_integrations_section">Integraties</string>
-    <string name="settings_integrations_section_subtitle">Beheer beschikbare integraties</string>
     <string name="settings_tmdb_subtitle">Instellingen voor metadata-verrijking</string>
     <string name="settings_mdblist_subtitle">Externe beoordelingsproviders</string>
     <string name="settings_animeskip_subtitle">Tijdstempels voor intro-/outro-overslaan bij anime</string>
@@ -943,7 +938,7 @@
     <string name="sub_font_serif">Schreef</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Importeren vanaf telefoon</string>
-    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op deze tv.</string>
+    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op dit apparaat.</string>
     <string name="sub_font_import_qr">Scan met je telefoon om een .ttf- of .otf-lettertype toe te voegen</string>
     <string name="sub_font_missing">Lettertype niet beschikbaar op dit apparaat. Het standaardlettertype wordt gebruikt.</string>
     <string name="sub_font_remove">%1$s verwijderen</string>
@@ -1043,8 +1038,6 @@
     <string name="layout_hero_catalogs_sub">Selecteer één of meer catalogi voor hero-inhoud.</string>
     <string name="layout_section_content">Inhoud van het startscherm</string>
     <string name="layout_section_content_desc">Bepaal wat zichtbaar is op het startscherm en bij zoeken.</string>
-    <string name="layout_section_sidebar">Zijbalk &amp; navigatie</string>
-    <string name="layout_section_sidebar_desc">Stijl van de zijbalk en waar Ontdekken verschijnt.</string>
     <string name="layout_section_card_depth_desc">Randlicht en glans op afbeeldingskaarten.</string>
     <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
     <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
@@ -1562,13 +1555,6 @@
     <string name="debug_member_tier_two">Ondersteuner+</string>
     <string name="debug_buffer_logs_title">BUFFER-logs inschakelen</string>
     <string name="debug_buffer_logs_subtitle">Stuur periodiek bufferdiagnostiek van de speler naar logcat (standaard uitgeschakeld)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Handmatig aanmelden</string>
-    <string name="debug_manual_signin_subtitle">Aanmelden met e-mailadres en wachtwoord (Supabase-auth)</string>
-    <string name="debug_email_placeholder">E-mailadres</string>
-    <string name="debug_password_placeholder">Wachtwoord</string>
-    <string name="debug_signing_in">Aanmelden\u2026</string>
-    <string name="debug_sign_in">Aanmelden</string>
     <string name="debug_error_dialog_title">Afspeelfout</string>
     <string name="debug_error_dialog_subtitle">Er is een fout opgetreden tijdens het afspelen.\n\nFout: Gesimuleerde testfout - dit is geen echte storing. Bron gaf HTTP 503 (Service Unavailable) terug.</string>
     <string name="debug_dismiss">Sluiten</string>
@@ -1579,8 +1565,6 @@
     <string name="debug_generate_library_button">Genereren</string>
     <string name="debug_generating_library">Genereren\u2026</string>
 
-    <string name="profile_title">Profielen</string>
-    <string name="profile_subtitle">Beheer gebruikersprofielen voor dit account</string>
     <string name="profile_manage_button">Profielen beheren</string>
     <string name="profile_manage_title">Profielen beheren</string>
     <string name="profile_manage_subtitle">Kies een profiel om te bewerken, te wisselen of maak een nieuw profiel</string>
@@ -2159,17 +2143,7 @@
     <string name="account_sign_out_confirm_title">Afmelden?</string>
     <string name="account_sign_out_confirm_subtitle">Je moet je opnieuw aanmelden om je bibliotheek, kijkvoortgang, add-ons en plug-ins op dit apparaat te synchroniseren.</string>
     <string name="account_error_signin_required">Meld je eerst aan met een account.</string>
-    <string name="account_signin_create_title">Aanmelden / account maken</string>
-    <string name="account_signin_create_desc">Gebruik e-mailadres en wachtwoord om een account te maken of je aan te melden.</string>
-    <string name="account_generate_sync_desc">Maak een code op dit apparaat zodat andere apparaten eraan kunnen worden gekoppeld.</string>
-    <string name="account_enter_sync_desc">Koppel dit apparaat aan een ander apparaat met een synchronisatiecode.</string>
-    <string name="account_signed_in_as">Aangemeld als</string>
-    <string name="account_generate_sync_signed_in_desc">Maak een code zodat andere apparaten met dit account kunnen synchroniseren.</string>
-    <string name="account_unknown_device">Onbekend apparaat</string>
 
-    <string name="auth_signin_title">Aanmelden</string>
-    <string name="auth_signin_tv_disabled">Invoer van e-mailadres en wachtwoord op tv is uitgeschakeld. Ga door met QR-aanmelding.</string>
-    <string name="auth_signin_qr_btn">Doorgaan met QR</string>
     <string name="auth_email_hint">Meld je rechtstreeks aan met het account op je zelfgehoste server.</string>
     <string name="auth_email_instruction">Voer je e-mailadres en wachtwoord in om door te gaan.</string>
     <string name="auth_email_placeholder">E-mailadres</string>
@@ -2224,7 +2198,7 @@
     <string name="auth_qr_manual_instruction">Of ga naar %1$s en voer in</string>
     <string name="auth_qr_refresh">QR vernieuwen</string>
     <string name="auth_qr_continue_without_account">Doorgaan zonder account</string>
-    <string name="auth_qr_connected">Je account is verbonden op deze tv.</string>
+    <string name="auth_qr_connected">Je account is verbonden op dit apparaat.</string>
     <string name="auth_qr_synced_data">Je gesynchroniseerde gegevens</string>
     <string name="auth_qr_generating">QR genereren\u2026</string>
     <string name="auth_qr_unavailable">QR niet beschikbaar. Vernieuw om opnieuw te proberen.</string>
@@ -2234,25 +2208,7 @@
     <string name="auth_qr_terms_prefix">Door me te registreren / aan te melden ga ik akkoord met de</string>
     <string name="auth_qr_terms_link">Voorwaarden</string>
 
-    <string name="sync_generate_title">Synchronisatiecode genereren</string>
-    <string name="sync_generate_subtitle">Maak een pincode om je synchronisatiecode te beschermen. Deel de code met je andere apparaten.</string>
-    <string name="sync_generate_code_label">Je synchronisatiecode</string>
-    <string name="sync_generate_instruction">Voer deze code en je pincode in op je andere apparaat om ze te koppelen.</string>
-    <string name="sync_generate_done">Klaar</string>
-    <string name="sync_generate_pin_label">Kies een pincode (4-8 tekens)</string>
-    <string name="sync_generate_pin_placeholder">Voer pincode in</string>
-    <string name="sync_generate_generating">Genereren\u2026</string>
-    <string name="sync_generate_code_btn">Code genereren</string>
 
-    <string name="sync_claim_title">Apparaat koppelen</string>
-    <string name="sync_claim_subtitle">Voer de synchronisatiecode en pincode van je andere apparaat in om dit apparaat te koppelen.</string>
-    <string name="sync_claim_success">Apparaat succesvol gekoppeld! Je add-ons en plug-ins worden nu gesynchroniseerd.</string>
-    <string name="sync_claim_done">Klaar</string>
-    <string name="sync_claim_code_label">Synchronisatiecode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Pincode</string>
-    <string name="sync_claim_pin_placeholder">Voer pincode in</string>
-    <string name="sync_claim_linking">Koppelen\u2026</string>
 
     <string name="plugin_readonly_notice">Gebruikt plug-ins van het primaire profiel en kan niet worden gewijzigd</string>
     <string name="plugin_repositories_section">Repositories (%1$d)</string>
@@ -2335,13 +2291,7 @@
     <string name="update_latest_version">Je gebruikt de nieuwste versie.</string>
     <string name="update_unknown_sources">Sta installaties van onbekende bronnen toe om door te gaan.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Account</string>
     <string name="account_sign_in_description">Meld je aan om je bibliotheek, kijkvoortgang, add-ons en plug-ins op al je apparaten te synchroniseren. Bibliotheeksynchronisatie gebruikt Notflix Sync wanneer Trakt niet is verbonden. Voor kijkvoortgang kan Trakt of Notflix Sync worden gebruikt.</string>
-    <string name="account_sync_code_title">Synchronisatiecode</string>
-    <string name="account_sync_code_description">Synchroniseer apparaten zonder account aan te maken.</string>
-    <string name="account_linked_devices">Verbonden apparaten (%1$d)</string>
-    <string name="account_no_linked_devices">Geen verbonden apparaten</string>
-    <string name="account_unlink">Koppeling verwijderen</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Afleveringsbeoordelingen laden\u2026</string>
@@ -2350,18 +2300,7 @@
     <string name="ratings_season_summary">Seizoen %1$d - %2$d afleveringen</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Ontdekken</string>
-    <string name="discover_load_more">Meer laden</string>
     <string name="discover_loading">Laden\u2026</string>
-    <string name="discover_filter_type">Type</string>
-    <string name="discover_filter_catalog">Catalogus</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Selecteren</string>
-    <string name="discover_genre_default">Standaard</string>
-    <string name="discover_empty_no_catalog_title">Selecteer een catalogus</string>
-    <string name="discover_empty_no_catalog_subtitle">Kies een catalogus om te bladeren</string>
-    <string name="discover_empty_no_content_title">Geen inhoud gevonden</string>
-    <string name="discover_empty_no_content_subtitle">Probeer een ander genre of catalogus</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2383,7 +2322,6 @@
     <string name="nav_series">Series</string>
     <string name="nav_settings">Instellingen</string>
     <string name="action_select">Selecteren</string>
-    <string name="settings_rounded_ui">Afgeronde UI</string>
 
     <string name="update_waiting_for_stable">Je ontvangt de volgende stabiele release zodra die beschikbaar is</string>
     <string name="update_download_complete">Download voltooid. Klaar om te installeren.</string>
@@ -2417,8 +2355,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Ontdekken is uitgeschakeld</string>
-    <string name="discover_disabled_subtitle">Schakel Ontdekken in bij de indelingsinstellingen</string>
 
     <!-- Library -->
 
@@ -2517,7 +2453,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerbediening</string>
     <string name="cd_seek_bar">Voortgangsbalk</string>
-    <string name="cd_unlink">Ontkoppelen</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">QR-code voor Trakt-activering</string>
@@ -2531,7 +2466,6 @@
     <string name="cd_qr_login">QR-aanmeldcode</string>
     <string name="cd_nuvio">Notflix</string>
 
-    <string name="debug_signin_success">Aanmelden gelukt</string>
     <string name="debug_generate_description">Door debug gegenereerd %1$s-item #%2$d</string>
     <string name="debug_generate_result_failed">Mislukt: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d items toegevoegd aan de bibliotheek</string>
@@ -3311,25 +3245,10 @@
     <string name="usenet_fallback">Automatische Usenet-terugval</string>
     <string name="usenet_fallback_description">Als een Usenet-stream mislukt, worden de volgende Usenet-bronnen geprobeerd tot aan je ingestelde maximum aantal pogingen. Torrent- en andere streams wisselen nooit automatisch.</string>
     <string name="random_episode_title">Willekeurige aflevering</string>
-    <string name="layout_random_episode_sub">Speel willekeurige afleveringen van elke serie af. Als je dit uitschakelt, wordt willekeurig afspelen gepauzeerd.</string>
-    <string name="random_episode_unwatched">Onbekeken afleveringen</string>
-    <string name="random_episode_include_watched">Alle afleveringen</string>
-    <string name="random_episode_empty_subtitle">Er zijn geen afleveringen om willekeurig uit te kiezen.</string>
-    <string name="random_episode_caught_up">Je hebt alle afleveringen bekeken. Kies Alle afleveringen om ze opnieuw te bekijken.</string>
-    <string name="random_episode_loading">Afleveringen laden…</string>
-    <string name="shuffle_starting">Willekeurig afspelen starten…</string>
-    <string name="shuffle_choose_episodes">Kies uit welke afleveringen willekeurig wordt gekozen.</string>
-    <string name="shuffle_preview_title">Jouw aflevering</string>
-    <string name="shuffle_play_episode">Aflevering afspelen</string>
-    <string name="shuffle_again">Opnieuw kiezen</string>
-    <string name="shuffle_only_episode">Dit is de enige aflevering in je selectie.</string>
-    <string name="shuffle_artwork_hidden">Illustraties verborgen om spoilers te voorkomen</string>
-    <string name="shuffle_stop">Willekeurig afspelen stoppen</string>
+    <string name="shuffle_stop">Shuffle uit</string>
     <string name="shuffle_enabled_all">Willekeurig aan · Alle afleveringen</string>
     <string name="shuffle_enabled_unwatched">Willekeurig aan · Onbekeken afleveringen</string>
     <string name="shuffle_disabled">Willekeurig uit</string>
-    <string name="shuffle_save_failed">Kon willekeurig afspelen niet bijwerken. Probeer het opnieuw.</string>
-    <string name="shuffle_change_selection">Afleveringen kiezen</string>
     <string name="shuffle_badge">Willekeurige afleveringen ingeschakeld</string>
     <string name="autosync_setting_title">Ondertitels automatisch synchroniseren</string>
     <string name="autosync_setting_description">Stem de timing van het gekozen ondertitelspoor van een add-on af op de ondertitels die in de video zijn ingesloten.</string>
@@ -3339,7 +3258,7 @@
     <string name="autosync_tolerance_value">%1$d ms</string>
     <string name="autosync_thorough_title">Grondig zoeken bij automatische synchronisatie</string>
     <string name="autosync_thorough_description">Blijf andere ondertitels en ingesloten sporen vergelijken voor een betere match voordat er wordt gesynchroniseerd. Als dit uitstaat, wordt de eerste sterke match eerder gebruikt. Alleen betrouwbare matches worden toegepast.</string>
-    <string name="autosync_label_synced">Automatisch gesynchroniseerd</string>
+    <string name="autosync_label_synced">Auto-sync</string>
     <string name="autosync_status_title">Status automatische synchronisatie</string>
     <string name="autosync_status_synced">Gesynchroniseerd</string>
     <string name="autosync_status_not_needed">Niet nodig</string>
@@ -3515,4 +3434,77 @@
     <string name="profile_pin_overlay_edit_verify_support">Voer de 4-cijferige pincode van het profiel in voordat je het wijzigt.</string>
     <string name="profile_pin_overlay_age_limit_verify_heading">Voer de pincode van %1$s in om een leeftijdsgrens te wijzigen.</string>
     <string name="profile_pin_overlay_age_limit_verify_support">Alleen een profiel met pincode kan leeftijdsgrenzen wijzigen.</string>
+    <string name="library_added_to_status">Toegevoegd aan %1$s</string>
+    <string name="autosync_status_partial">Gedeeltelijk gesynchroniseerd</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" volgt pictogramkleur"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Aan: het woord LAUNCHER in de opstartanimatie krijgt de kleuren van het pictogram"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Uit: het woord LAUNCHER in de opstartanimatie is wit"</string>
+    <string name="search_placeholder_live">"Zenders en programma\'s zoeken"</string>
+    <string name="search_placeholder_on_demand">"On Demand doorzoeken"</string>
+    <string name="search_placeholder_live_on_demand">"Zoek zenders, programma\'s en On Demand"</string>
+    <string name="search_start_subtitle_live">"Typ een zendernaam, nummer of programma"</string>
+    <string name="search_start_subtitle_on_demand">"Typ de naam van een film of serie"</string>
+    <string name="search_no_results_live">"Geen zenders of programma\'s gevonden"</string>
+    <string name="search_no_results_on_demand">"Niets gevonden in On Demand"</string>
+    <string name="search_no_results_live_on_demand">"Geen zenders, programma\'s of On Demand gevonden"</string>
+    <string name="music_settings_detail_hide_explicit">"Sla als expliciet gemarkeerde nummers over in playlists, shuffle, radio en de wachtrij. Nummers die een bron niet markeert, worden wel afgespeeld."</string>
+    <string name="music_settings_hide_explicit">"Expliciete nummers verbergen"</string>
+    <string name="player_zoom_both">"Zoom"</string>
+    <string name="player_zoom_height">"Hoogte"</string>
+    <string name="player_zoom_position_horizontal">"Horizontale positie"</string>
+    <string name="player_zoom_position_vertical">"Verticale positie"</string>
+    <string name="player_zoom_remember">"Zoom per serie onthouden"</string>
+    <string name="player_zoom_remember_sub">"De volgende aflevering opent met de ingestelde zoom. Films worden ook onthouden."</string>
+    <string name="player_zoom_reset">"Zoom resetten"</string>
+    <string name="player_zoom_title">"Handmatige zoom"</string>
+    <string name="player_zoom_unavailable_tunneling">"Handmatige zoom is niet beschikbaar als tunneling aanstaat"</string>
+    <string name="player_zoom_width">"Breedte"</string>
+    <string name="vod_downloads_title">"Downloads"</string>
+    <string name="youtube_continue_unavailable">"Kan deze YouTube-video nu niet openen."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Verder kijken op Home"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Toon video\'s die je op de YouTube-pagina bent gestart in een eigen rij op het startscherm van Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Laat de screensaver starten terwijl muziek op de achtergrond speelt"</string>
+    <string name="ambient_mode_music_title">"Screensaver tijdens muziek"</string>
+    <string name="youtube_continue_watching">"Verder kijken - nuTube"</string>
+    <string name="youtube_continue_watching_video">"YouTube-video"</string>
+    <string name="sub_libass_mode">"Libass-rendermodus"</string>
+    <string name="debrid_dialog_title">"Torbox API-sleutel"</string>
+    <string name="debrid_stream_min_quality_title">"Minimale kwaliteit"</string>
+    <string name="player_mark_link_not_working">"Als dode link markeren"</string>
+    <string name="player_mark_dead_title">"Markeren als dode link?"</string>
+    <string name="player_mark_dead_message">"Deze link wordt op dit apparaat als dood gemarkeerd. Hij verdwijnt uit de bronnenlijst en automatisch afspelen in beste kwaliteit slaat hem voortaan over. Dit kan op dit apparaat niet ongedaan worden gemaakt."</string>
+    <string name="player_mark_dead_confirm">"Als dood markeren"</string>
+    <string name="dead_link_title">"Deze link werkt niet"</string>
+    <string name="dead_link_body">"Deze video is veel korter dan de titel zou moeten zijn, dus het lijkt een vervangvideo. Hij wordt niet meer gekozen."</string>
+    <string name="dead_link_play_next_best">"Volgende beste afspelen"</string>
+    <string name="dead_link_keep_watching">"Blijven kijken"</string>
+    <string name="stream_play_best">Beste bron  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Gekozen voor dit apparaat: speelt %1$s af</string>
+    <string name="stream_picked_speed">%1$s · internet ongeveer %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">tot 1080p</string>
+    <string name="stream_picked_and">%1$s en %2$s</string>
+    <string name="detail_finding_best_source">Beste bron zoeken…</string>
+    <string name="detail_ring_bell_long">Bel aanzetten: nieuwe afleveringen op Home en in je agenda</string>
+    <string name="poster_menu_ring_bell">Meld nieuwe afleveringen</string>
+    <string name="hero_view_details">Details bekijken</string>
+    <string name="cw_dialog_not_today">Niet vandaag</string>
+    <string name="cw_dialog_not_today_desc">Morgen weer op Home.</string>
+    <string name="search_still_searching">Nog aan het zoeken…</string>
+    <string name="search_looking_on_demand">Je On Demand-films en -series doorzoeken</string>
+    <string name="player_no_previous_video">Geen vorige video</string>
+    <string name="player_no_next_video">Geen volgende video</string>
+    <string name="setup_adb_connect_intro">Gebruik het koppelingsadres en de code via Ontwikkelaarsopties → Foutopsporing via wifi → Apparaat koppelen met koppelingscode en maak daarna verbinding met het adres op het hoofdscherm van Foutopsporing via wifi (de poort is anders). Vervang PORT hieronder door die verbindingspoort.</string>
+    <string name="setup_adb_wireless">Foutopsporing via wifi (Android 11 en nieuwer)</string>
+    <string name="setup_adb_network">Netwerkfoutopsporing (oudere tv\'s, veel Fire TV\'s)</string>
+    <string name="live_tv_list_channels_desc">Zenders gemaakt van je Home-rijen, collectiemappen en bibliotheeklijsten: ze spelen de ene titel na de andere af, zoals live-tv</string>
+    <string name="home_poster_dialog_subtitle">Titelacties</string>
+    <string name="trakt_unaired_hidden">Verborgen</string>
+    <string name="profile_pin_unlock_action">Ontgrendelen</string>
+    <string name="subtitle_on">Aan</string>
+    <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
+    <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Nuvio werkt</string>
+    <string name="profile_subtitle">Beheer gebruikersprofielen voor dit account</string>
+    <string name="profile_title">Profielen</string>
+    <string name="settings_account_section_subtitle">Account- en synchronisatiestatus</string>
+    <string name="settings_integration">Integraties</string>
 </resources>

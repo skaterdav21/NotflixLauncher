@@ -34,17 +34,22 @@
     <string name="sportsui_sx_check_preview">Αυτόματα με προεπισκόπηση</string>
     <string name="sportsui_sx_check_preview_short">Με προεπισκόπηση</string>
     <string name="sportsui_sx_check_preview_desc">Έλεγχος ενώ παίζει ζωντανό βίντεο, αν αυτή η σύνδεση IPTV έχει ελεύθερη σύνδεση.</string>
-    <string name="sportsui_sx_turn_on">\"Ενεργοποίηση\"</string>
+    <string name="sportsui_sx_turn_on">"Ενεργοποίηση"</string>
     <string name="sportsui_sx_follow_nothing">Τίποτα ακόμα. Ακολουθήστε ομάδες και λίγκες για να τις δείτε στα Αθλήματά μου.</string>
-    <string name="sportsui_sx_and_more">\" και %1$d ακόμα\"</string>
+    <string name="sportsui_sx_and_more">" και %1$d ακόμα"</string>
     <string name="sportsui_sx_region_sub">Κάθε αγώνας αναφέρει μόνο τα κανάλια αυτής της περιοχής (ή γλώσσας), με τα υπόλοιπα ένα κλικ μακριά. Επίσης στη σελίδα κάθε αγώνα</string>
     <string name="sportsui_sx_groups_sub">Τα κανάλια σε αυτές τις ομάδες πηγαίνουν στην κορυφή της λίστας κάθε αγώνα (π.χ. τα αθλητικά σας κανάλια του Ηνωμένου Βασιλείου). Χωρίς καμία, πρώτα έρχονται τα κανάλια της περιοχής σας</string>
     <string name="sportsui_sx_none">Κανένα</string>
     <string name="sportsui_sx_about">Τα σκορ, τα προγράμματα, τα λογότυπα και τα χρώματα των ομάδων προέρχονται από τη δωρεάν δημόσια ροή του ESPN. Ορισμένες ημερομηνίες γεγονότων προέρχονται από το sporting-events.org, και το πρόγραμμα πάλης και τα λογότυπα από το TheSportsDB. Τα νταρτς, το σνούκερ, το ράγκμπι και άλλα αθλήματα που δεν καλύπτουν βρίσκονται στον δικό σας τηλεοπτικό οδηγό.</string>
-    <string name="sportsui_sx_same_as_tv">Ίδια με αυτή την τηλεόραση (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Ίδια με αυτή τη συσκευή (%1$s)</string>
     <string name="sportsui_sx_forget_them">Ξεχάστε τα</string>
     <string name="sportsui_sx_cancel">Ακύρωση</string>
     <string name="sportsui_sx_from_guide">Από τον οδηγό σας</string>
     <string name="sportsui_sx_channel_gone">Το κανάλι δεν είναι πλέον στις λίστες αναπαραγωγής σας</string>
     <string name="sportsui_sx_forget_all">Λήθη όλων των διορθώσεων καναλιών</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Αναδυόμενα σκορ κατά την προβολή"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d λεπτό πριν"</item>
+        <item quantity="other">"%d λεπτά πριν"</item>
+    </plurals>
 </resources>

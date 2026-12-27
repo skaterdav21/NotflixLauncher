@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Σελίδες"</string>
+    <string name="button_mapper_page_discover">"Ανακάλυψη"</string>
+    <string name="button_mapper_page_music">"Μουσική"</string>
+    <string name="button_mapper_page_calendar">"Ημερολόγιο"</string>
+    <string name="button_mapper_page_sports">"Αθλητικά"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Εγγραφές"</string>
+    <string name="button_mapper_page_downloads">"Λήψεις"</string>
+    <string name="button_mapper_page_collections">"Συλλογές"</string>
+    <string name="button_mapper_open_page">"Άνοιγμα %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Σελίδα εφαρμογών"</string>
+    <string name="button_mapper_open_page_subtitle">"Άνοιγμα της σελίδας %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Άνοιγμα Γρήγορων ρυθμίσεων"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Ανοίγει τις Γρήγορες ρυθμίσεις πάνω από ό,τι υπάρχει στην οθόνη</string>
+    <string name="button_mapper_open_google_home">"Άνοιγμα Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Ανοίγει τον πίνακα Google Home στις Γρήγορες ρυθμίσεις (μόνο Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Μετάβαση σε ό,τι παίζει τώρα"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Ανοίγει ό,τι παίζει: Μουσική, ένα βίντεο nuTube ή την εφαρμογή που παίζει"</string>
+    <string name="button_mapper_background_audio_play_pause">"Αναπαραγωγή/παύση ήχου παρασκηνίου"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Παύση ή συνέχιση όσων δείχνει η κάρτα Παίζει τώρα της Αρχικής, ακόμα και κάτω από βίντεο"</string>
+    <string name="button_mapper_open_recent_apps">"Άνοιγμα πρόσφατων εφαρμογών"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Ανοίγει την οθόνη πρόσφατων εφαρμογών του Android (χρειάζεται την παράκαμψη του κουμπιού Home, δεν υπάρχει σε κάθε τηλεόραση)"</string>
+</resources>

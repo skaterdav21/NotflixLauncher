@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Įjungta"</string>
+    <string name="profile_guard_off">"Išjungta"</string>
+    <string name="profile_guard_add_title">"Užrakinti „Pridėti profilį“"</string>
+    <string name="profile_guard_add_description">"Naujiems profiliams reikia %1$s PIN kodo"</string>
+    <string name="profile_guard_settings_title">"Užrakinti Nustatymus"</string>
+    <string name="profile_guard_settings_description">"Šio profilio Nustatymams reikia %1$s PIN kodo"</string>
+    <string name="profile_guard_needs_pin">"Reikia PIN kodo"</string>
+    <string name="profile_guard_add_locked">"„Pridėti profilį“ užrakinta %2$s PIN kodu."</string>
+    <string name="profile_guard_add_unlocked">"Dabar profilį gali pridėti bet kas."</string>
+    <string name="profile_guard_settings_locked">"%1$s Nustatymai užrakinti %2$s PIN kodu."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s vėl gali atidaryti Nustatymus."</string>
+    <string name="profile_guard_pin_heading">"Įveskite %1$s PIN kodą"</string>
+    <string name="profile_guard_pin_add_support">"Norint pridėti profilį reikia pagrindinio profilio PIN kodo."</string>
+    <string name="profile_guard_pin_settings_support">"Šio profilio Nustatymai užrakinti. Įveskite pagrindinio profilio PIN kodą, kad juos atidarytumėte."</string>
+    <string name="profile_guard_pin_change_support">"Įveskite pagrindinio profilio PIN kodą, kad išjungtumėte šį užraktą."</string>
+</resources>

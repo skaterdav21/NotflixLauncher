@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">次に再生</string>
+    <string name="nutube_queue_add">キューに追加</string>
+    <string name="nutube_queue_remove">キューから削除</string>
+    <string name="nutube_queue_added">キューに追加しました</string>
+    <string name="nutube_queue_play">キューを再生</string>
+    <string name="nutube_share">共有</string>
+</resources>

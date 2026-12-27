@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">பாடல்கள்</string>
+    <string name="music_lib_albums">ஆல்பங்கள்</string>
+    <string name="music_lib_artists">கலைஞர்கள்</string>
+    <string name="music_lib_playlist">பிளேலிஸ்ட்</string>
+    <string name="music_lib_recent">அண்மைய செயல்பாடு</string>
+    <string name="music_lib_az">A–Z</string>
+    <string name="music_lib_most">அதிகம் கேட்டவை</string>
+    <string name="music_lib_show_list">பட்டியலாகக் காட்டு</string>
+    <string name="music_lib_show_grid">கட்டமாகக் காட்டு</string>
+    <string name="music_lib_liked_where">YouTube Music + இந்த டிவி</string>
+    <string name="music_lib_offline">இணையம் இல்லாமல் இயங்கும்</string>
+    <string name="music_lib_history">வரலாறு</string>
+    <string name="music_lib_history_sub">நீங்கள் அண்மையில் இயக்கிய அனைத்தும்</string>
+    <string name="music_lib_empty">இங்கே இன்னும் எதுவும் இல்லை. பாடல்களை விரும்புங்கள், பிளேலிஸ்ட்களை உருவாக்குங்கள் அல்லது இசையை இயக்குங்கள், அவை இங்கே தோன்றும்.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">அனைத்தும்</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">இந்த டிவி</string>
+    <string name="music_lib_download_all">அனைத்தையும் பதிவிறக்கு</string>
+    <string name="music_lib_search">இந்தப் பட்டியலில் தேடு</string>
+    <string name="music_lib_sort">வரிசைப்படுத்து</string>
+    <string name="music_lib_sort_added">அண்மையில் சேர்த்தவை</string>
+    <string name="music_lib_sort_title">தலைப்பு A–Z</string>
+    <string name="music_lib_sort_artist">கலைஞர் A–Z</string>
+    <string name="music_lib_sorted_by">%s படி வரிசைப்படுத்தப்பட்டது</string>
+    <string name="music_lib_no_match">பொருந்தும் பாடல்கள் இல்லை</string>
+    <string name="music_lib_open">திற</string>
+    <string name="music_lib_finding">பாடல்கள் தேடப்படுகின்றன…</string>
+    <string name="music_lib_downloading_n">%d பாடல்கள் பதிவிறக்கப்படுகின்றன</string>
+    <string name="music_lib_none_found">பாடல்கள் எதுவும் இல்லை</string>
+    <string name="music_stat_plays">"கேட்ட பாடல்கள்"</string>
+    <string name="music_stat_artists">"கேட்ட கலைஞர்கள்"</string>
+    <string name="music_stat_top_artist">"முதன்மை கலைஞர்"</string>
+    <string name="music_stat_top_song">"முதன்மை பாடல்"</string>
+</resources>

@@ -55,11 +55,11 @@
     <string name="library_server_title_unsupported">Medya sunucunuzdaki başlıklar bu kütüphaneye eklenemez. Bunları buraya kaydetmek için sunucu ayarlarında Eklenti meta verilerini kullan seçeneğini açın.</string>
     <string name="library_source_servers">Sunucular</string>
     <string name="library_servers_empty_title">Hiçbir kütüphane seçilmedi</string>
-    <string name="library_servers_empty_message">Hangi kütüphanelerin gösterileceğini Ayarlar\'da, İçerik ve Keşif altındaki Medya sunucuları bölümünden seçin.</string>
+    <string name="library_servers_empty_message">Hangi kütüphanelerin gösterileceğini Ayarlar\'da, İçerik &amp; Eklentiler altındaki Medya sunucuları bölümünden seçin.</string>
     <string name="library_server_load_failed">%1$s yüklenemedi</string>
     <string name="servers_failure_remote_playback">Plex, Plex Pass veya Remote Watch Pass olmadan bu sunucudan ev ağının dışında oynatmaya yalnızca izin verir.</string>
     <string name="plex_add_description">plex.tv/link adresinde kodla giriş yapın.</string>
-    <string name="plex_sign_in_subtitle">Bu TV\'yi Plex hesabınıza bağlayın. Plex şifreniz buraya asla girilmez.</string>
+    <string name="plex_sign_in_subtitle">Bu cihazı Plex hesabınıza bağlayın. Plex şifreniz buraya asla girilmez.</string>
     <string name="servers_code_starting">Kod alınıyor…</string>
     <string name="plex_code_instructions">Telefonunuzda veya bilgisayarınızda %1$s adresini açın, Plex\'e giriş yapın ve bu kodu girin.</string>
     <string name="plex_code_waiting">Kodun girilmesi bekleniyor…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Çevrimdışı</string>
     <string name="plex_reach_relay_detail">Plex Relay video kalitesini sınırlar</string>
-    <string name="plex_reach_offline_detail">Bu TV\'den erişilemiyor</string>
+    <string name="plex_reach_offline_detail">Bu cihazdan erişilemiyor</string>
     <string name="plex_users_title">Bir Plex Home kullanıcısı seçin</string>
     <string name="plex_users_subtitle">%1$s üzerinde kim izliyor?</string>
     <string name="plex_user_admin">Yönetici</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Tarayıcıda Silo\'yu açtığınız adresi girin.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Silo aranıyor…</string>
-    <string name="silo_code_subtitle">Bu TV\'yi telefonunuzdan veya bilgisayarınızdan %1$s üzerinde onaylayın.</string>
+    <string name="silo_code_subtitle">Bu cihazı telefonunuzdan veya bilgisayarınızdan %1$s üzerinde onaylayın.</string>
     <string name="silo_code_instructions">Kodu tarayın veya giriş yapılmış bir cihazda bu adresi açıp kodu girin.</string>
     <string name="silo_code_waiting">Onay bekleniyor…</string>
     <string name="silo_code_denied">Bu giriş reddedildi.</string>

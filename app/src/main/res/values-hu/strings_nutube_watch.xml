@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Soha"</string>
+    <string name="nutube_sb_ask_all">"Mindig"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"Ki"</string>
+    <string name="nutube_channel_pinned">"Kitűzött"</string>
+    <string name="nutube_hidden_rows_none">"Nincs"</string>
+    <string name="nutube_channel_pin">"Kitűzés"</string>
+    <string name="nutube_sb_sponsor">"Szponzor"</string>
+    <string name="nutube_sb_selfpromo">"Önreklám"</string>
+    <string name="nutube_sb_interaction">"Kedvelésre és feliratkozásra buzdítás"</string>
+    <string name="nutube_sb_intro">"Bevezetők"</string>
+    <string name="nutube_sb_outro">"Lezárások és záróképernyők"</string>
+    <string name="nutube_sb_preview">"Előzetesek és összefoglalók"</string>
+    <string name="nutube_sb_music_offtopic">"Zene nélküli részek"</string>
+    <string name="nutube_sb_filler">"Üresjárat"</string>
+    <string name="nutube_sb_highlight">"Csúcspont"</string>
+    <string name="nutube_sb_segment">"Szakasz"</string>
+    <string name="nutube_sb_skipped">"Átugorva: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Ugrás a csúcspontra?"</string>
+    <string name="nutube_sb_ask_title">"Kérdezzen átugrás előtt"</string>
+    <string name="nutube_sb_ask_sub">"Ezeknél kártya jelenik meg, és OK-ra ugrik át. A többi magától átugrik."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Válaszd ki, melyiknél kérdezzen előbb"</string>
+    <string name="nutube_sb_highlight_title">"Csúcspont felajánlása"</string>
+    <string name="nutube_sb_highlight_sub">"Ha a nézők megjelölték a videó legjobb részét, az első másodpercekben egy kártya odaugrást kínál"</string>
+    <string name="nutube_still_watching_setting">"Kérdezze meg, nézed-e még"</string>
+    <string name="nutube_still_watching_setting_sub">"Mielőtt az automatikus lejátszás újabb videót indít, ha ennyi ideje nem nyomtál meg gombot"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s feliratkozó"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s feliratkozó"</string>
+    <string name="nutube_channel_play_newest">"Legújabb lejátszása"</string>
+    <string name="nutube_channel_subscribed">"Feliratkozva"</string>
+    <string name="nutube_channel_newest">"Legújabb: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Kitűzve. A lapok alatti Kitűzött sorban találod."</string>
+    <string name="nutube_channel_unpinned_toast">"Lekerült a Kitűzött sorból"</string>
+    <string name="nutube_pinned_unpin">"Kitűzés megszüntetése"</string>
+    <string name="nutube_hide_row">"Sor elrejtése"</string>
+    <string name="nutube_hide_row_desc">"„%1$s” többé nem látszik a Kezdőlapon"</string>
+    <string name="nutube_hide_row_toast">"A sor elrejtve. Itt hozhatod vissza: Beállítások › nuTube › Rejtett kezdőlapi sorok."</string>
+    <string name="nutube_hidden_rows_title">"Rejtett kezdőlapi sorok"</string>
+    <string name="nutube_hidden_rows_sub">"Sorok, amelyeket egy kártya menüjéből rejtettél el. Válassz egyet, hogy újra látszódjon."</string>
+    <string name="nutube_hidden_rows_show">"Megjelenítés újra a Kezdőlapon"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"%1$d óra után"</item>
+        <item quantity="other">"%1$d óra után"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Feliratkozás"</string>
+    <string name="nutube_upright_title">"Videók álló lejátszása"</string>
+    <string name="nutube_upright_sub">"Telefonon a videó felül szól, alatta a részletekkel és a kapcsolódó videókkal, mint a YouTube alkalmazásban. A teljes képernyőhöz fordítsd el a telefont, vagy koppints a teljes képernyő gombra."</string>
+    <string name="nutube_full_screen">"Teljes képernyő"</string>
+    <string name="nutube_full_screen_exit">"Kilépés a teljes képernyőből"</string>
+</resources>

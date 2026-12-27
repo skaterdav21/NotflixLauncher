@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">ক্যাপশন</string>
     <string name="iptv_pl_si_buffered">বাফার হয়েছে</string>
     <string name="iptv_pl_si_source">সোর্স</string>
+    <string name="iptv_pl_no_channel">"চ্যানেল %1$s নেই"</string>
+    <string name="iptv_pl_no_sources">"কোনো সোর্স পাওয়া যায়নি"</string>
+    <string name="iptv_pl_switching_source">"সোর্স বদলানো হচ্ছে…"</string>
+    <string name="iptv_pl_source_failed">"সেই সোর্স চালানো যায়নি"</string>
+    <string name="iptv_pl_si_shape_ignored">"(স্ট্রিমের আকৃতি উপেক্ষা করা হয়েছে: এতে %1$s লেখা)"</string>
+    <string name="iptv_pl_si_shape_stream">"(স্ট্রিমের আকৃতি)"</string>
+    <string name="iptv_pl_si_full_hd">"ফুল HD"</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV 不走 VPN"</string>
+    <string name="vpn_iptv_outside_detail">"你的 IPTV 提供商的频道、指南、回看和 On Demand 会直接连接，适用于屏蔽 VPN 地址的提供商。其他所有流量仍通过 VPN。"</string>
+    <string name="vpn_iptv_outside_failed">"无法保存 Live TV 设置。请重试。"</string>
+</resources>

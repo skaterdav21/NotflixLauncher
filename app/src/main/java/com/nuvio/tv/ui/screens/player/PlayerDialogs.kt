@@ -1,11 +1,12 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.compose.ui.input.key.key
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
@@ -37,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -52,15 +52,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -69,10 +63,14 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyAction
 import com.nuvio.tv.core.party.PartyNotice
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlin.math.abs
 import kotlinx.coroutines.flow.map
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
 
 @Composable
 internal fun LoadingIssueReportAction(
@@ -90,8 +88,7 @@ internal fun LoadingIssueReportAction(
     }
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(NuvioTheme.radii.lg))
-            .background(Color.Black.copy(alpha = 0.72f))
+            .skinPanel(RoundedCornerShape(NuvioTheme.radii.lg), fill = Color.Black.copy(alpha = 0.72f), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
@@ -200,7 +197,8 @@ internal fun ErrorOverlay(
             Text(
                 text = stringResource(R.string.player_error_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = Color.White,
+                modifier = Modifier.spokenHeading()
             )
 
             Text(
@@ -331,39 +329,7 @@ internal fun PlayerOverlayButton(
     primary: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
-) {
-    val shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
-            contentColor = if (primary) Color.Black else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (primary) Color.Black else NuvioTheme.colors.OnSecondary
-        ),
-        shape = ButtonDefaults.shape(shape = shape),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = shape
-            )
-        ),
-        contentPadding = PaddingValues(
-            horizontal = NuvioTheme.spacing.lg,
-            vertical = 14.dp
-        ),
-        scale = ButtonDefaults.scale()
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, primary = primary, enabled = enabled)
 
 @Composable
 internal fun SpeedSelectionDialog(
@@ -400,8 +366,7 @@ internal fun SpeedSelectionDialog(
             modifier = Modifier
                 .playerControlsBrightness(brightness)
                 .width(300.dp)
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundElevated)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), border = null, kind = SkinPanelKind.OVER_VIDEO)
         ) {
             Column(
                 modifier = Modifier.padding(NuvioTheme.spacing.xl)
@@ -410,7 +375,7 @@ internal fun SpeedSelectionDialog(
                     text = stringResource(R.string.player_speed_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.lg)
                 )
 
                 LazyColumn(
@@ -453,8 +418,7 @@ internal fun DiscTitlesDialog(
         Box(
             modifier = Modifier
                 .width(460.dp)
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundElevated)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), border = null, kind = SkinPanelKind.OVER_VIDEO)
         ) {
             Column(
                 modifier = Modifier.padding(NuvioTheme.spacing.xl)
@@ -463,7 +427,7 @@ internal fun DiscTitlesDialog(
                     text = stringResource(R.string.player_disc_titles),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.lg)
                 )
 
                 LazyColumn(
@@ -495,14 +459,14 @@ private fun DiscTitleItem(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.colors(
-            containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+        modifier = modifier.fillMaxWidth().spokenChosen(isSelected),
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        fill = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Row(
             modifier = Modifier
@@ -544,7 +508,7 @@ private fun DiscTitleItem(
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
-                    tint = NuvioTheme.colors.Primary,
+                    tint = NuvioTheme.colors.Secondary,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -561,17 +525,15 @@ private fun SpeedItem(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = modifier
-            .mobileTap(onClick = onClick) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        fill = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Row(
             modifier = Modifier
@@ -583,7 +545,7 @@ private fun SpeedItem(
             Text(
                 text = if (speed == 1f) stringResource(R.string.player_speed_normal) else "${speed}x",
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary
+                color = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary
             )
 
             if (isSelected) {
@@ -605,38 +567,7 @@ internal fun DialogButton(
     isPrimary: Boolean,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
-        colors = ButtonDefaults.colors(
-            containerColor = if (isPrimary) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (isPrimary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-            focusedContainerColor = if (isPrimary) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-            focusedContentColor = if (isPrimary) NuvioTheme.colors.OnSecondaryVariant else NuvioTheme.colors.Primary
-        ),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = if (isPrimary) {
-                    BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.SecondaryVariant)
-                } else {
-                    NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
-                },
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = ButtonDefaults.scale(focusedScale = 1f)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, primary = isPrimary, enabled = enabled)
 
 @Composable
 internal fun partyNoticeText(notice: PartyNotice): String = when (notice.action) {

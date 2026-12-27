@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_captions">Titulky</string>
     <string name="iptv_pl_si_buffered">Vyrovnávacia pamäť</string>
     <string name="iptv_pl_si_source">Zdroj</string>
+    <string name="iptv_pl_no_channel">"Kanál %1$s neexistuje"</string>
+    <string name="iptv_pl_no_sources">"Nenašli sa žiadne zdroje"</string>
+    <string name="iptv_pl_switching_source">"Prepína sa zdroj…"</string>
+    <string name="iptv_pl_source_failed">"Tento zdroj sa nepodarilo prehrať"</string>
+    <string name="iptv_pl_si_shape_ignored">"(pomer strán streamu ignorovaný: uvádza %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(pomer strán streamu)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_video_bitrate">"Dátový tok videa"</string>
 </resources>

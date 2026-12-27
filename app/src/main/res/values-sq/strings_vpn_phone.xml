@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Shto nga telefoni yt"</string>
+    <string name="vpn_phone_send">"Dërgo në televizor"</string>
+    <string name="vpn_phone_add_detail">"Skano një kod QR, pastaj zgjidh në telefon WireGuard .conf, OpenVPN .ovpn ose ZIP-in e certifikatave"</string>
+    <string name="vpn_phone_dialog_title">"Shto një profil VPN nga telefoni"</string>
+    <string name="vpn_phone_steps">"1. Lidhe telefonin me të njëjtin Wi‑Fi si ky televizor.\n2. Skano kodin me kamerën e telefonit.\n3. Zgjidh skedarin dhe prek Dërgo te televizori."</string>
+    <string name="vpn_phone_no_network">"Lidhe këtë televizor me Wi‑Fi-në ose rrjetin e shtëpisë për të shtuar një profil VPN nga telefoni."</string>
+    <string name="vpn_phone_waiting">"Në pritje të telefonit tënd…"</string>
+    <string name="vpn_phone_received_tv">"Profili u mor. Po ruhet…"</string>
+    <string name="vpn_phone_title">"Shto një profil VPN"</string>
+    <string name="vpn_phone_heading">"Dërgo një profil VPN te televizori"</string>
+    <string name="vpn_phone_instructions">"Zgjidh WireGuard .conf, OpenVPN .ovpn ose një ZIP certifikatash nga ofruesi yt VPN. Televizori e kontrollon dhe e ruan të koduar."</string>
+    <string name="vpn_phone_choose">"Zgjidh një skedar"</string>
+    <string name="vpn_phone_received">"U dërgua. Shiko televizorin."</string>
+    <string name="vpn_phone_too_large">"Ai skedar është shumë i madh. Profilet VPN janë nën 1 MB."</string>
+    <string name="vpn_phone_nothing">"Zgjidh fillimisht një skedar."</string>
+    <string name="vpn_phone_private_note">"Skedari përmban çelësat e tu VPN. Shkon drejt te televizori dhe nuk ruhet askund tjetër."</string>
+</resources>

@@ -36,15 +36,21 @@
     <string name="sportsui_sx_check_preview_desc">Vérifie pendant la lecture de la vidéo en direct si cet identifiant IPTV a une connexion disponible.</string>
     <string name="sportsui_sx_turn_on">"Activer"</string>
     <string name="sportsui_sx_follow_nothing">Rien pour le moment. Suivez des équipes et des ligues pour les voir sur Mes Sports.</string>
-    <string name="sportsui_sx_and_more">\" et %1$d de plus\"</string>
+    <string name="sportsui_sx_and_more">" et %1$d de plus"</string>
     <string name="sportsui_sx_region_sub">Chaque match ne liste que les chaînes de cette région (ou langue), les autres à un clic. Aussi sur la page de chaque match</string>
     <string name="sportsui_sx_groups_sub">Les chaînes de ces groupes passent en haut de la liste de chaque match (vos chaînes sportives britanniques, par exemple). Sans aucun, les chaînes de votre région passent en premier</string>
     <string name="sportsui_sx_none">Aucun</string>
     <string name="sportsui_sx_about">Les scores, les programmes, les logos et les couleurs des équipes proviennent du flux public gratuit d\'ESPN. Certaines dates d\'événements proviennent de sporting-events.org, et le programme de catch et les logos de TheSportsDB. Les fléchettes, le snooker, le rugby et les autres sports qu\'ils ne couvrent pas se trouvent dans votre propre guide TV.</string>
-    <string name="sportsui_sx_same_as_tv">Comme ce téléviseur (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Comme cet appareil (%1$s)</string>
     <string name="sportsui_sx_forget_them">Les oublier</string>
     <string name="sportsui_sx_cancel">Annuler</string>
     <string name="sportsui_sx_from_guide">Depuis votre guide</string>
     <string name="sportsui_sx_channel_gone">Chaîne absente de vos playlists</string>
     <string name="sportsui_sx_forget_all">Oublier toutes les corrections de chaînes</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Alertes de score pendant la lecture"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minute avant"</item>
+        <item quantity="many">"%d minutes avant"</item>
+        <item quantity="other">"%d minutes avant"</item>
+    </plurals>
 </resources>

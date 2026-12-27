@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"長按比賽可在瀏覽時在此觀看。點按可開啟比賽資訊。"</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"長按比賽可在瀏覽時在此觀看。"</string>
+    <string name="sportsui_on_channel_hold_touch">"在 %1$s 播出  ·  長按在此觀看"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"在你的 %1$d 個頻道播出  ·  長按在此觀看"</string>
+    <string name="sportsui_finished_ok_results_touch">"已結束  ·  點按：賽果、精華和重播"</string>
+    <string name="sportsui_not_found_ok_page_touch">"尚未在你的頻道中找到  ·  點按：比賽頁面"</string>
+    <string name="sportsui_team_card_touch">"點按球隊查看其卡片"</string>
+    <string name="sportsui_networks_hint_touch">"點按：觀看  ·  長按：其他版本、選擇頻道"</string>
+    <string name="sportsui_ok_stop_following_touch">"點按其中一個可取消追蹤"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"沒有已排程的錄製。在指南中長按節目並選擇「錄製」。"</string>
+    <string name="iptv_recui_empty_series_touch">"沒有設定錄製的影集。在指南中長按節目並選擇「錄製劇集」。"</string>
+    <string name="iptv_recordings_guide_hold_touch">"在 Live TV 指南中，長按節目並選擇「錄製」或「錄製劇集」。使用「+ 新增錄製」可依時間或關鍵字排程。"</string>
+    <string name="iptv_recordings_cancel_hold_touch">"要取消，請長按此錄製"</string>
+    <string name="iptv_calendar_hold_more_touch">"長按  更多選項"</string>
+    <string name="iptv_calendar_show_again_touch">"點按：重新在日曆中顯示"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"點按可觀看（如果尚未開始則錄製）· 長按可錄製"</string>
+    <string name="iptv_calendar_forget_touch">"點按：忘記它（日曆會重新自行選擇頻道）"</string>
+    <string name="iptv_gx_empty_search_touch">"點按頻道上方的「分組」，然後點按「搜尋」。"</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"自應用程式啟動以來。"</string>
+    <string name="nutube_hold_like_touch">"長按留言可按讚。"</string>
+    <string name="home_rows_option_hold_page_touch">"長按開啟比賽頁面"</string>
+    <string name="home_rows_option_hold_play_touch">"長按直接播放比賽"</string>
+    <string name="nutube_tab_order_hint_touch">"點一下分頁將它拿起，再點一下要放置的位置。"</string>
+    <string name="mobile_more">"更多"</string>
+    <string name="mobile_switch_profile">"切換個人資料"</string>
+    <string name="mobile_move_hint_touch">點按要放到的位置。</string>
+    <string name="mobile_order_hint_touch">點按一項將其拿起，再點按要放到的位置。</string>
+    <string name="pip_size_sub_touch">nuTube 和直播電視小視窗的大小。點按它可顯示按鈕：暫停、全螢幕、移動和關閉。</string>
+</resources>

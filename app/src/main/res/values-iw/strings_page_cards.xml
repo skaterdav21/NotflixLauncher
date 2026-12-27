@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"לכל עמוד יכולים להיות כרטיסים משלו. בחרו עמוד, ואז גודל ופינות."</string>
+    <string name="page_cards_page">"עמוד"</string>
+    <string name="page_cards_same">"כמו בבית"</string>
+</resources>

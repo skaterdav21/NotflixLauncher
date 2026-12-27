@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Εγγραφή του \"%1$s\" έως %2$s</string>
     <string name="iptv_vm_storage_unavailable">ο αποθηκευτικός χώρος δεν είναι διαθέσιμος</string>
     <string name="iptv_vm_rec_start_failed">Δεν ήταν δυνατή η έναρξη εγγραφής του \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"να τη σταματήσετε"</string>
 </resources>

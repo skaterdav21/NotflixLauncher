@@ -6,6 +6,18 @@ import com.nuvio.tv.livetv.model.ChannelSort
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.LiveUserState
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 /** The parts of the saved user state that [buildUi] reads; keep in step with it. */
 internal fun sameForLiveTvLists(a: LiveUserState, b: LiveUserState): Boolean =
@@ -33,26 +45,78 @@ internal fun buildUi(
      * of falling back to All channels (thousands of cards on the home screen).
      */
     exactGroup: Boolean = false,
-    stations: GuideStations? = null
-): LiveTvUiState {
+    stations: GuideStations? = null,
+    /** For the special groups' names in the app's language; null keeps the English names. */
+    context: Context? = null
+): LiveTvUiState = prepareGuideLists(channels, user, s, stations, context).select(groupIdRaw, query, hasSrc, exactGroup, emptySet())
+
+/** How far ahead the guide's search looks for shows with the searched name. */
+internal const val GUIDE_SEARCH_SHOWS_AHEAD_MS = 24L * 60 * 60 * 1000
+
+internal fun interface GuideLists {
+    /** [showKeys]: channels kept in search results because a show on them matches the search. */
+    fun select(groupId: String?, query: String, hasSources: Boolean, exactGroup: Boolean, showKeys: Set<String>): LiveTvUiState
+}
+
+/** Prepare the lineup once while the user's group or search selection moves over it. */
+internal fun prepareGuideLists(
+    channels: List<LiveChannel>,
+    user: LiveUserState,
+    s: LiveTvSettings,
+    stations: GuideStations? = null,
+    /** For the special groups' names in the app's language; null keeps the English names. */
+    context: Context? = null,
+    placementSources: List<LiveChannel> = channels,
+    placementCoverage: Map<String, Boolean> = emptyMap(),
+): GuideLists {
     val visibility = liveTvChannelVisibility(channels, user, s)
     val notHidden = visibility.notHidden
     val shown = visibility.shown
     val lockedIds = visibility.lockedIds
     val visible = visibility.visible
-    val byKey = visible.associateBy { it.key }
+    val favoriteAndRecent = (user.favorites + user.recent).toHashSet()
+    val byKey = HashMap<String, LiveChannel>()
+    if (favoriteAndRecent.isNotEmpty()) {
+        for (channel in visible) if (channel.key in favoriteAndRecent) byKey[channel.key] = channel
+    }
     // Every channel from a playlist this profile shows, for building copy spots: a spot can
     // show even when the channel's own group (or its home spot) is hidden.
-    // Only built when something needs it (favorites from a hidden group, copied channels).
+    // Index only the keys these lists can refer to, including channels in hidden groups.
     val pool by lazy(LazyThreadSafetyMode.NONE) {
-        HashMap<String, LiveChannel>().also { m -> channels.forEach { if (!user.hidesPlaylistOf(it)) m[it.key] = it } }
+        val referenced = user.favorites.mapTo(HashSet(), ChannelPlacement::baseKeyOf)
+        user.customGroups.forEach { group -> group.channelKeys.mapTo(referenced, ChannelPlacement::baseKeyOf) }
+        user.channelCopies.values.forEach { copies -> copies.mapTo(referenced, ChannelPlacement::baseKeyOf) }
+        val found = HashMap<String, LiveChannel>()
+        if (referenced.isNotEmpty()) {
+            for (channel in channels) {
+                if (channel.key in referenced && !user.hidesPlaylistOf(channel)) found[channel.key] = channel
+            }
+        }
+        found
+    }
+    // A copy with its own guide can pass the filter even when its base feed has no listings.
+    val placementPool by lazy(LazyThreadSafetyMode.NONE) {
+        val eligible = placementCoverage.asSequence().filter { it.value }.map { ChannelPlacement.baseKeyOf(it.key) }.toHashSet()
+        if (eligible.isEmpty()) emptyMap()
+        else placementSources.asSequence().filter { channel ->
+            channel.key in eligible && !user.hidesPlaylistOf(channel) &&
+                !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(channel.groupId, channel.group, s, user.lockedGroups)
+        }.associateBy { it.key }
+    }
+    fun placementBase(key: String): LiveChannel? {
+        val base = ChannelPlacement.baseKeyOf(key)
+        return when (placementCoverage[key]) {
+            true -> pool[base] ?: placementPool[base]
+            false -> null
+            null -> pool[base]
+        }
     }
     // A favorite stays in Favorites when its group is hidden (hiding a group only hides the
     // group, like your own groups). Hidden channels and parental-locked groups still keep it out.
     val favorites = user.favorites.mapNotNull { k ->
         if (k in user.hiddenChannels) return@mapNotNull null
         if (ChannelPlacement.isPlacement(k)) {
-            val base = pool[ChannelPlacement.baseKeyOf(k)] ?: return@mapNotNull null
+            val base = placementBase(k) ?: return@mapNotNull null
             val g = ChannelPlacement.groupOf(k)
             if (g in lockedIds || base.groupId in lockedIds || base.key in user.hiddenChannels) null
             else com.nuvio.tv.livetv.model.placedChannel(base, k, user)
@@ -99,7 +163,7 @@ internal fun buildUi(
         val ownKeys = own.mapTo(HashSet()) { it.key }
         val copies = user.channelCopies[groupId].orEmpty().mapNotNull { spot ->
             if (spot in user.hiddenChannels) return@mapNotNull null
-            val base = pool[ChannelPlacement.baseKeyOf(spot)] ?: return@mapNotNull null
+            val base = placementBase(spot) ?: return@mapNotNull null
             // A locked (parental) or hidden home group still keeps its channels out, copy spots
             // included, as before: hiding a group hides that group's channels everywhere.
             if (base.key in ownKeys || base.groupId in lockedIds || base.groupId in user.hiddenGroups) null else com.nuvio.tv.livetv.model.placedChannel(base, spot, user)
@@ -107,8 +171,15 @@ internal fun buildUi(
         return own + copies
     }
 
-    fun countRows(list: List<LiveChannel>): Int =
-        stations?.let { index -> list.distinctBy { index.station(it.key) }.size } ?: list.size
+    fun countRows(list: List<LiveChannel>): Int {
+        if (stations == null || list.size < 2) return list.size
+        val keys = MutableScatterSet<String>(list.size)
+        for (channel in list) keys.add(stations.station(channel.key))
+        return keys.size
+    }
+    // The special groups' names, in the app's language when a context was given.
+    val localized = context?.withAppLocale()
+    fun groupTitle(resId: Int, fallback: String): String = localized?.getString(resId) ?: fallback
     val groups = mutableListOf<ChannelGroup>()
     groups += ChannelGroup(ChannelGroup.SEARCH, com.nuvio.tv.livetv.model.SpecialGroupTitles.search(), 0, special = true)
     if (s.showFavoritesGroup) groups += ChannelGroup(ChannelGroup.FAVORITES, com.nuvio.tv.livetv.model.SpecialGroupTitles.favorites(), countRows(favorites), special = true)
@@ -119,37 +190,36 @@ internal fun buildUi(
     val regular = mutableListOf<ChannelGroup>()
     val custom = user.customGroups
         .filter { it.id !in user.hiddenGroups }
-        .map { g -> ChannelGroup(g.id, g.name, if (stations == null) g.channelKeys.count { spot -> pool[ChannelPlacement.baseKeyOf(spot)]?.let { it.groupId !in lockedIds } == true && spot !in user.hiddenChannels } else countRows(g.channelKeys.mapNotNull { spot -> pool[ChannelPlacement.baseKeyOf(spot)]?.takeIf { it.groupId !in lockedIds }?.let { com.nuvio.tv.livetv.model.placedChannel(it, spot, user) } }.filter { it.key !in user.hiddenChannels }), locked = g.id in lockedIds) }
+        .map { g -> ChannelGroup(g.id, g.name, if (stations == null) g.channelKeys.count { spot -> placementBase(spot)?.let { it.groupId !in lockedIds } == true && spot !in user.hiddenChannels } else countRows(g.channelKeys.mapNotNull { spot -> placementBase(spot)?.takeIf { it.groupId !in lockedIds }?.let { com.nuvio.tv.livetv.model.placedChannel(it, spot, user) } }.filter { it.key !in user.hiddenChannels }), locked = g.id in lockedIds) }
     regular += custom
-    val playlistGroups = LinkedHashMap<String, Pair<String, Int>>()
-    val groupStations = if (stations != null) HashMap<String, MutableSet<String>>() else null
+    class PlaylistGroup(val title: String, val sourceId: String, var count: Int = 0)
+
+    val playlistGroups = LinkedHashMap<String, PlaylistGroup>()
+    val playlistIndex = HashMap<String, Int>()
+    val groupStations = if (stations != null) HashMap<String, MutableScatterSet<String>>() else null
     shown.forEach { c ->
-        if (stations != null && !groupStations!!.getOrPut(c.groupId) { HashSet() }.add(stations.station(c.key))) return@forEach
-        val cur = playlistGroups[c.groupId]
-        playlistGroups[c.groupId] = (cur?.first ?: c.group) to ((cur?.second ?: 0) + 1)
+        playlistIndex.getOrPut(c.sourceId) { playlistIndex.size }
+        if (stations != null && !groupStations!!.getOrPut(c.groupId) { MutableScatterSet() }.add(stations.station(c.key))) return@forEach
+        playlistGroups.getOrPut(c.groupId) { PlaylistGroup(c.group, c.sourceId) }.count++
     }
-    val groupSource = HashMap<String, String>()
-    shown.forEach { c -> groupSource.putIfAbsent(c.groupId, c.sourceId) }
     // Each playlist's groups in the provider's own order where it gave one (Xtream logins),
     // not the order their channels happen to come in. Groups it didn't name follow.
     val providerRanks = com.nuvio.tv.livetv.model.PlaylistGroupOrder.ranks
-    val sourceIndex = HashMap<String, Int>().also { m -> shown.forEach { c -> m.putIfAbsent(c.sourceId, m.size) } }
     val playlistGroupList = if (providerRanks.isEmpty()) playlistGroups.entries.toList()
     else playlistGroups.entries.sortedWith(
-        compareBy({ sourceIndex[groupSource[it.key]] ?: Int.MAX_VALUE }, { providerRanks[it.key] ?: Int.MAX_VALUE })
+        compareBy({ playlistIndex[it.value.sourceId] ?: Int.MAX_VALUE }, { providerRanks[it.key] ?: Int.MAX_VALUE })
     )
-    playlistGroupList.forEach { (id, v) ->
+    playlistGroupList.forEach { (id, group) ->
         val copied = user.channelCopies[id].orEmpty().count { spot ->
-            val base = pool[ChannelPlacement.baseKeyOf(spot)]
+            val base = placementBase(spot)
             base != null && base.groupId != id && base.groupId !in lockedIds && base.groupId !in user.hiddenGroups && spot !in user.hiddenChannels &&
                 (stations == null || groupStations!!.getValue(id).add(stations.station(base.key)))
         }
-        regular += ChannelGroup(id, v.first, v.second + copied, sourceId = groupSource[id], locked = id in lockedIds)
+        regular += ChannelGroup(id, group.title, group.count + copied, sourceId = group.sourceId, locked = id in lockedIds)
     }
     val orderIndex = user.groupOrder.withIndex().associate { (i, id) -> id to i }
     // Playlists in their own order (your own groups first), for keeping each playlist's
     // groups together when sorting by name.
-    val playlistIndex = HashMap<String, Int>().also { m -> shown.forEach { c -> m.putIfAbsent(c.sourceId, m.size) } }
     val orderedRegular = when (s.groupSort) {
         // As the playlist lists them (your own groups first).
         "playlist" -> regular
@@ -160,6 +230,12 @@ internal fun buildUi(
                 { g -> g.title.lowercase() }
             )
         )
+        // More automatic orders (Category options > Sort categories): Z–A, by size, by country, by type.
+        "name_desc", "size", "size_asc", "region", "type" -> com.nuvio.tv.livetv.model.GroupSorting.sort(
+            s.groupSort, regular,
+            lead = { g -> if (g.sourceId == null) -1 else if (s.groupPlaylistHeadings) playlistIndex[g.sourceId] ?: Int.MAX_VALUE else 0 },
+            regionOf = { t -> com.nuvio.tv.livetv.mui.MuiFlags.detect(t) },
+        ) ?: regular
         // Your order (Reorder groups). A group you haven't placed yet (e.g. one just added in
         // the playlist) goes right after the group above it in the playlist.
         else -> if (orderIndex.isEmpty()) regular else {
@@ -186,7 +262,15 @@ internal fun buildUi(
         s.showFavoritesGroup -> ChannelGroup.FAVORITES
         else -> ChannelGroup.ALL
     }
-    val groupId = if (exactGroup) groupIdRaw ?: "" else groupIdRaw?.takeIf { id -> groups.any { it.id == id } } ?: defaultGroupId
+    val allRows by lazy(LazyThreadSafetyMode.NONE) { stations?.rows(sortedVisible) }
+    val orderableGroupIds = pinned.map { it.id }
+    return GuideLists { groupIdRaw, query, hasSrc, exactGroup, showKeys ->
+        val groupId = when {
+            exactGroup -> groupIdRaw ?: ""
+            // The shared session can outlive the guide's search text on a trip through Home.
+            groupIdRaw == ChannelGroup.SEARCH && query.isBlank() -> defaultGroupId
+            else -> groupIdRaw?.takeIf { id -> groups.any { it.id == id } } ?: defaultGroupId
+        }
     val rawList = when {
         groupId == ChannelGroup.ALL && s.showAllChannelsGroup -> ordered(ChannelGroup.ALL, visible)
         // Favorites follow Name / Number sort, until you move a channel in them by hand:
@@ -195,27 +279,29 @@ internal fun buildUi(
         groupId == ChannelGroup.RECENT -> recent
         groupId == ChannelGroup.SEARCH -> {
             val q = query.trim()
-            if (q.isEmpty()) emptyList() else sorted(visible.filter {
-                it.name.contains(q, ignoreCase = true) || it.number.toString() == q
-            })
+                if (q.isEmpty()) emptyList() else {
+                    // Channels whose name or number matches first, then channels showing a matching show.
+                    val byName = visible.filter { it.name.contains(q, ignoreCase = true) || it.number.toString() == q }
+                    val named = byName.mapTo(HashSet()) { it.key }
+                    sorted(byName) + sorted(visible.filter { it.key !in named && it.key in showKeys })
+                }
         }
         groupId in lockedIds -> emptyList()
         groupId.startsWith(ChannelGroup.CUSTOM_PREFIX) ->
             // Your own groups work like Favorites: sorted, or your order once you've moved one.
             (user.customGroups.firstOrNull { it.id == groupId }?.channelKeys
-                ?.mapNotNull { spot -> pool[ChannelPlacement.baseKeyOf(spot)]?.takeIf { it.groupId !in lockedIds }?.let { com.nuvio.tv.livetv.model.placedChannel(it, spot, user) } }
+                    ?.mapNotNull { spot -> placementBase(spot)?.takeIf { it.groupId !in lockedIds }?.let { com.nuvio.tv.livetv.model.placedChannel(it, spot, user) } }
                 ?.filter { it.key !in user.hiddenChannels }.orEmpty())
                 .let { if (groupId in user.ownOrderLists) it else sorted(it) }
         else -> ordered(groupId, groupChannels(groupId)).distinctBy { it.key }
     }
-    val selectedRows = stations?.rows(rawList)
+        val selectedRows = if (rawList === sortedVisible) allRows else stations?.rows(rawList)
     val guideList = selectedRows?.channels ?: rawList
-    val allRows = if (rawList === sortedVisible) selectedRows else stations?.rows(sortedVisible)
     // TiviMate's number override: 1, 2, 3… in the order the group shows them.
     val list = if (s.sequentialNumbers && groupId != ChannelGroup.SEARCH) {
-        guideList.mapIndexed { i, c -> c.copy(number = i + 1) }
+            guideList.mapIndexed { i, c -> if (c.number == i + 1) c else c.copy(number = i + 1) }
     } else guideList
-    return LiveTvUiState(
+        LiveTvUiState(
         groups = groups,
         selectedGroupId = groupId,
         channels = list,
@@ -224,10 +310,22 @@ internal fun buildUi(
         allVisibleChannels = sortedVisible,
         hasSources = hasSrc,
         searchQuery = query,
-        orderableGroupIds = pinned.map { it.id },
+            orderableGroupIds = orderableGroupIds,
         customGroups = custom,
         defaultGroupId = defaultGroupId
     )
+    }
+}
+
+internal fun LiveTvUiState.resolvePreviousChannel(key: String?, lookup: (String) -> LiveChannel?): LiveChannel? {
+    if (key == null) return null
+    // History stores the original feed. Reuse its visible copy so the guide can
+    // find the same row again, including its custom name and group numbering.
+    if (selectedGroupId.startsWith(ChannelGroup.CUSTOM_PREFIX)) {
+        val spot = ChannelPlacement.keyFor(key, selectedGroupId)
+        channels.firstOrNull { it.key == spot || it.key == key }?.let { return it }
+    }
+    return lookup(key)
 }
 
 internal fun channelInGroup(channel: LiveChannel, groupId: String, user: LiveUserState): Boolean = when {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">画中画</string>
+    <string name="pip_full_screen">全屏</string>
+    <string name="pip_move">移动窗口</string>
+    <string name="pip_close">关闭</string>
+    <string name="pip_hold_back_hint">长按&lt;b&gt;返回&lt;/b&gt;显示控制</string>
+    <string name="pip_size_title">画中画大小</string>
+    <string name="pip_size_sub">nuTube 和电视直播小窗的大小。小窗在屏幕上时，长按返回可显示按钮：暂停、全屏、移动和关闭。</string>
+    <string name="pip_size_small">小</string>
+    <string name="pip_size_medium">中</string>
+    <string name="pip_size_large">大</string>
+</resources>

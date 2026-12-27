@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Vaše motívy</string>
+    <string name="my_themes_about">Motívy od vás alebo od niekoho iného, uložené s týmto profilom</string>
+    <string name="my_themes_add">Pridať alebo vytvoriť motív</string>
+    <string name="my_themes_yours">Váš vlastný motív</string>
+    <string name="my_themes_by">Autor: %1$s</string>
+    <string name="my_themes_scan">Naskenujte telefónom alebo otvorte túto adresu v počítači v rovnakej sieti</string>
+    <string name="my_themes_added">Motív %1$s je pridaný a používa sa</string>
+    <string name="my_themes_full">Viac motívov profil mať nemôže. Najprv jeden odstráňte.</string>
+    <string name="my_themes_remove_about">Ak sa používa, nahradí ho Classic.</string>
+    <string name="my_themes_web_file">Pridať súbor motívu</string>
+    <string name="my_themes_web_choose">Vybrať súbor</string>
+    <string name="my_themes_web_wrong">Toto nie je súbor motívu.</string>
+    <string name="my_themes_web_make">Vytvorte si vlastný</string>
+    <string name="my_themes_web_make_about">Televízor sa zmení, keď stlačíte Pridať. Stlačte znova s rovnakým názvom a meňte ďalej.</string>
+    <string name="my_themes_web_start">Vychádzať z</string>
+    <string name="my_themes_web_name">Názov motívu</string>
+    <string name="my_themes_web_maker">Autor</string>
+    <string name="my_themes_web_colors">Farby</string>
+    <string name="my_themes_web_page">Stránka</string>
+    <string name="my_themes_web_panel">Ponuky a okná</string>
+    <string name="my_themes_web_card">Karty</string>
+    <string name="my_themes_web_accent">Farba zvýraznenia</string>
+    <string name="my_themes_web_ring">Rámček výberu</string>
+    <string name="my_themes_web_menu">Vybraný riadok ponuky</string>
+    <string name="my_themes_web_quiet">Vedľajší text</string>
+    <string name="my_themes_web_corners">Rohy</string>
+    <string name="my_themes_web_buttons">Tlačidlá</string>
+    <string name="my_themes_web_rows">Riadky</string>
+    <string name="my_themes_web_windows">Okná</string>
+    <string name="my_themes_web_glow">Žiara okolo výberu</string>
+    <string name="my_themes_web_add">Pridať do Nuvio</string>
+    <string name="my_themes_web_save">Uložiť na zdieľanie</string>
+</resources>

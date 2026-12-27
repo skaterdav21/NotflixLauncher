@@ -29,6 +29,7 @@ import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.core.usenet.UsenetSettings
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
+import com.nuvio.tv.core.util.readAppLogoBytes
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -233,7 +234,7 @@ class UsenetSourcesViewModel @Inject constructor(
         val ip = DeviceIpAddress.get(context) ?: return toast(R.string.error_network_required)
         stopPhoneSetup()
         val localized = UsenetSourcesWebPage.localized(context)
-        val logo by lazy { runCatching { context.resources.openRawResource(R.drawable.app_logo_wordmark).use { it.readBytes() } }.getOrNull() }
+        val logo by lazy { context.readAppLogoBytes() }
         val server = UsenetSourcesConfigServer.startOnAvailablePort(
             setup = PhoneSetup(current.profileId),
             page = { UsenetSourcesWebPage.html(localized) },

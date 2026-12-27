@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Aucun"</string>
+    <string name="hidden_apps_title">"Applis masquées"</string>
+    <string name="hidden_apps_desc">"Applis que vous avez masquées de la rangée d\'accueil, de la page Applis ou des réglages rapides. Sélectionnez-en une pour l\'afficher de nouveau."</string>
+    <string name="hidden_apps_dialog_sub">"Où chaque appli est masquée"</string>
+    <string name="hidden_apps_place_home">"Rangée d\'accueil"</string>
+    <string name="hidden_apps_place_page">"Page Applis"</string>
+    <string name="hidden_apps_place_gear">"Réglages rapides"</string>
+    <string name="hidden_apps_show_everywhere">"Afficher partout"</string>
+    <string name="hidden_apps_show_home">"Afficher dans la rangée d\'accueil"</string>
+    <string name="hidden_apps_show_page">"Afficher sur la page Applis"</string>
+    <string name="hidden_apps_show_gear">"Afficher dans les réglages rapides"</string>
+    <string name="app_action_hide_from_gear">"Masquer des réglages rapides"</string>
+</resources>

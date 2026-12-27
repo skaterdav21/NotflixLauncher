@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Máy chủ"</string>
+    <string name="music_mx_emby_username">"Tên người dùng"</string>
+    <string name="music_mx_emby_password">"Mật khẩu"</string>
+    <string name="music_mx_connecting">"Đang kết nối…"</string>
+    <string name="music_mx_connect">"Kết nối"</string>
+    <string name="music_mx_cancel">"Hủy"</string>
+    <string name="music_mx_disconnect">"Ngắt kết nối"</string>
+    <string name="music_mx_open">"Mở"</string>
+    <string name="music_mx_setup">"Thiết lập"</string>
+    <string name="music_mx_off">"Tắt"</string>
+    <string name="music_mx_on">"Bật"</string>
+    <string name="music_mx_h_playback">"Phát lại"</string>
+    <string name="music_mx_h_downloads">"Tải xuống"</string>
+    <string name="music_mx_h_home">"Trang chủ"</string>
+    <string name="launcher_mx_save">"Lưu"</string>
+    <string name="launcher_mx_close">"Đóng"</string>
+    <string name="music_mx_emby_couldnt_connect">"Không kết nối được."</string>
+    <string name="music_mx_emby_title">"Nhạc Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Đăng nhập vào máy chủ của bạn và hiện các album nhạc trong Thư viện. Mật khẩu chỉ dùng một lần và không được lưu, chỉ giữ lại mã truy cập."</string>
+    <string name="music_mx_emby_connected">"Đã kết nối với %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Nhạc của bạn trên máy chủ Emby hoặc Jellyfin. Phần video của các máy chủ này nằm trong Nguồn; mục này thêm phần nhạc."</string>
+    <string name="music_mx_gapless">"Không ngắt quãng"</string>
+    <string name="music_mx_fade">"Chuyển bài %1$ds"</string>
+    <string name="music_mx_eq_detail">"EQ bảy dải · Cấu hình âm nhạc"</string>
+    <string name="music_mx_eq_hint">"Chọn một dải rồi nhấn Lên/Xuống để chỉnh · OK đặt lại dải đó"</string>
+    <string name="music_mx_h_sound">"Âm thanh"</string>
+    <string name="music_mx_h_timer">"Hẹn giờ"</string>
+    <string name="music_mx_quality_detail">"%1$s · áp dụng cho bản tải mới."</string>
+    <string name="music_mx_folder_title">"Lưu bản sao vào thư mục"</string>
+    <string name="music_mx_folder_on">"Bật · bản tải mới cũng được sao chép vào đây"</string>
+    <string name="music_mx_folder_off">"Tắt · chọn thư mục để mở bản tải từ ngoài ứng dụng"</string>
+    <string name="music_mx_folder_stop">"Ngừng lưu bản sao vào thư mục"</string>
+    <string name="music_mx_folder_stop_detail">"Bản tải vẫn ở trong ứng dụng. Các tệp đã sao chép được giữ lại."</string>
+    <string name="launcher_mx_tab_order_hint">"Lên và Xuống để chọn thẻ. Nhấn OK để nhấc thẻ, di chuyển, rồi OK để đặt xuống. Nhấn Quay lại khi xong."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Đổi tên trong menu bên"</string>
+    <string name="launcher_mx_menu_name_title">"Tên trong menu bên"</string>
+    <string name="launcher_mx_use_app_name">"Dùng tên của ứng dụng"</string>
+    <string name="music_mx_timer_minutes">"%1$d phút"</string>
+</resources>

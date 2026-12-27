@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Flytta med upp och ner och tryck OK för att släppa"</string>
+    <string name="sidebar_page_hide">"Dölj från menyn"</string>
+    <string name="sidebar_page_hide_default">"Ta tillbaka den i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_discover">"Utforska flyttar in i Sök. Ta tillbaka den i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_calendar">"Kommer tillbaka av sig själv när dina serier har avsnitt på gång. Stäng av helt i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_live_tv">"Stänger också av Live TV-raden på Hem och kanaler i Sök. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_sports">"Stänger också av matchpåminnelser och resultat. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmer och serier visas fortfarande i Sök. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_recordings">"Inspelningar finns kvar i Live TV. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hide_downloads">"Nedladdningar finns kvar i On Demand och Bibliotek. Ta tillbaka det i Inställningar › Sidofält"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s är borta från menyn. Ta tillbaka det i Inställningar › Sidofält."</string>
+</resources>

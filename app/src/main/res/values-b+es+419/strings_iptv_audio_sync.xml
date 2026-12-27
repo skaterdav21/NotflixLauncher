@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">Sincronizado</string>
     <string name="iptv_audio_sync_reset">Restablecer sincronización de audio</string>
     <string name="iptv_audio_sync_settings">Sincronización de audio por canal</string>
-    <string name="iptv_audio_sync_settings_hint">Se ajusta mientras ves: ⚙ de la barra › Audio › Sincronización de audio. Se guarda por canal en este TV</string>
+    <string name="iptv_audio_sync_settings_hint">Se ajusta mientras ves: ⚙ de la barra › Audio › Sincronización de audio. Se guarda por canal en este dispositivo</string>
     <string name="iptv_audio_sync_none">Ninguno</string>
     <string name="iptv_audio_sync_reset_all">%1$d canales · Restablecer todo</string>
 </resources>

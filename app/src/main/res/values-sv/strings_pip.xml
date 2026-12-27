@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Bild-i-bild</string>
+    <string name="pip_full_screen">Helskärm</string>
+    <string name="pip_move">Flytta fönster</string>
+    <string name="pip_close">Stäng</string>
+    <string name="pip_hold_back_hint">Håll in &lt;b&gt;Tillbaka&lt;/b&gt; för reglage</string>
+    <string name="pip_size_title">Storlek på bild-i-bild</string>
+    <string name="pip_size_sub">Hur stort det lilla fönstret är, för nuTube och live-tv. Håll in Tillbaka medan det syns för knapparna: paus, helskärm, flytta och stäng.</string>
+    <string name="pip_size_small">Liten</string>
+    <string name="pip_size_medium">Mellan</string>
+    <string name="pip_size_large">Stor</string>
+</resources>

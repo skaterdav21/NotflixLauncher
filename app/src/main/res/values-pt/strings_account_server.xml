@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Servidor"</string>
+    <string name="account_server_subtitle">"Usando %1$s. Conecte-se a um servidor Nuvio próprio ou volte ao anterior."</string>
+    <string name="account_server_official">"o servidor oficial do Nuvio"</string>
+</resources>

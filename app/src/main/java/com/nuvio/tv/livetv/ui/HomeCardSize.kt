@@ -30,7 +30,8 @@ internal fun rememberHomeWideCardSize(): DpSize {
         EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
     }
     val posterWidth by prefs.posterCardWidthDp.collectAsState(initial = DEFAULT_POSTER_WIDTH)
-    return remember(posterWidth) { homeWideCardSize(posterWidth) }
+    val width = com.nuvio.tv.ui.components.pageCardWidth(posterWidth) // This page's own size, when it has one
+    return remember(width) { homeWideCardSize(width) }
 }
 
 /** Home's wide card for a poster [posterWidth] dp wide. */

@@ -39,16 +39,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The bottom of a game's page: form, earlier meetings, match info and the table before it
@@ -79,41 +82,6 @@ internal fun rememberGameExtras(ev: SportsEvent, viewModel: SportsViewModel): Ga
 /** One panel: a key (for the layout) and what's in it. */
 internal class ExtrasPanel(val key: String, val onClick: (() -> Unit)? = null, val content: @Composable () -> Unit)
 
-/** The panels for this game, most useful first (up to three). */
-@Composable
-internal fun gameExtrasPanels(
-    ev: SportsEvent,
-    x: GameExtras?,
-    settings: SportsSettings,
-    /** OK on the Table panel: the league's whole table (see SportsTables). */
-    onTable: (() -> Unit)? = null,
-    viewModel: SportsViewModel? = null
-): List<ExtrasPanel> {
-    if (x == null) return emptyList()
-    val sport = SportsCatalog.league(ev.leagueId)?.sport ?: Sport.OTHER
-    val sides = ev.ordered(sport)
-    val awayColor = teamColor(ev.away, NuvioPrimitives.blue300)
-    val homeColor = teamColor(ev.home, NuvioPrimitives.red300)
-    val us = SportsCatalog.regionOf(settings) == "US"
-    val info = if (x.hasMatchInfo || (x.hasOdds && !settings.hideScores)) ExtrasPanel("info") { InfoPanel(ev, x, us, showOdds = !settings.hideScores, awayColor, homeColor) } else null
-    if (settings.hideScores) return listOfNotNull(info)
-
-    val out = ArrayList<ExtrasPanel>()
-    val form = if (x.form.isNotEmpty() || x.meetings.isNotEmpty()) ExtrasPanel("form") { FormPanel(x) } else null
-    val table = if (x.table.isNotEmpty()) ExtrasPanel("table", onTable) { TablePanel(x, opens = onTable != null) } else null
-    if (ev.state == GameState.PRE) {
-        listOfNotNull(form, info, table).forEach { out += it }
-    } else {
-        if (x.stats.isNotEmpty()) out += ExtrasPanel("stats") { StatsPanel(x, sides, awayColor, homeColor) }
-        when {
-            x.performers.isNotEmpty() -> out += ExtrasPanel("leaders") { TopPlayersPanel(x, ev, sides, awayColor, homeColor, viewModel) }
-            x.lineups.isNotEmpty() -> out += ExtrasPanel("lineups") { LineupsPanel(x) }
-        }
-        if (x.winHistory.size >= 2 || x.hasOdds) out += ExtrasPanel("chance") { ChancePanel(ev, x, awayColor, homeColor) }
-        listOfNotNull(table, info, form).forEach { if (out.size < 3) out += it }
-    }
-    return out.take(3)
-}
 
 /**
  * Every panel this game has, as the game page's tabs (name and panel), most useful first. The
@@ -172,25 +140,17 @@ internal fun RowScope.ExtrasBox(panel: ExtrasPanel, weight: Float = 1f) {
                     if (click == null) Modifier
                     else Modifier
                         .onFocusChanged { focused = it.isFocused }
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = click)
+                        .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = click)
                 )
                 .padding(horizontal = 12.dp, vertical = 10.dp)
         ) { panel.content() }
     }
 }
 
-/** Panels side by side in [modifier]'s space. */
-@Composable
-internal fun ExtrasRow(panels: List<ExtrasPanel>, modifier: Modifier) {
-    if (panels.isEmpty()) return
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        panels.forEach { ExtrasBox(it) }
-    }
-}
 
 @Composable
 private fun PanelTitle(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(5.dp))
 }
 
@@ -280,13 +240,26 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
 private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText((x.tableTitle ?: sportsText(R.string.sportsui_table_caps)).uppercase(Locale.ROOT), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.weight(1f))
-        if (opens) LiveText(sportsText(R.string.sportsui_ok_full_table), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
+        if (opens) LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_full_table, R.string.msp_full_table)), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
     }
     Spacer(Modifier.height(5.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         Spacer(Modifier.width(22.dp))
         Spacer(Modifier.weight(1f))
-        x.tableHead.forEach { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.width(34.dp)) }
+        val heads = when (x.tableHeadCode) {
+            "soccer" -> listOf(
+                stringResource(R.string.iptv_sports_table_p),
+                stringResource(R.string.iptv_sports_table_gd),
+                stringResource(R.string.iptv_sports_table_pts)
+            )
+            "us" -> listOf(
+                stringResource(R.string.iptv_sports_table_w),
+                stringResource(R.string.iptv_sports_table_l),
+                stringResource(R.string.iptv_sports_table_pct)
+            )
+            else -> x.tableHead
+        }
+        heads.forEach { LiveText(it, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.width(34.dp)) }
     }
     x.table.forEach { r ->
         r.group?.let { g ->
@@ -386,6 +359,6 @@ private fun ChancePanel(ev: SportsEvent, x: GameExtras, awayColor: Color, homeCo
     }
     x.attendance?.let {
         Spacer(Modifier.height(6.dp))
-        LiveText(listOfNotNull(x.venue, sportsText(R.string.sportsui_attendance_lc, it)).joinToString(" · "), color = SportsLook.Soft, size = SportsType.Small, maxLines = 1)
+        LiveText(listOfNotNull(x.venue, stringResource(R.string.iptv_sports_attendance_inline, it)).joinToString(" · "), color = Color(0xFFC9CCD6), size = 11.sp, maxLines = 1)
     }
 }

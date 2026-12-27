@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Práve beží</string>
+    <string name="mobile_live_timeline">Časová os</string>
+    <string name="mobile_live_all_groups">Skupiny kanálov</string>
+</resources>

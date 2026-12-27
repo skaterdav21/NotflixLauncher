@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Spremi</string>
+    <string name="live_tv_list_channels_title">"Kanali s lista"</string>
+    <string name="live_tv_list_channels_description">"Kanal s liste pušta naslove s označenih lista jedan za drugim, kao TV uživo. Serije nastavljaju sljedećom epizodom."</string>
+    <string name="live_tv_list_channel_new">"Novi kanal s liste"</string>
+    <string name="live_tv_list_channel_edit">"Uredi kanal s liste"</string>
+    <string name="live_tv_list_channel_name_hint">"Naziv kanala (opcionalno)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Liste na ovom kanalu"</string>
+    <string name="live_tv_list_channel_loading_lists">"Traženje tvojih lista…"</string>
+    <string name="live_tv_list_channel_no_lists">"Nema pronađenih lista. Instaliraj addon s katalozima ili napravi kolekciju."</string>
+    <string name="live_tv_list_channel_delete">"Izbriši kanal"</string>
+    <string name="live_tv_list_channel_none">"Još nema kanala s lista"</string>
+    <string name="live_tv_list_channel_summary">"Broj lista: %1$d"</string>
+    <string name="live_tv_list_finding">"Traženje streama za %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox preuzima %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Ovaj kanal se ne može pustiti: %1$s"</string>
 </resources>

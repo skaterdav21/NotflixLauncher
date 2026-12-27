@@ -1,11 +1,11 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -114,7 +113,7 @@ internal fun ManageFromPhoneCard(
     if (com.nuvio.tv.mobile.rememberIsMobileView()) return // The phone cannot scan its own QR code
     var isFocused by remember { mutableStateOf(false) }
 
-    Surface(
+    NuvioRowCard(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
@@ -124,18 +123,8 @@ internal fun ManageFromPhoneCard(
                 onFocusChanged(it.isFocused)
             }
             .semantics { role = Role.Button },
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(18.dp)
-            )
-        ),
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(18.dp)),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.01f)
+        shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -184,24 +173,14 @@ internal fun RefreshAddonsEntryCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Surface(
+    NuvioRowCard(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused }
             .semantics { role = Role.Button },
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = ClickableSurfaceDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(18.dp)
-            )
-        ),
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(18.dp)),
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.01f)
+        shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+        lift = true
     ) {
         Row(
             modifier = Modifier

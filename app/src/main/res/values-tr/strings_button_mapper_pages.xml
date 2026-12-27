@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Sayfalar"</string>
+    <string name="button_mapper_page_discover">"Keşfet"</string>
+    <string name="button_mapper_page_music">"Müzik"</string>
+    <string name="button_mapper_page_calendar">"Takvim"</string>
+    <string name="button_mapper_page_sports">"Spor"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Kayıtlar"</string>
+    <string name="button_mapper_page_downloads">"İndirilenler"</string>
+    <string name="button_mapper_page_collections">"Koleksiyonlar"</string>
+    <string name="button_mapper_open_page">"%1$s Aç"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Uygulamalar Sayfası"</string>
+    <string name="button_mapper_open_page_subtitle">"%1$s sayfasını aç"</string>
+    <string name="button_mapper_open_quick_settings">"Hızlı Ayarlar\'ı Aç"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Hızlı Ayarlar\'ı ekranda ne varsa onun üzerinde aç</string>
+    <string name="button_mapper_open_google_home">"Google Home\'u Aç"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Hızlı Ayarlar\'daki Google Home panelini aç (yalnızca Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Şimdi Çalana Git"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Çalanı aç: Müzik, bir nuTube videosu veya çalan uygulama"</string>
+    <string name="button_mapper_background_audio_play_pause">"Arka Plan Sesini Oynat/Duraklat"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Ana sayfadaki Şimdi Çalıyor kartının gösterdiğini, bir videonun altında bile duraklatır veya sürdürür"</string>
+    <string name="button_mapper_open_recent_apps">"Son Uygulamaları Aç"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Android\'in son uygulamalar ekranını aç (Home tuşunu devralma gerekir; her TV\'de yoktur)"</string>
+</resources>

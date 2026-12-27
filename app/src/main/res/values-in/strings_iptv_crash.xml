@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher berhenti</string>
     <string name="iptv_crash_restart">Mulai ulang aplikasi</string>
     <string name="iptv_crash_close">Tutup</string>
+    <string name="iptv_crash_how_to_send">"Untuk mengirim laporan ini: sambungkan ponsel ke Wi-Fi yang sama dengan TV ini, pindai kode dengan kamera ponsel, ketuk Salin laporan singkat, lalu tempelkan ke pesan Anda. Tidak ada Wi-Fi? Foto saja layar ini. Gunakan atas/bawah untuk menggulir."</string>
 </resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google ha effettuato l\'accesso ma quello a Drive non è stato consentito. Collegati di nuovo e seleziona la casella Google Drive nella schermata delle autorizzazioni."</string>
+</resources>

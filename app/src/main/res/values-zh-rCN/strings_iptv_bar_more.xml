@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">播放条下方的标签（▼ 打开它）</string>
     <string name="iptv_bar_bell">提醒</string>
     <string name="iptv_bar_bell_hint">关注节目，或将电影加入日历</string>
-    <string name="iptv_bar_tag_live">● 直播</string>
     <string name="iptv_bar_tag_catchup">回看</string>
-    <string name="iptv_bar_tag_paused">已暂停的直播</string>
-    <string name="iptv_bar_up_next_heading">接下来</string>
     <string name="iptv_bar_mv_back_all">返回：全部窗口</string>
     <string name="iptv_bar_mv_hold_full">按住 OK：全屏</string>
     <string name="iptv_bar_mv_pick_game_again">OK：选择另一场比赛</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">回看</string>
     <string name="iptv_bar_mv_exit">退出</string>
     <string name="iptv_bar_tied">打平</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

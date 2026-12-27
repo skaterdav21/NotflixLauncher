@@ -314,6 +314,13 @@ internal open class BrowseService2 {
         return RetrofitHelper.get(videos)?.let { BrowseMediaGroup(it, MediaGroupOptions.create(MediaGroup.TYPE_CHANNEL_UPLOADS)) }
     }
 
+    /** Ours: one tab of a channel's page on the web, which the TV's answer doesn't have. */
+    fun getChannelTab(channelId: String, params: String): MediaGroup? {
+        val tab = mBrowseApi.getBrowseResult(BrowseApiHelper.getChannelQuery(AppClient.WEB, channelId, params))
+
+        return RetrofitHelper.get(tab, false)?.let { BrowseMediaGroup(it, MediaGroupOptions.create(MediaGroup.TYPE_CHANNEL_UPLOADS)) }
+    }
+
     fun getChannelLive(channelId: String?): MediaGroup? {
         if (channelId == null) {
             return null

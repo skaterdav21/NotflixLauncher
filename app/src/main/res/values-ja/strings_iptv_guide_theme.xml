@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  下で続きを読む"</string>
+    <string name="iptv_gt_read_up">"▲  上で戻る"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  上下で読む"</string>
+    <string name="iptv_gt_kind_show">"番組"</string>
+    <string name="iptv_gt_recording">"録画中"</string>
+    <string name="iptv_gt_hours_part">"%1$s時間"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="other">"%1$d件のリスト"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%2$d件中%1$d件を選択"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. スマートフォンをこのTVと同じWi-Fiに接続します。\n2. スマートフォンのカメラでコードを読み取ります。\n3. ロゴのウェブアドレスを貼り付けて「TVに送信」をタップします。"</string>
+    <string name="iptv_gt_updating">"Live TV を更新中…"</string>
+    <string name="iptv_gt_from_time">"%1$s から"</string>
+    <string name="iptv_gt_live_time">"ライブ %1$s"</string>
+    <string name="iptv_gt_behind_live">"ライブから%1$s遅れ"</string>
+    <string name="iptv_gt_key_back">"戻る"</string>
+    <string name="iptv_gt_key_switch_list">"リスト切替"</string>
+    <string name="iptv_gt_key_pick_list">"リストを選択"</string>
+    <string name="iptv_gt_key_next_list">"次のリスト"</string>
+    <string name="iptv_gt_key_games">"試合"</string>
+    <string name="iptv_gt_key_channels">"チャンネル"</string>
+    <string name="iptv_gt_key_game_info">"試合情報またはチャンネル選択"</string>
+    <string name="iptv_gt_key_watch">"視聴"</string>
+    <string name="iptv_gt_key_close_row">"行を閉じる"</string>
+    <string name="iptv_gt_now_watching">"●  視聴中: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$sは現在再生できません"</string>
+    <string name="iptv_gt_last_channel">"直前のチャンネル"</string>
+    <string name="iptv_gt_no_time_zone">"「%1$s」はタイムゾーンを指定していないため、見逃し再生が違う時刻から始まることがあります。設定のプレイリストメニューにある「キャッチアップのタイムゾーン」で選んでください"</string>
+    <string name="iptv_gt_mono">"モノラル"</string>
+    <string name="iptv_gt_stereo">"ステレオ"</string>
+    <string name="iptv_gt_sound_channels">"%1$d ch"</string>
+</resources>

@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Upravljaj VOD grupama</string>
     <string name="iptv_od_fix_scope">Njegov poster, slike i detalji, i šta otvara</string>
     <string name="iptv_od_all_playlists">Sve plejliste</string>
-    <string name="iptv_od_show_from">PRIKAŽI ON DEMAND IZ</string>
+    <string name="iptv_od_show_from">Prikaži On Demand iz</string>
     <string name="iptv_od_playlist">Plejlista</string>
     <string name="iptv_od_pl_hidden">Sakrivena za ovaj profil</string>
     <string name="iptv_od_pl_both">Filmovi i serije</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Učitavanje detalja…</string>
     <string name="iptv_od_choose_version">Izaberite verziju</string>
     <string name="iptv_od_play">Pusti</string>
-    <string name="iptv_od_play_version">Pusti · %1$s</string>
     <string name="iptv_od_season">Sezona %1$d</string>
     <string name="iptv_od_no_episodes">Dobavljač nije naveo nijednu epizodu.</string>
     <string name="iptv_od_download">Preuzmi</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Čuvanje u %1$s</string>
     <string name="iptv_od_saving_to_free">Čuvanje u %1$s · slobodno %2$s</string>
     <string name="iptv_od_choose_dl_folder">Izaberi folder za preuzimanja</string>
-    <string name="iptv_od_change_folder">Promeni folder</string>
     <string name="iptv_od_no_downloads">Još nema preuzimanja</string>
     <string name="iptv_od_no_downloads_folder">Izaberite folder za preuzimanja, a zatim preuzimajte filmove i epizode iz On Demanda.</string>
     <string name="iptv_od_no_downloads_hint">Filmovi i epizode koje preuzmete iz On Demanda pojavljuju se ovde.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Red čekanja</string>
     <string name="iptv_od_no_movies">Još nema sačuvanih filmova.</string>
     <string name="iptv_od_no_episodes_saved">Još nema preuzetih epizoda.</string>
-    <string name="iptv_od_queue_empty">Ništa ne čeka. Preuzimanja koja čekaju ili nisu završena pojavljuju se ovde.</string>
     <string name="iptv_od_remove_all_of">Ukloniti sve iz %1$s?</string>
     <string name="iptv_od_episode_count">Epizode: %1$d</string>
     <string name="iptv_od_episodes_with_files">Epizode: %1$d, sa sačuvanim fajlovima</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Sačuvano · %1$s</string>
     <string name="iptv_od_download_failed">Preuzimanje nije uspelo</string>
     <string name="iptv_od_progress">%1$s od %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Epizoda</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK za ponovni pokušaj</string>
     <string name="iptv_od_waiting">Čeka</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">Folder za preuzimanja</string>
     <string name="iptv_od_dl_folder_hint">Izaberite gde se čuvaju novi filmovi i epizode.</string>
     <string name="iptv_od_choose_folder">Izaberi folder</string>
-    <string name="iptv_od_use_browse">Na ovom televizoru koristite Pregledaj diskove.</string>
-    <string name="iptv_od_no_picker">Ovaj televizor nema izbor foldera.</string>
+    <string name="iptv_od_use_browse">Na ovom uređaju koristite Pregledaj diskove.</string>
+    <string name="iptv_od_no_picker">Ovaj uređaj nema izbor foldera.</string>
     <string name="iptv_od_browse_drives">Pregledaj diskove</string>
     <string name="iptv_od_browse_drives_hint">Interna memorija, SD kartica ili USB disk</string>
-    <string name="iptv_od_no_file_settings">Ovaj televizor nije otvorio podešavanja pristupa fajlovima.</string>
+    <string name="iptv_od_no_file_settings">Ovaj uređaj nije otvorio podešavanja pristupa fajlovima.</string>
     <string name="iptv_od_err_choose_episode">Izaberite epizodu za preuzimanje.</string>
     <string name="iptv_od_err_episode_playlist">Izaberite epizodu iz ove plejliste.</string>
     <string name="iptv_od_err_choose_folder">Prvo izaberite folder za preuzimanja.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Nije povezano · priključite %1$s</string>
     <string name="iptv_on_demand_choose_version">Izaberite verziju</string>
     <string name="iptv_on_demand_choose_version_hint">Vaš provajder ima ovaj naslov više puta.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serija</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Fascikla za preuzimanje nije mogla da se otvori.</string>
+    <string name="iptv_od_adding_genres">"Dodavanje žanrova… još %1$s"</string>
+    <string name="iptv_od_find_in">Pronađi u On Demand</string>
+    <string name="iptv_od_find_none">Ništa nije pronađeno. Probaj kraći naziv ili onaj koji koristi tvoj provajder.</string>
+    <string name="iptv_ondemand_adding_genres">Dodavanje žanrova… još %1$,d</string>
+    <string name="iptv_ondemand_other_category">Ostalo</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standardno</string>
+    <string name="iptv_ondemand_episode_number">Epizoda %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Vaš provajder ima ovaj naslov više puta.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Fascikla za preuzimanje nije mogla da se otvori.</string>
+    <string name="iptv_od_err_link">Izvor je vratio HTTP %1$d. Ponovo odaberi izvor za novu link.</string>
+    <string name="iptv_od_err_transfer">Veza je prekinuta. Ponovi preuzimanje ili odaberi drugi izvor.</string>
+    <string name="iptv_od_err_write">Preuzimanje nije sačuvano. Proveri slobodni prostor i ponovo spoji disk ili mrežnu mapu.</string>
 </resources>

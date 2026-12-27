@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"An"</string>
+    <string name="profile_guard_off">"Aus"</string>
+    <string name="profile_guard_add_title">"Profil hinzufügen sperren"</string>
+    <string name="profile_guard_add_description">"Neue Profile brauchen die PIN von %1$s"</string>
+    <string name="profile_guard_settings_title">"Einstellungen sperren"</string>
+    <string name="profile_guard_settings_description">"Die Einstellungen in diesem Profil brauchen die PIN von %1$s"</string>
+    <string name="profile_guard_needs_pin">"Braucht eine PIN"</string>
+    <string name="profile_guard_add_locked">"Profil hinzufügen ist mit der PIN von %2$s gesperrt."</string>
+    <string name="profile_guard_add_unlocked">"Jetzt kann jeder ein Profil hinzufügen."</string>
+    <string name="profile_guard_settings_locked">"Die Einstellungen von %1$s sind mit der PIN von %2$s gesperrt."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s kann die Einstellungen wieder öffnen."</string>
+    <string name="profile_guard_pin_heading">"PIN von %1$s eingeben"</string>
+    <string name="profile_guard_pin_add_support">"Zum Hinzufügen eines Profils ist die PIN des Hauptprofils nötig."</string>
+    <string name="profile_guard_pin_settings_support">"Die Einstellungen in diesem Profil sind gesperrt. Gib die PIN des Hauptprofils ein, um sie zu öffnen."</string>
+    <string name="profile_guard_pin_change_support">"Gib die PIN des Hauptprofils ein, um diese Sperre auszuschalten."</string>
+</resources>

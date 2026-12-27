@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Dotknij: informacje o meczu  ·  Przytrzymaj: oglądaj"</string>
+    <string name="sportsui_hint_touch_window">"Dotknij: informacje o meczu  ·  Przytrzymaj: oglądaj w odtwarzaczu"</string>
+    <string name="sportsui_hold_game_touch">"Przytrzymaj mecz albo otwórz go i wybierz kanał"</string>
+</resources>

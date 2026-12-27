@@ -172,6 +172,10 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         private var fullStatement: android.database.sqlite.SQLiteStatement? = null
         private var tailStatement: android.database.sqlite.SQLiteStatement? = null
         private var tailSize = 0
+        // Pack a fixed-size INSERT across guide channels without allocating a wrapper per listing.
+        private val pendingGids = LongArray(SOURCE_INSERT_ROWS)
+        private val pendingPrograms = arrayOfNulls<EpgProgram>(SOURCE_INSERT_ROWS)
+        private var pendingSize = 0
         private var rows = 0
         private val gids = HashMap<String, Long>()
         private val meta = HashMap<String, LongArray>() // count, lastStop, placeholders
@@ -208,6 +212,25 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             runCatching { tailStatement?.close() }; tailStatement = null
         }
 
+        private fun flushListings() {
+            if (pendingSize == 0) return
+            val stmt = statement(pendingSize)
+            try {
+                for (index in 0 until pendingSize) {
+                    bindListingValues(stmt, index * LISTING_COLUMNS, pendingGids[index], checkNotNull(pendingPrograms[index]), 0L)
+                }
+                stmt.executeInsert()
+            } finally {
+                stmt.clearBindings()
+            }
+            clearPendingListings()
+        }
+
+        private fun clearPendingListings() {
+            pendingPrograms.fill(null, toIndex = pendingSize)
+            pendingSize = 0
+        }
+
         private fun gidFor(xid: String): Long = gids.getOrPut(xid) {
             db.insertOrThrow("guide_ch", null, ContentValues().apply { put("src", src); put("xid", xid); put("state", PENDING) })
         }
@@ -231,6 +254,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
 
         fun add(xid: String, programs: List<EpgProgram>, isPlaceholder: (String) -> Boolean, keepRows: Boolean = true) {
             if (programs.isEmpty()) return
+            check(open) { "Guide source is closed" }
             if (keepRows && meta[xid]?.let { it[0] > 0 } == true) repeated += xid
             val gid = gidFor(xid)
             val m = meta.getOrPut(xid) { LongArray(3) }
@@ -241,25 +265,17 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
                 m[0]++
                 if (p.stopMs > m[1]) m[1] = p.stopMs
                 if (isPlaceholder(p.title)) m[2]++
-            }
-            if (keepRows) {
-                val stored = if (programs.any { isEmptyListing(it) }) programs.filterNot { isEmptyListing(it) } else programs
-                var first = 0
-                while (first < stored.size) {
-                    val count = minOf(SOURCE_INSERT_ROWS, stored.size - first)
-                    val stmt = statement(count)
-                    stmt.clearBindings()
-                    for (i in 0 until count) bindListingValues(stmt, i * LISTING_COLUMNS, gid, stored[first + i], 0L)
-                    stmt.executeInsert()
-                    // No references to the last batch's text need to survive until finish.
-                    stmt.clearBindings()
-                    first += count
+                if (keepRows && !isEmptyListing(p)) {
+                    pendingGids[pendingSize] = gid
+                    pendingPrograms[pendingSize++] = p
+                    if (pendingSize == SOURCE_INSERT_ROWS) flushListings()
                 }
             }
             if (!keepRows) return
             rows += programs.size
             // Written in parts, so the database's pending changes stay small on big guides.
             if (rows >= 50_000) {
+                flushListings()
                 rows = 0
                 db.setTransactionSuccessful(); db.endTransaction(); db.beginTransaction()
             }
@@ -283,6 +299,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             keepFrom: Long = 0L,
             isPlaceholder: (String) -> Boolean = { false }
         ): Map<String, StagedMeta> {
+            flushListings()
             kept.forEach { gidFor(it) }
             if (repeated.isNotEmpty()) runCatching { oneSchedule() }
                 .onFailure { if (it is android.database.sqlite.SQLiteFullException) throw it }
@@ -296,6 +313,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             changes++
             var ok = false
             try {
+                val previousStarts = linkedSourceStarts(db, src)
                 // The guide channels this file had before: channels pointing at them now point at
                 // the new ones (or at nothing, when the file no longer has that guide channel).
                 val old = ArrayList<Pair<Long, String>>()
@@ -338,7 +356,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
                 db.insertWithOnConflict("guide_src", null, ContentValues().apply {
                     put("src", src); put("stamp", stamp); put("made", System.currentTimeMillis()); put("listed", listed)
                 }, SQLiteDatabase.CONFLICT_REPLACE)
-                putRevision(db)
+                putRevision(db, listOfNotNull(previousStarts, linkedSourceStarts(db, src)))
                 db.setTransactionSuccessful()
                 ok = true
             } finally {
@@ -467,6 +485,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             // Also after a [finish] that failed part-way (storage full): its new rows were left
             // waiting to be deleted until the next update, taking up the space that ran out.
             if (stored) return
+            clearPendingListings()
             val wasOpen = open
             open = false
             if (wasOpen) runCatching { db.endTransaction() }
@@ -622,7 +641,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             p.description.isNullOrBlank() && p.title.length < 40 && EMPTY_TITLES.matches(p.title.trim().lowercase())
 
         /** Published sports index includes measured capacity metadata; legacy tables rebuild lazily. */
-        internal const val SPORTS_ROWS_FORMAT = 1
+        internal const val SPORTS_ROWS_FORMAT = 2
         /** A guide channel made for one playlist channel's own listings (Xtream archive, no guide file). */
         const val OWN_SOURCE = "__own__"
 

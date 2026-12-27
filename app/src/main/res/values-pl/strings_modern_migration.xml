@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Przenieś na górę</string>
+    <string name="mui_move_to_bottom">Przenieś na dół</string>
+    <string name="mui_checklist_keys">W lewo: żaden · W prawo: wszystkie · Wstecz: zapisz</string>
+    <string name="mui_cups">Puchary</string>
+    <string name="mui_highlights_recaps">Skróty i podsumowania</string>
+    <string name="mui_league_hold_ok">Przytrzymaj OK na lidze, by zobaczyć opcje</string>
+    <string name="mui_where_to_watch">Gdzie oglądać</string>
+    <string name="mui_trailers_highlights">Zwiastuny i skróty</string>
+    <string name="mui_no_ufc_events">Brak jeszcze wydarzeń UFC.</string>
+    <string name="mui_no_video_event">Brak jeszcze wideo z tego wydarzenia</string>
+    <string name="mui_none_of_channels">Żaden z twoich kanałów jeszcze tego nie pokazuje</string>
+    <string name="mui_top_bar">Górny pasek</string>
+    <string name="mui_top_bar_hint">OK dodaje przycisk do paska lub go usuwa. Przytrzymaj OK na sporcie w pasku, by go przenieść.</string>
+    <string name="mui_remove_sport">Usuń sport</string>
+    <string name="sports_row_remove_hint" formatted="true">Usuwa z rzędu. Aby przywrócić, przytrzymaj „%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s na wyjeździe z %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Brak tabeli dla %1$s</string>
+    <string name="sports_pick_day">Wybierz dzień</string>
+    <string name="side_menu_apps_sub">Wszystkie aplikacje na tym urządzeniu</string>
+    <string name="side_menu_nutube_sub">YouTube: strona główna, subskrypcje, playlisty i wyszukiwanie</string>
+    <string name="side_menu_music_sub">YouTube Music: utwory, teksty, pobrane i twoja biblioteka</string>
+    <string name="side_menu_pinned_sub">Przypięta aplikacja. Ołówek zmienia jej nazwę w menu.</string>
+    <string name="touch_thumbs_sub">Dotknij tytułu, aby zmienić lub usunąć jego ocenę</string>
+    <string name="touch_spoiler">Dotknij, aby pokazać spoiler.</string>
+    <string name="touch_ambient_sub">Wypełnia ekran tłami, gdy przez chwilę nikt go nie dotyka</string>
+    <string name="touch_profile_idle_sub">Wraca do wyboru profilu, gdy Nuvio nie jest używane przez jakiś czas.</string>
+    <string name="mui_remove_from_top_bar">Usuń z górnego paska</string>
+    <string name="mui_unpin_league">Odepnij %1$s</string>
+    <string name="mui_stop_following_league">Przestań obserwować %1$s</string>
+    <string name="mui_pin_league">Przypnij %1$s</string>
+    <string name="mui_league_off_hint">Usuwa ją z Moich sportów i Tabel</string>
+    <string name="mui_league_on_hint">Pokazuje ją w Moich sportach i Tabelach</string>
+    <string name="mui_league_from_team">%1$s pochodzi z drużyny, którą obserwujesz</string>
+    <string name="mui_unfollow_team_hint">Przestań obserwować drużynę, by ją usunąć</string>
+    <string name="mui_no_league_matches">Brak meczów: %1$s</string>
+    <string name="mui_league_unpinned">%1$s odpięta</string>
+    <string name="mui_league_pinned">%1$s przypięta</string>
+    <string name="mui_league_removed">%1$s usunięta</string>
+</resources>

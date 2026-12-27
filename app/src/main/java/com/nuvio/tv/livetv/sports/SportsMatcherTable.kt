@@ -11,6 +11,8 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.HOUR
 import com.nuvio.tv.livetv.data.sportsRowsInfo
 import com.nuvio.tv.livetv.data.sportsRowsWords
 import com.nuvio.tv.livetv.data.startSportsRows
+import androidx.collection.IntList
+import androidx.collection.MutableIntList
 
 internal fun SportsMatcher.scanGuideText(
     from: Long, to: Long, minStop: Long, wantDesc: Boolean, gentle: Boolean, words: Collection<String>,
@@ -60,7 +62,9 @@ internal fun SportsMatcher.readRows(
     }
 }
 /** Stage inputs only. Cached day/slot results never pay for optional index preparation. */
+@Synchronized
 internal fun SportsMatcher.configureTable(events: List<SportsEvent>, leagues: List<League>, followedWords: List<String>, now: Long, gentle: Boolean) {
+    checkpoint()
     tableRequest = TableRequest(events, leagues, followedWords, now, gentle)
 }
 internal fun SportsMatcher.tableNote(text: String) = synchronized(tableNotes) { tableNotes += text }

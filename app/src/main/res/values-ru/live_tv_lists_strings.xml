@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Сохранить</string>
+    <string name="live_tv_list_channels_title">"Каналы из списков"</string>
+    <string name="live_tv_list_channels_description">"Канал из списка показывает фильмы и сериалы из отмеченных списков подряд, как прямой эфир. Сериалы продолжаются со следующей серии."</string>
+    <string name="live_tv_list_channel_new">"Новый канал из списка"</string>
+    <string name="live_tv_list_channel_edit">"Изменить канал из списка"</string>
+    <string name="live_tv_list_channel_name_hint">"Название канала (необязательно)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Списки этого канала"</string>
+    <string name="live_tv_list_channel_loading_lists">"Ищем ваши списки…"</string>
+    <string name="live_tv_list_channel_no_lists">"Списки не найдены. Установите аддон с каталогами или создайте коллекцию."</string>
+    <string name="live_tv_list_channel_delete">"Удалить канал"</string>
+    <string name="live_tv_list_channel_none">"Каналов из списков пока нет"</string>
+    <string name="live_tv_list_channel_summary">"Списков: %1$d"</string>
+    <string name="live_tv_list_finding">"Ищем поток для %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox скачивает %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Не удалось включить этот канал: %1$s"</string>
 </resources>

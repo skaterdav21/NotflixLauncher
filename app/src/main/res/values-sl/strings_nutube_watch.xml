@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nikoli"</string>
+    <string name="nutube_sb_ask_all">"Vedno"</string>
+    <string name="nutube_sb_ask_some">"%1$d od %2$d"</string>
+    <string name="nutube_still_watching_never">"Izklopljeno"</string>
+    <string name="nutube_channel_pinned">"Pripeto"</string>
+    <string name="nutube_hidden_rows_none">"Brez"</string>
+    <string name="nutube_channel_pin">"Pripni"</string>
+    <string name="nutube_sb_sponsor">"Sponzor"</string>
+    <string name="nutube_sb_selfpromo">"Samopromocija"</string>
+    <string name="nutube_sb_interaction">"Pozivi k všečkanju in naročnini"</string>
+    <string name="nutube_sb_intro">"Uvodi"</string>
+    <string name="nutube_sb_outro">"Zaključki in končne kartice"</string>
+    <string name="nutube_sb_preview">"Predogledi in povzetki"</string>
+    <string name="nutube_sb_music_offtopic">"Deli brez glasbe"</string>
+    <string name="nutube_sb_filler">"Mašilo"</string>
+    <string name="nutube_sb_highlight">"Vrhunec"</string>
+    <string name="nutube_sb_segment">"Odsek"</string>
+    <string name="nutube_sb_skipped">"Preskočeno: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Skočim na vrhunec?"</string>
+    <string name="nutube_sb_ask_title">"Vprašaj pred preskokom"</string>
+    <string name="nutube_sb_ask_sub">"Te vrste pokažejo kartico, ki jih preskoči, ko pritisnete OK. Ostale se preskočijo same."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Izberite vrste, pri katerih naj najprej vpraša"</string>
+    <string name="nutube_sb_highlight_title">"Ponudi skok na vrhunec"</string>
+    <string name="nutube_sb_highlight_sub">"Če so gledalci označili najboljši del videa, se v prvih sekundah prikaže kartica za skok nanj"</string>
+    <string name="nutube_still_watching_setting">"Vprašaj, ali še gledate"</string>
+    <string name="nutube_still_watching_setting_sub">"Preden samodejno predvajanje začne nov video, če tako dolgo ni bil pritisnjen noben gumb"</string>
+    <string name="nutube_channel_subscribers">"%1$s · Naročniki: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Naročniki: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Predvajaj najnovejše"</string>
+    <string name="nutube_channel_subscribed">"Naročeni ste"</string>
+    <string name="nutube_channel_newest">"Najnovejše: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Pripeto. Je v vrstici Pripeto pod zavihki."</string>
+    <string name="nutube_channel_unpinned_toast">"Odstranjeno iz vrstice Pripeto"</string>
+    <string name="nutube_pinned_unpin">"Odpni"</string>
+    <string name="nutube_hide_row">"Skrij to vrstico"</string>
+    <string name="nutube_hide_row_desc">"»%1$s« ne bo več prikazano na strani Domov"</string>
+    <string name="nutube_hide_row_toast">"Vrstica je skrita. Vrnete jo v Nastavitve › nuTube › Skrite vrstice strani Domov."</string>
+    <string name="nutube_hidden_rows_title">"Skrite vrstice strani Domov"</string>
+    <string name="nutube_hidden_rows_sub">"Vrstice, ki ste jih skrili v meniju kartice. Izberite katero, da jo znova prikažete."</string>
+    <string name="nutube_hidden_rows_show">"Znova prikaži na strani Domov"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Po %1$d uri"</item>
+        <item quantity="two">"Po %1$d urah"</item>
+        <item quantity="few">"Po %1$d urah"</item>
+        <item quantity="other">"Po %1$d urah"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Naroči se"</string>
+    <string name="nutube_upright_title">"Predvajaj pokončno"</string>
+    <string name="nutube_upright_sub">"V telefonu se video predvaja zgoraj, pod njim so podrobnosti in sorodni videi, kot v aplikaciji YouTube. Za celoten zaslon obrnite telefon ali tapnite gumb za celoten zaslon."</string>
+    <string name="nutube_full_screen">"Celoten zaslon"</string>
+    <string name="nutube_full_screen_exit">"Zapri celoten zaslon"</string>
+</resources>

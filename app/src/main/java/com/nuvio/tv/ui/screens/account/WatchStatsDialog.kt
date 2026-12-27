@@ -33,6 +33,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,6 +56,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsPickerOption
 import com.nuvio.tv.ui.screens.settings.SettingsSingleChoiceDialog
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -379,7 +381,7 @@ private fun WatchBreakdown(
     if (entries.isEmpty()) StatsNote(empty)
     entries.take(5).forEach { entry ->
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 2.dp),
+            Modifier.fillMaxWidth().padding(vertical = 2.dp).semantics(mergeDescendants = true) {},
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -398,7 +400,7 @@ private fun WatchBreakdown(
 
 @Composable
 private fun WatchMetric(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(modifier.padding(vertical = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(modifier.semantics(mergeDescendants = true) {}.padding(vertical = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(value, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.Bold)
         StatsNote(label)
     }
@@ -406,7 +408,7 @@ private fun WatchMetric(label: String, value: String, modifier: Modifier = Modif
 
 @Composable
 private fun StatsHeading(title: String) {
-    Text(title, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.SemiBold)
+    Text(title, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.SemiBold, modifier = Modifier.spokenHeading())
 }
 
 @Composable

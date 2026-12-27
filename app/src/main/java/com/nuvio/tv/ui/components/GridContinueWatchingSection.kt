@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.abs
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -110,7 +111,8 @@ fun GridContinueWatchingSection(
                     Text(
                         text = title ?: stringResource(R.string.continue_watching),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = NuvioTheme.colors.TextPrimary
+                        color = NuvioTheme.colors.TextPrimary,
+                        modifier = Modifier.spokenHeading()
                     )
                     // "Live TV ▲" hint when this is the top row.
                     if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
@@ -127,6 +129,7 @@ fun GridContinueWatchingSection(
                     else
                         Modifier.fillMaxWidth()
                 )
+                .rowEdgeFade(listState)
                 .focusRequester(rowFocusRequester)
                 .focusRestorer {
                     // Take the remembered card when it is on screen, otherwise the nearest one

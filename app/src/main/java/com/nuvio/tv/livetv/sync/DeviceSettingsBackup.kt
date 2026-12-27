@@ -69,9 +69,10 @@ internal object DeviceSettingsBackup {
 
     fun includes(name: String): Boolean = name.replace(profileSuffix, "") in booleanKeys + stringKeys
 
-    fun encode(liveTv: JSONObject, playback: JSONObject): JSONObject = JSONObject()
+    /** [launcher] is [LauncherDeviceBackup]'s; older versions skip it. */
+    fun encode(liveTv: JSONObject, playback: JSONObject, launcher: JSONObject? = null): JSONObject = JSONObject()
         .put("t", "str")
-        .put("v", JSONObject().put("version", 1).put("liveTv", liveTv).put("playback", playback).toString())
+        .put("v", JSONObject().put("version", 1).put("liveTv", liveTv).put("playback", playback).put("launcher", launcher).toString())
 
     /** Missing in older backups: leave all device choices as they are. Validate before restoring. */
     fun decode(data: JSONObject): JSONObject? {
@@ -82,6 +83,7 @@ internal object DeviceSettingsBackup {
         require(value.getInt("version") == 1) { "Unsupported device settings backup" }
         val liveTv = value.getJSONObject("liveTv")
         value.getJSONObject("playback")
+        if (value.has("launcher")) LauncherDeviceBackup.validate(value.getJSONObject("launcher"))
         liveTv.keys().forEach { name ->
             val base = name.replace(profileSuffix, "")
             // Unknown future choices are preserved by backup clients but never applied blindly.

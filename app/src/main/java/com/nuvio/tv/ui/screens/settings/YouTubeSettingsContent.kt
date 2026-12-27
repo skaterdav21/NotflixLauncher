@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.youtube.YouTubeContentRegion
 import com.nuvio.tv.youtube.YouTubeSettings
 import java.util.Locale
@@ -64,10 +65,9 @@ internal fun YouTubeSettingsContent(
     var volumeOffset by remember { mutableStateOf(YouTubeSettings.volumeOffsetDb(context)) }
     var hiddenTabs by remember { mutableStateOf(YouTubeSettings.hiddenTabs(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
+    var keepPlaying by remember { mutableStateOf(YouTubeSettings.keepPlayingOnBack(context)) }
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
-    var videoPreviews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
-    var previewSound by remember { mutableStateOf(YouTubeSettings.previewSound(context)) }
-    var sponsorAsk by remember { mutableStateOf(YouTubeSettings.sponsorAsk(context)) }
+    var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
     var tabOrder by remember { mutableStateOf(YouTubeSettings.tabOrder(context)) }
@@ -98,14 +98,14 @@ internal fun YouTubeSettingsContent(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.onetube_settings_onetube),
-            subtitle = stringResource(R.string.onetube_settings_sign_in_to_see_your_subscriptions_and_watch)
+            title = stringResource(R.string.nutube_settings_nutube),
+            subtitle = stringResource(R.string.nutube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
 
         // The header and the signed-in account row can't take focus, so a move onto any row of the first card scrolls
         // back to the top to show them (the card fits the screen).
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_account),
+            title = stringResource(R.string.nutube_settings_account),
             modifier = Modifier
                 .onFocusEvent { if (it.hasFocus) scrollScope.launch { scrollState.animateScrollTo(0) } }
                 .onPreviewKeyEvent { event ->
@@ -119,7 +119,7 @@ internal fun YouTubeSettingsContent(
             when {
                 state.code != null -> {
                     Text(
-                        text = stringResource(R.string.iptv_gp_onetube_go_to, state.url.orEmpty()),
+                        text = stringResource(R.string.iptv_gp_nutube_go_to, state.url.orEmpty()),
                         style = MaterialTheme.typography.bodyLarge,
                         color = NuvioTheme.colors.TextSecondary,
                         modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
@@ -131,51 +131,29 @@ internal fun YouTubeSettingsContent(
                         modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm)
                     )
                     SettingsActionRow(
-                        title = stringResource(R.string.onetube_settings_cancel),
-                        subtitle = stringResource(R.string.onetube_settings_waiting_for_you_to_approve_on_your_other),
+                        title = stringResource(R.string.nutube_settings_cancel),
+                        subtitle = stringResource(R.string.nutube_settings_waiting_for_you_to_approve_on_your_other),
                         onClick = viewModel::cancelSignIn,
                         modifier = first
                     )
                 }
                 state.signedIn -> {
-                    // One row that opens the accounts box, as OneTube's did: switch account, add one, or sign out.
+                    // One row that opens the accounts box, as nuTube's did: switch account, add one, or sign out.
                     var showAccounts by remember { mutableStateOf(false) }
                     SettingsActionRow(
-                        title = stringResource(R.string.onetube_settings_signed_in),
-                        subtitle = state.accountName ?: stringResource(R.string.iptv_gp_onetube_connected),
+                        title = stringResource(R.string.nutube_settings_signed_in),
+                        subtitle = state.accountName ?: stringResource(R.string.iptv_gp_nutube_connected),
                         onClick = { showAccounts = true },
                         modifier = first
                     )
                     if (showAccounts) {
-                        NuvioMenuDialog(
-                            title = stringResource(R.string.onetube_settings_account),
-                            onDismiss = { showAccounts = false },
-                            suppressFirstKeyUp = false
-                        ) {
-                            state.accounts.forEach { a ->
-                                NuvioMenuRow(
-                                    label = a.name,
-                                    description = a.detail,
-                                    value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
-                                    onClick = { showAccounts = false; viewModel.selectAccount(a.id) }
-                                )
-                            }
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_add_account),
-                                onClick = { showAccounts = false; viewModel.startSignIn() }
-                            )
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_settings_sign_out),
-                                description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
-                                onClick = { showAccounts = false; viewModel.signOut() }
-                            )
-                        }
+                        NuTubeAccountMenu(state, viewModel, onAdd = viewModel::startSignIn) { showAccounts = false }
                     }
                 }
                 else -> {
                     SettingsActionRow(
-                        title = stringResource(R.string.onetube_settings_sign_in),
-                        subtitle = state.error ?: stringResource(R.string.iptv_gp_onetube_get_code),
+                        title = stringResource(R.string.nutube_settings_sign_in),
+                        subtitle = state.error ?: stringResource(R.string.iptv_gp_nutube_get_code),
                         onClick = viewModel::startSignIn,
                         leadingIcon = Icons.Default.Login,
                         modifier = first
@@ -184,30 +162,21 @@ internal fun YouTubeSettingsContent(
             }
         }
 
-        SettingsGroupCard(title = stringResource(R.string.onetube_settings_playback)) {
-            SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_thumbnail_previews),
-                subtitle = stringResource(R.string.onetube_settings_play_a_preview_when_you_pause_on_a),
-                checked = videoPreviews,
-                onToggle = {
-                    videoPreviews = !videoPreviews
-                    YouTubeSettings.setVideoPreviews(context, videoPreviews)
-                }
-            )
-            if (videoPreviews) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_thumbnail_previews_play_with_sound),
-                    subtitle = stringResource(R.string.onetube_settings_off_plays_previews_muted),
-                    checked = previewSound,
-                    onToggle = {
-                        previewSound = !previewSound
-                        YouTubeSettings.setPreviewSound(context, previewSound)
+        SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Nothing is highlighted on a touch screen
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_thumbnail_previews),
+                    subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
+                    value = stringResource(preview.labelRes),
+                    onClick = {
+                        preview = preview.next()
+                        YouTubeSettings.setPreviewMode(context, preview)
                     }
                 )
-            }
+            } else com.nuvio.tv.mobile.NuTubePhonePreviewsRow()
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_automatically_select_subtitles),
-                subtitle = stringResource(R.string.onetube_settings_start_onetube_videos_with_your_preferred_subtitles_when),
+                title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
+                subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),
                 checked = autoSubtitles,
                 onToggle = {
                     autoSubtitles = !autoSubtitles
@@ -215,24 +184,34 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_content_region),
-                subtitle = stringResource(R.string.onetube_settings_the_country_whose_videos_show_in_news_and),
+                title = stringResource(R.string.nutube_settings_content_region),
+                subtitle = stringResource(R.string.nutube_settings_the_country_whose_videos_show_in_news_and),
                 value = contentRegionLabel(contentRegion),
                 onClick = { showContentRegion = true }
             )
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_autoplay_next_video),
-                subtitle = stringResource(R.string.onetube_settings_when_a_video_ends_play_a_related_video),
+                title = stringResource(R.string.nutube_settings_autoplay_next_video),
+                subtitle = stringResource(R.string.nutube_settings_when_a_video_ends_play_a_related_video),
                 checked = autoplay,
                 onToggle = {
                     autoplay = !autoplay
                     YouTubeSettings.setAutoplayNext(context, autoplay)
                 }
             )
-            com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
-            com.nuvio.tv.youtube.NuTubeMiniWindowSettingRow()
+            SettingsToggleRow(
+                title = stringResource(R.string.media_keep_video_playing),
+                subtitle = stringResource(R.string.media_keep_video_playing_hint),
+                checked = keepPlaying,
+                onToggle = {
+                    keepPlaying = !keepPlaying
+                    YouTubeSettings.setKeepPlayingOnBack(context, keepPlaying)
+                }
+            )
+            com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
+            com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
+            com.nuvio.tv.launcher.PipSizeSettingRow()
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_device_compatibility),
+                title = stringResource(R.string.nutube_settings_device_compatibility),
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
                 value = YouTubeSettings.compatibilityLabel(context, compatibility),
                 onClick = {
@@ -246,11 +225,11 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_video_format),
+                title = stringResource(R.string.nutube_settings_video_format),
                 subtitle = if (YouTubeSettings.compatibilityActive(context))
-                    "Auto uses H.264 on this device for smoother playback. Pick H.264 if video stutters."
-                else "Auto prefers VP9, then H.264, and leaves AV1 for last. Pick H.264 if video stutters.",
-                value = YouTubeSettings.codecLabel(codec),
+                    stringResource(R.string.nutube_codec_sub_compat)
+                else stringResource(R.string.nutube_codec_sub),
+                value = YouTubeSettings.codecLabel(context, codec),
                 onClick = {
                     val before = compatibility
                     val choices = YouTubeSettings.codecChoices
@@ -261,18 +240,18 @@ internal fun YouTubeSettingsContent(
                     if (before != "off" && compatibility == "off") {
                         Toast.makeText(
                             context,
-                            "Compatibility mode off for full codec quality",
+                            context.getString(R.string.nutube_compat_off_codec),
                             Toast.LENGTH_SHORT,
                         ).show()
                     }
                 }
             )
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_default_quality),
+                title = stringResource(R.string.nutube_settings_default_quality),
                 subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
-                    "Auto currently starts at ${YouTubeSettings.compatibilityMaxHeight(context)}p on this device. You can still change it in the player."
-                else "The video size to start at. You can still change it in the player.",
-                value = YouTubeSettings.qualityLabel(quality),
+                    stringResource(R.string.nutube_quality_sub_auto, YouTubeSettings.compatibilityMaxHeight(context))
+                else stringResource(R.string.nutube_quality_sub),
+                value = YouTubeSettings.qualityLabel(context, quality),
                 onClick = {
                     val before = compatibility
                     val choices = YouTubeSettings.qualityCycle(context)
@@ -284,21 +263,21 @@ internal fun YouTubeSettingsContent(
                         before != "off" && compatibility == "off" ->
                             Toast.makeText(
                                 context,
-                                "Compatibility mode off for higher quality",
+                                context.getString(R.string.nutube_compat_off_quality),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         before == "off" && compatibility == "auto" && quality <= 0 ->
                             Toast.makeText(
                                 context,
-                                "Compatibility mode back on Automatic",
+                                context.getString(R.string.nutube_compat_back_auto),
                                 Toast.LENGTH_SHORT,
                             ).show()
                     }
                 }
             )
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_volume_offset),
-                subtitle = stringResource(R.string.onetube_settings_makes_onetube_quieter_or_louder_than_the_other),
+                title = stringResource(R.string.nutube_settings_volume_offset),
+                subtitle = stringResource(R.string.nutube_settings_makes_nutube_quieter_or_louder_than_the_other),
                 value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
                 onClick = {
                     val choices = YouTubeSettings.volumeOffsetChoices
@@ -309,12 +288,12 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_sponsorblock),
-            subtitle = stringResource(R.string.onetube_settings_skips_parts_of_videos_that_viewers_have_marked)
+            title = stringResource(R.string.nutube_settings_sponsorblock),
+            subtitle = stringResource(R.string.nutube_settings_skips_parts_of_videos_that_viewers_have_marked)
         ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_skip_marked_segments),
-                subtitle = stringResource(R.string.onetube_settings_jumps_past_them_and_shows_what_was_skipped),
+                title = stringResource(R.string.nutube_settings_skip_marked_segments),
+                subtitle = stringResource(R.string.nutube_settings_jumps_past_them_and_shows_what_was_skipped),
                 checked = sponsorOn,
                 onToggle = {
                     sponsorOn = !sponsorOn
@@ -322,18 +301,10 @@ internal fun YouTubeSettingsContent(
                 }
             )
             if (sponsorOn) {
+                com.nuvio.tv.youtube.NuTubeSponsorChoiceRows() // Per kind: ask or skip; and the Highlight
                 SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_ask_before_skipping),
-                    subtitle = stringResource(R.string.onetube_settings_shows_a_card_when_a_marked_part_starts),
-                    checked = sponsorAsk,
-                    onToggle = {
-                        sponsorAsk = !sponsorAsk
-                        YouTubeSettings.setSponsorAsk(context, sponsorAsk)
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
-                    subtitle = "A short message such as \"Skipped: Sponsor\"",
+                    title = stringResource(R.string.nutube_settings_show_a_notice_when_skipping),
+                    subtitle = stringResource(R.string.nutube_skip_notice_sub),
                     checked = sponsorNotice,
                     onToggle = {
                         sponsorNotice = !sponsorNotice
@@ -343,15 +314,15 @@ internal fun YouTubeSettingsContent(
             }
             if (sponsorOn) {
                 SettingsActionRow(
-                    title = stringResource(R.string.onetube_settings_what_to_skip),
-                    subtitle = stringResource(R.string.onetube_settings_pick_which_kinds_of_marked_segments_are_skipped),
-                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
+                    title = stringResource(R.string.nutube_settings_what_to_skip),
+                    subtitle = stringResource(R.string.nutube_settings_pick_which_kinds_of_marked_segments_are_skipped),
+                    value = stringResource(R.string.nutube_x_of_y, YouTubeSettings.sponsorCategories.count { it.first in categories }, YouTubeSettings.sponsorCategories.size),
                     onClick = { pickingSkips = true }
                 )
             }
         }
 
-        SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
+        SettingsGroupCard(title = stringResource(R.string.nutube_settings_header)) {
             SettingsToggleRow(
                 title = stringResource(R.string.youtube_settings_continue_watching_on_home),
                 subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
@@ -370,12 +341,12 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_tabs),
-            subtitle = stringResource(R.string.onetube_settings_choose_which_tabs_show_along_the_top_of)
+            title = stringResource(R.string.nutube_settings_tabs),
+            subtitle = stringResource(R.string.nutube_settings_choose_which_tabs_show_along_the_top_of)
         ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_open_on_the_last_tab_used),
-                subtitle = stringResource(R.string.onetube_settings_off_the_page_always_opens_on_the_first),
+                title = stringResource(R.string.nutube_settings_open_on_the_last_tab_used),
+                subtitle = stringResource(R.string.nutube_settings_off_the_page_always_opens_on_the_first),
                 checked = rememberTab,
                 onToggle = {
                     rememberTab = !rememberTab
@@ -383,15 +354,18 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_change_the_order),
-                subtitle = stringResource(R.string.onetube_settings_pick_a_tab_then_move_it_up_or),
+                title = stringResource(R.string.nutube_settings_change_the_order),
+                subtitle = stringResource(R.string.nutube_settings_pick_a_tab_then_move_it_up_or),
                 onClick = { reordering = true }
             )
             if (reordering) {
                 // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
-                TabOrderEditor(
+                OrderEditor(
+                    title = stringResource(R.string.nutube_settings_change_the_order),
+                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_mx_tab_order_hint, R.string.nutube_tab_order_hint_touch)),
                     order = tabOrder,
-                    hidden = hiddenTabs,
+                    label = { stringResource(it.titleRes) },
+                    isHidden = { it.name in hiddenTabs },
                     onChange = {
                         tabOrder = it
                         YouTubeSettings.setTabOrder(context, it)
@@ -400,20 +374,21 @@ internal fun YouTubeSettingsContent(
                 )
             }
             SettingsActionRow(
-                title = stringResource(R.string.onetube_settings_shown_tabs),
-                subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
-                value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                title = stringResource(R.string.nutube_settings_shown_tabs),
+                subtitle = stringResource(R.string.nutube_settings_pick_which_tabs_show_along_the_top),
+                value = stringResource(R.string.nutube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
                 onClick = { pickingTabs = true }
             )
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_feeds),
-            subtitle = stringResource(R.string.onetube_settings_leave_things_out_of_the_onetube_page_history)
+            title = stringResource(R.string.nutube_settings_feeds),
+            subtitle = stringResource(R.string.nutube_settings_leave_things_out_of_the_nutube_page_history)
         ) {
+            com.nuvio.tv.youtube.NuTubeHiddenRowsSettingRow() // Home rows hidden from a card's menu
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_hide_shorts),
-                subtitle = stringResource(R.string.onetube_settings_short_vertical_videos),
+                title = stringResource(R.string.nutube_settings_hide_shorts),
+                subtitle = stringResource(R.string.nutube_settings_short_vertical_videos),
                 checked = hideShorts,
                 onToggle = {
                     hideShorts = !hideShorts
@@ -421,8 +396,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_hide_watched_videos),
-                subtitle = stringResource(R.string.onetube_settings_videos_you_ve_mostly_watched_on_this_device),
+                title = stringResource(R.string.nutube_settings_hide_watched_videos),
+                subtitle = stringResource(R.string.nutube_settings_videos_you_ve_mostly_watched_on_this_device),
                 checked = hideWatched,
                 onToggle = {
                     hideWatched = !hideWatched
@@ -430,8 +405,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_hide_upcoming_videos),
-                subtitle = stringResource(R.string.onetube_settings_premieres_and_streams_that_haven_t_started_which),
+                title = stringResource(R.string.nutube_settings_hide_upcoming_videos),
+                subtitle = stringResource(R.string.nutube_settings_premieres_and_streams_that_haven_t_started_which),
                 checked = hideUpcoming,
                 onToggle = {
                     hideUpcoming = !hideUpcoming
@@ -441,14 +416,14 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_hidden_words_and_channels),
-            subtitle = stringResource(R.string.onetube_settings_videos_with_these_words_in_the_title_or)
+            title = stringResource(R.string.nutube_settings_hidden_words_and_channels),
+            subtitle = stringResource(R.string.nutube_settings_videos_with_these_words_in_the_title_or)
         ) {
             // The keyboard only opens once you choose to type, not when you scroll past the field.
             if (!addingWord) {
                 SettingsActionRow(
-                    title = stringResource(R.string.onetube_settings_add_a_word_or_phrase),
-                    subtitle = stringResource(R.string.onetube_settings_press_ok_to_type_one),
+                    title = stringResource(R.string.nutube_settings_add_a_word_or_phrase),
+                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_type_one),
                     onClick = { addingWord = true }
                 )
             } else {
@@ -467,7 +442,7 @@ internal fun YouTubeSettingsContent(
                     value = newWord,
                     onValueChange = { newWord = it },
                     singleLine = true,
-                    label = { Text(stringResource(R.string.onetube_settings_type_a_word_or_phrase_then_press_done)) },
+                    label = { Text(stringResource(R.string.nutube_settings_type_a_word_or_phrase_then_press_done)) },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = {
                         YouTubeSettings.addHiddenKeyword(context, newWord)
@@ -477,21 +452,21 @@ internal fun YouTubeSettingsContent(
                         keyboard?.hide()
                     }),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
+                        focusedTextColor = NuvioTheme.colors.TextPrimary,
+                        unfocusedTextColor = NuvioTheme.colors.TextPrimary,
                         cursorColor = Color.White,
                         focusedBorderColor = Color.White,
                         unfocusedBorderColor = Color.Gray,
                         focusedLabelColor = Color.White,
                         unfocusedLabelColor = Color.Gray
                     ),
-                    modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus)
+                    modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus).textBoxKeys()
                 )
             }
             hiddenWords.forEach { word ->
                 SettingsActionRow(
                     title = word,
-                    subtitle = stringResource(R.string.onetube_settings_press_ok_to_stop_hiding_this_word),
+                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_stop_hiding_this_word),
                     onClick = {
                         YouTubeSettings.removeHiddenKeyword(context, word)
                         hiddenWords = YouTubeSettings.hiddenKeywords(context)
@@ -501,7 +476,7 @@ internal fun YouTubeSettingsContent(
             hiddenChannels.forEach { (id, name) ->
                 SettingsActionRow(
                     title = name,
-                    subtitle = stringResource(R.string.onetube_settings_hidden_channel_press_ok_to_show_it_again),
+                    subtitle = stringResource(R.string.nutube_settings_hidden_channel_press_ok_to_show_it_again),
                     onClick = {
                         YouTubeSettings.unhideChannel(context, id)
                         hiddenChannels = YouTubeSettings.hiddenChannels(context)
@@ -510,7 +485,7 @@ internal fun YouTubeSettingsContent(
             }
             if (hiddenWords.isEmpty() && hiddenChannels.isEmpty()) {
                 Text(
-                    text = stringResource(R.string.onetube_settings_nothing_hidden_yet_hide_a_channel_from_the),
+                    text = stringResource(R.string.nutube_settings_nothing_hidden_yet_hide_a_channel_from_the),
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
@@ -519,12 +494,12 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = stringResource(R.string.onetube_settings_dearrow),
-            subtitle = stringResource(R.string.onetube_settings_community_written_titles_and_thumbnails_in_place_of)
+            title = stringResource(R.string.nutube_settings_dearrow),
+            subtitle = stringResource(R.string.nutube_settings_community_written_titles_and_thumbnails_in_place_of)
         ) {
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_better_titles),
-                subtitle = stringResource(R.string.onetube_settings_plain_titles_where_the_community_has_written_one),
+                title = stringResource(R.string.nutube_settings_better_titles),
+                subtitle = stringResource(R.string.nutube_settings_plain_titles_where_the_community_has_written_one),
                 checked = deTitles,
                 onToggle = {
                     deTitles = !deTitles
@@ -532,8 +507,8 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = stringResource(R.string.onetube_settings_better_thumbnails),
-                subtitle = stringResource(R.string.onetube_settings_thumbnails_picked_from_the_video_itself),
+                title = stringResource(R.string.nutube_settings_better_thumbnails),
+                subtitle = stringResource(R.string.nutube_settings_thumbnails_picked_from_the_video_itself),
                 checked = deThumbs,
                 onToggle = {
                     deThumbs = !deThumbs
@@ -545,10 +520,10 @@ internal fun YouTubeSettingsContent(
 
     if (pickingTabs) {
         SettingsMultiChoiceDialog(
-            title = stringResource(R.string.onetube_settings_shown_tabs),
-            subtitle = stringResource(R.string.onetube_settings_at_least_one_tab_has_to_stay_on),
+            title = stringResource(R.string.nutube_settings_shown_tabs),
+            subtitle = stringResource(R.string.nutube_settings_at_least_one_tab_has_to_stay_on),
             options = tabOrder.map { tab ->
-                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) "Needs a signed-in account" else null)
+                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) stringResource(R.string.nutube_needs_account) else null)
             },
             selectedValues = tabOrder.filter { it.name !in hiddenTabs },
             onValuesSelected = { shown ->
@@ -564,8 +539,8 @@ internal fun YouTubeSettingsContent(
 
     if (pickingSkips) {
         SettingsMultiChoiceDialog(
-            title = stringResource(R.string.onetube_settings_what_to_skip),
-            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, label) },
+            title = stringResource(R.string.nutube_settings_what_to_skip),
+            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, stringResource(label)) },
             selectedValues = YouTubeSettings.sponsorCategories.map { it.first }.filter { it in categories },
             onValuesSelected = { keys ->
                 YouTubeSettings.sponsorCategories.forEach { (key, _) -> YouTubeSettings.setSponsorCategory(context, key, key in keys) }
@@ -593,8 +568,8 @@ internal fun YouTubeSettingsContent(
 
     if (showContentRegion) {
         SettingsSingleChoiceDialog(
-            title = stringResource(R.string.onetube_settings_content_region),
-            subtitle = stringResource(R.string.onetube_settings_which_country_s_videos_appear_in_news_and),
+            title = stringResource(R.string.nutube_settings_content_region),
+            subtitle = stringResource(R.string.nutube_settings_which_country_s_videos_appear_in_news_and),
             options = contentRegionChoices(),
             selectedValue = contentRegion,
             onOptionSelected = { region ->
@@ -635,3 +610,24 @@ private fun contentRegionLabel(region: String): String =
     else runCatching {
         Locale.Builder().setRegion(region).build().getDisplayCountry(Locale.getDefault())
     }.getOrNull()?.takeIf { it.isNotBlank() } ?: region
+
+/** Your nuTube accounts: pick one, add one, or sign out. */
+@Composable
+internal fun NuTubeAccountMenu(state: com.nuvio.tv.youtube.YouTubeAccountState, viewModel: YouTubeAccountViewModel, onAdd: () -> Unit, onDismiss: () -> Unit) {
+    NuvioMenuDialog(title = stringResource(R.string.nutube_settings_account), onDismiss = onDismiss, suppressFirstKeyUp = false) {
+        state.accounts.forEach { a ->
+            NuvioMenuRow(
+                label = a.name,
+                description = a.detail,
+                value = if (a.selected) stringResource(R.string.nutube_settings_in_use) else null,
+                onClick = { onDismiss(); viewModel.selectAccount(a.id) }
+            )
+        }
+        NuvioMenuRow(label = stringResource(R.string.nutube_add_account), onClick = { onDismiss(); onAdd() })
+        NuvioMenuRow(
+            label = stringResource(R.string.nutube_settings_sign_out),
+            description = stringResource(R.string.nutube_settings_removes_the_account_from_this_device),
+            onClick = { onDismiss(); viewModel.signOut() }
+        )
+    }
+}

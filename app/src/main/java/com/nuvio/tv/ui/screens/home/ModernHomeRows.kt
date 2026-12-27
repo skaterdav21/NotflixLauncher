@@ -2,7 +2,12 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.util.SafePinning
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
+import com.nuvio.tv.ui.components.ROW_FADE
+import com.nuvio.tv.ui.components.rowEdgeFade
+import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.AnimationSpec
@@ -48,6 +53,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.layout
@@ -82,7 +88,11 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import kotlinx.coroutines.flow.collectLatest
 
 internal const val MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS = 140L
 private const val POSTER_PREFETCH_DISTANCE = 1
@@ -236,13 +246,15 @@ internal fun ModernRowSection(
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
-                color = textColor
+                color = textColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = com.nuvio.tv.mobile.rememberIsMobileView()).spokenHeading() // The phone's ">" stands at the edge
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
-
         val rowListState = rowListStates.getOrPut(row.key) {
             // Resolved when the row is built, so a refresh that already moved the card is seen.
             val restoredIndex = focusStateCatalogRowScrollAnchor
@@ -257,6 +269,7 @@ internal fun ModernRowSection(
 
         val firstItemKey = row.items.list.firstOrNull()?.key
         LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // A row that was at its start stays there when items are added in front
+        if (row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY) com.nuvio.tv.mobile.MobileRowShowsNewFirst(row.key, rowListState, firstItemKey)
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.
@@ -421,7 +434,8 @@ internal fun ModernRowSection(
                     }
                 }
             }
-            fun enqueueIfNeeded(item: ModernCarouselItem, widthPx: Int, heightPx: Int) {
+            val constrained = MemoryBudget.isLowRamTier
+            suspend fun prefetchIfNeeded(item: ModernCarouselItem, widthPx: Int, heightPx: Int) {
                 if (widthPx <= 0 || heightPx <= 0) return
                 val (url, cacheKey) = imageUrlAndKey(item) ?: return
                 if (imageLoader.memoryCache?.get(cacheKey) != null) return
@@ -431,8 +445,7 @@ internal fun ModernRowSection(
                         payload.item, blurUnwatchedEpisodes, continueWatchingUsesEpisodeThumbnails(continueWatchingCardStyle, useEpisodeThumbnails),
                             continueWatchingCardStyle != ContinueWatchingCardStyle.CARD
                     )
-                imageLoader.enqueue(
-                    ImageRequest.Builder(context)
+                val request = ImageRequest.Builder(context)
                         .data(url)
                         .memoryCacheKey(cacheKey)
                         .size(width = widthPx, height = heightPx)
@@ -442,19 +455,24 @@ internal fun ModernRowSection(
                             if (payload is ModernPayload.CollectionFolder) collectionCover()
                         }
                         .build()
-                )
+                if (constrained) {
+                    BackgroundWork.prefetchArtworkWhenIdle { imageLoader.execute(request) }
+                } else {
+                    imageLoader.enqueue(request)
             }
+            }
+            val ahead = if (constrained) minOf(POSTER_PREFETCH_DISTANCE, 2) else POSTER_PREFETCH_DISTANCE
             // Prefetch just beyond the currently visible cards (avoids duplicating decodes
             // for index 0..lastVisible that are already loading on screen).
             snapshotFlow {
                 rowListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
             }
                 .distinctUntilChanged()
-                .collect { lastVisibleIndex ->
-                    if (lastVisibleIndex < 0) return@collect
+                .collectLatest { lastVisibleIndex ->
+                    if (lastVisibleIndex < 0) return@collectLatest
                     val currentItems = currentRowState.value.items.list
                     withContext(Dispatchers.IO) {
-                        for (i in (lastVisibleIndex + 1)..(lastVisibleIndex + POSTER_PREFETCH_DISTANCE)) {
+                        for (i in (lastVisibleIndex + 1)..(lastVisibleIndex + ahead)) {
                             val item = currentItems.getOrNull(i) ?: continue
                             val (wPx, hPx) = when (item.payload) {
                                 is ModernPayload.InstalledApp -> 0 to 0
@@ -480,7 +498,7 @@ internal fun ModernRowSection(
                                 }
                                 is ModernPayload.ContinueWatching -> cwWidthPx to cwHeightPx
                             }
-                            enqueueIfNeeded(item, wPx, hPx)
+                            prefetchIfNeeded(item, wPx, hPx)
                         }
                     }
                 }
@@ -561,12 +579,13 @@ internal fun ModernRowSection(
                     val layoutInfo = rowListState.layoutInfo
                     val itemInfo = layoutInfo.visibleItemsInfo.firstOrNull { it.index == expandedIndex }
                         ?: return@collect
-                    val viewportEnd = layoutInfo.viewportEndOffset
+                    // Clear of the row's fade at that edge.
+                    val viewportEnd = layoutInfo.viewportEndOffset - with(density) { ROW_FADE.roundToPx() }
                     val itemEndExpanded = itemInfo.offset + expandedCardWidthPx
                     if (itemEndExpanded > viewportEnd) {
-                        // Scroll just enough to reveal the trailing edge plus a small margin.
+                        // Scroll just enough to reveal the trailing edge.
                         // Flag prevents isBackdropExpandedLambda from collapsing during this scroll.
-                        val overshoot = itemEndExpanded - viewportEnd + with(density) { 15.dp.roundToPx() }
+                        val overshoot = itemEndExpanded - viewportEnd
                         isExpansionScrollActive = true
                         rowListState.animateScrollBy(overshoot.toFloat())
                         isExpansionScrollActive = false
@@ -588,10 +607,15 @@ internal fun ModernRowSection(
                 state = rowListState,
                 modifier = Modifier
                     .recompositionHighlighter()
+                    .centredUnderHero(rowListState)
+                    .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier else Modifier.rowEdgeFade(rowListState, rowStartPadding)) // A phone's rows run off the screen, as phone apps' do
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
-                    .focusRestorer {
-                        itemFocusRequesters.getOrPut(focusedItemByRow[rowKey] ?: 0) { FocusRequester() }
+                    .focusProperties {
+                        onEnter = {
+                            // Moving fast, the remembered card can belong to a row just thrown away: that throws, and closed the app.
+                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.tryRequestFocus()
+                        }
                     }
                     .focusGroup(),
                 contentPadding = PaddingValues(horizontal = rowStartPadding),
@@ -616,7 +640,7 @@ internal fun ModernRowSection(
                             is ModernPayload.InstalledApp -> "installed_app"
                         }
                     }
-                ) { index, item ->
+                ) { index, item -> SafePinning {
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
                     val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
                     val onFocused = remember(row.key, index, isContinueWatchingRow) {
@@ -741,7 +765,7 @@ internal fun ModernRowSection(
                             )
                         }
                     }
-                }
+                } }
             }
         }
     }

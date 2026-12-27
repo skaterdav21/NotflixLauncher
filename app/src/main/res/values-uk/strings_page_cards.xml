@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Кожна сторінка може мати власні картки. Виберіть сторінку, потім розмір і кути."</string>
+    <string name="page_cards_page">"Сторінка"</string>
+    <string name="page_cards_same">"Як на головній"</string>
+</resources>

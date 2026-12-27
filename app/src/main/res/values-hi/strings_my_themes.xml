@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">आपकी थीम</string>
+    <string name="my_themes_about">आपकी या किसी और की बनाई थीम, इस प्रोफ़ाइल के साथ सहेजी गई</string>
+    <string name="my_themes_add">थीम जोड़ें या बनाएँ</string>
+    <string name="my_themes_yours">आपकी अपनी थीम</string>
+    <string name="my_themes_by">%1$s द्वारा</string>
+    <string name="my_themes_scan">अपने फ़ोन से स्कैन करें, या उसी नेटवर्क के कंप्यूटर पर यह पता खोलें</string>
+    <string name="my_themes_added">%1$s जोड़ दी गई है और इस्तेमाल में है</string>
+    <string name="my_themes_full">एक प्रोफ़ाइल में इससे ज़्यादा थीम नहीं हो सकतीं। पहले एक हटाएँ।</string>
+    <string name="my_themes_remove_about">अगर यह इस्तेमाल में है, तो इसकी जगह Classic आ जाएगी।</string>
+    <string name="my_themes_web_file">थीम फ़ाइल जोड़ें</string>
+    <string name="my_themes_web_choose">फ़ाइल चुनें</string>
+    <string name="my_themes_web_wrong">यह थीम फ़ाइल नहीं है।</string>
+    <string name="my_themes_web_make">अपनी थीम बनाएँ</string>
+    <string name="my_themes_web_make_about">जोड़ें दबाने पर आपका टीवी बदल जाता है। और बदलने के लिए उसी नाम से फिर दबाएँ।</string>
+    <string name="my_themes_web_start">यहाँ से शुरू करें</string>
+    <string name="my_themes_web_name">थीम का नाम</string>
+    <string name="my_themes_web_maker">बनाने वाला</string>
+    <string name="my_themes_web_colors">रंग</string>
+    <string name="my_themes_web_page">पेज</string>
+    <string name="my_themes_web_panel">मेनू और विंडो</string>
+    <string name="my_themes_web_card">कार्ड</string>
+    <string name="my_themes_web_accent">एक्सेंट</string>
+    <string name="my_themes_web_ring">हाइलाइट का घेरा</string>
+    <string name="my_themes_web_menu">हाइलाइट की गई मेनू पंक्ति</string>
+    <string name="my_themes_web_quiet">हल्का टेक्स्ट</string>
+    <string name="my_themes_web_corners">कोने</string>
+    <string name="my_themes_web_buttons">बटन</string>
+    <string name="my_themes_web_rows">पंक्तियाँ</string>
+    <string name="my_themes_web_windows">विंडो</string>
+    <string name="my_themes_web_glow">हाइलाइट के चारों ओर चमक</string>
+    <string name="my_themes_web_add">Nuvio में जोड़ें</string>
+    <string name="my_themes_web_save">शेयर करने के लिए सहेजें</string>
+</resources>

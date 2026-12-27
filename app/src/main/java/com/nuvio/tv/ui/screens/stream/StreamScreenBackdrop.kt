@@ -16,6 +16,7 @@ import com.nuvio.tv.ui.screens.detail.notflixDetailScrim
 import com.nuvio.tv.ui.screens.player.LoadingOverlay
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -65,6 +66,7 @@ internal fun StreamScreenContent(
     downloadSelection: Boolean = false,
     onToggleDownload: (() -> Unit)? = null,
     downloadMode: Boolean = false,
+    findCopy: @Composable () -> Unit = {},
 ) {
     val notflix = LocalNotflixPresentation.current.active
     val showOverlay = uiState.showDirectAutoPlayOverlay || uiState.externalPlayerOverlayVisible
@@ -135,6 +137,7 @@ internal fun StreamScreenContent(
                 onAddAddons = onAddAddons,
                 onExpandStreams = onExpandStreams,
                 hazeState = hazeState,
+                findCopy = findCopy,
                 modifier = slotModifier
             )
     }
@@ -154,10 +157,8 @@ internal fun StreamScreenContent(
         } else if (notflix) {
             NotflixStreamStage(isEpisode = uiState.isEpisode, onBack = onBackPress, left = left, right = right)
         } else {
-            Row(Modifier.fillMaxSize()) {
-                left(Modifier.weight(0.4f).fillMaxHeight())
-                right(Modifier.weight(0.6f).fillMaxHeight())
-            }
+            com.nuvio.tv.mobile.MobileSourcesLayout(title = left, sources = right)
+            com.nuvio.tv.mobile.MobileBackArrow(onBackPress)
         }
     }
 }
@@ -187,6 +188,7 @@ internal fun StreamBackdrop(
 
     Box(modifier = modifier
         .fillMaxSize()
+        .behindStatusBar()
         .then(if (notflix) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
     ) {
         // Backdrop image

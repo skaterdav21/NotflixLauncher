@@ -12,7 +12,7 @@
     <string name="servers_username">Nome utente</string>
     <string name="servers_password">Password</string>
     <string name="servers_connect">Connetti</string>
-    <string name="servers_connecting">Connessione in corso…</string>
+    <string name="servers_connecting">Connessione…</string>
     <string name="servers_libraries">LIBRERIE</string>
     <string name="servers_libraries_description">Le librerie selezionate appaiono nelle righe della Home, nella ricerca e nei risultati dei flussi.</string>
     <string name="servers_no_libraries">Questo utente non ha accesso a librerie di film o serie.</string>
@@ -55,11 +55,11 @@
     <string name="library_server_title_unsupported">Non puoi aggiungere a questa libreria i titoli del server multimediale. Attiva l\'opzione Usa i metadati degli addon per il server per salvarli qui.</string>
     <string name="library_source_servers">Server</string>
     <string name="library_servers_empty_title">Nessuna libreria selezionata</string>
-    <string name="library_servers_empty_message">Scegli quali librerie mostrare in Impostazioni, in Contenuti e scoperta &gt; Server multimediali.</string>
+    <string name="library_servers_empty_message">Scegli quali librerie mostrare in Impostazioni, in Contenuti &amp; Addon &gt; Server multimediali.</string>
     <string name="library_server_load_failed">Impossibile caricare %1$s</string>
     <string name="servers_failure_remote_playback">Plex consente la riproduzione da questo server fuori dalla rete domestica solo con Plex Pass o un Remote Watch Pass.</string>
     <string name="plex_add_description">Accedi con un codice su plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Collega questa TV al tuo account Plex. La password Plex non viene mai inserita qui.</string>
+    <string name="plex_sign_in_subtitle">Collega questo dispositivo al tuo account Plex. La password Plex non viene mai inserita qui.</string>
     <string name="servers_code_starting">Richiesta del codice…</string>
     <string name="plex_code_instructions">Sul telefono o sul computer, apri %1$s, accedi a Plex e inserisci questo codice.</string>
     <string name="plex_code_waiting">In attesa dell\'inserimento del codice…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Non disponibile</string>
     <string name="plex_reach_relay_detail">Plex Relay limita la qualità video</string>
-    <string name="plex_reach_offline_detail">Non raggiungibile da questa TV</string>
+    <string name="plex_reach_offline_detail">Non raggiungibile da questo dispositivo</string>
     <string name="plex_users_title">Scegli un utente Plex Home</string>
     <string name="plex_users_subtitle">Chi sta guardando su %1$s?</string>
     <string name="plex_user_admin">Amministratore</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Inserisci l\'indirizzo con cui apri Silo nel browser.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Ricerca di Silo…</string>
-    <string name="silo_code_subtitle">Approva questa TV su %1$s dal telefono o dal computer.</string>
+    <string name="silo_code_subtitle">Approva questo dispositivo su %1$s dal telefono o dal computer.</string>
     <string name="silo_code_instructions">Scansiona il codice oppure apri questo indirizzo su un dispositivo con accesso effettuato e inserisci il codice.</string>
     <string name="silo_code_waiting">In attesa dell\'approvazione…</string>
     <string name="silo_code_denied">Questo accesso è stato rifiutato.</string>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">الصوت والتشغيل</string>
+    <string name="sharing_music_audio_quality">جودة الصوت</string>
+    <string name="sharing_music_autoplay">التشغيل التلقائي</string>
+    <string name="sharing_music_skip_silence">تخطي الصمت</string>
+    <string name="sharing_music_playback_speed">سرعة التشغيل</string>
+    <string name="sharing_music_fade_seconds">الانتقال بين المقاطع</string>
+    <string name="sharing_music_equalizer_preset">معادل الصوت</string>
+    <string name="sharing_music_prefer_addon_sources">تفضيل مصادر الإضافات</string>
+    <string name="sharing_media_downloads">التنزيلات</string>
+    <string name="sharing_music_download_quality">جودة التنزيل</string>
+    <string name="sharing_music_wifi_only_downloads">عبر Wi-Fi فقط</string>
+    <string name="sharing_media_video_playback">تشغيل الفيديو</string>
+    <string name="sharing_media_feed_and_layout">المحتوى والتخطيط</string>
+    <string name="sharing_media_tabs">علامات التبويب</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">الدردشة المباشرة</string>
+</resources>

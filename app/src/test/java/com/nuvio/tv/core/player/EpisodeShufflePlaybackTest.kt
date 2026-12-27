@@ -26,7 +26,7 @@ class EpisodeShufflePlaybackTest {
     private val show = "tmdb:123"
     private val episodes = (1..5).map { Video("$show:1:$it", "Episode $it", "2020-01-01", null,
         season = 1, episode = it, overview = null) }
-    private val settings = MutableStateFlow(EpisodeShuffleProfile(1, true,
+    private val settings = MutableStateFlow(EpisodeShuffleProfile(1,
         mapOf(show to EpisodeShuffleSettings(true, false))))
     private val progress = MutableStateFlow<Map<Pair<Int, Int>, WatchProgress>>(emptyMap())
     private val watched = MutableStateFlow<Set<Pair<Int, Int>>>(emptySet())
@@ -106,9 +106,9 @@ class EpisodeShufflePlaybackTest {
 
     @Test
     fun `global off and movies retain normal playback`() = runTest {
-        settings.value = settings.value.copy(available = false)
+        settings.value = settings.value.copy(shows = emptyMap())
         assertEquals(2, service.externalSnapshot(metadata, episodes).nextEpisode)
-        settings.value = settings.value.copy(available = true)
+        settings.value = settings.value.copy(shows = mapOf(show to EpisodeShuffleSettings(true, false)))
         assertFalse(service.externalSnapshot(metadata.copy(contentType = "movie"), episodes).shufflePlayback)
     }
 

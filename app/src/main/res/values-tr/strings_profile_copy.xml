@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"API Anahtarlarını Kopyala"</string>
+    <string name="profile_copy_api_keys_subtitle">"Bu profilde eksik olan anahtarları doldurur. Var olanlar korunur."</string>
+    <string name="profile_copy_live_tv_title">"Canlı TV\'yi Kopyala"</string>
+    <string name="profile_keep_matched_title">"Eşit Tut"</string>
+</resources>

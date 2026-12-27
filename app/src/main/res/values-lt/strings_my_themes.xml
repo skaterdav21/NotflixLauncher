@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Jūsų temos</string>
+    <string name="my_themes_about">Jūsų ar kitų sukurtos temos, saugomos su šiuo profiliu</string>
+    <string name="my_themes_add">Pridėti arba sukurti temą</string>
+    <string name="my_themes_yours">Jūsų tema</string>
+    <string name="my_themes_by">Autorius: %1$s</string>
+    <string name="my_themes_scan">Nuskaitykite telefonu arba atidarykite šį adresą to paties tinklo kompiuteryje</string>
+    <string name="my_themes_added">Tema „%1$s“ pridėta ir naudojama</string>
+    <string name="my_themes_full">Daugiau temų profilis turėti negali. Pirmiausia vieną pašalinkite.</string>
+    <string name="my_themes_remove_about">Jei ji naudojama, ją pakeis Classic.</string>
+    <string name="my_themes_web_file">Pridėti temos failą</string>
+    <string name="my_themes_web_choose">Pasirinkti failą</string>
+    <string name="my_themes_web_wrong">Tai ne temos failas.</string>
+    <string name="my_themes_web_make">Sukurkite savo</string>
+    <string name="my_themes_web_make_about">Televizorius pasikeičia paspaudus Pridėti. Paspauskite dar kartą tuo pačiu pavadinimu, kad keistumėte toliau.</string>
+    <string name="my_themes_web_start">Pradėti nuo</string>
+    <string name="my_themes_web_name">Temos pavadinimas</string>
+    <string name="my_themes_web_maker">Autorius</string>
+    <string name="my_themes_web_colors">Spalvos</string>
+    <string name="my_themes_web_page">Puslapis</string>
+    <string name="my_themes_web_panel">Meniu ir langai</string>
+    <string name="my_themes_web_card">Kortelės</string>
+    <string name="my_themes_web_accent">Akcento spalva</string>
+    <string name="my_themes_web_ring">Žymėjimo rėmelis</string>
+    <string name="my_themes_web_menu">Pažymėta meniu eilutė</string>
+    <string name="my_themes_web_quiet">Antrinis tekstas</string>
+    <string name="my_themes_web_corners">Kampai</string>
+    <string name="my_themes_web_buttons">Mygtukai</string>
+    <string name="my_themes_web_rows">Eilutės</string>
+    <string name="my_themes_web_windows">Langai</string>
+    <string name="my_themes_web_glow">Švytėjimas aplink žymėjimą</string>
+    <string name="my_themes_web_add">Pridėti į „Nuvio“</string>
+    <string name="my_themes_web_save">Išsaugoti bendrinimui</string>
+</resources>

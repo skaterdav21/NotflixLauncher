@@ -43,6 +43,8 @@ backups/
 .supabase_db.env
 scripts/*
 !scripts/notflix_brand_*.py
+!scripts/check_clipping.py
+!scripts/gen_theme_surfaces.py
 !scripts/generate-release-notes.sh
 !scripts/generate_release_notes.py
 !scripts/release_notes/

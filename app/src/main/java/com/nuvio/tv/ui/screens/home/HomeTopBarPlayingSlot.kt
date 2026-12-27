@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -208,7 +208,7 @@ fun HomeTopBarPlayingSlot() {
             Icon(
                 imageVector = if (showSports) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.55f),
+                tint = NuvioTheme.skin.overlayInk.copy(alpha = 0.55f),
                 modifier = Modifier
                     .size(14.dp)
                     .align(if (showSports) Alignment.BottomCenter else Alignment.TopCenter)

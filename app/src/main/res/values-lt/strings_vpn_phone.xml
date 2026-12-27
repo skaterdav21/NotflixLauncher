@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Pridėti iš telefono"</string>
+    <string name="vpn_phone_send">"Siųsti į televizorių"</string>
+    <string name="vpn_phone_add_detail">"Nuskaitykite QR kodą, tada telefone pasirinkite WireGuard .conf, OpenVPN .ovpn arba sertifikatų ZIP"</string>
+    <string name="vpn_phone_dialog_title">"Pridėti VPN profilį iš telefono"</string>
+    <string name="vpn_phone_steps">"1. Prijunkite telefoną prie to paties Wi‑Fi kaip ir šis TV.\n2. Nuskaitykite kodą telefono kamera.\n3. Pasirinkite failą ir palieskite „Siųsti į TV“."</string>
+    <string name="vpn_phone_no_network">"Prijunkite šį TV prie namų Wi‑Fi arba tinklo, kad pridėtumėte VPN profilį iš telefono."</string>
+    <string name="vpn_phone_waiting">"Laukiama jūsų telefono…"</string>
+    <string name="vpn_phone_received_tv">"Profilis gautas. Įrašoma…"</string>
+    <string name="vpn_phone_title">"Pridėti VPN profilį"</string>
+    <string name="vpn_phone_heading">"Siųskite VPN profilį į TV"</string>
+    <string name="vpn_phone_instructions">"Pasirinkite savo VPN teikėjo WireGuard .conf, OpenVPN .ovpn arba sertifikatų ZIP. TV jį patikrina ir įrašo užšifruotą."</string>
+    <string name="vpn_phone_choose">"Pasirinkti failą"</string>
+    <string name="vpn_phone_received">"Išsiųsta. Pažiūrėkite į TV."</string>
+    <string name="vpn_phone_too_large">"Tas failas per didelis. VPN profiliai yra mažesni nei 1 MB."</string>
+    <string name="vpn_phone_nothing">"Pirmiausia pasirinkite failą."</string>
+    <string name="vpn_phone_private_note">"Faile yra jūsų VPN raktai. Jis keliauja tiesiai į TV ir niekur kitur neįrašomas."</string>
+</resources>

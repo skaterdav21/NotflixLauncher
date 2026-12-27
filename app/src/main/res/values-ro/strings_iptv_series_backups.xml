@@ -23,4 +23,9 @@
     <string name="iptv_recordings_watched">Vizionat</string>
     <string name="iptv_recordings_new">NOU</string>
     <string name="iptv_recordings_breadcrumb">Înregistrări  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Și încă %d înregistrare în curs"</item>
+        <item quantity="few">"Și încă %d înregistrări în curs"</item>
+        <item quantity="other">"Și încă %d de înregistrări în curs"</item>
+    </plurals>
 </resources>

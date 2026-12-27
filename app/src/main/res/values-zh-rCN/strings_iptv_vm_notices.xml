@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">正在录制“%1$s”，直到 %2$s</string>
     <string name="iptv_vm_storage_unavailable">存储不可用</string>
     <string name="iptv_vm_rec_start_failed">无法开始录制“%1$s”：%2$s</string>
+    <string name="iptv_vm_until_you_stop">"你停止为止"</string>
 </resources>

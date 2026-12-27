@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Sunucu"</string>
+    <string name="account_server_subtitle">"Kullanılan: %1$s. Kendi Nuvio sunucuna bağlan veya geri dön."</string>
+    <string name="account_server_official">"resmi Nuvio sunucusu"</string>
+</resources>

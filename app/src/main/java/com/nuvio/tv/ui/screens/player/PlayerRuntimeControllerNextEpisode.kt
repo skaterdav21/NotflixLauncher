@@ -89,6 +89,10 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
         if (userInitiated) partyBlocksControl()
         return
     }
+    if (_uiState.value.nextEpisode?.mixName != null) {
+        playMixNext(pressed = userInitiated)
+        return
+    }
     val nextVideo = nextEpisodeVideo ?: return
     val type = contentType ?: return
     val wasPreloaded = nextEpisodePreloadTriggered

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Sport</string>
+    <string name="remote_no_previous_channel">Prvo pogledajte drugi kanal.</string>
+    <string name="remote_button_stop">Stop</string>
+    <string name="remote_action_next_channel">Sledeći kanal</string>
+    <string name="remote_action_previous_channel">Prethodni kanal na listi</string>
+</resources>

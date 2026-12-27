@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Strony"</string>
+    <string name="button_mapper_page_discover">"Odkrywaj"</string>
+    <string name="button_mapper_page_music">"Muzyka"</string>
+    <string name="button_mapper_page_calendar">"Kalendarz"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Nagrania"</string>
+    <string name="button_mapper_page_downloads">"Pobrane"</string>
+    <string name="button_mapper_page_collections">"Kolekcje"</string>
+    <string name="button_mapper_open_page">"Otwórz %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Strona Aplikacje"</string>
+    <string name="button_mapper_open_page_subtitle">"Otwórz stronę %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Otwórz szybkich ustawień"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otwiera szybkie ustawienia na tym, co jest akurat na ekranie</string>
+    <string name="button_mapper_open_google_home">"Otwórz Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Otwórz panel Google Home w szybkich ustawieniach (tylko Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Przejdź do tego, co gra"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Otwórz to, co gra: Muzykę, film z nuTube lub grającą aplikację"</string>
+    <string name="button_mapper_background_audio_play_pause">"Odtwarzaj/wstrzymaj dźwięk w tle"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Wstrzymuje lub wznawia to, co pokazuje karta Teraz odtwarzane na ekranie głównym, nawet pod filmem"</string>
+    <string name="button_mapper_open_recent_apps">"Otwórz ostatnie aplikacje"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Otwórz ekran ostatnich aplikacji Androida (wymaga przejęcia przycisku Home; nie każdy telewizor go ma)"</string>
+</resources>

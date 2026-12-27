@@ -6,8 +6,14 @@
     <string name="iptv_mx_view_label">Zobrazení: %1$s</string>
     <string name="iptv_mx_show_more">Zobrazit ještě %1$d</string>
     <string name="iptv_mx_ch_line">KAN: %1$s</string>
-    <string name="iptv_mx_tag_playing">PŘEHRÁVÁ SE</string>
     <string name="iptv_mx_watching">Sleduji</string>
     <string name="iptv_mx_channels">"Kanály"</string>
     <string name="iptv_mx_a11y_playing">Přehrává se</string>
+    <string name="iptv_mx_tag_upcoming">"NADCHÁZEJÍCÍ"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Vyhovuje ještě %d kanál"</item>
+        <item quantity="few">"Vyhovují ještě %d kanály"</item>
+        <item quantity="many">"Vyhovuje ještě %d kanálu"</item>
+        <item quantity="other">"Vyhovuje ještě %d kanálů"</item>
+    </plurals>
 </resources>

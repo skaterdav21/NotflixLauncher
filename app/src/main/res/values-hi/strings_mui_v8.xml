@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%2$s को %1$s</string>
+    <string name="mui8_min_left">%1$d मिनट बाकी</string>
+    <string name="mui8_remind_at_start">मैं आपको %1$s याद दिलाऊँगा, जब यह शुरू होगा।</string>
+    <string name="mui8_remind_when">मैं आपको %1$s याद दिलाऊँगा, शुरू होने से %2$d मिनट पहले।</string>
+    <string name="mui8_today_at">आज %1$s बजे</string>
+</resources>

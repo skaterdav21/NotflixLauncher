@@ -46,7 +46,7 @@ class ButtonKeyEventHandler(
         captureController = captureController,
         actionExecutor = actionExecutor,
         scheduler = CoroutineButtonGestureScheduler(),
-        homeKeyGesture = HomeKeyGesture()
+        homeKeyGesture = HomeKeyGesture.shared
     )
 
     val engine: ButtonMappingEngine = ButtonMappingEngine(

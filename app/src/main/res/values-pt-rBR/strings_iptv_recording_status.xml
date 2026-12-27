@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_couldnt_queue">"Não foi possível enfileirar a conversão HEVC: %1$s"</string>
+    <string name="iptv_rec_hevc_storage_unavailable">"armazenamento indisponível"</string>
+    <string name="iptv_rec_hevc_cancelled">"Conversão cancelada; original mantido"</string>
+    <string name="iptv_rec_hevc_paused">"Pausado: a otimização de gravações está desligada"</string>
+    <string name="iptv_rec_hevc_waiting">"Aguardando a reprodução e a gravação pararem"</string>
+    <string name="iptv_rec_hevc_kept_original">"Original mantido: %1$s"</string>
+    <string name="iptv_rec_hevc_preparing">"Preparando a conversão HEVC"</string>
+    <string name="iptv_rec_hevc_converting">"Convertendo para HEVC"</string>
+    <string name="iptv_rec_hevc_saved">"%1$s economizados com HEVC"</string>
+    <string name="iptv_rec_hevc_couldnt_finish">"Não foi possível concluir a conversão HEVC: %1$s"</string>
+    <string name="iptv_rec_hevc_conversion_failed">"a conversão falhou"</string>
+    <string name="iptv_rec_notif_channel">"Gravações"</string>
+    <string name="iptv_rec_notif_channel_desc">"Mostrado enquanto a TV ao vivo está gravando"</string>
+    <string name="iptv_rec_notif_recording">"Gravando TV ao vivo"</string>
+    <string name="iptv_rec_hevc_kept_shared">"Original mantido: gravações em pasta compartilhada não são convertidas nesta TV"</string>
+    <string name="iptv_rec_hevc_temp_files">"Não foi possível remover os arquivos temporários da conversão; original mantido"</string>
+</resources>

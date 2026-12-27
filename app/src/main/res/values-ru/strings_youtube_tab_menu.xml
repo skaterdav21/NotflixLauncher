@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Скрывать"</string>
+    <string name="nutube_tab_hide_description">"Вернуть можно в Настройки › nuTube › Видимые вкладки"</string>
+    <string name="nutube_tab_move_hint">"Перемещайте влево и вправо, затем нажмите OK, чтобы поставить"</string>
+</resources>

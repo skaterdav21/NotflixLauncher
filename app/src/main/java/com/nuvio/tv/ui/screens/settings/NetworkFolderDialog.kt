@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.livetv.record.FoundComputer
 import com.nuvio.tv.livetv.record.NetworkFolderConfig
 import com.nuvio.tv.livetv.record.NetworkFolderFinder
@@ -154,7 +155,7 @@ internal fun NetworkFolderDialog(
                 save(config)
             }.onFailure { e ->
                 failed = true
-                status = SmbFolder.describe(e, config) + (vpnTip?.let { "\n$it" } ?: "")
+                status = SmbFolder.describe(context, e, config) + (vpnTip?.let { "\n$it" } ?: "")
             }
         }
     }
@@ -182,7 +183,7 @@ internal fun NetworkFolderDialog(
                 step = FolderStep.SHARES
             }.onFailure { e ->
                 failed = true
-                status = SmbFolder.describe(e, NetworkFolderConfig(host = c.host, share = ""))
+                status = SmbFolder.describe(context, e, NetworkFolderConfig(host = c.host, share = ""))
             }
         }
     }
@@ -214,7 +215,7 @@ internal fun NetworkFolderDialog(
         result.onSuccess { folders = it }.onFailure { e ->
             folders = emptyList()
             failed = true
-            status = SmbFolder.describe(e, config)
+            status = SmbFolder.describe(context, e, config)
         }
     }
 
@@ -535,7 +536,7 @@ internal fun NetworkFolderDialog(
                                     openFolder(if (browsePath.isEmpty()) name else "$browsePath/$name")
                                 }.onFailure { e ->
                                     failed = true
-                                    status = SmbFolder.describe(e, config)
+                                    status = SmbFolder.describe(context, e, config)
                                 }
                             }
                         }

@@ -124,4 +124,19 @@
     <string name="iptv_gx_logo_phone_title">Logo voor %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Plak het webadres van het logo (een afbeeldingslink die eindigt op .png, .jpg, .svg…), en tik daarna op Verzenden naar tv.</string>
     <string name="iptv_gx_logo_not_address">Dat is geen webadres (het moet beginnen met http:// of https://). Probeer het opnieuw vanaf je telefoon.</string>
+    <string name="iptv_gx_playlist">"Afspeellijst"</string>
+    <string name="iptv_gx_logo_src_library">"Bibliotheek van %1$s"</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favoriet in deze groep"</item>
+        <item quantity="other">"%d favorieten in deze groep"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d zender kopiëren naar…"</item>
+        <item quantity="other">"%d zenders kopiëren naar…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d zender gekopieerd naar %2$s"</item>
+        <item quantity="other">"%1$d zenders gekopieerd naar %2$s"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Zvuk a přehrávání</string>
+    <string name="sharing_music_audio_quality">Kvalita zvuku</string>
+    <string name="sharing_music_autoplay">Automatické přehrávání</string>
+    <string name="sharing_music_skip_silence">Přeskakovat ticho</string>
+    <string name="sharing_music_playback_speed">Rychlost přehrávání</string>
+    <string name="sharing_music_fade_seconds">Přechod mezi skladbami</string>
+    <string name="sharing_music_equalizer_preset">Ekvalizér</string>
+    <string name="sharing_music_prefer_addon_sources">Upřednostnit zdroje doplňků</string>
+    <string name="sharing_media_downloads">Stahování</string>
+    <string name="sharing_music_download_quality">Kvalita stahování</string>
+    <string name="sharing_music_wifi_only_downloads">Jen přes Wi-Fi</string>
+    <string name="sharing_media_video_playback">Přehrávání videa</string>
+    <string name="sharing_media_feed_and_layout">Kanál a rozložení</string>
+    <string name="sharing_media_tabs">Karty</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Živý chat</string>
+</resources>

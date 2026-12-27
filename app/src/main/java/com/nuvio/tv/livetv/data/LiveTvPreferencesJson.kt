@@ -6,6 +6,12 @@ import com.nuvio.tv.livetv.model.PlaylistSource
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.GuideChannelFilters
+import com.nuvio.tv.livetv.model.GuideListings
+import kotlinx.coroutines.flow.onEach
 
 internal fun LiveTvPreferences.decodePlaylists(raw: String?): List<PlaylistSource> {
     if (raw.isNullOrBlank()) return emptyList()
@@ -24,12 +30,16 @@ internal fun LiveTvPreferences.decodePlaylists(raw: String?): List<PlaylistSourc
                 xtreamServer = o.optString("xtreamServer"),
                 xtreamUsername = o.optString("xtreamUsername"),
                 xtreamPassword = o.optString("xtreamPassword"),
+                xtreamBackupHosts = o.optJSONArray("xtreamBackupHosts")?.let { hosts ->
+                    (0 until hosts.length()).map { hosts.optString(it) }
+                }.orEmpty(),
                 lastUpdatedMs = o.optLong("lastUpdatedMs"),
                 lastError = o.optString("lastError").ifBlank { null },
                 channelCount = o.optInt("channelCount"),
                 // Logins from before On Demand existed stay off until you switch them on.
                 importVod = o.optBoolean("importVod", false),
                 importLive = o.optBoolean("importLive", true),
+                sportsOnly = o.optBoolean("sportsOnly", false),
                 streamFormat = o.optString("streamFormat").ifBlank { "auto" },
                 serverTimezone = o.optString("serverTimezone"),
                 catchupTimezone = o.optString("catchupTimezone"),
@@ -51,7 +61,9 @@ internal fun LiveTvPreferences.decodePlaylists(raw: String?): List<PlaylistSourc
                 addonType = o.optString("addonType"),
                 addonCatalog = o.optString("addonCatalog"),
                 guideNameMatch = o.optBoolean("guideNameMatch", true),
-                dispatcharr = o.optBoolean("dispatcharr", false)
+                dispatcharr = o.optBoolean("dispatcharr", false),
+                lineupM3uUrl = if (o.has("lineupM3uUrl")) o.optString("lineupM3uUrl") else null,
+                ownerProfileId = o.optInt("owner", 0)
             )
         }
     }.getOrDefault(emptyList())
@@ -67,12 +79,14 @@ internal fun LiveTvPreferences.encodePlaylists(list: List<PlaylistSource>): Stri
                 .put("useEmbeddedEpg", s.useEmbeddedEpg)
                 .put("xtreamServer", s.xtreamServer).put("xtreamUsername", s.xtreamUsername)
                 .put("xtreamPassword", s.xtreamPassword)
+                .apply { if (s.xtreamBackupHosts.isNotEmpty()) put("xtreamBackupHosts", org.json.JSONArray(s.xtreamBackupHosts)) }
                 .put("linkServer", s.linkServer).put("linkUsername", s.linkUsername)
                 .put("linkPassword", s.linkPassword).put("vodInPlaylist", s.vodInPlaylist).put("vodSwitchSet", s.vodSwitchSet)
                 .put("lastUpdatedMs", s.lastUpdatedMs).put("lastError", s.lastError ?: "")
                 .put("channelCount", s.channelCount)
                 .put("importVod", s.importVod)
                 .put("importLive", s.importLive)
+                .apply { if (s.sportsOnly) put("sportsOnly", true) }
                 .put("streamFormat", s.streamFormat)
                 .put("serverTimezone", s.serverTimezone)
                 .put("catchupTimezone", s.catchupTimezone)
@@ -83,6 +97,8 @@ internal fun LiveTvPreferences.encodePlaylists(list: List<PlaylistSource>): Stri
                 .put("catchupShiftMinutes", s.catchupShiftMinutes)
                 .apply {
                     if (s.dispatcharr) put("dispatcharr", true)
+                    if (s.isXtream) s.lineupM3uUrl?.let { put("lineupM3uUrl", it) }
+                    if (s.ownerProfileId > 0) put("owner", s.ownerProfileId)
                     if (s.addonCatalog.isNotBlank()) put("addonType", s.addonType).put("addonCatalog", s.addonCatalog)
                     if (!s.guideNameMatch) put("guideNameMatch", false)
                     if (s.guidesOff.isNotEmpty()) put("guidesOff", JSONArray(s.guidesOff.sorted()))
@@ -110,7 +126,8 @@ internal fun LiveTvPreferences.decodeEpgs(raw: String?): List<EpgSource> {
                 programCount = o.optInt("programCount"),
                 shiftMinutes = o.optInt("shiftMinutes", 0),
                 userAgent = o.optString("userAgent"),
-                fallbackUserAgent = o.optString("fallbackUserAgent")
+                fallbackUserAgent = o.optString("fallbackUserAgent"),
+                ownerProfileId = o.optInt("owner", 0)
             )
         }
     }.getOrDefault(emptyList())
@@ -125,6 +142,7 @@ internal fun LiveTvPreferences.encodeEpgs(list: List<EpgSource>): String {
                 .put("lastError", s.lastError ?: "").put("programCount", s.programCount)
                 .put("shiftMinutes", s.shiftMinutes)
                 .put("userAgent", s.userAgent).put("fallbackUserAgent", s.fallbackUserAgent)
+                .apply { if (s.ownerProfileId > 0) put("owner", s.ownerProfileId) }
         )
     }
     return arr.toString()

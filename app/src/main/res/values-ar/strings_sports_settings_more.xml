@@ -36,15 +36,24 @@
     <string name="sportsui_sx_check_preview_desc">افحص أثناء تشغيل فيديو مباشر إذا كان لدى تسجيل دخول IPTV اتصالًا احتياطيًا.</string>
     <string name="sportsui_sx_turn_on">"تشغيل"</string>
     <string name="sportsui_sx_follow_nothing">لا شيء بعد. تابع فرقًا ودوريات لتراها في «رياضتي».</string>
-    <string name="sportsui_sx_and_more">\" و%1$d أخرى\"</string>
+    <string name="sportsui_sx_and_more">" و%1$d أخرى"</string>
     <string name="sportsui_sx_region_sub">تعرض كل مباراة قنوات هذه المنطقة (أو اللغة) فقط، والباقي على بُعد نقرة. وكذلك في صفحة كل مباراة</string>
     <string name="sportsui_sx_groups_sub">تتصدر قنوات هذه المجموعات قائمة كل مباراة (قنواتك الرياضية البريطانية مثلًا). وبدونها، تأتي قنوات منطقتك أولًا</string>
     <string name="sportsui_sx_none">بدون</string>
     <string name="sportsui_sx_about">تأتي النتائج والجداول وشعارات الفرق وألوانها من البث العام المجاني لـESPN. وتأتي بعض تواريخ الأحداث من sporting-events.org، وجدول المصارعة وشعاراتها من TheSportsDB. أما السهام والسنوكر والرغبي وغيرها من الرياضات التي لا تغطيها، فتوجد في دليل تلفازك.</string>
-    <string name="sportsui_sx_same_as_tv">كما في هذا التلفاز (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">كما في هذا الجهاز (%1$s)</string>
     <string name="sportsui_sx_forget_them">نسيانها</string>
     <string name="sportsui_sx_cancel">إلغاء</string>
     <string name="sportsui_sx_from_guide">من دليلك</string>
     <string name="sportsui_sx_channel_gone">القناة لم تعد في قوائم التشغيل لديك</string>
     <string name="sportsui_sx_forget_all">نسيان كل إصلاحات القنوات</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"نوافذ النتائج أثناء المشاهدة"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="zero">"قبل %d دقيقة"</item>
+        <item quantity="one">"قبل دقيقة واحدة"</item>
+        <item quantity="two">"قبل دقيقتين"</item>
+        <item quantity="few">"قبل %d دقائق"</item>
+        <item quantity="many">"قبل %d دقيقة"</item>
+        <item quantity="other">"قبل %d دقيقة"</item>
+    </plurals>
 </resources>

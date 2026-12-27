@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -19,7 +20,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,14 +38,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -91,7 +90,8 @@ fun GenrePickerContent(
                 Text(
                     text = stringResource(R.string.collections_editor_genre_filter),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(
                     text = title,
@@ -113,7 +113,7 @@ fun GenrePickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
                 contentPadding = PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxxl),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
@@ -155,7 +155,7 @@ fun GenrePickerOptionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    NuvioRowCard(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
@@ -165,22 +165,9 @@ fun GenrePickerOptionCard(
                 role = Role.RadioButton
                 this.selected = selected
             },
-        colors = CardDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            border = if (selected) Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ) else Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1.01f)
+        fill = if (selected) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
+        edge = if (selected) BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)) else null,
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -294,7 +281,8 @@ fun EmojiPickerContent(
             Text(
                 text = stringResource(R.string.collections_editor_choose_emoji),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             NuvioButton(
                 onClick = onBack,
@@ -309,7 +297,7 @@ fun EmojiPickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = columnState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(columnState),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.xxxl),
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
@@ -338,7 +326,7 @@ fun EmojiPickerContent(
                                 val isSelected = emoji == selectedEmoji
                                 val isInitialTarget = catIndex == initialCategoryIndex && index == initialEmojiIndex
                                 val emojiDescription = stringResource(R.string.cd_emoji_option, emoji)
-                                Card(
+                                NuvioRowCard(
                                     onClick = { onSelect(emoji) },
                                     modifier = (if (isInitialTarget) Modifier.focusRequester(initialEmojiFocusRequester) else Modifier)
                                         .semantics(mergeDescendants = true) {
@@ -348,22 +336,9 @@ fun EmojiPickerContent(
                                         }
                                         .width(NuvioTheme.spacing.huge)
                                         .height(NuvioTheme.spacing.huge),
-                                    colors = CardDefaults.colors(
-                                        containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                                    ),
-                                    border = CardDefaults.border(
-                                        border = if (isSelected) Border(
-                                            border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                        ) else Border.None,
-                                        focusedBorder = Border(
-                                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                        )
-                                    ),
-                                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                                    scale = CardDefaults.scale(focusedScale = 1.1f)
+                                    fill = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
+                                    edge = if (isSelected) BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary) else null,
+                                    lift = true
                                 ) {
                                     Box(
                                         modifier = Modifier.fillMaxSize(),

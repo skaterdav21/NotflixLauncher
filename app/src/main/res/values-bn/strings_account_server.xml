@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"সার্ভার"</string>
+    <string name="account_server_subtitle">"%1$s ব্যবহার হচ্ছে। নিজের Nuvio সার্ভারে সংযুক্ত হোন বা আগেরটিতে ফিরুন।"</string>
+    <string name="account_server_official">"Nuvio-র অফিসিয়াল সার্ভার"</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Wyłączone"</string>
+    <string name="dual_sub_size">"Rozmiar"</string>
+    <string name="dual_sub_color">"Kolor"</string>
+    <string name="dual_sub_color_yellow">"Żółty"</string>
+    <string name="dual_sub_color_cyan">"Cyjan"</string>
+    <string name="dual_sub_color_green">"Zielony"</string>
+    <string name="dual_sub_position">"Pozycja"</string>
+    <string name="dual_sub_title">"Drugie napisy"</string>
+    <string name="dual_sub_slot_1">"Napisy 1"</string>
+    <string name="dual_sub_slot_2">"Napisy 2"</string>
+    <string name="dual_sub_same_as_main">"Takie jak główne"</string>
+    <string name="dual_sub_color_soft_yellow">"Jasnożółty"</string>
+    <string name="dual_sub_color_grey">"Szary"</string>
+    <string name="dual_sub_above_main">"Nad głównymi"</string>
+    <string name="dual_sub_top">"U góry ekranu"</string>
+    <string name="dual_sub_auto">"Pokazuj automatycznie"</string>
+    <string name="dual_sub_auto_desc">"Włącza drugie napisy w tym języku, gdy film je ma"</string>
+    <string name="dual_sub_settings_desc">"Wyświetlane razem z głównymi napisami, we własnym stylu. Wybierz je w menu napisów odtwarzacza, na karcie Napisy 2. Tylko ExoPlayer."</string>
+    <string name="dual_sub_color_white">"Biały"</string>
+</resources>

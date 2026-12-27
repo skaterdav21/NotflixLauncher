@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">音频和播放</string>
+    <string name="sharing_music_audio_quality">音质</string>
+    <string name="sharing_music_autoplay">自动播放</string>
+    <string name="sharing_music_skip_silence">跳过静音</string>
+    <string name="sharing_music_playback_speed">播放速度</string>
+    <string name="sharing_music_fade_seconds">曲目过渡</string>
+    <string name="sharing_music_equalizer_preset">均衡器</string>
+    <string name="sharing_music_prefer_addon_sources">优先使用插件来源</string>
+    <string name="sharing_media_downloads">下载</string>
+    <string name="sharing_music_download_quality">下载质量</string>
+    <string name="sharing_music_wifi_only_downloads">仅限 Wi-Fi</string>
+    <string name="sharing_media_video_playback">视频播放</string>
+    <string name="sharing_media_feed_and_layout">信息流和布局</string>
+    <string name="sharing_media_tabs">标签页</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">实时聊天</string>
+</resources>

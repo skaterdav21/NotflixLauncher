@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">ஆடியோ &amp; பிளேபேக்</string>
+    <string name="sharing_music_audio_quality">ஆடியோ தரம்</string>
+    <string name="sharing_music_autoplay">தானியங்கு இயக்கம்</string>
+    <string name="sharing_music_skip_silence">அமைதியைத் தவிர்</string>
+    <string name="sharing_music_playback_speed">பிளேபேக் வேகம்</string>
+    <string name="sharing_music_fade_seconds">டிராக் மாற்றங்கள்</string>
+    <string name="sharing_music_equalizer_preset">ஈக்வலைசர்</string>
+    <string name="sharing_music_prefer_addon_sources">ஆட்-ஆன் மூலங்களுக்கு முன்னுரிமை</string>
+    <string name="sharing_media_downloads">பதிவிறக்கங்கள்</string>
+    <string name="sharing_music_download_quality">பதிவிறக்கத் தரம்</string>
+    <string name="sharing_music_wifi_only_downloads">Wi-Fi மட்டும்</string>
+    <string name="sharing_media_video_playback">வீடியோ பிளேபேக்</string>
+    <string name="sharing_media_feed_and_layout">ஊட்டம் &amp; தளவமைப்பு</string>
+    <string name="sharing_media_tabs">தாவல்கள்</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">நேரலை அரட்டை</string>
+</resources>

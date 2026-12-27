@@ -1,0 +1,137 @@
+// Moves translations out of resources.arsc into compressed files in the APK (assets/lang/<language>).
+//
+// Android 11+ refuses an APK whose resources.arsc is compressed, so every language takes its full size there: about
+// 24 MB for 38 of them. After Android's own resource steps, this takes each language but English out of the finished
+// table and writes it as a small resource table of its own, with the same ids. LanguagePacks.kt adds the chosen
+// language's table when the app starts. Release-type APKs only: debug builds and app bundles keep one table.
+//
+// Text the TV itself reads from the APK (names and descriptions in the manifest and res/xml) stays in every language.
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+tasks.matching { it.name ==~ /optimize.*(Release|Benchmark)Resources/ }.configureEach { task ->
+    task.doLast {
+        def aapt2 = new File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}/aapt2" +
+            (System.getProperty("os.name").startsWith("Windows") ? ".exe" : ""))
+        def outputs = task.outputs.files.asFileTree.matching { include("**/*.ap_") }.files
+        if (outputs.isEmpty()) throw new GradleException("${task.name} left no .ap_ file: update language-packs.gradle")
+        outputs.each { splitLanguages(it, task.temporaryDir, aapt2) }
+    }
+}
+
+void splitLanguages(File apk, File work, File aapt2) {
+    // The table's own classes come with the Android Gradle plugin, which this script can only reach at run time.
+    def types = android.class.classLoader
+    def Table = types.loadClass("com.android.aapt.Resources\$ResourceTable")
+    def XmlNode = types.loadClass("com.android.aapt.Resources\$XmlNode")
+    def convert = { File from, File to, String format ->
+        def run = new ProcessBuilder(aapt2.path, "convert", "--output-format", format, "-o", to.path, from.path)
+            .redirectErrorStream(true).start()
+        def said = run.inputStream.text
+        if (run.waitFor() != 0) throw new GradleException("aapt2 convert failed for ${from.name}: $said")
+    }
+    def writeZip = { File to, Map<String, byte[]> files ->
+        new ZipOutputStream(to.newOutputStream()).withCloseable { zip ->
+            files.each { name, bytes -> zip.putNextEntry(new ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+        }
+    }
+    def readEntry = { File from, String name ->
+        new ZipFile(from).withCloseable { zip -> zip.getInputStream(zip.getEntry(name)).bytes }
+    }
+
+    def proto = new File(work, "all.apk")
+    convert(apk, proto, "proto")
+    def table = Table.parseFrom(readEntry(proto, "resources.pb"))
+    def files = [:] // everything but the table, for aapt2 to check the table against
+    new ZipFile(proto).withCloseable { zip ->
+        zip.entries().each { if (it.name != "resources.pb") files[it.name] = zip.getInputStream(it).bytes }
+    }
+
+    // Ids of the text Android reads from outside the app.
+    def kept = new HashSet<Integer>()
+    def collect
+    collect = { node ->
+        if (!node.hasElement()) return
+        node.element.attributeList.each { if (it.compiledItem.hasRef()) kept.add(it.compiledItem.ref.id) }
+        node.element.childList.each { collect(it) }
+    }
+    collect(XmlNode.parseFrom(files["AndroidManifest.xml"]))
+    table.packageList.each { pkg ->
+        pkg.typeList.findAll { it.name == "xml" }.each { type ->
+            type.entryList.each { entry ->
+                entry.configValueList.each { collect(XmlNode.parseFrom(files[it.value.item.file.path])) }
+            }
+        }
+    }
+
+    def languageOf = { it.config.locale.split("-")[0] }
+    def moves = { int id, value ->
+        value.config.locale && languageOf(value) != "en" && !value.value.item.hasFile() && !kept.contains(id)
+    }
+    // The table with only the values [wanted] accepts, and without entries left empty when [prune] is set.
+    def filtered = { boolean prune, Closure wanted ->
+        def out = table.toBuilder()
+        for (int p = 0; p < out.packageCount; p++) {
+            def pkg = out.getPackageBuilder(p)
+            for (int t = pkg.typeCount - 1; t >= 0; t--) {
+                def type = pkg.getTypeBuilder(t)
+                int typeId = (pkg.packageId.id << 24) | (type.typeId.id << 16)
+                def entries = type.entryList.collect { entry ->
+                    int id = typeId | entry.entryId.id
+                    def values = entry.configValueList.findAll { wanted(id, it) }
+                    if (values.size() == entry.configValueCount) return entry
+                    entry.toBuilder().clearConfigValue().addAllConfigValue(values).build()
+                }.findAll { !prune || it.configValueCount > 0 }
+                if (prune && entries.isEmpty()) pkg.removeType(t) else type.clearEntry().addAllEntry(entries)
+            }
+        }
+        out.clearSourcePool().build()
+    }
+
+    def languages = new TreeSet<String>()
+    table.packageList.each { pkg -> pkg.typeList.each { type -> type.entryList.each { entry ->
+        int id = (pkg.packageId.id << 24) | (type.typeId.id << 16) | entry.entryId.id
+        entry.configValueList.each { if (moves(id, it)) languages.add(languageOf(it)) }
+    } } }
+    if (languages.isEmpty()) return
+
+    def baseProto = new File(work, "base.apk"), base = new File(work, "base.ap_")
+    writeZip(baseProto, files + ["resources.pb": filtered(false) { id, value -> !moves(id, value) }.toByteArray()])
+    convert(baseProto, base, "binary")
+
+    def manifest = XmlNode.newBuilder()
+    manifest.elementBuilder.setName("manifest").addAttributeBuilder().setName("package")
+        .setValue(table.packageList[0].packageName)
+    def packs = languages.collectEntries { language ->
+        def packProto = new File(work, "${language}.pb.apk"), pack = new File(work, "${language}.apk")
+        def values = filtered(true) { id, value -> moves(id, value) && languageOf(value) == language }
+        writeZip(packProto, ["AndroidManifest.xml": manifest.build().toByteArray(), "resources.pb": values.toByteArray()])
+        convert(packProto, pack, "binary")
+        [("assets/lang/" + language): pack.bytes]
+    }
+
+    // The same .ap_, with the smaller table and the packs in it.
+    def result = new File(work, "result.ap_")
+    def arsc = readEntry(base, "resources.arsc")
+    new ZipOutputStream(result.newOutputStream()).withCloseable { zip ->
+        new ZipFile(apk).withCloseable { from ->
+            from.entries().each { old ->
+                def bytes = old.name == "resources.arsc" ? arsc : from.getInputStream(old).bytes
+                def entry = new ZipEntry(old.name)
+                entry.method = old.method
+                if (old.method == ZipEntry.STORED) {
+                    entry.size = entry.compressedSize = bytes.length
+                    entry.crc = new java.util.zip.CRC32().tap { update(bytes) }.value
+                }
+                zip.putNextEntry(entry)
+                zip.write(bytes)
+                zip.closeEntry()
+            }
+        }
+        packs.each { name, bytes -> zip.putNextEntry(new ZipEntry(name)); zip.write(bytes); zip.closeEntry() }
+    }
+    logger.lifecycle("Language packs: ${packs.size()} languages, resources.arsc " +
+        "${readEntry(apk, "resources.arsc").length.intdiv(1024)} -> ${arsc.length.intdiv(1024)} KB")
+    result.withInputStream { input -> apk.withOutputStream { it << input } }
+}

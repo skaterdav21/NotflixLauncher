@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">দেখেছি</string>
     <string name="iptv_recordings_new">নতুন</string>
     <string name="iptv_recordings_breadcrumb">রেকর্ডিং  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"এখন আরও %dটি রেকর্ড হচ্ছে"</item>
+        <item quantity="other">"এখন আরও %dটি রেকর্ড হচ্ছে"</item>
+    </plurals>
 </resources>

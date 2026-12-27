@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"サーバー"</string>
+    <string name="account_server_subtitle">"%1$sを使用中です。自分のNuvioサーバーに接続するか、元に戻せます。"</string>
+    <string name="account_server_official">"公式Nuvioサーバー"</string>
+</resources>

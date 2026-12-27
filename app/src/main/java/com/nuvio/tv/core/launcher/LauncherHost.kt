@@ -12,6 +12,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
+import com.nuvio.tv.core.party.ActiveParty
+import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.ui.navigation.Screen
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -20,12 +22,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 @InstallIn(SingletonComponent::class)
 internal interface LauncherHostEntryPoint {
     fun buttonMapperProvider(): Lazy<ButtonKeyEventHandler>
+    fun partyRepository(): PartyRepository
 }
 
 /**
  * Everything the launcher needs from the activity, kept out of `MainActivity.kt` so that file stays
  * close to Nuvio One's and merges cleanly. `MainActivity` owns one of these and forwards its lifecycle
- * and key callbacks; see `LAUNCHER_RULES.md`.
+ * and key callbacks; see `docs/LAUNCHER_RULES.md`.
  *
  * Holds: Home key and Apps key handling, the Home/Apps/mapped-route requests Navigation observes, the
  * Home role offer, and the Button Mapper's foreground hooks.
@@ -48,6 +51,9 @@ class LauncherHost(
     internal val pendingMappedRouteRequest = MutableStateFlow<String?>(null)
     internal val pendingMappedRouteNonce = MutableStateFlow(0)
 
+    /** Set when a mapped Previous Channel was pressed where no channel is on. */
+    internal val pendingLastChannel = MutableStateFlow(false)
+
     /**
      * Incremented on every HOME request (the Home key via the Home app role or the launcher's
      * accessibility service, or a plain HOME-category launch). Navigation observes it and returns to the
@@ -67,8 +73,17 @@ class LauncherHost(
     /** Bumped when the remote's Settings button asks for the gear panel (opened once Home is showing). */
     internal val pendingQuickSettingsNonce = MutableStateFlow(0)
 
+    /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
+    internal val pendingGearPanel = MutableStateFlow(false)
+
+    /** The party to watch with, asked for by the gear panel over another app. */
+    internal val pendingParty = MutableStateFlow<ActiveParty?>(null)
+
+    /** The gear panel over another app asked for the screensaver: it starts once Nuvio is in front. */
+    private var pendingScreensaver = false
+
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
-    private val homeKeyGesture = HomeKeyGesture()
+    private val homeKeyGesture = HomeKeyGesture.shared
 
     /**
      * True while this app is the device's launcher: the system's Home app, or the accessibility
@@ -106,6 +121,11 @@ class LauncherHost(
                 .onFailure { LauncherSetup.recordRoleRequestResult(activity, launchFailed = true) }
         }
         HomeForegroundDelivery.attach(this, ::handleHomeKeyPress)
+        if (pendingScreensaver) {
+            pendingScreensaver = false
+            // Not at once: coming back to the front (and to Home) ends a screensaver.
+            activity.window?.decorView?.postDelayed({ ambient().show() }, SCREENSAVER_DELAY_MS)
+        }
         // After the first frame, so the Button Mapper is never built on the way to the launcher showing.
         activity.window?.decorView?.post {
             if (activity.isFinishing || activity.isDestroyed) return@post
@@ -158,6 +178,8 @@ class LauncherHost(
         if (mapper != null && mapper.captureController.isListening()) {
             if (forwardToMapper(mapper, event)) return true
         }
+        // Picture-in-picture: holding Back goes to the small window, and the arrows move it while it's being moved.
+        if (!ambient().isShowing.value && com.nuvio.tv.launcher.PipWindow.onKey(event)) return true
         // The remote's Apps button opens the launcher's own Apps page instead of the TV's app list.
         if (AppsKeyStore.matches(activity, event.keyCode)) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
@@ -221,12 +243,22 @@ class LauncherHost(
     private fun customHomeMapper(): ButtonKeyEventHandler? {
         val mapper = builtMapper() ?: return null
         val mapping = mapper.repository.activeMappingFor(KeyEvent.KEYCODE_HOME, isGlobal = false) ?: return null
-        return if (mapping.matchesFactoryHomeDefaults()) null else mapper
+        return if (mapping.hasFactoryHomeTaps()) null else mapper
     }
 
     /** What a mapped button asks the launcher to do while it is in front. */
     private val foregroundButtonHandler = object : ForegroundButtonActionHandler {
         override fun onExecuteAction(action: ButtonAction): Boolean = executeForegroundButtonAction(action)
+
+        /**
+         * A plain Back press on a Back button that also has a long or double press mapped: the press was held to see
+         * which it was, so it's this app's own Back now. Without this it went to the accessibility service's global
+         * Back, which does nothing while that service is off, so single Back stopped working.
+         */
+        override fun onPassthroughBack(): Boolean {
+            activity.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+            return true
+        }
     }
 
     private fun openMappedRoute(route: String) {
@@ -261,19 +293,23 @@ class LauncherHost(
                 true
             }
             ButtonAction.OpenTvGuide -> { openMappedRoute(Screen.LiveTv.route); true }
+            ButtonAction.PreviousChannel -> {
+                if (!PreviousChannelButton.press(activity)) pendingLastChannel.value = true
+                true
+            }
             ButtonAction.OpenLiveTv -> {
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true
             }
             is ButtonAction.OpenPage -> {
-                // OneTube playing on as audio opens on that video again, as from the side menu.
-                val reopened = action.page == MappablePage.ONETUBE &&
-                    com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()
+                // nuTube playing on as audio opens on that video again, as from the side menu.
+                val reopened = action.page == MappablePage.NUTUBE &&
+                    com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()
                 if (!reopened) openMappedRoute(action.page.route)
                 true
             }
             ButtonAction.OpenQuickSettings -> {
-                pendingQuickSettingsNonce.value += 1
+                pendingGearPanel.value = true
                 true
             }
             ButtonAction.OpenNowPlaying -> {
@@ -302,10 +338,22 @@ class LauncherHost(
             ambient().dismiss()
             pendingQuickSettingsNonce.value += 1
         }
+        val target = intent?.getStringExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET) ?: return
+        intent.removeExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET)
+        when (GearPanelTarget.entries.firstOrNull { it.name == target }) {
+            GearPanelTarget.SETTINGS -> openMappedRoute(Screen.Settings.route)
+            GearPanelTarget.LIBRARY -> openMappedRoute(Screen.Library.route)
+            GearPanelTarget.WATCH_PARTY ->
+                pendingParty.value = EntryPointAccessors.fromApplication(activity.applicationContext, LauncherHostEntryPoint::class.java)
+                    .partyRepository().state.value.party
+            GearPanelTarget.SCREENSAVER -> { openMappedRoute(Screen.Home.route); pendingScreensaver = true }
+            null -> Unit
+        }
     }
 
     private fun refreshHomeRole() {
         handlesHomeKey = runCatching { LauncherSetup.handlesHome(activity) }.getOrDefault(false)
+        HomeKeeper.note(activity)
     }
 
     /**
@@ -331,5 +379,9 @@ class LauncherHost(
             fromNewIntent = fromNewIntent
         )
         applyHomeKeyPress(press, LauncherHomeRequest.isProfileSelectionRequested(intent))
+    }
+
+    private companion object {
+        const val SCREENSAVER_DELAY_MS = 500L
     }
 }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import androidx.compose.runtime.Immutable
 import org.json.JSONArray
 import org.json.JSONObject
@@ -72,12 +73,13 @@ data class CalendarFollowing(val follow: CalendarFollow, val reasons: Set<Calend
     val bell: Boolean get() = CalendarReason.BELL in reasons
 
     /** Why it's followed, for its card ("WATCHING"); null for a bell (the card shows the bell). */
-    val why: String?
+    @get:androidx.annotation.StringRes
+    val why: Int?
         get() = when {
             bell -> null
-            CalendarReason.WATCHING in reasons -> "WATCHING"
-            CalendarReason.LIBRARY in reasons -> "LIBRARY"
-            CalendarReason.LISTS in reasons -> "YOUR LISTS"
+            CalendarReason.WATCHING in reasons -> R.string.iptv_calendar_why_watching
+            CalendarReason.LIBRARY in reasons -> R.string.iptv_calendar_why_library
+            CalendarReason.LISTS in reasons -> R.string.iptv_calendar_why_lists
             else -> null
         }
 }
@@ -104,16 +106,16 @@ enum class CalendarKind { EPISODE, MOVIE,
     GAME }
 
 /** Tags beside an entry. */
-enum class CalendarTag(val label: String) {
-    NEW("New"),
-    SERIES_PREMIERE("Series premiere"),
-    SEASON_PREMIERE("Season premiere"),
-    SEASON_FINALE("Season finale"),
-    SERIES_FINALE("Series finale"),
-    IN_THEATERS("In theaters"),
-    AT_HOME("At home"),
-    ON_DISC("On disc"),
-    ON_TV("On TV")
+enum class CalendarTag(@androidx.annotation.StringRes val label: Int) {
+    NEW(R.string.iptv_calendar_tag_new),
+    SERIES_PREMIERE(R.string.iptv_calendar_tag_series_premiere),
+    SEASON_PREMIERE(R.string.iptv_calendar_tag_season_premiere),
+    SEASON_FINALE(R.string.iptv_calendar_tag_season_finale),
+    SERIES_FINALE(R.string.iptv_calendar_tag_series_finale),
+    IN_THEATERS(R.string.iptv_calendar_ui_in_theaters),
+    AT_HOME(R.string.iptv_calendar_ui_at_home),
+    ON_DISC(R.string.iptv_calendar_ui_on_disc),
+    ON_TV(R.string.iptv_calendar_tag_on_tv)
 }
 
 /** A channel in your Live TV guide showing this episode. */
@@ -137,18 +139,6 @@ data class CalendarGuideHit(
     val group: String? = null,
     /** The guide's episode number says it's this very episode (not a rerun). */
     val confirmed: Boolean = false
-)
-
-/** A team in a game on the Calendar. */
-@Immutable
-data class CalendarTeam(
-    val name: String,
-    /** Short name ("NYY"). */
-    val abbr: String?,
-    val logo: String?,
-    /** The team's colour (0xAARRGGBB), when Sports knows it. */
-    val color: Long? = null,
-    val score: String? = null
 )
 
 /**
@@ -277,8 +267,9 @@ data class CalendarEntry(
     val league: String? = null,
     val score: String? = null,
     val live: Boolean = false,
-    /** Games: both teams, in the order they're written (away first for most sports). */
-    val teams: List<CalendarTeam> = emptyList()
+    /** Games: the Sports page's id for the league, and both teams in the order they're written (away first for most sports). */
+    val leagueId: String? = null,
+    val teams: List<com.nuvio.tv.livetv.sports.TeamInfo> = emptyList()
 ) {
     val episodeCode: String?
         get() = if (season == null || episode == null) null else buildString {
@@ -317,7 +308,7 @@ data class CalendarShowInfo(
     val upcoming: Map<Pair<Int, Int>, Long> = emptyMap()
 )
 
-/** The side menu's pages that can be moved or taken off (Settings → Menu & Features). */
+/** The side menu's pages that can be moved or taken off (Settings → Sidebar). */
 object SideMenuPages {
     const val HOME = "home"
     const val SEARCH = "search"
@@ -331,19 +322,22 @@ object SideMenuPages {
     const val DOWNLOADS = "downloads"
     const val YOUTUBE = "youtube"
     const val MUSIC = "music"
+    /** Music's Radio tab as a page of its own: off until it's switched on ([RADIO_ON]). */
+    const val RADIO = "radio"
+    private const val RADIO_ON = "radio_on"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */
@@ -361,7 +355,21 @@ object SideMenuPages {
         return out
     }
 
-    fun hidden(saved: String): Set<String> = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    fun hidden(saved: String): Set<String> {
+        val off = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        return if (RADIO_ON in off) off - RADIO else off + RADIO
+    }
+
+    /** What to save as hidden once [id] is taken off the menu ([off]) or put on it. */
+    fun withHidden(saved: String, id: String, off: Boolean): String {
+        val now = hidden(saved)
+        val next = when {
+            id != RADIO -> if (off) now + id else now - id
+            off -> now - RADIO_ON + RADIO
+            else -> now - RADIO + RADIO_ON
+        }
+        return next.joinToString(",")
+    }
 
     /** Live TV's own pages (a thin line goes above the first of them). */
     val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS)

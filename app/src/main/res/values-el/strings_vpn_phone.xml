@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Προσθήκη από το τηλέφωνό σας"</string>
+    <string name="vpn_phone_send">"Αποστολή στην τηλεόραση"</string>
+    <string name="vpn_phone_add_detail">"Σαρώστε έναν κωδικό QR και επιλέξτε στο κινητό το .conf του WireGuard, το .ovpn του OpenVPN ή το ZIP πιστοποιητικών"</string>
+    <string name="vpn_phone_dialog_title">"Προσθήκη προφίλ VPN από το κινητό"</string>
+    <string name="vpn_phone_steps">"1. Συνδέστε το κινητό στο ίδιο Wi‑Fi με την τηλεόραση.\n2. Σαρώστε τον κωδικό με την κάμερα του κινητού.\n3. Επιλέξτε το αρχείο και πατήστε Αποστολή στην TV."</string>
+    <string name="vpn_phone_no_network">"Συνδέστε την τηλεόραση στο Wi‑Fi ή το δίκτυο του σπιτιού για να προσθέσετε προφίλ VPN από το κινητό."</string>
+    <string name="vpn_phone_waiting">"Αναμονή για το κινητό σας…"</string>
+    <string name="vpn_phone_received_tv">"Το προφίλ ελήφθη. Αποθήκευση…"</string>
+    <string name="vpn_phone_title">"Προσθήκη προφίλ VPN"</string>
+    <string name="vpn_phone_heading">"Αποστολή προφίλ VPN στην τηλεόραση"</string>
+    <string name="vpn_phone_instructions">"Επιλέξτε ένα .conf του WireGuard, ένα .ovpn του OpenVPN ή ένα ZIP πιστοποιητικών από τον πάροχο VPN. Η τηλεόραση το ελέγχει και το αποθηκεύει κρυπτογραφημένο."</string>
+    <string name="vpn_phone_choose">"Επιλογή αρχείου"</string>
+    <string name="vpn_phone_received">"Στάλθηκε. Δείτε την τηλεόρασή σας."</string>
+    <string name="vpn_phone_too_large">"Το αρχείο είναι πολύ μεγάλο. Τα προφίλ VPN είναι κάτω από 1 MB."</string>
+    <string name="vpn_phone_nothing">"Επιλέξτε πρώτα ένα αρχείο."</string>
+    <string name="vpn_phone_private_note">"Το αρχείο περιέχει τα κλειδιά VPN σας. Πηγαίνει κατευθείαν στην τηλεόραση και δεν αποθηκεύεται πουθενά αλλού."</string>
+</resources>

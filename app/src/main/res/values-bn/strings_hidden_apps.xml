@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"কোনোটিই নয়"</string>
+    <string name="hidden_apps_title">"লুকানো অ্যাপ"</string>
+    <string name="hidden_apps_desc">"হোমের সারি, অ্যাপ পেজ বা কুইক সেটিংস থেকে আপনি যে অ্যাপগুলো লুকিয়েছেন। আবার দেখাতে একটি বেছে নিন।"</string>
+    <string name="hidden_apps_dialog_sub">"প্রতিটি অ্যাপ কোথায় লুকানো"</string>
+    <string name="hidden_apps_place_home">"হোমের সারি"</string>
+    <string name="hidden_apps_place_page">"অ্যাপ পেজ"</string>
+    <string name="hidden_apps_place_gear">"কুইক সেটিংস"</string>
+    <string name="hidden_apps_show_everywhere">"সবখানে দেখান"</string>
+    <string name="hidden_apps_show_home">"হোমের সারিতে দেখান"</string>
+    <string name="hidden_apps_show_page">"অ্যাপ পেজে দেখান"</string>
+    <string name="hidden_apps_show_gear">"কুইক সেটিংসে দেখান"</string>
+    <string name="app_action_hide_from_gear">"কুইক সেটিংস থেকে লুকান"</string>
+</resources>

@@ -120,11 +120,25 @@
             </intent-filter>
         </service>
 
+        <!-- The sleep timer's alarm (core/media/SleepTimer.kt). -->
+        <receiver android:name=".core.media.SleepTimerReceiver" android:exported="false" />
+
         <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
         <activity
             android:name=".core.launcher.LauncherSafeModeActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Material.NoActionBar" />
+
+        <!-- The gear panel over other apps (Home held there): see-through, and in a task of its own so Nuvio
+             itself doesn't come to the front with it. -->
+        <activity
+            android:name=".ui.screens.home.GearPanelActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 
         <activity android:name=".MainActivity">
             <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->

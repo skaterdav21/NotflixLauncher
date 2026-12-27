@@ -24,6 +24,8 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.OndemandVideo
 
 @Composable
 internal fun SettingsDetailPane(
@@ -50,7 +52,10 @@ internal fun SettingsDetailPane(
     onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
+    onNavigateToDiscoverTaste: () -> Unit,
+    onNavigateToDiscoverRoute: (String) -> Unit,
     isAddonManagementReadOnly: Boolean,
+    isPrimaryProfile: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
     onNavigateToSupportersContributors: () -> Unit,
     onNavigateToLicensesAttributions: () -> Unit,
@@ -76,20 +81,22 @@ internal fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.SHARING -> SharingSettingsContent(
-            onBack=onSharingBack,
-            onManageProfiles=onNavigateToManageProfiles,
-            initialFocusRequester=contentFocusRequesters[SettingsCategory.SHARING],
-            allowDetailAutofocus=allowDetailAutofocus
-        )
-        SettingsCategory.PROFILES -> ProfileSettingsContent(
-            onManageProfiles = onNavigateToManageProfiles,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.PROFILES]
-            } else {
-                null
-            }
-        )
+        SettingsCategory.SHARING -> {
+            val accountViewModel: com.nuvio.tv.ui.screens.account.AccountViewModel = hiltViewModel()
+            val accountUiState by accountViewModel.uiState.collectAsStateWithLifecycle()
+            SharingSettingsContent(
+                onBack = onSharingBack,
+                onManageProfiles = onNavigateToManageProfiles,
+                // The account belongs to the main profile.
+                accountItems = if (isPrimaryProfile) {
+                    com.nuvio.tv.ui.screens.account.rememberAccountSettingsItems(accountUiState, accountViewModel, onNavigateToAuthQrSignIn)
+                } else {
+                    null
+                },
+                initialFocusRequester = contentFocusRequesters[SettingsCategory.SHARING],
+                allowDetailAutofocus = allowDetailAutofocus
+            )
+        }
         SettingsCategory.WATCH_PARTY -> PartySettingsContent(
             onOpen = onNavigateToWatchParty,
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -113,8 +120,11 @@ internal fun SettingsDetailPane(
             } else {
                 null
             },
-            essentialMode = isEssentialMode
+            essentialMode = isEssentialMode,
+            onNavigateToCatalogOrder = onNavigateToCatalogOrder.takeIf { !isAddonManagementReadOnly },
+            onNavigateToCollections = onNavigateToCollections
         )
+        SettingsCategory.NOTIFICATIONS -> NotificationsSettingsContent(if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.NOTIFICATIONS] else null)
         SettingsCategory.PLAYBACK -> if (isEssentialMode) {
             EssentialPlaybackSettingsContent(
                 initialFocusRequester = if (allowDetailAutofocus) {
@@ -172,6 +182,11 @@ internal fun SettingsDetailPane(
                 experienceModeViewModel = experienceModeViewModel
             )
         }
+        SettingsCategory.DISCOVER -> DiscoverSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.DISCOVER] else null,
+            onOpenTaste = onNavigateToDiscoverTaste,
+            onOpenRoute = onNavigateToDiscoverRoute
+        )
         SettingsCategory.INTEGRATION -> IntegrationSettingsContent(
             selectedSection = integrationSection,
             onSelectSection = onSelectIntegrationSection,
@@ -202,28 +217,9 @@ internal fun SettingsDetailPane(
         SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
             onNavigateToAddons = onNavigateToAddons,
             onNavigateToPlugins = onNavigateToPlugins,
-            onNavigateToCatalogOrder = onNavigateToCatalogOrder,
-            onNavigateToCollections = onNavigateToCollections,
             showPlugins = AppFeaturePolicy.pluginsEnabled && !isEssentialMode,
-            showCatalogOrder = !isAddonManagementReadOnly && !isEssentialMode,
-            showCollections = !isEssentialMode,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.ACCOUNT -> AccountSettingsInline(
-            onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.ACCOUNT]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.TRACKING -> TrackingSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.TRACKING]
             } else {
                 null
             }
@@ -251,11 +247,19 @@ internal fun SettingsDetailPane(
                 contentFocusRequesters[SettingsCategory.SIDE_MENU]
             } else {
                 null
-            }
+            },
+            essentialMode = isEssentialMode
         )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CALENDAR]
+            } else {
+                null
+            }
+        )
+        SettingsCategory.MUSIC -> com.nuvio.tv.mediaextras.MusicSettingsCategoryContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.MUSIC]
             } else {
                 null
             }

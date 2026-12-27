@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"সার্ভার"</string>
+    <string name="music_mx_emby_username">"ইউজারনেম"</string>
+    <string name="music_mx_emby_password">"পাসওয়ার্ড"</string>
+    <string name="music_mx_connecting">"সংযুক্ত হচ্ছে…"</string>
+    <string name="music_mx_connect">"সংযুক্ত করুন"</string>
+    <string name="music_mx_cancel">"বাতিল"</string>
+    <string name="music_mx_disconnect">"সংযোগ বিচ্ছিন্ন করুন"</string>
+    <string name="music_mx_open">"খুলুন"</string>
+    <string name="music_mx_setup">"সেটআপ"</string>
+    <string name="music_mx_off">"বন্ধ"</string>
+    <string name="music_mx_on">"চালু"</string>
+    <string name="music_mx_h_playback">"প্লেব্যাক"</string>
+    <string name="music_mx_h_downloads">"ডাউনলোড"</string>
+    <string name="music_mx_h_home">"হোম"</string>
+    <string name="launcher_mx_save">"সেভ"</string>
+    <string name="launcher_mx_close">"বন্ধ করুন"</string>
+    <string name="music_mx_emby_couldnt_connect">"সংযোগ করা যায়নি।"</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin মিউজিক"</string>
+    <string name="music_mx_emby_intro">"আপনার সার্ভারে সাইন ইন করে এর মিউজিক অ্যালবাম লাইব্রেরিতে দেখায়। পাসওয়ার্ড একবার ব্যবহার হয়, সেভ হয় না; শুধু অ্যাক্সেস টোকেন রাখা হয়।"</string>
+    <string name="music_mx_emby_connected">"%1$s-এ সংযুক্ত (%2$s)"</string>
+    <string name="music_mx_emby_card">"Emby বা Jellyfin সার্ভারে আপনার মিউজিক। এসব সার্ভারের ভিডিও অংশ সোর্সের অধীনে; এখানে তাদের মিউজিক যোগ হয়।"</string>
+    <string name="music_mx_gapless">"বিরতিহীন"</string>
+    <string name="music_mx_fade">"ফেড %1$ds"</string>
+    <string name="music_mx_eq_detail">"সাত ব্যান্ডের EQ · মিউজিক প্রোফাইল"</string>
+    <string name="music_mx_eq_hint">"একটি ব্যান্ডে গিয়ে উপর/নিচ চেপে ঠিক করুন · OK সেই ব্যান্ড রিসেট করে"</string>
+    <string name="music_mx_h_sound">"শব্দ"</string>
+    <string name="music_mx_h_timer">"টাইমার"</string>
+    <string name="music_mx_quality_detail">"%1$s · নতুন ডাউনলোডে প্রযোজ্য।"</string>
+    <string name="music_mx_folder_title">"ফোল্ডারে কপি সেভ করুন"</string>
+    <string name="music_mx_folder_on">"চালু · নতুন ডাউনলোড এখানেও কপি হয়"</string>
+    <string name="music_mx_folder_off">"বন্ধ · অ্যাপের বাইরে থেকে ডাউনলোড পেতে একটি ফোল্ডার বেছে নিন"</string>
+    <string name="music_mx_folder_stop">"ফোল্ডারে কপি সেভ করা বন্ধ করুন"</string>
+    <string name="music_mx_folder_stop_detail">"ডাউনলোড অ্যাপেই থাকে। আগে কপি করা ফাইল রেখে দেওয়া হয়।"</string>
+    <string name="launcher_mx_tab_order_hint">"উপর ও নিচ দিয়ে ট্যাব বাছুন। তুলতে OK চাপুন, সরান, তারপর রাখতে OK। শেষ হলে পিছনে চাপুন।"</string>
+    <string name="launcher_mx_menu_rename_a11y">"সাইড মেনুতে নাম বদলান"</string>
+    <string name="launcher_mx_menu_name_title">"সাইড মেনুর নাম"</string>
+    <string name="launcher_mx_use_app_name">"অ্যাপের নাম ব্যবহার করুন"</string>
+    <string name="music_mx_timer_minutes">"%1$dমি"</string>
+</resources>

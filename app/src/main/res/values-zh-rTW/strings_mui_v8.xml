@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s %2$s</string>
+    <string name="mui8_min_left">剩下 %1$d 分鐘</string>
+    <string name="mui8_remind_at_start">節目開始時（%1$s）我會提醒你。</string>
+    <string name="mui8_remind_when">我會在 %1$s 提醒你，也就是開始前 %2$d 分鐘。</string>
+    <string name="mui8_today_at">今天 %1$s</string>
+</resources>

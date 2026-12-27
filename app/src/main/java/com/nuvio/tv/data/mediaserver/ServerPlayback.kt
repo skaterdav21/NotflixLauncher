@@ -133,7 +133,7 @@ class ServerPlayback internal constructor(
         val session: ServerSession,
         val playback: ServerPlaybackSession
     ) {
-        val label = "${provider.id} item ${playback.target.item.itemId}"
+        val label = "${provider.id} item ${playback.target.item.itemId}" // theme-check: ok (a log line)
         private val events = Channel<ServerPlaybackEvent>(Channel.UNLIMITED)
         var started = false
             private set

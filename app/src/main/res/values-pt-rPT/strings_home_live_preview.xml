@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV em direto no ecrã inicial moderno</string>
+    <string name="home_live_keep">Manter a TV em direto no ecrã inicial</string>
+    <string name="home_live_keep_hint">A pré-visualização do guia fica à direita enquanto percorre filmes e séries.</string>
+    <string name="home_live_rows">Pré-visualização de canais no ecrã inicial</string>
+    <string name="home_live_rows_hint">Prima OK num canal para o pré-visualizar. OK novamente para ecrã inteiro. Voltar regressa ao guia.</string>
+    <string name="home_live_mute">Silenciar a pré-visualização</string>
+    <string name="home_live_mute_hint">O som volta quando regressar à TV em direto.</string>
+    <string name="home_live_timeout">Tempo limite da pré-visualização</string>
+    <string name="home_live_timeout_hint">Parar a emissão após este tempo no ecrã inicial.</string>
+    <string name="home_live_never">Nunca</string>
+    <string name="home_live_error">Canal indisponível. Selecione o canal novamente para tentar.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Avbryt"</string>
+    <string name="iptv_private_playlists_title">"Spellistor i den här profilen"</string>
+    <string name="iptv_private_playlists_shared_sub">"Delas med de andra profilerna. Välj Egna så att profilens spellistor, inloggningar och guider bara är dess egna."</string>
+    <string name="iptv_private_playlists_own_sub">"Bara den här profilen ser sina spellistor, inloggningar och guider, och den ser inte de delade."</string>
+    <string name="iptv_private_playlists_shared">"Delade"</string>
+    <string name="iptv_private_playlists_own">"Egna"</string>
+    <string name="iptv_private_playlists_to_own_message">"Profilen ser bara spellistor och guider som läggs till när den används, och ingen annan profil ser dem, i Live TV eller här i Inställningar. Kanalnummer, namn och guidematchningar är fortfarande delade."</string>
+    <string name="iptv_private_playlists_copy">"Egna, börja med en kopia av de delade"</string>
+    <string name="iptv_private_playlists_empty">"Egna, börja tomt"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Profilen ser de delade spellistorna igen. Egna spellistor som den lagt till finns kvar, fortfarande bara för den."</string>
+    <string name="iptv_private_playlists_share">"Använd de delade spellistorna"</string>
+</resources>

@@ -11,7 +11,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -51,11 +49,14 @@ import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.core.party.PartyMember
 import com.nuvio.tv.core.party.PartyProfile
 import com.nuvio.tv.core.party.PartyUiState
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.DialogButton
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun PartyPanel(
@@ -84,8 +85,11 @@ fun PartyPanel(
         modifier = modifier
             .fillMaxHeight()
             .width(520.dp)
-            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-            .background(NuvioTheme.colors.BackgroundElevated),
+            .skinPanel(
+                RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                border = null,
+                kind = SkinPanelKind.OVER_VIDEO
+            ),
     ) {
         Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
             Row(
@@ -97,6 +101,7 @@ fun PartyPanel(
                     text = stringResource(R.string.party_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
                 DialogButton(
                     text = stringResource(R.string.action_close),
@@ -174,6 +179,7 @@ private fun StartContent(
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.SemiBold,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading(),
         )
         Text(
             text = stringResource(R.string.party_start_description),
@@ -378,8 +384,7 @@ fun PartyStatusPill(
     ) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(NuvioTheme.radii.full))
-                .background(Color.Black.copy(alpha = 0.6f))
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.full), fill = Color.Black.copy(alpha = 0.6f), border = null, kind = SkinPanelKind.OVER_VIDEO)
                 .animateContentSize()
                 .padding(start = 6.dp, top = 6.dp, bottom = 6.dp, end = if (message != null) 16.dp else 6.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),

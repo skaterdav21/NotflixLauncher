@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › VPN profiles › Add From Your Phone (the TV side) -->
+    <string name="vpn_phone_add">Add From Your Phone</string>
+    <string name="vpn_phone_add_detail">Scan a QR code, then choose the WireGuard .conf, OpenVPN .ovpn or certificate ZIP on your phone</string>
+    <string name="vpn_phone_dialog_title">Add a VPN Profile From Your Phone</string>
+    <string name="vpn_phone_steps">1. Put your phone on the same Wi‑Fi as this TV.\n2. Scan the code with your phone\'s camera.\n3. Choose the file and tap Send to TV.</string>
+    <string name="vpn_phone_no_network">Connect this TV to your home Wi‑Fi or network to add a VPN profile from your phone.</string>
+    <string name="vpn_phone_waiting">Waiting for your phone…</string>
+    <string name="vpn_phone_received_tv">Profile received. Saving…</string>
+
+    <!-- The page on the phone -->
+    <string name="vpn_phone_title">Add a VPN Profile</string>
+    <string name="vpn_phone_heading">Send a VPN profile to your TV</string>
+    <string name="vpn_phone_instructions">Choose a WireGuard .conf, an OpenVPN .ovpn or a certificate ZIP from your VPN provider. The TV checks it and saves it encrypted.</string>
+    <string name="vpn_phone_choose">Choose a File</string>
+    <string name="vpn_phone_send">Send to TV</string>
+    <string name="vpn_phone_received">Sent. Check your TV.</string>
+    <string name="vpn_phone_too_large">That file is too big. VPN profiles are under 1 MB.</string>
+    <string name="vpn_phone_nothing">Choose a file first.</string>
+    <string name="vpn_phone_private_note">The file holds your VPN keys. It goes straight to your TV and isn\'t saved anywhere else.</string>
+</resources>

@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Thống kê xem</string>
     <string name="watch_stats_entry_detail">Tổng số đã xem và hoạt động xem theo hồ sơ</string>
     <string name="watch_stats_track">Ghi lại việc xem</string>
-    <string name="watch_stats_track_detail">Lưu số lần phát và thời gian xem trên TV này cho mọi hồ sơ. Tắt theo mặc định.</string>
+    <string name="watch_stats_track_detail">Lưu số lần phát và thời gian xem trên thiết bị này cho mọi hồ sơ. Tắt theo mặc định.</string>
     <string name="watch_stats_profile">Hồ sơ</string>
     <string name="watch_stats_check_access">Đang kiểm tra quyền truy cập hồ sơ…</string>
     <string name="watch_stats_pin_required">Cần mã PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Đang tải thống kê…</string>
     <string name="watch_stats_read_failed">Không thể tải thống kê.</string>
     <string name="watch_stats_watched_totals">Tổng số đã xem từ trước đến nay</string>
-    <string name="watch_stats_watched_detail">Từ lịch sử đã xem của hồ sơ này trên TV này. Lịch sử Trakt hoặc Simkl có thể chưa đầy đủ ở đây.</string>
+    <string name="watch_stats_watched_detail">Từ lịch sử đã xem của hồ sơ này trên thiết bị này. Lịch sử Trakt hoặc Simkl có thể chưa đầy đủ ở đây.</string>
     <string name="watch_stats_movies">Phim đã xem</string>
     <string name="watch_stats_episodes">Số tập đã xem</string>
     <string name="watch_stats_shows">Chương trình đã xem</string>
-    <string name="watch_stats_activity">Hoạt động xem trên TV này</string>
+    <string name="watch_stats_activity">Hoạt động xem trên thiết bị này</string>
     <string name="watch_stats_paused">Theo dõi đã tắt. Hoạt động đã theo dõi trước đây vẫn khả dụng.</string>
     <string name="watch_stats_no_activity">Không có hoạt động xem nào được ghi nhận trong giai đoạn này.</string>
     <string name="watch_stats_live_time">Thời gian xem trực tiếp</string>

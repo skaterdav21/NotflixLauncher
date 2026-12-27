@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">音訊與播放</string>
+    <string name="sharing_music_audio_quality">音質</string>
+    <string name="sharing_music_autoplay">自動播放</string>
+    <string name="sharing_music_skip_silence">跳過靜音</string>
+    <string name="sharing_music_playback_speed">播放速度</string>
+    <string name="sharing_music_fade_seconds">曲目轉場</string>
+    <string name="sharing_music_equalizer_preset">等化器</string>
+    <string name="sharing_music_prefer_addon_sources">優先使用外掛來源</string>
+    <string name="sharing_media_downloads">下載</string>
+    <string name="sharing_music_download_quality">下載品質</string>
+    <string name="sharing_music_wifi_only_downloads">僅限 Wi-Fi</string>
+    <string name="sharing_media_video_playback">影片播放</string>
+    <string name="sharing_media_feed_and_layout">動態與版面</string>
+    <string name="sharing_media_tabs">分頁</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">即時聊天</string>
+</resources>

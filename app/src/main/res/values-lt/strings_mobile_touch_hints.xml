@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Palaikykite nuspaudę rungtynes, kad žiūrėtumėte jas čia naršydami. Palietus atsidaro rungtynių informacija."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Palaikykite nuspaudę rungtynes, kad žiūrėtumėte jas čia naršydami."</string>
+    <string name="sportsui_on_channel_hold_touch">"Per %1$s  ·  Palaikykite nuspaudę ir žiūrėkite čia"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Jūsų kanalų: %1$d  ·  Palaikykite nuspaudę ir žiūrėkite čia"</string>
+    <string name="sportsui_finished_ok_results_touch">"Baigta  ·  Paliesti: rezultatai, geriausios akimirkos ir kartojimai"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Jūsų kanaluose dar nerasta  ·  Paliesti: rungtynių puslapis"</string>
+    <string name="sportsui_team_card_touch">"Palieskite komandą, kad pamatytumėte jos kortelę"</string>
+    <string name="sportsui_networks_hint_touch">"Paliesti: žiūrėti  ·  Palaikyti: kitos kopijos, pasirinkti kanalą"</string>
+    <string name="sportsui_ok_stop_following_touch">"Palieskite, kad nebesektumėte"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Nieko nesuplanuota. Gide palaikykite nuspaudę laidą ir pasirinkite Įrašyti."</string>
+    <string name="iptv_recui_empty_series_touch">"Nėra įrašomų serialų. Gide palaikykite nuspaudę laidą ir pasirinkite Įrašyti serialą."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Live TV gide palaikykite nuspaudę laidą ir pasirinkite Įrašyti arba Įrašyti serialą. Su „+ Naujas įrašas“ planuosite pagal laiką ar raktinį žodį."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Norėdami atšaukti, palaikykite nuspaudę šį įrašą"</string>
+    <string name="iptv_calendar_hold_more_touch">"Palaikyti nuspaudus  Daugiau parinkčių"</string>
+    <string name="iptv_calendar_show_again_touch">"Paliesti: vėl rodyti Kalendoriuje"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Palietus žiūrima (arba įrašoma, jei dar neprasidėjo) · Palaikykite nuspaudę, kad įrašytumėte"</string>
+    <string name="iptv_calendar_forget_touch">"Paliesti: pamiršti (Kalendorius vėl pats parinks kanalą)"</string>
+    <string name="iptv_gx_empty_search_touch">"Palieskite Grupės virš kanalų, tada Paieška."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Nuo programos paleidimo."</string>
+    <string name="nutube_hold_like_touch">"Palaikykite nuspaudę komentarą, kad pažymėtumėte „patinka“."</string>
+    <string name="home_rows_option_hold_page_touch">"Palaikykite nuspaudę rungtynių puslapiui"</string>
+    <string name="home_rows_option_hold_play_touch">"Palaikykite nuspaudę, kad iškart paleistumėte rungtynes"</string>
+    <string name="nutube_tab_order_hint_touch">"Palieskite skirtuką, kad jį paimtumėte, tada palieskite vietą, kur jį perkelti."</string>
+    <string name="mobile_more">"Daugiau"</string>
+    <string name="mobile_switch_profile">"Keisti profilį"</string>
+    <string name="mobile_move_hint_touch">Bakstelėkite vietą, į kurią perkelti.</string>
+    <string name="mobile_order_hint_touch">Bakstelėkite elementą, kad jį paimtumėte, tada vietą, į kurią perkelti.</string>
+    <string name="pip_size_sub_touch">Kokio dydžio yra mažas langas, skirtas „nuTube“ ir tiesioginei TV. Bakstelėkite jį, kad matytumėte mygtukus: pristabdyti, visas ekranas, perkelti ir uždaryti.</string>
+</resources>

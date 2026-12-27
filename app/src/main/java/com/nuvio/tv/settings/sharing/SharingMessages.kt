@@ -4,7 +4,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.SyncPart
 import com.nuvio.tv.livetv.sync.SyncParts
 
-/** Messages on the Profiles & Sync page are shown translated; unknown errors get the general one. */
+/** Messages on the Account & Profiles page are shown translated; unknown errors get the general one. */
 internal object SharingMessages {
     private val known: Map<String, Int> = mapOf(
         "Open the main profile to change other profiles." to R.string.sharing_err_main_profile_change,
@@ -21,6 +21,10 @@ internal object SharingMessages {
         "Destination settings changed. Review the copy again." to R.string.sharing_err_review_again,
         "The account changed during the copy." to R.string.sharing_err_changed_during_copy,
         "The account or profile changed during the copy." to R.string.sharing_err_changed_during_copy,
+        "A destination profile was removed. Choose the destinations again." to R.string.sharing_err_dest_removed,
+        "A profile changed. Review the copy again." to R.string.sharing_err_profile_changed_review,
+        "A destination profile was removed." to R.string.sharing_err_dest_profile_removed,
+        "Playback settings backup could not be restored. Check its settings." to R.string.sharing_err_playback_backup_restore,
         "Settings are being restored or copied. Try again." to R.string.sharing_err_busy,
         "Sharing choices changed. Try again." to R.string.sharing_err_try_again,
         "The sharing choices could not be saved on this device." to R.string.sharing_err_not_saved_device,
@@ -32,7 +36,7 @@ internal object SharingMessages {
     fun partOf(field: SharingField): SyncPart? = SharingTransfer.legacyWire(field)?.let { SyncParts.partOf(it) }
 }
 
-/** Asks the Settings screen to open Profiles & Sync (from the profile screen or Live TV settings). */
+/** Asks the Settings screen to open Account & Profiles (from the profile screen or Live TV settings). */
 internal object SharingLaunch {
     enum class Mode { SYNC, COPY }
     /** Profile to copy to, when Copy settings is opened from a profile. */

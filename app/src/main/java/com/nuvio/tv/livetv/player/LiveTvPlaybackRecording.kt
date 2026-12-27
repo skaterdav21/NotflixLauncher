@@ -74,7 +74,7 @@ internal fun LiveTvPlaybackController.recoverSavedRecording(why: String) {
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording: $why; still not playing after $recordingReloads reloads")
         recordingWatchFrom = -1L
         p.stop()
-        _state.value = _state.value.copy(error = "This recording stopped playing", isBuffering = false)
+        _state.value = _state.value.copy(error = text(R.string.iptv_player_err_recording_stopped), isBuffering = false)
         return
     }
     recordingReloads++

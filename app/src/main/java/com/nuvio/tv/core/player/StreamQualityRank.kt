@@ -12,7 +12,7 @@ import com.nuvio.tv.domain.model.Stream
  *
  * Kept: links that pass the "Never" rules and the "Only" rules; if none do, those that pass "Never";
  * if none do, all of them (a pick is always possible). Then, best first:
- * playable on this box → not a low-quality group (when set to push down) → how well it suits this box and
+ * ready on the debrid service (or saying nothing about it) → playable on this box → not a low-quality group (when set to push down) → how well it suits this box and
  * connection ([DeviceMatchScore]: picture size it decodes, HDR it shows, bitrate its line keeps up with) →
  * resolution → source (Remux, BluRay, WEB…) → trusted release group → HDR / Dolby Vision → audio →
  * channels → codec → bigger file → MKV. Ties keep the incoming (source) order.
@@ -50,6 +50,8 @@ object StreamQualityRank {
         val kept = passOnly.ifEmpty { passNever }.ifEmpty { streams.indices.toList() }.toHashSet()
         val sinks = IntArray(streams.size) { i ->
             var s = 0
+            // Not on the debrid service yet: after everything that plays.
+            if (EarlyAutoPlay.saysNotReady(streams[i])) s += 8
             if (!playableHere(facts[i])) s += 2
             // Above what this box decodes (4K on a 1080p-only box): kept in the list, but always after the links it can play.
             if (facts[i].resolution == DebridStreamResolution.P2160 && !PlaybackDeviceSupport.decodes4k) s += 4

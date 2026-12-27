@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Dateien in deiner %1$s-Cloud durchsuchen und abspielen.</string>
+    <string name="cloud_library_sign_in_again">Deine Anmeldung bei %1$s ist abgelaufen. Verbinde das Konto unter „%2$s“ erneut.</string>
+</resources>

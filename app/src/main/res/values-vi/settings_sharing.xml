@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Hồ sơ &amp; Đồng bộ</string>
+    <string name="settings_sharing_title">Tài khoản &amp; Hồ sơ</string>
     <string name="sharing_subtitle">Chọn hồ sơ nào dùng từng cài đặt và cài đặt nào được gửi sang các thiết bị khác của bạn.</string>
     <string name="sharing_copy_subtitle">Sao chép cài đặt đã chọn sang các hồ sơ khác một lần. Bạn kiểm tra trước khi có thay đổi.</string>
     <string name="sharing_back">Quay lại</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Áp dụng bản sao</string>
     <string name="sharing_managed_separately">Quản lý riêng</string>
     <string name="sharing_use_for">Dùng cài đặt này cho</string>
-    <string name="sharing_use_for_device_wide">Đã giống nhau cho mọi hồ sơ trên TV này.</string>
+    <string name="sharing_use_for_device_wide">Đã giống nhau cho mọi hồ sơ trên thiết bị này.</string>
     <string name="sharing_use_for_note">Mọi hồ sơ dùng chung một giá trị. Hồ sơ đặt là Hồ sơ này giữ giá trị riêng.</string>
     <string name="sharing_all_profiles">Tất cả hồ sơ</string>
     <string name="sharing_this_profile">Hồ sơ này</string>
-    <string name="sharing_kept_on_device">Giữ trên TV này</string>
+    <string name="sharing_kept_on_device">Giữ trên thiết bị này</string>
     <string name="sharing_sync_devices">Đồng bộ sang thiết bị khác</string>
     <string name="sharing_sync_performance_note">Tắt trừ khi bạn bật: có thể ảnh hưởng đến tốc độ, bộ nhớ, dung lượng hoặc nội dung TV này phát được.</string>
     <string name="sharing_sync_note">Gửi cài đặt này tới cùng hồ sơ trên các TV và điện thoại khác của bạn.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Tìm cài đặt theo tên.</string>
     <string name="sharing_search_hint">Tên cài đặt</string>
     <string name="sharing_search_confirm">Tìm kiếm</string>
-    <string name="sharing_device_only">Chỉ TV này</string>
+    <string name="sharing_device_only">Chỉ thiết bị này</string>
     <string name="sharing_syncs">Đồng bộ</string>
     <string name="sharing_no_sync">Không đồng bộ</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Cài đặt</string>
     <string name="sharing_group_sync">Đồng bộ sang các thiết bị khác của bạn</string>
     <string name="sharing_group_sync_off">Đồng bộ thiết lập đang tắt. Bật trong cài đặt Live TV để đồng bộ giữa các thiết bị.</string>
-    <string name="sharing_group_profiles">Hồ sơ trên TV này</string>
+    <string name="sharing_group_profiles">Hồ sơ trên thiết bị này</string>
     <string name="sharing_group_settings">Tất cả cài đặt</string>
     <string name="sharing_part_open">Chọn từng cài đặt</string>
     <string name="sharing_part_whole">Đồng bộ tất cả các mục này</string>
     <string name="sharing_choose_what_syncs">Chọn nội dung đồng bộ</string>
-    <string name="sharing_choose_what_syncs_summary">Mở Hồ sơ &amp; Đồng bộ, nơi bạn cũng có thể chọn từng cài đặt.</string>
+    <string name="sharing_choose_what_syncs_summary">Mở Tài khoản &amp; Hồ sơ, nơi bạn cũng có thể chọn từng cài đặt.</string>
     <string name="sharing_choose_settings">Chọn cài đặt…</string>
-    <string name="sharing_choose_settings_summary">Chỉ sao chép một số cài đặt, trong Cài đặt › Hồ sơ &amp; Đồng bộ.</string>
+    <string name="sharing_choose_settings_summary">Chỉ sao chép một số cài đặt, trong Cài đặt › Tài khoản &amp; Hồ sơ.</string>
     <string name="sharing_err_main_profile_change">Mở hồ sơ chính để thay đổi các hồ sơ khác.</string>
     <string name="sharing_err_profile_removed">Hồ sơ này đã bị xóa.</string>
     <string name="sharing_err_not_saved">Không thể lưu cài đặt.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">Tài khoản hoặc hồ sơ đã thay đổi trong lúc sao chép.</string>
     <string name="sharing_err_busy">Cài đặt đang được khôi phục hoặc sao chép. Hãy thử lại.</string>
     <string name="sharing_err_try_again">Lựa chọn của bạn đã thay đổi trong lúc đó. Hãy thử lại.</string>
-    <string name="sharing_err_not_saved_device">Không thể lưu lựa chọn của bạn trên TV này.</string>
+    <string name="sharing_err_not_saved_device">Không thể lưu lựa chọn của bạn trên thiết bị này.</string>
     <string name="sharing_selected_count">Đã chọn %1$d</string>
     <string name="sharing_parts_on">%1$d/%2$d đang bật</string>
     <string name="sharing_cat_profiles">Hồ sơ &amp; kiểm soát của phụ huynh</string>
     <string name="sharing_cat_channels">Live TV &amp; kênh</string>
     <string name="sharing_cat_guide">Lịch phát sóng &amp; xem lại</string>
     <string name="sharing_cat_sports">Thể thao</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Trang chủ, menu và Lịch</string>
     <string name="sharing_cat_playback">Phát lại</string>
     <string name="sharing_cat_appearance">Giao diện &amp; trợ năng</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Trang chủ &amp; khám phá</string>
     <string name="sharing_sec_home_menu_calendar">Trang chủ, menu và Lịch</string>
     <string name="sharing_sec_image_memory_rendering">Bộ nhớ hình ảnh và kết xuất</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Phát Live TV</string>
     <string name="sharing_sec_memory">Bộ nhớ</string>
     <string name="sharing_sec_multiview">Multiview</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Phông nền Khu vực Nổi bật toàn màn hình (bố cục Hiện đại)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Tiếp theo từ tập xa nhất đã xem</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Ưu tiên chi tiết tiện ích hơn tích hợp sẵn</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Nút tập ngẫu nhiên</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Khám phá trong Tìm kiếm</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Hiển thị tập chưa phát trong Tiếp theo</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Tiếp theo từ tập xa nhất (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Nguồn đánh giá</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Danh mục khám phá</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Hiện bình luận trên trang chi tiết</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Hiện tập chưa phát trong Tiếp theo (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Tùy chọn ID anime Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Độ dài hàng Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">Hàng Live TV mở lịch phát sóng</string>
     <string name="sharing_f_live_home_row_playlist_names">Tên danh sách phát trên hàng Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"Hiện chương trình tiếp theo\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Hiện chương trình tiếp theo"</string>
     <string name="sharing_f_live_home_row_sort">Thứ tự hàng Live TV</string>
     <string name="sharing_f_live_home_row_source">Nguồn hàng Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Tăng âm lượng (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Kênh đầu ra âm thanh</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Đệm tua lại (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Để ứng dụng chọn bộ đệm\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Để ứng dụng chọn bộ đệm"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Công cụ bộ đệm</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Bộ đệm trước khi phát (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Bộ đệm sau khi đứng hình (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Nhóm luồng chất lượng thấp</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Quy tắc chất lượng luồng</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Dùng lại liên kết gần nhất trong (giờ)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"Bỏ dữ liệu HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"Bỏ dữ liệu HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Bộ nhớ đệm mục tiêu</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Lấp đầy bề mặt tunneled</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Tunneling</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Trình mở rộng</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Dịch vụ debrid ưu tiên</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Mã khóa API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Khóa API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Khóa API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Kho plugin</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Cài đặt scraper</string>
@@ -677,4 +676,42 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d cài đặt</item>
     </plurals>
+    <string name="sharing_page_subtitle">Hồ sơ trên thiết bị này, đồng bộ với thiết bị khác và bản sao lưu, tất cả ở một nơi.</string>
+    <string name="sharing_section_profiles">Hồ sơ</string>
+    <string name="sharing_section_profiles_summary">Quản lý hồ sơ và sao chép cài đặt giữa chúng</string>
+    <string name="sharing_manage_profiles_summary">Thêm, sửa, xóa và khóa hồ sơ.</string>
+    <string name="sharing_section_backups">Bản sao lưu</string>
+    <string name="sharing_section_choices">Lựa chọn cho từng cài đặt</string>
+    <string name="sharing_section_choices_summary">Cài đặt nào các hồ sơ dùng chung và cài đặt nào được đồng bộ</string>
+    <string name="sharing_more">Thêm nữa</string>
+    <string name="sharing_copy_choose_label">Cài đặt cần sao chép</string>
+    <string name="sharing_drive_disconnect">Ngừng dùng Google Drive</string>
+    <string name="live_sync_shortcut_title">Đồng bộ và bản sao lưu</string>
+    <string name="live_sync_shortcut_on">Đồng bộ đang bật</string>
+    <string name="live_sync_shortcut_off">Đồng bộ đang tắt</string>
+    <string name="live_sync_shortcut_opens">Mở Cài đặt › Hồ sơ &amp; Đồng bộ</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER theo màu biểu tượng"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Bao gồm nhóm đã ẩn</string>
+    <string name="sharing_err_dest_removed">Đã xóa một hồ sơ đích. Hãy chọn lại các đích.</string>
+    <string name="sharing_err_profile_changed_review">Một hồ sơ đã thay đổi. Hãy xem lại bản sao.</string>
+    <string name="sharing_err_dest_profile_removed">Đã xóa một hồ sơ đích.</string>
+    <string name="sharing_err_playback_backup_restore">Không thể khôi phục bản sao lưu cài đặt phát lại. Hãy kiểm tra cài đặt của nó.</string>
+    <string name="sharing_group_all">Tất cả cài đặt trong nhóm này</string>
+    <string name="sharing_group_all_note">Đổi cùng lúc mọi cài đặt trong nhóm này. Cài đặt giữ trên thiết bị này không thay đổi.</string>
+    <string name="sharing_value_mixed">Hỗn hợp</string>
+    <string name="sharing_sec_playlists">Danh sách phát</string>
+    <string name="sharing_sec_backup_channels">Kênh dự phòng</string>
+    <string name="sharing_sec_channel_list_look">Giao diện danh sách kênh</string>
+    <string name="sharing_sec_play_bar">Thanh phát và Kênh nhanh</string>
+    <string name="sharing_sec_search">Tìm kiếm</string>
+    <string name="sharing_sec_start_up">Khởi động và chuyển kênh</string>
+    <string name="sharing_sec_tv_home_screen">Màn hình chính TV</string>
+    <string name="sharing_sec_audio_output">Đầu ra âm thanh</string>
+    <string name="sharing_sec_video_hdr">Video và HDR</string>
+    <string name="sharing_sec_sources_autoplay">Nguồn, tự phát và tập tiếp theo</string>
+    <string name="sharing_sec_subtitle_look">Giao diện phụ đề</string>
+    <string name="sharing_f_live_search_start_guide">Tab tìm kiếm từ hướng dẫn</string>
+    <string name="sharing_f_live_search_start_ondemand">Tab tìm kiếm từ Theo yêu cầu</string>
+    <string name="sharing_f_live_search_everything_catalog">Tất cả bao gồm phim và chương trình</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Đường kẻ trên nuTube</string>
 </resources>

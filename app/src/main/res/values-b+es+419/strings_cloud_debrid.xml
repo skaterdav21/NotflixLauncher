@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Explora y reproduce los archivos de tu nube de %1$s.</string>
+    <string name="cloud_library_sign_in_again">Tu sesión de %1$s terminó. Vuelve a conectarla en %2$s.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Annuller"</string>
+    <string name="iptv_private_playlists_title">"Playlister i denne profil"</string>
+    <string name="iptv_private_playlists_shared_sub">"Delt med de andre profiler. Vælg Egne for at holde profilens playlister, logins og guider for sig selv."</string>
+    <string name="iptv_private_playlists_own_sub">"Kun denne profil ser sine playlister, logins og guider, og den ser ikke de delte."</string>
+    <string name="iptv_private_playlists_shared">"Delt"</string>
+    <string name="iptv_private_playlists_own">"Egne"</string>
+    <string name="iptv_private_playlists_to_own_message">"Denne profil ser kun playlister og guider, der tilføjes, mens den er i brug, og ingen anden profil ser dem i Live TV eller her i Indstillinger. Kanalnumre, navne og guidematch forbliver delte."</string>
+    <string name="iptv_private_playlists_copy">"Egne, start med en kopi af de delte"</string>
+    <string name="iptv_private_playlists_empty">"Egne, start tomt"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Denne profil ser de delte playlister igen. De playlister, den selv tilføjede, bliver, stadig kun til den."</string>
+    <string name="iptv_private_playlists_share">"Brug de delte playlister"</string>
+</resources>

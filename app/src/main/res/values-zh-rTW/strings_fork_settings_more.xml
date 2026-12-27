@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"伺服器"</string>
+    <string name="music_mx_emby_username">"使用者名稱"</string>
+    <string name="music_mx_emby_password">"密碼"</string>
+    <string name="music_mx_cancel">"取消"</string>
+    <string name="music_mx_disconnect">"中斷連線"</string>
+    <string name="music_mx_open">"開啟"</string>
+    <string name="music_mx_setup">"設定"</string>
+    <string name="music_mx_off">"關閉"</string>
+    <string name="music_mx_on">"開啟"</string>
+    <string name="music_mx_h_playback">"播放"</string>
+    <string name="music_mx_h_downloads">"下載"</string>
+    <string name="music_mx_h_home">"首頁"</string>
+    <string name="launcher_mx_save">"儲存"</string>
+    <string name="launcher_mx_close">"關閉"</string>
+    <string name="music_mx_emby_couldnt_connect">"無法連線。"</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin 音樂"</string>
+    <string name="music_mx_emby_intro">"登入你的伺服器，並在媒體庫中列出其音樂專輯。密碼只使用一次，不會儲存；僅保留存取權杖。"</string>
+    <string name="music_mx_emby_connected">"已連線至 %1$s（%2$s）"</string>
+    <string name="music_mx_emby_card">"你在 Emby 或 Jellyfin 伺服器上的音樂。這些伺服器的影片位於「來源」；這裡加入的是音樂。"</string>
+    <string name="music_mx_gapless">"無縫播放"</string>
+    <string name="music_mx_fade">"淡入淡出 %1$ds"</string>
+    <string name="music_mx_eq_detail">"七段等化器 · 音樂設定檔"</string>
+    <string name="music_mx_eq_hint">"選取一個頻段，按上/下調整 · 按 OK 重設該頻段"</string>
+    <string name="music_mx_h_sound">"聲音"</string>
+    <string name="music_mx_h_timer">"計時器"</string>
+    <string name="music_mx_quality_detail">"%1$s · 適用於新的下載。"</string>
+    <string name="music_mx_folder_title">"將副本儲存到資料夾"</string>
+    <string name="music_mx_folder_on">"開啟 · 新的下載也會複製到這裡"</string>
+    <string name="music_mx_folder_off">"關閉 · 選擇一個資料夾，以便在應用程式外存取下載內容"</string>
+    <string name="music_mx_folder_stop">"停止將副本儲存到資料夾"</string>
+    <string name="music_mx_folder_stop_detail">"下載內容會留在應用程式中。已複製的檔案會保留。"</string>
+    <string name="launcher_mx_tab_order_hint">"用上下鍵選擇標籤。按 OK 拿起，移動後再按 OK 放下。完成後按返回。"</string>
+    <string name="launcher_mx_menu_rename_a11y">"在側邊選單中重新命名"</string>
+    <string name="launcher_mx_menu_name_title">"側邊選單中的名稱"</string>
+    <string name="launcher_mx_use_app_name">"使用應用程式的名稱"</string>
+    <string name="music_mx_connecting">"正在連線…"</string>
+    <string name="music_mx_connect">"連線"</string>
+    <string name="music_mx_timer_minutes">"%1$d 分"</string>
+</resources>

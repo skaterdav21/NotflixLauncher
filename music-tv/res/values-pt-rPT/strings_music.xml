@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Definições</string>
+    <string name="music_settings_applied">Aplicado ao leitor de música.</string>
+    <string name="music_latest_release">"Último lançamento"</string>
+    <string name="music_about_artist">"Sobre o artista"</string>
+    <string name="music_more_from">"Mais de %1$s"</string>
+</resources>

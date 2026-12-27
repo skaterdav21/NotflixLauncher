@@ -9,4 +9,26 @@
     <string name="iptv_bar_mv_streams">Fontes</string>
     <string name="iptv_bar_mv_full_screen">Tela cheia</string>
     <string name="iptv_bar_mv_exit">Sair</string>
+    <string name="iptv_bar_mv_live_tv">"TV AO VIVO"</string>
+    <string name="iptv_bar_group">"Nome do grupo"</string>
+    <string name="iptv_bar_group_hint">"Na barra e nas listas de backups"</string>
+    <string name="iptv_bar_tags_hint">"Ao vivo, qualidade, som, catch-up"</string>
+    <string name="iptv_bar_progress_hint">"Sempre mostrado enquanto pausado"</string>
+    <string name="iptv_bar_clock">"Relógio"</string>
+    <string name="iptv_bar_quick_tab">"Aba de canais rápidos"</string>
+    <string name="iptv_bar_quick_tab_hint">"A aba abaixo da barra (▼ abre)"</string>
+    <string name="iptv_bar_bell">"Sino"</string>
+    <string name="iptv_bar_tag_catchup">"CATCH-UP"</string>
+    <string name="iptv_bar_mv_back_all">"Voltar: todos os painéis"</string>
+    <string name="iptv_bar_mv_hold_full">"Segure OK: tela cheia"</string>
+    <string name="iptv_bar_mv_pick_game_again">"OK: escolher outro jogo"</string>
+    <string name="iptv_bar_mv_try_next">"OK: tentar outro stream · Próximo: %1$s"</string>
+    <string name="iptv_bar_mv_pick_game">"OK para escolher um jogo"</string>
+    <string name="iptv_bar_mv_pick_channel">"OK para escolher um canal"</string>
+    <string name="iptv_bar_mv_sports">"ESPORTES"</string>
+    <string name="iptv_bar_mv_all_panes">"Todos os painéis"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
+    <string name="iptv_bar_tied">"empatados"</string>
+    <string name="iptv_bar_bell_hint">"Siga o programa ou coloque o filme no seu Calendário"</string>
+    <string name="iptv_bar_mv_try_next_more">"OK: tentar outro stream · Próximo: %1$s · mais %2$d"</string>
 </resources>

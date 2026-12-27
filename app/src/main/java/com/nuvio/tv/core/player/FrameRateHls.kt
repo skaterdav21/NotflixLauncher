@@ -17,7 +17,7 @@ import okio.ByteString.Companion.decodeBase64
 // m3u8 playlists expose no frame rate and the playlist bytes themselves are not media.
 // Resolve master -> media playlist -> first clear segment, then measure the frame rate
 // from the segment: MPEG-TS via PES PTS timestamps (works even for SAMPLE-AES, whose PES
-// headers stay cleartext), fMP4 via the local NextLib/MediaExtractor probes.
+// headers stay cleartext), fMP4 via the local Ffmpeg/MediaExtractor probes.
 // ─────────────────────────────────────────────────────────────────────────
 
 internal data class HlsMediaSegment(

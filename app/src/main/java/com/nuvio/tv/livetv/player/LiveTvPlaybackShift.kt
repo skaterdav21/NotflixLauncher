@@ -10,15 +10,19 @@ import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.HISTORY_RES
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.LOCAL_LIVE_OFFSET_MS
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.OWN_LIVE_WINDOW_MS
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.OWN_MIN_MS
+import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.OWN_SHORT_MIN_MS
 
 /**
  * The playing channel's audio sync (see [ChannelAudioSync]), read as the sound is played so a
  * change applies at once. Channels with none set cost nothing.
  */
-internal fun LiveTvPlaybackController.withAudioSync(source: androidx.media3.exoplayer.source.MediaSource): androidx.media3.exoplayer.source.MediaSource =
+internal fun LiveTvPlaybackController.withAudioSync(
+    source: androidx.media3.exoplayer.source.MediaSource,
+    paneKey: String? = null,
+): androidx.media3.exoplayer.source.MediaSource =
     // AudioDelayMediaSource moves the sound earlier by what it's given (it makes up for a
     // Bluetooth headset's lag in movies); our value is "sound later", so it goes in negative.
-    com.nuvio.tv.ui.screens.player.AudioDelayMediaSource(source) { -ChannelAudioSync.ms(currentChannel?.key) * 1000L }
+    com.nuvio.tv.ui.screens.player.AudioDelayMediaSource(source) { -ChannelAudioSync.ms(paneKey ?: currentChannel?.key) * 1000L }
 internal fun LiveTvPlaybackController.stopReplayCache() {
     replayJob?.cancel()
     replayJob = null
@@ -74,7 +78,10 @@ internal fun LiveTvPlaybackController.watchFullscreen() {
         com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { full ->
             val ch = currentChannel ?: return@collect
             if (!full || !rewindAlways || fastLive != null || _shiftStartedAt.value != null || _recordingPlayback.value != null) return@collect
-            if (_state.value.catchupTitle != null || _player == null) return@collect
+            // The in-flight tune will see the fullscreen intent when it opens the source.
+            // Retiring the previous stream can leave its channel and URL here until then.
+            if (_state.value.catchupTitle != null || _player == null || currentUrl == null ||
+                pendingProviderTune?.isActive == true) return@collect
             goLiveFresh()
         }
     }
@@ -222,8 +229,10 @@ internal fun LiveTvPlaybackController.updateOwnTimeline() {
         _state.value.catchupTitle == null && _shiftStartedAt.value == null && _recordingPlayback.value == null &&
         p.isCurrentMediaItemSeekable && p.duration != C.TIME_UNSET &&
         // Live: only with a real rewind window (a short one would run out while paused, so
-        // those keep the pause buffer). A replay: any real length.
-        p.duration >= (if (p.isCurrentMediaItemDynamic) OWN_LIVE_WINDOW_MS else OWN_MIN_MS)
+        // those keep the pause buffer). A replay: a minute or more. Modern Interface: a highlight of any
+        // real length, so a Short (under a minute) gets its own timeline too, with a working scrubber and pause.
+        p.duration >= (if (p.isCurrentMediaItemDynamic) OWN_LIVE_WINDOW_MS
+            else if (com.nuvio.tv.livetv.ui.ModernLook.on) OWN_SHORT_MIN_MS else OWN_MIN_MS)
 }
 internal fun LiveTvPlaybackController.currentWindowIsPlaceholder(p: ExoPlayer): Boolean {
     val t = p.currentTimeline

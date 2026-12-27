@@ -25,7 +25,7 @@ class HomeEpisodeShuffleTest {
         thumbnail = null, lastWatched = 50, sortTimestamp = 50, seedSeason = 1, seedEpisode = 5
     ))
     private val state = HomeUiState(upcomingItems = listOf(upcoming))
-    private val profile = EpisodeShuffleProfile(1, true, mapOf("show" to EpisodeShuffleSettings(true, false)))
+    private val profile = EpisodeShuffleProfile(1, mapOf("show" to EpisodeShuffleSettings(true, false)))
     private val shuffle = EpisodeShuffle()
 
     @Test
@@ -46,7 +46,6 @@ class HomeEpisodeShuffleTest {
     @Test
     fun `disabling shuffle restores native upcoming data`() {
         project()
-        assertEquals(state, project(profile = profile.copy(available = false)))
         assertEquals(state, project(profile = profile.copy(shows = emptyMap())))
     }
 

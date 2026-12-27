@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Hudba</string>
+    <string name="media_music_hint">Prechádzajte skladby, albumy a playlisty alebo prehrávajte hudbu z USB a vlastných serverov.</string>
+    <string name="media_keep_video_playing">Nechať video hrať po stlačení Späť</string>
+    <string name="media_keep_video_playing_hint">Po opustení videa z YouTube hrá zvuk ďalej, kým prechádzate ponuky. Keď je vypnuté, video sa zastaví, ak nepoužijete tlačidlo pozadia v prehrávači.</string>
+    <string name="media_one_credit">NuTube a Hudba vychádzajú z pôvodných televíznych funkcií videa a hudby od zoga2o3-ops, samde a prispievateľov Nuvio One. Ich pôvodný kód je pod licenciou GPLv3. YouTube je ochranná známka spoločnosti Google LLC. Táto aplikácia je nezávislá a spoločnosť Google ju neschvaľuje.</string>
+    <string name="media_bitchord_credit">Hudobná knižnica, texty, párovanie skladieb a dizajn prehrávania z BitChord od Kushagra Singha a prispievateľov, upravené cez Nuvio One (GPLv3). Zdrojmi textov sú LRCLIB, Better Lyrics, Bini Lyrics a YouTube Music.</string>
+    <string name="media_smarttube_credit">Zdieľané mediálne jadro pochádza zo SmartTube od Yurii Liskova a prispievateľov, cez Nuvio One. MediaServiceCore a SharedModules používajú licenciu MIT. Jadro obsahuje Apache Commons IO, EclipseSource J2V8 a JavaScriptový engine V8.</string>
+    <string name="media_sponsorblock_credit">Údaje o segmentoch zo SponsorBlock od Ajaya Ramachandrana a komunity (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternatívne názvy a náhľady z DeArrow od Ajaya Ramachandrana a komunity (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Hudba používa písmo Schibsted Grotesk od autorov projektu Schibsted-Grotesk pod licenciou SIL Open Font License 1.1.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Jouw thema\'s</string>
+    <string name="my_themes_about">Thema\'s van jou of iemand anders, bewaard bij dit profiel</string>
+    <string name="my_themes_add">Thema toevoegen of maken</string>
+    <string name="my_themes_yours">Je eigen thema</string>
+    <string name="my_themes_by">Door %1$s</string>
+    <string name="my_themes_scan">Scan met je telefoon of open dit adres op een computer in hetzelfde netwerk</string>
+    <string name="my_themes_added">%1$s is toegevoegd en in gebruik</string>
+    <string name="my_themes_full">Meer thema\'s kan een profiel niet hebben. Verwijder er eerst een.</string>
+    <string name="my_themes_remove_about">Als het in gebruik is, komt Classic ervoor in de plaats.</string>
+    <string name="my_themes_web_file">Themabestand toevoegen</string>
+    <string name="my_themes_web_choose">Bestand kiezen</string>
+    <string name="my_themes_web_wrong">Dat is geen themabestand.</string>
+    <string name="my_themes_web_make">Maak je eigen</string>
+    <string name="my_themes_web_make_about">Je tv verandert als je op Toevoegen drukt. Druk nog eens met dezelfde naam om het verder aan te passen.</string>
+    <string name="my_themes_web_start">Beginnen met</string>
+    <string name="my_themes_web_name">Naam van het thema</string>
+    <string name="my_themes_web_maker">Gemaakt door</string>
+    <string name="my_themes_web_colors">Kleuren</string>
+    <string name="my_themes_web_page">Pagina</string>
+    <string name="my_themes_web_panel">Menu\'s en vensters</string>
+    <string name="my_themes_web_card">Kaarten</string>
+    <string name="my_themes_web_accent">Accentkleur</string>
+    <string name="my_themes_web_ring">Selectierand</string>
+    <string name="my_themes_web_menu">Geselecteerde menurij</string>
+    <string name="my_themes_web_quiet">Gedempte tekst</string>
+    <string name="my_themes_web_corners">Hoeken</string>
+    <string name="my_themes_web_buttons">Knoppen</string>
+    <string name="my_themes_web_rows">Rijen</string>
+    <string name="my_themes_web_windows">Vensters</string>
+    <string name="my_themes_web_glow">Gloed rond de selectie</string>
+    <string name="my_themes_web_add">Toevoegen aan Nuvio</string>
+    <string name="my_themes_web_save">Opslaan om te delen</string>
+</resources>

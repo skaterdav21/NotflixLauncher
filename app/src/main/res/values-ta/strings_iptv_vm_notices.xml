@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">%2$s வரை \"%1$s\"-ஐப் பதிவு செய்கிறது</string>
     <string name="iptv_vm_storage_unavailable">சேமிப்பு கிடைக்கவில்லை</string>
     <string name="iptv_vm_rec_start_failed">\"%1$s\"-ஐப் பதிவு செய்யத் தொடங்க முடியவில்லை: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"நீங்கள் நிறுத்தும்"</string>
 </resources>

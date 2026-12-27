@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Det, enheden fortæller dig, mens Nuvio er lukket.</string>
+    <string name="alerts_allow">Tillad notifikationer</string>
+    <string name="alerts_allow_sub">Nuvio leder efter nyt med få timers mellemrum. Valgene bliver på denne enhed.</string>
+    <string name="alerts_blocked">Android blokerer Nuvios notifikationer</string>
+    <string name="alerts_blocked_sub">Åbn Androids indstillinger, og tillad dem der.</string>
+    <string name="alerts_about">Hvad du vil have besked om</string>
+    <string name="alerts_episodes_sub">Når der er et nyt afsnit af en serie, hvis klokke du har slået til i Kalender.</string>
+    <string name="alerts_videos">Nye nuTube-videoer</string>
+    <string name="alerts_videos_sub">Fra de kanaler, du abonnerer på.</string>
+    <string name="alerts_channels">nuTube-kanaler</string>
+    <string name="alerts_channels_sub">Vælg de kanaler, du vil høre om. Vælger du ingen, gælder det alle.</string>
+    <string name="alerts_channels_sign_in">Log ind på nuTube for at vælge kanaler.</string>
+    <string name="alerts_reminders_sub">Programmer med en påmindelse og kampe, der snart begynder.</string>
+    <string name="alerts_scores_sub">Mål og slutresultater for dine hold. De kan være et par minutter forsinkede, mens Nuvio er lukket. Sportsgrene med mange point, som basketball, sender kun slutresultatet.</string>
+    <string name="alerts_scores_hidden">Slået fra, mens Skjul resultater er slået til i sportsindstillingerne.</string>
+    <string name="alerts_recordings">Optagelser og downloads</string>
+    <string name="alerts_recordings_sub">Når en er færdig eller er mislykket.</string>
+    <string name="alerts_quiet">Stille timer</string>
+    <string name="alerts_quiet_sub">Notifikationer kommer stadig, uden lyd og vibration.</string>
+    <string name="alerts_quiet_from">Start</string>
+    <string name="alerts_quiet_to">Slut</string>
+    <string name="alerts_starts_at">Begynder kl. %1$s</string>
+    <string name="alerts_new_episode">Nyt afsnit: %1$s</string>
+    <string name="alerts_scored">%1$s scorede</string>
+    <string name="alerts_final_score">Slutresultat</string>
+    <string name="alerts_recording_done">Optagelsen er færdig</string>
+    <string name="alerts_recording_failed">Optagelsen mislykkedes</string>
+    <string name="alerts_download_done">Downloaden er færdig</string>
+</resources>

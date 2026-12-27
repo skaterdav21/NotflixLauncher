@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_dl_save_videos_to">Guardar videos de nuTube en</string>
+    <string name="nutube_dl_same_as_downloads">Igual que Películas y TV</string>
+</resources>

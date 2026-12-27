@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_placed_row_type">"Inbyggd"</string>
+    <string name="home_placed_row_note">"Inbyggd i Hem. Ligger överst tills du flyttar den."</string>
+</resources>

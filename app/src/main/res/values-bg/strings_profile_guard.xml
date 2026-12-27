@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Включено"</string>
+    <string name="profile_guard_off">"Изключено"</string>
+    <string name="profile_guard_add_title">"Заключване на добавянето на профил"</string>
+    <string name="profile_guard_add_description">"Новите профили изискват ПИН кода на %1$s"</string>
+    <string name="profile_guard_settings_title">"Заключване на Настройки"</string>
+    <string name="profile_guard_settings_description">"Настройките в този профил изискват ПИН кода на %1$s"</string>
+    <string name="profile_guard_needs_pin">"Изисква ПИН код"</string>
+    <string name="profile_guard_add_locked">"Добавянето на профил е заключено с ПИН кода на %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Вече всеки може да добави профил."</string>
+    <string name="profile_guard_settings_locked">"Настройките на %1$s са заключени с ПИН кода на %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s отново може да отваря „Настройки“."</string>
+    <string name="profile_guard_pin_heading">"Въведете ПИН кода на %1$s"</string>
+    <string name="profile_guard_pin_add_support">"За добавяне на профил е нужен ПИН кодът на основния профил."</string>
+    <string name="profile_guard_pin_settings_support">"Настройките в този профил са заключени. Въведете ПИН кода на основния профил, за да ги отворите."</string>
+    <string name="profile_guard_pin_change_support">"Въведете ПИН кода на основния профил, за да изключите това заключване."</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Kopiér API-nøgler"</string>
+    <string name="profile_copy_api_keys_subtitle">"Udfylder nøgler, som denne profil mangler. Nøgler, den allerede har, beholdes."</string>
+    <string name="profile_copy_live_tv_title">"Kopiér Live TV"</string>
+    <string name="profile_keep_matched_title">"Hold dem ens"</string>
+</resources>

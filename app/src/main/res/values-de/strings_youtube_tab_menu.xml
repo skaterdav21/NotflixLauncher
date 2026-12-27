@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Ausblenden"</string>
+    <string name="nutube_tab_hide_description">"Zurückholen unter Einstellungen › nuTube › Sichtbare Tabs"</string>
+    <string name="nutube_tab_move_hint">"Mit Links und Rechts verschieben, dann mit OK ablegen"</string>
+</resources>

@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Η καρτέλα κάτω από τη μπάρα (το ▼ την ανοίγει)</string>
     <string name="iptv_bar_bell">Καμπανάκι</string>
     <string name="iptv_bar_bell_hint">Ακολουθήστε τη σειρά ή βάλτε την ταινία στο Ημερολόγιο</string>
-    <string name="iptv_bar_tag_live">● ΖΩΝΤΑΝΑ</string>
-    <string name="iptv_bar_tag_paused">ΠΑΥΣΗ ΖΩΝΤΑΝΟΥ</string>
-    <string name="iptv_bar_up_next_heading">ΕΠΟΜΕΝΟ</string>
     <string name="iptv_bar_mv_back_all">Back: όλα τα παράθυρα</string>
     <string name="iptv_bar_mv_hold_full">Κρατήστε πατημένο το OK: πλήρης οθόνη</string>
     <string name="iptv_bar_mv_pick_game_again">OK: επιλογή άλλου αγώνα</string>
@@ -31,4 +28,7 @@
     <string name="iptv_bar_mv_full_screen">Πλήρης οθόνη</string>
     <string name="iptv_bar_mv_exit">Έξοδος</string>
     <string name="iptv_bar_tied">ισοπαλία</string>
+    <string name="iptv_bar_mv_live_tv">"ΖΩΝΤΑΝΗ TV"</string>
+    <string name="iptv_bar_tag_catchup">"CATCH-UP"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

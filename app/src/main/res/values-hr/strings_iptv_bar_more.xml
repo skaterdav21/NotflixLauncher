@@ -14,9 +14,6 @@
     <string name="iptv_bar_quick_tab_hint">Kartica ispod trake (▼ je otvara)</string>
     <string name="iptv_bar_bell">Zvono</string>
     <string name="iptv_bar_bell_hint">Prati seriju ili stavi film na Kalendar</string>
-    <string name="iptv_bar_tag_live">● UŽIVO</string>
-    <string name="iptv_bar_tag_paused">PAUZIRANO UŽIVO</string>
-    <string name="iptv_bar_up_next_heading">SLJEDEĆE</string>
     <string name="iptv_bar_mv_back_all">Natrag: sva okna</string>
     <string name="iptv_bar_mv_hold_full">Drži OK: cijeli zaslon</string>
     <string name="iptv_bar_mv_pick_game_again">OK: odaberi drugu utakmicu</string>
@@ -30,4 +27,8 @@
     <string name="iptv_bar_mv_full_screen">Cijeli zaslon</string>
     <string name="iptv_bar_mv_exit">Izađi</string>
     <string name="iptv_bar_tied">izjednačeno</string>
+    <string name="iptv_bar_mv_live_tv">"TV UŽIVO"</string>
+    <string name="iptv_bar_tag_catchup">"ARHIVA"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_catchup">"Sustigni"</string>
 </resources>

@@ -40,6 +40,7 @@ zxing = "3.5.3"
 supabase = "3.2.1"
 ktor = "3.1.1"
 kotlinxSerialization = "1.8.0"
+seekr = "0.6.0"
 sentry = "8.47.0"
 sentryGradle = "6.14.0"
 benchmarkMacro = "1.4.1"
@@ -144,6 +145,7 @@ ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serializatio
 sentry-android = { group = "io.sentry", name = "sentry-android", version.ref = "sentry" }
 
 # Kotlinx Serialization
+seekr-core = { group = "tv.seekr", name = "seekr-core", version.ref = "seekr" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmarkMacro" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }

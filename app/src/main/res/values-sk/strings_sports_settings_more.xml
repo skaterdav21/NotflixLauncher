@@ -34,17 +34,24 @@
     <string name="sportsui_sx_check_preview">Automaticky s náhľadom</string>
     <string name="sportsui_sx_check_preview_short">S náhľadom</string>
     <string name="sportsui_sx_check_preview_desc">Kontrolovať počas prehrávania živého videa, ak má dané prihlásenie IPTV voľné pripojenie.</string>
-    <string name="sportsui_sx_turn_on">\"Zapnúť\"</string>
+    <string name="sportsui_sx_turn_on">"Zapnúť"</string>
     <string name="sportsui_sx_follow_nothing">Zatiaľ nič. Sledujte tímy a ligy, aby sa zobrazili v časti Môj šport.</string>
     <string name="sportsui_sx_and_more"> a ešte %1$d</string>
     <string name="sportsui_sx_region_sub">Každý zápas uvádza iba kanály tohto regiónu (alebo jazyka), ostatné sú na jedno kliknutie. Tiež na stránke každého zápasu</string>
     <string name="sportsui_sx_groups_sub">Kanály v týchto skupinách idú na začiatok zoznamu každého zápasu (napríklad vaše britské športové kanály). Bez nich sú prvé kanály z vášho regiónu</string>
     <string name="sportsui_sx_none">Žiadne</string>
     <string name="sportsui_sx_about">Skóre, rozpisy, logá tímov a farby pochádzajú z bezplatného verejného zdroja ESPN. Niektoré dátumy udalostí pochádzajú zo sporting-events.org a rozpis wrestlingu a logá z TheSportsDB. Šípky, snooker, rugby a ďalšie športy, ktoré nepokrývajú, sa nájdu vo vašom vlastnom TV sprievodcovi.</string>
-    <string name="sportsui_sx_same_as_tv">Rovnaký ako tento televízor (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Rovnaký ako toto zariadenie (%1$s)</string>
     <string name="sportsui_sx_forget_them">Zabudnúť ich</string>
     <string name="sportsui_sx_cancel">Zrušiť</string>
     <string name="sportsui_sx_from_guide">Z vášho sprievodcu</string>
     <string name="sportsui_sx_channel_gone">Kanál už nie je vo vašich zoznamoch skladieb</string>
     <string name="sportsui_sx_forget_all">Zabudnúť všetky opravy kanálov</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Skóre vo vyskakovacích oknách pri pozeraní"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minútu pred"</item>
+        <item quantity="few">"%d minúty pred"</item>
+        <item quantity="many">"%d minúty pred"</item>
+        <item quantity="other">"%d minút pred"</item>
+    </plurals>
 </resources>

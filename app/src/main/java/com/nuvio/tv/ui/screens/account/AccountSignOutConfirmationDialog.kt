@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,15 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 @Composable
@@ -44,28 +39,19 @@ internal fun AccountSignOutConfirmationDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.action_cancel),
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .weight(1f)
-                    .focusRequester(cancelFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+                    .focusRequester(cancelFocusRequester)
+            )
+            NuvioActionButton(
+                text = stringResource(R.string.account_sign_out),
                 onClick = onConfirm,
-                modifier = Modifier.mobileTap(onClick = { onConfirm() }).weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioPrimitives.red600.copy(alpha = 0.25f),
-                    contentColor = Color(0xFFF44336)
-                )
-            ) {
-                Text(stringResource(R.string.account_sign_out))
-            }
+                modifier = Modifier.weight(1f),
+                danger = true
+            )
         }
     }
 }

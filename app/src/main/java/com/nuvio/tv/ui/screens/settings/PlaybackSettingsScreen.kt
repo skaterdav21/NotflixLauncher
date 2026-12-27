@@ -100,7 +100,8 @@ internal fun PlaybackSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.playback_title),
+            // A phone shows one title: the name the page has in the list, beside the back arrow
+            title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_playback else R.string.playback_title),
             subtitle = stringResource(R.string.playback_subtitle)
         )
 

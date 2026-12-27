@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Nahrávanie „%1$s“ do %2$s</string>
     <string name="iptv_vm_storage_unavailable">úložisko nie je k dispozícii</string>
     <string name="iptv_vm_rec_start_failed">Nepodarilo sa začať nahrávanie „%1$s“: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"ručného zastavenia"</string>
 </resources>

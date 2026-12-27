@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler og synkronisering</string>
+    <string name="settings_sharing_title">Konto &amp; Profiler</string>
     <string name="sharing_subtitle">Velg hvilke profiler som bruker hver innstilling, og hvilke innstillinger som går til de andre enhetene dine.</string>
     <string name="sharing_copy_subtitle">Kopier valgte innstillinger til andre profiler én gang. Du kontrollerer dem før noe endres.</string>
     <string name="sharing_back">Tilbake</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Bruk kopien</string>
     <string name="sharing_managed_separately">Administreres separat</string>
     <string name="sharing_use_for">Bruk denne innstillingen for</string>
-    <string name="sharing_use_for_device_wide">Allerede lik for alle profiler på denne TV-en.</string>
+    <string name="sharing_use_for_device_wide">Allerede lik for alle profiler på denne enheten.</string>
     <string name="sharing_use_for_note">Alle profiler deler én verdi. En profil satt til Denne profilen beholder sin egen.</string>
     <string name="sharing_all_profiles">Alle profiler</string>
     <string name="sharing_this_profile">Denne profilen</string>
-    <string name="sharing_kept_on_device">Beholdes på denne TV-en</string>
+    <string name="sharing_kept_on_device">Beholdes på denne enheten</string>
     <string name="sharing_sync_devices">Synkroniser til andre enheter</string>
     <string name="sharing_sync_performance_note">Av med mindre du slår det på: det kan påvirke hastighet, minne, lagring eller hva denne TV-en kan spille av.</string>
     <string name="sharing_sync_note">Send denne innstillingen til samme profil på de andre TV-ene og telefonene dine.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Finn en innstilling etter navn.</string>
     <string name="sharing_search_hint">Innstillingsnavn</string>
     <string name="sharing_search_confirm">Søk</string>
-    <string name="sharing_device_only">Bare denne TV-en</string>
+    <string name="sharing_device_only">Bare denne enheten</string>
     <string name="sharing_syncs">Synkroniserer</string>
     <string name="sharing_no_sync">Synkroniserer ikke</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Innstilling</string>
     <string name="sharing_group_sync">Synkroniser til de andre enhetene dine</string>
     <string name="sharing_group_sync_off">Setup Sync er av. Slå den på i Live TV-innstillingene for å synkronisere mellom enheter.</string>
-    <string name="sharing_group_profiles">Profiler på denne TV-en</string>
+    <string name="sharing_group_profiles">Profiler på denne enheten</string>
     <string name="sharing_group_settings">Alle innstillinger</string>
     <string name="sharing_part_open">Velg enkeltinnstillinger</string>
     <string name="sharing_part_whole">Synkroniser alle disse</string>
     <string name="sharing_choose_what_syncs">Velg hva som synkroniseres</string>
-    <string name="sharing_choose_what_syncs_summary">Åpner Profiler og synkronisering, der du også kan velge enkeltinnstillinger.</string>
+    <string name="sharing_choose_what_syncs_summary">Åpner Konto &amp; Profiler, der du også kan velge enkeltinnstillinger.</string>
     <string name="sharing_choose_settings">Velg innstillinger…</string>
-    <string name="sharing_choose_settings_summary">Kopier bare noen innstillinger, i Innstillinger › Profiler og synkronisering.</string>
+    <string name="sharing_choose_settings_summary">Kopier bare noen innstillinger, i Innstillinger › Konto &amp; Profiler.</string>
     <string name="sharing_err_main_profile_change">Åpne hovedprofilen for å endre andre profiler.</string>
     <string name="sharing_err_profile_removed">Denne profilen ble fjernet.</string>
     <string name="sharing_err_not_saved">Innstillingene kunne ikke lagres.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Kontoen eller profilen ble endret under kopieringen.</string>
     <string name="sharing_err_busy">Innstillinger gjenopprettes eller kopieres. Prøv igjen.</string>
     <string name="sharing_err_try_again">Valgene dine ble endret i mellomtiden. Prøv igjen.</string>
-    <string name="sharing_err_not_saved_device">Valgene dine kunne ikke lagres på denne TV-en.</string>
+    <string name="sharing_err_not_saved_device">Valgene dine kunne ikke lagres på denne enheten.</string>
     <string name="sharing_selected_count">%1$d valgt</string>
     <string name="sharing_parts_on">%1$d av %2$d på</string>
     <string name="sharing_cat_profiles">Profiler og foreldrekontroll</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Heltbakgrunn i fullskjerm (Moderne oppsett)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Neste fra lengst sette episode</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Foretrekk tilleggsdetaljer fremfor innebygde</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Knapp for tilfeldig episode</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Discover i søk</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Vis usendte episoder i Neste</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Neste fra lengst sette episode (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Vurderingskilde</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Discover-katalog</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Vis kommentarer på detaljsider</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Vis usendte episoder i Neste (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl-preferanse for anime-ID</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Programtillegg</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Foretrukket debrid-tjeneste</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-nøkkel</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-nøkkel</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-nøkkel</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin-kilder</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Skraperinnstillinger</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d innstilling</item>
         <item quantity="other">%d innstillinger</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profiler på denne enheten, synkronisering til de andre enhetene dine og sikkerhetskopier – alt på ett sted.</string>
+    <string name="sharing_section_profiles">Profiler</string>
+    <string name="sharing_section_profiles_summary">Administrer profiler og kopier innstillinger mellom dem</string>
+    <string name="sharing_manage_profiles_summary">Legg til, rediger, slett og lås profiler.</string>
+    <string name="sharing_section_backups">Sikkerhetskopier</string>
+    <string name="sharing_section_choices">Valg for hver innstilling</string>
+    <string name="sharing_section_choices_summary">Hvilke innstillinger profiler deler, og hvilke som synkroniseres</string>
+    <string name="sharing_more">Mer</string>
+    <string name="sharing_copy_choose_label">Innstillinger som skal kopieres</string>
+    <string name="sharing_drive_disconnect">Slutt å bruke Google Disk</string>
+    <string name="live_sync_shortcut_title">Synkronisering og sikkerhetskopier</string>
+    <string name="live_sync_shortcut_on">Synkronisering er på</string>
+    <string name="live_sync_shortcut_off">Synkronisering er av</string>
+    <string name="live_sync_shortcut_opens">Åpner Innstillinger › Profiler og synkronisering</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER følger ikonfargen"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Ta med skjulte grupper</string>
+    <string name="sharing_err_dest_removed">En destinasjonsprofil ble fjernet. Velg destinasjonene på nytt.</string>
+    <string name="sharing_err_profile_changed_review">En profil ble endret. Gå gjennom kopien på nytt.</string>
+    <string name="sharing_err_dest_profile_removed">En destinasjonsprofil ble fjernet.</string>
+    <string name="sharing_err_playback_backup_restore">Sikkerhetskopien av avspillingsinnstillingene kunne ikke gjenopprettes. Sjekk innstillingene.</string>
+    <string name="sharing_group_all">Alle innstillinger i denne gruppen</string>
+    <string name="sharing_group_all_note">Endrer alle innstillingene i gruppen på én gang. Innstillinger som blir på denne enheten, endres ikke.</string>
+    <string name="sharing_value_mixed">Blandet</string>
+    <string name="sharing_sec_playlists">Spillelister</string>
+    <string name="sharing_sec_backup_channels">Reservekanaler</string>
+    <string name="sharing_sec_channel_list_look">Utseende på kanallisten</string>
+    <string name="sharing_sec_play_bar">Avspillingslinje og Hurtigkanaler</string>
+    <string name="sharing_sec_search">Søk</string>
+    <string name="sharing_sec_start_up">Oppstart og kanalbytte</string>
+    <string name="sharing_sec_tv_home_screen">TV-ens startskjerm</string>
+    <string name="sharing_sec_audio_output">Lydutgang</string>
+    <string name="sharing_sec_video_hdr">Video og HDR</string>
+    <string name="sharing_sec_sources_autoplay">Kilder, autoavspilling og neste episode</string>
+    <string name="sharing_sec_subtitle_look">Utseende på undertekster</string>
+    <string name="sharing_f_live_search_start_guide">Søkefane fra guiden</string>
+    <string name="sharing_f_live_search_start_ondemand">Søkefane fra On Demand</string>
+    <string name="sharing_f_live_search_everything_catalog">Alt inkluderer filmer og serier</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Linje over nuTube</string>
 </resources>

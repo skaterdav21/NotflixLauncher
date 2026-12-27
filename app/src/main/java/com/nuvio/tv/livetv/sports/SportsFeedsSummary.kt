@@ -11,12 +11,16 @@ internal fun SportsFeeds.Companion.parseSummary(root: JSONObject): List<ScoringP
             val period = p.optJSONObject("period")?.optInt("number", 0) ?: 0
             val clock = p.optJSONObject("clock")?.str("displayValue")
             val type = p.optJSONObject("scoringType")?.str("abbreviation") ?: p.optJSONObject("type")?.str("abbreviation")
+            val (text, textCode) = playTextCode(listOfNotNull(type, p.str("text")).joinToString(" · "))
             out += ScoringPlay(
                 clock = listOfNotNull(if (period > 0) periodLabel(period) else null, clock).joinToString(" "),
                 teamAbbr = p.optJSONObject("team")?.let { it.str("abbreviation") ?: it.str("displayName") },
-                text = listOfNotNull(type, p.str("text")).joinToString(" · "),
+                text = text,
                 awayScore = p.opt("awayScore")?.toString(),
-                homeScore = p.opt("homeScore")?.toString()
+                homeScore = p.opt("homeScore")?.toString(),
+                assist = p.str("assist"),
+                unassisted = p.optBoolean("unassisted", false),
+                textCode = textCode
             )
         }
     }
@@ -38,12 +42,14 @@ internal fun SportsFeeds.Companion.parseSummary(root: JSONObject): List<ScoringP
                 ?: per?.optInt("number", 0)?.takeIf { it > 0 }?.let { periodLabel(it) }
             val clock = p.optJSONObject("clock")?.str("displayValue")
             val team = p.optJSONObject("team")?.let { it.str("abbreviation") ?: it.str("id")?.let { id -> abbrs[id] } }
+            val (text, textCode) = playTextCode(p.str("text") ?: p.optJSONObject("type")?.str("text") ?: "Score")
             out += ScoringPlay(
                 clock = listOfNotNull(periodText, clock?.takeIf { it != "0:00" || periodText == null }).joinToString(" "),
                 teamAbbr = team,
-                text = p.str("text") ?: p.optJSONObject("type")?.str("text") ?: "Score",
+                text = text,
                 awayScore = p.opt("awayScore")?.toString(),
-                homeScore = p.opt("homeScore")?.toString()
+                homeScore = p.opt("homeScore")?.toString(),
+                textCode = textCode
             )
         }
     }
@@ -55,12 +61,14 @@ internal fun SportsFeeds.Companion.parseSummary(root: JSONObject): List<ScoringP
             val goal = p.optBoolean("scoringPlay", false) ||
                 (SCORE_WORDS.containsMatchIn(kind) && !NOT_SCORED.containsMatchIn(kind))
             if (!goal) continue
+            val (text, textCode) = playTextCode(p.str("text") ?: p.optJSONObject("type")?.str("text") ?: "Goal")
             out += ScoringPlay(
                 clock = p.optJSONObject("clock")?.str("displayValue").orEmpty(),
                 teamAbbr = p.optJSONObject("team")?.let { it.str("abbreviation") ?: it.str("displayName") },
-                text = p.str("text") ?: p.optJSONObject("type")?.str("text") ?: "Goal",
+                text = text,
                 awayScore = null,
-                homeScore = null
+                homeScore = null,
+                textCode = textCode
             )
         }
     }
@@ -70,12 +78,14 @@ internal fun SportsFeeds.Companion.parseSummary(root: JSONObject): List<ScoringP
             val p = a.optJSONObject(i) ?: continue
             if (!p.optBoolean("scoringPlay", false)) continue
             val who = p.optJSONArray("athletesInvolved")?.optJSONObject(0)?.let { it.str("displayName") ?: it.str("shortName") }
+            val (text, textCode) = playTextCode(listOfNotNull(p.optJSONObject("type")?.str("text"), who).joinToString(" · ").ifBlank { "Score" })
             out += ScoringPlay(
                 clock = p.optJSONObject("clock")?.str("displayValue").orEmpty(),
                 teamAbbr = p.optJSONObject("team")?.let { it.str("abbreviation") ?: it.str("displayName") },
-                text = listOfNotNull(p.optJSONObject("type")?.str("text"), who).joinToString(" · ").ifBlank { "Score" },
+                text = text,
                 awayScore = null,
-                homeScore = null
+                homeScore = null,
+                textCode = textCode
             )
         }
     }
@@ -115,7 +125,8 @@ internal fun SportsFeeds.Companion.parseFixtures(league: League, raw: String): L
             away = null, home = null,
             broadcasts = listOfNotNull(e.str("broadcast")),
             source = EventSource.FIXTURES,
-            note = if (time == null) "Starts today" else null
+            note = if (time == null) "Starts today" else null,
+            noteCode = if (time == null) "starts_today" else null
         )
     }
     return out

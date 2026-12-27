@@ -16,7 +16,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
@@ -28,6 +27,8 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.PreviewAudioAttributes
+import com.nuvio.tv.core.player.rememberBorrowedSound
 import kotlinx.coroutines.delay
 
 /** How long a card plays its preview before it goes back to the still thumbnail. */
@@ -36,9 +37,10 @@ private const val PREVIEW_LIMIT_MS = 30_000L
 /** A stopped preview is released once the page (or the player opening over it) has settled. */
 private const val RELEASE_DELAY_MS = 1_000L
 
+/** [silent]: a phone's list, where it never has sound and needs no more than the card's own sharpness. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) {
+internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel, silent: Boolean = false) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     var resumed by remember(owner) { mutableStateOf(owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -65,31 +67,25 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
     val video = playable ?: return
     if (!resumed) return
     var ready by remember(video.url) { mutableStateOf(false) }
-    // Music already playing (Nuvio Music or another app) keeps playing while you browse: the preview stays silent
-    // and leaves the audio alone. Opening a video is what stops it.
-    val sound = remember {
-        YouTubeSettings.previewSound(context) && !com.nuvio.tv.music.MusicPlayer.isPlayingNow &&
-            !(PreviewSound.live == 0 && (context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true))
-    }
+    // With Preview Sound on, whatever else is playing pauses for the preview and carries on after it.
+    val soundOn = remember { !silent && YouTubeSettings.previewSound(context) }
+    val sound = rememberBorrowedSound(active = soundOn && ready, lifecycleOwner = owner)
     val player = remember(video.url) {
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(video.headers)
         ExoPlayer.Builder(context)
             .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, http)))
             .build().apply {
-                // A muted preview doesn't take the sound from whatever else is playing.
-                setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), sound)
-                if (!sound) volume = 0f
-                trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
+                setAudioAttributes(PreviewAudioAttributes, false)
+                volume = 0f
+                trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                    .apply { if (silent) setMaxVideoSize(1280, 720).setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true) }.build()
                 repeatMode = Player.REPEAT_MODE_ONE
                 setMediaItem(MediaItem.fromUri(video.url))
                 prepare()
                 playWhenReady = true
             }
     }
-    if (sound) DisposableEffect(player) {
-        PreviewSound.live++
-        onDispose { PreviewSound.live-- }
-    }
+    LaunchedEffect(player, sound) { player.volume = if (sound) 1f else 0f }
     // A preview that is left in view should not keep streaming (or playing sound) forever.
     LaunchedEffect(player) {
         delay(PREVIEW_LIMIT_MS)
@@ -142,9 +138,4 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
         update = { it.player = player },
         onRelease = { it.player = null }
     )
-}
-
-/** Previews playing with sound now: while one is, the audio playing is a preview's, not music to leave alone. */
-private object PreviewSound {
-    @Volatile var live = 0
 }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Bu TV için kur"</string>
-    <string name="tv_setup_desc">"Bu kutuyu, ekranı ve ses sistemini kontrol eder ve ayar önerir."</string>
-    <string name="tv_setup_intro">"Bu kutunun, ekranın ve ses sisteminin neyi desteklediğini okur ve her biri gerekçeli ayarlar önerir. Yalnızca okuyabildiklerine dayanan öneriler uygulanır. Geri al her şeyi eski haline getirir."</string>
-    <string name="tv_setup_checking">"Bu TV kontrol ediliyor…"</string>
+    <string name="tv_setup_title">"Bu cihaz için kur"</string>
+    <string name="tv_setup_desc">"Bu cihazı, ekranı ve ses sistemini kontrol eder ve ayar önerir."</string>
+    <string name="tv_setup_intro">"Bu cihazın, ekranın ve ses sisteminin neyi desteklediğini okur ve her biri gerekçeli ayarlar önerir. Yalnızca okuyabildiklerine dayanan öneriler uygulanır. Geri al her şeyi eski haline getirir."</string>
+    <string name="tv_setup_checking">"Bu cihaz kontrol ediliyor…"</string>
     <string name="tv_setup_fact_memory">"Bellek: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Ekran: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Senin seçimin"</string>
     <string name="tv_setup_check_yourself">"Kendin kontrol et"</string>
     <string name="tv_setup_apply_title">"Tüm önerileri uygula"</string>
-    <string name="tv_setup_apply_none">"Her şey zaten bu TV'ye uyuyor."</string>
+    <string name="tv_setup_apply_none">"Her şey zaten bu cihaza uyuyor."</string>
     <string name="tv_setup_undo_title">"Geri al"</string>
     <string name="tv_setup_undo_subtitle">"Son Tümünü uygula'nın değiştirdiği ayarları geri getirir."</string>
     <string name="tv_setup_recheck_title">"Tekrar kontrol et"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Bu ekran yalnızca %1$s Hz sunuyor, bu yüzden geçiş bir şey yapmaz ama görüntüyü karartabilir."</string>
     <string name="tv_setup_live_afr_title">"Kare hızı eşleştirme (Live TV)"</string>
     <string name="tv_setup_res_title">"Çözünürlük eşleştirme"</string>
-    <string name="tv_setup_res_choice">"Düşük çözünürlükleri TV'nin mi bu kutunun mu büyüteceğine karar verir. Hangisinin daha iyi görüneceği TV'ne bağlı, bu yüzden karar senin."</string>
+    <string name="tv_setup_res_choice">"Düşük çözünürlükleri TV'nin mi bu cihazın mı büyüteceğine karar verir. Hangisinin daha iyi görüneceği TV'ne bağlı, bu yüzden karar senin."</string>
     <string name="tv_setup_res_inert">"Bu ekranın tek çözünürlüğü var, bu yüzden bir şey yapmaz."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision Profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Bu ekran Dolby Vision gösteriyor: Otomatik, Profil 7'yi Dolby Vision olarak oynaması için dönüştürür."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Ses %1$s üzerinden gidiyor, bu da orijinal biçimleri taşır. Dolby Digital'i zorlamak yalnızca kaliteyi düşürür."</string>
     <string name="tv_setup_ac3_unknown">"Ses HDMI üzerinden gitmiyor (veya okunamıyor). Yalnızca optik kablo kullanıyorsan açık bırak."</string>
     <string name="tv_setup_managed_title">"Arabelleği uygulama belirlesin"</string>
-    <string name="tv_setup_managed_reason">"Bu kutunun %1$s GB belleğine göre ayarlanır, böylece hiç yetmezlik olmaz."</string>
+    <string name="tv_setup_managed_reason">"Bu cihazın %1$s GB belleğine göre ayarlanır, böylece hiç yetmezlik olmaz."</string>
     <string name="tv_setup_large_title">"Büyük arabelleğe izin ver"</string>
-    <string name="tv_setup_large_small_box">"Bu kutuda %1$s GB bellek var, büyük arabellek için çok az."</string>
-    <string name="tv_setup_large_ok">"Bu kutuda %1$s GB bellek var, ikisi için de yeterli."</string>
+    <string name="tv_setup_large_small_box">"Bu cihazda %1$s GB bellek var, büyük arabellek için çok az."</string>
+    <string name="tv_setup_large_ok">"Bu cihazda %1$s GB bellek var, ikisi için de yeterli."</string>
     <string name="tv_setup_tunneling_title">"Tünelli oynatma"</string>
     <string name="tv_setup_tunneling_reason">"Bazı kutularda bununla sarma veya ses senkronu sorunları olur ve bu önceden okunamaz. Görürsen kapat."</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">"%d değişti"</item>
         <item quantity="other">"%d değişti"</item>
     </plurals>
+    <string name="best_match_title">"En İyi Eşleşme"</string>
+    <string name="best_match_sub">"Bir yapımın sayfası açılır açılmaz kaynak arar ve bu cihaz için en iyisini seçer; Oynat\'a bastığında hazır olur. Seçim başlığın altında ve kaynak listesinin üstünde En İyiyi Oynat olarak görünür. Bir eklenti aranınca içerik ekliyor veya indiriyorsa bunu kapat."</string>
+    <string name="load_before_play_title">Oynatmadan Önce Yükle</string>
+    <string name="load_before_play_sub">Başlığın sayfası açıkken seçilen videonun ilk saniyelerini yükler, böylece Oynat’a bastığınızda daha çabuk başlar. Oynatmasanız bile biraz veri kullanır. Mobil veride asla çalışmaz.</string>
+    <string name="switch_sources_that_stop_title">"Sürekli Duran Kaynakları Değiştir"</string>
+    <string name="switch_sources_that_stop_sub">"İzlerken bir kaynak takılır ya da sürekli durursa Nuvio başka kaynakları dener ve daha hızlı olanla aynı yerden devam eder. Kaynağı kendiniz seçtiyseniz önce sorar."</string>
+    <string name="source_stops_title">"Bu Kaynak Sürekli Duruyor"</string>
+    <string name="source_stops_body">"Yeterince hızlı yüklenmiyor. Başka bir kaynak aynı yerden daha akıcı oynayabilir."</string>
+    <string name="source_stopped_switched">"Önceki kaynak sürekli duruyordu. Başka bir kaynak oynatılıyor."</string>
 </resources>

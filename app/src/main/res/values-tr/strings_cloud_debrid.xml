@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">%1$s bulutunuzdaki dosyalara göz atın ve oynatın.</string>
+    <string name="cloud_library_sign_in_again">%1$s oturumunuz sona erdi. %2$s bölümünden yeniden bağlayın.</string>
+</resources>

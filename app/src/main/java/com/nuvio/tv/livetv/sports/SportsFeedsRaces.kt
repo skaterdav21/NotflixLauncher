@@ -66,6 +66,12 @@ internal fun SportsFeeds.Companion.raceWeekend(
         }
         else -> null
     }
+    val noteCode = when (state) {
+        GameState.LIVE -> if (session.race) "race_live" else "race_session_live"
+        GameState.PRE -> if (session.race) "race" else "race_next"
+        else -> null
+    }
+    val noteArg = if ((state == GameState.LIVE || state == GameState.PRE) && !session.race) session.label else null
     return SportsEvent(
         id = "espn:${league.id}:$espnId",
         leagueId = league.id,
@@ -75,11 +81,14 @@ internal fun SportsFeeds.Companion.raceWeekend(
         title = ev.str("name") ?: ev.str("shortName") ?: league.name,
         subtitle = subtitle,
         status = if (state == GameState.POST) "Final" else null,
+        statusCode = if (state == GameState.POST) "final" else null,
         away = null, home = null,
         broadcasts = broadcasts,
         espnId = espnId,
         endMs = endOf(session),
         note = note,
+        noteCode = noteCode,
+        noteArg = noteArg,
         sessions = sessions.map { EventSession(it.label, it.start, it.minutes, it.race) },
         standings = runCatching { if (state == GameState.PRE && sessions.none { it.state != "pre" }) emptyList() else standingsOf(ev) }
             .getOrDefault(emptyList())
@@ -206,4 +215,11 @@ internal fun SportsFeeds.Companion.progressOf(league: League, period: Int, clock
             ?.let { (it / 90f).coerceIn(0f, 1f) }
         else -> null
     }
+}
+
+/** "Goal" / "Score" as a whole play text means the feed gave no words: keep the play, show the word in the language on screen. */
+internal fun SportsFeeds.Companion.playTextCode(text: String): Pair<String, String?> = when (text) {
+    "Goal" -> "" to "goal"
+    "Score" -> "" to "score"
+    else -> text to null
 }

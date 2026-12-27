@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Musik</string>
+    <string name="media_music_hint">Jelajahi lagu, album, dan playlist, atau putar musik dari USB dan server pribadi.</string>
+    <string name="media_keep_video_playing">Video tetap berjalan saat menekan Kembali</string>
+    <string name="media_keep_video_playing_hint">Keluar dari video YouTube membuat suaranya tetap diputar selagi Anda menjelajah. Jika nonaktif, video berhenti kecuali Anda memakai tombol latar di pemutar.</string>
+    <string name="media_one_credit">NuTube dan Musik diadaptasi dari fitur video dan musik TV asli karya zoga2o3-ops, samde, dan kontributor Nuvio One. Kode aslinya berlisensi GPLv3. YouTube adalah merek dagang Google LLC. Aplikasi ini independen dan tidak didukung oleh Google.</string>
+    <string name="media_bitchord_credit">Pustaka musik, lirik, pencocokan lagu, dan desain pemutaran dari BitChord karya Kushagra Singh dan kontributor, diadaptasi melalui Nuvio One (GPLv3). Sumber lirik mencakup LRCLIB, Better Lyrics, Bini Lyrics, dan YouTube Music.</string>
+    <string name="media_smarttube_credit">Mesin media bersama berasal dari SmartTube karya Yurii Liskov dan kontributor, melalui Nuvio One. MediaServiceCore dan SharedModules memakai lisensi MIT. Mesin ini menyertakan Apache Commons IO, EclipseSource J2V8, dan mesin JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Data segmen dari SponsorBlock oleh Ajay Ramachandran dan kontributor komunitas (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Judul dan thumbnail alternatif dari DeArrow oleh Ajay Ramachandran dan kontributor komunitas (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Musik memakai Schibsted Grotesk dari Schibsted-Grotesk Project Authors di bawah SIL Open Font License 1.1.</string>
+</resources>

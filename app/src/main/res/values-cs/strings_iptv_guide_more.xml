@@ -125,4 +125,24 @@
     <string name="iptv_gx_logo_phone_title">Logo pro %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Vložte webovou adresu loga (odkaz na obrázek končící na .png, .jpg, .svg…), pak klepněte na Odeslat do TV.</string>
     <string name="iptv_gx_logo_not_address">To není webová adresa (měla by začínat http:// nebo https://). Zkuste to znovu z telefonu.</string>
+    <string name="iptv_gx_logo_src_library">"Knihovna %1$s"</string>
+    <string name="iptv_gx_playlist">"Playlist"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d oblíbený v této skupině"</item>
+        <item quantity="few">"%d oblíbené v této skupině"</item>
+        <item quantity="many">"%d oblíbeného v této skupině"</item>
+        <item quantity="other">"%d oblíbených v této skupině"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopírovat %d kanál do…"</item>
+        <item quantity="few">"Kopírovat %d kanály do…"</item>
+        <item quantity="many">"Kopírovat %d kanálu do…"</item>
+        <item quantity="other">"Kopírovat %d kanálů do…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Zkopírován %1$d kanál do %2$s"</item>
+        <item quantity="few">"Zkopírovány %1$d kanály do %2$s"</item>
+        <item quantity="many">"Zkopírováno %1$d kanálu do %2$s"</item>
+        <item quantity="other">"Zkopírováno %1$d kanálů do %2$s"</item>
+    </plurals>
 </resources>

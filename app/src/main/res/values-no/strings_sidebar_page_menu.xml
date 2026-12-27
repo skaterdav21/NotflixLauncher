@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Flytt den med opp og ned, og trykk OK for å slippe den"</string>
+    <string name="sidebar_page_hide">"Skjul fra menyen"</string>
+    <string name="sidebar_page_hide_default">"Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_discover">"Oppdagelse flyttes inn i Søk. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_calendar">"Kommer tilbake av seg selv når seriene dine har episoder på vei. Slå den helt av i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_live_tv">"Slår også av Live TV-raden på Hjem og kanaler i Søk. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_sports">"Slår også av kamppåminnelser og resultater. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmer og serier vises fortsatt i Søk. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_recordings">"Opptak blir i Live TV. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hide_downloads">"Nedlastinger blir i On Demand og Bibliotek. Få den tilbake i Innstillinger › Sidefelt"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s er borte fra menyen. Få den tilbake i Innstillinger › Sidefelt."</string>
+</resources>

@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"拖动预览图"</string>
     <string name="playback_section_seek_thumbnails_desc">"拖动进度条时在上方显示预览图"</string>
     <string name="iptv_thumbs_title">"拖动预览图"</string>
-    <string name="iptv_thumbs_subtitle">"拖动时在进度条上方显示预览图。预览图由这台电视根据视频本身生成"</string>
+    <string name="iptv_thumbs_subtitle">"拖动时在进度条上方显示预览图。预览图由此设备根据视频本身生成"</string>
     <string name="iptv_thumbs_works_on">"适用于：主播放器中的电影和节目（包括 HLS 流链接）、你的录制、体育回放和集锦、回看，以及倒回 Live TV（暂停缓冲）。\n回看：预览图来自“更快的回看跳转”保存的部分，或对于流式（HLS）回看直接来自提供商。\n不适用于：种子、DASH 链接或受保护的流。"</string>
     <string name="iptv_thumbs_low_memory_note">"此设备内存有限。预览图可能导致卡顿。如果出现卡顿，会自动暂停，进度条上也会提示。"</string>
     <string name="iptv_thumbs_include_4k">"包括 4K 和 HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"此视频的格式在本设备上无法生成预览图"</string>
     <string name="iptv_thumbs_msg_open_failed">"无法打开此视频以生成预览图"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"此回看流不生成预览图"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"无缩略图：这台电视需要用它唯一的视频解码器播放视频"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"无缩略图：此设备需要用它唯一的视频解码器播放视频"</string>
+    <string name="iptv_thumbs_msg_4k_off">设置中已关闭 4K 缩略图</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">为保持播放流畅已暂停进度缩略图（内存不足）</string>
+    <string name="iptv_thumbs_msg_youtube">YouTube 视频没有缩略图</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API 密钥</string>
+    <string name="iptv_thumbs_seekr_key_desc">有现成图片时显示来自 seekr.tv 的预览图,种子也适用。需要您自己在 seekr.tv 获取的免费密钥。Seekr 会看到您播放的影片</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr 未接受此密钥,或无法连接</string>
 </resources>

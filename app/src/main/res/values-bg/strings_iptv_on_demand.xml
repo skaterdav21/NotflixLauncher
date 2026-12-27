@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Управление на VOD групи</string>
     <string name="iptv_od_fix_scope">Плакатът, изображенията и подробностите му и какво отваря</string>
     <string name="iptv_od_all_playlists">Всички плейлисти</string>
-    <string name="iptv_od_show_from">ПОКАЗВАЙ ON DEMAND ОТ</string>
+    <string name="iptv_od_show_from">Показвай On Demand от</string>
     <string name="iptv_od_playlist">Плейлист</string>
     <string name="iptv_od_pl_hidden">Скрит за този профил</string>
     <string name="iptv_od_pl_both">Филми и сериали</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Зареждане на подробности…</string>
     <string name="iptv_od_choose_version">Изберете версия</string>
     <string name="iptv_od_play">Пусни</string>
-    <string name="iptv_od_play_version">Пусни · %1$s</string>
     <string name="iptv_od_season">Сезон %1$d</string>
     <string name="iptv_od_no_episodes">Доставчикът не е посочил епизоди.</string>
     <string name="iptv_od_download">Изтегли</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Запазване в %1$s</string>
     <string name="iptv_od_saving_to_free">Запазване в %1$s · свободни %2$s</string>
     <string name="iptv_od_choose_dl_folder">Избери папка за изтегляния</string>
-    <string name="iptv_od_change_folder">Смени папката</string>
     <string name="iptv_od_no_downloads">Все още няма изтегляния</string>
     <string name="iptv_od_no_downloads_folder">Изберете папка за изтегляния, след това изтегляйте филми и епизоди от On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Тук се показват филмите и епизодите, изтеглени от On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Опашка</string>
     <string name="iptv_od_no_movies">Все още няма запазени филми.</string>
     <string name="iptv_od_no_episodes_saved">Все още няма изтеглени епизоди.</string>
-    <string name="iptv_od_queue_empty">Нищо не чака. Тук се показват чакащите и недовършените изтегляния.</string>
     <string name="iptv_od_remove_all_of">Да се премахне ли всичко от %1$s?</string>
     <string name="iptv_od_episode_count">Епизоди: %1$d</string>
     <string name="iptv_od_episodes_with_files">Епизоди: %1$d, със запазените файлове</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Запазено · %1$s</string>
     <string name="iptv_od_download_failed">Изтеглянето е неуспешно</string>
     <string name="iptv_od_progress">%1$s от %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Епизод</string>
     <string name="iptv_od_movie">Филм</string>
     <string name="iptv_od_ok_retry">OK за нов опит</string>
     <string name="iptv_od_waiting">Чака</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">Папка за изтегляния</string>
     <string name="iptv_od_dl_folder_hint">Изберете къде да се запазват новите филми и епизоди.</string>
     <string name="iptv_od_choose_folder">Избери папка</string>
-    <string name="iptv_od_use_browse">Използвайте „Разглеждане на дискове“ на този телевизор.</string>
-    <string name="iptv_od_no_picker">Този телевизор няма избор на папка.</string>
+    <string name="iptv_od_use_browse">Използвайте „Разглеждане на дискове“ на това устройство.</string>
+    <string name="iptv_od_no_picker">Това устройство няма избор на папка.</string>
     <string name="iptv_od_browse_drives">Разглеждане на дискове</string>
     <string name="iptv_od_browse_drives_hint">Вътрешна памет, SD карта или USB устройство</string>
-    <string name="iptv_od_no_file_settings">Този телевизор не отвори настройките за достъп до файлове.</string>
+    <string name="iptv_od_no_file_settings">Това устройство не отвори настройките за достъп до файлове.</string>
     <string name="iptv_od_err_choose_episode">Изберете епизод за изтегляне.</string>
     <string name="iptv_od_err_episode_playlist">Изберете епизод от този плейлист.</string>
     <string name="iptv_od_err_choose_folder">Първо изберете папка за изтегляния.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Не е свързано · включете %1$s</string>
     <string name="iptv_on_demand_choose_version">Изберете версия</string>
     <string name="iptv_on_demand_choose_version_hint">Доставчикът ви има това заглавие повече от веднъж.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Сериали</string>
     <string name="iptv_on_demand_kind_movie">Филм</string>
     <string name="iptv_od_dl_folder_failed">Папката за изтегляния не можа да се отвори.</string>
+    <string name="iptv_od_adding_genres">"Добавяне на жанрове… остават %1$s"</string>
+    <string name="iptv_od_find_in">Намери в On Demand</string>
+    <string name="iptv_od_find_none">Нищо не е намерено. Опитайте с по-кратко име или с името, което използва доставчикът ви.</string>
+    <string name="iptv_ondemand_adding_genres">Добавям жанрове… остават %1$,d</string>
+    <string name="iptv_ondemand_other_category">Други</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Стандартен</string>
+    <string name="iptv_ondemand_episode_number">Епизод %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d мин</string>
+    <string name="iptv_od_provider_more_than_once">Доставчикът ви има това заглавие повече от веднъж.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Папката за изтегляния не можа да се отвори.</string>
+    <string name="iptv_od_err_link">Източникът върна HTTP %1$d. Изберете източника отново, за да получите нов линк.</string>
+    <string name="iptv_od_err_transfer">Връзката беше прекъсната. Опитайте изтеглянето пак или изберете друг източник.</string>
+    <string name="iptv_od_err_write">Изтеглянето не може да се запази. Проверете свободното място и свържете отново диска или мрежовата папка.</string>
 </resources>

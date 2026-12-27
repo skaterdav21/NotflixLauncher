@@ -78,7 +78,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val disabledHomeCatalogKeysKey = stringPreferencesKey("disabled_home_catalog_keys")
     private val customCatalogTitlesKey = stringPreferencesKey("custom_catalog_titles")
     private val sidebarCollapsedKey = booleanPreferencesKey("sidebar_collapsed_by_default")
-    private val floatingPillShowsProfileKey = booleanPreferencesKey("floating_pill_shows_profile")
     private val modernSidebarEnabledKey = booleanPreferencesKey("modern_sidebar_enabled")
     private val legacyModernSidebarEnabledKey = booleanPreferencesKey("glass_sidepanel_enabled")
     private val modernSidebarBlurEnabledKey = booleanPreferencesKey("modern_sidebar_blur_enabled")
@@ -98,6 +97,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         stringPreferencesKey("focused_poster_backdrop_trailer_playback_target")
     private val posterCardWidthDpKey = intPreferencesKey("poster_card_width_dp")
     private val posterCardHeightDpKey = intPreferencesKey("poster_card_height_dp")
+    private val pageCardsKey = stringPreferencesKey("page_cards")
     private val posterCardCornerRadiusDpKey = intPreferencesKey("poster_card_corner_radius_dp")
     private val cardDepthEnabledKey = booleanPreferencesKey("card_depth_enabled")
     private val cardDepthEdgeStrengthKey = intPreferencesKey("card_depth_edge_strength")
@@ -110,7 +110,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val cardDepthTrailersEnabledKey = booleanPreferencesKey("card_depth_trailers_enabled")
     private val blurUnwatchedEpisodesKey = booleanPreferencesKey("blur_unwatched_episodes")
     private val detailSeasonPostersEnabledKey = booleanPreferencesKey("detail_season_posters_enabled")
-    private val randomEpisodeEnabledKey = booleanPreferencesKey("random_episode_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
     private val heroDescriptionAutoScrollEnabledKey = booleanPreferencesKey("hero_description_auto_scroll_enabled")
@@ -133,6 +132,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val preferExternalMetaAddonDetailKey = booleanPreferencesKey("prefer_external_meta_addon_detail")
     private val modernHeroFullScreenBackdropKey = booleanPreferencesKey("modern_hero_full_screen_backdrop")
     private val modernHeroLandingKey = booleanPreferencesKey("modern_hero_landing")
+    private val heroLandingCentredRowKey = booleanPreferencesKey("hero_landing_centred_row")
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
@@ -248,11 +248,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[sidebarCollapsedKey] ?: false
     }
 
-    /** The floating pill (Modern sidebar) shows the profile's picture and name instead of the page's icon and name. */
-    val floatingPillShowsProfile: Flow<Boolean> = profileFlow { prefs ->
-        prefs[floatingPillShowsProfileKey] ?: false
-    }
-
     val modernSidebarEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[modernSidebarEnabledKey] ?: prefs[legacyModernSidebarEnabledKey] ?: false
     }
@@ -269,20 +264,25 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[modernHeroFullScreenBackdropKey] ?: false
     }
 
-    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt). */
+    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt): on unless it was switched off. */
     val modernHeroLandingEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernHeroLandingKey] ?: false
+        prefs[modernHeroLandingKey] ?: true
+    }
+
+    /** Under the full-screen hero, a first row that doesn't fill the screen sits in the middle of it. */
+    val heroLandingCentredRowEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[heroLandingCentredRowKey] ?: false
     }
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[heroSectionEnabledKey] ?: true
     }
 
-    val discoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
+    val discoverLocation: Flow<DiscoverLocation> = com.nuvio.tv.mobile.PhoneOwnMenu.choose(profileFlow { prefs ->
         val stored = prefs[discoverLocationKey] ?: DiscoverLocation.IN_SEARCH.name
         runCatching { DiscoverLocation.valueOf(stored) }
             .getOrDefault(DiscoverLocation.IN_SEARCH)
-    }
+    }, profileManager.activeProfileId) { own -> runCatching { DiscoverLocation.valueOf(own.discover) }.getOrDefault(DiscoverLocation.IN_SEARCH) }
 
     val lastNonOffDiscoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
         val stored = prefs[lastNonOffDiscoverLocationKey]
@@ -356,6 +356,13 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[posterCardCornerRadiusDpKey] ?: DEFAULT_POSTER_CARD_CORNER_RADIUS_DP
     }
 
+    /** The pages with their own card size and corners (PageCardChoices). */
+    val pageCards: Flow<String?> = profileFlow { prefs -> prefs[pageCardsKey] }
+
+    suspend fun editPageCards(change: (String?) -> String) {
+        store().edit { prefs -> prefs[pageCardsKey] = change(prefs[pageCardsKey]) }
+    }
+
     val cardDepthStyle: Flow<CardDepthStyle> = profileFlow { prefs ->
         CardDepthStyle(
             enabled = prefs[cardDepthEnabledKey] ?: false,
@@ -380,13 +387,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     val detailSeasonPostersEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[detailSeasonPostersEnabledKey] ?: false
     }
-
-    val randomEpisodeEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[randomEpisodeEnabledKey] ?: false
-    }
-
-    fun randomEpisodeEnabledForProfile(profileId: Int): Flow<Boolean> =
-        factory.get(profileId, FEATURE).data.map { it[randomEpisodeEnabledKey] ?: false }
 
     val startupSplashEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[startupSplashEnabledKey] ?: true
@@ -621,10 +621,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    suspend fun setFloatingPillShowsProfile(enabled: Boolean) {
-        store().edit { prefs -> prefs[floatingPillShowsProfileKey] = enabled }
-    }
-
     suspend fun setModernSidebarEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[modernSidebarEnabledKey] = enabled
@@ -656,6 +652,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setHeroLandingCentredRowEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[heroLandingCentredRowKey] = enabled
+        }
+    }
+
     suspend fun setHeroSectionEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[heroSectionEnabledKey] = enabled
@@ -663,6 +665,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     suspend fun setDiscoverLocation(location: DiscoverLocation) {
+        if (com.nuvio.tv.mobile.PhoneOwnMenu.edit(profileManager.activeProfileId.value) { it.copy(discover = location.name) }) return
         store().edit { prefs ->
             prefs[discoverLocationKey] = location.name
             if (location != DiscoverLocation.OFF) {
@@ -842,12 +845,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setDetailSeasonPostersEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[detailSeasonPostersEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setRandomEpisodeEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[randomEpisodeEnabledKey] = enabled
         }
     }
 

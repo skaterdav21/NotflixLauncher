@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Picture-in-Picture</string>
+    <string name="pip_full_screen">Schermo intero</string>
+    <string name="pip_move">Sposta finestra</string>
+    <string name="pip_close">Chiudi</string>
+    <string name="pip_hold_back_hint">Tieni &lt;b&gt;Indietro&lt;/b&gt; per i comandi</string>
+    <string name="pip_size_title">Dimensione Picture-in-Picture</string>
+    <string name="pip_size_sub">La grandezza della piccola finestra, per nuTube e TV in diretta. Tieni premuto Indietro mentre è sullo schermo per i pulsanti: pausa, schermo intero, sposta e chiudi.</string>
+    <string name="pip_size_small">Piccola</string>
+    <string name="pip_size_medium">Media</string>
+    <string name="pip_size_large">Grande</string>
+</resources>

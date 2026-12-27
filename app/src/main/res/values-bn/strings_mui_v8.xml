@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%2$s-এ %1$s</string>
+    <string name="mui8_min_left">%1$d মিনিট বাকি</string>
+    <string name="mui8_remind_at_start">শুরু হলে আমি আপনাকে %1$s মনে করিয়ে দেব।</string>
+    <string name="mui8_remind_when">শুরুর %2$d মিনিট আগে আমি আপনাকে %1$s মনে করিয়ে দেব।</string>
+    <string name="mui8_today_at">আজ %1$s-এ</string>
+</resources>

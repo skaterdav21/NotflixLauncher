@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"ऊपर और नीचे से खिसकाएँ, फिर रखने के लिए OK दबाएँ"</string>
+    <string name="sidebar_page_hide">"मेनू से छिपाएँ"</string>
+    <string name="sidebar_page_hide_default">"इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_discover">"डिस्कवर खोज के अंदर चला जाता है। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_calendar">"आपकी सीरीज़ के एपिसोड आने वाले हों तो अपने आप लौट आता है। पूरी तरह बंद करने के लिए सेटिंग्स › साइडबार"</string>
+    <string name="sidebar_page_hide_live_tv">"होम की Live TV रो और खोज में चैनल भी बंद होते हैं। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_sports">"मैच के रिमाइंडर और स्कोर भी बंद होते हैं। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_on_demand">"फ़िल्में और सीरीज़ खोज में दिखती रहेंगी। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_recordings">"रिकॉर्डिंग Live TV में बनी रहती है। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hide_downloads">"डाउनलोड On Demand और लाइब्रेरी में बना रहता है। इसे सेटिंग्स › साइडबार से वापस लाएँ"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s मेनू से हट गया है। इसे सेटिंग्स › साइडबार से वापस लाएँ।"</string>
+</resources>

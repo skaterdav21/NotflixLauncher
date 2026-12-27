@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.skinTabFill
+import com.nuvio.tv.ui.components.skinTabInk
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioActionButton
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.semantics.Role
@@ -7,6 +11,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.mobile.rowDragHandle
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.animateColorAsState
@@ -64,15 +70,17 @@ import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -213,6 +221,7 @@ fun CollectionManagementScreen(
                 text = stringResource(R.string.collections_header),
                 style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                 color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading(),
             )
             val headerActionsEnabled = uiState.movingCollectionKey == null
             Row(
@@ -326,7 +335,7 @@ fun CollectionManagementScreen(
                 onMoveBy = viewModel::moveCollectionDuringDrag,
                 onConfirmMove = { viewModel.confirmCollectionMove() },
                 onCancelMove = viewModel::cancelCollectionMove,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(collectionsScrollState),
                 scrollState = collectionsScrollState,
                 ensureComposedKey = ensureComposedCollectionId,
                 rowHeightCache = collectionRowHeightCache,
@@ -385,18 +394,17 @@ fun CollectionManagementScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
             ) {
-                Button(
+                NuvioActionButton(
+                    text = stringResource(R.string.collections_cancel),
                     onClick = {
                         collectionToDelete = null
                         pendingFocusTarget = "delete:${collection.id}"
                     },
                     modifier = Modifier
                         .focusRequester(deleteDialogFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_cancel))
-                }
-                Button(
+                )
+                NuvioActionButton(
+                    text = stringResource(R.string.collections_delete_confirm),
                     onClick = {
                         val currentIndex = uiState.collections.indexOfFirst { it.id == collection.id }
                         val nextTargetId = uiState.collections
@@ -410,11 +418,8 @@ fun CollectionManagementScreen(
                         val nextTarget = nextTargetId?.let { "edit:$it" } ?: "new"
                         lastFocusedTarget = nextTarget
                         pendingFocusTarget = nextTarget
-                    },
-                    modifier = Modifier.semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_delete_confirm))
-                }
+                    }
+                )
             }
         }
     }
@@ -469,6 +474,7 @@ internal fun ImportContent(
                     text = stringResource(R.string.collections_import_header),
                     style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     NuvioButton(
@@ -503,6 +509,8 @@ internal fun ImportContent(
                     }
                     val tabModifier = Modifier.focusRequester(modeFocusRequesters.getValue(mode))
                     val isSelected = mode == importMode
+                    // Classic keeps its light tab; the other themes use theirs.
+                    val ownTab = NuvioTheme.skin.controlFocusRing != null
                     Button(
                         onClick = { onModeChange(mode) },
                         modifier = tabModifier.semantics {
@@ -511,22 +519,22 @@ internal fun ImportContent(
                         },
                         colors = if (isSelected) {
                             ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.Primary,
-                                contentColor = NuvioTheme.colors.Background,
-                                focusedContainerColor = NuvioTheme.colors.Primary,
-                                focusedContentColor = NuvioTheme.colors.Background
+                                containerColor = if (ownTab) skinTabFill() else NuvioTheme.colors.Primary,
+                                contentColor = if (ownTab) skinTabInk() else NuvioTheme.colors.Background,
+                                focusedContainerColor = if (ownTab) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.Primary,
+                                focusedContentColor = if (ownTab) NuvioTheme.colors.FocusContent else NuvioTheme.colors.Background
                             )
                         } else {
                             ButtonDefaults.colors(
                                 containerColor = NuvioTheme.colors.BackgroundCard,
                                 contentColor = NuvioTheme.colors.TextPrimary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             )
                         },
                         border = ButtonDefaults.border(
                             focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.md)
                             )
                         ),
@@ -570,7 +578,7 @@ internal fun ImportContent(
                                 BasicTextField(
                                     value = importText,
                                     onValueChange = onTextChange,
-                                    modifier = Modifier.fillMaxSize(),
+                                    modifier = Modifier.fillMaxSize().textBoxKeys(),
                                     textStyle = MaterialTheme.typography.bodySmall.copy(
                                         color = NuvioTheme.colors.TextPrimary,
                                             textDirection = TextDirection.Content
@@ -761,23 +769,11 @@ private fun CollectionListItem(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 modifier = Modifier.trapHorizontalFocus()
             ) {
-                Button(
+                NuvioRowButton(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
+                    modifier = Modifier.rowDragHandle(),
                     enabled = isMoving || (canMove && actionsEnabled),
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-                        contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    strong = isMoving
                 ) {
                     Icon(
                         imageVector = Icons.Default.Reorder,
@@ -785,46 +781,19 @@ private fun CollectionListItem(
                     )
                 }
 
-                Button(
+                NuvioRowButton(
                     onClick = onEdit,
                     enabled = actionsEnabled && !isMoving,
-                    modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Primary
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier
                 ) {
                     Icon(Icons.Default.Edit, stringResource(R.string.cd_edit))
                 }
 
-                Button(
+                NuvioRowButton(
                     onClick = onDelete,
                     enabled = actionsEnabled && !isMoving,
                     modifier = if (deleteFocusRequester != null) Modifier.focusRequester(deleteFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Error
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    focusInk = NuvioTheme.colors.Error
                 ) {
                     Icon(Icons.Default.Delete, stringResource(R.string.cd_delete))
                 }

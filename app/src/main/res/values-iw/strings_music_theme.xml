@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"שיר %1$d"</item>
+        <item quantity="two">"%1$d שירים"</item>
+        <item quantity="many">"%1$d שירים"</item>
+        <item quantity="other">"%1$d שירים"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"תיקייה %1$d"</item>
+        <item quantity="two">"%1$d תיקיות"</item>
+        <item quantity="many">"%1$d תיקיות"</item>
+        <item quantity="other">"%1$d תיקיות"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"רצועה %1$d · המשיכו מאיפה שהפסקתם"</item>
+        <item quantity="two">"%1$d רצועות · המשיכו מאיפה שהפסקתם"</item>
+        <item quantity="many">"%1$d רצועות · המשיכו מאיפה שהפסקתם"</item>
+        <item quantity="other">"%1$d רצועות · המשיכו מאיפה שהפסקתם"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"רצועה %1$d · אלה שאתם תמיד חוזרים אליהן"</item>
+        <item quantity="two">"%1$d רצועות · אלה שאתם תמיד חוזרים אליהן"</item>
+        <item quantity="many">"%1$d רצועות · אלה שאתם תמיד חוזרים אליהן"</item>
+        <item quantity="other">"%1$d רצועות · אלה שאתם תמיד חוזרים אליהן"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"רשימת השמעה %1$d · במכשיר הזה וב-YouTube Music"</item>
+        <item quantity="two">"%1$d רשימות השמעה · במכשיר הזה וב-YouTube Music"</item>
+        <item quantity="many">"%1$d רשימות השמעה · במכשיר הזה וב-YouTube Music"</item>
+        <item quantity="other">"%1$d רשימות השמעה · במכשיר הזה וב-YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"אמן %1$d · אלה שאתם עוקבים אחריהם ב-YouTube Music"</item>
+        <item quantity="two">"%1$d אמנים · אלה שאתם עוקבים אחריהם ב-YouTube Music"</item>
+        <item quantity="many">"%1$d אמנים · אלה שאתם עוקבים אחריהם ב-YouTube Music"</item>
+        <item quantity="other">"%1$d אמנים · אלה שאתם עוקבים אחריהם ב-YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"רצועה %1$d · %2$s · מתנגנת לא מקוון"</item>
+        <item quantity="two">"%1$d רצועות · %2$s · מתנגנות לא מקוון"</item>
+        <item quantity="many">"%1$d רצועות · %2$s · מתנגנות לא מקוון"</item>
+        <item quantity="other">"%1$d רצועות · %2$s · מתנגנות לא מקוון"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s במכשיר הזה"</string>
+    <string name="music_downloads_size_free">"%1$s פנויים"</string>
+    <string name="music_downloads_active_and_saved">"%1$d בהורדה · %2$d במכשיר הזה"</string>
+    <string name="music_emby_page_title">"מוזיקה מ-Emby"</string>
+    <string name="music_emby_reading_albums">"קורא את האלבומים שלך…"</string>
+    <string name="music_emby_reading_tracks">"קורא את הרצועות…"</string>
+    <string name="music_emby_albums_error">"לא ניתן היה לקרוא את האלבומים."</string>
+    <string name="music_emby_album_error">"לא ניתן היה לקרוא את האלבום."</string>
+    <string name="music_emby_no_albums">"אין אלבומי מוזיקה בשרת הזה. בדקו שהספרייה משותפת עם המשתמש שלך."</string>
+    <string name="music_emby_no_tracks">"אין רצועות באלבום הזה."</string>
+    <string name="music_webdav_root">"ספריית מוזיקה"</string>
+    <string name="music_webdav_folder">"תיקייה"</string>
+    <string name="music_webdav_folder_error">"לא ניתן היה לקרוא את התיקייה."</string>
+    <string name="music_gemini_suggestions_on">"הצעות פועלות"</string>
+    <string name="music_gemini_suggestions_off">"הצעות כבויות"</string>
+    <string name="music_gemini_paste_first">"הדביקו תחילה מפתח API של Gemini."</string>
+    <string name="music_gemini_add_first">"הוסיפו תחילה מפתח API של Gemini."</string>
+    <string name="music_gemini_key_saved">"מפתח Gemini נשמר."</string>
+    <string name="music_gemini_key_removed">"מפתח Gemini הוסר."</string>
+    <string name="music_gemini_nothing_playable">"Gemini לא החזיר הפעם דבר שאפשר לנגן."</string>
+    <string name="music_gemini_updated">"ההצעות של Gemini עודכנו."</string>
+    <string name="music_gemini_failed">"לא ניתן היה לקבל הצעות מ-Gemini."</string>
+    <string name="music_gemini_cleared">"ההצעות נוקו."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"הצעה %1$d מוכנה; %2$d לא נמצאו."</item>
+        <item quantity="two">"%1$d הצעות מוכנות; %2$d לא נמצאו."</item>
+        <item quantity="many">"%1$d הצעות מוכנות; %2$d לא נמצאו."</item>
+        <item quantity="other">"%1$d הצעות מוכנות; %2$d לא נמצאו."</item>
+    </plurals>
+    <string name="music_local_needs_access">"נדרשת גישה לאחסון כדי לסרוק קובצי מוזיקה."</string>
+    <string name="music_local_scan_failed">"סריקת המוזיקה המקומית נכשלה."</string>
+    <string name="music_source_download">"הורדה"</string>
+    <string name="music_source_addon">"תוסף"</string>
+    <string name="music_lyrics_none">"לא נמצאו מילות שיר לרצועה הזו."</string>
+    <string name="music_quality_low">"נמוכה"</string>
+    <string name="music_quality_medium">"בינונית"</string>
+    <string name="music_quality_high">"גבוהה"</string>
+    <string name="music_quality_low_detail">"‎~96 kbps · חוסך נתונים"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"הטובה ביותר שזמינה"</string>
+    <string name="music_lossless_via">"יציאה שתומכת בשמע ללא אובדן: %1$s"</string>
+    <string name="music_lossless_no">"היציאה הנוכחית לא יכולה להעביר שמע ללא אובדן"</string>
+    <string name="music_output_usb">"שמע USB"</string>
+    <string name="music_output_wired">"יציאה חוטית"</string>
+    <string name="music_output_dock">"תחנת עגינה"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"מוכן לניגון"</string>
+</resources>

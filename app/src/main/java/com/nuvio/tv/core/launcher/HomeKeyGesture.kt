@@ -15,8 +15,8 @@ enum class HomeKeyPress {
 /**
  * Shared single/double tap detection for the HOME key.
  *
- * MainActivity owns one detector for raw keys, native HOME intents, and timestamped presses
- * forwarded by [LauncherAccessibilityService]. A press
+ * One detector ([shared]) sees raw keys, native HOME intents, timestamped presses forwarded by
+ * [LauncherAccessibilityService], and the presses the Button Mapper handles. A press
  * is handled immediately as a single press - nothing waits for a possible second press - and the
  * double tap merely adds the profile switcher on top of the Home request that already happened.
  */
@@ -41,6 +41,9 @@ class HomeKeyGesture(
     }
 
     companion object {
+        /** The one detector for the Home key, so a double tap counts however its two presses reach the app. */
+        val shared = HomeKeyGesture()
+
         /** Presses closer together than this are duplicate deliveries of one press, not a double tap. */
         const val DEFAULT_MIN_GAP_MS = 120L
 

@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Назад: избери групата</string>
     <string name="iptv_gx_reading_epg_lists">Чета списъците с канали от програмите…</string>
     <string name="iptv_gx_save">Запазване</string>
-    <string name="iptv_gx_pin_wrong">\"Грешен PIN, опитайте отново\"</string>
+    <string name="iptv_gx_pin_wrong">"Грешен PIN, опитайте отново"</string>
     <string name="iptv_gx_pin_remove">Въведете PIN, за да премахнете заключването</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" е заключено. Въведете PIN</string>
     <string name="iptv_gx_remove_lock">Премахни заключването</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Да покажа ли всички канали?</string>
     <string name="iptv_gx_cancel">Отказ</string>
     <string name="iptv_gx_hide_all">Скрий всички</string>
-    <string name="iptv_gx_show_all">\"Покажете всички\"</string>
+    <string name="iptv_gx_show_all">"Покажете всички"</string>
     <string name="iptv_gx_clear_recent">Изчисти наскоро гледаните</string>
     <string name="iptv_gx_rename_group">Преименувай групата…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Оставете празно, за да се използва името на плейлиста</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">Изтрий групата</string>
     <string name="iptv_gx_no_program_info">Няма информация за програмата</string>
     <string name="iptv_gx_tag_new">НОВО</string>
-    <string name="iptv_gx_a11y_moving">\"Преместване\"</string>
+    <string name="iptv_gx_a11y_moving">"Преместване"</string>
     <string name="iptv_gx_a11y_can_move">Може да се мести</string>
     <string name="iptv_gx_a11y_picked">Избрано</string>
     <string name="iptv_gx_a11y_shown">Показано</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">Добави към любими</string>
     <string name="iptv_gx_h_edit_channel">Редактирай канала</string>
     <string name="iptv_gx_h_hide_arrange">Скрий и подреди</string>
-    <string name="iptv_gx_h_guide">\"Програмен водач\"</string>
+    <string name="iptv_gx_h_guide">"Програмен водач"</string>
     <string name="iptv_gx_assigned">Зададено: %1$s</string>
     <string name="iptv_gx_automatic_is">Автоматично: %1$s</string>
     <string name="iptv_gx_automatic_none">Автоматично: не е намерена програма</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">Лого за %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Поставете уеб адреса на логото (връзка към картина, завършваща на .png, .jpg, .svg…), после натиснете Изпрати към телевизора.</string>
     <string name="iptv_gx_logo_not_address">Това не е уеб адрес (трябва да започва с http:// или https://). Опитайте отново от телефона си.</string>
+    <string name="iptv_gx_logo_src_library">"Библиотека %1$s"</string>
+    <string name="iptv_gx_tag_live">"НА ЖИВО"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d любим в тази група"</item>
+        <item quantity="other">"%d любими в тази група"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Копиране на %d канал в…"</item>
+        <item quantity="other">"Копиране на %d канала в…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d канал е копиран в %2$s"</item>
+        <item quantity="other">"%1$d канала са копирани в %2$s"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Descarcă</string>
+    <string name="nutube_downloaded">Descărcat</string>
+    <string name="nutube_dl_where_shown">Salvat în Descărcări › Videoclipuri</string>
+    <string name="nutube_dl_saved">Salvat în Descărcări</string>
+    <string name="nutube_dl_in_progress">Se descarcă…</string>
+    <string name="nutube_dl_finding">Se caută calitățile…</string>
+    <string name="nutube_dl_save_to">Salvează în</string>
+    <string name="nutube_dl_save_videos_to">Unde se salvează videoclipurile nuTube</string>
+    <string name="nutube_dl_save_videos_hint">Unde ajung descărcările nuTube. Dacă nu alegi un folder separat, merg cu celelalte descărcări.</string>
+    <string name="nutube_dl_same_as_downloads">La fel ca Filme și seriale</string>
+    <string name="nutube_dl_own_folder">Un folder separat</string>
+    <string name="nutube_dl_videos">Videoclipuri</string>
+    <string name="nutube_dl_none_saved">Niciun videoclip descărcat încă. Folosește Descarcă în playerul nuTube.</string>
+    <string name="nutube_dl_watched">Vizionat %1$d%%</string>
+    <string name="nutube_dl_resume">Reia</string>
+    <string name="nutube_dl_play_from_start">Redă de la început</string>
+    <string name="nutube_dl_open_channel">Deschide canalul</string>
+    <string name="nutube_dl_err_expired">Linkul de descărcare al acestui videoclip a expirat. Deschide-l în nuTube și alege din nou Descarcă.</string>
+    <string name="nutube_dl_err_sound">Acest videoclip nu are fișier audio de salvat.</string>
+    <string name="nutube_dl_err_live">Transmisiunile live nu pot fi descărcate.</string>
+    <string name="nutube_dl_err_none">Acest videoclip nu poate fi descărcat.</string>
+</resources>

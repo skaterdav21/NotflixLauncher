@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Atšaukti"</string>
+    <string name="iptv_private_playlists_title">"Grojaraščiai šiame profilyje"</string>
+    <string name="iptv_private_playlists_shared_sub">"Bendrinami su kitais profiliais. Pasirinkite „Savi“, kad šio profilio grojaraščiai, prisijungimai ir gidai liktų tik jam."</string>
+    <string name="iptv_private_playlists_own_sub">"Tik šis profilis mato savo grojaraščius, prisijungimus ir gidus, o bendrinamų nemato."</string>
+    <string name="iptv_private_playlists_shared">"Bendrinami"</string>
+    <string name="iptv_private_playlists_own">"Savi"</string>
+    <string name="iptv_private_playlists_to_own_message">"Šis profilis matys tik jį naudojant pridėtus grojaraščius ir gidus, o joks kitas profilis jų nematys nei Live TV, nei čia, Nustatymuose. Kanalų numeriai, pavadinimai ir gido atitikmenys lieka bendri."</string>
+    <string name="iptv_private_playlists_copy">"Savi, pradedant bendrinamų kopija"</string>
+    <string name="iptv_private_playlists_empty">"Savi, pradedant tuščiai"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Šis profilis vėl matys bendrinamus grojaraščius. Jo paties pridėti lieka, vis tiek tik jam."</string>
+    <string name="iptv_private_playlists_share">"Naudoti bendrinamus grojaraščius"</string>
+</resources>

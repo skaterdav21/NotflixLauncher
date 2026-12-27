@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">அந்த நேரம் ஏற்கனவே கடந்துவிட்டது. பிற்கால நாள் அல்லது நேரத்தைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_mr_bad_time">\"%1$s\"-ஐ நேரமாகப் படிக்க முடியவில்லை. 8:30 PM அல்லது 20:30 என முயற்சிக்கவும்.</string>
     <string name="iptv_mr_set">அமைக்கப்பட்டது</string>
+    <string name="iptv_mr_repeat_note">"\"பதிவுகள்\" பகுதியில் நிறுத்தும் வரை ஒவ்வொரு வாரமும் இந்த நாட்களில் பதிவு செய்யும்."</string>
 </resources>

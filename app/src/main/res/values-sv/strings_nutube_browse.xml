@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Alla</string>
+    <string name="nutube_search_videos">Videor</string>
+    <string name="nutube_subs_all">Alla</string>
+    <string name="nutube_subs_az">A–Ö</string>
+    <string name="nutube_subs_latest">Senaste</string>
+    <string name="nutube_subs_latest_videos">Senaste videorna</string>
+    <string name="nutube_subs_most_relevant">Mest relevanta</string>
+    <string name="nutube_like">Gilla</string>
+    <string name="nutube_video_actions">Videoåtgärder, kommentarer och spellistor</string>
+    <string name="media_music_open_failed">Kunde inte öppna Musik. Försök igen.</string>
+    <string name="nutube_comment_likes">Gillanden</string>
+    <string name="nutube_comment_liked">Du gillade det här</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s svar</item>
+        <item quantity="other">%1$s svar</item>
+    </plurals>
+</resources>

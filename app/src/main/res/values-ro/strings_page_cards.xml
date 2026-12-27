@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Fiecare pagină poate avea propriile carduri. Alege o pagină, apoi mărimea și colțurile."</string>
+    <string name="page_cards_page">"Pagină"</string>
+    <string name="page_cards_same">"La fel ca Acasă"</string>
+</resources>

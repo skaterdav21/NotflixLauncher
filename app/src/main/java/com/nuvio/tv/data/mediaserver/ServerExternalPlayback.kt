@@ -14,7 +14,7 @@ import dagger.hilt.components.SingletonComponent
  * can't be watched, but it does hand back where it stopped ([ExternalPlayerResult]): that is reported here as a start
  * and a stop at that position, so the server keeps resume and watched state in step.
  *
- * Kept apart from Nuvio One's files (see LAUNCHER_RULES.md): the stream screen's launch and MainActivity's result
+ * Kept apart from Nuvio One's files (see docs/LAUNCHER_RULES.md): the stream screen's launch and MainActivity's result
  * handler each make one call into this.
  */
 class ServerExternalPlayback(private val serverPlayback: ServerPlayback) {

@@ -13,13 +13,21 @@ import com.nuvio.tv.livetv.data.ForkHttp
 import com.nuvio.tv.R
 
 /** A goal, touchdown or basket worth listing on the game page. */
-data class ScoringPlay(val clock: String, val teamAbbr: String?, val text: String, val awayScore: String?, val homeScore: String?)
+data class ScoringPlay(
+    val clock: String, val teamAbbr: String?, val text: String, val awayScore: String?, val homeScore: String?,
+    /** Who set it up (TheSportsDB plays): shown as "(assist: …)" in the language on screen. */
+    val assist: String? = null,
+    /** No assists (HockeyTech plays): shown as "(unassisted)" in the language on screen. */
+    val unassisted: Boolean = false,
+    /** When [text] is empty: what the play was ("goal" | "score"), shown in the language on screen. */
+    val textCode: String? = null
+)
 
 /**
  * The free data sources: ESPN's public scoreboard feed (scores, clocks, logos, team colors and
  * US networks; no key) and sporting-events.org (dates of events ESPN doesn't cover).
  */
-internal class SportsFeeds {
+internal class SportsFeeds(
 
     internal val http: OkHttpClient = ForkHttp.builder()
         .connectTimeout(12, TimeUnit.SECONDS)
@@ -31,53 +39,67 @@ internal class SportsFeeds {
         .socketFactory(com.nuvio.tv.livetv.data.OutsideVpn.socketFactory)
         // Our builds read the sports files through our own service (see ForkService).
         .addInterceptor(com.nuvio.tv.livetv.data.ForkService.dataInterceptor)
-        .build()
+        .build(),
+) {
 
-    internal fun get(url: String): String {
+    private val scoreboardRefusals = SportsScoreRefusals()
+    internal val spare = SportsBackend()
+
+    internal fun get(url: String, scoreLeague: League? = null): String {
         val req = Request.Builder().url(url)
             .header("Accept", "application/json")
             // No made-up browser name: ESPN's network turns away requests that claim to be Chrome
             // but don't connect like it (HTTP 403 for every league in some countries).
             .build()
+        val espnLeague = scoreLeague?.id?.takeIf { req.url.host.endsWith(".espn.com") }
+        if (espnLeague != null) {
+            scoreboardRefusals.codeFor(espnLeague, SportsScoreProvider.ESPN, System.currentTimeMillis())?.let { code ->
+                throw java.io.IOException("HTTP $code")
+            }
+        }
         http.newCall(req).execute().use { r ->
-            if (url.contains("espn.com/")) noteEspnAnswer(r.code)
+            if (espnLeague != null) scoreboardRefusals.record(espnLeague, r.code, System.currentTimeMillis())
             if (!r.isSuccessful) throw java.io.IOException("HTTP ${r.code}")
             return r.body?.string() ?: throw java.io.IOException("empty answer")
         }
     }
 
-    /** When ESPN last turned this TV away (HTTP 401/403/429/451); 0 when it last answered. */
-    @Volatile private var espnRefusedAt = 0L
-
-    private fun noteEspnAnswer(code: Int) {
-        when (code) {
-            401, 403, 429, 451 -> espnRefusedAt = System.currentTimeMillis()
-            in 200..299 -> espnRefusedAt = 0L
-        }
-    }
-
-    /**
-     * ESPN turned this TV away within the last half hour: scores come from the shared copy instead
-     * (asking ESPN again for every league, every round, would only be turned away again).
-     */
-    fun espnRefused(now: Long): Boolean = espnRefusedAt != 0L && now - espnRefusedAt < 30 * 60_000L
+    fun scoreboardRefusal(league: League, now: Long): Int? =
+        scoreboardRefusals.codeFor(league.id, SportsScoreProvider.forPath(league.espnPath), now)
 
     // ------------------------------------------------------------------ ESPN
 
     /** Raw scoreboard for [league] over the days [fromDay]..[toDay] ("yyyyMMdd", US Eastern days). */
     fun scoreboardRaw(league: League, fromDay: String, toDay: String): String =
-        if (OtherFeeds.handles(league.espnPath)) OtherFeeds.scoreboard(league.espnPath!!, fromDay, toDay) { get(it) }
-        else get("$ESPN${league.espnPath}/scoreboard?dates=$fromDay-$toDay&limit=1000${league.espnQuery}")
+        if (OtherFeeds.handles(league.espnPath)) otherScoreboard(league) { read ->
+            OtherFeeds.scoreboard(league.espnPath!!, fromDay, toDay, read)
+        }
+        else get("$ESPN${league.espnPath}/scoreboard?dates=$fromDay-$toDay&limit=1000${league.espnQuery}", league)
 
     /** One day only (for leagues whose feed won't take a range of days). */
     fun scoreboardDayRaw(league: League, day: String): String =
-        if (OtherFeeds.handles(league.espnPath)) OtherFeeds.scoreboard(league.espnPath!!, day, day) { get(it) }
-        else get("$ESPN${league.espnPath}/scoreboard?dates=$day&limit=1000${league.espnQuery}")
+        if (OtherFeeds.handles(league.espnPath)) otherScoreboard(league) { read ->
+            OtherFeeds.scoreboard(league.espnPath!!, day, day, read)
+        }
+        else get("$ESPN${league.espnPath}/scoreboard?dates=$day&limit=1000${league.espnQuery}", league)
 
     /** The feed's own pick of days (no date asked for): the last resort. */
     fun scoreboardDefaultRaw(league: League): String =
-        if (OtherFeeds.handles(league.espnPath)) OtherFeeds.scoreboardNow(league.espnPath!!) { get(it) }
-        else get("$ESPN${league.espnPath}/scoreboard?limit=1000${league.espnQuery}")
+        if (OtherFeeds.handles(league.espnPath)) otherScoreboard(league) { read ->
+            OtherFeeds.scoreboardNow(league.espnPath!!, read)
+        }
+        else get("$ESPN${league.espnPath}/scoreboard?limit=1000${league.espnQuery}", league)
+
+    private fun otherScoreboard(league: League, read: ((String) -> String) -> String): String {
+        val raw = read { get(it, league) }
+        // Cricket combines several requests. If there was a refusal and none yielded a game,
+        // keep the saved games and try the shared copy instead of publishing an empty scoreboard.
+        val refusal = scoreboardRefusal(league, System.currentTimeMillis())
+        if (refusal != null && JSONObject(raw).optJSONArray("events")?.length() == 0) {
+            throw java.io.IOException("HTTP $refusal")
+        }
+        return raw
+    }
 
     fun teamsRaw(league: League): String =
         if (OtherFeeds.handles(league.espnPath)) OtherFeeds.teams(league.espnPath!!) { get(it) }
@@ -116,21 +138,21 @@ internal class SportsFeeds {
      * The wrestling schedule (WWE, AEW…): a file a daily GitHub job makes from TheSportsDB, so
      * the app never asks TheSportsDB itself.
      */
-    fun wrestlingRaw(): String = get(WRESTLING_URL)
+    fun wrestlingRaw(): String = spare.orElse(WRESTLING_URL, ::get)
 
     /**
      * Every sport from TheSportsDB (the same GitHub job, from its leagues.txt): the leagues and
      * their teams. The sportsdb folder; the older football folder while that's all there is.
      */
     fun footballIndexRaw(): String =
-        runCatching { get(DATA_URL + "sportsdb/index.json").also { tsdbFolder = "sportsdb/" } }.getOrElse {
+        runCatching { spare.orElse(DATA_URL + "sportsdb/index.json", ::get).also { tsdbFolder = "sportsdb/" } }.getOrElse {
             get(DATA_URL + "football/index.json").also { tsdbFolder = "football/" }
         }
 
     /** One league's games or events (a few weeks back to the end of the season). */
     fun footballLeagueRaw(tsdbId: String): String {
         val first = tsdbFolder
-        return runCatching { get(DATA_URL + first + "$tsdbId.json") }.getOrElse { e ->
+        return runCatching { spare.orElse(DATA_URL + first + "$tsdbId.json", ::get) }.getOrElse { e ->
             if (e !is java.io.IOException || e.message?.startsWith("HTTP 404") != true) throw e
             val other = if (first == "sportsdb/") "football/" else "sportsdb/"
             get(DATA_URL + other + "$tsdbId.json").also { tsdbFolder = other }
@@ -142,18 +164,18 @@ internal class SportsFeeds {
     /** Every game of the next week with its TV channels by country (TheSportsDB's TV listings, kept by the nuvio-data job). */
     fun tvListingsRaw(): String = get(DATA_URL + "sportsdb/tv.json")
 
-    /** Team colours from TheSportsDB for every team-sport league in nuvio-data (re-read weekly by its job). */
-    fun teamColorsRaw(): String = get(DATA_URL + "sportsdb/colors.json")
+    /** The teams' colours in Nuvio One's files, by ESPN's leagues. */
+    fun teamColorsRaw(): String = spare.orElse(DATA_URL + "colors.json", ::get)
 
-    /** TheSportsDB's rugby games on now, with the match minute (the nuvio-data scores job, every few minutes). */
-    fun rugbyLiveRaw(): String = get(DATA_URL + "sportsdb/rugby-live.json")
+    /** The rugby games on now, with the match minute. */
+    fun rugbyLiveRaw(): String = spare.orElse(DATA_URL + "rugby-live.json", ::get)
 
     /** A TheSportsDB game's goals, cards, stats and line-ups (the nuvio-data job writes them). */
     /** The list of teams that have players (kept by the nuvio-data job). */
-    fun playersIndexRaw(): String = get(DATA_URL + "sportsdb/players/index.json")
+    fun playersIndexRaw(): String = get(DATA_URL + "players/index.json")
 
-    /** One team's players, by TheSportsDB's team id. */
-    fun playersRaw(teamId: String): String = get(DATA_URL + "sportsdb/players/$teamId.json")
+    /** One team's players, by its id in that list. */
+    fun playersRaw(teamId: String): String = get(DATA_URL + "players/$teamId.json")
 
     fun tsdbGameRaw(tsdbEventId: String): String = get(DATA_URL + "sportsdb/games/$tsdbEventId.json")
 
@@ -408,7 +430,12 @@ internal class SportsFeeds {
          * League logos from the feed (the version made for dark backgrounds when there is one),
          * by league id: shown on the Sports page's game cards.
          */
-        val leagueLogos = java.util.concurrent.ConcurrentHashMap<String, String>()
+        /** League logos: the hand-checked ones (see [SportsLeagueLogos]) win over what the feeds send. */
+        val leagueLogos: java.util.concurrent.ConcurrentHashMap<String, String> = object : java.util.concurrent.ConcurrentHashMap<String, String>() {
+            override fun get(key: String): String? = SportsLeagueLogos.urlFor(key)
+                ?: super.get(key)?.takeUnless { SportsLeagueLogos.feedLogoIsGeneric(key, it) }
+            override fun containsKey(key: String): Boolean = SportsLeagueLogos.urlFor(key) != null || super.containsKey(key)
+        }
 
         /**
          * Logos for shows with their own branding inside a league ("guide/wwe|nxt" -> NXT's logo),

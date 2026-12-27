@@ -125,17 +125,17 @@ fun FrameRateUtils.detectFrameRateFromSource(
     filename: String? = null
 ): FrameRateDetection? {
     detectFrameRateWithOkHttpProbe(context, sourceUrl, headers, mimeType, filename)?.let { return it }
-    detectFrameRateFromNextLib(context, sourceUrl, headers, mimeType, filename)?.let { return it }
+    detectFrameRateFromFfmpeg(context, sourceUrl, headers, mimeType, filename)?.let { return it }
     return detectFrameRateFromExtractor(context, sourceUrl, headers)
 }
-fun FrameRateUtils.detectFrameRateFromNextLib(
+fun FrameRateUtils.detectFrameRateFromFfmpeg(
     context: Context,
     sourceUrl: String,
     headers: Map<String, String> = emptyMap(),
     mimeType: String? = null,
     filename: String? = null
 ): FrameRateDetection? {
-    return detectFrameRateWithNextLib(context, sourceUrl, headers, mimeType, filename)
+    return detectFrameRateWithFfmpeg(context, sourceUrl, headers, mimeType, filename)
 }
 fun FrameRateUtils.detectFrameRateFromExtractor(
     context: Context,

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Dine temaer</string>
+    <string name="my_themes_about">Temaer du eller andre har laget, lagret med denne profilen</string>
+    <string name="my_themes_add">Legg til eller lag et tema</string>
+    <string name="my_themes_yours">Ditt eget tema</string>
+    <string name="my_themes_by">Av %1$s</string>
+    <string name="my_themes_scan">Skann med telefonen, eller åpne denne adressen på en datamaskin på samme nettverk</string>
+    <string name="my_themes_added">%1$s er lagt til og i bruk</string>
+    <string name="my_themes_full">En profil kan ikke ha flere temaer. Fjern ett først.</string>
+    <string name="my_themes_remove_about">Hvis det er i bruk, tar Classic over.</string>
+    <string name="my_themes_web_file">Legg til en temafil</string>
+    <string name="my_themes_web_choose">Velg en fil</string>
+    <string name="my_themes_web_wrong">Det er ikke en temafil.</string>
+    <string name="my_themes_web_make">Lag ditt eget</string>
+    <string name="my_themes_web_make_about">TV-en endrer seg når du trykker på Legg til. Trykk igjen med samme navn for å endre det mer.</string>
+    <string name="my_themes_web_start">Start fra</string>
+    <string name="my_themes_web_name">Temaets navn</string>
+    <string name="my_themes_web_maker">Laget av</string>
+    <string name="my_themes_web_colors">Farger</string>
+    <string name="my_themes_web_page">Side</string>
+    <string name="my_themes_web_panel">Menyer og vinduer</string>
+    <string name="my_themes_web_card">Kort</string>
+    <string name="my_themes_web_accent">Aksentfarge</string>
+    <string name="my_themes_web_ring">Markeringsramme</string>
+    <string name="my_themes_web_menu">Markert menyrad</string>
+    <string name="my_themes_web_quiet">Dempet tekst</string>
+    <string name="my_themes_web_corners">Hjørner</string>
+    <string name="my_themes_web_buttons">Knapper</string>
+    <string name="my_themes_web_rows">Rader</string>
+    <string name="my_themes_web_windows">Vinduer</string>
+    <string name="my_themes_web_glow">Glød rundt markeringen</string>
+    <string name="my_themes_web_add">Legg til i Nuvio</string>
+    <string name="my_themes_web_save">Lagre for å dele</string>
+</resources>

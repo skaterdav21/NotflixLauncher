@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"نسخ مفاتيح API"</string>
+    <string name="profile_copy_api_keys_subtitle">"يضيف المفاتيح الناقصة في هذا الملف الشخصي. ويُحتفظ بالمفاتيح الموجودة لديه."</string>
+    <string name="profile_copy_live_tv_title">"نسخ Live TV"</string>
+    <string name="profile_keep_matched_title">"إبقاء التطابق"</string>
+</resources>

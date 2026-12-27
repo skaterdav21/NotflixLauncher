@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Настройка за този телевизор</string>
+    <string name="tv_setup_title">Настройка за това устройство</string>
     <string name="tv_setup_desc">Проверява това устройство, екран и звукова система и предлага настройки.</string>
     <string name="tv_setup_intro">Чете какво поддържат това устройство, екран и звукова система и предлага настройки, всяка с причината. Прилагат се само предложения, базирани на това, което е могло да прочете. „Отмяна“ връща всичко обратно.</string>
-    <string name="tv_setup_checking">Проверка на този телевизор…</string>
+    <string name="tv_setup_checking">Проверка на това устройство…</string>
     <string name="tv_setup_fact_memory">Памет: %1$s GB</string>
     <string name="tv_setup_fact_screen">Екран: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Вашият избор</string>
     <string name="tv_setup_check_yourself">Проверете сами</string>
     <string name="tv_setup_apply_title">Прилагане на всички предложения</string>
-    <string name="tv_setup_apply_none">Всичко вече съответства на този телевизор.</string>
+    <string name="tv_setup_apply_none">Всичко вече съответства на това устройство.</string>
     <string name="tv_setup_undo_title">Отмяна</string>
     <string name="tv_setup_undo_subtitle">Връща настройките, които последното „Прилагане на всички“ е променило.</string>
     <string name="tv_setup_recheck_title">Проверка отново</string>
@@ -70,4 +70,13 @@
         <item quantity="one">%d променена</item>
         <item quantity="other">%d променени</item>
     </plurals>
+    <string name="best_match_title">"Най-добро съвпадение"</string>
+    <string name="best_match_sub">"Търси източници веднага щом се отвори страницата на заглавието и избира най-добрия за това устройство, за да е готов, когато натиснете „Пускане“. Изборът се показва под заглавието и като „Пускане на най-добрия“ най-горе в списъка с източници. Изключете го, ако някоя добавка добавя или изтегля съдържание при търсене."</string>
+    <string name="load_before_play_title">Зареждане преди пускане</string>
+    <string name="load_before_play_sub">Зарежда първите секунди на избраното видео, докато страницата на заглавието е отворена, за да започне по-бързо, когато натиснете Пусни. Използва малко данни дори ако не го пуснете. Никога през мобилни данни.</string>
+    <string name="switch_sources_that_stop_title">"Смяна на източници, които постоянно спират"</string>
+    <string name="switch_sources_that_stop_sub">"Ако източник спре или постоянно прекъсва, докато гледате, Nuvio тества други и продължава с по-бърз от същото място. Ако сте избрали източника сами, първо пита."</string>
+    <string name="source_stops_title">"Този източник постоянно спира"</string>
+    <string name="source_stops_body">"Не се зарежда достатъчно бързо. Друг източник може да върви по-гладко, от същото място."</string>
+    <string name="source_stopped_switched">"Предишният източник постоянно спираше. Пуска се друг."</string>
 </resources>

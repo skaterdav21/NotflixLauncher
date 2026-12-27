@@ -135,10 +135,7 @@ fun LoadingOverlay(
                     .background(overlayBrush)
             )
 
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
+            com.nuvio.tv.mobile.SmallPictureRoom {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {

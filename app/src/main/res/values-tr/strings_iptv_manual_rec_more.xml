@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Bu saat zaten geçti. Daha ileri bir gün veya saat seç.</string>
     <string name="iptv_mr_bad_time">\"%1$s\" saat olarak okunamadı. 20:30 veya 8:30 PM dene.</string>
     <string name="iptv_mr_set">Ayarla</string>
+    <string name="iptv_mr_repeat_note">"Sen Kayıtlar\'dan durdurana kadar her hafta bu günlerde kaydeder."</string>
 </resources>

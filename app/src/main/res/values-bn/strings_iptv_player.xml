@@ -16,9 +16,6 @@
     <string name="iptv_player_watching">দেখছি</string>
     <string name="iptv_player_stops_playback_after">প্লেব্যাক বন্ধ হবে এর পর</string>
     <string name="iptv_player_tv_guide">টিভি গাইড</string>
-    <string name="iptv_player_no_channels_here_yet">এখানে এখনও কোনো চ্যানেল নেই</string>
-    <string name="iptv_player_watching_caps">দেখছেন</string>
-    <string name="iptv_player_clear">সরান</string>
     <string name="iptv_player_close">বন্ধ করুন</string>
     <string name="iptv_player_no_program_information">কোনো অনুষ্ঠানের তথ্য নেই</string>
     <string name="iptv_player_no_program_information_for_this_channel">এই চ্যানেলের কোনো অনুষ্ঠানের তথ্য নেই</string>
@@ -26,12 +23,10 @@
     <string name="iptv_player_notice_pause_failed">এই চ্যানেল বিরতি দিতে রেকর্ড করা যায়নি, তাই এটি আবার লাইভে ফিরেছে</string>
     <string name="iptv_player_notice_switched_same_game">%1$s এখন কাজ করছে না। একই খেলা দেখিয়ে %2$s-এ বদলে যাওয়া হয়েছে।</string>
     <string name="iptv_player_notice_thumbs_paused">প্লেব্যাক মসৃণ রাখতে সিক থাম্বনেইল বিরতিতে আছে (মেমোরি কম)</string>
-    <string name="iptv_player_a11y_play">প্লে</string>
-    <string name="iptv_player_a11y_pause">বিরতি</string>
-    <string name="iptv_player_game">খেলা</string>
     <string name="iptv_player_a11y_sources">সোর্স</string>
-    <string name="iptv_player_a11y_pinned">পিন করা</string>
-    <string name="iptv_player_a11y_bell">বেল বাজান</string>
-    <string name="iptv_player_a11y_bell_on">বেল চালু</string>
     <string name="iptv_player_a11y_back">পিছনে</string>
+    <string name="iptv_player_notice_torrent_only">"এই শিরোনাম শুধু পিয়ার-টু-পিয়ার টরেন্ট হিসেবে আছে, যা তালিকা চ্যানেল এখনও চালাতে পারে না"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_live">"লাইভ"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

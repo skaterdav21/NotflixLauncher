@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Αθλητικά</string>
+    <string name="remote_no_previous_channel">Δείτε πρώτα άλλο κανάλι.</string>
+    <string name="remote_button_stop">Διακοπή</string>
+    <string name="remote_action_next_channel">Επόμενο κανάλι</string>
+    <string name="remote_action_previous_channel">Προηγούμενο κανάλι στη λίστα</string>
+</resources>

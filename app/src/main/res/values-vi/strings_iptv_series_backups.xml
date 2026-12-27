@@ -23,4 +23,7 @@
     <string name="iptv_recordings_watched">Đã xem</string>
     <string name="iptv_recordings_new">MỚI</string>
     <string name="iptv_recordings_breadcrumb">Bản ghi  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="other">"Và %d bản đang ghi khác"</item>
+    </plurals>
 </resources>

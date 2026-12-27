@@ -47,17 +47,19 @@ interface LauncherEntryPoint {
 internal fun launcherApps(context: Context): InstalledAppsRepository =
     EntryPointAccessors.fromApplication(context.applicationContext, LauncherEntryPoint::class.java).installedAppsRepository()
 
-/** Settings → Menu & Features → Now Playing. Kept on this device. */
+/** Settings → Sidebar → Now Playing. Kept on this device. */
 object LauncherNowPlayingSettings {
     private const val PREFS = "launcher_now_playing"
     private const val KEY_IN_MENU = "playing_app_in_menu"
     private const val KEY_CARD = "card_on_home"
     private const val KEY_DOTS = "playing_dots"
+    private const val KEY_RESUME = "resume_after_video"
 
     @Volatile private var loaded = false
     private val _inMenu = MutableStateFlow(true)
     private val _card = MutableStateFlow(true)
     private val _dots = MutableStateFlow(true)
+    private val _resume = MutableStateFlow(false)
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -69,12 +71,13 @@ object LauncherNowPlayingSettings {
             _inMenu.value = p.getBoolean(KEY_IN_MENU, true)
             _card.value = p.getBoolean(KEY_CARD, true)
             _dots.value = p.getBoolean(KEY_DOTS, true)
+            _resume.value = p.getBoolean(KEY_RESUME, false)
             loaded = true
         }
     }
 
     /** Settings Sync wrote this from another TV: read it again. */
-    fun reload(context: Context) { loaded = false; load(context) }
+    fun reload(context: Context) { loaded = false; load(context); NowPlayingControls.reload(context) }
 
     /** Another app playing in the background shows in the side menu. */
     fun playingAppInMenu(context: Context): StateFlow<Boolean> { load(context); return _inMenu.asStateFlow() }
@@ -82,8 +85,15 @@ object LauncherNowPlayingSettings {
     /** The Now playing card in Home's top bar. */
     fun cardOnHome(context: Context): StateFlow<Boolean> { load(context); return _card.asStateFlow() }
 
-    /** The small dot on whatever is playing in the side menu (an app, Music or OneTube). */
+    /** The small dot on whatever is playing in the side menu (an app, Music or nuTube). */
     fun playingDots(context: Context): StateFlow<Boolean> { load(context); return _dots.asStateFlow() }
+
+    /** The audio a video interrupted starts again by itself after the video (off: it waits, paused, on the card). */
+    fun resumeAfterVideo(context: Context): StateFlow<Boolean> { load(context); return _resume.asStateFlow() }
+
+    fun setResumeAfterVideo(context: Context, on: Boolean) {
+        load(context); _resume.value = on; prefs(context).edit().putBoolean(KEY_RESUME, on).apply()
+    }
 
     fun setPlayingDots(context: Context, on: Boolean) {
         load(context); _dots.value = on; prefs(context).edit().putBoolean(KEY_DOTS, on).apply()
@@ -98,7 +108,7 @@ object LauncherNowPlayingSettings {
     }
 }
 
-/** Pinned apps in the side menu's page order (Menu & Features → Pages), kept in it as "app:<package>". */
+/** Pinned apps in the side menu's page order (Sidebar → Pages), kept in it as "app:<package>". */
 object LauncherMenuOrder {
     const val APP_PREFIX = "app:"
 
@@ -134,7 +144,7 @@ class LauncherMenu(
     private val pinned: List<String>,
     private val items: Map<String, DrawerItem>,
     private val playingApp: String?,
-    /** Music or OneTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
+    /** Music or nuTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
     val playingPage: String?
 ) {
     /** The page order with pinned apps in it. */
@@ -178,10 +188,11 @@ fun rememberLauncherMenu(): LauncherMenu {
     }
     val playingApp = liveInMenu ?: lingering
     val playingLeaving = liveInMenu == null && leaving
-    // Nuvio's own audio: the dot goes on Music, or on OneTube for a video carried on as audio, while it plays.
+    // Nuvio's own audio: the dot goes on Music, or on nuTube for a video carried on as audio, while it plays.
     val playingPage = when (NowPlaying.inApp.collectAsState().value?.takeIf { dots && it.isPlaying }?.source) {
         NowPlayingSource.MUSIC -> SideMenuPages.MUSIC
-        NowPlayingSource.ONETUBE -> SideMenuPages.YOUTUBE
+        NowPlayingSource.RADIO -> SideMenuPages.RADIO
+        NowPlayingSource.NUTUBE -> SideMenuPages.YOUTUBE
         else -> null
     }
     val packages = remember(pinned, playingApp) { (pinned + listOfNotNull(playingApp)).distinct() }
@@ -227,7 +238,7 @@ object LauncherMenuActions {
     }
 }
 
-/** Menu & Features → Pages: pinned apps, by name, and unpinning. */
+/** Sidebar → Pages: pinned apps, by name, and unpinning. */
 class PinnedPages(
     val pinned: List<String>,
     private val names: Map<String, String>,

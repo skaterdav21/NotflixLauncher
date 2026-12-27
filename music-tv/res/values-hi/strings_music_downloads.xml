@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">गाने इसमें सहेजें</string>
+    <string name="music_dl_save_songs_hint">डाउनलोड किए गाने कहाँ जाते हैं। अलग फ़ोल्डर न चुनने पर वे अन्य डाउनलोड के साथ रहते हैं।</string>
+    <string name="music_dl_downloaded">डाउनलोड हो गया</string>
+    <string name="music_dl_downloading_pct">डाउनलोड हो रहा है %1$d%%</string>
+    <string name="music_dl_on_this_tv">इस टीवी पर</string>
+    <string name="music_dl_remove_album">%2$s के %1$d डाउनलोड किए गाने हटाता है।</string>
+    <string name="music_dl_local_subtitle">आपके डाउनलोड किए गाने और इस टीवी व USB ड्राइव का संगीत</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">%d गाना</item>
+        <item quantity="other">%d गाने</item>
+    </plurals>
+</resources>

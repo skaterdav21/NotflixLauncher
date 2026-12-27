@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Запис «%1$s» до %2$s</string>
     <string name="iptv_vm_storage_unavailable">сховище недоступне</string>
     <string name="iptv_vm_rec_start_failed">Не вдалося почати запис «%1$s»: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"зупинки вручну"</string>
 </resources>

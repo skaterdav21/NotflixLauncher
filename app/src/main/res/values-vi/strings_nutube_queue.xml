@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Phát tiếp theo</string>
+    <string name="nutube_queue_add">Thêm vào hàng đợi</string>
+    <string name="nutube_queue_remove">Xóa khỏi hàng đợi</string>
+    <string name="nutube_queue_added">Đã thêm vào hàng đợi</string>
+    <string name="nutube_queue_play">Phát hàng đợi</string>
+    <string name="nutube_share">Chia sẻ</string>
+</resources>

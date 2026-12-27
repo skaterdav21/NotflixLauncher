@@ -25,9 +25,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.sync.Mutex
@@ -43,9 +43,10 @@ class ProfileManager internal constructor(
     private val factory: ProfileDataStoreFactory,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
     private val context: Context,
-    private val watchStats: WatchStatsRepository,
-    private val offlineVideos: NotflixOfflineVideos? = null,
-    private val dispatcher: CoroutineDispatcher
+    private val dispatcher: CoroutineDispatcher,
+    /** Live TV fork: a removed profile's Watch Stats go with it (null in tests). */
+    private val watchStats: WatchStatsRepository? = null,
+    private val offlineVideos: NotflixOfflineVideos? = null
 ) {
     @Inject
     constructor(
@@ -54,8 +55,9 @@ class ProfileManager internal constructor(
         credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
         @ApplicationContext context: Context,
         watchStats: WatchStatsRepository,
-        offlineVideos: NotflixOfflineVideos
-    ) : this(profileDataStore, factory, credentialStores, context, watchStats, offlineVideos, Dispatchers.IO)
+        // Default only for tests; Hilt always passes it.
+        offlineVideos: NotflixOfflineVideos? = null
+    ) : this(profileDataStore, factory, credentialStores, context, Dispatchers.IO, watchStats, offlineVideos)
 
     companion object {
         const val MAX_PROFILES = 6
@@ -283,7 +285,7 @@ class ProfileManager internal constructor(
     private suspend fun removeLocalProfileData(id: Int) = withContext(dispatcher) {
         if (id == 1) return@withContext
         try {
-            watchStats.clearProfile(id)
+            watchStats?.clearProfile(id)
         } catch (failure: IOException) {
             Log.w("ProfileManager", "Could not clear watch stats before removing profile data", failure)
         }
@@ -301,6 +303,7 @@ class ProfileManager internal constructor(
 
     /** Runs on [dispatcher], from [removeLocalProfileData]. */
     private suspend fun deleteProfileDataAsync(profileId: Int) {
+        com.nuvio.tv.core.apps.RecentApps.forget(context, profileId)
         if (profileId == 1) return
 
         VpnPlaybackProtection.removeUserProfile(profileId)
@@ -312,7 +315,9 @@ class ProfileManager internal constructor(
         if (dataStoreDir.exists()) {
             dataStoreDir.listFiles()?.forEach { file ->
                 // Shadow copies too: a store that fails to parse is restored from its .bak.
-                if (file.name.endsWith(suffixWithExtension) || file.name.endsWith("$suffixWithExtension.bak")) {
+                if (file.name.endsWith(suffixWithExtension) ||
+                    file.name.endsWith("$suffixWithExtension.bak") ||
+                    file.name.endsWith("$suffixWithExtension.bak.tmp")) {
                     file.delete()
                 }
             }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Slika u slici</string>
+    <string name="pip_full_screen">Cijeli ekran</string>
+    <string name="pip_move">Pomakni prozor</string>
+    <string name="pip_close">Zatvori</string>
+    <string name="pip_hold_back_hint">Drži &lt;b&gt;Nazad&lt;/b&gt; za kontrole</string>
+    <string name="pip_size_title">Veličina slike u slici</string>
+    <string name="pip_size_sub">Veličina malog prozora za nuTube i TV uživo. Dok je na ekranu, drži Nazad za njegovu dugmad: pauza, cijeli ekran, pomjeranje i zatvaranje.</string>
+    <string name="pip_size_small">Malo</string>
+    <string name="pip_size_medium">Srednje</string>
+    <string name="pip_size_large">Veliko</string>
+</resources>

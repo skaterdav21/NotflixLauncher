@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Retirer des catégories favorites</string>
+    <string name="live_category_favorite">Ajouter aux catégories favorites</string>
+    <string name="live_leagues_top">Grands championnats</string>
+    <string name="live_leagues_international">Coupes internationales et continentales</string>
+    <string name="live_leagues_club_cups">Coupes des clubs</string>
+    <string name="live_leagues_national">Tournois des équipes nationales</string>
+    <string name="live_leagues_domestic">Grands championnats et coupes nationales</string>
+    <string name="live_leagues_womens_football">Football féminin</string>
+    <string name="live_leagues_all_mens">Toutes les compétitions masculines</string>
+    <string name="live_leagues_all_womens">Toutes les compétitions féminines</string>
+    <string name="live_leagues_mens">Compétitions masculines</string>
+    <string name="live_leagues_womens">Compétitions féminines</string>
+    <string name="live_leagues_hide_all">Masquer toutes les compétitions</string>
+    <string name="live_leagues_show_all">Afficher toutes les compétitions</string>
+    <string name="live_in_the_bar">Dans la barre</string>
+    <string name="live_not_in_the_bar">Hors de la barre</string>
+    <string name="live_official_trailer">Bande-annonce officielle</string>
+    <string name="live_next_event">PROCHAIN ÉVÉNEMENT · %1$s</string>
+    <string name="live_showing_it">LE DIFFUSE</string>
+    <string name="live_maybe_showing">PEUT-ÊTRE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Cet appareil n\'a pas de sélecteur de fichiers système. Essayez Sur cet appareil.</string>
+</resources>

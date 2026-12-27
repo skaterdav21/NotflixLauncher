@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Toate</string>
+    <string name="nutube_search_videos">Videoclipuri</string>
+    <string name="nutube_subs_all">Toate</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Cele mai noi</string>
+    <string name="nutube_subs_latest_videos">Cele mai noi videoclipuri</string>
+    <string name="nutube_subs_most_relevant">Cele mai relevante</string>
+    <string name="nutube_like">Îmi place</string>
+    <string name="nutube_video_actions">Acțiuni video, comentarii și playlisturi</string>
+    <string name="media_music_open_failed">Muzică nu s-a putut deschide. Încearcă din nou.</string>
+    <string name="nutube_comment_likes">Aprecieri</string>
+    <string name="nutube_comment_liked">Ți-a plăcut</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s răspuns</item>
+        <item quantity="few">%1$s răspunsuri</item>
+        <item quantity="other">%1$s de răspunsuri</item>
+    </plurals>
+</resources>

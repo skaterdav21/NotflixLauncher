@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">运动</string>
+    <string name="remote_no_previous_channel">先观看其他频道。</string>
+    <string name="remote_button_stop">停止</string>
+    <string name="remote_action_next_channel">下一个频道</string>
+    <string name="remote_action_previous_channel">列表中的上一个频道</string>
+</resources>

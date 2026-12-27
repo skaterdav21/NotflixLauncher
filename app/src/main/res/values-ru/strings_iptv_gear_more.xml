@@ -14,4 +14,7 @@
     <string name="iptv_gp_your_group">"Ваша группа"</string>
     <string name="iptv_gp_group_not_found">"Группа не найдена"</string>
     <string name="iptv_gp_not_in_playlists">"Сейчас её нет в ваших плейлистах"</string>
+    <string name="iptv_gp_nutube_go_to">"На телефоне или компьютере перейдите на %1$s и введите:"</string>
+    <string name="iptv_gp_nutube_connected">"Ваш аккаунт nuTube подключён"</string>
+    <string name="iptv_gp_nutube_get_code">"Получите код для ввода на youtube.com/activate"</string>
 </resources>

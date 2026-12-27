@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -31,9 +30,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -41,11 +41,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
+import androidx.core.graphics.drawable.toBitmap
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -58,6 +54,10 @@ import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+
+private const val APP_ICON_PX = 144
 
 @Composable
 internal fun AppIconPickerDialog(
@@ -148,28 +148,14 @@ internal fun AppIconChangeConfirmationDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
-                onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+            NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss, modifier = Modifier.weight(1f))
+            NuvioActionButton(
+                text = stringResource(android.R.string.ok),
                 onClick = onConfirm,
-                modifier = Modifier.mobileTap(onClick = { onConfirm() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .weight(1f)
-                    .focusRequester(confirmFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(android.R.string.ok))
-            }
+                    .focusRequester(confirmFocusRequester)
+            )
         }
     }
 }
@@ -183,43 +169,26 @@ private fun AppIconOptionCard(
     modifier: Modifier = Modifier,
     colouredLauncher: Boolean = false
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val context = LocalContext.current
+    val shape = RoundedCornerShape(NuvioTheme.radii.md)
     var focused by remember { mutableStateOf(false) }
-    Card(
+    NuvioRowCard(
         onClick = { if (enabled) onClick() },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .alpha(if (enabled) 1f else 0.55f)
             .onFocusChanged { focused = it.isFocused }
             .semantics {
                 role = Role.RadioButton
                 this.selected = selected
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            border = if (selected) {
-                Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                    shape = shape
-                )
-            } else {
-                Border.None
-            },
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = shape
-            )
-        ),
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = shape,
+        edge = if (selected) NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline) else null // theme-check: ok: the choice in use, not the highlight
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
             val bannerModifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(16f / 9f)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(NuvioTheme.radii.sm))
             if (focused) {
                 AppIconSplashPreview(option, colouredLauncher, bannerModifier)
             } else {
@@ -238,12 +207,15 @@ private fun AppIconOptionCard(
                     .padding(top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Image(
-                    painter = painterResource(option.iconResource),
+                val icon = remember(context, option) {
+                    context.getDrawable(option.iconResource)?.toBitmap(APP_ICON_PX, APP_ICON_PX)?.asImageBitmap()
+                }
+                if (icon != null) Image(
+                    bitmap = icon,
                     contentDescription = null,
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(7.dp)),
+                        .clip(RoundedCornerShape(7.dp)), // theme-check: ok: the app icon's own corner
                     contentScale = ContentScale.Fit
                 )
                 Spacer(modifier = Modifier.width(8.dp))

@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Ez az időpont már elmúlt. Válassz későbbi napot vagy időpontot.</string>
     <string name="iptv_mr_bad_time">Nem sikerült időpontként értelmezni ezt: „%1$s”. Próbáld így: 8:30 PM vagy 20:30.</string>
     <string name="iptv_mr_set">Beállítás</string>
+    <string name="iptv_mr_repeat_note">"Minden héten felvesz ezeken a napokon, amíg le nem állítod a Felvételeknél."</string>
 </resources>

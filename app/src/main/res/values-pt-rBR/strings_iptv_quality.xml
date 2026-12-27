@@ -5,4 +5,20 @@
     <string name="stream_sort_best_first">Melhor qualidade primeiro</string>
     <string name="quality_low_groups_push_down">Mover para o fim</string>
     <string name="quality_low_groups_hide">Ocultar</string>
+    <string name="autoplay_mode_quality">"Melhor qualidade"</string>
+    <string name="quality_rules_title">"Regras de qualidade"</string>
+    <string name="stream_sort_sources">"Ordenar fontes"</string>
+    <string name="stream_sort_sources_sub">"A ordem da lista de fontes."</string>
+    <string name="stream_sort_source_order">"Ordem das fontes"</string>
+    <string name="stream_sort_source_order_desc">"Como cada fonte as envia."</string>
+    <string name="quality_low_groups_title">"Grupos de release de baixa qualidade"</string>
+    <string name="quality_low_groups_normal">"Tratar como os demais"</string>
+    <string name="quality_trusted_groups_title">"Grupos de release confiáveis"</string>
+    <string name="quality_rules_reset_title">"Restaurar o recomendado"</string>
+    <string name="autoplay_mode_quality_desc">"Toca a melhor fonte segundo suas Regras de qualidade: resolução, fonte, grupos confiáveis, HDR e áudio."</string>
+    <string name="quality_rules_subtitle">"O que a Melhor qualidade escolhe e como ordena, para todas as fontes."</string>
+    <string name="stream_sort_best_first_desc">"Classificados pelas suas Regras de qualidade. Links excluídos pelas regras não são listados."</string>
+    <string name="quality_low_groups_subtitle">"Grupos conhecidos por releases ruins ou falsos (lista do TRaSH Guides)."</string>
+    <string name="quality_trusted_groups_subtitle">"Os melhores primeiro. Começa com a lista do TRaSH Guides. Limpe para recuperá-la."</string>
+    <string name="quality_rules_reset_subtitle">"Volta todas as Regras de qualidade à configuração recomendada."</string>
 </resources>

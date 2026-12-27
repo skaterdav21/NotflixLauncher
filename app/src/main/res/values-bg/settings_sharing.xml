@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профили и синхронизация</string>
+    <string name="settings_sharing_title">Акаънт &amp; Профили</string>
     <string name="sharing_subtitle">Изберете кои профили използват всяка настройка и кои настройки да отидат на другите ви устройства.</string>
     <string name="sharing_copy_subtitle">Копирайте избраните настройки в други профили еднократно. Проверявате ги, преди нещо да се промени.</string>
     <string name="sharing_back">Назад</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Прилагане на копието</string>
     <string name="sharing_managed_separately">Управлява се отделно</string>
     <string name="sharing_use_for">Използвайте тази настройка за</string>
-    <string name="sharing_use_for_device_wide">Вече е еднаква за всеки профил на този телевизор.</string>
+    <string name="sharing_use_for_device_wide">Вече е еднаква за всеки профил на това устройство.</string>
     <string name="sharing_use_for_note">Всички профили споделят една стойност. Профил, зададен на Този профил, запазва своята.</string>
     <string name="sharing_all_profiles">Всички профили</string>
     <string name="sharing_this_profile">Този профил</string>
-    <string name="sharing_kept_on_device">Запазено на този телевизор</string>
+    <string name="sharing_kept_on_device">Запазено на това устройство</string>
     <string name="sharing_sync_devices">Синхронизиране с други устройства</string>
     <string name="sharing_sync_performance_note">Изключено, освен ако не го включите: може да повлияе на скоростта, паметта, мястото за съхранение или какво може да възпроизвежда този телевизор.</string>
     <string name="sharing_sync_note">Изпратете тази настройка на същия профил на другите ви телевизори и телефони.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Намерете настройка по име.</string>
     <string name="sharing_search_hint">Име на настройката</string>
     <string name="sharing_search_confirm">Търсене</string>
-    <string name="sharing_device_only">Само този телевизор</string>
+    <string name="sharing_device_only">Само това устройство</string>
     <string name="sharing_syncs">Синхронизира се</string>
     <string name="sharing_no_sync">Не се синхронизира</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Настройка</string>
     <string name="sharing_group_sync">Синхронизиране с другите ви устройства</string>
     <string name="sharing_group_sync_off">Синхронизацията на настройките е изключена. Включете я в настройките на Live TV, за да синхронизирате между устройствата.</string>
-    <string name="sharing_group_profiles">Профили на този телевизор</string>
+    <string name="sharing_group_profiles">Профили на това устройство</string>
     <string name="sharing_group_settings">Всички настройки</string>
     <string name="sharing_part_open">Избор на отделни настройки</string>
     <string name="sharing_part_whole">Синхронизиране на всички тези</string>
     <string name="sharing_choose_what_syncs">Избор какво се синхронизира</string>
-    <string name="sharing_choose_what_syncs_summary">Отваря Профили и синхронизация, където можете да изберете и отделни настройки.</string>
+    <string name="sharing_choose_what_syncs_summary">Отваря Акаънт &amp; Профили, където можете да изберете и отделни настройки.</string>
     <string name="sharing_choose_settings">Избор на настройки…</string>
-    <string name="sharing_choose_settings_summary">Копирайте само някои настройки, в Настройки › Профили и синхронизация.</string>
+    <string name="sharing_choose_settings_summary">Копирайте само някои настройки, в Настройки › Акаънт &amp; Профили.</string>
     <string name="sharing_err_main_profile_change">Отворете основния профил, за да промените други профили.</string>
     <string name="sharing_err_profile_removed">Този профил беше премахнат.</string>
     <string name="sharing_err_not_saved">Настройките не можаха да се запазят.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Акаунтът или профилът се промени по време на копирането.</string>
     <string name="sharing_err_busy">Настройките се възстановяват или копират. Опитайте отново.</string>
     <string name="sharing_err_try_again">Изборите ви се промениха междувременно. Опитайте отново.</string>
-    <string name="sharing_err_not_saved_device">Изборите ви не можаха да се запазят на този телевизор.</string>
+    <string name="sharing_err_not_saved_device">Изборите ви не можаха да се запазят на това устройство.</string>
     <string name="sharing_selected_count">%1$d избрани</string>
     <string name="sharing_parts_on">%1$d от %2$d включени</string>
     <string name="sharing_cat_profiles">Профили и родителски контрол</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Фон на героя на цял екран (модерно оформление)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">„Следващо“ от най-далечния гледан епизод</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Предпочитане на подробности от добавки пред вградените</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Бутон за случаен епизод</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Откриване в Търсене</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Показване на неизлъчени епизоди в „Следващо“</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">„Следващо“ от най-далечния епизод (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Източник на оценките</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Каталог за откриване</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Показване на коментари на страниците с подробности</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Показване на неизлъчени епизоди в „Следващо“ (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl: предпочитание за аниме ID</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Плъгини</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Предпочитана debrid услуга</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">API ключ за Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">API ключ за AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">API ключ за Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Хранилища с плъгини</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Настройки на скреперите</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d настройка</item>
         <item quantity="other">%d настройки</item>
     </plurals>
+    <string name="sharing_page_subtitle">Профилите на това устройство, синхронизирането с другите ви устройства и резервните копия на едно място.</string>
+    <string name="sharing_section_profiles">Профили</string>
+    <string name="sharing_section_profiles_summary">Управлявайте профили и копирайте настройки между тях</string>
+    <string name="sharing_manage_profiles_summary">Добавяйте, редактирайте, изтривайте и заключвайте профили.</string>
+    <string name="sharing_section_backups">Резервни копия</string>
+    <string name="sharing_section_choices">Избор за всяка настройка</string>
+    <string name="sharing_section_choices_summary">Кои настройки профилите споделят и кои се синхронизират</string>
+    <string name="sharing_more">Още</string>
+    <string name="sharing_copy_choose_label">Настройки за копиране</string>
+    <string name="sharing_drive_disconnect">Спри да използваш Google Диск</string>
+    <string name="live_sync_shortcut_title">Синхронизиране и резервни копия</string>
+    <string name="live_sync_shortcut_on">Синхронизирането е включено</string>
+    <string name="live_sync_shortcut_off">Синхронизирането е изключено</string>
+    <string name="live_sync_shortcut_opens">Отваря Настройки › Профили и синхронизация</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER следва цвета на иконата"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Включване на скритите групи</string>
+    <string name="sharing_err_dest_removed">Профил за дестинация беше премахнат. Изберете отново дестинациите.</string>
+    <string name="sharing_err_profile_changed_review">Профил беше променен. Прегледайте отново копието.</string>
+    <string name="sharing_err_dest_profile_removed">Профил за дестинация беше премахнат.</string>
+    <string name="sharing_err_playback_backup_restore">Архивът с настройки за възпроизвеждане не можа да се възстанови. Проверете настройките му.</string>
+    <string name="sharing_group_all">Всички настройки в тази група</string>
+    <string name="sharing_group_all_note">Променя всички настройки в групата наведнъж. Настройките, които остават на това устройство, не се променят.</string>
+    <string name="sharing_value_mixed">Смесено</string>
+    <string name="sharing_sec_playlists">Плейлисти</string>
+    <string name="sharing_sec_backup_channels">Резервни канали</string>
+    <string name="sharing_sec_channel_list_look">Изглед на списъка с канали</string>
+    <string name="sharing_sec_play_bar">Лента за възпроизвеждане и Бързи канали</string>
+    <string name="sharing_sec_search">Търсене</string>
+    <string name="sharing_sec_start_up">Стартиране и смяна на канали</string>
+    <string name="sharing_sec_tv_home_screen">Начален екран на телевизора</string>
+    <string name="sharing_sec_audio_output">Аудиоизход</string>
+    <string name="sharing_sec_video_hdr">Видео и HDR</string>
+    <string name="sharing_sec_sources_autoplay">Източници, автоматично пускане и следващ епизод</string>
+    <string name="sharing_sec_subtitle_look">Изглед на субтитрите</string>
+    <string name="sharing_f_live_search_start_guide">Раздел за търсене от справочника</string>
+    <string name="sharing_f_live_search_start_ondemand">Раздел за търсене от По поискване</string>
+    <string name="sharing_f_live_search_everything_catalog">Всичко включва филми и сериали</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Линия над nuTube</string>
 </resources>

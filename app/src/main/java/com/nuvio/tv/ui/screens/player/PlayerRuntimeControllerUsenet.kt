@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.core.usenet.UsenetSidecar
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -37,7 +38,7 @@ internal fun PlayerRuntimeController.resolveUsenetForSwitch(
         } catch (e: CancellationException) { throw e
         } catch (e: Exception) {
             debridResolveJob = null
-            val message = e.message ?: context.getString(com.nuvio.tv.R.string.usenet_failed)
+            val message = plainError(context, e, context.getString(com.nuvio.tv.R.string.usenet_failed))
             _uiState.update {
                 if (fromEpisodePanel) it.copy(isLoadingEpisodeStreams = false, episodeStreamsError = message)
                 else it.copy(isLoadingSourceStreams = false, sourceStreamsError = message)

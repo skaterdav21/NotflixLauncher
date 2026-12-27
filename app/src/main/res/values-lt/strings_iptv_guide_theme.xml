@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Žemyn – skaityti daugiau"</string>
+    <string name="iptv_gt_read_up">"▲  Aukštyn – grįžti"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Aukštyn / žemyn – skaityti"</string>
+    <string name="iptv_gt_kind_show">"Laida"</string>
+    <string name="iptv_gt_recording">"Įrašymas"</string>
+    <string name="iptv_gt_hours_part">"%1$s val."</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d sąrašas"</item>
+        <item quantity="few">"%1$d sąrašai"</item>
+        <item quantity="many">"%1$d sąrašo"</item>
+        <item quantity="other">"%1$d sąrašų"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"Pasirinkta %1$d iš %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Prijunkite telefoną prie to paties Wi-Fi kaip šis televizorius.\n2. Nuskaitykite kodą telefono kamera.\n3. Įklijuokite logotipo žiniatinklio adresą ir paspauskite „Siųsti į televizorių“."</string>
+    <string name="iptv_gt_updating">"Atnaujinama Live TV…"</string>
+    <string name="iptv_gt_from_time">"Nuo %1$s"</string>
+    <string name="iptv_gt_live_time">"Tiesiogiai %1$s"</string>
+    <string name="iptv_gt_behind_live">"Atsilieka %1$s"</string>
+    <string name="iptv_gt_key_back">"ATGAL"</string>
+    <string name="iptv_gt_key_switch_list">"keisti sąrašą"</string>
+    <string name="iptv_gt_key_pick_list">"rinktis sąrašą"</string>
+    <string name="iptv_gt_key_next_list">"kitas sąrašas"</string>
+    <string name="iptv_gt_key_games">"rungtynės"</string>
+    <string name="iptv_gt_key_channels">"kanalai"</string>
+    <string name="iptv_gt_key_game_info">"rungtynių informacija ar kanalas"</string>
+    <string name="iptv_gt_key_watch">"žiūrėti"</string>
+    <string name="iptv_gt_key_close_row">"uždaryti eilutę"</string>
+    <string name="iptv_gt_now_watching">"●  Dabar žiūrite: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s šiuo metu atkurti negalima"</string>
+    <string name="iptv_gt_last_channel">"paskutinis kanalas"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" nenurodė savo laiko juostos, todėl įrašai gali prasidėti netinkamu laiku. Pasirinkite ją grojaraščio meniu nustatymuose, ties archyvo laiko juosta"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kan."</string>
+</resources>

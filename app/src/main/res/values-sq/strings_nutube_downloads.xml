@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Shkarko</string>
+    <string name="nutube_downloaded">U shkarkua</string>
+    <string name="nutube_dl_where_shown">U ruajt te Shkarkimet › Videot</string>
+    <string name="nutube_dl_saved">U ruajt te Shkarkimet</string>
+    <string name="nutube_dl_in_progress">Po shkarkohet…</string>
+    <string name="nutube_dl_finding">Po gjenden cilësitë…</string>
+    <string name="nutube_dl_save_to">Ruaj te</string>
+    <string name="nutube_dl_save_videos_to">Ku të ruhen videot e nuTube</string>
+    <string name="nutube_dl_save_videos_hint">Ku shkojnë shkarkimet e nuTube. Nëse nuk zgjedh dosje të veçantë, shkojnë me shkarkimet e tjera.</string>
+    <string name="nutube_dl_same_as_downloads">Njësoj si Filma dhe seriale</string>
+    <string name="nutube_dl_own_folder">Dosje e veçantë</string>
+    <string name="nutube_dl_videos">Videot</string>
+    <string name="nutube_dl_none_saved">Ende nuk është shkarkuar asnjë video. Përdor “Shkarko” në luajtësin e nuTube.</string>
+    <string name="nutube_dl_watched">E parë %1$d%%</string>
+    <string name="nutube_dl_resume">Vazhdo</string>
+    <string name="nutube_dl_play_from_start">Luaj nga fillimi</string>
+    <string name="nutube_dl_open_channel">Hap kanalin</string>
+    <string name="nutube_dl_err_expired">Lidhja e shkarkimit për këtë video ka skaduar. Hape në nuTube dhe zgjidh sërish Shkarko.</string>
+    <string name="nutube_dl_err_sound">Kjo video nuk ka skedar zëri për t’u ruajtur.</string>
+    <string name="nutube_dl_err_live">Transmetimet direkte nuk mund të shkarkohen.</string>
+    <string name="nutube_dl_err_none">Kjo video nuk mund të shkarkohet.</string>
+</resources>

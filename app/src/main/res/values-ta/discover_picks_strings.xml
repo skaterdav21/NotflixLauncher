@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_picks_why_person_keyword">நீங்கள் %1$s, %2$s ஆகியவற்றை விரும்புவதால்</string>
+    <string name="discover_picks_why_person_loved">நீங்கள் %1$s ஐ விரும்புவதால்</string>
+    <string name="discover_picks_why_person">நீங்கள் அடிக்கடி %1$s பார்க்கிறீர்கள்</string>
+    <string name="discover_picks_why_keyword">உங்களுக்கு %1$s பிடிப்பதால்</string>
+    <string name="discover_picks_why_stretch">கொஞ்சம் வித்தியாசமான ஒன்று</string>
+    <string name="discover_picks_row_genre_language">%2$s இல் %1$s</string>
+    <string name="discover_picks_row_genre_keyword">%1$s: %2$s</string>
+    <string name="discover_picks_row_genre">மேலும் %1$s</string>
+    <string name="discover_picks_row_new">உங்களுக்குப் புதியவை</string>
+    <string name="discover_picks_row_trending">உங்களுக்கான பிரபலமானவை</string>
+    <string name="discover_picks_row_language">%1$s இல் பிரபலம்</string>
+    <string name="discover_picks_quick_title">பிடித்த ஐந்தைத் தேர்ந்தெடுங்கள்</string>
+    <string name="discover_picks_quick_sub">இது Discover-க்கு நல்ல தொடக்கம் தரும். \'உங்கள் ரசனை\' இல் எப்போதும் மாற்றலாம்.</string>
+    <string name="discover_picks_quick_row_sub">உங்களுக்குப் பிடித்ததை Discover-க்குக் கற்றுக்கொடுக்க விரைவான வழி</string>
+    <string name="discover_picks_quick_count">%2$d இல் %1$d</string>
+    <string name="discover_picks_quick_done">முடிந்தது</string>
+    <string name="discover_picks_quick_skip">தவிர்</string>
+    <string name="discover_picks_words_title">சொற்களில் உங்கள் ரசனை</string>
+    <string name="discover_picks_words_row_sub">AI விசை இருந்தால்: திருத்தக்கூடிய விவரிப்பும் AI வரிசைப்படுத்தலும்</string>
+    <string name="discover_picks_words_sub">நீங்கள் மதிப்பிட்ட தலைப்புகளிலிருந்து உங்கள் AI எழுதியது. திருத்தலாம். Ask, AI வரிசைப்படுத்தல் இரண்டும் இதைப் பயன்படுத்தும்.</string>
+    <string name="discover_picks_words_empty">இன்னும் எதுவும் இல்லை. நீங்களே எழுதுங்கள், அல்லது நீங்கள் மதிப்பிட்ட தலைப்புகளிலிருந்து AI எழுதட்டும்.</string>
+    <string name="discover_picks_words_edit">திருத்து</string>
+    <string name="discover_picks_words_write">மீண்டும் எழுது</string>
+    <string name="discover_picks_words_writing">எழுதப்படுகிறது…</string>
+    <string name="discover_picks_words_remove">அகற்று</string>
+    <string name="discover_picks_sort_title">AI என் தேர்வுகளை வரிசைப்படுத்தட்டும்</string>
+    <string name="discover_picks_sort_sub">உங்கள் விசையுடன் வாரத்துக்கு ஒருமுறை. Discover-இன் சொந்தத் தேர்வுகளுக்கு AI தேவையில்லை.</string>
+    <string name="discover_picks_on">இயக்கத்தில்</string>
+    <string name="discover_picks_off">முடக்கத்தில்</string>
+    <string name="discover_picks_sent">உங்கள் விசையுடன் உங்கள் AI சேவைக்குச் செல்வது: Discover கண்ட சுமார் 100 தலைப்புகள், சொற்களில் உங்கள் ரசனை, பிடித்த/பிடிக்காத தலைப்புகள், விலக்கிய வகைகள். முழு வரலாறு செல்லாது.</string>
+    <string name="discover_picks_refine_violent">குறைந்த வன்முறை</string>
+    <string name="discover_picks_refine_older">பழையவை</string>
+    <string name="discover_picks_refine_newer">புதியவை</string>
+    <string name="discover_picks_refine_lighter">இலகுவான ஒன்று</string>
+</resources>

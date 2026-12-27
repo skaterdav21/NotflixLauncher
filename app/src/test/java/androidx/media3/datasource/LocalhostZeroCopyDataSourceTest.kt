@@ -144,7 +144,7 @@ class LocalhostZeroCopyDataSourceTest {
 
         thread {
             try {
-                val client = serverSocket.accept()
+                val client = serverSocket.accept().also { it.readRequest() }
                 val out = client.getOutputStream()
                 val fullPayload = responseHeaders.toByteArray() + expectedData.toByteArray()
                 out.write(fullPayload)
@@ -195,11 +195,7 @@ class LocalhostZeroCopyDataSourceTest {
 
         thread {
             try {
-                val client = serverSocket.accept()
-                // Drain the request before closing so Windows does not reset the connection.
-                client.soTimeout = 3000
-                val reader = client.getInputStream().bufferedReader()
-                while (!reader.readLine().isNullOrEmpty()) { }
+                val client = serverSocket.accept().also { it.readRequest() }
                 val out = client.getOutputStream()
                 out.write(responseHeaders.toByteArray())
                 out.flush()
@@ -228,5 +224,11 @@ class LocalhostZeroCopyDataSourceTest {
             dataSource.close()
             serverSocket.close()
         }
+    }
+
+    /** Up to the blank line. Closing with the request unread makes Windows drop the connection, and the answer with it. */
+    private fun java.net.Socket.readRequest() {
+        val reader = getInputStream().bufferedReader()
+        while (!reader.readLine().isNullOrEmpty()) Unit
     }
 }

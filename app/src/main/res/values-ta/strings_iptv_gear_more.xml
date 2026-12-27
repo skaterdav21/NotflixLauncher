@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ நேரத்தை மாற்றவும்</string>
     <string name="iptv_gp_more_captions">மேலும் வசன டிராக்குகள்</string>
     <string name="iptv_gp_until_i_stop">நான் நிறுத்தும் வரை</string>
-    <string name="iptv_gp_my_groups">\"எனது குழுக்கள்\"</string>
+    <string name="iptv_gp_my_groups">"எனது குழுக்கள்"</string>
     <string name="iptv_gp_first_list">முதல் பட்டியல்</string>
     <string name="iptv_gp_last_used">கடைசியாகப் பயன்படுத்தியது</string>
     <string name="iptv_gp_playlist_group">%1$s · பிளேலிஸ்ட் குழு</string>
     <string name="iptv_gp_your_group">உங்கள் குழு</string>
     <string name="iptv_gp_group_not_found">குழு கிடைக்கவில்லை</string>
     <string name="iptv_gp_not_in_playlists">இப்போது உங்கள் பிளேலிஸ்ட்களில் இல்லை</string>
+    <string name="iptv_gp_nutube_connected">"உங்கள் nuTube கணக்கு இணைக்கப்பட்டுள்ளது"</string>
+    <string name="iptv_gp_nutube_get_code">"youtube.com/activate-இல் உள்ளிட குறியீட்டைப் பெறவும்"</string>
+    <string name="iptv_gp_nutube_go_to">"உங்கள் ஃபோன் அல்லது கணினியில் %1$s க்குச் சென்று உள்ளிடவும்:"</string>
 </resources>

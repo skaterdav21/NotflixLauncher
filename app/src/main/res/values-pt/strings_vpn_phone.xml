@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Adicionar pelo celular"</string>
+    <string name="vpn_phone_send">"Enviar para a TV"</string>
+    <string name="vpn_phone_add_detail">"Escaneie um código QR e escolha no celular o .conf do WireGuard, o .ovpn do OpenVPN ou o ZIP de certificados"</string>
+    <string name="vpn_phone_dialog_title">"Adicionar um perfil de VPN pelo celular"</string>
+    <string name="vpn_phone_steps">"1. Conecte o celular ao mesmo Wi‑Fi desta TV.\n2. Escaneie o código com a câmera do celular.\n3. Escolha o arquivo e toque em Enviar para a TV."</string>
+    <string name="vpn_phone_no_network">"Conecte esta TV ao Wi‑Fi ou à rede de casa para adicionar um perfil de VPN pelo celular."</string>
+    <string name="vpn_phone_waiting">"Aguardando seu celular…"</string>
+    <string name="vpn_phone_received_tv">"Perfil recebido. Salvando…"</string>
+    <string name="vpn_phone_title">"Adicionar um perfil de VPN"</string>
+    <string name="vpn_phone_heading">"Enviar um perfil de VPN para a TV"</string>
+    <string name="vpn_phone_instructions">"Escolha um .conf do WireGuard, um .ovpn do OpenVPN ou um ZIP de certificados do seu provedor de VPN. A TV verifica e salva criptografado."</string>
+    <string name="vpn_phone_choose">"Escolher um arquivo"</string>
+    <string name="vpn_phone_received">"Enviado. Confira na TV."</string>
+    <string name="vpn_phone_too_large">"Esse arquivo é grande demais. Perfis de VPN têm menos de 1 MB."</string>
+    <string name="vpn_phone_nothing">"Escolha um arquivo primeiro."</string>
+    <string name="vpn_phone_private_note">"O arquivo contém suas chaves de VPN. Ele vai direto para a TV e não é salvo em nenhum outro lugar."</string>
+</resources>

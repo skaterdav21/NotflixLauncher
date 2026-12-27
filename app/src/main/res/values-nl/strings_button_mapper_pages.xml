@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Pagina\'s"</string>
+    <string name="button_mapper_page_discover">"Ontdekken"</string>
+    <string name="button_mapper_page_music">"Muziek"</string>
+    <string name="button_mapper_page_calendar">"Kalender"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Opnames"</string>
+    <string name="button_mapper_page_collections">"Collecties"</string>
+    <string name="button_mapper_open_page">"%1$s openen"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Apps-pagina"</string>
+    <string name="button_mapper_open_page_subtitle">"De pagina %1$s openen"</string>
+    <string name="button_mapper_open_quick_settings">"Snelle instellingen openen"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Snelle instellingen openen over wat er ook op het scherm staat</string>
+    <string name="button_mapper_open_google_home">"Google Home openen"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Het Google Home-paneel in Snelle instellingen openen (alleen Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Naar wat nu speelt"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Openen wat er speelt: Muziek, een nuTube-video of de app die speelt"</string>
+    <string name="button_mapper_background_audio_play_pause">"Achtergrondaudio afspelen/pauzeren"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Pauzeert of hervat wat de kaart Speelt nu op Home toont, ook onder een video"</string>
+    <string name="button_mapper_open_recent_apps">"Recente apps openen"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Het scherm met recente apps van Android openen (vereist overname van de Home-knop; niet elke tv heeft het)"</string>
+    <string name="button_mapper_page_downloads">"Downloads"</string>
+</resources>

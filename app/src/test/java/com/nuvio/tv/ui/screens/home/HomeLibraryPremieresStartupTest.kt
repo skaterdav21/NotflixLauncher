@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.parkMain
 import com.nuvio.tv.profileManagerMock
 import com.nuvio.tv.core.calendar.CalendarRepository
 import com.nuvio.tv.core.profile.ProfileManager
@@ -32,7 +33,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -58,7 +58,7 @@ class HomeLibraryPremieresStartupTest {
             viewModel.viewModelScope.coroutineContext[Job]?.cancelAndJoin()
         }
         created.clear()
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     @Test

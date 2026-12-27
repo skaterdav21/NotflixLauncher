@@ -80,4 +80,20 @@ class PlaylistAddressInputTest {
         assertEquals("http://", playlistAddressPrefix(" $bare "))
         assertEquals("http://$bare", completePlaylistAddress(" $bare "))
     }
+
+    @Test
+    fun `Use HTTPS puts https in front of an address without its own`() {
+        assertEquals("https://", playlistAddressPrefix("host:8443", https = true))
+        assertEquals("https://host:8443", completePlaylistAddress("host:8443", https = true))
+        assertEquals("a typed one wins", "http://host", completePlaylistAddress("http://host", https = true))
+        assertEquals("", completePlaylistAddress("", https = true))
+    }
+
+    @Test
+    fun `a pasted address sets the switch, and the switch takes over its scheme`() {
+        assertEquals(true, playlistAddressHttps(" HTTPS://host/a.m3u", false))
+        assertEquals(false, playlistAddressHttps("http://host/a.m3u", true))
+        assertEquals("still typing", true, playlistAddressHttps("host", true))
+        assertEquals("host/a?u=http://b", withoutPlaylistAddressScheme("https://host/a?u=http://b"))
+    }
 }

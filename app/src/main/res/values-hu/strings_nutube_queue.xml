@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Lejátszás következőként</string>
+    <string name="nutube_queue_add">Hozzáadás a várólistához</string>
+    <string name="nutube_queue_remove">Eltávolítás a várólistáról</string>
+    <string name="nutube_queue_added">Hozzáadva a várólistához</string>
+    <string name="nutube_queue_play">Várólista lejátszása</string>
+    <string name="nutube_share">Megosztás</string>
+</resources>

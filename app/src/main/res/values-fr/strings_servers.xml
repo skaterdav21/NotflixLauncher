@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Les titres de votre serveur multimédia ne peuvent pas être ajoutés à cette bibliothèque. Activez «&#160;Utiliser les métadonnées des addons&#160;» pour le serveur afin de les enregistrer ici.</string>
     <string name="library_source_servers">Serveurs</string>
     <string name="library_servers_empty_title">Aucune bibliothèque sélectionnée</string>
-    <string name="library_servers_empty_message">Choisissez les bibliothèques à afficher dans Paramètres, sous Contenu et découverte, puis Serveurs multimédias.</string>
+    <string name="library_servers_empty_message">Choisissez les bibliothèques à afficher dans Paramètres, sous Contenu &amp; Addons, puis Serveurs multimédias.</string>
     <string name="library_server_load_failed">Impossible de charger %1$s</string>
     <string name="plex_add_description">Connectez-vous avec un code sur plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Associez cette TV à votre compte Plex. Votre mot de passe Plex n’est jamais saisi ici.</string>
+    <string name="plex_sign_in_subtitle">Associez cet appareil à votre compte Plex. Votre mot de passe Plex n’est jamais saisi ici.</string>
     <string name="servers_code_starting">Obtention d’un code…</string>
     <string name="plex_code_instructions">Sur votre téléphone ou votre ordinateur, ouvrez %1$s, connectez-vous à Plex et saisissez ce code.</string>
     <string name="plex_code_waiting">En attente de la saisie du code…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Hors ligne</string>
     <string name="plex_reach_relay_detail">Plex Relay limite la qualité vidéo.</string>
-    <string name="plex_reach_offline_detail">Inaccessible depuis cette TV</string>
+    <string name="plex_reach_offline_detail">Inaccessible depuis cet appareil</string>
     <string name="plex_users_title">Choisir un utilisateur Plex Home</string>
     <string name="plex_users_subtitle">Qui regarde sur %1$s&#160;?</string>
     <string name="plex_user_admin">Administrateur</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Saisissez l’adresse à laquelle vous ouvrez Silo dans un navigateur.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Recherche de Silo…</string>
-    <string name="silo_code_subtitle">Approuvez cette TV sur %1$s depuis votre téléphone ou votre ordinateur.</string>
+    <string name="silo_code_subtitle">Approuvez cet appareil sur %1$s depuis votre téléphone ou votre ordinateur.</string>
     <string name="silo_code_instructions">Scannez le code, ou ouvrez cette adresse sur un appareil connecté et saisissez le code.</string>
     <string name="silo_code_waiting">En attente d’approbation…</string>
     <string name="silo_code_denied">Cette connexion a été refusée.</string>

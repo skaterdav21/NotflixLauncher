@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Slėpti"</string>
+    <string name="nutube_tab_hide_description">"Grąžinti galima: Nustatymai › nuTube › Matomi skirtukai"</string>
+    <string name="nutube_tab_move_hint">"Perkelkite kairėn ir dešinėn, tada paspauskite OK, kad padėtumėte"</string>
+</resources>

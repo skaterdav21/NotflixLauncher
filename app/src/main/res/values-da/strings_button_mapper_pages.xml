@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Sider"</string>
+    <string name="button_mapper_page_discover">"Opdag"</string>
+    <string name="button_mapper_page_music">"Musik"</string>
+    <string name="button_mapper_page_calendar">"Kalender"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Optagelser"</string>
+    <string name="button_mapper_page_collections">"Samlinger"</string>
+    <string name="button_mapper_open_page">"Åbn %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Apps-siden"</string>
+    <string name="button_mapper_open_page_subtitle">"Åbn siden %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Åbn Hurtige indstillinger"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Åbn Hurtige indstillinger oven på det, der er på skærmen</string>
+    <string name="button_mapper_open_google_home">"Åbn Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Åbn Google Home-panelet i Hurtige indstillinger (kun Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Gå til det, der afspilles"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Åbn det, der afspilles: Musik, en nuTube-video eller den app, der spiller"</string>
+    <string name="button_mapper_background_audio_play_pause">"Afspil/sæt baggrundslyd på pause"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Sæt det, som kortet Afspilles nu på Hjem viser, på pause eller i gang, også under en video"</string>
+    <string name="button_mapper_open_recent_apps">"Åbn seneste apps"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Åbn Androids skærm med seneste apps (kræver overtagelse af Hjem-knappen; ikke alle tv har en)"</string>
+    <string name="button_mapper_page_downloads">"Downloads"</string>
+</resources>

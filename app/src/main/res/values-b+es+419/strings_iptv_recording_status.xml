@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">"Se conservó el original: las grabaciones en carpetas compartidas no se convierten en este televisor"</string>
+    <string name="iptv_rec_hevc_couldnt_queue">"No se pudo poner en cola la conversión a HEVC: %1$s"</string>
+    <string name="iptv_rec_hevc_storage_unavailable">"almacenamiento no disponible"</string>
+    <string name="iptv_rec_hevc_cancelled">"Conversión cancelada; se conservó el original"</string>
+    <string name="iptv_rec_hevc_paused">"En pausa: la optimización de grabaciones está apagada"</string>
+    <string name="iptv_rec_hevc_waiting">"Esperando a que se detengan la reproducción y la grabación"</string>
+    <string name="iptv_rec_hevc_kept_original">"Se conservó el original: %1$s"</string>
+    <string name="iptv_rec_hevc_preparing">"Preparando conversión a HEVC"</string>
+    <string name="iptv_rec_hevc_converting">"Convirtiendo a HEVC"</string>
+    <string name="iptv_rec_hevc_saved">"%1$s guardado en HEVC"</string>
+    <string name="iptv_rec_hevc_couldnt_finish">"No se pudo terminar la conversión a HEVC: %1$s"</string>
+    <string name="iptv_rec_hevc_conversion_failed">"falló la conversión"</string>
+    <string name="iptv_rec_hevc_temp_files">"No se pudieron eliminar los archivos temporales de conversión; se conservó el original"</string>
+    <string name="iptv_rec_notif_channel">"Grabaciones"</string>
+    <string name="iptv_rec_notif_channel_desc">"Se muestra mientras Live TV está grabando"</string>
+    <string name="iptv_rec_notif_recording">"Grabando Live TV"</string>
+</resources>

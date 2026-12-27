@@ -29,13 +29,16 @@ private const val NU_HEIGHT_EM = 0.54f
 private const val NU_ASPECT = 300f / 128f
 private const val NU_GAP_EM = 0.07f
 
-/** A side menu label as text: nuTube's "nu" becomes the Nuvio logo's lettering (see [sidebarLabelInline]). */
-internal fun sidebarLabelText(text: String): AnnotatedString =
-    if (text != NUTUBE_LABEL) AnnotatedString(text)
-    else buildAnnotatedString {
+/** A label as text: the "nu" of nuTube in it becomes the Nuvio logo's lettering (see [sidebarLabelInline]). */
+internal fun sidebarLabelText(text: String): AnnotatedString {
+    val at = text.indexOf(NUTUBE_LABEL)
+    if (at < 0) return AnnotatedString(text)
+    return buildAnnotatedString {
+        append(text.take(at))
         appendInlineContent(NU_ID, "nu")
-        append(text.removePrefix("nu"))
+        append(text.drop(at + "nu".length))
     }
+}
 
 /** The pictures [sidebarLabelText] puts in a label, in the label's [color]. */
 @Composable

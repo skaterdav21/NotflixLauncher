@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Abbrechen"</string>
+    <string name="iptv_private_playlists_title">"Playlists in diesem Profil"</string>
+    <string name="iptv_private_playlists_shared_sub">"Mit den anderen Profilen geteilt. Wähle Eigene, damit Playlists, Zugangsdaten und Programmführer dieses Profils nur ihm gehören."</string>
+    <string name="iptv_private_playlists_own_sub">"Nur dieses Profil sieht seine Playlists, Zugangsdaten und Programmführer, und es sieht die geteilten nicht."</string>
+    <string name="iptv_private_playlists_shared">"Geteilt"</string>
+    <string name="iptv_private_playlists_own">"Eigene"</string>
+    <string name="iptv_private_playlists_to_own_message">"Dieses Profil sieht nur die Playlists und Programmführer, die hinzugefügt werden, während es aktiv ist, und kein anderes Profil sieht sie, weder in Live-TV noch hier in den Einstellungen. Sendernummern, Namen und Programmführer-Zuordnungen bleiben geteilt."</string>
+    <string name="iptv_private_playlists_copy">"Eigene, beginnend mit einer Kopie der geteilten"</string>
+    <string name="iptv_private_playlists_empty">"Eigene, leer beginnen"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Dieses Profil sieht wieder die geteilten Playlists. Die eigenen bleiben erhalten, weiterhin nur für dieses Profil."</string>
+    <string name="iptv_private_playlists_share">"Geteilte Playlists verwenden"</string>
+</resources>

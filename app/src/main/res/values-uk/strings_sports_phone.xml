@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Дотик: про матч  ·  Утримувати: дивитися"</string>
+    <string name="sportsui_hint_touch_window">"Дотик: про матч  ·  Утримувати: дивитися в плеєрі"</string>
+    <string name="sportsui_hold_game_touch">"Утримуйте матч або відкрийте його й виберіть канал"</string>
+</resources>

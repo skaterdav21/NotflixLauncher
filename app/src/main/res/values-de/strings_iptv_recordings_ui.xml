@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d Min. vorher</string>
     <string name="iptv_recui_no_extra">Keine Verlängerung danach</string>
     <string name="iptv_recui_min_after">+%1$d Min. danach</string>
-    <string name="iptv_recui_tab_recorded">Aufgenommen</string>
-    <string name="iptv_recui_tab_scheduled">Geplant</string>
     <string name="iptv_recui_tab_series">"Serien"</string>
     <string name="iptv_recui_empty_recorded">Noch nichts aufgenommen. Was du aufnimmst, erscheint hier.</string>
     <string name="iptv_recui_empty_scheduled">Nichts geplant. Halte im Guide OK auf einer Sendung und wähle Aufnehmen.</string>
     <string name="iptv_recui_empty_series">Keine Serien zum Aufnehmen eingestellt. Halte im Guide OK auf einer Sendung und wähle Serie aufnehmen.</string>
-    <string name="iptv_recui_new_episodes">Neue Folgen</string>
-    <string name="iptv_recui_all_episodes">Alle Folgen</string>
-    <string name="iptv_recui_keep_last">Letzte %1$d behalten</string>
-    <string name="iptv_recui_keep_all">Alle behalten</string>
     <string name="iptv_recui_stopping">Wird gestoppt</string>
-    <string name="iptv_recui_of_count">\" (%1$d von %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d von %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s von %2$s</string>
     <string name="iptv_recui_stops_when_done">Stoppt, wenn diese Aufnahme fertig ist</string>
     <string name="iptv_recui_stopping_dots">Wird gestoppt…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">Informationen</string>
     <string name="iptv_recui_delete">Löschen</string>
     <string name="iptv_recui_fix_match_scope">Wird für jede Aufnahme dieser Sendung verwendet, jetzt und später</string>
-    <string name="iptv_recui_move_busy_network">\" Zum oder vom Netzwerkordner: Es stoppt, sobald die Aufnahme, die gerade verschoben wird, fertig ist.\"</string>
+    <string name="iptv_recui_move_busy_network">" Zum oder vom Netzwerkordner: Es stoppt, sobald die Aufnahme, die gerade verschoben wird, fertig ist."</string>
     <string name="iptv_recui_stop_moving">Verschieben stoppen</string>
     <string name="iptv_recui_keep_going">Weiter</string>
     <string name="iptv_recui_move_one">„%1$s“ verschieben</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"„%1$s“ löschen?"</string>
     <string name="iptv_recui_delete_recording_detail">Es nimmt noch auf. Das beendet die Aufnahme und löscht das Aufgenommene.</string>
     <string name="iptv_recui_cant_undo">Das lässt sich nicht rückgängig machen.</string>
-    <string name="iptv_recui_starting">Wird gestartet…</string>
-    <string name="iptv_recui_recorded_length">%1$s aufgenommen</string>
-    <string name="iptv_recui_watch">Ansehen</string>
-    <string name="iptv_recui_stop">Stopp</string>
-    <string name="iptv_recui_gear_a11y">Aufnahme-Einstellungen</string>
     <string name="iptv_recui_today_date">Heute · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Morgen · %1$s</string>
     <string name="iptv_recui_couldnt_record">Konnte nicht aufgenommen werden</string>
@@ -101,8 +90,6 @@
     <string name="iptv_recui_tomorrow">Morgen</string>
     <string name="iptv_recui_yesterday">Gestern</string>
     <string name="iptv_recui_duration_h">%1$d Std. %2$d Min.</string>
-    <string name="iptv_recui_all_watched">Alle gesehen</string>
-    <string name="iptv_recui_watched_of">%1$d von %2$d gesehen</string>
     <string name="iptv_recui_watched_count">%1$d gesehen</string>
     <string name="iptv_recui_new_count">%1$d neu</string>
     <string name="iptv_recui_resume_ep">%1$s fortsetzen</string>
@@ -114,4 +101,10 @@
         <item quantity="one">%d Folge</item>
         <item quantity="other">%d Folgen</item>
     </plurals>
+    <string name="iptv_recui_info_playlist">"Wiedergabeliste"</string>
+    <string name="iptv_recui_keep_last_value">"Letzte %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Bereits verschobene Aufnahmen bleiben am neuen Ort; der Rest bleibt, wo er ist."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" hat noch nichts aufgenommen: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" hat noch nichts aufgenommen. Warte ein paar Sekunden."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
 </resources>

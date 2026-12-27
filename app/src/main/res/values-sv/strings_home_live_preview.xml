@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Live-tv på den moderna startskärmen</string>
+    <string name="home_live_keep">Låt live-tv fortsätta på startskärmen</string>
+    <string name="home_live_keep_hint">Guidens förhandsvisning ligger kvar till höger medan du bläddrar bland filmer och serier.</string>
+    <string name="home_live_rows">Förhandsvisa kanaler på startskärmen</string>
+    <string name="home_live_rows_hint">Tryck OK på en kanal för förhandsvisning. Tryck OK igen för helskärm. Tillbaka går till guiden.</string>
+    <string name="home_live_mute">Stäng av ljudet i förhandsvisningen</string>
+    <string name="home_live_mute_hint">Ljudet kommer tillbaka när du går tillbaka till live-tv.</string>
+    <string name="home_live_timeout">Tidsgräns för förhandsvisning</string>
+    <string name="home_live_timeout_hint">Stoppa liveströmmen efter den här tiden på startskärmen.</string>
+    <string name="home_live_never">Aldrig</string>
+    <string name="home_live_error">Kanalen är inte tillgänglig. Välj kanalen igen.</string>
+</resources>

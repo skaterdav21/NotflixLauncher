@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.testTag
 import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import com.nuvio.tv.core.util.plainMessage
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -57,6 +61,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.navigation.sourceSelectionRestoreTarget
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -85,7 +90,7 @@ internal fun ErrorState(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
         Text(
-            text = message,
+            text = plainMessage(androidx.compose.ui.platform.LocalContext.current, message),
             style = MaterialTheme.typography.bodyLarge,
             color = NuvioTheme.extendedColors.textSecondary,
             textAlign = TextAlign.Center
@@ -103,7 +108,7 @@ internal fun ErrorState(
             ),
             border = CardDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = skinControlRing(NuvioTheme.spacing.xxs),
                     shape = RoundedCornerShape(NuvioTheme.radii.sm)
                 )
             ),
@@ -343,14 +348,14 @@ internal fun StreamsList(
     }
 
     // Load more streams when scrolling near the bottom of the current page.
-    val lastVisibleIndex = remember(streamListState) {
-        androidx.compose.runtime.derivedStateOf {
+    val currentOnExpandStreams by rememberUpdatedState(onExpandStreams)
+    LaunchedEffect(streamListState, streams.size) {
+        snapshotFlow {
             streamListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-        }
-    }
-    LaunchedEffect(lastVisibleIndex.value, streams.size) {
-        if (lastVisibleIndex.value >= streams.size - 20) {
-            onExpandStreams()
+        }.collect { lastVisibleIndex ->
+            if (lastVisibleIndex >= streams.size - 20) {
+                currentOnExpandStreams()
+            }
         }
     }
 
@@ -481,7 +486,7 @@ private fun StreamProviderHeader(sourceName: String?) {
     sourceName?.let { sourceName ->
         Text(
             text = sourceName,
-            modifier = Modifier.padding(start = NuvioTheme.spacing.lg),
+            modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg),
             style = MaterialTheme.typography.labelSmall.copy(
                 textDirection = sourceName.contentTextDirection()
             ),

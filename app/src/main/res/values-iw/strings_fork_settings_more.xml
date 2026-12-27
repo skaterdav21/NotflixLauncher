@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"שרת"</string>
+    <string name="music_mx_emby_username">"שם משתמש"</string>
+    <string name="music_mx_emby_password">"סיסמה"</string>
+    <string name="music_mx_connecting">"מתחבר…"</string>
+    <string name="music_mx_connect">"התחברות"</string>
+    <string name="music_mx_cancel">"ביטול"</string>
+    <string name="music_mx_disconnect">"ניתוק"</string>
+    <string name="music_mx_open">"פתוח"</string>
+    <string name="music_mx_setup">"הגדרה"</string>
+    <string name="music_mx_off">"כבוי"</string>
+    <string name="music_mx_on">"פעיל"</string>
+    <string name="music_mx_h_playback">"הפעלה"</string>
+    <string name="music_mx_h_downloads">"הורדות"</string>
+    <string name="music_mx_h_home">"מסך הבית"</string>
+    <string name="launcher_mx_save">"שמירה"</string>
+    <string name="launcher_mx_close">"סגירה"</string>
+    <string name="music_mx_emby_couldnt_connect">"לא ניתן להתחבר."</string>
+    <string name="music_mx_emby_title">"מוזיקה מ-Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"מתחבר לשרת שלכם ומציג את אלבומי המוזיקה שלו בספרייה. הסיסמה משמשת פעם אחת ולא נשמרת; רק אסימון הגישה נשמר."</string>
+    <string name="music_mx_emby_connected">"מחובר אל %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"המוזיקה שלכם בשרת Emby או Jellyfin. צד הווידאו של השרתים נמצא במקורות; כאן מוסיפים את המוזיקה."</string>
+    <string name="music_mx_gapless">"ללא הפסקות"</string>
+    <string name="music_mx_fade">"עמעום %1$d שנ׳"</string>
+    <string name="music_mx_eq_detail">"אקולייזר 7 תחומים · פרופיל מוזיקה"</string>
+    <string name="music_mx_eq_hint">"בחרו תחום ולחצו למעלה/למטה כדי לכוון · OK מאפס את התחום"</string>
+    <string name="music_mx_h_sound">"צליל"</string>
+    <string name="music_mx_h_timer">"טיימר"</string>
+    <string name="music_mx_quality_detail">"%1$s · חל על הורדות חדשות."</string>
+    <string name="music_mx_folder_title">"שמירת עותקים בתיקייה"</string>
+    <string name="music_mx_folder_on">"פועל · הורדות חדשות מועתקות גם לכאן"</string>
+    <string name="music_mx_folder_off">"כבוי · בחרו תיקייה כדי לגשת להורדות מחוץ לאפליקציה"</string>
+    <string name="music_mx_folder_stop">"הפסקת שמירת עותקים בתיקייה"</string>
+    <string name="music_mx_folder_stop_detail">"ההורדות נשארות באפליקציה. קבצים שכבר הועתקו נשמרים."</string>
+    <string name="launcher_mx_tab_order_hint">"למעלה ולמטה בוחרים כרטיסייה. OK מרים אותה, מזיזים, ו-OK מניח. בסיום לוחצים חזרה."</string>
+    <string name="launcher_mx_menu_rename_a11y">"שינוי שם בתפריט הצד"</string>
+    <string name="launcher_mx_menu_name_title">"שם בתפריט הצד"</string>
+    <string name="launcher_mx_use_app_name">"שימוש בשם האפליקציה"</string>
+    <string name="music_mx_timer_minutes">"%1$d דק׳"</string>
+</resources>

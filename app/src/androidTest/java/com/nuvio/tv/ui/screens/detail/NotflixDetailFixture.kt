@@ -87,7 +87,6 @@ internal fun DetailFixture(state: DetailFixtureState, wikipediaExtract: com.nuvi
             watchedEpisodes = state.watched,
             episodeWatchedPendingKeys = emptySet(),
             blurUnwatchedEpisodes = state.blur,
-            randomEpisodeEnabled = false,
             episodeShuffle = EpisodeShuffleSettings(),
             shufflePoolEmpty = false,
             onEpisodeShuffleChange = { true },

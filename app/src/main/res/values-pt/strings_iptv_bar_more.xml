@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">A aba abaixo da barra (▼ abre)</string>
     <string name="iptv_bar_bell">Sino</string>
     <string name="iptv_bar_bell_hint">Seguir o programa ou colocar o filme no seu Calendário</string>
-    <string name="iptv_bar_tag_live">● AO VIVO</string>
-    <string name="iptv_bar_tag_paused">AO VIVO PAUSADO</string>
-    <string name="iptv_bar_up_next_heading">A SEGUIR</string>
     <string name="iptv_bar_mv_back_all">Voltar: todos os painéis</string>
     <string name="iptv_bar_mv_hold_full">Segure OK: tela cheia</string>
     <string name="iptv_bar_mv_pick_game_again">OK: escolher outro jogo</string>
@@ -31,4 +28,7 @@
     <string name="iptv_bar_mv_full_screen">Tela cheia</string>
     <string name="iptv_bar_mv_exit">Sair</string>
     <string name="iptv_bar_tied">empatados</string>
+    <string name="iptv_bar_mv_live_tv">"TV AO VIVO"</string>
+    <string name="iptv_bar_tag_catchup">"REPOSIÇÃO"</string>
+    <string name="iptv_bar_catchup">"Reposição"</string>
 </resources>

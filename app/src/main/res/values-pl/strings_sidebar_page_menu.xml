@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Przesuń górą i dołem, a potem naciśnij OK, aby odłożyć"</string>
+    <string name="sidebar_page_hide">"Ukryj w menu"</string>
+    <string name="sidebar_page_hide_default">"Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_discover">"Odkrywaj przenosi się do Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_calendar">"Wraca samo, gdy twoje seriale mają nadchodzące odcinki. Całkiem wyłączysz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_live_tv">"Wyłącza też rząd TV na żywo na ekranie głównym i kanały w Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_sports">"Wyłącza też przypomnienia o meczach i wyniki. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmy i seriale nadal są w Szukaj. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_recordings">"Nagrania zostają w TV na żywo. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hide_downloads">"Pobrane zostają w Na żądanie i Bibliotece. Przywrócisz to w Ustawienia › Pasek boczny"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s nie jest już w menu. Przywrócisz to w Ustawienia › Pasek boczny."</string>
+</resources>

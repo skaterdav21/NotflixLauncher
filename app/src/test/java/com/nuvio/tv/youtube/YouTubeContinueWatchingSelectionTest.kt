@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Which videos the OneTube Continue Watching row is built from.
+ * Which videos the nuTube Continue Watching row is built from.
  *
  * Reported: the row showed only one or two cards, because videos watched to the end were dropped
  * (nothing left to resume). [fillFromHistory] keeps unfinished videos first and fills the rest of

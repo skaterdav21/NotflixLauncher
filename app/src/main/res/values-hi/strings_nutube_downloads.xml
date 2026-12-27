@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">डाउनलोड करें</string>
+    <string name="nutube_downloaded">डाउनलोड हो गया</string>
+    <string name="nutube_dl_where_shown">डाउनलोड › वीडियो में सहेजा गया</string>
+    <string name="nutube_dl_saved">डाउनलोड में सहेजा गया</string>
+    <string name="nutube_dl_in_progress">डाउनलोड हो रहा है…</string>
+    <string name="nutube_dl_finding">क्वालिटी खोजी जा रही हैं…</string>
+    <string name="nutube_dl_save_to">इसमें सहेजें</string>
+    <string name="nutube_dl_save_videos_to">nuTube वीडियो इसमें सहेजें</string>
+    <string name="nutube_dl_save_videos_hint">nuTube के डाउनलोड कहाँ जाते हैं। अलग फ़ोल्डर न चुनने पर वे अन्य डाउनलोड के साथ रहते हैं।</string>
+    <string name="nutube_dl_same_as_downloads">फ़िल्में और टीवी जैसा ही</string>
+    <string name="nutube_dl_own_folder">अपना अलग फ़ोल्डर</string>
+    <string name="nutube_dl_videos">वीडियो</string>
+    <string name="nutube_dl_none_saved">अभी कोई वीडियो डाउनलोड नहीं हुआ। nuTube प्लेयर में \'डाउनलोड करें\' इस्तेमाल करें।</string>
+    <string name="nutube_dl_watched">%1$d%% देखा गया</string>
+    <string name="nutube_dl_resume">फिर शुरू करें</string>
+    <string name="nutube_dl_play_from_start">शुरू से चलाएँ</string>
+    <string name="nutube_dl_open_channel">चैनल खोलें</string>
+    <string name="nutube_dl_err_expired">इस वीडियो का डाउनलोड लिंक समाप्त हो गया। nuTube में खोलें और फिर डाउनलोड चुनें।</string>
+    <string name="nutube_dl_err_sound">इस वीडियो में सहेजने के लिए ऑडियो फ़ाइल नहीं है।</string>
+    <string name="nutube_dl_err_live">लाइव स्ट्रीम डाउनलोड नहीं हो सकतीं।</string>
+    <string name="nutube_dl_err_none">यह वीडियो डाउनलोड नहीं हो सकता।</string>
+</resources>

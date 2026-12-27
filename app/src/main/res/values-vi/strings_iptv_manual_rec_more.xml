@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Giờ đó đã qua. Hãy chọn ngày hoặc giờ muộn hơn.</string>
     <string name="iptv_mr_bad_time">Không đọc được \"%1$s\" dưới dạng giờ. Hãy thử 8:30 PM hoặc 20:30.</string>
     <string name="iptv_mr_set">Đặt</string>
+    <string name="iptv_mr_repeat_note">"Ghi hằng tuần vào những ngày này cho đến khi bạn dừng trong Bản ghi."</string>
 </resources>

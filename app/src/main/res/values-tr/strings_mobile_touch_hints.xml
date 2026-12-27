@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Gezinirken burada izlemek için bir maça basılı tut. Dokunmak maç bilgisini açar."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Gezinirken burada izlemek için bir maça basılı tut."</string>
+    <string name="sportsui_on_channel_hold_touch">"%1$s kanalında  ·  Burada izlemek için basılı tut"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Kanallarından %1$d tanesinde  ·  Burada izlemek için basılı tut"</string>
+    <string name="sportsui_finished_ok_results_touch">"Bitti  ·  Dokun: sonuçlar, özetler ve tekrarlar"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Kanallarında henüz bulunamadı  ·  Dokun: maç sayfası"</string>
+    <string name="sportsui_team_card_touch">"Kartı için bir takıma dokun"</string>
+    <string name="sportsui_networks_hint_touch">"Dokun: izle  ·  Basılı tut: diğer kopyalar, kanal seç"</string>
+    <string name="sportsui_ok_stop_following_touch">"Takibi bırakmak için birine dokun"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Planlanan bir şey yok. Rehberde bir programa basılı tut ve Kaydet\'i seç."</string>
+    <string name="iptv_recui_empty_series_touch">"Kaydedilecek dizi yok. Rehberde bir programa basılı tut ve Diziyi kaydet\'i seç."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Canlı TV rehberinde bir programa basılı tut ve Kaydet veya Diziyi kaydet\'i seç. Saate veya anahtar kelimeye göre planlamak için + Yeni Kayıt\'ı kullan."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"İptal etmek için bu kayda basılı tut"</string>
+    <string name="iptv_calendar_hold_more_touch">"Basılı tut  Diğer seçenekler"</string>
+    <string name="iptv_calendar_show_again_touch">"Dokun: Takvimde yeniden göster"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Dokununca izler (veya henüz başlamadıysa kaydeder) · Kaydetmek için basılı tut"</string>
+    <string name="iptv_calendar_forget_touch">"Dokun: unut (Takvim kanalı yeniden kendi seçer)"</string>
+    <string name="iptv_gx_empty_search_touch">"Kanalların üstündeki Gruplar\'a, sonra Ara\'ya dokun."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Uygulama başladığından beri."</string>
+    <string name="nutube_hold_like_touch">"Beğenmek için bir yoruma basılı tut."</string>
+    <string name="home_rows_option_hold_page_touch">"Maç sayfası için basılı tut"</string>
+    <string name="home_rows_option_hold_play_touch">"Maçı hemen oynatmak için basılı tut"</string>
+    <string name="nutube_tab_order_hint_touch">"Bir sekmeyi almak için dokunun, sonra gideceği yere dokunun."</string>
+    <string name="mobile_more">"Diğer"</string>
+    <string name="mobile_switch_profile">"Profil Değiştir"</string>
+    <string name="mobile_move_hint_touch">Gideceği yere dokunun.</string>
+    <string name="mobile_order_hint_touch">Almak için birine dokunun, sonra gideceği yere dokunun.</string>
+    <string name="pip_size_sub_touch">nuTube ve Canlı TV için küçük pencerenin boyutu. Düğmeleri için dokunun: duraklat, tam ekran, taşı ve kapat.</string>
+</resources>

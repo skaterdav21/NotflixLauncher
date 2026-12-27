@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Нажмите и удерживайте матч, чтобы смотреть его здесь. Касание открывает сведения о матче."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Нажмите и удерживайте матч, чтобы смотреть его здесь."</string>
+    <string name="sportsui_on_channel_hold_touch">"На %1$s  ·  Удерживайте, чтобы смотреть здесь"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"На ваших каналах: %1$d  ·  Удерживайте, чтобы смотреть здесь"</string>
+    <string name="sportsui_finished_ok_results_touch">"Завершён  ·  Касание: результаты, лучшие моменты и повторы"</string>
+    <string name="sportsui_not_found_ok_page_touch">"На ваших каналах пока не найден  ·  Касание: страница матча"</string>
+    <string name="sportsui_team_card_touch">"Коснитесь команды, чтобы открыть её карточку"</string>
+    <string name="sportsui_networks_hint_touch">"Касание: смотреть  ·  Удержание: другие копии, выбор канала"</string>
+    <string name="sportsui_ok_stop_following_touch">"Коснитесь, чтобы перестать отслеживать"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Ничего не запланировано. В телегиде удерживайте передачу и выберите «Записать»."</string>
+    <string name="iptv_recui_empty_series_touch">"Нет сериалов для записи. В телегиде удерживайте передачу и выберите «Записывать сериал»."</string>
+    <string name="iptv_recordings_guide_hold_touch">"В телегиде Live TV удерживайте передачу и выберите «Записать» или «Записывать сериал». «+ Новая запись» — запись по времени или ключевому слову."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Чтобы отменить, нажмите и удерживайте эту запись"</string>
+    <string name="iptv_calendar_hold_more_touch">"Нажмите и удерживайте  Ещё параметры"</string>
+    <string name="iptv_calendar_show_again_touch">"Касание: снова показывать в Календаре"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Касание включает (или записывает, если там ещё не началось) · Удерживайте, чтобы записать"</string>
+    <string name="iptv_calendar_forget_touch">"Касание: забыть (Календарь снова сам выберет канал)"</string>
+    <string name="iptv_gx_empty_search_touch">"Нажмите «Группы» над каналами, затем «Поиск»."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"С момента запуска приложения."</string>
+    <string name="nutube_hold_like_touch">"Удерживайте комментарий, чтобы поставить лайк."</string>
+    <string name="home_rows_option_hold_page_touch">"Удерживайте, чтобы открыть страницу матча"</string>
+    <string name="home_rows_option_hold_play_touch">"Удерживайте, чтобы сразу включить матч"</string>
+    <string name="nutube_tab_order_hint_touch">"Нажмите вкладку, чтобы взять её, затем нажмите место назначения."</string>
+    <string name="mobile_more">"Ещё"</string>
+    <string name="mobile_switch_profile">"Сменить профиль"</string>
+    <string name="mobile_move_hint_touch">Нажмите на место, куда его переместить.</string>
+    <string name="mobile_order_hint_touch">Нажмите на элемент, чтобы взять его, затем на место, куда его переместить.</string>
+    <string name="pip_size_sub_touch">Размер маленького окна для nuTube и прямого эфира. Нажмите на него, чтобы увидеть кнопки: пауза, полный экран, переместить и закрыть.</string>
+</resources>

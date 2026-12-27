@@ -10,6 +10,8 @@ import android.os.Bundle
  * Not exported: only the setup may open the tunnel.
  */
 class AdbTunnelConsentActivity : Activity() {
+    override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val consent = runCatching { VpnService.prepare(this) }.getOrNull()

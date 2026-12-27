@@ -32,7 +32,7 @@ class ManifestComponentNamesTest {
     }
 
     @Test
-    fun `the Nuvio TV Launcher icon is the one entry enabled by default, the Live TV badge entry is not`() {
+    fun `the Nuvio Launcher icon is the one entry enabled by default, the Live TV badge entry is not`() {
         val main = manifest("main")
         val alias = Regex("<activity-alias[^>]*AppIconDefault[^>]*>", RegexOption.DOT_MATCHES_ALL).find(main)!!.value
         assertTrue(alias, "android:enabled=\"true\"" in alias)

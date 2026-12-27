@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Sport</string>
+    <string name="remote_no_previous_channel">Nézz előbb másik csatornát.</string>
+    <string name="remote_button_stop">Leállítás</string>
+    <string name="remote_action_next_channel">Következő csatorna</string>
+    <string name="remote_action_previous_channel">Előző csatorna a listában</string>
+</resources>

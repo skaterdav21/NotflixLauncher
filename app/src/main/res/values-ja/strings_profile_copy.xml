@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"APIキーをコピー"</string>
+    <string name="profile_copy_api_keys_subtitle">"このプロフィールにないキーを補います。既存のキーはそのままです。"</string>
+    <string name="profile_copy_live_tv_title">"Live TVをコピー"</string>
+    <string name="profile_keep_matched_title">"同じ状態に保つ"</string>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d песен"</item>
+        <item quantity="other">"%1$d песни"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d папка"</item>
+        <item quantity="other">"%1$d папки"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d песен · продължете откъдето спряхте"</item>
+        <item quantity="other">"%1$d песни · продължете откъдето спряхте"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d песен · тази, към която се връщате"</item>
+        <item quantity="other">"%1$d песни · тези, към които се връщате"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d плейлист · на това устройство и в YouTube Music"</item>
+        <item quantity="other">"%1$d плейлиста · на това устройство и в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d изпълнител · следван от вас в YouTube Music"</item>
+        <item quantity="other">"%1$d изпълнители · следвани от вас в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d песен · %2$s · свири офлайн"</item>
+        <item quantity="other">"%1$d песни · %2$s · свирят офлайн"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s на това устройство"</string>
+    <string name="music_downloads_size_free">"%1$s свободни"</string>
+    <string name="music_downloads_active_and_saved">"%1$d се изтеглят · %2$d на това устройство"</string>
+    <string name="music_emby_page_title">"Музика от Emby"</string>
+    <string name="music_emby_reading_albums">"Четене на албумите…"</string>
+    <string name="music_emby_reading_tracks">"Четене на песните…"</string>
+    <string name="music_emby_albums_error">"Албумите не можаха да се прочетат."</string>
+    <string name="music_emby_album_error">"Албумът не можа да се прочете."</string>
+    <string name="music_emby_no_albums">"Няма музикални албуми на този сървър. Проверете дали библиотеката е споделена с вашия потребител."</string>
+    <string name="music_emby_no_tracks">"Този албум няма песни."</string>
+    <string name="music_webdav_root">"Музикална библиотека"</string>
+    <string name="music_webdav_folder">"Папка"</string>
+    <string name="music_webdav_folder_error">"Папката не можа да се прочете."</string>
+    <string name="music_gemini_suggestions_on">"Предложенията са включени"</string>
+    <string name="music_gemini_suggestions_off">"Предложенията са изключени"</string>
+    <string name="music_gemini_paste_first">"Първо поставете API ключ за Gemini."</string>
+    <string name="music_gemini_add_first">"Първо добавете API ключ за Gemini."</string>
+    <string name="music_gemini_key_saved">"Ключът за Gemini е запазен."</string>
+    <string name="music_gemini_key_removed">"Ключът за Gemini е премахнат."</string>
+    <string name="music_gemini_nothing_playable">"Този път Gemini не върна нищо за пускане."</string>
+    <string name="music_gemini_updated">"Предложенията от Gemini са обновени."</string>
+    <string name="music_gemini_failed">"Предложенията от Gemini не можаха да се получат."</string>
+    <string name="music_gemini_cleared">"Предложенията са изчистени."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d предложение е готово; %2$d не бяха намерени."</item>
+        <item quantity="other">"%1$d предложения са готови; %2$d не бяха намерени."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Нужен е достъп до паметта, за да се търсят музикални файлове."</string>
+    <string name="music_local_scan_failed">"Сканирането за локална музика е неуспешно."</string>
+    <string name="music_source_download">"Изтегляне"</string>
+    <string name="music_source_addon">"Добавка"</string>
+    <string name="music_lyrics_none">"Няма намерен текст за тази песен."</string>
+    <string name="music_quality_low">"Ниско"</string>
+    <string name="music_quality_medium">"Средно"</string>
+    <string name="music_quality_high">"Високо"</string>
+    <string name="music_quality_low_detail">"~96 kbps · пести данни"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Най-доброто налично"</string>
+    <string name="music_lossless_via">"Изход с поддръжка на lossless: %1$s"</string>
+    <string name="music_lossless_no">"Текущият изход не поддържа lossless звук"</string>
+    <string name="music_output_usb">"USB аудио"</string>
+    <string name="music_output_wired">"кабелен изход"</string>
+    <string name="music_output_dock">"докинг станция"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Готово за пускане"</string>
+</resources>

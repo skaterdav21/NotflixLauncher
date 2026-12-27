@@ -16,4 +16,7 @@
     <string name="iptv_mr_time_passed">Ajo orë ka kaluar tashmë. Zgjidhni një ditë ose orë më të vonë.</string>
     <string name="iptv_mr_bad_time">\"%1$s\" nuk u lexua dot si orë. Provoni 8:30 PM ose 20:30.</string>
     <string name="iptv_mr_set">Cakto</string>
+    <string name="iptv_mr_repeat_note">"Regjistron çdo javë në këto ditë derisa ta ndalësh te Regjistrimet."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h_min">"%1$d orë %2$d min"</string>
 </resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_source_download">"Download"</string>
+    <string name="music_quality_low">"Lav"</string>
+    <string name="music_quality_high">"Høj"</string>
+    <string name="music_quality_medium">"Middel"</string>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d sang"</item>
+        <item quantity="other">"%1$d sange"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d mappe"</item>
+        <item quantity="other">"%1$d mapper"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d nummer · fortsæt hvor du slap"</item>
+        <item quantity="other">"%1$d numre · fortsæt hvor du slap"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d nummer · det, du vender tilbage til"</item>
+        <item quantity="other">"%1$d numre · dem, du vender tilbage til"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playliste · på denne enhed og YouTube Music"</item>
+        <item quantity="other">"%1$d playlister · på denne enhed og YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d kunstner · dem, du følger på YouTube Music"</item>
+        <item quantity="other">"%1$d kunstnere · dem, du følger på YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d nummer · %2$s · afspilles offline"</item>
+        <item quantity="other">"%1$d numre · %2$s · afspilles offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s på denne enhed"</string>
+    <string name="music_downloads_size_free">"%1$s fri"</string>
+    <string name="music_downloads_active_and_saved">"%1$d downloades · %2$d på denne enhed"</string>
+    <string name="music_emby_page_title">"Emby-musik"</string>
+    <string name="music_emby_reading_albums">"Læser dine albums…"</string>
+    <string name="music_emby_reading_tracks">"Læser numrene…"</string>
+    <string name="music_emby_albums_error">"Albums kunne ikke læses."</string>
+    <string name="music_emby_album_error">"Albummet kunne ikke læses."</string>
+    <string name="music_emby_no_albums">"Ingen musikalbums på serveren. Tjek, at biblioteket er delt med din bruger."</string>
+    <string name="music_emby_no_tracks">"Albummet har ingen numre."</string>
+    <string name="music_webdav_root">"Musikbibliotek"</string>
+    <string name="music_webdav_folder">"Mappe"</string>
+    <string name="music_webdav_folder_error">"Mappen kunne ikke læses."</string>
+    <string name="music_gemini_suggestions_on">"Forslag til"</string>
+    <string name="music_gemini_suggestions_off">"Forslag fra"</string>
+    <string name="music_gemini_paste_first">"Indsæt først en Gemini API-nøgle."</string>
+    <string name="music_gemini_add_first">"Tilføj først en Gemini API-nøgle."</string>
+    <string name="music_gemini_key_saved">"Gemini-nøgle gemt."</string>
+    <string name="music_gemini_key_removed">"Gemini-nøgle fjernet."</string>
+    <string name="music_gemini_nothing_playable">"Gemini returnerede intet, der kan afspilles, denne gang."</string>
+    <string name="music_gemini_updated">"Gemini-forslag opdateret."</string>
+    <string name="music_gemini_failed">"Kunne ikke hente Gemini-forslag."</string>
+    <string name="music_gemini_cleared">"Forslag ryddet."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d forslag klar; %2$d kunne ikke findes."</item>
+        <item quantity="other">"%1$d forslag klar; %2$d kunne ikke findes."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Adgang til lageret er nødvendig for at søge efter musikfiler."</string>
+    <string name="music_local_scan_failed">"Scanning efter lokal musik mislykkedes."</string>
+    <string name="music_source_addon">"Addon"</string>
+    <string name="music_lyrics_none">"Ingen sangtekst fundet til nummeret."</string>
+    <string name="music_quality_low_detail">"~96 kbps · sparer data"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Bedst mulige"</string>
+    <string name="music_lossless_via">"Udgang, der kan afspille lossless: %1$s"</string>
+    <string name="music_lossless_no">"Den nuværende udgang kan ikke afspille lossless lyd"</string>
+    <string name="music_output_usb">"USB-lyd"</string>
+    <string name="music_output_wired">"kablet udgang"</string>
+    <string name="music_output_dock">"dock"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Klar til afspilning"</string>
+</resources>

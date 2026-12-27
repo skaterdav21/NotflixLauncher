@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Karta pod paskiem (▼ otwiera ją)</string>
     <string name="iptv_bar_bell">Dzwonek</string>
     <string name="iptv_bar_bell_hint">Obserwuj program albo dodaj film do Kalendarza</string>
-    <string name="iptv_bar_tag_live">● NA ŻYWO</string>
-    <string name="iptv_bar_tag_paused">WSTRZYMANE NA ŻYWO</string>
-    <string name="iptv_bar_up_next_heading">NASTĘPNE</string>
     <string name="iptv_bar_mv_back_all">Wstecz: wszystkie panele</string>
     <string name="iptv_bar_mv_hold_full">Przytrzymaj OK: pełny ekran</string>
     <string name="iptv_bar_mv_pick_game_again">OK: wybierz inny mecz</string>
@@ -32,4 +29,6 @@
     <string name="iptv_bar_catchup">Archiwum</string>
     <string name="iptv_bar_mv_exit">Wyjdź</string>
     <string name="iptv_bar_tied">remis</string>
+    <string name="iptv_bar_mv_live_tv">"TV NA ŻYWO"</string>
+    <string name="iptv_bar_tag_catchup">"ARCHIWUM"</string>
 </resources>

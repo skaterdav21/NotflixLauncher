@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import kotlinx.coroutines.Dispatchers
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.ChannelPlacement
@@ -8,13 +9,24 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveUserState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.nuvio.tv.livetv.player.setSleepTimer
 import com.nuvio.tv.livetv.data.addReminder
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.livetv.data.setChannelQuality
 import com.nuvio.tv.livetv.data.setGroupFavorite
 import com.nuvio.tv.livetv.data.setGroupLocked
 import com.nuvio.tv.livetv.data.setPictureShape
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 fun LiveTvViewModel.pictureShapeOf(channelKey: String?): com.nuvio.tv.livetv.player.PictureShape =
     com.nuvio.tv.livetv.player.PictureShape.of(channelKey?.let {
@@ -30,8 +42,7 @@ fun LiveTvViewModel.selectGroup(id: String) {
     session.currentGroupId.value = id
 }
 
-// ------------------------------------------------------------ sleep timer, quality
-fun LiveTvViewModel.setSleepTimer(minutes: Int?) = playback.setSleepTimer(minutes)
+// ------------------------------------------------------------ quality
 /** Remembers the picture quality a channel played at, for the guide's badges. */
 fun LiveTvViewModel.recordQuality(channelKey: String, height: Int) {
     val q = when {
@@ -69,11 +80,29 @@ fun LiveTvViewModel.checkPin(pin: String) = com.nuvio.tv.livetv.parental.Parenta
 fun LiveTvViewModel.setSearchQuery(q: String) {
     val previous = session.currentGroupId.value
     if (previous != null && previous != ChannelGroup.SEARCH) searchReturnGroup = previous
+    searchShowsJob?.cancel()
+    searchShowKeys.value = emptySet()
+    // Also the channels showing a show by that name (now or in the next day), like the full search.
+    val words = q.trim()
+    searchShowsPending.value = words.length >= 2
     searchQuery.value = q
     session.currentGroupId.value = ChannelGroup.SEARCH
+    if (words.length >= 2) searchShowsJob = viewModelScope.launch(Dispatchers.Default) {
+        try {
+            val keys = uiState.value.allVisibleChannels.map { it.key }
+            val found = searchUpcomingGuide(words, keys, System.currentTimeMillis(), GUIDE_SEARCH_SHOWS_AHEAD_MS)
+            if (searchQuery.value.trim() == words) searchShowKeys.value = found.keys
+        } finally {
+            // Results first, then "done", so "no matches" never shows before the shows are in.
+            if (searchQuery.value.trim() == words) searchShowsPending.value = false
+        }
+    }
 }
 /** Back from search results: the group you were in before searching (or the first group). */
 fun LiveTvViewModel.leaveSearch() {
+    searchShowsJob?.cancel()
+    searchShowKeys.value = emptySet()
+    searchShowsPending.value = false
     searchQuery.value = ""
     val back = searchReturnGroup?.takeIf { id -> uiState.value.groups.any { it.id == id } }
     session.currentGroupId.value = back ?: uiState.value.defaultGroupId

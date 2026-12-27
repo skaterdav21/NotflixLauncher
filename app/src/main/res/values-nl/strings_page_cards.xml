@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Elke pagina kan eigen kaarten hebben. Kies een pagina en daarna de grootte en hoeken."</string>
+    <string name="page_cards_page">"Pagina"</string>
+    <string name="page_cards_same">"Zelfde als Home"</string>
+</resources>

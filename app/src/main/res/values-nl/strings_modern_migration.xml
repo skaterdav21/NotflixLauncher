@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Naar boven verplaatsen</string>
+    <string name="mui_move_to_bottom">Naar onderen verplaatsen</string>
+    <string name="mui_checklist_keys">Links: geen · Rechts: alle · Terug: opslaan</string>
+    <string name="mui_cups">Bekers</string>
+    <string name="mui_highlights_recaps">Hoogtepunten en samenvattingen</string>
+    <string name="mui_league_hold_ok">Houd OK ingedrukt op een competitie voor opties</string>
+    <string name="mui_where_to_watch">Waar te kijken</string>
+    <string name="mui_trailers_highlights">Trailers en hoogtepunten</string>
+    <string name="mui_no_ufc_events">Nog geen UFC-evenementen.</string>
+    <string name="mui_no_video_event">Nog geen video voor dit evenement</string>
+    <string name="mui_none_of_channels">Geen van je zenders zendt dit al uit</string>
+    <string name="mui_top_bar">Bovenbalk</string>
+    <string name="mui_top_bar_hint">OK zet een knop in de balk of haalt hem weg. Houd OK ingedrukt op een sport in de balk om hem te verplaatsen.</string>
+    <string name="mui_remove_sport">Sport verwijderen</string>
+    <string name="sports_row_remove_hint" formatted="true">Haalt hem uit de rij. Houd “%1$s” ingedrukt om hem terug te zetten.</string>
+    <string name="sports_match_vs" formatted="true">%1$s tegen %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s bij %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Geen stand voor %1$s</string>
+    <string name="sports_pick_day">Kies een dag</string>
+    <string name="side_menu_apps_sub">Alle apps op dit apparaat</string>
+    <string name="side_menu_nutube_sub">YouTube: start, abonnementen, afspeellijsten en zoeken</string>
+    <string name="side_menu_music_sub">YouTube Music: nummers, songteksten, downloads en je bibliotheek</string>
+    <string name="side_menu_pinned_sub">Vastgezette app. Het potlood hernoemt hem in het menu.</string>
+    <string name="touch_thumbs_sub">Tik op een titel om de beoordeling te wijzigen of te wissen</string>
+    <string name="touch_spoiler">Tik om de spoiler te tonen.</string>
+    <string name="touch_ambient_sub">Vult het scherm met achtergronden als het een tijdje niet is aangeraakt</string>
+    <string name="touch_profile_idle_sub">Gaat terug naar de profielkeuze als Nuvio een tijdje niet is gebruikt.</string>
+    <string name="mui_remove_from_top_bar">Uit de bovenbalk halen</string>
+    <string name="mui_unpin_league">%1$s losmaken</string>
+    <string name="mui_stop_following_league">%1$s niet meer volgen</string>
+    <string name="mui_pin_league">%1$s vastzetten</string>
+    <string name="mui_league_off_hint">Haalt hem uit Mijn sport en Standen</string>
+    <string name="mui_league_on_hint">Toont hem in Mijn sport en Standen</string>
+    <string name="mui_league_from_team">%1$s komt van een team dat je volgt</string>
+    <string name="mui_unfollow_team_hint">Volg het team niet meer om hem te verwijderen</string>
+    <string name="mui_no_league_matches">Geen wedstrijden: %1$s</string>
+    <string name="mui_league_unpinned">%1$s losgemaakt</string>
+    <string name="mui_league_pinned">%1$s vastgezet</string>
+    <string name="mui_league_removed">%1$s verwijderd</string>
+</resources>

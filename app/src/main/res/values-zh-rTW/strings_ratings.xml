@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_remove">"移除"</string>
+    <string name="tracking_ratings_title">"評分"</string>
+    <string name="rating_rate">"評分"</string>
+    <string name="rating_your_rating">"你的評分"</string>
+    <string name="rating_rate_episode">"為本集評分"</string>
+    <string name="rating_rated">"已評 %1$s/10"</string>
+    <string name="rating_value">"%1$s 分（滿分 10）"</string>
+    <string name="rating_syncs_to">"同步到 %1$s"</string>
+    <string name="rating_saved">"評分已儲存"</string>
+    <string name="rating_removed">"評分已移除"</string>
+    <string name="rating_failed">"無法更新你在 %1$s 的評分"</string>
+    <string name="tracking_ratings_subtitle">"評分的儲存和顯示來源"</string>
+    <string name="tracking_ratings_dialog_subtitle">"在影片詳情頁評分。評分會儲存到你選擇的服務並從中顯示。"</string>
+    <string name="tracking_ratings_off_description">"隱藏評分按鈕。"</string>
+    <string name="tracking_ratings_simkl_description">"為電影和節目評分。為不在 Simkl 清單中的影片評分會將它加入清單。"</string>
+    <string name="tracking_ratings_mdblist_description">"為電影、節目和單集評分。"</string>
+    <string name="tracking_ratings_trakt_description">"為電影、節目和單集評分。"</string>
+</resources>

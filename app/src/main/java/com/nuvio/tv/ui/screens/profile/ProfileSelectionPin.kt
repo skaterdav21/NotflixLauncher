@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.profile
 
 import androidx.compose.ui.input.key.key
+import com.nuvio.tv.ui.util.tapBehind
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent as AndroidKeyEvent
@@ -20,8 +21,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -115,7 +114,7 @@ internal fun ProfileUnlockDialog(
     onDismiss: () -> Unit,
     onSubmit: (String) -> Unit,
 ) {
-    androidx.compose.ui.window.Dialog(
+    com.nuvio.tv.mobile.MobileTouchDialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
     ) {
@@ -269,11 +268,9 @@ internal fun ProfilePinOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .then(if (notflixSkin) Modifier else Modifier.pointerInput(Unit) {
-                detectTapGestures {
-                    runCatching { focusRequester.requestFocus() }
-                    keyboardController?.show()
-                }
+            .then(if (notflixSkin) Modifier else Modifier.tapBehind {
+                runCatching { focusRequester.requestFocus() }
+                keyboardController?.show()
             })
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -330,6 +327,7 @@ internal fun ProfilePinOverlay(
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_heading, state.profile.name)
+            state is ProfilePinOverlayState.AdminUnlock -> stringResource(R.string.profile_guard_pin_heading, state.profile.name)
             entryStage == ProfilePinEntryStage.Confirm -> stringResource(R.string.profile_pin_overlay_confirm_heading)
             else -> stringResource(R.string.profile_pin_overlay_set_heading, state.profile.name)
         }
@@ -343,6 +341,7 @@ internal fun ProfilePinOverlay(
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_support)
+            state is ProfilePinOverlayState.AdminUnlock -> adminPinSupport(state.purpose)
             entryStage == ProfilePinEntryStage.Confirm -> stringResource(R.string.profile_pin_overlay_confirm_support)
             else -> stringResource(R.string.profile_pin_overlay_set_support)
         }
@@ -436,7 +435,8 @@ internal fun ProfilePinOverlay(
                 state is ProfilePinOverlayState.VerifyCurrentForEdit ||
                 state is ProfilePinOverlayState.VerifyCurrentForChange ||
                 state is ProfilePinOverlayState.VerifyCurrentForRemove ||
-                state is ProfilePinOverlayState.VerifyCurrentForDelete
+                state is ProfilePinOverlayState.VerifyCurrentForDelete ||
+                state is ProfilePinOverlayState.AdminUnlock
             ) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
@@ -473,7 +473,7 @@ internal fun ProfilePinOverlay(
 
         val pinFieldLabel = stringResource(R.string.profile_pin_enter)
 
-        BasicTextField(
+        BasicTextField( // theme-check: ok: the page handles OK, and the highlight has nowhere else to go
             value = pin,
             onValueChange = { value ->
                 if (!isWorking) {
@@ -610,3 +610,12 @@ private fun ProfilePinBoxes(
     }
     }
 }
+
+@Composable
+private fun adminPinSupport(purpose: AdminPinPurpose): String = stringResource(
+    when (purpose) {
+        AdminPinPurpose.AddProfile -> R.string.profile_guard_pin_add_support
+        AdminPinPurpose.Settings -> R.string.profile_guard_pin_settings_support
+        AdminPinPurpose.ChangeLock -> R.string.profile_guard_pin_change_support
+    }
+)

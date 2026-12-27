@@ -4,6 +4,8 @@ import android.content.Context
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.sports.SportsSettings
+import com.nuvio.tv.mobile.OwnMenu
+import com.nuvio.tv.mobile.PhoneOwnMenu
 import com.nuvio.vpn.android.VpnBackup
 import io.mockk.Runs
 import io.mockk.every
@@ -23,7 +25,7 @@ import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 
-/** Menu & Features choices are kept per profile: one profile's menu never changes another's. */
+/** Sidebar choices are kept per profile: one profile's menu never changes another's. */
 class LiveTvMenuProfilePreferencesTest {
     private lateinit var tempDir: File
     private lateinit var preferences: LiveTvPreferences
@@ -55,13 +57,90 @@ class LiveTvMenuProfilePreferencesTest {
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
     }
 
+    @Test
+    fun sportsOnlySyncAndHistory() = runTest {
+        val source = com.nuvio.tv.livetv.model.PlaylistSource("evt", "Events", "https://example.invalid/events", sportsOnly = true)
+        preferences.updatePlaylists { listOf(source) }
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+        preferences.recordWatched("main|abc|ABC")
+        preferences.recordWatched("evt|espn|ESPN")
+        assertEquals("main|abc|ABC", preferences.userState.first().lastChannelKey)
+        val saved = preferences.exportForSync()
+        assertTrue(org.json.JSONArray(saved.getJSONObject("playlists").getString("v")).getJSONObject(0).getBoolean("sportsOnly"))
+        preferences.updatePlaylists { listOf(source.copy(sportsOnly = false)) }
+        assertFalse(preferences.currentPlaylists().single().sportsOnly)
+        preferences.importFromSync(saved)
+        assertTrue(preferences.currentPlaylists().single().sportsOnly)
+    }
+
     @After
     fun tearDown() {
         // Stop its stores and background jobs first: left running, they kept its files open (Windows can't delete
         // or replace an open file) and slowed the next test.
         kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
+        (1..3).forEach(PhoneOwnMenu::drop)
         tempDir.deleteRecursively()
+    }
+
+    @Test
+    fun `a phone's own menu never reaches the launcher, and switching back takes the launcher's`() = runTest {
+        preferences.updateSettings { it.copy(sideMenuOrder = "HOME,SPORTS", openOn = "HOME", showChannelLogos = true) }
+        val launcher = preferences.exportForSync().toString()
+        PhoneOwnMenu.start(1, OwnMenu(sports = true).from(preferences.currentSettings()))
+        assertEquals("HOME,SPORTS", preferences.currentSettings().sideMenuOrder)
+
+        preferences.updateSettings { it.copy(openOn = "YOUTUBE", sideMenuOrder = "YOUTUBE,HOME", showInSidebar = false, onDemandEnabled = false) }
+        preferences.setSportsShowInSidebar(false)
+        assertEquals("YOUTUBE", preferences.currentSettings().openOn)
+        assertFalse(preferences.currentSettings().showInSidebar)
+        assertFalse(preferences.sportsShowInSidebarNow())
+        assertEquals(launcher, preferences.exportForSync().toString())
+
+        // Other settings are still shared, and leave both menus alone.
+        preferences.updateSettings { it.copy(showChannelLogos = false) }
+        preferences.editSportsSettings { SportsSettings.fromJson(it).copy(hideScores = true, showInSidebar = false).toJson() }
+        val shared = preferences.exportForSync()
+        assertFalse(shared.getJSONObject("show_channel_logos").getBoolean("v"))
+        assertEquals("HOME", shared.getJSONObject("open_on").getString("v"))
+        val sports = SportsSettings.fromJson(shared.getJSONObject("sports").getString("v"))
+        assertTrue(sports.hideScores && sports.showInSidebar)
+        assertEquals("YOUTUBE", preferences.currentSettings().openOn)
+
+        // The launcher changes its menu: the phone keeps its own until it is switched back.
+        shared.getJSONObject("open_on").put("v", "MUSIC")
+        preferences.importFromSync(shared)
+        assertEquals("YOUTUBE", preferences.currentSettings().openOn)
+        activeProfile.value = 2
+        assertEquals("MUSIC", preferences.currentSettings().openOn)
+        activeProfile.value = 1
+        PhoneOwnMenu.drop(1)
+        assertEquals("MUSIC", preferences.currentSettings().openOn)
+        assertEquals("HOME,SPORTS", preferences.currentSettings().sideMenuOrder)
+        assertTrue(preferences.currentSettings().showInSidebar && preferences.currentSettings().onDemandEnabled)
+        assertTrue(preferences.sportsShowInSidebarNow())
+    }
+
+    @Test
+    fun `a phone's own menu is read back as it was saved`() {
+        val menu = OwnMenu("YOUTUBE,HOME", "APPS", "YOUTUBE", false, false, false, false, true, false, false, false, "OFF", "a.b\nc.d")
+        assertEquals(menu, OwnMenu.decode(menu.encode()))
+        assertEquals(null, OwnMenu.decode("not json"))
+    }
+
+    @Test
+    fun `a profile follows the first profile's menu choice until it has its own`() = runTest {
+        assertTrue(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = false) }
+        activeProfile.value = 2
+        assertFalse(preferences.currentSettings().sideMenuFit)
+        preferences.updateSettings { it.copy(sideMenuFit = true) }
+        assertTrue(preferences.currentSettings().sideMenuFit)
+        activeProfile.value = 1
+        assertFalse(preferences.currentSettings().sideMenuFit)
+        preferences.copyProfileChoices(sourceId = 1, targetId = 2)
+        activeProfile.value = 2
+        assertFalse(preferences.currentSettings().sideMenuFit)
     }
 
     @Test

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"لا شيء"</string>
+    <string name="hidden_apps_title">"التطبيقات المخفية"</string>
+    <string name="hidden_apps_desc">"التطبيقات التي أخفيتها من صف الرئيسية أو صفحة التطبيقات أو الإعدادات السريعة. اختر واحدًا لإظهاره مجددًا."</string>
+    <string name="hidden_apps_dialog_sub">"أماكن إخفاء كل تطبيق"</string>
+    <string name="hidden_apps_place_home">"صف الرئيسية"</string>
+    <string name="hidden_apps_place_page">"صفحة التطبيقات"</string>
+    <string name="hidden_apps_place_gear">"الإعدادات السريعة"</string>
+    <string name="hidden_apps_show_everywhere">"إظهار في كل مكان"</string>
+    <string name="hidden_apps_show_home">"إظهار في صف الرئيسية"</string>
+    <string name="hidden_apps_show_page">"إظهار في صفحة التطبيقات"</string>
+    <string name="hidden_apps_show_gear">"إظهار في الإعدادات السريعة"</string>
+    <string name="app_action_hide_from_gear">"إخفاء من الإعدادات السريعة"</string>
+</resources>

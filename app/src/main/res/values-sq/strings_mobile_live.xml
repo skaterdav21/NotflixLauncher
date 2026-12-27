@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Tani në transmetim</string>
+    <string name="mobile_live_timeline">Vija kohore</string>
+    <string name="mobile_live_all_groups">Grupet e kanaleve</string>
+</resources>

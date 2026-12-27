@@ -11,6 +11,7 @@ import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.RepositoryConfigServer
 import com.nuvio.tv.core.util.readAppLogoBytes
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -127,7 +128,7 @@ class PluginViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isAddingRepo = false,
-                            errorMessage = context.getString(R.string.plugin_error_add_repo, e.message ?: "")
+                            errorMessage = context.getString(R.string.plugin_error_add_repo, plainError(context, e, context.getString(R.string.error_unknown)))
                         )
                     }
                 }
@@ -167,7 +168,7 @@ class PluginViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isLoading = false,
-                            errorMessage = context.getString(R.string.plugin_error_refresh, e.message ?: "")
+                            errorMessage = context.getString(R.string.plugin_error_refresh, plainError(context, e, context.getString(R.string.error_unknown)))
                         )
                     }
                 }
@@ -255,7 +256,7 @@ class PluginViewModel @Inject constructor(
                             testDiagnostics = null,
                             errorMessage = context.getString(
                                 R.string.plugin_error_test,
-                                e.message ?: context.getString(R.string.error_unknown)
+                                plainError(context, e, context.getString(R.string.error_unknown))
                             )
                         )
                     }

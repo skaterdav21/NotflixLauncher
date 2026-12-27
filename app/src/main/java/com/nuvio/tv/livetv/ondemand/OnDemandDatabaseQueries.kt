@@ -237,10 +237,6 @@ fun OnDemandDatabase.categoryNames(playlistId: String, kind: VodKind): Map<Strin
     }
     return out
 }
-fun OnDemandDatabase.byTmdb(kind: VodKind, tmdbId: String): List<VodItem> =
-    query("SELECT * FROM items WHERE kind = ? AND tmdb = ?", arrayListOf(kind.key, tmdbId))
-fun OnDemandDatabase.byTitle(kind: VodKind, title: String): List<VodItem> =
-    query("SELECT * FROM items WHERE kind = ? AND norm = ?", arrayListOf(kind.key, normalize(title)))
 fun OnDemandDatabase.item(playlistId: String, kind: VodKind, id: String): VodItem? =
     query("SELECT * FROM items WHERE pl = ? AND kind = ? AND id = ?", arrayListOf(playlistId, kind.key, id)).firstOrNull()
 internal fun OnDemandDatabase.query(sql: String, args: List<String>, signal: android.os.CancellationSignal? = null): List<VodItem> {

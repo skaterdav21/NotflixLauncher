@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
@@ -152,7 +151,7 @@ internal fun AutoSyncedChip(subtitleUrl: String, selected: Boolean) {
     val contentColor = NuvioTheme.colors.OnSecondary.copy(alpha = 0.9f)
     Row(
         modifier = Modifier
-            .background(NuvioTheme.colors.OnSecondary.copy(alpha = 0.14f), RoundedCornerShape(999.dp))
+            .background(NuvioTheme.colors.OnSecondary.copy(alpha = 0.14f), CircleShape)
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = 3.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,

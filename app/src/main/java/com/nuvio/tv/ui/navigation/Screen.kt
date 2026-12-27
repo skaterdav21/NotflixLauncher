@@ -48,7 +48,7 @@ sealed class Screen(val route: String) {
                 } ?: "")
         }
     }
-    data object Stream : Screen("stream/{videoId}/{contentType}/{title}?poster={poster}&backdrop={backdrop}&logo={logo}&season={season}&episode={episode}&episodeName={episodeName}&genres={genres}&year={year}&contentId={contentId}&contentName={contentName}&runtime={runtime}&manualSelection={manualSelection}&returnToDetailOnBack={returnToDetailOnBack}&returnToHomeOnBack={returnToHomeOnBack}&startFromBeginning={startFromBeginning}&contentLanguage={contentLanguage}&profileId={profileId}&downloadSelection={downloadSelection}&downloadMode={downloadMode}") {
+    data object Stream : Screen("stream/{videoId}/{contentType}/{title}?poster={poster}&backdrop={backdrop}&logo={logo}&season={season}&episode={episode}&episodeName={episodeName}&genres={genres}&year={year}&contentId={contentId}&contentName={contentName}&runtime={runtime}&manualSelection={manualSelection}&returnToDetailOnBack={returnToDetailOnBack}&returnToHomeOnBack={returnToHomeOnBack}&startFromBeginning={startFromBeginning}&contentLanguage={contentLanguage}&profileId={profileId}&downloadSelection={downloadSelection}&downloadMode={downloadMode}&pickForMe={pickForMe}") {
         private fun encode(value: String): String =
             URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 
@@ -74,7 +74,8 @@ sealed class Screen(val route: String) {
             startFromBeginning: Boolean = false,
             contentLanguage: String? = null,
             profileId: Int? = null,
-            downloadMode: Boolean = false
+            downloadMode: Boolean = false,
+            pickForMe: Boolean = false
         ): String {
             val encodedVideoId = encode(videoId)
             val encodedContentTypePath = encode(contentType)
@@ -88,7 +89,7 @@ sealed class Screen(val route: String) {
             val encodedContentId = contentId?.let { encode(it) } ?: ""
             val encodedContentName = contentName?.let { encode(it) } ?: ""
             val encodedContentLanguage = contentLanguage?.let { encode(it) } ?: ""
-            return "stream/$encodedVideoId/$encodedContentTypePath/$encodedTitle?poster=$encodedPoster&backdrop=$encodedBackdrop&logo=$encodedLogo&season=${season ?: ""}&episode=${episode ?: ""}&episodeName=$encodedEpisodeName&genres=$encodedGenres&year=$encodedYear&contentId=$encodedContentId&contentName=$encodedContentName&runtime=${runtime ?: ""}&manualSelection=$manualSelection&returnToDetailOnBack=$returnToDetailOnBack&returnToHomeOnBack=$returnToHomeOnBack&startFromBeginning=$startFromBeginning&contentLanguage=$encodedContentLanguage&profileId=${profileId ?: ""}&downloadSelection=$downloadSelection&downloadMode=$downloadMode"
+            return "stream/$encodedVideoId/$encodedContentTypePath/$encodedTitle?poster=$encodedPoster&backdrop=$encodedBackdrop&logo=$encodedLogo&season=${season ?: ""}&episode=${episode ?: ""}&episodeName=$encodedEpisodeName&genres=$encodedGenres&year=$encodedYear&contentId=$encodedContentId&contentName=$encodedContentName&runtime=${runtime ?: ""}&manualSelection=$manualSelection&returnToDetailOnBack=$returnToDetailOnBack&returnToHomeOnBack=$returnToHomeOnBack&startFromBeginning=$startFromBeginning&contentLanguage=$encodedContentLanguage&profileId=${profileId ?: ""}&downloadSelection=$downloadSelection&downloadMode=$downloadMode&pickForMe=$pickForMe"
         }
     }
     data object Player : Screen("player/{streamUrl}/{title}?streamName={streamName}&year={year}&headers={headers}&contentId={contentId}&contentType={contentType}&contentName={contentName}&poster={poster}&backdrop={backdrop}&logo={logo}&videoId={videoId}&season={season}&episode={episode}&episodeTitle={episodeTitle}&bingeGroup={bingeGroup}&autoPlayNav={autoPlayNav}&returnToDetailOnBack={returnToDetailOnBack}&returnToHomeOnBack={returnToHomeOnBack}&filename={filename}&videoHash={videoHash}&videoSize={videoSize}&startFromBeginning={startFromBeginning}&addonName={addonName}&addonLogo={addonLogo}&streamDescription={streamDescription}&infoHash={infoHash}&fileIdx={fileIdx}&sources={sources}&contentLanguage={contentLanguage}&cloudSessionToken={cloudSessionToken}&launchStartedAtMs={launchStartedAtMs}&profileId={profileId}&audioDelayMs={audioDelayMs}&audioDelayLanguage={audioDelayLanguage}&youtubeLive={youtubeLive}&fromLinkCache={fromLinkCache}&streamType={streamType}&clearKeys={clearKeys}&autoPlayAudioLanguage={autoPlayAudioLanguage}") {
@@ -131,7 +132,7 @@ sealed class Screen(val route: String) {
             profileId: Int? = null,
             audioDelayMs: Int? = null,
             audioDelayLanguage: String? = null,
-            youtubeLive: Boolean = false, // OneTube: a live stream
+            youtubeLive: Boolean = false, // nuTube: a live stream
             fromLinkCache: Boolean = false,
             autoPlayAudioLanguage: String? = null,
             streamType: String? = null,
@@ -252,6 +253,25 @@ sealed class Screen(val route: String) {
         fun createRoute(collectionId: String, folderId: String): String {
             return "folder_detail/${encode(collectionId)}/${encode(folderId)}"
         }
+    }
+
+    data object DiscoverAsk : Screen("discover_ask")
+    data object DiscoverAskQuestion : Screen("discover_ask_question/{q}") {
+        fun createRoute(question: String): String =
+            "discover_ask_question/" + URLEncoder.encode(question, "UTF-8").replace("+", "%20")
+    }
+    data object DiscoverPicker : Screen("discover_picker")
+    data object DiscoverTaste : Screen("discover_taste")
+    data object DiscoverQuickStart : Screen("discover_quick_start")
+    data object DiscoverWords : Screen("discover_words")
+    data object DiscoverMix : Screen("discover_mix/{mixId}?play={play}") {
+        fun createRoute(mixId: String, play: Boolean = false): String =
+            "discover_mix/${URLEncoder.encode(mixId, "UTF-8")}" + if (play) "?play=1" else ""
+    }
+    data object DiscoverMixes : Screen("discover_mixes")
+    data object DiscoverMixOwn : Screen("discover_mix_own?recipe={recipe}") {
+        fun createRoute(recipe: String?): String =
+            "discover_mix_own" + (recipe?.let { "?recipe=" + URLEncoder.encode(it, "UTF-8") } ?: "")
     }
 
     data object ProfileSelection : Screen("profile_selection")

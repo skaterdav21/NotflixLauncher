@@ -10,7 +10,6 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,6 +45,9 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.tv.material3.Border
@@ -61,6 +63,7 @@ import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -85,7 +88,6 @@ internal fun StreamCard(
     val streamDescription = remember(stream) { stream.getDisplayDescription() }
     val hasBadges = stream.badges.isNotEmpty() || (showFileSizeBadges && stream.behaviorHints?.videoSize != null) || reserveBadgeSpace
     val cardShape = RoundedCornerShape(if (notflix) 6.dp else NuvioTheme.radii.md)
-    val hasGradientFocusRing = NuvioTheme.palette.focusRingGradient.size > 1
 
     var isFocused by remember { mutableStateOf(false) }
 
@@ -127,20 +129,17 @@ internal fun StreamCard(
             } else Modifier),
         colors = CardDefaults.colors(
             containerColor = if (notflix) Color.White.copy(alpha = .025f) else NuvioTheme.colors.BackgroundElevated,
-            focusedContainerColor = if (notflix) Color.White.copy(alpha = .07f) else NuvioTheme.colors.BackgroundElevated
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .07f) else skinFocusFill(NuvioTheme.colors.BackgroundElevated)
         ),
         shape = CardDefaults.shape(shape = cardShape),
-        border = if (notflix || hasGradientFocusRing) {
-            CardDefaults.border(
-                border = outlineBorder(outlined, cardShape),
-                focusedBorder = Border(
-                    border = if (notflix) BorderStroke(2.dp, Color.White) else NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = cardShape
-                )
+        // The theme's focus ring on every theme: solid themes got the TV card's grey default.
+        border = CardDefaults.border(
+            border = outlineBorder(outlined, cardShape),
+            focusedBorder = Border(
+                border = if (notflix) BorderStroke(2.dp, Color.White) else skinControlRing(NuvioTheme.spacing.xxs),
+                shape = cardShape
             )
-        } else {
-            CardDefaults.border(border = outlineBorder(outlined, cardShape))
-        },
+        ),
         scale = CardDefaults.scale(focusedScale = 1f)
     ) {
         Row(
@@ -286,11 +285,10 @@ internal fun PlayerChoiceDialog(
         focusRequester.requestFocus()
     }
 
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+    com.nuvio.tv.mobile.MobileTouchDialog(onDismissRequest = onDismiss) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), fill = NuvioTheme.colors.BackgroundCard, border = null)
         ) {
             Column(
                 modifier = Modifier
@@ -302,7 +300,8 @@ internal fun PlayerChoiceDialog(
                     text = stringResource(R.string.stream_player_picker_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
@@ -324,7 +323,7 @@ internal fun PlayerChoiceDialog(
                         ),
                         border = CardDefaults.border(
                             focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.md)
                             )
                         ),
@@ -354,7 +353,7 @@ internal fun PlayerChoiceDialog(
                         ),
                         border = CardDefaults.border(
                             focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = skinControlRing(NuvioTheme.spacing.xxs),
                                 shape = RoundedCornerShape(NuvioTheme.radii.md)
                             )
                         ),

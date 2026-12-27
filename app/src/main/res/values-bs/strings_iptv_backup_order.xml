@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Redoslijed lista i dodataka"</string>
     <string name="iptv_backup_order_sources_hint">"strelice pomjeraju jedan; novi idu na dno"</string>
     <string name="iptv_backup_order_qualities">"Redoslijed kvaliteta"</string>
-    <string name="iptv_backup_order_qualities_hint">"stavite FHD iznad 4K ako 4K zapinje na ovom TV-u"</string>
+    <string name="iptv_backup_order_qualities_hint">"stavite FHD iznad 4K ako 4K zapinje na ovom uređaju"</string>
     <string name="iptv_backup_order_quality_unknown">"Kvalitet nije u nazivu"</string>
     <string name="iptv_backup_order_reset">"Vrati zadani redoslijed"</string>
     <string name="iptv_backup_order_no_sources">"Još nema lista ni dodataka"</string>

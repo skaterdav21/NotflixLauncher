@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_not_known">Pas encore connu</string>
     <string name="iptv_pl_si_captions">Sous-titres</string>
     <string name="iptv_pl_si_buffered">En mémoire tampon</string>
+    <string name="iptv_pl_no_channel">"Pas de chaîne %1$s"</string>
+    <string name="iptv_pl_no_sources">"Aucune source trouvée"</string>
+    <string name="iptv_pl_switching_source">"Changement de source…"</string>
+    <string name="iptv_pl_source_failed">"Impossible de lire cette source"</string>
+    <string name="iptv_pl_si_shape_ignored">"(format du flux ignoré : il indique %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(format du flux)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
+    <string name="iptv_pl_si_source">"Source"</string>
 </resources>

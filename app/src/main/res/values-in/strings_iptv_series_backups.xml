@@ -23,4 +23,7 @@
     <string name="iptv_recordings_watched">Sudah ditonton</string>
     <string name="iptv_recordings_new">BARU</string>
     <string name="iptv_recordings_breadcrumb">Rekaman  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="other">"Dan %d lagi sedang direkam"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Usa su e giù per spostarla, poi premi OK per lasciarla"</string>
+    <string name="sidebar_page_hide">"Nascondi dal menu"</string>
+    <string name="sidebar_page_hide_default">"Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_discover">"Scopri passa dentro Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_calendar">"Torna da sola quando le tue serie hanno episodi in arrivo. Disattivala del tutto in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_live_tv">"Disattiva anche la riga TV in diretta nella Home e i canali in Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_sports">"Disattiva anche i promemoria delle partite e i risultati. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_on_demand">"Film e serie restano in Cerca. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_recordings">"Registrazioni resta in TV in diretta. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hide_downloads">"Download resta in On Demand e Libreria. Ripristinala in Impostazioni › Barra laterale"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s non è più nel menu. Ripristinala in Impostazioni › Barra laterale."</string>
+</resources>

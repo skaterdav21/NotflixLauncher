@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Toque e segure um jogo para vê-lo aqui enquanto navega. Um toque abre as informações do jogo."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Toque e segure um jogo para vê-lo aqui enquanto navega."</string>
+    <string name="sportsui_on_channel_hold_touch">"Em %1$s  ·  Toque e segure para ver aqui"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Em %1$d dos seus canais  ·  Toque e segure para ver aqui"</string>
+    <string name="sportsui_finished_ok_results_touch">"Encerrado  ·  Toque: resultados, melhores momentos e replays"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Ainda não encontrado nos seus canais  ·  Toque: página do jogo"</string>
+    <string name="sportsui_team_card_touch">"Toque em um time para ver o cartão dele"</string>
+    <string name="sportsui_networks_hint_touch">"Toque: ver  ·  Toque e segure: outras cópias, escolher um canal"</string>
+    <string name="sportsui_ok_stop_following_touch">"Toque em um para deixar de seguir"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Nada programado. No guia, toque e segure um programa e escolha Gravar."</string>
+    <string name="iptv_recui_empty_series_touch">"Nenhuma série para gravar. No guia, toque e segure um programa e escolha Gravar série."</string>
+    <string name="iptv_recordings_guide_hold_touch">"No guia de TV ao vivo, toque e segure um programa e escolha Gravar ou Gravar série. Use + Nova gravação para programar por horário ou palavra-chave."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Para cancelar, toque e segure esta gravação"</string>
+    <string name="iptv_calendar_hold_more_touch">"Toque e segure  Mais opções"</string>
+    <string name="iptv_calendar_show_again_touch">"Toque: mostrar no Calendário de novo"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Um toque reproduz (ou grava, se ainda não começou aí) · Toque e segure para gravar"</string>
+    <string name="iptv_calendar_forget_touch">"Toque: esquecer (o Calendário volta a escolher o canal sozinho)"</string>
+    <string name="iptv_gx_empty_search_touch">"Toque em Grupos acima dos canais e depois em Pesquisar."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Desde que o app foi aberto."</string>
+    <string name="nutube_hold_like_touch">"Toque e segure um comentário para curtir."</string>
+    <string name="home_rows_option_hold_page_touch">"Toque e segure para a página do jogo"</string>
+    <string name="home_rows_option_hold_play_touch">"Toque e segure para reproduzir o jogo na hora"</string>
+    <string name="nutube_tab_order_hint_touch">"Toque em uma aba para pegá-la e depois no lugar de destino."</string>
+    <string name="mobile_more">"Mais"</string>
+    <string name="mobile_switch_profile">"Trocar perfil"</string>
+    <string name="mobile_move_hint_touch">Toque no lugar para onde deve ir.</string>
+    <string name="mobile_order_hint_touch">Toque em um para pegá-lo e depois no lugar para onde deve ir.</string>
+    <string name="pip_size_sub_touch">O tamanho da janela pequena, para nuTube e TV ao vivo. Toque nela para ver os botões: pausar, tela cheia, mover e fechar.</string>
+</resources>

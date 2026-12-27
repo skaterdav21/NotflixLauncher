@@ -34,17 +34,22 @@
     <string name="sportsui_sx_check_preview">प्रीव्यू के साथ ऑटो</string>
     <string name="sportsui_sx_check_preview_short">प्रीव्यू के साथ</string>
     <string name="sportsui_sx_check_preview_desc">लाइव वीडियो चलते हुए जाँचें, अगर उस IPTV लॉगिन का एक कनेक्शन खाली हो।</string>
-    <string name="sportsui_sx_turn_on">\"चालू करें\"</string>
+    <string name="sportsui_sx_turn_on">"चालू करें"</string>
     <string name="sportsui_sx_follow_nothing">अभी कुछ नहीं है। My Sports पर देखने के लिए टीमें और लीग फ़ॉलो करें।</string>
-    <string name="sportsui_sx_and_more">\" और %1$d और\"</string>
+    <string name="sportsui_sx_and_more">" और %1$d और"</string>
     <string name="sportsui_sx_region_sub">हर गेम में सिर्फ़ इस क्षेत्र (या भाषा) के चैनल दिखते हैं, बाकी एक क्लिक दूर होते हैं। हर गेम के पेज पर भी</string>
     <string name="sportsui_sx_groups_sub">इन ग्रुप के चैनल हर गेम की सूची में सबसे ऊपर आते हैं (जैसे आपके UK स्पोर्ट्स चैनल)। कोई न होने पर आपके क्षेत्र के चैनल पहले आते हैं</string>
     <string name="sportsui_sx_none">कोई नहीं</string>
     <string name="sportsui_sx_about">स्कोर, शेड्यूल, टीम लोगो और रंग ESPN के मुफ़्त सार्वजनिक फ़ीड से आते हैं। कुछ इवेंट तारीखें sporting-events.org से आती हैं, और कुश्ती का शेड्यूल और लोगो TheSportsDB से। डार्ट्स, स्नूकर, रग्बी और दूसरे खेल जिन्हें वे कवर नहीं करते, आपके अपने टीवी गाइड में मिलते हैं।</string>
-    <string name="sportsui_sx_same_as_tv">इस टीवी जैसा ही (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">इस डिवाइस जैसा ही (%1$s)</string>
     <string name="sportsui_sx_forget_them">उन्हें भूल जाएँ</string>
     <string name="sportsui_sx_cancel">रद्द करें</string>
     <string name="sportsui_sx_from_guide">आपके गाइड से</string>
     <string name="sportsui_sx_channel_gone">चैनल अब आपकी प्लेलिस्ट में नहीं है</string>
     <string name="sportsui_sx_forget_all">सभी चैनल फ़िक्स भूल जाएँ</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"देखते समय स्कोर पॉप-अप"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d मिनट पहले"</item>
+        <item quantity="other">"%d मिनट पहले"</item>
+    </plurals>
 </resources>

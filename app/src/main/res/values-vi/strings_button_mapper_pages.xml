@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Trang"</string>
+    <string name="button_mapper_page_discover">"Khám phá"</string>
+    <string name="button_mapper_page_music">"Âm nhạc"</string>
+    <string name="button_mapper_page_calendar">"Lịch"</string>
+    <string name="button_mapper_page_sports">"Thể thao"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Bản ghi"</string>
+    <string name="button_mapper_page_downloads">"Tải xuống"</string>
+    <string name="button_mapper_page_collections">"Bộ sưu tập"</string>
+    <string name="button_mapper_open_page">"Mở %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Trang ứng dụng"</string>
+    <string name="button_mapper_open_page_subtitle">"Mở trang %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Mở Cài đặt nhanh"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Mở Cài đặt nhanh ngay trên nội dung đang hiển thị</string>
+    <string name="button_mapper_open_google_home">"Mở Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Mở bảng Google Home trong Cài đặt nhanh (chỉ Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Đến mục đang phát"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Mở nội dung đang phát: Âm nhạc, video nuTube hoặc ứng dụng đang phát"</string>
+    <string name="button_mapper_background_audio_play_pause">"Phát/Tạm dừng âm thanh nền"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Tạm dừng hoặc phát tiếp nội dung trên thẻ Đang phát của Trang chủ, kể cả khi đang xem video"</string>
+    <string name="button_mapper_open_recent_apps">"Mở ứng dụng gần đây"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Mở màn hình ứng dụng gần đây của Android (cần bật ghi đè nút Home; không phải TV nào cũng có)"</string>
+</resources>

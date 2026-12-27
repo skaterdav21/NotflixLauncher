@@ -1,11 +1,16 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.view.KeyEvent as AndroidKeyEvent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.getValue
@@ -27,26 +31,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibraryListPrivacy
-import kotlinx.coroutines.delay
 import com.nuvio.tv.domain.model.localizedTitle
 import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import com.nuvio.tv.ui.appearance.notflix.NotflixFlatButton
@@ -57,6 +58,8 @@ import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingListManagementCapabilities
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.screens.collection.requestFocusWhenReady
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -78,24 +81,21 @@ internal fun ManageListsDialog(
     val personalTabs = remember(tabs) { tabs.filter { it.type == LibraryListTab.Type.PERSONAL } }
     val firstFocusRequester = remember { FocusRequester() }
 
-    LaunchedEffect(personalTabs.size, pending) {
-        if (pending) return@LaunchedEffect
-        val target = firstFocusRequester
-        val focused = target.tryRequestFocus()
-        if (!focused) {
-            delay(16)
-            runCatching { target.requestFocus() }
-        }
-    }
-
     Dialog(onDismissRequest = onDismiss) {
         AmbientDialogEffect(onDismiss)
+        LaunchedEffect(personalTabs.size, pending) {
+            if (pending) return@LaunchedEffect
+            requestFocusWhenReady(firstFocusRequester)
+        }
         Box(
             modifier = Modifier
                 .width(620.dp)
-                .background(
-                    if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundElevated,
-                    RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.radii.xl)
+                .then(
+                    if (notflix) {
+                        Modifier.background(NotflixVisualSpec.Surface, RoundedCornerShape(4.dp))
+                    } else {
+                        Modifier.skinPanel(skinShape(NuvioTheme.skin.parts.dialogCorner), border = null)
+                    }
                 )
                 .padding(NuvioTheme.spacing.xl)
         ) {
@@ -106,14 +106,15 @@ internal fun ManageListsDialog(
                         fontFamily = NotflixVisualSpec.BrandFont,
                         fontSize = 30.sp
                     ) else MaterialTheme.typography.titleLarge,
-                    color = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary
+                    color = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 if (errorMessage != null) {
                     Text(
                         text = errorMessage,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = if (notflix) NotflixVisualSpec.Accent else Color(0xFFFFB6B6)
+                        color = if (notflix) NotflixVisualSpec.Accent else NuvioTheme.colors.ErrorSoft
                     )
                 }
 
@@ -132,12 +133,15 @@ internal fun ManageListsDialog(
                     ) {
                         items(personalTabs, key = { it.key }) { tab ->
                             val selected = tab.key == selectedKey
-                            val focusModifier = if (tab.key == personalTabs.firstOrNull()?.key) {
+                            val focusModifier = (if (tab.key == personalTabs.firstOrNull()?.key) {
                                 Modifier
                                     .fillMaxWidth()
                                     .focusRequester(firstFocusRequester)
                             } else {
                                 Modifier.fillMaxWidth()
+                            }).semantics {
+                                role = Role.Tab
+                                this.selected = selected
                             }
                             if (notflix) {
                                 NotflixFlatButton(
@@ -149,21 +153,13 @@ internal fun ManageListsDialog(
                                     enabled = !pending
                                 )
                             } else {
-                                Button(
+                                NuvioActionButton(
+                                    text = tab.localizedTitle(),
                                     onClick = { onSelect(tab.key) },
                                     enabled = !pending,
                                     modifier = focusModifier,
-                                    colors = ButtonDefaults.colors(
-                                        containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                                        contentColor = NuvioTheme.colors.TextPrimary
-                                    )
-                                ) {
-                                    Text(
-                                        text = tab.localizedTitle(),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
+                                    selected = selected
+                                )
                             }
                         }
                     }
@@ -276,7 +272,8 @@ internal fun ListEditorDialog(
                         keyboardController?.show()
                     }
                     false
-                },
+                }
+                .textBoxKeys(),
             enabled = !pending,
             readOnly = !nameEditing,
             singleLine = true,
@@ -325,7 +322,8 @@ internal fun ListEditorDialog(
                             keyboardController?.show()
                         }
                         false
-                    },
+                    }
+                    .textBoxKeys(),
                 enabled = !pending,
                 readOnly = !descriptionEditing,
                 minLines = 3,
@@ -354,28 +352,32 @@ internal fun ListEditorDialog(
             color = if (notflix) NotflixVisualSpec.Secondary else NuvioTheme.extendedColors.textSecondary
         )
 
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyRow(contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(capabilities.privacyOptions, key = { it.name }) { privacy ->
                 val selected = privacy == state.privacy
+                val privacyModifier = Modifier.semantics {
+                    role = Role.RadioButton
+                    // `selected` is also a local val here, so compare explicitly
+                    // instead of reading the write-only semantics property.
+                    this.selected = privacy == state.privacy
+                }
                 if (notflix) {
                     NotflixFlatButton(
                         label = privacy.apiValue.replaceFirstChar { it.uppercase() },
                         onClick = { onPrivacyChanged(privacy) },
+                        modifier = privacyModifier,
                         trailing = if (selected) "✓" else "",
                         primary = selected,
                         enabled = !pending
                     )
                 } else {
-                    Button(
+                    NuvioActionButton(
+                        text = privacy.apiValue.replaceFirstChar { it.uppercase() },
                         onClick = { onPrivacyChanged(privacy) },
                         enabled = !pending,
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(privacy.apiValue.replaceFirstChar { it.uppercase() })
-                    }
+                        modifier = privacyModifier,
+                        selected = selected
+                    )
                 }
             }
         }
@@ -391,7 +393,7 @@ internal fun ListEditorDialog(
     }
 }
 
-/** One dialog action: Nuvio keeps the tv Button, Notflix uses the flat white action. */
+/** One dialog action: Nuvio uses NuvioActionButton, Notflix the flat white action. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun LibraryDialogButton(
@@ -413,16 +415,12 @@ private fun LibraryDialogButton(
             enabled = enabled
         )
     } else {
-        Button(
+        NuvioActionButton(
+            text = label,
             onClick = onClick,
-            enabled = enabled,
             modifier = modifier,
-            colors = ButtonDefaults.colors(
-                containerColor = if (danger) Color(0xFF4A2323) else NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(label)
-        }
+            enabled = enabled,
+            danger = danger
+        )
     }
 }

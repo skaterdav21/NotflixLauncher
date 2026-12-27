@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Szerver"</string>
+    <string name="music_mx_emby_username">"Felhasználónév"</string>
+    <string name="music_mx_emby_password">"Jelszó"</string>
+    <string name="music_mx_connecting">"Csatlakozás..."</string>
+    <string name="music_mx_connect">"Csatlakozás"</string>
+    <string name="music_mx_cancel">"Mégse"</string>
+    <string name="music_mx_disconnect">"Leválasztás"</string>
+    <string name="music_mx_open">"Nyitott"</string>
+    <string name="music_mx_setup">"Beállítás"</string>
+    <string name="music_mx_off">"Ki"</string>
+    <string name="music_mx_on">"Be"</string>
+    <string name="music_mx_h_playback">"Lejátszás"</string>
+    <string name="music_mx_h_downloads">"Letöltések"</string>
+    <string name="music_mx_h_home">"Kezdőlap"</string>
+    <string name="launcher_mx_save">"Mentés"</string>
+    <string name="launcher_mx_close">"Bezárás"</string>
+    <string name="music_mx_emby_couldnt_connect">"Nem sikerült csatlakozni."</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin zene"</string>
+    <string name="music_mx_emby_intro">"Bejelentkezik a szerveredre, és a Könyvtárban mutatja a zenei albumait. A jelszót egyszer használja, és nem menti; csak a hozzáférési tokent tartja meg."</string>
+    <string name="music_mx_emby_connected">"Csatlakozva: %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"A zenéid egy Emby- vagy Jellyfin-szerveren. Ezek videói a Források alatt vannak; itt a zenéjüket adod hozzá."</string>
+    <string name="music_mx_gapless">"Szünet nélkül"</string>
+    <string name="music_mx_fade">"Átúsztatás %1$d mp"</string>
+    <string name="music_mx_eq_detail">"Hétsávos EQ · Zenei profil"</string>
+    <string name="music_mx_eq_hint">"Állj egy sávra, és a Fel/Le gombbal állítsd · OK: a sáv alaphelyzetbe"</string>
+    <string name="music_mx_h_sound">"Hang"</string>
+    <string name="music_mx_h_timer">"Időzítő"</string>
+    <string name="music_mx_quality_detail">"%1$s · az új letöltésekre érvényes."</string>
+    <string name="music_mx_folder_title">"Másolatok mentése mappába"</string>
+    <string name="music_mx_folder_on">"Be · az új letöltések ide is átmásolódnak"</string>
+    <string name="music_mx_folder_off">"Ki · válassz mappát, hogy az appon kívül is elérd a letöltéseket"</string>
+    <string name="music_mx_folder_stop">"Mappába mentés leállítása"</string>
+    <string name="music_mx_folder_stop_detail">"A letöltések az appban maradnak. A már átmásolt fájlok megmaradnak."</string>
+    <string name="launcher_mx_tab_order_hint">"Fel és Le: lap kiválasztása. OK-val felveszed, mozgatod, majd OK-val leteszed. Ha kész vagy, Vissza."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Átnevezés az oldalmenüben"</string>
+    <string name="launcher_mx_menu_name_title">"Név az oldalmenüben"</string>
+    <string name="launcher_mx_use_app_name">"Az alkalmazás nevének használata"</string>
+    <string name="music_mx_timer_minutes">"%1$d p"</string>
+</resources>

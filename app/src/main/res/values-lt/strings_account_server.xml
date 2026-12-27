@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Serveris"</string>
+    <string name="account_server_subtitle">"Naudojama: %1$s. Prisijunkite prie savo Nuvio serverio arba grįžkite atgal."</string>
+    <string name="account_server_official">"oficialus Nuvio serveris"</string>
+</resources>

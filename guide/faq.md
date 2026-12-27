@@ -107,21 +107,15 @@ Turn off **Audio passthrough** under **Settings → Live TV → Watching**.
 </details>
 
 <details>
-<summary><b>What does Nuvio Account Sync store, and where?</b></summary>
-
-Your Live TV setup (playlists, guides, logins, favorites and settings), encrypted, linked to your Nuvio account and kept only to copy it between your devices. It is stored on the sync service of Nuvio + IPTV (run by homelessbrian), not on Nuvio's servers, so that service has to stay online for Setup Sync to work. **Delete Saved Setup** removes it at any time. It works only with the official Nuvio server. See the [privacy policy](https://homelessbrian.github.io/privacy.html).
-</details>
-
-<details>
 <summary><b>My setup didn't come over to my other TV or phone.</b></summary>
 
-Make sure both are signed in to the same Nuvio account and **Setup Sync** is on in **Settings → Live TV**, then press **Sync Now**.
+Make sure both are connected to the same Google account in **Launcher settings → Account & Profiles → Sync to your other devices**, then press **Sync Now** on each.
 </details>
 
 <details>
-<summary><b>What does Google Drive sync store, and where?</b></summary>
+<summary><b>What does Setup Sync store, and where?</b></summary>
 
-Your Live TV setup, in a private app folder in your own Google Drive that only this app can see. See the [privacy policy](https://homelessbrian.github.io/privacy.html).
+Your setup (playlists, guides, logins, favorites and settings), on our own server. It is locked on your device before it is sent, and only your own devices have the key: nobody else can open it, including us. That also means we can't recover it, so save a **Recovery Code** in case you lose all your devices. Turn off **Playlists and logins** under **What to sync** to keep logins out of it. **Delete Saved Setup** removes it at any time. See the [privacy policy](../PRIVACY.md).
 </details>
 
 ---

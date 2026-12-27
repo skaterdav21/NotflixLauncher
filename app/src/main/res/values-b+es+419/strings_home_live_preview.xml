@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV en vivo en el inicio moderno</string>
+    <string name="home_live_keep">Seguir con la TV en vivo en el inicio</string>
+    <string name="home_live_rows_hint">Presiona OK en un canal para previsualizarlo. Presiona OK de nuevo para pantalla completa. Atrás vuelve a la guía.</string>
+    <string name="home_live_mute_hint">El sonido vuelve cuando regresas a la TV en vivo.</string>
+</resources>

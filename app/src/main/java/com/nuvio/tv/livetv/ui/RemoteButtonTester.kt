@@ -28,11 +28,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.text.style.TextOverflow
 
 /**
@@ -57,9 +57,9 @@ fun RemoteButtonTester(onClose: () -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.92f))
+                .background(LiveLook.Shade.copy(alpha = 0.92f))
                 .focusRequester(focus)
-                .focusable()
+                .focusable() // theme-check: ok: it tests the remote
                 .onPreviewKeyEvent { e ->
                     val k = e.nativeKeyEvent
                     val gap = if (lastTime[0] == 0L) 0L else k.eventTime - lastTime[0]
@@ -92,14 +92,14 @@ fun RemoteButtonTester(onClose: () -> Unit) {
                 .padding(40.dp)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                LiveText(stringResource(R.string.iptv_settings_support_remote_title), size = 22.sp, weight = FontWeight.Bold, color = Color.White)
+                LiveText(stringResource(R.string.iptv_settings_support_remote_title), size = LiveType.Large, weight = FontWeight.Bold, color = LiveLook.OnImage, modifier = Modifier.spokenHeading())
                 LiveText(
                     stringResource(R.string.iptv_settings_support_remote_instructions),
-                    size = 13.sp, color = Color.White.copy(alpha = 0.7f), maxLines = 3
+                    size = LiveType.Body, color = LiveLook.OnImage.copy(alpha = 0.7f), maxLines = 3
                 )
                 Spacer(Modifier.height(10.dp))
                 if (entries.isEmpty()) {
-                    LiveText(stringResource(R.string.iptv_settings_support_remote_waiting), size = 15.sp, color = Color.White.copy(alpha = 0.6f))
+                    LiveText(stringResource(R.string.iptv_settings_support_remote_waiting), size = LiveType.Title, color = LiveLook.OnImage.copy(alpha = 0.6f))
                 }
                 entries.forEach { e ->
                     Row(
@@ -111,8 +111,8 @@ fun RemoteButtonTester(onClose: () -> Unit) {
                     ) {
                         androidx.tv.material3.Text(
                             text = e.text,
-                            color = Color.White,
-                            fontSize = 13.sp,
+                            color = LiveLook.OnImage,
+                            fontSize = LiveType.Body,
                             fontFamily = FontFamily.Monospace,
                             maxLines = 1, overflow = TextOverflow.Ellipsis
                         )

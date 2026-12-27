@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"ページごとにカードを変えられます。ページを選んでから、サイズと角を選んでください。"</string>
+    <string name="page_cards_page">"ページ"</string>
+    <string name="page_cards_same">"ホームと同じ"</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_picks_why_person_keyword">কারণ আপনি %1$s ও %2$s ভালোবাসেন</string>
+    <string name="discover_picks_why_person_loved">কারণ আপনি %1$s ভালোবাসেন</string>
+    <string name="discover_picks_why_person">আপনি প্রায়ই %1$s দেখেন</string>
+    <string name="discover_picks_why_keyword">কারণ আপনি %1$s পছন্দ করেন</string>
+    <string name="discover_picks_why_stretch">একটু অন্যরকম কিছু</string>
+    <string name="discover_picks_row_genre_language">%2$s-এ %1$s</string>
+    <string name="discover_picks_row_genre_keyword">%1$s: %2$s</string>
+    <string name="discover_picks_row_genre">আরও %1$s</string>
+    <string name="discover_picks_row_new">আপনার জন্য নতুন</string>
+    <string name="discover_picks_row_trending">আপনার জন্য ট্রেন্ডিং</string>
+    <string name="discover_picks_row_language">%1$s-এ জনপ্রিয়</string>
+    <string name="discover_picks_quick_title">আপনার প্রিয় পাঁচটি বাছুন</string>
+    <string name="discover_picks_quick_sub">এতে Discover একটু এগিয়ে থাকে। \'আপনার রুচি\'-তে যেকোনো সময় বদলান।</string>
+    <string name="discover_picks_quick_row_sub">আপনি কী উপভোগ করেন তা Discover-কে শেখানোর সহজ উপায়</string>
+    <string name="discover_picks_quick_count">%2$d-এর মধ্যে %1$d</string>
+    <string name="discover_picks_quick_done">সম্পন্ন</string>
+    <string name="discover_picks_quick_skip">বাদ দিন</string>
+    <string name="discover_picks_words_title">ভাষায় আপনার রুচি</string>
+    <string name="discover_picks_words_row_sub">AI কী থাকলে: সম্পাদনাযোগ্য বিবরণ ও AI দিয়ে সাজানো</string>
+    <string name="discover_picks_words_sub">আপনার রেট করা শিরোনাম থেকে আপনার AI লিখেছে। আপনি সম্পাদনা করতে পারেন। Ask ও AI সাজানো দুটোই এটি ব্যবহার করে।</string>
+    <string name="discover_picks_words_empty">এখনো কিছু নেই। নিজে লিখুন, বা আপনার রেট করা শিরোনাম থেকে AI-কে লিখতে দিন।</string>
+    <string name="discover_picks_words_edit">সম্পাদনা</string>
+    <string name="discover_picks_words_write">আবার লিখুন</string>
+    <string name="discover_picks_words_writing">লেখা হচ্ছে…</string>
+    <string name="discover_picks_words_remove">সরান</string>
+    <string name="discover_picks_sort_title">AI-কে আমার বাছাই সাজাতে দিন</string>
+    <string name="discover_picks_sort_sub">আপনার কী দিয়ে সপ্তাহে প্রায় একবার। Discover-এর নিজস্ব বাছাইয়ে AI লাগে না।</string>
+    <string name="discover_picks_on">চালু</string>
+    <string name="discover_picks_off">বন্ধ</string>
+    <string name="discover_picks_sent">আপনার কী দিয়ে আপনার AI পরিষেবায় যায়: Discover-এর পাওয়া প্রায় ১০০টি শিরোনাম, ভাষায় আপনার রুচি, পছন্দ ও অপছন্দের শিরোনাম এবং বাদ দেওয়া জঁর। আপনার পুরো ইতিহাস যায় না।</string>
+    <string name="discover_picks_refine_violent">কম হিংসাত্মক</string>
+    <string name="discover_picks_refine_older">পুরোনো</string>
+    <string name="discover_picks_refine_newer">নতুন</string>
+    <string name="discover_picks_refine_lighter">হালকা কিছু</string>
+</resources>

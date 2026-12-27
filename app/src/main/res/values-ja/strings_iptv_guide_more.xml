@@ -125,4 +125,15 @@
     <string name="iptv_gx_logo_phone_title">%1$sのロゴ</string>
     <string name="iptv_gx_logo_phone_prompt">ロゴのウェブアドレス（.png、.jpg、.svgなどで終わる画像リンク）を貼り付け、「テレビへ送信」をタップしてください。</string>
     <string name="iptv_gx_logo_not_address">ウェブアドレスではありません（http://またはhttps://で始まる必要があります）。スマートフォンからもう一度試してください。</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <string name="iptv_gx_logo_src_library">"%1$sライブラリ"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="other">"このグループのお気に入り%d件"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="other">"%dチャンネルをコピー先…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="other">"%1$dチャンネルを%2$sにコピーしました"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"பக்கங்கள்"</string>
+    <string name="button_mapper_page_discover">"கண்டறிதல்"</string>
+    <string name="button_mapper_page_music">"இசை"</string>
+    <string name="button_mapper_page_calendar">"நாட்காட்டி"</string>
+    <string name="button_mapper_page_sports">"விளையாட்டு"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"பதிவுகள்"</string>
+    <string name="button_mapper_page_downloads">"பதிவிறக்கங்கள்"</string>
+    <string name="button_mapper_page_collections">"தொகுப்புகள்"</string>
+    <string name="button_mapper_open_page">"%1$s-ஐத் திற"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"ஆப்ஸ் பக்கம்"</string>
+    <string name="button_mapper_open_page_subtitle">"%1$s பக்கத்தைத் திற"</string>
+    <string name="button_mapper_open_quick_settings">"விரைவு அமைப்புகளைத் திற"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">திரையில் எது இருந்தாலும் அதன் மேல் விரைவு அமைப்புகளைத் திறக்கும்</string>
+    <string name="button_mapper_open_google_home">"Google Home-ஐத் திற"</string>
+    <string name="button_mapper_open_google_home_subtitle">"விரைவு அமைப்புகளின் Google Home பேனலைத் திறக்கும் (Google TV மட்டும்)"</string>
+    <string name="button_mapper_open_now_playing">"இப்போது இயங்குவதற்குச் செல்"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"இயங்குவதைத் திறக்கும்: இசை, nuTube வீடியோ அல்லது இயங்கும் ஆப்"</string>
+    <string name="button_mapper_background_audio_play_pause">"பின்னணி ஆடியோவை இயக்கு/நிறுத்து"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"முகப்பின் \"இப்போது இயங்குகிறது\" அட்டையில் உள்ளதை இடைநிறுத்தும் அல்லது தொடரும், வீடியோவின் பின்னால் இருந்தாலும்"</string>
+    <string name="button_mapper_open_recent_apps">"சமீபத்திய ஆப்ஸைத் திற"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Android-இன் சமீபத்திய ஆப்ஸ் திரையைத் திறக்கும் (முகப்பு பொத்தான் மேலாணை தேவை; எல்லா டிவிகளிலும் இல்லை)"</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.sync
 
 import com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+import com.nuvio.tv.core.catalog.BuiltInCatalogs
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.catalogTypeKey
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
@@ -8,6 +9,7 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.enabledAddons
+import com.nuvio.tv.domain.model.isHomeRequestEligible
 
 internal data class LocalHomeCatalogSettingsState(
     val orderKeys: List<String> = emptyList(),
@@ -44,14 +46,16 @@ internal fun List<String>.withLocalServerKeys(local: List<String>): List<String>
 
 /**
  * Home rows the Nuvio account never hears about, so they keep their place when the account's
- * row order comes in: media-server catalogs, (Live TV fork) Live TV and Sports rows, and the
- * launcher's Apps row. A pull rebuilds the order, the off list and the custom titles from what the
- * server has, so these are carried over from the local copy (an Apps row you turned off came back
- * after every restart's pull).
+ * row order comes in: media-server catalogs, (Live TV fork) Live TV and Sports rows, the launcher's
+ * Apps row, Discover's rows, and Continue Watching, nuTube's and Upcoming. A pull rebuilds the order, the off list
+ * and the custom titles from what the server has, so these are carried over from the local copy (an
+ * Apps row you turned off came back after every restart's pull).
  */
 internal fun isLocalOnlyHomeKey(key: String): Boolean =
     ServerCatalog.isServerKey(key) || com.nuvio.tv.livetv.home.isLiveHomeRowKey(key) ||
-        key == INSTALLED_APPS_CATALOG_KEY
+        key == INSTALLED_APPS_CATALOG_KEY || BuiltInCatalogs.isBuiltInKey(key) ||
+        // Continue Watching, nuTube's and Upcoming, once placed in Home Screen Rows.
+        com.nuvio.tv.ui.screens.home.isHomePlacedRowKey(key)
 
 internal fun homeLegacyDisabledCatalogKey(
     addonBaseUrl: String,
@@ -173,8 +177,7 @@ private fun buildCatalogEntries(addons: List<Addon>): List<HomeCatalogSyncEntry>
 }
 
 private fun CatalogDescriptor.shouldShowOnHomeForSync(): Boolean {
-    if (isSearchOnlyCatalog()) {
-        return false
-    }
-    return !hasExplicitShowInHome || showInHome
+    if (isSearchOnlyCatalog()) return false
+    if (hasExplicitShowInHome) return showInHome
+    return isHomeRequestEligible()
 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Dina teman</string>
+    <string name="my_themes_about">Teman som du eller någon annan har gjort, sparade med den här profilen</string>
+    <string name="my_themes_add">Lägg till eller skapa ett tema</string>
+    <string name="my_themes_yours">Ditt eget tema</string>
+    <string name="my_themes_by">Av %1$s</string>
+    <string name="my_themes_scan">Skanna med telefonen eller öppna adressen på en dator i samma nätverk</string>
+    <string name="my_themes_added">%1$s har lagts till och används</string>
+    <string name="my_themes_full">En profil kan inte ha fler teman. Ta bort ett först.</string>
+    <string name="my_themes_remove_about">Om det används tar Classic över.</string>
+    <string name="my_themes_web_file">Lägg till en temafil</string>
+    <string name="my_themes_web_choose">Välj en fil</string>
+    <string name="my_themes_web_wrong">Det är ingen temafil.</string>
+    <string name="my_themes_web_make">Skapa ditt eget</string>
+    <string name="my_themes_web_make_about">Din TV ändras när du trycker på Lägg till. Tryck igen med samma namn för att ändra mer.</string>
+    <string name="my_themes_web_start">Utgå från</string>
+    <string name="my_themes_web_name">Temats namn</string>
+    <string name="my_themes_web_maker">Skapat av</string>
+    <string name="my_themes_web_colors">Färger</string>
+    <string name="my_themes_web_page">Sida</string>
+    <string name="my_themes_web_panel">Menyer och fönster</string>
+    <string name="my_themes_web_card">Kort</string>
+    <string name="my_themes_web_accent">Accentfärg</string>
+    <string name="my_themes_web_ring">Markeringsram</string>
+    <string name="my_themes_web_menu">Markerad menyrad</string>
+    <string name="my_themes_web_quiet">Dämpad text</string>
+    <string name="my_themes_web_corners">Hörn</string>
+    <string name="my_themes_web_buttons">Knappar</string>
+    <string name="my_themes_web_rows">Rader</string>
+    <string name="my_themes_web_windows">Fönster</string>
+    <string name="my_themes_web_glow">Sken runt markeringen</string>
+    <string name="my_themes_web_add">Lägg till i Nuvio</string>
+    <string name="my_themes_web_save">Spara för att dela</string>
+</resources>

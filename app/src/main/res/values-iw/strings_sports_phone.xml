@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"הקשה: פרטי המשחק  ·  לחיצה ארוכה: צפייה"</string>
+    <string name="sportsui_hint_touch_window">"הקשה: פרטי המשחק  ·  לחיצה ארוכה: צפייה בנגן"</string>
+    <string name="sportsui_hold_game_touch">"לחצו לחיצה ארוכה על משחק, או פתחו אותו ובחרו ערוץ"</string>
+</resources>

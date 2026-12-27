@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">आधुनिक होम पर लाइव टीवी</string>
+    <string name="home_live_keep">होम पर लाइव टीवी चलता रखें</string>
+    <string name="home_live_keep_hint">फ़िल्में और सीरीज़ ब्राउज़ करते समय गाइड प्रीव्यू दाईं ओर रहता है।</string>
+    <string name="home_live_rows">होम पर चैनल प्रीव्यू</string>
+    <string name="home_live_rows_hint">प्रीव्यू के लिए चैनल पर OK दबाएँ। पूरी स्क्रीन के लिए फिर OK। वापस से गाइड पर लौटें।</string>
+    <string name="home_live_mute">होम प्रीव्यू म्यूट करें</string>
+    <string name="home_live_mute_hint">लाइव टीवी पर लौटने पर आवाज़ वापस आती है।</string>
+    <string name="home_live_timeout">होम प्रीव्यू समय सीमा</string>
+    <string name="home_live_timeout_hint">होम पर इस समय के बाद लाइव स्ट्रीम रोकें।</string>
+    <string name="home_live_never">कभी नहीं</string>
+    <string name="home_live_error">चैनल उपलब्ध नहीं है। चैनल फिर से चुनें।</string>
+</resources>

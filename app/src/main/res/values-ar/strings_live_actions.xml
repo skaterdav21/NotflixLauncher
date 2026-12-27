@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">الرياضة</string>
+    <string name="remote_no_previous_channel">شاهد قناة أخرى أولًا.</string>
+    <string name="remote_button_stop">إيقاف</string>
+    <string name="remote_action_next_channel">القناة التالية</string>
+    <string name="remote_action_previous_channel">القناة السابقة في القائمة</string>
+</resources>

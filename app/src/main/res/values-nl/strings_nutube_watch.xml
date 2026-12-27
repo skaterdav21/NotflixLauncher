@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nooit"</string>
+    <string name="nutube_sb_ask_all">"Altijd"</string>
+    <string name="nutube_sb_ask_some">"%1$d van %2$d"</string>
+    <string name="nutube_still_watching_never">"Uit"</string>
+    <string name="nutube_channel_subscribe">"Abonneren"</string>
+    <string name="nutube_channel_pinned">"Vastgezet"</string>
+    <string name="nutube_hidden_rows_none">"Geen"</string>
+    <string name="nutube_channel_pin">"Vastzetten"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Zelfpromotie"</string>
+    <string name="nutube_sb_interaction">"Oproepen om te liken en abonneren"</string>
+    <string name="nutube_sb_intro">"Intro\'s"</string>
+    <string name="nutube_sb_outro">"Outro\'s en eindschermen"</string>
+    <string name="nutube_sb_preview">"Vooruitblikken en samenvattingen"</string>
+    <string name="nutube_sb_music_offtopic">"Delen zonder muziek"</string>
+    <string name="nutube_sb_filler">"Opvulling"</string>
+    <string name="nutube_sb_highlight">"Hoogtepunt"</string>
+    <string name="nutube_sb_segment">"Segment"</string>
+    <string name="nutube_sb_skipped">"Overgeslagen: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Naar het hoogtepunt springen?"</string>
+    <string name="nutube_sb_ask_title">"Vragen voor het overslaan"</string>
+    <string name="nutube_sb_ask_sub">"Deze soorten tonen een kaart die overslaat als je op OK drukt. De rest wordt vanzelf overgeslagen."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Kies de soorten die eerst vragen"</string>
+    <string name="nutube_sb_highlight_title">"Aanbieden naar het hoogtepunt te springen"</string>
+    <string name="nutube_sb_highlight_sub">"Als kijkers het beste deel van een video hebben gemarkeerd, tonen de eerste seconden een kaart die daarheen springt"</string>
+    <string name="nutube_still_watching_setting">"Vragen of je nog kijkt"</string>
+    <string name="nutube_still_watching_setting_sub">"Voordat automatisch afspelen een volgende video start, als er zo lang geen knop is ingedrukt"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abonnees"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abonnees"</string>
+    <string name="nutube_channel_play_newest">"Nieuwste afspelen"</string>
+    <string name="nutube_channel_subscribed">"Geabonneerd"</string>
+    <string name="nutube_channel_newest">"Nieuwste: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Vastgezet. Het staat in de regel Vastgezet onder de tabbladen."</string>
+    <string name="nutube_channel_unpinned_toast">"Uit de regel Vastgezet gehaald"</string>
+    <string name="nutube_pinned_unpin">"Losmaken"</string>
+    <string name="nutube_hide_row">"Deze rij verbergen"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” wordt niet meer op Home getoond"</string>
+    <string name="nutube_hide_row_toast">"Rij verborgen. Je haalt hem terug via Instellingen › nuTube › Verborgen Home-rijen."</string>
+    <string name="nutube_hidden_rows_title">"Verborgen Home-rijen"</string>
+    <string name="nutube_hidden_rows_sub">"Rijen die je via het menu van een kaart hebt verborgen. Kies er een om hem weer te tonen."</string>
+    <string name="nutube_hidden_rows_show">"Weer tonen op Home"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Na %1$d uur"</item>
+        <item quantity="other">"Na %1$d uur"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Video\'s rechtop afspelen"</string>
+    <string name="nutube_upright_sub">"Op een telefoon speelt de video bovenaan, met de details en verwante video\'s eronder, zoals in de YouTube-app. Draai de telefoon opzij of tik op de knop voor volledig scherm om op het hele scherm te kijken."</string>
+    <string name="nutube_full_screen">"Volledig scherm"</string>
+    <string name="nutube_full_screen_exit">"Volledig scherm sluiten"</string>
+</resources>

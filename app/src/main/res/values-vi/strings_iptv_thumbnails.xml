@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"Ảnh thu nhỏ khi tua"</string>
     <string name="playback_section_seek_thumbnails_desc">"Ảnh xem trước phía trên thanh tua khi bạn tua"</string>
     <string name="iptv_thumbs_title">"Ảnh thu nhỏ khi tua"</string>
-    <string name="iptv_thumbs_subtitle">"Hiện ảnh xem trước phía trên thanh tua khi bạn tua. Ảnh được tạo trên TV này từ chính video"</string>
+    <string name="iptv_thumbs_subtitle">"Hiện ảnh xem trước phía trên thanh tua khi bạn tua. Ảnh được tạo trên thiết bị này từ chính video"</string>
     <string name="iptv_thumbs_works_on">"Hoạt động với: phim và chương trình trong trình phát chính (kể cả liên kết HLS phát trực tuyến), bản ghi của bạn, phát lại và điểm nổi bật thể thao, xem lại, và tua lại Live TV (bộ đệm tạm dừng).\nXem lại: ảnh lấy từ phần được lưu bằng Tua xem lại nhanh hơn, hoặc trực tiếp từ nhà cung cấp với xem lại dạng HLS.\nKhông hoạt động với: torrent, liên kết DASH hoặc luồng được bảo vệ."</string>
     <string name="iptv_thumbs_low_memory_note">"Thiết bị này có bộ nhớ hạn chế. Ảnh thu nhỏ có thể gây giật. Nếu vậy, chúng tự tạm dừng và thanh tua sẽ báo."</string>
     <string name="iptv_thumbs_include_4k">"Bao gồm 4K và HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"Định dạng video này không tạo được ảnh thu nhỏ trên thiết bị này"</string>
     <string name="iptv_thumbs_msg_open_failed">"Không mở được video này để tạo ảnh thu nhỏ"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"Không có ảnh thu nhỏ cho luồng xem lại này"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Không có hình thu nhỏ: TV này cần bộ giải mã video duy nhất cho video"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Không có hình thu nhỏ: Thiết bị này cần bộ giải mã video duy nhất cho video"</string>
+    <string name="iptv_thumbs_msg_4k_off">Đã tắt hình thu nhỏ 4K trong cài đặt</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Đã tạm dừng hình thu nhỏ khi tua để phát lại mượt mà (bộ nhớ thấp)</string>
+    <string name="iptv_thumbs_msg_youtube">Không có hình thu nhỏ cho video YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Mã khóa API của Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Hiển thị ảnh có sẵn từ seekr.tv khi có, kể cả cho torrent. Cần mã khóa miễn phí của riêng bạn từ seekr.tv. Seekr thấy bạn phát những nội dung nào</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr không chấp nhận mã khóa này hoặc không kết nối được</string>
 </resources>

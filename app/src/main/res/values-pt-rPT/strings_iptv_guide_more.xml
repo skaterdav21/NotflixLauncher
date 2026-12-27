@@ -6,7 +6,7 @@
     <string name="iptv_gx_rec_record">Gravar</string>
     <string name="iptv_gx_rec_series_stop">Parar a gravação da série</string>
     <string name="iptv_gx_rec_series">Gravar série</string>
-    <string name="iptv_gx_rec_still_starting">Essa gravação ainda está a começar — tenta novamente daqui a alguns segundos</string>
+    <string name="iptv_gx_rec_still_starting">Essa gravação ainda está a começar — tente novamente daqui a alguns segundos</string>
     <string name="iptv_gx_rec_cant_play">Essa gravação não pode ser reproduzida</string>
     <string name="iptv_gx_fav_added">Adicionado %1$d aos Favoritos</string>
     <string name="iptv_gx_fav_removed">Removido %1$d dos Favoritos</string>
@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Voltar: escolher o grupo</string>
     <string name="iptv_gx_reading_epg_lists">A ler as listas de canais dos guias…</string>
     <string name="iptv_gx_save">Guardar</string>
-    <string name="iptv_gx_pin_wrong">\"PIN errado, tente novamente\"</string>
+    <string name="iptv_gx_pin_wrong">"PIN errado, tente novamente"</string>
     <string name="iptv_gx_pin_remove">Introduza o seu PIN para remover o bloqueio</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" está bloqueado. Introduza o seu PIN</string>
     <string name="iptv_gx_remove_lock">Remover bloqueio</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Mostrar todos os canais?</string>
     <string name="iptv_gx_cancel">Cancelar</string>
     <string name="iptv_gx_hide_all">Ocultar tudo</string>
-    <string name="iptv_gx_show_all">\"Mostrar tudo\"</string>
+    <string name="iptv_gx_show_all">"Mostrar tudo"</string>
     <string name="iptv_gx_clear_recent">Limpar vistos recentemente</string>
     <string name="iptv_gx_rename_group">Mudar o nome do grupo…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Deixe em branco para usar o nome da lista de reprodução</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Sem informação do programa</string>
     <string name="iptv_gx_tag_live">EM DIRETO</string>
     <string name="iptv_gx_tag_new">NOVO</string>
-    <string name="iptv_gx_a11y_moving">\"A mover\"</string>
+    <string name="iptv_gx_a11y_moving">"A mover"</string>
     <string name="iptv_gx_a11y_can_move">Pode ser movido</string>
     <string name="iptv_gx_a11y_picked">Escolhido</string>
     <string name="iptv_gx_a11y_shown">Mostrados</string>
@@ -77,7 +77,7 @@
     <string name="iptv_gx_a11y_locked">Bloqueado</string>
     <string name="iptv_gx_no_information">Sem informação</string>
     <string name="iptv_gx_a11y_reminder_set">Lembrete definido</string>
-    <string name="iptv_gx_playlist">\"Playlist\"</string>
+    <string name="iptv_gx_playlist">"Playlist"</string>
     <string name="iptv_gx_watch_from_beginning">Ver desde o início</string>
     <string name="iptv_gx_h_watch">Ver</string>
     <string name="iptv_gx_h_this_show">Este programa</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Adicionar aos favoritos</string>
     <string name="iptv_gx_h_edit_channel">Editar canal</string>
     <string name="iptv_gx_h_hide_arrange">Ocultar e organizar</string>
-    <string name="iptv_gx_h_guide">\"Guia\"</string>
+    <string name="iptv_gx_h_guide">"Guia"</string>
     <string name="iptv_gx_assigned">Atribuído: %1$s</string>
     <string name="iptv_gx_automatic_is">Automático: %1$s</string>
     <string name="iptv_gx_automatic_none">Automático: nenhum guia encontrado</string>
@@ -126,4 +126,20 @@
     <string name="iptv_gx_logo_phone_title">Logótipo de %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Cole o endereço web do logótipo (uma ligação de imagem que termine em .png, .jpg, .svg…) e depois toque em Enviar para a TV.</string>
     <string name="iptv_gx_logo_not_address">Isso não é um endereço web (deve começar por http:// ou https://). Tente novamente a partir do telemóvel.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteca %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorito neste grupo"</item>
+        <item quantity="many">"%d favoritos neste grupo"</item>
+        <item quantity="other">"%d favoritos neste grupo"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copiar %d canal para…"</item>
+        <item quantity="many">"Copiar %d canais para…"</item>
+        <item quantity="other">"Copiar %d canais para…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d canal copiado para %2$s"</item>
+        <item quantity="many">"%1$d canais copiados para %2$s"</item>
+        <item quantity="other">"%1$d canais copiados para %2$s"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">すべて</string>
+    <string name="nutube_search_videos">動画</string>
+    <string name="nutube_subs_all">すべて</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">新着</string>
+    <string name="nutube_subs_latest_videos">最新の動画</string>
+    <string name="nutube_subs_most_relevant">関連度順</string>
+    <string name="nutube_like">高評価</string>
+    <string name="nutube_video_actions">動画の操作、コメント、プレイリスト</string>
+    <string name="media_music_open_failed">ミュージックを開けませんでした。もう一度お試しください。</string>
+    <string name="nutube_comment_likes">高評価</string>
+    <string name="nutube_comment_liked">高評価しました</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="other">%1$s件の返信</item>
+    </plurals>
+</resources>

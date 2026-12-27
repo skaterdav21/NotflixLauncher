@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themes people make and add (docs/THEME_FILES.md). The web texts are on the page a phone or computer opens. -->
+<resources>
+    <string name="my_themes">Your Themes</string>
+    <string name="my_themes_about">Themes you or someone else made, kept with this profile</string>
+    <string name="my_themes_add">Add or Make a Theme</string>
+    <string name="my_themes_yours">Your own theme</string>
+    <string name="my_themes_by">By %1$s</string>
+    <string name="my_themes_scan">Scan with your phone, or open this address on a computer on the same network</string>
+    <string name="my_themes_added">%1$s is added and in use</string>
+    <string name="my_themes_full">That\'s as many themes as a profile can have. Remove one first.</string>
+    <string name="my_themes_remove_about">If it\'s in use, Classic takes its place.</string>
+    <string name="my_themes_web_file">Add a Theme File</string>
+    <string name="my_themes_web_choose">Choose a File</string>
+    <string name="my_themes_web_wrong">That isn\'t a theme file.</string>
+    <string name="my_themes_web_make">Make Your Own</string>
+    <string name="my_themes_web_make_about">Your TV changes when you press Add. Press it again under the same name to change it some more.</string>
+    <string name="my_themes_web_start">Start from</string>
+    <string name="my_themes_web_name">Theme name</string>
+    <string name="my_themes_web_maker">Made by</string>
+    <string name="my_themes_web_colors">Colors</string>
+    <string name="my_themes_web_page">Page</string>
+    <string name="my_themes_web_panel">Menus and windows</string>
+    <string name="my_themes_web_card">Cards</string>
+    <string name="my_themes_web_accent">Accent</string>
+    <string name="my_themes_web_ring">Highlight ring</string>
+    <string name="my_themes_web_menu">Highlighted menu row</string>
+    <string name="my_themes_web_quiet">Quiet text</string>
+    <string name="my_themes_web_corners">Corners</string>
+    <string name="my_themes_web_buttons">Buttons</string>
+    <string name="my_themes_web_rows">Rows</string>
+    <string name="my_themes_web_windows">Windows</string>
+    <string name="my_themes_web_glow">Glow around the highlight</string>
+    <string name="my_themes_web_add">Add to Nuvio</string>
+    <string name="my_themes_web_save">Save to Share</string>
+</resources>

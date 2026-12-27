@@ -126,4 +126,23 @@
     <string name="iptv_gx_logo_phone_title">לוגו ל-%1$s</string>
     <string name="iptv_gx_logo_phone_prompt">הדביקו את כתובת האינטרנט של הלוגו (קישור לתמונה שמסתיים ב-.png,‏ .jpg,‏ .svg…), ואז הקישו על שליחה לטלוויזיה.</string>
     <string name="iptv_gx_logo_not_address">זו לא כתובת אינטרנט (היא צריכה להתחיל ב-http:// או https://). נסו שוב מהטלפון.</string>
+    <string name="iptv_gx_logo_src_library">"ספריית %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"מועדף %d בקבוצה זו"</item>
+        <item quantity="two">"%d מועדפים בקבוצה זו"</item>
+        <item quantity="many">"%d מועדפים בקבוצה זו"</item>
+        <item quantity="other">"%d מועדפים בקבוצה זו"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"העתקת ערוץ %d אל…"</item>
+        <item quantity="two">"העתקת %d ערוצים אל…"</item>
+        <item quantity="many">"העתקת %d ערוצים אל…"</item>
+        <item quantity="other">"העתקת %d ערוצים אל…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"ערוץ %1$d הועתק אל %2$s"</item>
+        <item quantity="two">"%1$d ערוצים הועתקו אל %2$s"</item>
+        <item quantity="many">"%1$d ערוצים הועתקו אל %2$s"</item>
+        <item quantity="other">"%1$d ערוצים הועתקו אל %2$s"</item>
+    </plurals>
 </resources>

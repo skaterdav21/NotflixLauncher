@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Ο πάροχος αρνήθηκε τη ροή (HTTP %1$s): όριο λογαριασμού, λήξη ή αποκλεισμός</string>
+    <string name="iptv_player_err_not_found">Η ροή δεν βρέθηκε (HTTP 404). Δοκιμάστε άλλη μορφή ροής στις ρυθμίσεις της λίστας</string>
+    <string name="iptv_player_err_too_many">Πάρα πολλές συνδέσεις σε αυτόν τον λογαριασμό (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Σφάλμα στον διακομιστή του παρόχου (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Ο πάροχος δεν στέλνει σωστά αυτό το κανάλι αυτή τη στιγμή</string>
+    <string name="iptv_player_err_unreachable">Δεν είναι δυνατή η σύνδεση με τον πάροχο αυτή τη στιγμή</string>
+    <string name="iptv_player_err_no_stream">Ο πάροχος δεν έχει τη ροή αυτού του καναλιού αυτή τη στιγμή</string>
+    <string name="iptv_player_err_protected">Αυτό το κανάλι είναι προστατευμένο και δεν ξεκλειδώθηκε</string>
+    <string name="iptv_player_err_cant_play">Αυτή η συσκευή δεν μπόρεσε να παίξει την εικόνα ή τον ήχο του καναλιού</string>
+    <string name="iptv_player_err_not_playing">Αυτό το κανάλι δεν παίζει αυτή τη στιγμή</string>
+    <string name="iptv_player_err_ended">Η ροή τελείωσε</string>
+    <string name="iptv_player_err_catchup_nothing">Η επαναληπτική προβολή δεν ξεκίνησε: ο πάροχος δεν έστειλε τίποτα για αυτή την εκπομπή</string>
+    <string name="iptv_player_err_catchup_stopped">Ο πάροχος σταμάτησε να στέλνει αυτή την εκπομπή. Δοκιμάστε ξανά ή μεταβείτε σε άλλο σημείο</string>
+    <string name="iptv_player_err_recording_stopped">Αυτή η εγγραφή σταμάτησε να παίζει</string>
+    <string name="iptv_player_err_addon_damaged">Τα στοιχεία του πρόσθετου για αυτό το κανάλι είναι κατεστραμμένα. Ενημερώστε τη λίστα.</string>
+    <string name="iptv_player_err_addon_no_link">Το %1$s δεν έχει σύνδεσμο αυτή τη στιγμή. Δοκιμάστε αργότερα ή επιλέξτε άλλο κανάλι.</string>
+    <string name="iptv_player_err_addon_unreachable">Δεν ήταν δυνατή η σύνδεση με το πρόσθετο για %1$s. Αν είναι εφαρμογή σε αυτή τη συσκευή (όπως το CNCVerse Bridge), ανοίξτε την και δοκιμάστε ξανά.</string>
+    <string name="iptv_player_err_addon_no_answer">Το πρόσθετο για %1$s δεν απάντησε. Αν είναι εφαρμογή σε αυτή τη συσκευή (όπως το CNCVerse Bridge), βεβαιωθείτε ότι εκτελείται και δοκιμάστε ξανά.</string>
+    <string name="iptv_player_err_list_gone">Το κανάλι δεν υπάρχει πια</string>
+    <string name="iptv_player_err_list_empty">Δεν φορτώθηκε κανένας τίτλος από τις λίστες του</string>
+    <string name="iptv_player_err_list_no_stream">Δεν βρέθηκε ροή που να παίζει για %1$s</string>
+    <string name="iptv_player_err_list_idle">Το κανάλι δεν παίζει τίποτα</string>
+    <string name="iptv_player_err_source_not_ready">Αυτή η πηγή δεν είναι έτοιμη (δεν υπάρχει στην cache της υπηρεσίας debrid σας)</string>
+</resources>

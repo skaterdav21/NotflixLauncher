@@ -6,8 +6,13 @@
     <string name="iptv_mx_view_label">Prikaz: %1$s</string>
     <string name="iptv_mx_show_more">Prikaži još %1$d</string>
     <string name="iptv_mx_ch_line">KAN: %1$s</string>
-    <string name="iptv_mx_tag_playing">PUŠTA SE</string>
     <string name="iptv_mx_watching">Gledam</string>
     <string name="iptv_mx_channels">Kanali</string>
     <string name="iptv_mx_a11y_playing">Reprodukcija u toku</string>
+    <string name="iptv_mx_tag_upcoming">"USKORO"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Odgovara još %d kanal"</item>
+        <item quantity="few">"Odgovaraju još %d kanala"</item>
+        <item quantity="other">"Odgovara još %d kanala"</item>
+    </plurals>
 </resources>

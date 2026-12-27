@@ -3,6 +3,11 @@ package com.nuvio.tv.ui.screens.profile
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import com.nuvio.tv.ui.util.tapBehind
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -12,16 +17,10 @@ import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,8 +44,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -74,7 +71,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.tv.material3.Button
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -86,6 +82,8 @@ import com.nuvio.tv.ui.components.ProfileBackgroundPicker
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.ProfileEditorTab
 import com.nuvio.tv.ui.components.ProfileEditorTabs
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal data class KeyboardVisibilityState(
     val isVisible: Boolean,
@@ -145,19 +143,15 @@ internal fun CreateProfileOverlay(
                     false
                 }
             }
-            .pointerInput(Unit) {
-                detectTapGestures { onDismiss() }
-            },
+            .tapBehind(onDismiss),
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
-                .clip(RoundedCornerShape(20.dp))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
-                .pointerInput(Unit) { detectTapGestures { } }
+                .skinPanel(RoundedCornerShape(20.dp))
+                .tapBehind()
                 .padding(NuvioTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -173,7 +167,8 @@ internal fun CreateProfileOverlay(
                     text = stringResource(R.string.profile_create_title),
                     color = Color.White,
                     fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.spokenHeading()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     OverlayButton(
@@ -335,8 +330,7 @@ internal fun CreateProfileOverlay(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp)
-                                .clip(RoundedCornerShape(18.dp))
-                                .background(NuvioTheme.colors.BackgroundCard)
+                                .skinCard(RoundedCornerShape(18.dp), NuvioTheme.colors.BackgroundCard)
                                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(18.dp)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -475,19 +469,15 @@ internal fun EditProfileOverlay(
                     false
                 }
             }
-            .pointerInput(Unit) {
-                detectTapGestures { onDismiss() }
-            },
+            .tapBehind(onDismiss),
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
-                .clip(RoundedCornerShape(20.dp))
-                .background(NuvioTheme.colors.BackgroundElevated)
-                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
-                .pointerInput(Unit) { detectTapGestures { } }
+                .skinPanel(RoundedCornerShape(20.dp))
+                .tapBehind()
                 .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Scrolls on a phone
                 .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -649,8 +639,7 @@ internal fun EditProfileOverlay(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(160.dp)
-                                        .clip(RoundedCornerShape(18.dp))
-                                        .background(NuvioTheme.colors.BackgroundCard)
+                                        .skinCard(RoundedCornerShape(18.dp), NuvioTheme.colors.BackgroundCard)
                                         .border(
                                             NuvioTheme.spacing.hairline,
                                             NuvioTheme.colors.Border,
@@ -782,7 +771,7 @@ private fun EditorSectionDivider() {
             .padding(top = ProfileSelectionSpacing.EditorPreviewTopOffset)
             .width(NuvioTheme.spacing.hairline)
             .height(ProfileSelectionSpacing.EditorDividerHeight)
-            .background(NuvioTheme.colors.Border.copy(alpha = 0.9f))
+            .background(NuvioTheme.colors.Border.faded(0.9f))
     )
 }
 
@@ -852,6 +841,7 @@ internal fun ProfileNameField(
                     val native = event.nativeKeyEvent
                     if (rightFocusRequester != null &&
                         native.action == AndroidKeyEvent.ACTION_DOWN &&
+                        native.flags and AndroidKeyEvent.FLAG_SOFT_KEYBOARD == 0 && // The keyboard's own arrow moves in the name
                         native.keyCode == moveToAvatarsKey
                     ) {
                         rightFocusRequester.requestFocus()
@@ -867,7 +857,7 @@ internal fun ProfileNameField(
                     isFocused = it.isFocused
                     if (it.isFocused) onFocused()
                 }
-                .verticalDpadLeavesField(focusManager),
+                .textBoxKeys(),
             textStyle = TextStyle(
                 color = Color.White,
                 fontSize = 16.sp,
@@ -959,86 +949,4 @@ internal fun OverlayButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onClick: () -> Unit
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val interactionSource = remember { MutableInteractionSource() }
-
-    val bgColor by animateColorAsState(
-        targetValue = when {
-            !enabled -> Color.White.copy(alpha = 0.04f)
-            isPrimary && isFocused -> NuvioTheme.colors.SecondaryVariant
-            isPrimary -> NuvioTheme.colors.Secondary
-            isFocused -> NuvioTheme.colors.FocusBackground
-            else -> Color.White.copy(alpha = 0.06f)
-        },
-        animationSpec = tween(120),
-        label = "btnBg"
-    )
-    val borderColor by animateColorAsState(
-        targetValue = when {
-            !enabled -> NuvioTheme.colors.Border
-            isFocused -> NuvioTheme.colors.FocusRing
-            isPrimary -> NuvioTheme.colors.Secondary
-            else -> NuvioTheme.colors.Border
-        },
-        animationSpec = tween(120),
-        label = "btnBorder"
-    )
-    val borderWidth by animateDpAsState(
-        targetValue = if (isFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
-        animationSpec = tween(120),
-        label = "btnBorderWidth"
-    )
-    val textColor = when {
-        !enabled -> NuvioTheme.colors.TextSecondary
-        isPrimary && isFocused -> NuvioTheme.colors.OnSecondaryVariant
-        isFocused -> NuvioTheme.colors.FocusContent
-        isPrimary -> NuvioTheme.colors.OnSecondary
-        else -> NuvioTheme.colors.TextPrimary
-    }
-
-    Box(
-        modifier = modifier
-            .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(NuvioTheme.radii.md))
-            .background(bgColor)
-            .border(
-                border = if (isFocused && enabled) {
-                    NuvioTheme.focusRing.border(borderWidth)
-                } else {
-                    BorderStroke(borderWidth, borderColor)
-                },
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-            .onFocusChanged { isFocused = it.isFocused }
-            .focusable(enabled = enabled, interactionSource = interactionSource)
-            .onPreviewKeyEvent { event ->
-                val native = event.nativeKeyEvent
-                if (enabled && native.action == AndroidKeyEvent.ACTION_UP && isProfileSelectKey(native.keyCode)) {
-                    onClick()
-                    true
-                } else {
-                    false
-                }
-            }
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null,
-                enabled = enabled,
-                onClick = onClick
-            )
-            .semantics { role = Role.Button }
-            .padding(horizontal = 28.dp, vertical = NuvioTheme.spacing.md),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            color = textColor,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, primary = isPrimary, enabled = enabled)

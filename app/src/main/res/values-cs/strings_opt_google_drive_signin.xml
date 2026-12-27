@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google vás přihlásil, ale přístup k Disku nebyl povolen. Připojte se znovu a na obrazovce oprávnění zaškrtněte Google Drive."</string>
+</resources>

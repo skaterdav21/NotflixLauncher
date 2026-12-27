@@ -13,6 +13,8 @@ import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
 import com.nuvio.tv.ui.screens.home.canMarkWatched
 import com.nuvio.tv.ui.screens.home.contentType
+import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
+import com.nuvio.tv.ui.screens.discover.discoverMixPreview
 
 /** A Continue Watching card's long-hold menu (both layouts), in the launcher's menu look ([NuvioMenuDialog]). */
 @Composable
@@ -50,7 +52,7 @@ fun ContinueWatchingOptionsDialog(
         // A Calendar "new episode" card can be put off until tomorrow.
         if (item is ContinueWatchingItem.NextUp && item.info.fromCalendar && item.info.isReleaseAlert) {
             NuvioMenuRow(
-                "Not Today", description = "Back on Home tomorrow.",
+                stringResource(R.string.cw_dialog_not_today), description = stringResource(R.string.cw_dialog_not_today_desc),
                 onClick = {
                     com.nuvio.tv.livetv.calendar.CalendarHomeFeed.snooze(item.info.contentId, item.info.season, item.info.episode)
                     onDismiss()
@@ -73,5 +75,6 @@ fun ContinueWatchingOptionsDialog(
             stringResource(R.string.cw_action_remove), onClick = onRemove,
             modifier = if (!showDetails && !startVisible) Modifier.focusRequester(first) else Modifier
         )
+        if (showDetails) remember(item) { discoverMixPreview(item) }?.let { DiscoverAddToMixLine(it, onDone = onDismiss) }
     }
 }

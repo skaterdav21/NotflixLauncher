@@ -251,7 +251,6 @@
     <string name="sportsui_live_table">Live table</string>
     <string name="sportsui_live_table_row">Live table: %1$s</string>
     <string name="sportsui_live_word">Live</string>
-    <string name="sportsui_loading_details">Loading the game\'s details…</string>
     <string name="sportsui_looking_channel">Looking for a channel for %1$s…</string>
     <string name="sportsui_looking_channels">Looking through your channels…</string>
     <string name="sportsui_looking_replays">Looking for replays and highlights…</string>
@@ -323,7 +322,6 @@
     <string name="sportsui_nothing_coming_up">Nothing coming up yet.</string>
     <string name="sportsui_nothing_day">Nothing on this day.</string>
     <string name="sportsui_nothing_in_sport">Nothing coming up in %1$s yet.</string>
-    <string name="sportsui_nothing_more">Nothing more about this game yet.</string>
     <string name="sportsui_nothing_now">Nothing on right now.</string>
     <string name="sportsui_nothing_teams_day">Nothing from your teams on this day.</string>
     <string name="sportsui_nothing_yet">Nothing yet: pick a team below.</string>
@@ -331,7 +329,7 @@
     <string name="sportsui_now_caps">NOW</string>
     <string name="sportsui_now_prefix">"Now: "</string>
     <string name="sportsui_nuvio_sports_tip">" Tip: %1$s (%2$s) has replays of most games: add it in Add-ons."</string>
-    <string name="sportsui_nxt">NXT</string>
+    <string name="sportsui_nxt" translatable="false">NXT</string>
     <string name="sportsui_off_player">Off: %1$s</string>
     <string name="sportsui_ok_follow">OK TO FOLLOW</string>
     <string name="sportsui_ok_full_table">OK · FULL TABLE ›</string>
@@ -375,7 +373,7 @@
     <string name="sportsui_player_of_game">PLAYER OF THE GAME</string>
     <string name="sportsui_players">Players</string>
     <string name="sportsui_playing">PLAYING</string>
-    <string name="sportsui_playing_on_tv">Playing on this TV</string>
+    <string name="sportsui_playing_on_tv">Playing on this device</string>
     <string name="sportsui_playoff_line">Playoff line</string>
     <string name="sportsui_playoffs">Playoffs</string>
     <string name="sportsui_plus_n_streams">+%1$d streams</string>
@@ -522,7 +520,6 @@
     <string name="sportsui_tables_none">None of your leagues has a table (cups, golf, tennis and fights don\'t).</string>
     <string name="sportsui_tables_show_scores_bar">Choose Show Scores in the Sports bar to see tables.</string>
     <string name="sportsui_tables_show_scores_hub">Return to Sports Hub and choose Show Scores to see tables.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tabs · Back: close</string>
     <string name="sportsui_team_stats">TEAM STATS</string>
     <string name="sportsui_teams">Teams</string>
     <string name="sportsui_teams_failed">Couldn\'t get this league\'s teams. Try again in a little while.</string>
@@ -535,7 +532,7 @@
     <string name="sportsui_this_week">THIS WEEK</string>
     <string name="sportsui_this_week_title">This Week</string>
     <string name="sportsui_time_tbc">Time to be confirmed</string>
-    <string name="sportsui_title_hint">Programme title or phrase</string>
+    <string name="sportsui_title_hint">Program title or phrase</string>
     <string name="sportsui_today">Today</string>
     <string name="sportsui_today_caps">TODAY</string>
     <string name="sportsui_tomorrow">Tomorrow</string>
@@ -585,7 +582,7 @@
     <string name="sportsui_settings_checks_run_on_game_pages_and_on_grouped">"Checks run on game pages and on grouped stations in the TV guide."</string>
     <string name="sportsui_settings_scores_and_schedules_and_which_of_your_channels">"Scores and schedules, and which of your channels show each game"</string>
     <string name="sportsui_settings_sports_is_turned_off">"Sports Is Turned Off"</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"The Sports page, game reminders and scores on the info bar are off. It's switched on and off in Settings → Menu &amp; Features."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"The Sports page, game reminders and scores on the info bar are off. It's switched on and off in Settings → Sidebar."</string>
     <string name="sportsui_settings_your_teams">"Your Teams"</string>
     <string name="sportsui_settings_teams_and_leagues_i_follow">"Teams and Leagues I Follow"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"The order of your teams' and leagues' rows on My Sports"</string>

@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">বারের নিচের ট্যাব (▼ খোলে)</string>
     <string name="iptv_bar_bell">বেল</string>
     <string name="iptv_bar_bell_hint">শোটি ফলো করুন, বা মুভিটি আপনার ক্যালেন্ডারে রাখুন</string>
-    <string name="iptv_bar_tag_live">● লাইভ</string>
     <string name="iptv_bar_tag_catchup">ক্যাচ আপ</string>
-    <string name="iptv_bar_tag_paused">বিরতিতে থাকা লাইভ</string>
-    <string name="iptv_bar_up_next_heading">পরেরটি</string>
     <string name="iptv_bar_mv_back_all">Back: সব প্যানেল</string>
     <string name="iptv_bar_mv_hold_full">OK চেপে ধরে রাখুন: ফুল স্ক্রিন</string>
     <string name="iptv_bar_mv_pick_game_again">OK: আরেকটি খেলা বেছে নিন</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">ক্যাচ আপ</string>
     <string name="iptv_bar_mv_exit">প্রস্থান</string>
     <string name="iptv_bar_tied">সমান</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

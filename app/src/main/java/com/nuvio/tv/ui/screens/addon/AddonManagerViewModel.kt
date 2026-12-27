@@ -26,6 +26,7 @@ import com.nuvio.tv.core.server.LiveRowGroupInfo
 import com.nuvio.tv.core.server.LiveRowInfo
 import com.nuvio.tv.core.server.LiveRowSportInfo
 import com.nuvio.tv.core.server.LiveRowVodInfo
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.home.HomeLiveRows
 import com.nuvio.tv.livetv.home.HomeRowChoices
@@ -59,6 +60,7 @@ import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.TraktCollectionSource
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -208,7 +210,7 @@ class AddonManagerViewModel @Inject constructor(
                     }
                 }
                 is NetworkResult.Error -> {
-                    val message = result.message
+                    val message = plainMessage(context, result.message)
                     _uiState.update {
                         it.copy(
                             isInstalling = false,
@@ -919,7 +921,7 @@ class AddonManagerViewModel @Inject constructor(
                     throw e
                 } catch (e: Exception) {
                     // The add-ons are applied; say the collections weren't, rather than dropping them unseen.
-                    _uiState.update { it.copy(error = e.message ?: context.getString(R.string.error_generic)) }
+                    _uiState.update { it.copy(error = plainError(context, e, context.getString(R.string.error_generic))) }
                 }
             }
             // Apply disabled collection key changes
@@ -1111,7 +1113,7 @@ class AddonManagerViewModel @Inject constructor(
             }
             addonRepository.getInstalledAddons()
                 .catch { error ->
-                    _uiState.update { it.copy(isLoading = false, error = error.message) }
+                    _uiState.update { it.copy(isLoading = false, error = plainMessage(context, error.message)) }
                 }
                 .collect { addons ->
                     val draftAddonUrls = addonDraftOrder?.filterNot { it == BUILT_IN_USENET_KEY }

@@ -15,10 +15,7 @@
     <string name="iptv_player_backups">Backup</string>
     <string name="iptv_player_watching">In visione</string>
     <string name="iptv_player_stops_playback_after">Interrompe la riproduzione dopo</string>
-    <string name="iptv_player_tv_guide">\"Guida TV\"</string>
-    <string name="iptv_player_no_channels_here_yet">Ancora nessun canale qui</string>
-    <string name="iptv_player_watching_caps">GUARDANDO</string>
-    <string name="iptv_player_clear">Cancella</string>
+    <string name="iptv_player_tv_guide">"Guida TV"</string>
     <string name="iptv_player_close">Chiudi</string>
     <string name="iptv_player_no_program_information">Nessuna informazione sul programma</string>
     <string name="iptv_player_no_program_information_for_this_channel">Nessuna informazione sul programma per questo canale</string>
@@ -26,12 +23,10 @@
     <string name="iptv_player_notice_pause_failed">Non è stato possibile registrare questo canale per metterlo in pausa, quindi è tornato in diretta</string>
     <string name="iptv_player_notice_switched_same_game">%1$s non funziona al momento. Passato a %2$s, che mostra la stessa partita.</string>
     <string name="iptv_player_notice_thumbs_paused">Miniature di ricerca in pausa per mantenere la riproduzione fluida (memoria bassa)</string>
-    <string name="iptv_player_a11y_play">Riproduci</string>
-    <string name="iptv_player_a11y_pause">Pausa</string>
-    <string name="iptv_player_game">Partita</string>
     <string name="iptv_player_a11y_sources">Fonti</string>
-    <string name="iptv_player_a11y_pinned">Fissata</string>
-    <string name="iptv_player_a11y_bell">Attiva la campanella</string>
-    <string name="iptv_player_a11y_bell_on">Campanella attiva</string>
     <string name="iptv_player_a11y_back">"Indietro"</string>
+    <string name="iptv_player_notice_torrent_only">"Questo titolo è disponibile solo come torrent peer-to-peer, che i canali di liste non possono ancora riprodurre"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

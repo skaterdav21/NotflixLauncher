@@ -63,7 +63,7 @@ private data class SerializedButtonMapping(
  *
  * Ensures that on first install or migration from an older version without Button Mapper state,
  * the factory Home button mapping (Single = Go to Top of Home, Double = Open Profile Switcher,
- * Long = Unassigned) is seeded automatically without overwriting existing user configurations.
+ * Long = Open Gear Menu) is seeded automatically without overwriting existing user configurations.
  */
 @Singleton
 class ButtonMappingDataStore(
@@ -124,7 +124,7 @@ class ButtonMappingDataStore(
             listOf(ButtonMapping.defaultHomeMapping())
         } else {
             ensureHomeMappingPresentIfInitialized(parsedMappings, rawMappingsJson)
-        }
+        }.let { if ((prefs[schemaVersionKey] ?: 1) < 2) it.map(::withHomeHold) else it }
 
         val doubleClickWindowMs = (prefs[doubleClickWindowMsKey]
             ?: ButtonMapperTimingConfig.DEFAULT_DOUBLE_CLICK_WINDOW_MS).coerceIn(200L, 1_000L)
@@ -155,6 +155,14 @@ class ButtonMappingDataStore(
         }
         return parsedMappings
     }
+
+    /** Before version 2 holding Home did nothing unless the user gave it an action: it now opens the gear panel. */
+    private fun withHomeHold(mapping: ButtonMapping): ButtonMapping =
+        if (mapping.isHomeButton() && mapping.longAction == ButtonAction.None) {
+            mapping.copy(longAction = ButtonAction.OpenQuickSettings)
+        } else {
+            mapping
+        }
 
     private fun sanitizeState(state: ButtonMapperPersistedState): ButtonMapperPersistedState {
         val deduplicated = LinkedHashMap<Int, ButtonMapping>()
@@ -242,6 +250,6 @@ class ButtonMappingDataStore(
     }
 
     companion object {
-        const val CURRENT_SCHEMA_VERSION = 1
+        const val CURRENT_SCHEMA_VERSION = 2
     }
 }

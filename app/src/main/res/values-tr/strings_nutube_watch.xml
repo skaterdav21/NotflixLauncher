@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Asla"</string>
+    <string name="nutube_sb_ask_all">"Her zaman"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"Kapalı"</string>
+    <string name="nutube_channel_subscribe">"Abone ol"</string>
+    <string name="nutube_channel_pinned">"Sabitlendi"</string>
+    <string name="nutube_hidden_rows_none">"Yok"</string>
+    <string name="nutube_channel_pin">"Sabitle"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Kendi reklamı"</string>
+    <string name="nutube_sb_interaction">"Beğeni ve abonelik hatırlatmaları"</string>
+    <string name="nutube_sb_intro">"Girişler"</string>
+    <string name="nutube_sb_outro">"Kapanışlar ve bitiş kartları"</string>
+    <string name="nutube_sb_preview">"Ön izlemeler ve özetler"</string>
+    <string name="nutube_sb_music_offtopic">"Müziksiz bölümler"</string>
+    <string name="nutube_sb_filler">"Dolgu"</string>
+    <string name="nutube_sb_highlight">"Öne çıkan an"</string>
+    <string name="nutube_sb_segment">"Bölüm"</string>
+    <string name="nutube_sb_skipped">"Atlandı: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Öne çıkan ana gidilsin mi?"</string>
+    <string name="nutube_sb_ask_title">"Atlamadan önce sor"</string>
+    <string name="nutube_sb_ask_sub">"Bu türler, OK\'e basınca atlayan bir kart gösterir. Diğerleri kendiliğinden atlanır."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Önce soracak türleri seç"</string>
+    <string name="nutube_sb_highlight_title">"Öne çıkan ana gitmeyi öner"</string>
+    <string name="nutube_sb_highlight_sub">"İzleyiciler bir videonun en iyi yerini işaretlediyse ilk saniyelerde oraya götüren bir kart görünür"</string>
+    <string name="nutube_still_watching_setting">"Hâlâ izleyip izlemediğimi sor"</string>
+    <string name="nutube_still_watching_setting_sub">"Bu kadar süre hiçbir tuşa basılmadıysa, otomatik oynatma başka bir video başlatmadan önce"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abone"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abone"</string>
+    <string name="nutube_channel_play_newest">"En yeniyi oynat"</string>
+    <string name="nutube_channel_subscribed">"Abone olundu"</string>
+    <string name="nutube_channel_newest">"En yeni: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Sabitlendi. Sekmelerin altındaki Sabitlenenler satırında."</string>
+    <string name="nutube_channel_unpinned_toast">"Sabitlenenler satırından çıkarıldı"</string>
+    <string name="nutube_pinned_unpin">"Sabitlemeyi kaldır"</string>
+    <string name="nutube_hide_row">"Bu satırı gizle"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” artık Ana sayfada görünmeyecek"</string>
+    <string name="nutube_hide_row_toast">"Satır gizlendi. Ayarlar › nuTube › Gizli Ana Sayfa Satırları\'ndan geri gelir."</string>
+    <string name="nutube_hidden_rows_title">"Gizli Ana Sayfa Satırları"</string>
+    <string name="nutube_hidden_rows_sub">"Bir kartın menüsünden gizlediğin satırlar. Yeniden göstermek için birini seç."</string>
+    <string name="nutube_hidden_rows_show">"Ana sayfada yeniden göster"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"%1$d saat sonra"</item>
+        <item quantity="other">"%1$d saat sonra"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Videoları Dik Oynat"</string>
+    <string name="nutube_upright_sub">"Telefonda video, YouTube uygulamasındaki gibi üstte oynar; ayrıntıları ve ilgili videolar altında yer alır. Tam ekran için telefonu yan çevirin veya tam ekran düğmesine dokunun."</string>
+    <string name="nutube_full_screen">"Tam ekran"</string>
+    <string name="nutube_full_screen_exit">"Tam ekrandan çık"</string>
+</resources>

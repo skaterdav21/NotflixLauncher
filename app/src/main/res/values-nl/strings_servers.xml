@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Titels van je mediaserver kunnen niet aan deze bibliotheek worden toegevoegd. Schakel Metadata van add-ons gebruiken in voor de server om ze hier op te slaan.</string>
     <string name="library_source_servers">Servers</string>
     <string name="library_servers_empty_title">Geen bibliotheken geselecteerd</string>
-    <string name="library_servers_empty_message">Kies welke bibliotheken je wilt tonen in Instellingen, onder Inhoud &amp; ontdekken, en dan Mediaservers.</string>
+    <string name="library_servers_empty_message">Kies welke bibliotheken je wilt tonen in Instellingen, onder Inhoud &amp; Add-ons, en dan Mediaservers.</string>
     <string name="library_server_load_failed">Kon %1$s niet laden</string>
     <string name="plex_add_description">Meld je aan met een code op plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Koppel deze tv aan je Plex-account. Je Plex-wachtwoord wordt hier nooit ingevoerd.</string>
+    <string name="plex_sign_in_subtitle">Koppel dit apparaat aan je Plex-account. Je Plex-wachtwoord wordt hier nooit ingevoerd.</string>
     <string name="servers_code_starting">Code ophalen…</string>
     <string name="plex_code_instructions">Open %1$s op je telefoon of computer, meld je aan bij Plex en voer deze code in.</string>
     <string name="plex_code_waiting">Wachten tot de code is ingevoerd…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Offline</string>
     <string name="plex_reach_relay_detail">Plex Relay beperkt de videokwaliteit</string>
-    <string name="plex_reach_offline_detail">Niet bereikbaar vanaf deze tv</string>
+    <string name="plex_reach_offline_detail">Niet bereikbaar vanaf dit apparaat</string>
     <string name="plex_users_title">Kies een Plex Home-gebruiker</string>
     <string name="plex_users_subtitle">Wie kijkt er op %1$s?</string>
     <string name="plex_user_admin">Beheerder</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Voer het adres in waarop je Silo in een browser opent.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Silo zoeken…</string>
-    <string name="silo_code_subtitle">Keur deze tv goed op %1$s vanaf je telefoon of computer.</string>
+    <string name="silo_code_subtitle">Keur dit apparaat goed op %1$s vanaf je telefoon of computer.</string>
     <string name="silo_code_instructions">Scan de code, of open dit adres op een aangemeld apparaat en voer de code in.</string>
     <string name="silo_code_waiting">Wachten op goedkeuring…</string>
     <string name="silo_code_denied">Deze aanmelding is geweigerd.</string>

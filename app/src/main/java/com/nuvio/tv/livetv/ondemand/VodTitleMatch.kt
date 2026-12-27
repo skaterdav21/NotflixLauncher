@@ -23,10 +23,11 @@ object VodTitleMatch {
         val d = Normalizer.normalize(s.lowercase().replace("&", "and"), Normalizer.Form.NFD)
         val out = StringBuilder(d.length)
         for (ch in d) {
-            if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt()) continue
+            if (Character.getType(ch) == Character.NON_SPACING_MARK.toInt() || ch == '\u0640') continue // accents, a stretched letter
             when (ch) {
                 'أ', 'إ', 'آ', 'ٱ' -> out.append('ا')
-                'ى', 'ئ' -> out.append('ي')
+                'ى', 'ئ', 'ی' -> out.append('ي')
+                'ک' -> out.append('ك')
                 'ة' -> out.append('ه')
                 'ؤ' -> out.append('و')
                 'ß' -> out.append("ss")

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">सभी</string>
+    <string name="nutube_search_videos">वीडियो</string>
+    <string name="nutube_subs_all">सभी</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">सबसे नए</string>
+    <string name="nutube_subs_latest_videos">नवीनतम वीडियो</string>
+    <string name="nutube_subs_most_relevant">सबसे प्रासंगिक</string>
+    <string name="nutube_like">पसंद करें</string>
+    <string name="nutube_video_actions">वीडियो विकल्प, टिप्पणियाँ और प्लेलिस्ट</string>
+    <string name="media_music_open_failed">संगीत नहीं खुल सका। फिर कोशिश करें।</string>
+    <string name="nutube_comment_likes">पसंद</string>
+    <string name="nutube_comment_liked">आपने इसे पसंद किया</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s जवाब</item>
+        <item quantity="other">%1$s जवाब</item>
+    </plurals>
+</resources>

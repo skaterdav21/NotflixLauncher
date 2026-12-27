@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -41,10 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -55,6 +54,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenSlider
 import kotlin.math.roundToInt
 
 @Composable
@@ -97,6 +97,7 @@ internal fun SliderSettingsItem(
             val newValue = target.roundToInt().coerceIn(minValue, maxValue)
             if (newValue != value) onValueChange(newValue)
         },
+        touchStep = step,
         onDecrease = {
             val newValue = (value - step).coerceAtLeast(minValue)
             if (newValue != value) onValueChange(newValue)
@@ -171,6 +172,8 @@ private fun SliderSettingsItemLayout(
     sliderValue: Float,
     sliderRange: ClosedFloatingPointRange<Float>,
     onSliderProgressChange: (Float) -> Unit,
+    /** A finger moves the slider by this much at a time, like + and -. */
+    touchStep: Int = 1,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     onFocused: () -> Unit,
@@ -182,7 +185,7 @@ private fun SliderSettingsItemLayout(
     val isRtl = isRtlLayout()
     val shape = settingsTallRowShape()
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { },
         modifier = modifier
             .fillMaxWidth()
@@ -208,13 +211,7 @@ private fun SliderSettingsItemLayout(
                     else -> false
                 }
             }
-            .semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(sliderValue, sliderRange)
-                setProgress { target ->
-                    onSliderProgressChange(target)
-                    true
-                }
-            },
+            .spokenSlider(sliderValue, sliderRange, touchStep.toFloat(), valueText, enabled, onSliderProgressChange),
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha = if (enabled) 1f else 0.3f, shape = shape),
         shape = CardDefaults.shape(shape = shape),
@@ -254,7 +251,8 @@ private fun SliderSettingsItemLayout(
                 Text(
                     text = valueText.keepLtr(),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha)
+                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha),
+                    modifier = Modifier.clearAndSetSemantics {} // Spoken as the slider's value
                 )
             }
 
@@ -283,9 +281,12 @@ private fun SliderSettingsItemLayout(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .mobileScrub(thin = true) { x -> // Phone: tap or slide along the bar
+                            val steps = (if (isRtl) 1f - x else x) * (sliderRange.endInclusive - sliderRange.start) / touchStep.coerceAtLeast(1)
+                            if (enabled) onSliderProgressChange(sliderRange.start + steps.roundToInt() * touchStep.coerceAtLeast(1))
+                        }
                         .height(NuvioTheme.spacing.sm)
-                        .clip(RoundedCornerShape(NuvioTheme.radii.xs))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinCard(RoundedCornerShape(NuvioTheme.radii.xs), NuvioTheme.colors.BackgroundElevated)
                 ) {
                     Box(
                         modifier = Modifier
@@ -320,9 +321,9 @@ private fun SliderStepButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
-    val flat = isFlatSettingsStyle()
+    val flat = settingsRowsAreSoft()
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { if (enabled) onClick() },
         modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }).onFocusChanged { state ->
             val nowFocused = state.isFocused
@@ -332,15 +333,15 @@ private fun SliderStepButton(
             }
         },
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
-            CardDefaults.border(border = Border.None, focusedBorder = Border.None)
+            CardDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(CircleShape))
         } else {
             CardDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), // theme-check: ok: a Settings row, drawn in the chosen Settings style
                     shape = CircleShape
                 )
             )
@@ -377,7 +378,7 @@ internal fun ColorSettingsItem(
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { if (enabled) onClick() },
         modifier = Modifier.notflixSettingsRowFocus(settingId ?: title, enabled, onClick).mobileTap(onClick = { if (enabled) onClick() })
             .fillMaxWidth()

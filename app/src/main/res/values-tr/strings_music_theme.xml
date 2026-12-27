@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d şarkı"</item>
+        <item quantity="other">"%1$d şarkı"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d klasör"</item>
+        <item quantity="other">"%1$d klasör"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d parça · kaldığınız yerden devam edin"</item>
+        <item quantity="other">"%1$d parça · kaldığınız yerden devam edin"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d parça · dönüp dönüp dinledikleriniz"</item>
+        <item quantity="other">"%1$d parça · dönüp dönüp dinledikleriniz"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d oynatma listesi · bu cihazda ve YouTube Music\'te"</item>
+        <item quantity="other">"%1$d oynatma listesi · bu cihazda ve YouTube Music\'te"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d sanatçı · YouTube Music\'te takip ettikleriniz"</item>
+        <item quantity="other">"%1$d sanatçı · YouTube Music\'te takip ettikleriniz"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d parça · %2$s · çevrimdışı çalar"</item>
+        <item quantity="other">"%1$d parça · %2$s · çevrimdışı çalar"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"Bu cihazda %1$s"</string>
+    <string name="music_downloads_size_free">"%1$s boş"</string>
+    <string name="music_downloads_active_and_saved">"%1$d indiriliyor · %2$d cihazda"</string>
+    <string name="music_emby_page_title">"Emby müziği"</string>
+    <string name="music_emby_reading_albums">"Albümleriniz okunuyor…"</string>
+    <string name="music_emby_reading_tracks">"Parçalar okunuyor…"</string>
+    <string name="music_emby_albums_error">"Albümler okunamadı."</string>
+    <string name="music_emby_album_error">"Bu albüm okunamadı."</string>
+    <string name="music_emby_no_albums">"Bu sunucuda müzik albümü yok. Kütüphanenin kullanıcınızla paylaşıldığını kontrol edin."</string>
+    <string name="music_emby_no_tracks">"Bu albümde parça yok."</string>
+    <string name="music_webdav_root">"Müzik kütüphanesi"</string>
+    <string name="music_webdav_folder">"Klasör"</string>
+    <string name="music_webdav_folder_error">"Klasör okunamadı."</string>
+    <string name="music_gemini_suggestions_on">"Öneriler açık"</string>
+    <string name="music_gemini_suggestions_off">"Öneriler kapalı"</string>
+    <string name="music_gemini_paste_first">"Önce bir Gemini API anahtarı yapıştırın."</string>
+    <string name="music_gemini_add_first">"Önce bir Gemini API anahtarı ekleyin."</string>
+    <string name="music_gemini_key_saved">"Gemini anahtarı kaydedildi."</string>
+    <string name="music_gemini_key_removed">"Gemini anahtarı kaldırıldı."</string>
+    <string name="music_gemini_nothing_playable">"Gemini bu kez oynatılabilir bir şey döndürmedi."</string>
+    <string name="music_gemini_updated">"Gemini önerileri güncellendi."</string>
+    <string name="music_gemini_failed">"Gemini önerileri alınamadı."</string>
+    <string name="music_gemini_cleared">"Öneriler temizlendi."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d öneri hazır; %2$d tanesi bulunamadı."</item>
+        <item quantity="other">"%1$d öneri hazır; %2$d tanesi bulunamadı."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Müzik dosyalarını taramak için depolama erişimi gerekiyor."</string>
+    <string name="music_local_scan_failed">"Yerel müzik taraması başarısız oldu."</string>
+    <string name="music_source_download">"İndirme"</string>
+    <string name="music_source_addon">"Eklenti"</string>
+    <string name="music_lyrics_none">"Bu parça için şarkı sözü bulunamadı."</string>
+    <string name="music_quality_low">"Düşük"</string>
+    <string name="music_quality_medium">"Orta"</string>
+    <string name="music_quality_high">"Yüksek"</string>
+    <string name="music_quality_low_detail">"~96 kbps · veri tasarrufu"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"En iyi mevcut"</string>
+    <string name="music_lossless_via">"Kayıpsız ses destekli çıkış: %1$s"</string>
+    <string name="music_lossless_no">"Geçerli çıkış kayıpsız sesi taşıyamıyor"</string>
+    <string name="music_output_usb">"USB ses"</string>
+    <string name="music_output_wired">"kablolu çıkış"</string>
+    <string name="music_output_dock">"yuva"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Oynatmaya hazır"</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"Nama pengguna"</string>
+    <string name="music_mx_emby_password">"Kata sandi"</string>
+    <string name="music_mx_cancel">"Batal"</string>
+    <string name="music_mx_disconnect">"Putuskan"</string>
+    <string name="music_mx_open">"Buka"</string>
+    <string name="music_mx_setup">"Penyiapan"</string>
+    <string name="music_mx_off">"Mati"</string>
+    <string name="music_mx_on">"Aktif"</string>
+    <string name="music_mx_h_playback">"Pemutaran"</string>
+    <string name="music_mx_h_downloads">"Unduhan"</string>
+    <string name="music_mx_h_home">"Beranda"</string>
+    <string name="launcher_mx_save">"Simpan"</string>
+    <string name="launcher_mx_close">"Tutup"</string>
+    <string name="music_mx_emby_couldnt_connect">"Tidak dapat terhubung."</string>
+    <string name="music_mx_emby_title">"Musik Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Masuk ke server Anda dan menampilkan album musiknya di Pustaka. Kata sandi dipakai sekali dan tidak disimpan; hanya token akses yang disimpan."</string>
+    <string name="music_mx_emby_connected">"Terhubung ke %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Musik Anda di server Emby atau Jellyfin. Bagian video server ini ada di Sumber; di sini musiknya ditambahkan."</string>
+    <string name="music_mx_gapless">"Tanpa jeda"</string>
+    <string name="music_mx_fade">"Transisi %1$ds"</string>
+    <string name="music_mx_eq_detail">"EQ tujuh pita · Profil musik"</string>
+    <string name="music_mx_eq_hint">"Pilih pita lalu tekan Atas/Bawah untuk mengaturnya · OK mengatur ulang pita itu"</string>
+    <string name="music_mx_h_sound">"Suara"</string>
+    <string name="music_mx_h_timer">"Pengatur waktu"</string>
+    <string name="music_mx_quality_detail">"%1$s · berlaku untuk unduhan baru."</string>
+    <string name="music_mx_folder_title">"Simpan Salinan ke Folder"</string>
+    <string name="music_mx_folder_on">"Aktif · unduhan baru juga disalin ke sini"</string>
+    <string name="music_mx_folder_off">"Nonaktif · pilih folder agar unduhan bisa diakses dari luar aplikasi"</string>
+    <string name="music_mx_folder_stop">"Berhenti Menyimpan Salinan ke Folder"</string>
+    <string name="music_mx_folder_stop_detail">"Unduhan tetap ada di aplikasi. File yang sudah disalin tetap disimpan."</string>
+    <string name="launcher_mx_tab_order_hint">"Atas dan Bawah memilih tab. Tekan OK untuk mengambilnya, pindahkan, lalu OK untuk meletakkannya. Kembali jika sudah selesai."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Ganti nama di menu samping"</string>
+    <string name="launcher_mx_menu_name_title">"Nama di Menu Samping"</string>
+    <string name="launcher_mx_use_app_name">"Gunakan Nama Aplikasi"</string>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_connecting">"Menghubungkan…"</string>
+    <string name="music_mx_connect">"Hubungkan"</string>
+    <string name="music_mx_timer_minutes">"%1$d mnt"</string>
+</resources>

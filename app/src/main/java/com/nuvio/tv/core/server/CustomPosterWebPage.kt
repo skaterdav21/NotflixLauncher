@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -14,11 +15,11 @@ internal object CustomPosterWebPage {
             if (!tag.isNullOrEmpty()) {
                 val config = Configuration(base.resources.configuration)
                 config.setLocale(Locale.forLanguageTag(tag))
-                base.createConfigurationContext(config)
+                base.localizedContext(config)
             } else base
         }
 
-        val appName = context?.getString(R.string.app_name) ?: "NuvioTV"
+        val appName = context?.getString(R.string.app_name) ?: "Nuvio Launcher"
         val pageTitle = context?.getString(R.string.web_custom_poster_title) ?: "Custom Poster Source"
         val pageSubtitle = context?.getString(R.string.web_custom_poster_subtitle)
             ?: "Paste a poster URL pattern below and press Save."

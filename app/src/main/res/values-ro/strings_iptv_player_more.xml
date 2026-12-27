@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_captions">Subtitrări</string>
     <string name="iptv_pl_si_buffered">În tampon</string>
     <string name="iptv_pl_si_source">Sursă</string>
+    <string name="iptv_pl_no_channel">"Nu există canalul %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nu s-au găsit surse"</string>
+    <string name="iptv_pl_switching_source">"Se schimbă sursa…"</string>
+    <string name="iptv_pl_source_failed">"Sursa nu a putut fi redată"</string>
+    <string name="iptv_pl_si_shape_ignored">"(formatul streamului ignorat: indică %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(formatul streamului)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
 </resources>

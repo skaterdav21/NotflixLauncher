@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optimizacija snemanja</string>
     <string name="main_settings_search_title">Iskanje nastavitev</string>
     <string name="main_settings_search_hint">Vnesite ime nastavitve ali ključno besedo</string>
-    <string name="main_settings_search_submit">Iskanje</string>
     <string name="main_settings_search_empty">Ni najdenih nastavitev.</string>
 </resources>

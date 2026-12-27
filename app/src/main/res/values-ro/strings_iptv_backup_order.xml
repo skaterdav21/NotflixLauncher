@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Ordinea listelor și suplimentelor"</string>
     <string name="iptv_backup_order_sources_hint">"săgețile mută unul; cele noi merg la final"</string>
     <string name="iptv_backup_order_qualities">"Ordinea calității"</string>
-    <string name="iptv_backup_order_qualities_hint">"pune FHD deasupra 4K dacă 4K se blochează pe acest TV"</string>
+    <string name="iptv_backup_order_qualities_hint">"pune FHD deasupra 4K dacă 4K se blochează pe acest dispozitiv"</string>
     <string name="iptv_backup_order_quality_unknown">"Calitatea nu apare în nume"</string>
     <string name="iptv_backup_order_reset">"Înapoi la ordinea implicită"</string>
     <string name="iptv_backup_order_no_sources">"Încă nu există liste sau suplimente"</string>

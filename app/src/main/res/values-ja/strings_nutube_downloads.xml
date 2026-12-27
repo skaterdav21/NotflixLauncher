@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">ダウンロード</string>
+    <string name="nutube_downloaded">ダウンロード済み</string>
+    <string name="nutube_dl_where_shown">「ダウンロード › 動画」に保存しました</string>
+    <string name="nutube_dl_saved">ダウンロードに保存しました</string>
+    <string name="nutube_dl_in_progress">ダウンロード中…</string>
+    <string name="nutube_dl_finding">画質を確認中…</string>
+    <string name="nutube_dl_save_to">保存先</string>
+    <string name="nutube_dl_save_videos_to">nuTube動画の保存先</string>
+    <string name="nutube_dl_save_videos_hint">nuTubeのダウンロード先です。専用フォルダを選ばない場合は、ほかのダウンロードと同じ場所になります。</string>
+    <string name="nutube_dl_same_as_downloads">映画・テレビと同じ</string>
+    <string name="nutube_dl_own_folder">専用のフォルダ</string>
+    <string name="nutube_dl_videos">動画</string>
+    <string name="nutube_dl_none_saved">ダウンロードした動画はまだありません。nuTubeプレーヤーの「ダウンロード」をご利用ください。</string>
+    <string name="nutube_dl_watched">%1$d%%視聴済み</string>
+    <string name="nutube_dl_resume">続きから再生</string>
+    <string name="nutube_dl_play_from_start">最初から再生</string>
+    <string name="nutube_dl_open_channel">チャンネルを開く</string>
+    <string name="nutube_dl_err_expired">この動画のダウンロードリンクは期限切れです。nuTubeで開いて、もう一度「ダウンロード」を選んでください。</string>
+    <string name="nutube_dl_err_sound">この動画には保存できる音声ファイルがありません。</string>
+    <string name="nutube_dl_err_live">ライブ配信はダウンロードできません。</string>
+    <string name="nutube_dl_err_none">この動画はダウンロードできません。</string>
+</resources>

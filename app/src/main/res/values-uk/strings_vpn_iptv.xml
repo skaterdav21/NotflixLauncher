@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV поза VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Канали, телегід, архів і On Demand вашого IPTV-постачальника підключаються напряму — для постачальників, які блокують адреси VPN. Усе інше й далі йде через VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Не вдалося зберегти налаштування Live TV. Спробуйте ще раз."</string>
+</resources>

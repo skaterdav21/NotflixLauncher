@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Вимк"</string>
+    <string name="dual_sub_size">"Розмір"</string>
+    <string name="dual_sub_color">"Колір"</string>
+    <string name="dual_sub_color_white">"Білий"</string>
+    <string name="dual_sub_title">"Другі субтитри"</string>
+    <string name="dual_sub_slot_1">"Субтитри 1"</string>
+    <string name="dual_sub_slot_2">"Субтитри 2"</string>
+    <string name="dual_sub_same_as_main">"Як основні"</string>
+    <string name="dual_sub_color_soft_yellow">"М\'який жовтий"</string>
+    <string name="dual_sub_color_grey">"Сірий"</string>
+    <string name="dual_sub_above_main">"Над основними"</string>
+    <string name="dual_sub_top">"Угорі екрана"</string>
+    <string name="dual_sub_auto">"Показувати автоматично"</string>
+    <string name="dual_sub_auto_desc">"Вмикає другі субтитри цією мовою, якщо вони є у відео"</string>
+    <string name="dual_sub_settings_desc">"Показуються разом з основними субтитрами у власному стилі. Виберіть їх у меню субтитрів плеєра на вкладці «Субтитри 2». Лише ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Жовтий"</string>
+    <string name="dual_sub_color_cyan">"Блакитний"</string>
+    <string name="dual_sub_color_green">"Зелений"</string>
+    <string name="dual_sub_position">"Позиція"</string>
+</resources>

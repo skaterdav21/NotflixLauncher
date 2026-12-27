@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -51,6 +52,7 @@ private sealed interface VpnDialog {
     data class ProfileMenu(val id: String) : VpnDialog
     data class Remove(val id: String) : VpnDialog
     data class Credentials(val id: String) : VpnDialog
+    data object Phone : VpnDialog // Fork: Add From Your Phone
 }
 
 private tailrec fun Context.vpnActivity(): Activity? = when (this) {
@@ -76,6 +78,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val topRequester = initialFocusRequester ?: ownTopRequester
     val modeRequester = remember { FocusRequester() }
     val applyRequester = remember { FocusRequester() }
+    val phoneRequester = remember { FocusRequester() }
     val profileRequesters = remember { mutableMapOf<String, FocusRequester>() }
     // The row that opened the dialog now showing; focus goes back to it when the dialog closes.
     var returnFocus by remember { mutableStateOf<FocusRequester?>(null) }
@@ -155,7 +158,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     ) {
         SettingsDetailHeader(
             title = stringResource(VpnR.string.vpn_profiles_title),
-            subtitle = if (busy) "Saving…" else stringResource(VpnR.string.vpn_profiles_description)
+            subtitle = if (busy) stringResource(R.string.iptv_backup_saving) else stringResource(VpnR.string.vpn_profiles_description)
         )
         val listState = rememberSettingsSearchListState()
         LazyColumn(
@@ -193,6 +196,13 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         subtitle = stringResource(VpnR.string.vpn_openvpn_detail),
                         leadingIcon = Icons.Default.Add,
                         onClick = { choose(openVpn = true) }
+                    )
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) SettingsActionRow(
+                        title = stringResource(R.string.vpn_phone_add),
+                        subtitle = stringResource(R.string.vpn_phone_add_detail),
+                        leadingIcon = Icons.Default.PhoneAndroid,
+                        onClick = { if (!busy) { returnFocus = phoneRequester; dialog = VpnDialog.Phone } },
+                        modifier = Modifier.focusRequester(phoneRequester)
                     )
                     // Import results and errors show right under the buttons that caused them.
                     val notice = current?.notice
@@ -261,8 +271,8 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                             subtitle = if (profile.readable) {
                                 val kind = stringResource(VpnR.string.vpn_profiles_pending, profile.kind)
                                 val login = when (profile.login) {
-                                    VpnSettingsController.LOGIN_SAVED -> " · Login saved"
-                                    VpnSettingsController.LOGIN_REQUIRED -> " · Login needed"
+                                    VpnSettingsController.LOGIN_SAVED -> stringResource(R.string.iptv_vpn_login_saved)
+                                    VpnSettingsController.LOGIN_REQUIRED -> stringResource(R.string.iptv_vpn_login_needed)
                                     else -> ""
                                 }
                                 if (profile.selected) kind + " · " + stringResource(VpnR.string.vpn_profiles_selected) + login else kind + login
@@ -287,6 +297,10 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     when (val open = dialog) {
         null -> Unit
+        VpnDialog.Phone -> VpnPhoneDialog(
+            onDismiss = { dialog = null },
+            onProfile = { bytes, name -> pickerMissing = false; controller.importProfileBytes(bytes, name) }
+        )
         VpnDialog.Mode -> {
             val modes = listOf(
                 VpnSettingsController.MODE_OFF,

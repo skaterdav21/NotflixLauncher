@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">அனைத்தும்</string>
+    <string name="nutube_search_videos">வீடியோக்கள்</string>
+    <string name="nutube_subs_all">அனைத்தும்</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">புதியவை</string>
+    <string name="nutube_subs_latest_videos">அண்மைய வீடியோக்கள்</string>
+    <string name="nutube_subs_most_relevant">மிகவும் பொருத்தமானவை</string>
+    <string name="nutube_like">விரும்பு</string>
+    <string name="nutube_video_actions">வீடியோ செயல்கள், கருத்துகள் &amp; பிளேலிஸ்ட்கள்</string>
+    <string name="media_music_open_failed">இசையைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="nutube_comment_likes">விருப்பங்கள்</string>
+    <string name="nutube_comment_liked">இதை விரும்பினீர்கள்</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s பதில்</item>
+        <item quantity="other">%1$s பதில்கள்</item>
+    </plurals>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Resim içinde resim</string>
+    <string name="pip_full_screen">Tam ekran</string>
+    <string name="pip_move">Pencereyi taşı</string>
+    <string name="pip_close">Kapat</string>
+    <string name="pip_hold_back_hint">Kontroller için &lt;b&gt;Geri&lt;/b&gt;\'yi basılı tutun</string>
+    <string name="pip_size_title">Resim içinde resim boyutu</string>
+    <string name="pip_size_sub">nuTube ve Canlı TV için küçük pencerenin boyutu. Ekrandayken düğmeleri için Geri\'yi basılı tutun: duraklat, tam ekran, taşı ve kapat.</string>
+    <string name="pip_size_small">Küçük</string>
+    <string name="pip_size_medium">Orta</string>
+    <string name="pip_size_large">Büyük</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Tema Anda</string>
+    <string name="my_themes_about">Tema buatan Anda atau orang lain, disimpan bersama profil ini</string>
+    <string name="my_themes_add">Tambah atau Buat Tema</string>
+    <string name="my_themes_yours">Tema Anda sendiri</string>
+    <string name="my_themes_by">Oleh %1$s</string>
+    <string name="my_themes_scan">Pindai dengan ponsel Anda, atau buka alamat ini di komputer pada jaringan yang sama</string>
+    <string name="my_themes_added">%1$s ditambahkan dan sedang dipakai</string>
+    <string name="my_themes_full">Satu profil tidak bisa punya lebih banyak tema. Hapus satu dulu.</string>
+    <string name="my_themes_remove_about">Jika sedang dipakai, Classic menggantikannya.</string>
+    <string name="my_themes_web_file">Tambah File Tema</string>
+    <string name="my_themes_web_choose">Pilih File</string>
+    <string name="my_themes_web_wrong">Itu bukan file tema.</string>
+    <string name="my_themes_web_make">Buat Sendiri</string>
+    <string name="my_themes_web_make_about">TV Anda berubah saat Anda menekan Tambah. Tekan lagi dengan nama yang sama untuk mengubahnya lagi.</string>
+    <string name="my_themes_web_start">Mulai dari</string>
+    <string name="my_themes_web_name">Nama tema</string>
+    <string name="my_themes_web_maker">Dibuat oleh</string>
+    <string name="my_themes_web_colors">Warna</string>
+    <string name="my_themes_web_page">Halaman</string>
+    <string name="my_themes_web_panel">Menu dan jendela</string>
+    <string name="my_themes_web_card">Kartu</string>
+    <string name="my_themes_web_accent">Warna aksen</string>
+    <string name="my_themes_web_ring">Bingkai sorotan</string>
+    <string name="my_themes_web_menu">Baris menu yang disorot</string>
+    <string name="my_themes_web_quiet">Teks redup</string>
+    <string name="my_themes_web_corners">Sudut</string>
+    <string name="my_themes_web_buttons">Tombol</string>
+    <string name="my_themes_web_rows">Baris</string>
+    <string name="my_themes_web_windows">Jendela</string>
+    <string name="my_themes_web_glow">Cahaya di sekitar sorotan</string>
+    <string name="my_themes_web_add">Tambahkan ke Nuvio</string>
+    <string name="my_themes_web_save">Simpan untuk Dibagikan</string>
+</resources>

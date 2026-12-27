@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google আপনাকে সাইন ইন করিয়েছে, কিন্তু Drive অ্যাক্সেসের অনুমতি দেওয়া হয়নি। আবার সংযোগ করে অনুমতির স্ক্রিনে Google Drive বক্সে টিক দিন।"</string>
+</resources>

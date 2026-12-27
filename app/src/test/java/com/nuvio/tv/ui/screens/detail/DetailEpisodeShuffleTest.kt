@@ -14,7 +14,6 @@ import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -32,12 +31,11 @@ class DetailEpisodeShuffleTest {
     }
     private val native = NextToWatch(null, false, videos.first().id, 1, 1, "Play")
     private val state = MetaDetailsUiState(meta = meta, nextToWatch = native)
-    private val profile = EpisodeShuffleProfile(1, true, mapOf("show" to EpisodeShuffleSettings(true, false)))
+    private val profile = EpisodeShuffleProfile(1, mapOf("show" to EpisodeShuffleSettings(true, false)))
     private val shuffle = EpisodeShuffle()
 
     @Test
-    fun `normal play returns when a show or global shuffle is disabled`() {
-        assertEquals(native, project(profile = profile.copy(available = false)).nextToWatch)
+    fun `normal play returns when a show is not shuffled`() {
         assertEquals(native, project(profile = profile.copy(shows = emptyMap())).nextToWatch)
     }
 
@@ -76,12 +74,10 @@ class DetailEpisodeShuffleTest {
     }
 
     @Test
-    fun `an exhausted pool has no playback target but incomplete resume remains available`() {
+    fun `once every episode is seen the watched ones come round again and resume still wins`() {
         val complete = state.copy(watchedEpisodes = videos.map { it.season!! to it.episode!! }.toSet())
-        assertTrue(project(complete).shufflePoolEmpty)
-        assertNull(project(complete).nextToWatch?.nextVideoId)
+        assertTrue(project(complete).nextToWatch?.nextVideoId in videos.map { it.id })
         val resumed = project(complete, listOf(progress(3)))
-        assertFalse(resumed.shufflePoolEmpty)
         assertEquals("show:1:3", resumed.nextToWatch?.nextVideoId)
     }
 

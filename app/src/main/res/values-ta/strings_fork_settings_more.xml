@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"பயனர்பெயர்"</string>
+    <string name="music_mx_emby_password">"கடவுச்சொல்"</string>
+    <string name="music_mx_cancel">"ரத்து செய்"</string>
+    <string name="music_mx_open">"திறந்த"</string>
+    <string name="music_mx_setup">"அமைப்பு"</string>
+    <string name="music_mx_off">"அணை"</string>
+    <string name="music_mx_on">"இயக்கம்"</string>
+    <string name="music_mx_h_playback">"இயக்கம்"</string>
+    <string name="music_mx_h_downloads">"பதிவிறக்கங்கள்"</string>
+    <string name="music_mx_h_home">"முகப்பு"</string>
+    <string name="launcher_mx_save">"சேமி"</string>
+    <string name="launcher_mx_close">"மூடு"</string>
+    <string name="music_mx_emby_couldnt_connect">"இணைக்க முடியவில்லை."</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin இசை"</string>
+    <string name="music_mx_emby_intro">"உங்கள் சேவையகத்தில் உள்நுழைந்து அதன் இசை ஆல்பங்களை நூலகத்தில் காட்டும். கடவுச்சொல் ஒருமுறை பயன்படும், சேமிக்கப்படாது; அணுகல் டோக்கன் மட்டும் வைக்கப்படும்."</string>
+    <string name="music_mx_emby_connected">"%1$s-உடன் இணைந்தது (%2$s)"</string>
+    <string name="music_mx_emby_card">"Emby அல்லது Jellyfin சேவையகத்தில் உள்ள உங்கள் இசை. இந்த சேவையகங்களின் வீடியோ பகுதி \"மூலங்கள்\" பகுதியில் உள்ளது; இங்கு அவற்றின் இசை சேர்க்கப்படும்."</string>
+    <string name="music_mx_gapless">"இடைவெளியின்றி"</string>
+    <string name="music_mx_fade">"மங்கல் %1$ds"</string>
+    <string name="music_mx_eq_detail">"ஏழு-பட்டை EQ · இசை சுயவிவரம்"</string>
+    <string name="music_mx_eq_hint">"ஒரு பட்டைக்குச் சென்று மேல்/கீழ் அழுத்திச் சரிசெய்யவும் · OK அந்தப் பட்டையை மீட்டமைக்கும்"</string>
+    <string name="music_mx_h_sound">"ஒலி"</string>
+    <string name="music_mx_h_timer">"டைமர்"</string>
+    <string name="music_mx_quality_detail">"%1$s · புதிய பதிவிறக்கங்களுக்குப் பொருந்தும்."</string>
+    <string name="music_mx_folder_title">"கோப்புறையில் நகல்களைச் சேமி"</string>
+    <string name="music_mx_folder_on">"இயக்கம் · புதிய பதிவிறக்கங்கள் இங்கும் நகலெடுக்கப்படும்"</string>
+    <string name="music_mx_folder_off">"முடக்கம் · பதிவிறக்கங்களை ஆப்பிற்கு வெளியே அணுக கோப்புறையைத் தேர்வுசெய்யவும்"</string>
+    <string name="music_mx_folder_stop">"கோப்புறையில் நகல் சேமிப்பதை நிறுத்து"</string>
+    <string name="music_mx_folder_stop_detail">"பதிவிறக்கங்கள் ஆப்பிலேயே இருக்கும். ஏற்கெனவே நகலெடுத்த கோப்புகள் வைக்கப்படும்."</string>
+    <string name="launcher_mx_tab_order_hint">"மேல், கீழ் மூலம் தாவலைத் தேர்ந்தெடுக்கவும். எடுக்க OK அழுத்தி, நகர்த்தி, வைக்க மீண்டும் OK அழுத்தவும். முடிந்ததும் பின்செல்."</string>
+    <string name="launcher_mx_menu_rename_a11y">"பக்க மெனுவில் பெயர் மாற்று"</string>
+    <string name="launcher_mx_menu_name_title">"பக்க மெனுவில் பெயர்"</string>
+    <string name="launcher_mx_use_app_name">"ஆப்பின் பெயரைப் பயன்படுத்து"</string>
+    <string name="music_mx_disconnect">"துண்டி"</string>
+    <string name="music_mx_emby_server">"சேவையகம்"</string>
+    <string name="music_mx_connecting">"இணைக்கிறது…"</string>
+    <string name="music_mx_connect">"இணை"</string>
+    <string name="music_mx_timer_minutes">"%1$dநி"</string>
+</resources>

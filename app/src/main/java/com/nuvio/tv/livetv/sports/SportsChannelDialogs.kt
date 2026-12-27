@@ -2,11 +2,11 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -48,15 +48,16 @@ import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTextField
-import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.semantics.Role
 
 @Composable
 internal fun FixChannelDialog(ev: SportsEvent, matches: List<ChannelMatch>, hideScores: Boolean, viewModel: SportsViewModel, onDismiss: () -> Unit) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     var picking by remember(ev.id) { mutableStateOf(false) }
     var chosen by remember { mutableStateOf<LiveChannel?>(null) }
     val pick = chosen
@@ -186,11 +187,9 @@ internal fun ChannelLine(
     Row(
         modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -222,6 +221,7 @@ internal fun EndedGameChannelsDialog(
     onDismiss: () -> Unit,
     onTune: (LiveChannel) -> Unit,
 ) {
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
     val access = hiltViewModel<SportsWatchViewModel>()
     val allowed by access.allowedChannels.collectAsStateWithLifecycle()
     var addons by remember(event.id) { mutableStateOf<List<LiveChannel>?>(null) }

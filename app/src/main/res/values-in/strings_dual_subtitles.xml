@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Mati"</string>
+    <string name="dual_sub_size">"Ukuran"</string>
+    <string name="dual_sub_color">"Warna"</string>
+    <string name="dual_sub_color_white">"Melati"</string>
+    <string name="dual_sub_title">"Subtitle Kedua"</string>
+    <string name="dual_sub_slot_1">"Subtitle 1"</string>
+    <string name="dual_sub_slot_2">"Subtitle 2"</string>
+    <string name="dual_sub_same_as_main">"Sama dengan utama"</string>
+    <string name="dual_sub_color_soft_yellow">"Kuning lembut"</string>
+    <string name="dual_sub_color_grey">"Abu-abu"</string>
+    <string name="dual_sub_above_main">"Di atas utama"</string>
+    <string name="dual_sub_top">"Bagian atas layar"</string>
+    <string name="dual_sub_auto">"Tampilkan Otomatis"</string>
+    <string name="dual_sub_auto_desc">"Menyalakan subtitle kedua dalam bahasa ini jika video memilikinya"</string>
+    <string name="dual_sub_settings_desc">"Ditampilkan bersama subtitle utama dengan gayanya sendiri. Pilih di menu subtitle pemutar, pada tab Subtitle 2. Hanya ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Kuning"</string>
+    <string name="dual_sub_color_cyan">"Sian"</string>
+    <string name="dual_sub_color_green">"Hijau"</string>
+    <string name="dual_sub_position">"Posisi"</string>
+</resources>

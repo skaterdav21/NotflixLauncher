@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_source_download">"डाउनलोड करें"</string>
+    <string name="music_quality_low">"कम"</string>
+    <string name="music_quality_high">"ज़्यादा"</string>
+    <string name="music_quality_medium">"मध्यम"</string>
+    <string name="music_source_addon">"ऐड-ऑन"</string>
+    <string name="music_notification_ready">"चलाने के लिए तैयार"</string>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d गाना"</item>
+        <item quantity="other">"%1$d गाने"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d फ़ोल्डर"</item>
+        <item quantity="other">"%1$d फ़ोल्डर"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d ट्रैक · जहाँ छोड़ा था वहीं से"</item>
+        <item quantity="other">"%1$d ट्रैक · जहाँ छोड़ा था वहीं से"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d ट्रैक · जिन पर आप बार-बार लौटते हैं"</item>
+        <item quantity="other">"%1$d ट्रैक · जिन पर आप बार-बार लौटते हैं"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d प्लेलिस्ट · इस डिवाइस और YouTube Music पर"</item>
+        <item quantity="other">"%1$d प्लेलिस्ट · इस डिवाइस और YouTube Music पर"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d कलाकार · जिन्हें आप YouTube Music पर फ़ॉलो करते हैं"</item>
+        <item quantity="other">"%1$d कलाकार · जिन्हें आप YouTube Music पर फ़ॉलो करते हैं"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d ट्रैक · %2$s · ऑफ़लाइन चलता है"</item>
+        <item quantity="other">"%1$d ट्रैक · %2$s · ऑफ़लाइन चलते हैं"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"इस डिवाइस पर %1$s"</string>
+    <string name="music_downloads_size_free">"%1$s ख़ाली"</string>
+    <string name="music_downloads_active_and_saved">"%1$d डाउनलोड हो रहे · %2$d इस डिवाइस पर"</string>
+    <string name="music_emby_page_title">"Emby संगीत"</string>
+    <string name="music_emby_reading_albums">"आपके एल्बम पढ़े जा रहे हैं…"</string>
+    <string name="music_emby_reading_tracks">"ट्रैक पढ़े जा रहे हैं…"</string>
+    <string name="music_emby_albums_error">"एल्बम पढ़े नहीं जा सके।"</string>
+    <string name="music_emby_album_error">"यह एल्बम पढ़ा नहीं जा सका।"</string>
+    <string name="music_emby_no_albums">"इस सर्वर पर कोई संगीत एल्बम नहीं। जाँचें कि लाइब्रेरी आपके उपयोगकर्ता के साथ साझा है।"</string>
+    <string name="music_emby_no_tracks">"इस एल्बम में कोई ट्रैक नहीं।"</string>
+    <string name="music_webdav_root">"संगीत लाइब्रेरी"</string>
+    <string name="music_webdav_folder">"फ़ोल्डर"</string>
+    <string name="music_webdav_folder_error">"वह फ़ोल्डर पढ़ा नहीं जा सका।"</string>
+    <string name="music_gemini_suggestions_on">"सुझाव चालू"</string>
+    <string name="music_gemini_suggestions_off">"सुझाव बंद"</string>
+    <string name="music_gemini_paste_first">"पहले Gemini API कुंजी पेस्ट करें।"</string>
+    <string name="music_gemini_add_first">"पहले Gemini API कुंजी जोड़ें।"</string>
+    <string name="music_gemini_key_saved">"Gemini कुंजी सेव हुई।"</string>
+    <string name="music_gemini_key_removed">"Gemini कुंजी हटाई गई।"</string>
+    <string name="music_gemini_nothing_playable">"इस बार Gemini ने चलने योग्य कुछ नहीं दिया।"</string>
+    <string name="music_gemini_updated">"Gemini सुझाव अपडेट हुए।"</string>
+    <string name="music_gemini_failed">"Gemini सुझाव नहीं मिल सके।"</string>
+    <string name="music_gemini_cleared">"सुझाव साफ़ हुए।"</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d सुझाव तैयार; %2$d नहीं मिले।"</item>
+        <item quantity="other">"%1$d सुझाव तैयार; %2$d नहीं मिले।"</item>
+    </plurals>
+    <string name="music_local_needs_access">"संगीत फ़ाइलें स्कैन करने के लिए स्टोरेज की पहुँच चाहिए।"</string>
+    <string name="music_local_scan_failed">"लोकल संगीत स्कैन विफल।"</string>
+    <string name="music_lyrics_none">"इस ट्रैक के लिरिक्स नहीं मिले।"</string>
+    <string name="music_quality_low_detail">"~96 kbps · डेटा बचाता है"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"उपलब्ध में सबसे अच्छा"</string>
+    <string name="music_lossless_via">"लॉसलेस-सक्षम आउटपुट: %1$s"</string>
+    <string name="music_lossless_no">"मौजूदा आउटपुट लॉसलेस ऑडियो नहीं ले सकता"</string>
+    <string name="music_output_usb">"USB ऑडियो"</string>
+    <string name="music_output_wired">"तार वाला आउटपुट"</string>
+    <string name="music_output_dock">"डॉक"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+</resources>

@@ -22,6 +22,9 @@ object LauncherHomeRequest {
     /** The remote's Settings button: taken by the accessibility service, it opens the gear panel over Home. */
     const val EXTRA_OPEN_QUICK_SETTINGS = "com.nuvio.tv.extra.OPEN_QUICK_SETTINGS"
 
+    /** A tile of the gear panel over another app: the [GearPanelTarget] to open. */
+    const val EXTRA_GEAR_PANEL_TARGET = "com.nuvio.tv.extra.GEAR_PANEL_TARGET"
+
     /** True when [intent] asks for the Apps page (the service's extra, or Android's own ALL_APPS intent). */
     fun isAppsRequest(intent: android.content.Intent?): Boolean =
         intent != null && (intent.getBooleanExtra(EXTRA_OPEN_APPS, false) || intent.action == android.content.Intent.ACTION_ALL_APPS)

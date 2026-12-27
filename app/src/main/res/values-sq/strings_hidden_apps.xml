@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Asnjë"</string>
+    <string name="hidden_apps_title">"Aplikacionet e fshehura"</string>
+    <string name="hidden_apps_desc">"Aplikacionet që ke fshehur nga rreshti i Faqes kryesore, faqja e aplikacioneve ose cilësimet e shpejta. Zgjidh një për ta shfaqur sërish."</string>
+    <string name="hidden_apps_dialog_sub">"Ku është fshehur çdo aplikacion"</string>
+    <string name="hidden_apps_place_home">"Rreshti i Faqes kryesore"</string>
+    <string name="hidden_apps_place_page">"Faqja e aplikacioneve"</string>
+    <string name="hidden_apps_place_gear">"Cilësimet e shpejta"</string>
+    <string name="hidden_apps_show_everywhere">"Shfaq kudo"</string>
+    <string name="hidden_apps_show_home">"Shfaq në rreshtin e Faqes kryesore"</string>
+    <string name="hidden_apps_show_page">"Shfaq në faqen e aplikacioneve"</string>
+    <string name="hidden_apps_show_gear">"Shfaq në cilësimet e shpejta"</string>
+    <string name="app_action_hide_from_gear">"Fshih nga cilësimet e shpejta"</string>
+</resources>

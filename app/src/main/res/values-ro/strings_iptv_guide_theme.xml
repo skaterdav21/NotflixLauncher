@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Jos pentru a citi mai mult"</string>
+    <string name="iptv_gt_read_up">"▲  Sus pentru a reveni"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Sus / Jos pentru citire"</string>
+    <string name="iptv_gt_kind_show">"Emisiune"</string>
+    <string name="iptv_gt_recording">"Se înregistrează"</string>
+    <string name="iptv_gt_hours_part">"%1$s ore"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d listă"</item>
+        <item quantity="few">"%1$d liste"</item>
+        <item quantity="other">"%1$d de liste"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d din %2$d alese"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Conectează telefonul la aceeași rețea Wi-Fi ca acest TV.\n2. Scanează codul cu camera telefonului.\n3. Lipește adresa web a siglei și apasă Trimite la TV."</string>
+    <string name="iptv_gt_updating">"Se actualizează Live TV…"</string>
+    <string name="iptv_gt_from_time">"De la %1$s"</string>
+    <string name="iptv_gt_live_time">"Live %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s în urma transmisiei"</string>
+    <string name="iptv_gt_key_back">"ÎNAPOI"</string>
+    <string name="iptv_gt_key_switch_list">"schimbă lista"</string>
+    <string name="iptv_gt_key_pick_list">"alege o listă"</string>
+    <string name="iptv_gt_key_next_list">"lista următoare"</string>
+    <string name="iptv_gt_key_games">"meciuri"</string>
+    <string name="iptv_gt_key_channels">"canale"</string>
+    <string name="iptv_gt_key_game_info">"info meci sau alege un canal"</string>
+    <string name="iptv_gt_key_watch">"vizionează"</string>
+    <string name="iptv_gt_key_close_row">"închide rândul"</string>
+    <string name="iptv_gt_now_watching">"●  Vizionezi acum: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s nu poate fi redat acum"</string>
+    <string name="iptv_gt_last_channel">"ultimul canal"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" nu și-a indicat fusul orar, deci reluările pot începe la ora greșită. Alege-l la Fus orar catch-up în meniul playlistului din Setări"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d can."</string>
+</resources>

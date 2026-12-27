@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Koppintás: a meccs adatai  ·  Nyomva tartás: nézés"</string>
+    <string name="sportsui_hint_touch_window">"Koppintás: a meccs adatai  ·  Nyomva tartás: nézés a lejátszóban"</string>
+    <string name="sportsui_hold_game_touch">"Tarts nyomva egy meccset, vagy nyisd meg, és válassz csatornát"</string>
+</resources>

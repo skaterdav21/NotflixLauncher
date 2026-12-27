@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV în afara VPN-ului"</string>
+    <string name="vpn_iptv_outside_detail">"Canalele, ghidul, reluarea și On Demand de la furnizorul IPTV se conectează direct, pentru furnizorii care blochează adresele VPN. Restul trece în continuare prin VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Setarea Live TV nu a putut fi salvată. Încearcă din nou."</string>
+</resources>

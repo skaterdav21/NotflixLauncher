@@ -47,10 +47,15 @@ private fun rememberNuTubeThumbWidth(): Dp {
     return if (cwStyle == ContinueWatchingCardStyle.WIDE) poster * 2.1f else poster * 1.24f * 1.34f
 }
 
-/** A nuTube card's width, padding included. A phone fits two across the page, less [pageInsets]. */
+/** How much bigger a card is in a page's rows than in a grid, whose cards keep the size that fills the line. */
+private const val ROW_CARD_SCALE = 1.08f
+
+/**
+ * A nuTube card's width, padding included: a touch bigger [inRow]. A phone fits two across the page, less [pageInsets].
+ */
 @Composable
-internal fun rememberNuTubeCardWidth(pageInsets: Dp): Dp {
-    val thumb = rememberNuTubeThumbWidth()
+internal fun rememberNuTubeCardWidth(pageInsets: Dp, inRow: Boolean = false): Dp {
+    val thumb = rememberNuTubeThumbWidth() * (if (inRow) ROW_CARD_SCALE else 1f)
     val screenWidth = LocalConfiguration.current.screenWidthDp
     if (screenWidth < 600) return (screenWidth.dp - pageInsets - FOCUS_ROOM * 2 - CARD_GAP) / 2
     return thumb + CARD_PADDING * 2

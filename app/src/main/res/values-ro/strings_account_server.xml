@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Server"</string>
+    <string name="account_server_subtitle">"Se folosește %1$s. Conectează-te la un server Nuvio propriu sau revino la cel dinainte."</string>
+    <string name="account_server_official">"serverul Nuvio oficial"</string>
+</resources>

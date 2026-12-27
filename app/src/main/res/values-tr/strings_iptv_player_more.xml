@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Altyazılar</string>
     <string name="iptv_pl_si_buffered">Arabelleğe alındı</string>
     <string name="iptv_pl_si_source">Kaynak</string>
+    <string name="iptv_pl_no_channel">"%1$s kanalı yok"</string>
+    <string name="iptv_pl_no_sources">"Kaynak bulunamadı"</string>
+    <string name="iptv_pl_switching_source">"Kaynak değiştiriliyor…"</string>
+    <string name="iptv_pl_source_failed">"O kaynak oynatılamadı"</string>
+    <string name="iptv_pl_si_shape_ignored">"(yayının şekli yok sayıldı: %1$s diyor)"</string>
+    <string name="iptv_pl_si_shape_stream">"(yayının şekli)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

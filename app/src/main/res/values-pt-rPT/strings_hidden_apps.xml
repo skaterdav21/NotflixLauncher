@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Nenhum"</string>
+    <string name="hidden_apps_title">"Apps ocultas"</string>
+    <string name="hidden_apps_desc">"Apps que ocultou da fila do Início, da página de apps ou das definições rápidas. Selecione uma para a voltar a mostrar."</string>
+    <string name="hidden_apps_dialog_sub">"Onde cada app está oculta"</string>
+    <string name="hidden_apps_place_home">"Fila do Início"</string>
+    <string name="hidden_apps_place_page">"Página de apps"</string>
+    <string name="hidden_apps_place_gear">"Definições rápidas"</string>
+    <string name="hidden_apps_show_everywhere">"Mostrar em todo o lado"</string>
+    <string name="hidden_apps_show_home">"Mostrar na fila do Início"</string>
+    <string name="hidden_apps_show_page">"Mostrar na página de apps"</string>
+    <string name="hidden_apps_show_gear">"Mostrar nas definições rápidas"</string>
+    <string name="app_action_hide_from_gear">"Ocultar das definições rápidas"</string>
+</resources>

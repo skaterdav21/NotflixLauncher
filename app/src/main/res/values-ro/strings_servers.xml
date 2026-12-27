@@ -60,7 +60,7 @@
     <string name="library_servers_empty_message">Alege ce biblioteci să fie afișate în Setări, la Conținut și descoperire, apoi Servere media.</string>
     <string name="library_server_load_failed">Nu s-a putut încărca %1$s</string>
     <string name="plex_add_description">Conectează-te cu un cod pe plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Conectează acest TV la contul tău Plex. Parola ta Plex nu este introdusă niciodată aici.</string>
+    <string name="plex_sign_in_subtitle">Conectează acest dispozitiv la contul tău Plex. Parola ta Plex nu este introdusă niciodată aici.</string>
     <string name="servers_code_starting">Se obține un cod…</string>
     <string name="plex_code_instructions">Pe telefon sau computer, deschide %1$s, conectează-te la Plex și introdu acest cod.</string>
     <string name="plex_code_waiting">Se așteaptă introducerea codului…</string>
@@ -78,7 +78,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Offline</string>
     <string name="plex_reach_relay_detail">Plex Relay limitează calitatea video</string>
-    <string name="plex_reach_offline_detail">Nu poate fi accesat de pe acest TV</string>
+    <string name="plex_reach_offline_detail">Nu poate fi accesat de pe acest dispozitiv</string>
     <string name="plex_users_title">Alege un utilizator Plex Home</string>
     <string name="plex_users_subtitle">Cine se uită pe %1$s?</string>
     <string name="plex_user_admin">Admin</string>
@@ -92,7 +92,7 @@
     <string name="silo_address_subtitle">Introdu adresa la care deschizi Silo în browser.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Se caută Silo…</string>
-    <string name="silo_code_subtitle">Aprobă acest TV pe %1$s de pe telefon sau computer.</string>
+    <string name="silo_code_subtitle">Aprobă acest dispozitiv pe %1$s de pe telefon sau computer.</string>
     <string name="silo_code_instructions">Scanează codul sau deschide această adresă pe un dispozitiv conectat și introdu codul.</string>
     <string name="silo_code_waiting">Se așteaptă aprobarea…</string>
     <string name="silo_code_denied">Această conectare a fost respinsă.</string>

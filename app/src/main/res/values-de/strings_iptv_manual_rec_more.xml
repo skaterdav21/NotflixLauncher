@@ -17,4 +17,6 @@
     <string name="iptv_mr_time_passed">Diese Zeit ist bereits vorbei. Wähle einen späteren Tag oder eine spätere Zeit.</string>
     <string name="iptv_mr_bad_time">„%1$s“ konnte nicht als Zeit gelesen werden. Versuch 8:30 PM oder 20:30.</string>
     <string name="iptv_mr_set">Gesetzt</string>
+    <string name="iptv_mr_repeat_note">"Nimmt jede Woche an diesen Tagen auf, bis du es unter Aufnahmen beendest."</string>
+    <string name="iptv_mr_name">"Name"</string>
 </resources>

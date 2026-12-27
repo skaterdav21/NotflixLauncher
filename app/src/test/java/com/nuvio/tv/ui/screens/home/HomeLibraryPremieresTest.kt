@@ -9,6 +9,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 class HomeLibraryPremieresTest {
 
@@ -111,6 +113,7 @@ class HomeLibraryPremieresTest {
 
     @Test
     fun `the next change is the nearest lead start, release or window end`() {
+        fun midnight(day: String) = LocalDate.parse(day).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val lead = 7 * 24 * 3_600_000L
         val window = 7 * 24 * 3_600_000L
         // Plain dates start at the viewer's local midnight.

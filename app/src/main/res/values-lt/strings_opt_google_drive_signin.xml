@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google jus prijungė, bet prieiga prie Drive nesuteikta. Prisijunkite dar kartą ir leidimų ekrane pažymėkite Google Drive langelį."</string>
+</resources>

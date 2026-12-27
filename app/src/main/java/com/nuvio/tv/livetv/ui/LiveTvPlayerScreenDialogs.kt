@@ -1,7 +1,10 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
@@ -30,11 +33,14 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
+import android.content.Context
+import androidx.compose.runtime.SideEffect
+import androidx.lifecycle.repeatOnLifecycle
 
 @Composable
 internal fun TrackDialog(
@@ -51,8 +57,8 @@ internal fun TrackDialog(
     val first = remember { FocusRequester() }
     // Opened already when one of the extra tracks is the one on.
     var showMore by remember { mutableStateOf(more.any { it.selected }) }
-    LiveDialog(onDismiss = onDismiss, width = 480.dp) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold)
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
+        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         if (options.isEmpty() && !allowOff) {
             LiveText(stringResource(R.string.iptv_player_no_tracks_available), color = NuvioTheme.colors.TextSecondary)
@@ -137,6 +143,10 @@ internal fun BackupChannelsDialog(
     val copies = channels
     val sections = rememberBackupSections(copies, gameChannels, settings, playlistNames)
     val all = remember(sections) { sections.flatMap { it.channels } }
+    val guideList = androidx.compose.foundation.lazy.rememberLazyListState()
+    val guideBlock by remember(guideList) { androidx.compose.runtime.derivedStateOf { guideList.firstVisibleItemIndex / 8 } }
+    val time by viewModel.now.collectAsStateWithLifecycle()
+    ChannelGuideWindow(viewModel, all, guideBlock * 8, time, settings.epgOffsetMinutes)
     val headed = sections.any { it.title.isNotBlank() }
     val gameKeys = remember(gameChannels) { gameChannels.mapTo(HashSet()) { it.key } }
     val sameKeys = remember(copies, gameChannels, playingKey) { sameChannelKeys(copies, gameChannels, playingKey) }
@@ -148,14 +158,15 @@ internal fun BackupChannelsDialog(
         ?: all.firstOrNull { it.key != playingKey }?.key ?: all.first().key
     // A small flyout above the button (a centered panel if the button's spot isn't known yet).
     LiveDialog(onDismiss = onDismiss, width = 260.dp, anchor = anchor, minWidth = 240.dp, corner = 12.dp, pad = 10.dp) {
-        LiveText(stringResource(R.string.iptv_player_backups), size = 13.sp, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 4.dp))
+        LiveText(stringResource(R.string.iptv_player_backups), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 4.dp))
         if (gameTitle.isNotBlank() && gameChannels.isNotEmpty()) LiveText(
             androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_also_showing, gameTitle),
-            size = 10.sp, color = colors.TextSecondary, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp)
+            size = LiveType.Tiny, color = colors.TextSecondary, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp)
         )
         Spacer(Modifier.height(6.dp))
         androidx.compose.foundation.lazy.LazyColumn(
             Modifier.fillMaxWidth().heightIn(max = 190.dp),
+            state = guideList,
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             items(all.size, key = { all[it].key }) { i ->
@@ -174,31 +185,31 @@ internal fun BackupChannelsDialog(
                     ) { f ->
                         Column(Modifier.fillMaxWidth()) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                LiveText(ch.name, size = 12.sp, color = focusedTextColor(f), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+                                LiveText(ch.name, size = LiveType.Small, color = focusedTextColor(f), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
                                 backupQuality(ch.name)?.let { q ->
                                     Spacer(Modifier.width(6.dp))
-                                    LiveText(q, size = 9.sp, weight = FontWeight.Bold, color = focusedTextColor(f))
+                                    LiveText(q, size = LiveType.Tiny, weight = FontWeight.Bold, color = focusedTextColor(f))
                                 }
                                 if (playing) {
                                     Spacer(Modifier.width(6.dp))
-                                    LiveText(stringResource(R.string.iptv_player_watching), size = 9.sp, color = focusedTextColor(f))
+                                    LiveText(stringResource(R.string.iptv_player_watching), size = LiveType.Tiny, color = focusedTextColor(f))
                                 }
                                 if (ch.key in sameKeys) {
                                     Spacer(Modifier.width(6.dp))
-                                    LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_same_channel), size = 9.sp, color = focusedTextColor(f))
+                                    LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_same_channel), size = LiveType.Tiny, color = focusedTextColor(f))
                                 }
                             }
                             // A game channel: what its guide says about the game, coloured.
                             checks[ch.key]?.let { com.nuvio.tv.livetv.sports.probe.SportsProbeStatusLine(it, System.currentTimeMillis()) }
                             if (guide != null) {
                                 val gc = if (f) focusedTextColor(f) else com.nuvio.tv.livetv.sports.guideColor(guide.kind, colors.Secondary)
-                                LiveText("● " + guide.text, size = 9.sp, color = gc, weight = FontWeight.Bold, maxLines = 1)
+                                LiveText("● " + guide.text, size = LiveType.Tiny, color = gc, weight = FontWeight.Bold, maxLines = 1)
                             }
                             // Only the highlighted copy shows where it comes from and what's on.
                             if (f) {
-                                val line = listOf(ch.sourceName, ch.group.takeIf { showGroup }.orEmpty(), nowTitle(ch.key)?.let { "Now: $it" }.orEmpty())
+                                val line = listOf(ch.sourceName, ch.group.takeIf { showGroup }.orEmpty(), nowTitle(ch.key)?.let { stringResource(R.string.iptv_backup_menu_now, it) }.orEmpty())
                                     .filter { it.isNotBlank() }.joinToString(" · ")
-                                if (line.isNotBlank()) LiveText(line, size = 9.sp, color = focusedTextColor(f), maxLines = 1)
+                                if (line.isNotBlank()) LiveText(line, size = LiveType.Tiny, color = focusedTextColor(f), maxLines = 1)
                             }
                         }
                     }
@@ -214,16 +225,16 @@ internal fun BackupChannelsDialog(
 private fun BackupsHeading(text: String, addon: Boolean, count: Int) {
     val dim = NuvioTheme.colors.TextSecondary
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        LiveText(text.uppercase(), size = 10.sp, weight = FontWeight.SemiBold, color = dim, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+        LiveText(text.uppercase(), size = LiveType.Tiny, weight = FontWeight.SemiBold, color = dim, maxLines = 1, modifier = Modifier.spokenHeading().weight(1f, fill = false))
         if (addon) {
             Spacer(Modifier.width(5.dp))
             LiveText(
-                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag), size = 8.sp, weight = FontWeight.Bold, color = dim,
+                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag), size = LiveType.Tiny, weight = FontWeight.Bold, color = dim,
                 modifier = Modifier.border(1.dp, dim.copy(alpha = 0.4f), androidx.compose.foundation.shape.RoundedCornerShape(3.dp)).padding(horizontal = 4.dp)
             )
         }
         Spacer(Modifier.weight(1f))
-        LiveText("$count", size = 10.sp, color = dim)
+        LiveText("$count", size = LiveType.Tiny, color = dim)
     }
 }
 
@@ -236,8 +247,8 @@ internal fun ScreenSizeDialog(
     onDismiss: () -> Unit
 ) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 420.dp) {
-        LiveText(stringResource(R.string.iptv_gear_screen_size), size = 20.sp, weight = FontWeight.Bold)
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
+        LiveText(stringResource(R.string.iptv_gear_screen_size), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             com.nuvio.tv.ui.screens.player.AspectMode.entries.forEach { mode ->
@@ -277,12 +288,12 @@ internal fun StreamInfoDialog(
     val rows = streamInfoRows(textContext, player, channel, shape, captions)
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_gear_stream_info), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_gear_stream_info), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         rows.forEach { (k, value) ->
             Row(modifier = Modifier.padding(vertical = 3.dp)) {
-                LiveText(k, color = NuvioTheme.colors.TextSecondary, size = 14.sp, modifier = Modifier.width(130.dp))
-                LiveText(value, size = 14.sp, maxLines = 2, modifier = Modifier.weight(1f))
+                LiveText(k, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, modifier = Modifier.width(130.dp))
+                LiveText(value, size = LiveType.Body, maxLines = 2, modifier = Modifier.weight(1f))
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -327,7 +338,7 @@ internal fun streamInfoRows(
             add(
                 c.getString(R.string.iptv_pl_si_audio) to listOfNotNull(
                     f.sampleMimeType?.substringAfter('/'),
-                    f.channelCount.takeIf { it > 0 }?.let { c -> when (c) { 1 -> "mono"; 2 -> "stereo"; 6 -> "5.1"; 8 -> "7.1"; else -> "$c ch" } },
+                    f.channelCount.takeIf { it > 0 }?.let { n -> when (n) { 1 -> c.getString(R.string.iptv_gt_mono); 2 -> c.getString(R.string.iptv_gt_stereo); 6 -> "5.1"; 8 -> "7.1"; else -> c.getString(R.string.iptv_gt_sound_channels, n) } },
                     f.sampleRate.takeIf { it > 0 }?.let { r -> "${r / 1000} kHz" },
                     f.language
                 ).joinToString(" · ")
@@ -347,19 +358,42 @@ private fun qualityName(c: android.content.Context, height: Int): String? = when
     else -> null
 }
 
+/** A sleep timer's length: "45 minutes", "1 hour", "1.5 hours". */
+@Composable
+internal fun sleepLengthLabel(minutes: Int): String = when {
+    minutes < 60 -> pluralStringResource(R.plurals.profile_idle_minutes, minutes, minutes)
+    minutes % 60 == 0 -> pluralStringResource(R.plurals.iptv_settings_hours, minutes / 60, minutes / 60)
+    else -> stringResource(R.string.iptv_gt_hours_part, (minutes / 60.0).toString())
+}
+
 @Composable
 internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 380.dp) {
-        LiveText(stringResource(R.string.iptv_gear_sleep_timer), size = 20.sp, weight = FontWeight.Bold)
-        LiveText(stringResource(R.string.iptv_player_stops_playback_after), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
+        LiveText(stringResource(R.string.iptv_gear_sleep_timer), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+        LiveText(stringResource(R.string.iptv_player_stops_playback_after), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MenuItem(stringResource(R.string.iptv_menu_off), Modifier.focusRequester(first)) { onPick(null) }
-            listOf(15, 30, 45, 60, 90, 120).forEach { m ->
-                MenuItem(if (m < 60) "$m minutes" else if (m == 60) "1 hour" else "${m / 60.0} hours".replace(".0 ", " ")) { onPick(m) }
+            com.nuvio.tv.core.media.SleepTimer.OPTIONS.forEach { m ->
+                MenuItem(sleepLengthLabel(m)) { onPick(m) }
             }
         }
     }
     LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
+}
+
+/** The order backups are tried in, opened from the player (the same choices as in Settings). */
+@Composable
+internal fun BackupOrderFromPlayer(onDismiss: () -> Unit) {
+    val vm: LiveTvSettingsViewModel = hiltViewModel()
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val playlists by vm.playlists.collectAsStateWithLifecycle()
+    com.nuvio.tv.ui.screens.settings.BackupOrderDialog(
+        settings = settings, playlists = playlists,
+        addonNames = { vm.liveStreamAddonNames() },
+        groupNames = vm::groupNames,
+        onUpdate = vm::update,
+        onDismiss = onDismiss
+    )
 }

@@ -24,6 +24,10 @@ interface WatchProgressRepository {
 
     val watchedItems: Flow<List<WatchedItem>>
         get() = flowOf(emptyList())
+
+    /** Everything the user has finished, from whichever source they keep it in. */
+    val tasteHistory: Flow<List<WatchedItem>>
+        get() = watchedItems
     
     /**
      * Get watch progress for a specific content item (movie or series)

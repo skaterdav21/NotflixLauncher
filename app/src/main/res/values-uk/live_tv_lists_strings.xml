@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Зберегти</string>
+    <string name="live_tv_list_channels_title">"Канали зі списків"</string>
+    <string name="live_tv_list_channels_description">"Канал зі списку відтворює назви з позначених списків одну за одною, як живе ТБ. Серіали продовжуються наступною серією."</string>
+    <string name="live_tv_list_channel_new">"Новий канал зі списку"</string>
+    <string name="live_tv_list_channel_edit">"Редагувати канал зі списку"</string>
+    <string name="live_tv_list_channel_name_hint">"Назва каналу (необов\'язково)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Списки цього каналу"</string>
+    <string name="live_tv_list_channel_loading_lists">"Пошук ваших списків…"</string>
+    <string name="live_tv_list_channel_no_lists">"Списків не знайдено. Установіть адон із каталогами або створіть колекцію."</string>
+    <string name="live_tv_list_channel_delete">"Видалити канал"</string>
+    <string name="live_tv_list_channel_none">"Каналів зі списків ще немає"</string>
+    <string name="live_tv_list_channel_summary">"Списків: %1$d"</string>
+    <string name="live_tv_list_finding">"Пошук потоку для %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox завантажує %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Не вдалося відтворити цей канал: %1$s"</string>
 </resources>

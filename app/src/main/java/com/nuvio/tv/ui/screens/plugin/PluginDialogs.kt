@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
@@ -36,23 +37,20 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.skinPanel
 
 @Composable
 internal fun QrCodeOverlay(
@@ -101,51 +99,18 @@ internal fun QrCodeOverlay(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (serverUrl != null) {
-                Text(
-                    text = serverUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary,
-                    textAlign = TextAlign.Center
-                )
+                OpenLinkButton(serverUrl, page = serverUrl)
             }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-            Surface(
+            NuvioActionButton(
+                text = stringResource(R.string.plugin_qr_close),
                 onClick = onClose,
                 modifier = Modifier
-                    .focusRequester(focusRequester)
-                    .semantics { role = Role.Button },
-                colors = ClickableSurfaceDefaults.colors(
-                    containerColor = NuvioTheme.colors.Surface,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground
-                ),
-                border = ClickableSurfaceDefaults.border(
-                    focusedBorder = Border(
-                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                        shape = RoundedCornerShape(50)
-                    )
-                ),
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
-                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = NuvioTheme.colors.TextPrimary
-                    )
-                    Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                    Text(
-                        text = stringResource(R.string.plugin_qr_close),
-                        color = NuvioTheme.colors.TextPrimary
-                    )
-                }
-            }
+                    .focusRequester(focusRequester),
+                icon = Icons.Default.Close
+            )
         }
     }
 }
@@ -171,15 +136,12 @@ internal fun ConfirmRepoChangesDialog(
             .background(Color.Black.copy(alpha = 0.8f)),
         contentAlignment = Alignment.Center
     ) {
-        Surface(
-            onClick = { },
+        Box(
             modifier = Modifier
                 .width(560.dp)
-                .heightIn(max = 640.dp),
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = NuvioTheme.colors.SurfaceVariant
-            ),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.xl))
+                .heightIn(max = 640.dp)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), fill = NuvioTheme.colors.SurfaceVariant, border = null)
+                .mobileTap(onClick = {}) // A finger on the panel must not reach the page under it
         ) {
             Column(
                 modifier = Modifier.padding(NuvioTheme.spacing.xl),
@@ -188,7 +150,8 @@ internal fun ConfirmRepoChangesDialog(
                 Text(
                     text = stringResource(R.string.plugin_confirm_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -285,62 +248,19 @@ internal fun ConfirmRepoChangesDialog(
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                     ) {
-                        Surface(
+                        NuvioActionButton(
+                            text = stringResource(R.string.plugin_confirm_reject),
                             onClick = onReject,
-                            modifier = Modifier.semantics { role = Role.Button },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(50)
-                                )
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp),
-                                    tint = NuvioTheme.colors.TextPrimary
-                                )
-                                Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                                Text(
-                                    text = stringResource(R.string.plugin_confirm_reject),
-                                    color = NuvioTheme.colors.TextPrimary
-                                )
-                            }
-                        }
+                            icon = Icons.Default.Close
+                        )
 
-                        Surface(
+                        NuvioActionButton(
+                            text = stringResource(R.string.plugin_confirm_confirm),
                             onClick = onConfirm,
                             modifier = Modifier
-                                .focusRequester(focusRequester)
-                                .semantics { role = Role.Button },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Secondary,
-                                focusedContainerColor = NuvioTheme.colors.SecondaryVariant
-                            ),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(50)
-                                )
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
-                        ) {
-                            Text(
-                                text = stringResource(R.string.plugin_confirm_confirm),
-                                modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                                color = NuvioTheme.colors.OnSecondary
-                            )
-                        }
+                                .focusRequester(focusRequester),
+                            primary = true
+                        )
                     }
                 }
             }
@@ -368,13 +288,11 @@ internal fun ConfirmScraperEnableDialog(
             .background(Color.Black.copy(alpha = 0.8f)),
         contentAlignment = Alignment.Center
     ) {
-        Surface(
-            onClick = { },
-            modifier = Modifier.width(560.dp),
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = NuvioTheme.colors.SurfaceVariant
-            ),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.xl))
+        Box(
+            modifier = Modifier
+                .width(560.dp)
+                .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), fill = NuvioTheme.colors.SurfaceVariant, border = null)
+                .mobileTap(onClick = {}) // A finger on the panel must not reach the page under it
         ) {
             Column(
                 modifier = Modifier.padding(NuvioTheme.spacing.xl),
@@ -383,7 +301,8 @@ internal fun ConfirmScraperEnableDialog(
                 Text(
                     text = stringResource(R.string.plugin_risky_enable_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -398,73 +317,20 @@ internal fun ConfirmScraperEnableDialog(
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-                    Surface(
+                    NuvioActionButton(
+                        text = stringResource(R.string.plugin_risky_enable_cancel),
                         onClick = onDismiss,
-                        modifier = Modifier.semantics { role = Role.Button },
-                        colors = ClickableSurfaceDefaults.colors(
-                            containerColor = NuvioTheme.colors.Surface,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(50)
-                            )
-                        ),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                                tint = NuvioTheme.colors.TextPrimary
-                            )
-                            Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                            Text(
-                                text = stringResource(R.string.plugin_risky_enable_cancel),
-                                color = NuvioTheme.colors.TextPrimary
-                            )
-                        }
-                    }
+                        icon = Icons.Default.Close
+                    )
 
-                    Surface(
+                    NuvioActionButton(
+                        text = stringResource(R.string.plugin_risky_enable_confirm),
                         onClick = onConfirm,
                         modifier = Modifier
-                            .focusRequester(focusRequester)
-                            .semantics { role = Role.Button },
-                        colors = ClickableSurfaceDefaults.colors(
-                            containerColor = NuvioTheme.colors.Secondary,
-                            focusedContainerColor = NuvioTheme.colors.SecondaryVariant
-                        ),
-                        border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(50)
-                            )
-                        ),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                                tint = NuvioTheme.colors.OnSecondary
-                            )
-                            Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                            Text(
-                                text = stringResource(R.string.plugin_risky_enable_confirm),
-                                color = NuvioTheme.colors.OnSecondary
-                            )
-                        }
-                    }
+                            .focusRequester(focusRequester),
+                        icon = Icons.Default.Check,
+                        primary = true
+                    )
                 }
             }
         }

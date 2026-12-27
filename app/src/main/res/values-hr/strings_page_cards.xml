@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Svaka stranica može imati svoje kartice. Odaberite stranicu, zatim veličinu i kutove."</string>
+    <string name="page_cards_page">"Stranica"</string>
+    <string name="page_cards_same">"Kao početna"</string>
+</resources>

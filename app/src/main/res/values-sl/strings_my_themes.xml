@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Vaše teme</string>
+    <string name="my_themes_about">Teme, ki ste jih izdelali vi ali kdo drug, shranjene s tem profilom</string>
+    <string name="my_themes_add">Dodaj ali ustvari temo</string>
+    <string name="my_themes_yours">Vaša tema</string>
+    <string name="my_themes_by">Avtor: %1$s</string>
+    <string name="my_themes_scan">Skenirajte s telefonom ali odprite ta naslov na računalniku v istem omrežju</string>
+    <string name="my_themes_added">Tema %1$s je dodana in v uporabi</string>
+    <string name="my_themes_full">Profil ne more imeti več tem. Najprej eno odstranite.</string>
+    <string name="my_themes_remove_about">Če je v uporabi, jo zamenja Classic.</string>
+    <string name="my_themes_web_file">Dodaj datoteko teme</string>
+    <string name="my_themes_web_choose">Izberi datoteko</string>
+    <string name="my_themes_web_wrong">To ni datoteka teme.</string>
+    <string name="my_themes_web_make">Ustvarite svojo</string>
+    <string name="my_themes_web_make_about">TV se spremeni, ko pritisnete Dodaj. Pritisnite znova z istim imenom, da jo še spremenite.</string>
+    <string name="my_themes_web_start">Začni z</string>
+    <string name="my_themes_web_name">Ime teme</string>
+    <string name="my_themes_web_maker">Avtor</string>
+    <string name="my_themes_web_colors">Barve</string>
+    <string name="my_themes_web_page">Stran</string>
+    <string name="my_themes_web_panel">Meniji in okna</string>
+    <string name="my_themes_web_card">Kartice</string>
+    <string name="my_themes_web_accent">Poudarna barva</string>
+    <string name="my_themes_web_ring">Okvir izbire</string>
+    <string name="my_themes_web_menu">Izbrana vrstica menija</string>
+    <string name="my_themes_web_quiet">Manj poudarjeno besedilo</string>
+    <string name="my_themes_web_corners">Vogali</string>
+    <string name="my_themes_web_buttons">Gumbi</string>
+    <string name="my_themes_web_rows">Vrstice</string>
+    <string name="my_themes_web_windows">Okna</string>
+    <string name="my_themes_web_glow">Sij okoli izbire</string>
+    <string name="my_themes_web_add">Dodaj v Nuvio</string>
+    <string name="my_themes_web_save">Shrani za deljenje</string>
+</resources>

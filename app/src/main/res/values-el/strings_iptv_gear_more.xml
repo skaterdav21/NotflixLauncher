@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ αλλαγή της ώρας</string>
     <string name="iptv_gp_more_captions">Περισσότερα κομμάτια υποτίτλων</string>
     <string name="iptv_gp_until_i_stop">Μέχρι να το σταματήσω</string>
-    <string name="iptv_gp_my_groups">\"Οι ομάδες μου\"</string>
+    <string name="iptv_gp_my_groups">"Οι ομάδες μου"</string>
     <string name="iptv_gp_first_list">Πρώτη λίστα</string>
     <string name="iptv_gp_last_used">Τελευταίο που χρησιμοποιήθηκε</string>
     <string name="iptv_gp_playlist_group">%1$s · ομάδα λίστας αναπαραγωγής</string>
     <string name="iptv_gp_your_group">Η ομάδα σας</string>
     <string name="iptv_gp_group_not_found">Η ομάδα δεν βρέθηκε</string>
     <string name="iptv_gp_not_in_playlists">Δεν βρίσκεται στις λίστες αναπαραγωγής σας αυτή τη στιγμή</string>
+    <string name="iptv_gp_nutube_connected">"Ο λογαριασμός σας nuTube είναι συνδεδεμένος"</string>
+    <string name="iptv_gp_nutube_get_code">"Λάβετε κωδικό για εισαγωγή στο youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Στο τηλέφωνο ή τον υπολογιστή σας, μεταβείτε στο %1$s και εισαγάγετε:"</string>
 </resources>

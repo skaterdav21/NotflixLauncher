@@ -19,5 +19,5 @@ fun Context.withAppLocale(): Context {
     if (locale.toLanguageTag().isEmpty()) return this
     val configuration = Configuration(resources.configuration)
     configuration.setLocale(locale)
-    return createConfigurationContext(configuration)
+    return localizedContext(configuration)
 }

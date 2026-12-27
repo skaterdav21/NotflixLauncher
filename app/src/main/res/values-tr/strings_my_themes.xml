@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Temaların</string>
+    <string name="my_themes_about">Senin veya başkasının yaptığı temalar, bu profille birlikte saklanır</string>
+    <string name="my_themes_add">Tema Ekle veya Oluştur</string>
+    <string name="my_themes_yours">Kendi teman</string>
+    <string name="my_themes_by">Yapan: %1$s</string>
+    <string name="my_themes_scan">Telefonunla tara veya bu adresi aynı ağdaki bir bilgisayarda aç</string>
+    <string name="my_themes_added">%1$s eklendi ve kullanılıyor</string>
+    <string name="my_themes_full">Bir profilde daha fazla tema olamaz. Önce birini kaldır.</string>
+    <string name="my_themes_remove_about">Kullanılıyorsa yerini Classic alır.</string>
+    <string name="my_themes_web_file">Tema Dosyası Ekle</string>
+    <string name="my_themes_web_choose">Dosya Seç</string>
+    <string name="my_themes_web_wrong">Bu bir tema dosyası değil.</string>
+    <string name="my_themes_web_make">Kendin Yap</string>
+    <string name="my_themes_web_make_about">Ekle\'ye bastığında TV\'n değişir. Daha fazla değiştirmek için aynı adla yeniden bas.</string>
+    <string name="my_themes_web_start">Başlangıç teması</string>
+    <string name="my_themes_web_name">Tema adı</string>
+    <string name="my_themes_web_maker">Yapan</string>
+    <string name="my_themes_web_colors">Renkler</string>
+    <string name="my_themes_web_page">Sayfa</string>
+    <string name="my_themes_web_panel">Menüler ve pencereler</string>
+    <string name="my_themes_web_card">Kartlar</string>
+    <string name="my_themes_web_accent">Vurgu rengi</string>
+    <string name="my_themes_web_ring">Seçim çerçevesi</string>
+    <string name="my_themes_web_menu">Seçili menü satırı</string>
+    <string name="my_themes_web_quiet">İkincil metin</string>
+    <string name="my_themes_web_corners">Köşeler</string>
+    <string name="my_themes_web_buttons">Düğmeler</string>
+    <string name="my_themes_web_rows">Satırlar</string>
+    <string name="my_themes_web_windows">Pencereler</string>
+    <string name="my_themes_web_glow">Seçimin çevresinde parıltı</string>
+    <string name="my_themes_web_add">Nuvio\'ya Ekle</string>
+    <string name="my_themes_web_save">Paylaşmak İçin Kaydet</string>
+</resources>

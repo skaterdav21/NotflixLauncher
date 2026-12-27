@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_quality_low">"Nizko"</string>
+    <string name="music_quality_high">"Visoko"</string>
+    <string name="music_quality_medium">"Srednji"</string>
+    <string name="music_notification_ready">"Pripravljeno za predvajanje"</string>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d pesem"</item>
+        <item quantity="two">"%1$d pesmi"</item>
+        <item quantity="few">"%1$d pesmi"</item>
+        <item quantity="other">"%1$d pesmi"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d mapa"</item>
+        <item quantity="two">"%1$d mapi"</item>
+        <item quantity="few">"%1$d mape"</item>
+        <item quantity="other">"%1$d map"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d skladba · nadaljujte, kjer ste končali"</item>
+        <item quantity="two">"%1$d skladbi · nadaljujte, kjer ste končali"</item>
+        <item quantity="few">"%1$d skladbe · nadaljujte, kjer ste končali"</item>
+        <item quantity="other">"%1$d skladb · nadaljujte, kjer ste končali"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d skladba · h kateri se radi vračate"</item>
+        <item quantity="two">"%1$d skladbi · h katerima se radi vračate"</item>
+        <item quantity="few">"%1$d skladbe · h katerim se radi vračate"</item>
+        <item quantity="other">"%1$d skladb · h katerim se radi vračate"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d seznam · v tej napravi in YouTube Music"</item>
+        <item quantity="two">"%1$d seznama · v tej napravi in YouTube Music"</item>
+        <item quantity="few">"%1$d seznami · v tej napravi in YouTube Music"</item>
+        <item quantity="other">"%1$d seznamov · v tej napravi in YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d izvajalec · ki mu sledite v YouTube Music"</item>
+        <item quantity="two">"%1$d izvajalca · ki jima sledite v YouTube Music"</item>
+        <item quantity="few">"%1$d izvajalci · ki jim sledite v YouTube Music"</item>
+        <item quantity="other">"%1$d izvajalcev · ki jim sledite v YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d skladba · %2$s · deluje brez povezave"</item>
+        <item quantity="two">"%1$d skladbi · %2$s · deluje brez povezave"</item>
+        <item quantity="few">"%1$d skladbe · %2$s · deluje brez povezave"</item>
+        <item quantity="other">"%1$d skladb · %2$s · deluje brez povezave"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s v tej napravi"</string>
+    <string name="music_downloads_size_free">"%1$s prostega"</string>
+    <string name="music_downloads_active_and_saved">"%1$d se prenaša · %2$d v tej napravi"</string>
+    <string name="music_emby_page_title">"Glasba Emby"</string>
+    <string name="music_emby_reading_albums">"Branje vaših albumov …"</string>
+    <string name="music_emby_reading_tracks">"Branje skladb …"</string>
+    <string name="music_emby_albums_error">"Albumov ni bilo mogoče prebrati."</string>
+    <string name="music_emby_album_error">"Tega albuma ni bilo mogoče prebrati."</string>
+    <string name="music_emby_no_albums">"Na tem strežniku ni glasbenih albumov. Preverite, ali je knjižnica deljena z vašim uporabnikom."</string>
+    <string name="music_emby_no_tracks">"Ta album nima skladb."</string>
+    <string name="music_webdav_root">"Glasbena knjižnica"</string>
+    <string name="music_webdav_folder">"Mapa"</string>
+    <string name="music_webdav_folder_error">"Te mape ni bilo mogoče prebrati."</string>
+    <string name="music_gemini_suggestions_on">"Predlogi vklopljeni"</string>
+    <string name="music_gemini_suggestions_off">"Predlogi izklopljeni"</string>
+    <string name="music_gemini_paste_first">"Najprej prilepite ključ API Gemini."</string>
+    <string name="music_gemini_add_first">"Najprej dodajte ključ API Gemini."</string>
+    <string name="music_gemini_key_saved">"Ključ Gemini je shranjen."</string>
+    <string name="music_gemini_key_removed">"Ključ Gemini je odstranjen."</string>
+    <string name="music_gemini_nothing_playable">"Gemini tokrat ni vrnil ničesar za predvajanje."</string>
+    <string name="music_gemini_updated">"Predlogi Gemini so posodobljeni."</string>
+    <string name="music_gemini_failed">"Predlogov Gemini ni bilo mogoče pridobiti."</string>
+    <string name="music_gemini_cleared">"Predlogi počiščeni."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d predlog pripravljen; ni najdenih: %2$d."</item>
+        <item quantity="two">"%1$d predloga pripravljena; ni najdenih: %2$d."</item>
+        <item quantity="few">"%1$d predlogi pripravljeni; ni najdenih: %2$d."</item>
+        <item quantity="other">"%1$d predlogov pripravljenih; ni najdenih: %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Za iskanje glasbenih datotek je potreben dostop do shrambe."</string>
+    <string name="music_local_scan_failed">"Pregled lokalne glasbe ni uspel."</string>
+    <string name="music_source_download">"Prenos"</string>
+    <string name="music_source_addon">"Dodatek"</string>
+    <string name="music_lyrics_none">"Za to skladbo ni besedila."</string>
+    <string name="music_quality_low_detail">"~96 kbps · varčuje s podatki"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Najboljša razpoložljiva"</string>
+    <string name="music_lossless_via">"Izhod s podporo brez izgub: %1$s"</string>
+    <string name="music_lossless_no">"Trenutni izhod ne prenaša zvoka brez izgub"</string>
+    <string name="music_output_usb">"USB-zvok"</string>
+    <string name="music_output_wired">"žični izhod"</string>
+    <string name="music_output_dock">"postaja"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+</resources>

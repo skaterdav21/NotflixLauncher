@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_remove">"সরান"</string>
+    <string name="tracking_ratings_title">"রেটিং"</string>
+    <string name="rating_rate">"রেট দিন"</string>
+    <string name="rating_your_rating">"আপনার রেটিং"</string>
+    <string name="rating_rate_episode">"পর্ব রেট দিন"</string>
+    <string name="rating_rated">"রেট করেছেন %1$s/10"</string>
+    <string name="rating_value">"10-এর মধ্যে %1$s"</string>
+    <string name="rating_syncs_to">"%1$s-এ সিঙ্ক হয়"</string>
+    <string name="rating_saved">"রেটিং সেভ হয়েছে"</string>
+    <string name="rating_removed">"রেটিং সরানো হয়েছে"</string>
+    <string name="rating_failed">"%1$s-এ আপনার রেটিং আপডেট করা যায়নি"</string>
+    <string name="tracking_ratings_subtitle">"আপনার রেটিং কোথায় সেভ হবে ও কোথা থেকে দেখাবে"</string>
+    <string name="tracking_ratings_dialog_subtitle">"বিস্তারিত পেজ থেকে টাইটেল রেট দিন। আপনার বাছা সার্ভিসে রেটিং সেভ হয় ও সেখান থেকেই দেখায়।"</string>
+    <string name="tracking_ratings_off_description">"রেট বোতাম লুকান।"</string>
+    <string name="tracking_ratings_simkl_description">"মুভি ও অনুষ্ঠান রেট দিন। Simkl তালিকায় না থাকা টাইটেল রেট দিলে তা তালিকায় যোগ হয়।"</string>
+    <string name="tracking_ratings_mdblist_description">"মুভি, অনুষ্ঠান ও পর্ব রেট দিন।"</string>
+    <string name="tracking_ratings_trakt_description">"মুভি, অনুষ্ঠান ও পর্ব রেট দিন।"</string>
+</resources>

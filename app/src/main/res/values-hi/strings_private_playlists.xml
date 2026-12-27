@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"रद्द करें"</string>
+    <string name="iptv_private_playlists_title">"इस प्रोफ़ाइल की प्लेलिस्ट"</string>
+    <string name="iptv_private_playlists_shared_sub">"बाकी प्रोफ़ाइलों के साथ साझा। इस प्रोफ़ाइल की प्लेलिस्ट, लॉगिन और गाइड सिर्फ़ इसी तक रखने के लिए \"अपनी\" चुनें।"</string>
+    <string name="iptv_private_playlists_own_sub">"सिर्फ़ यही प्रोफ़ाइल अपनी प्लेलिस्ट, लॉगिन और गाइड देखती है, और साझा वाली नहीं देखती।"</string>
+    <string name="iptv_private_playlists_shared">"साझा"</string>
+    <string name="iptv_private_playlists_own">"अपनी"</string>
+    <string name="iptv_private_playlists_to_own_message">"इस प्रोफ़ाइल को सिर्फ़ वही प्लेलिस्ट और गाइड दिखेंगी जो इसके इस्तेमाल के दौरान जोड़ी गईं, और कोई दूसरी प्रोफ़ाइल उन्हें Live TV या यहाँ सेटिंग्स में नहीं देखेगी। चैनल नंबर, नाम और गाइड मिलान साझा रहते हैं।"</string>
+    <string name="iptv_private_playlists_copy">"अपनी, साझा वाली की कॉपी से शुरू करें"</string>
+    <string name="iptv_private_playlists_empty">"अपनी, खाली से शुरू करें"</string>
+    <string name="iptv_private_playlists_to_shared_message">"इस प्रोफ़ाइल को साझा प्लेलिस्ट फिर दिखेंगी। जो प्लेलिस्ट इसने अपनी जोड़ी थीं वे बनी रहेंगी, सिर्फ़ इसी के लिए।"</string>
+    <string name="iptv_private_playlists_share">"साझा प्लेलिस्ट इस्तेमाल करें"</string>
+</resources>

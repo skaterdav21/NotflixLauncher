@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configura per questa TV"</string>
-    <string name="tv_setup_desc">"Controlla questo box, lo schermo e l’impianto audio e suggerisce le impostazioni."</string>
-    <string name="tv_setup_intro">"Legge cosa supportano questo box, lo schermo e l’impianto audio e suggerisce impostazioni, ognuna con il motivo. Vengono applicati solo i suggerimenti basati su ciò che è riuscito a leggere. Annulla rimette tutto com’era."</string>
-    <string name="tv_setup_checking">"Controllo di questa TV…"</string>
+    <string name="tv_setup_title">"Configura per questo dispositivo"</string>
+    <string name="tv_setup_desc">"Controlla questo dispositivo, lo schermo e l’impianto audio e suggerisce le impostazioni."</string>
+    <string name="tv_setup_intro">"Legge cosa supportano questo dispositivo, lo schermo e l’impianto audio e suggerisce impostazioni, ognuna con il motivo. Vengono applicati solo i suggerimenti basati su ciò che è riuscito a leggere. Annulla rimette tutto com’era."</string>
+    <string name="tv_setup_checking">"Controllo di questo dispositivo…"</string>
     <string name="tv_setup_fact_memory">"Memoria: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Schermo: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"A tua scelta"</string>
     <string name="tv_setup_check_yourself">"Controlla tu"</string>
     <string name="tv_setup_apply_title">"Applica tutti i suggerimenti"</string>
-    <string name="tv_setup_apply_none">"Tutto corrisponde già a questa TV."</string>
+    <string name="tv_setup_apply_none">"Tutto corrisponde già a questo dispositivo."</string>
     <string name="tv_setup_undo_title">"Annulla"</string>
     <string name="tv_setup_undo_subtitle">"Rimette le impostazioni cambiate dall’ultimo Applica tutto."</string>
     <string name="tv_setup_recheck_title">"Controlla di nuovo"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Questo schermo offre solo %1$s Hz, quindi cambiare non serve ma può oscurare l’immagine."</string>
     <string name="tv_setup_live_afr_title">"Adatta frequenza fotogrammi (Live TV)"</string>
     <string name="tv_setup_res_title">"Adatta risoluzione"</string>
-    <string name="tv_setup_res_choice">"Decide se a scalare le risoluzioni più basse è la TV o questo box. Cosa si vede meglio dipende dalla tua TV, quindi decidi tu."</string>
+    <string name="tv_setup_res_choice">"Decide se a scalare le risoluzioni più basse è la TV o questo dispositivo. Cosa si vede meglio dipende dalla tua TV, quindi decidi tu."</string>
     <string name="tv_setup_res_inert">"Questo schermo ha una sola risoluzione, quindi non fa nulla."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision profilo 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Questo schermo mostra il Dolby Vision: Auto converte il profilo 7 così viene riprodotto in Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"L’audio passa via %1$s, che porta i formati originali. Forzare il Dolby Digital abbassa solo la qualità."</string>
     <string name="tv_setup_ac3_unknown">"L’audio non passa via HDMI (o non si può leggere). Tienilo attivo solo se usi un cavo ottico."</string>
     <string name="tv_setup_managed_title">"Lascia che l’app regoli il buffer"</string>
-    <string name="tv_setup_managed_reason">"Dimensionato sui %1$s GB di memoria di questo box, così non si esaurisce mai."</string>
+    <string name="tv_setup_managed_reason">"Dimensionato sui %1$s GB di memoria di questo dispositivo, così non si esaurisce mai."</string>
     <string name="tv_setup_large_title">"Consenti un buffer grande"</string>
-    <string name="tv_setup_large_small_box">"Questo box ha %1$s GB di memoria, troppo poca per un buffer grande."</string>
-    <string name="tv_setup_large_ok">"Questo box ha %1$s GB di memoria, abbastanza in entrambi i casi."</string>
+    <string name="tv_setup_large_small_box">"Questo dispositivo ha %1$s GB di memoria, troppo poca per un buffer grande."</string>
+    <string name="tv_setup_large_ok">"Questo dispositivo ha %1$s GB di memoria, abbastanza in entrambi i casi."</string>
     <string name="tv_setup_tunneling_title">"Riproduzione tunneled"</string>
     <string name="tv_setup_tunneling_reason">"Alcuni box hanno problemi di avanzamento o di sincronia audio con questa opzione, e non si può sapere in anticipo. Disattivala se li noti."</string>
     <plurals name="tv_setup_apply_count">
@@ -72,4 +72,13 @@
         <item quantity="many">"%d cambiate"</item>
         <item quantity="other">"%d cambiate"</item>
     </plurals>
+    <string name="best_match_title">"Scelta migliore"</string>
+    <string name="best_match_sub">"Cerca le sorgenti appena si apre la pagina di un titolo e sceglie la migliore per questo dispositivo, così è pronta quando premi Riproduci. La scelta appare sotto il titolo e come Riproduci la migliore in cima all\'elenco delle sorgenti. Disattivala se un componente aggiuntivo aggiunge o scarica contenuti durante la ricerca."</string>
+    <string name="load_before_play_title">Carica prima della riproduzione</string>
+    <string name="load_before_play_sub">Carica i primi secondi del video scelto mentre la pagina del titolo è aperta, così parte prima quando premi Riproduci. Usa un po’ di dati anche se non lo riproduci. Mai con i dati mobili.</string>
+    <string name="switch_sources_that_stop_title">"Cambia le fonti che si fermano di continuo"</string>
+    <string name="switch_sources_that_stop_sub">"Se una fonte si blocca o si ferma di continuo mentre guardi, Nuvio ne prova altre e prosegue con una più veloce dallo stesso punto. Se hai scelto tu la fonte, prima chiede."</string>
+    <string name="source_stops_title">"Questa fonte si ferma di continuo"</string>
+    <string name="source_stops_body">"Non si carica abbastanza in fretta. Un'altra fonte potrebbe essere più fluida, dallo stesso punto."</string>
+    <string name="source_stopped_switched">"La fonte precedente si fermava di continuo. Ne viene riprodotta un'altra."</string>
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Dostawca odrzucił strumień (HTTP %1$s): limit konta, konto wygasło lub jest zablokowane</string>
+    <string name="iptv_player_err_not_found">Nie znaleziono strumienia (HTTP 404). Wypróbuj inny format strumienia w ustawieniach playlisty</string>
+    <string name="iptv_player_err_too_many">Za dużo połączeń na tym koncie (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Błąd serwera dostawcy (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Dostawca nie wysyła teraz poprawnie tego kanału</string>
+    <string name="iptv_player_err_unreachable">Nie można teraz połączyć się z dostawcą</string>
+    <string name="iptv_player_err_no_stream">Dostawca nie ma teraz strumienia tego kanału</string>
+    <string name="iptv_player_err_protected">Ten kanał jest chroniony i nie udało się go odblokować</string>
+    <string name="iptv_player_err_cant_play">To urządzenie nie mogło odtworzyć obrazu lub dźwięku tego kanału</string>
+    <string name="iptv_player_err_not_playing">Ten kanał teraz nie działa</string>
+    <string name="iptv_player_err_ended">Strumień się zakończył</string>
+    <string name="iptv_player_err_catchup_nothing">Odtwarzanie z archiwum nie ruszyło: dostawca nic nie wysłał dla tego programu</string>
+    <string name="iptv_player_err_catchup_stopped">Dostawca przestał wysyłać ten program. Spróbuj ponownie lub przejdź do innego miejsca</string>
+    <string name="iptv_player_err_recording_stopped">Odtwarzanie tego nagrania zostało przerwane</string>
+    <string name="iptv_player_err_addon_damaged">Dane dodatku dla tego kanału są uszkodzone. Zaktualizuj playlistę.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s nie ma teraz linku. Spróbuj później lub wybierz inny kanał.</string>
+    <string name="iptv_player_err_addon_unreachable">Nie udało się połączyć z dodatkiem dla %1$s. Jeśli to aplikacja na tym urządzeniu (np. CNCVerse Bridge), otwórz ją i spróbuj ponownie.</string>
+    <string name="iptv_player_err_addon_no_answer">Dodatek dla %1$s nie odpowiedział. Jeśli to aplikacja na tym urządzeniu (np. CNCVerse Bridge), upewnij się, że działa, i spróbuj ponownie.</string>
+    <string name="iptv_player_err_list_gone">Ten kanał już nie istnieje</string>
+    <string name="iptv_player_err_list_empty">Nie udało się wczytać żadnych tytułów z jego list</string>
+    <string name="iptv_player_err_list_no_stream">Nie znaleziono strumienia do odtworzenia dla %1$s</string>
+    <string name="iptv_player_err_list_idle">Kanał niczego nie odtwarza</string>
+    <string name="iptv_player_err_source_not_ready">To źródło nie jest gotowe (nie ma go w pamięci podręcznej usługi debrid)</string>
+</resources>

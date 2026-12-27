@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d szám"</item>
+        <item quantity="other">"%1$d szám"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d mappa"</item>
+        <item quantity="other">"%1$d mappa"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d szám · folytasd, ahol abbahagytad"</item>
+        <item quantity="other">"%1$d szám · folytasd, ahol abbahagytad"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d szám · amikhez mindig visszatérsz"</item>
+        <item quantity="other">"%1$d szám · amikhez mindig visszatérsz"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d lista · ezen az eszközön és a YouTube Musicon"</item>
+        <item quantity="other">"%1$d lista · ezen az eszközön és a YouTube Musicon"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d előadó · akiket a YouTube Musicon követsz"</item>
+        <item quantity="other">"%1$d előadó · akiket a YouTube Musicon követsz"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d szám · %2$s · offline is szól"</item>
+        <item quantity="other">"%1$d szám · %2$s · offline is szól"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s ezen az eszközön"</string>
+    <string name="music_downloads_size_free">"%1$s szabad"</string>
+    <string name="music_downloads_active_and_saved">"%1$d letöltés alatt · %2$d az eszközön"</string>
+    <string name="music_emby_page_title">"Emby zene"</string>
+    <string name="music_emby_reading_albums">"Albumaid beolvasása…"</string>
+    <string name="music_emby_reading_tracks">"Számok beolvasása…"</string>
+    <string name="music_emby_albums_error">"Az albumokat nem sikerült beolvasni."</string>
+    <string name="music_emby_album_error">"Ezt az albumot nem sikerült beolvasni."</string>
+    <string name="music_emby_no_albums">"Nincsenek zenei albumok ezen a szerveren. Ellenőrizd, hogy a könyvtár meg van-e osztva a felhasználóddal."</string>
+    <string name="music_emby_no_tracks">"Ebben az albumban nincsenek számok."</string>
+    <string name="music_webdav_root">"Zenekönyvtár"</string>
+    <string name="music_webdav_folder">"Mappa"</string>
+    <string name="music_webdav_folder_error">"A mappát nem sikerült beolvasni."</string>
+    <string name="music_gemini_suggestions_on">"Javaslatok be"</string>
+    <string name="music_gemini_suggestions_off">"Javaslatok ki"</string>
+    <string name="music_gemini_paste_first">"Előbb illessz be egy Gemini API-kulcsot."</string>
+    <string name="music_gemini_add_first">"Előbb adj meg egy Gemini API-kulcsot."</string>
+    <string name="music_gemini_key_saved">"Gemini-kulcs mentve."</string>
+    <string name="music_gemini_key_removed">"Gemini-kulcs eltávolítva."</string>
+    <string name="music_gemini_nothing_playable">"A Gemini most nem adott lejátszhatót."</string>
+    <string name="music_gemini_updated">"A Gemini javaslatai frissültek."</string>
+    <string name="music_gemini_failed">"A Gemini javaslatait nem sikerült lekérni."</string>
+    <string name="music_gemini_cleared">"Javaslatok törölve."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d javaslat kész; %2$d nem található."</item>
+        <item quantity="other">"%1$d javaslat kész; %2$d nem található."</item>
+    </plurals>
+    <string name="music_local_needs_access">"A zenefájlok kereséséhez tárhely-hozzáférés kell."</string>
+    <string name="music_local_scan_failed">"A helyi zene keresése nem sikerült."</string>
+    <string name="music_source_download">"Letöltés"</string>
+    <string name="music_source_addon">"Kiegészítő"</string>
+    <string name="music_lyrics_none">"Ehhez a számhoz nincs dalszöveg."</string>
+    <string name="music_quality_low">"Alacsony"</string>
+    <string name="music_quality_medium">"Közepes"</string>
+    <string name="music_quality_high">"Magas"</string>
+    <string name="music_quality_low_detail">"~96 kbps · adattakarékos"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"A legjobb elérhető"</string>
+    <string name="music_lossless_via">"Veszteségmentes hangra képes kimenet: %1$s"</string>
+    <string name="music_lossless_no">"A jelenlegi kimenet nem viszi át a veszteségmentes hangot"</string>
+    <string name="music_output_usb">"USB-hang"</string>
+    <string name="music_output_wired">"vezetékes kimenet"</string>
+    <string name="music_output_dock">"dokkoló"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Lejátszásra kész"</string>
+</resources>

@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import android.Manifest
 import android.content.ContentUris
 import android.content.Context
@@ -21,7 +20,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,8 +44,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -60,15 +56,17 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.ui.components.NuvioTile
+import com.nuvio.tv.ui.components.skinShape
 
 private const val MAX_PICTURES = 400
 private const val COLUMNS = 4
 
-private fun imagePermission(): String =
+internal fun imagePermission(): String =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_IMAGES
     else Manifest.permission.READ_EXTERNAL_STORAGE
 
-private fun hasImagePermission(context: Context): Boolean =
+internal fun hasImagePermission(context: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
         ContextCompat.checkSelfPermission(context, imagePermission()) == PackageManager.PERMISSION_GRANTED
 
@@ -138,7 +136,7 @@ fun PictureBrowserDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = title,
-        subtitle = stringResource(R.string.picture_browser_subtitle),
+        subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.picture_browser_subtitle)),
         width = 860.dp,
         usePlatformDefaultWidth = false,
         suppressFirstKeyUp = false
@@ -201,21 +199,19 @@ fun PictureBrowserDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 itemsIndexed(list, key = { _, uri -> uri.toString() }) { index, uri ->
-                    Card(
+                    NuvioTile(
                         onClick = { onPicked(uri) },
-                        modifier = Modifier.mobileTap(onClick = { onPicked(uri) }) // A finger tap in the mobile view
+                        modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
                             .focusRequester(requesters[index])
                             .onFocusChanged { if (it.isFocused) focusedIndex = index },
-                        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard),
-                        scale = CardDefaults.scale(focusedScale = 1.05f)
+                        shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
                     ) {
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             AsyncImage(
                                 model = ImageRequest.Builder(context).data(uri).size(480, 270).build(),
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.a11y_picture_number, index + 1, list.size),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .fillMaxWidth()

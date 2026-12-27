@@ -4,14 +4,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,11 +24,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.screens.account.InputField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.first
@@ -57,8 +57,8 @@ internal val LocalSettingsSearchJump = staticCompositionLocalOf<SettingsSearchJu
 
 /** Some settings screens compose options by card. Visit each card at most once, stopping at the row. */
 @Composable
-internal fun rememberSettingsSearchListState(): LazyListState {
-    val state = rememberLazyListState()
+internal fun rememberSettingsSearchListState(initialIndex: Int = 0): LazyListState {
+    val state = rememberLazyListState(initialIndex)
     val jump = LocalSettingsSearchJump.current
     if (jump != null) {
         LaunchedEffect(jump, state) {
@@ -100,67 +100,48 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
     }
 }
 
+/**
+ * The settings found for what is typed in the rail's [SettingsSearchField]. A phone has no rail, so there the box is on
+ * the page. [focusIndex]: the result [initialFocusRequester] goes to, the one last opened when coming back from it.
+ */
 @Composable
 internal fun MainSettingsSearch(
     query: String,
     onQueryChange: (String) -> Unit,
-    categories: Map<SettingsCategory, String>,
-    essentialMode: Boolean,
+    results: List<SettingsSearchResult>,
+    focusIndex: Int,
     initialFocusRequester: FocusRequester,
-    onResult: (SettingsSearchResult) -> Unit,
+    onResult: (Int) -> Unit,
 ) {
-    val context = LocalContext.current
-    val catalogue = remember(context, categories, essentialMode) {
-        settingsSearchCatalogue(categories, essentialMode, context::getString)
-    }
-    val results = remember(catalogue, query) { findSettings(catalogue, query) }
-    val list = rememberLazyListState()
-    var editing by remember { mutableStateOf(false) }
+    val list = rememberLazyListState(focusIndex)
     val title = stringResource(R.string.main_settings_search_title)
-    val hint = stringResource(R.string.main_settings_search_hint)
-    val search = stringResource(R.string.main_settings_search_submit)
-    LaunchedEffect(query) { list.scrollToItem(0) }
+    val phone = rememberIsMobileView()
+    LaunchedEffect(query) { list.scrollToItem(focusIndex) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        SettingsDetailHeader(title = title, subtitle = hint)
+        SettingsDetailHeader(title = title, subtitle = stringResource(R.string.main_settings_search_hint))
+        if (phone) InputField(
+            value = query,
+            onValueChange = onQueryChange,
+            placeholder = title,
+            imeAction = ImeAction.Done,
+            modifier = Modifier.fillMaxWidth().focusRequester(initialFocusRequester)
+        )
+        if (query.isNotBlank() && results.isEmpty()) SettingsNote(stringResource(R.string.main_settings_search_empty))
         LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             state = list,
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            item(key = "search") {
-                SettingsActionRow(
-                    title = title,
-                    subtitle = query.ifBlank { null },
-                    leadingIcon = Icons.Default.Search,
-                    modifier = Modifier.focusRequester(initialFocusRequester),
-                    onClick = { editing = true }
-                )
-            }
-            if (query.isNotBlank() && results.isEmpty()) item(key = "empty") {
-                SettingsNote(stringResource(R.string.main_settings_search_empty))
-            }
-            items(results) { result ->
+            itemsIndexed(results) { index, result ->
                 SettingsActionRow(
                     title = result.title,
                     subtitle = result.breadcrumb.ifBlank { result.description },
-                    onClick = { onResult(result) }
+                    onClick = { onResult(index) },
+                    modifier = if (index == focusIndex && !phone) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
             }
         }
-    }
-    if (editing) {
-        TextInputDialog(
-            title = title,
-            initial = query,
-            hint = hint,
-            confirmLabel = search,
-            onDismiss = { editing = false },
-            onConfirm = { value ->
-                onQueryChange(value.trim())
-                editing = false
-            }
-        )
     }
 }
 

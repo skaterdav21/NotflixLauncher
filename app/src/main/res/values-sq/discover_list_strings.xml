@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">Azia Jugore</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">Çmimet AACTA</string>
+    <string name="discover_award_cesar">Çmimet César</string>
+    <string name="discover_award_goya">Çmimet Goya</string>
+    <string name="discover_award_david">David di Donatello</string>
+    <string name="discover_award_german">Çmimet gjermane të filmit</string>
+    <string name="discover_award_japan_academy">Çmimi i Akademisë Japoneze të Filmit</string>
+    <string name="discover_award_korea">Çmimet koreane të filmit</string>
+    <string name="discover_award_golden_horse">Çmimet Golden Horse</string>
+    <string name="discover_award_india">Çmimet indiane të filmit</string>
+    <string name="discover_award_ariel">Çmimet Ariel</string>
+    <string name="discover_award_guldbagge">Çmimet Guldbagge</string>
+    <string name="discover_award_denmark">Çmimet daneze të filmit</string>
+    <string name="discover_award_amanda">Çmimet Amanda</string>
+    <string name="discover_award_jussi">Çmimet Jussi</string>
+    <string name="discover_award_bafta_nominees">Të nominuarit BAFTA</string>
+    <string name="discover_award_globes_nominees">Të nominuarit Golden Globe</string>
+    <string name="discover_award_emmy_nominees">Të nominuarit Emmy</string>
+    <string name="discover_award_tab_picture">Filmi më i mirë</string>
+    <string name="discover_award_tab_best_film">Filmi më i mirë</string>
+    <string name="discover_award_tab_director">Regjisori</string>
+    <string name="discover_award_tab_actor">Aktori</string>
+    <string name="discover_award_tab_actress">Aktorja</string>
+    <string name="discover_award_tab_international">Ndërkombëtar</string>
+    <string name="discover_award_tab_limited">Serial i kufizuar</string>
+    <string name="discover_award_festivals">Fitues festivalesh</string>
+    <string name="discover_award_european">Çmimet Evropiane të Filmit</string>
+    <string name="discover_award_spirit">Çmimet Independent Spirit</string>
+    <string name="discover_award_canada">Çmimet Kanadeze të Ekranit</string>
+    <string name="discover_award_hong_kong">Çmimet e Filmit të Hong Kongut</string>
+    <string name="discover_award_golden_rooster">Çmimet Golden Rooster</string>
+    <string name="discover_award_silver_condor">Çmimet Silver Condor</string>
+    <string name="discover_award_grande_otelo">Çmimet Grande Otelo</string>
+    <string name="discover_award_tab_berlin">Berlin</string>
+    <string name="discover_award_tab_locarno">Locarno</string>
+    <string name="discover_award_tab_san_sebastian">San Sebastián</string>
+    <string name="discover_award_tab_karlovy_vary">Karlovy Vary</string>
+    <string name="discover_award_tab_tokyo">Tokio</string>
+    <string name="discover_award_tab_toronto">Toronto</string>
+    <string name="discover_award_tab_sundance">Sundance</string>
+    <string name="discover_slice_lunar_new_year">Filma të Vitit të Ri Hënor</string>
+</resources>

@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Статистика перегляду</string>
     <string name="watch_stats_entry_detail">Загальні перегляди та активність перегляду за профілями</string>
     <string name="watch_stats_track">Враховувати перегляд</string>
-    <string name="watch_stats_track_detail">Зберігати кількість відтворень і час перегляду на цьому ТВ для всіх профілів. Вимкнено за замовчуванням.</string>
+    <string name="watch_stats_track_detail">Зберігати кількість відтворень і час перегляду на цьому пристрої для всіх профілів. Вимкнено за замовчуванням.</string>
     <string name="watch_stats_profile">Профіль</string>
     <string name="watch_stats_check_access">Перевірка доступу до профілю…</string>
     <string name="watch_stats_pin_required">Потрібен PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Завантаження статистики…</string>
     <string name="watch_stats_read_failed">Не вдалося завантажити статистику.</string>
     <string name="watch_stats_watched_totals">Загальні перегляди за весь час</string>
-    <string name="watch_stats_watched_detail">З історії переглядів цього профілю на цьому ТВ. Історія Trakt або Simkl тут може бути неповною.</string>
+    <string name="watch_stats_watched_detail">З історії переглядів цього профілю на цьому пристрої. Історія Trakt або Simkl тут може бути неповною.</string>
     <string name="watch_stats_movies">Переглянуто фільмів</string>
     <string name="watch_stats_episodes">Переглянуто епізодів</string>
     <string name="watch_stats_shows">Переглянуто серіалів</string>
-    <string name="watch_stats_activity">Активність перегляду на цьому ТВ</string>
+    <string name="watch_stats_activity">Активність перегляду на цьому пристрої</string>
     <string name="watch_stats_paused">Відстеження вимкнено. Раніше відстежена активність досі доступна.</string>
     <string name="watch_stats_no_activity">За цей період активності перегляду не записано.</string>
     <string name="watch_stats_live_time">Час ТБ в ефірі</string>

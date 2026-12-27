@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nigdy"</string>
+    <string name="nutube_sb_ask_all">"Zawsze"</string>
+    <string name="nutube_sb_ask_some">"%1$d z %2$d"</string>
+    <string name="nutube_still_watching_never">"Wyłączone"</string>
+    <string name="nutube_channel_subscribe">"Subskrybuj"</string>
+    <string name="nutube_channel_pinned">"Przypięte"</string>
+    <string name="nutube_hidden_rows_none">"Brak"</string>
+    <string name="nutube_channel_pin">"Przypnij"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Autopromocja"</string>
+    <string name="nutube_sb_interaction">"Prośby o polubienie i subskrypcję"</string>
+    <string name="nutube_sb_intro">"Czołówki"</string>
+    <string name="nutube_sb_outro">"Zakończenia i ekrany końcowe"</string>
+    <string name="nutube_sb_preview">"Zapowiedzi i podsumowania"</string>
+    <string name="nutube_sb_music_offtopic">"Fragmenty bez muzyki"</string>
+    <string name="nutube_sb_filler">"Wypełniacze"</string>
+    <string name="nutube_sb_highlight">"Najlepszy moment"</string>
+    <string name="nutube_sb_segment">"Fragment"</string>
+    <string name="nutube_sb_skipped">"Pominięto: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Przejść do najlepszego momentu?"</string>
+    <string name="nutube_sb_ask_title">"Pytaj przed pominięciem"</string>
+    <string name="nutube_sb_ask_sub">"Te rodzaje pokazują kartę, która pomija po naciśnięciu OK. Pozostałe pomijają się same."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Wybierz rodzaje, przy których najpierw padnie pytanie"</string>
+    <string name="nutube_sb_highlight_title">"Proponuj przejście do najlepszego momentu"</string>
+    <string name="nutube_sb_highlight_sub">"Gdy widzowie oznaczyli najlepszą część filmu, przez pierwsze sekundy widać kartę, która do niej przenosi"</string>
+    <string name="nutube_still_watching_setting">"Pytaj, czy nadal oglądasz"</string>
+    <string name="nutube_still_watching_setting_sub">"Zanim autoodtwarzanie włączy kolejny film, jeśli przez ten czas nie naciśnięto żadnego przycisku"</string>
+    <string name="nutube_channel_subscribers">"%1$s · subskrybenci: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Subskrybenci: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Odtwórz najnowszy"</string>
+    <string name="nutube_channel_subscribed">"Subskrybujesz"</string>
+    <string name="nutube_channel_newest">"Najnowszy: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Przypięto. Znajdziesz w wierszu Przypięte pod kartami."</string>
+    <string name="nutube_channel_unpinned_toast">"Usunięto z wiersza Przypięte"</string>
+    <string name="nutube_pinned_unpin">"Odepnij"</string>
+    <string name="nutube_hide_row">"Ukryj ten rząd"</string>
+    <string name="nutube_hide_row_desc">"„%1$s” nie będzie już widoczne na ekranie głównym"</string>
+    <string name="nutube_hide_row_toast">"Rząd ukryty. Przywrócisz go w Ustawienia › nuTube › Ukryte rzędy ekranu głównego."</string>
+    <string name="nutube_hidden_rows_title">"Ukryte rzędy ekranu głównego"</string>
+    <string name="nutube_hidden_rows_sub">"Rzędy ukryte z menu karty. Wybierz jeden, aby go znów pokazać."</string>
+    <string name="nutube_hidden_rows_show">"Pokaż znów na ekranie głównym"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Po %1$d godzinie"</item>
+        <item quantity="few">"Po %1$d godzinach"</item>
+        <item quantity="many">"Po %1$d godzinach"</item>
+        <item quantity="other">"Po %1$d godziny"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Odtwarzaj filmy w pionie"</string>
+    <string name="nutube_upright_sub">"Na telefonie film gra na górze, a pod nim są szczegóły i podobne filmy, jak w aplikacji YouTube. Obróć telefon poziomo lub dotknij przycisku pełnego ekranu, aby oglądać na całym ekranie."</string>
+    <string name="nutube_full_screen">"Pełny ekran"</string>
+    <string name="nutube_full_screen_exit">"Zamknij pełny ekran"</string>
+</resources>

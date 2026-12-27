@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Sportas</string>
+    <string name="remote_no_previous_channel">Pirmiausia žiūrėkite kitą kanalą.</string>
+    <string name="remote_button_stop">Stabdyti</string>
+    <string name="remote_action_next_channel">Kitas kanalas</string>
+    <string name="remote_action_previous_channel">Ankstesnis kanalas sąraše</string>
+</resources>

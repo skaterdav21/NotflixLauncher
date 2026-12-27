@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"পাতা"</string>
+    <string name="button_mapper_page_discover">"ডিসকভার"</string>
+    <string name="button_mapper_page_music">"মিউজিক"</string>
+    <string name="button_mapper_page_calendar">"ক্যালেন্ডার"</string>
+    <string name="button_mapper_page_sports">"স্পোর্টস"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"রেকর্ডিং"</string>
+    <string name="button_mapper_page_downloads">"ডাউনলোড"</string>
+    <string name="button_mapper_page_collections">"কালেকশন"</string>
+    <string name="button_mapper_open_page">"%1$s খুলুন"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"অ্যাপ পেজ"</string>
+    <string name="button_mapper_open_page_subtitle">"%1$s পেজ খুলুন"</string>
+    <string name="button_mapper_open_quick_settings">"কুইক সেটিংস খুলুন"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">স্ক্রিনে যা-ই থাকুক তার উপরেই কুইক সেটিংস খুলুন</string>
+    <string name="button_mapper_open_google_home">"Google Home খুলুন"</string>
+    <string name="button_mapper_open_google_home_subtitle">"কুইক সেটিংসের Google Home প্যানেল খুলুন (শুধু Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"এখন চলছে-তে যান"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"যা চলছে তা খুলুন: মিউজিক, nuTube ভিডিও বা যে অ্যাপ চলছে"</string>
+    <string name="button_mapper_background_audio_play_pause">"ব্যাকগ্রাউন্ড অডিও চালান/থামান"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"হোমের এখন চলছে কার্ডে যা আছে তা থামান বা আবার চালান, ভিডিওর নিচে থাকলেও"</string>
+    <string name="button_mapper_open_recent_apps">"সাম্প্রতিক অ্যাপ খুলুন"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Android-এর সাম্প্রতিক অ্যাপের স্ক্রিন খুলুন (হোম বোতাম ওভাররাইড প্রয়োজন; সব টিভিতে এটি নেই)"</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Картина в картината</string>
+    <string name="pip_full_screen">Цял екран</string>
+    <string name="pip_move">Преместване на прозореца</string>
+    <string name="pip_close">Затваряне</string>
+    <string name="pip_hold_back_hint">Задръжте &lt;b&gt;Назад&lt;/b&gt; за управление</string>
+    <string name="pip_size_title">Размер на картина в картината</string>
+    <string name="pip_size_sub">Колко голям е малкият прозорец за nuTube и ТВ на живо. Докато е на екрана, задръжте „Назад“ за бутоните му: пауза, цял екран, преместване и затваряне.</string>
+    <string name="pip_size_small">Малък</string>
+    <string name="pip_size_medium">Среден</string>
+    <string name="pip_size_large">Голям</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">Ukládat skladby do</string>
+    <string name="music_dl_save_songs_hint">Kam se ukládají stažené skladby. Pokud nevyberete vlastní složku, jdou k ostatním stahováním.</string>
+    <string name="music_dl_downloaded">Staženo</string>
+    <string name="music_dl_downloading_pct">Stahování %1$d %%</string>
+    <string name="music_dl_on_this_tv">Na této TV</string>
+    <string name="music_dl_remove_album">Odstraní stažené skladby (%1$d) z alba %2$s.</string>
+    <string name="music_dl_local_subtitle">Stažené skladby a hudba na této TV a USB discích</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">%d skladba</item>
+        <item quantity="few">%d skladby</item>
+        <item quantity="many">%d skladby</item>
+        <item quantity="other">%d skladeb</item>
+    </plurals>
+</resources>

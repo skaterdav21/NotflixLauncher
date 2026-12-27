@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Музика</string>
+    <string name="media_music_hint">Переглядайте пісні, альбоми й плейлисти або слухайте музику з USB та власних серверів.</string>
+    <string name="media_keep_video_playing">Не зупиняти відео після «Назад»</string>
+    <string name="media_keep_video_playing_hint">Якщо вийти з відео YouTube, звук грає далі, поки ви переглядаєте меню. Коли вимкнено, відео зупиняється, якщо не натиснути кнопку фонового режиму в плеєрі.</string>
+    <string name="media_one_credit">NuTube і Музику створено на основі оригінальних телевізійних функцій відео та музики від zoga2o3-ops, samde та учасників Nuvio One. Їхній оригінальний код ліцензовано за GPLv3. YouTube — торговельна марка Google LLC. Це незалежний застосунок, не схвалений Google.</string>
+    <string name="media_bitchord_credit">Музичну бібліотеку, тексти пісень, підбір треків і дизайн відтворення взято з BitChord (Kushagra Singh та учасники) й адаптовано через Nuvio One (GPLv3). Джерела текстів: LRCLIB, Better Lyrics, Bini Lyrics і YouTube Music.</string>
+    <string name="media_smarttube_credit">Спільний медіарушій походить зі SmartTube (Yurii Liskov та учасники) через Nuvio One. MediaServiceCore і SharedModules поширюються за ліцензією MIT. Рушій містить Apache Commons IO, EclipseSource J2V8 та рушій JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Дані про фрагменти — SponsorBlock, автори Ajay Ramachandran та спільнота (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Альтернативні назви й мініатюри — DeArrow, автори Ajay Ramachandran та спільнота (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Музика використовує шрифт Schibsted Grotesk авторів проєкту Schibsted-Grotesk за ліцензією SIL Open Font License 1.1.</string>
+</resources>

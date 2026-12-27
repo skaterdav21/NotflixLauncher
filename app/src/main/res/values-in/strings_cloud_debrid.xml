@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Jelajahi dan putar file di cloud %1$s Anda.</string>
+    <string name="cloud_library_sign_in_again">Proses masuk %1$s Anda telah berakhir. Hubungkan lagi di %2$s.</string>
+</resources>

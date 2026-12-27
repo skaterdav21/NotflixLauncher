@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Vom Handy hinzufügen"</string>
+    <string name="vpn_phone_add_detail">"Scanne einen QR-Code und wähle dann auf dem Handy die WireGuard-.conf, OpenVPN-.ovpn oder das Zertifikats-ZIP aus"</string>
+    <string name="vpn_phone_dialog_title">"VPN-Profil vom Handy hinzufügen"</string>
+    <string name="vpn_phone_steps">"1. Verbinde dein Handy mit demselben WLAN wie diesen Fernseher.\n2. Scanne den Code mit der Handykamera.\n3. Wähle die Datei und tippe auf An Fernseher senden."</string>
+    <string name="vpn_phone_no_network">"Verbinde diesen Fernseher mit deinem WLAN oder Heimnetz, um ein VPN-Profil vom Handy hinzuzufügen."</string>
+    <string name="vpn_phone_waiting">"Warten auf dein Handy…"</string>
+    <string name="vpn_phone_received_tv">"Profil empfangen. Wird gespeichert…"</string>
+    <string name="vpn_phone_title">"VPN-Profil hinzufügen"</string>
+    <string name="vpn_phone_heading">"VPN-Profil an deinen Fernseher senden"</string>
+    <string name="vpn_phone_instructions">"Wähle eine WireGuard-.conf, eine OpenVPN-.ovpn oder ein Zertifikats-ZIP deines VPN-Anbieters. Der Fernseher prüft die Datei und speichert sie verschlüsselt."</string>
+    <string name="vpn_phone_choose">"Datei auswählen"</string>
+    <string name="vpn_phone_received">"Gesendet. Schau auf deinen Fernseher."</string>
+    <string name="vpn_phone_too_large">"Diese Datei ist zu groß. VPN-Profile sind kleiner als 1 MB."</string>
+    <string name="vpn_phone_nothing">"Wähle zuerst eine Datei aus."</string>
+    <string name="vpn_phone_private_note">"Die Datei enthält deine VPN-Schlüssel. Sie geht direkt an deinen Fernseher und wird sonst nirgends gespeichert."</string>
+    <string name="vpn_phone_send">"An TV senden"</string>
+</resources>

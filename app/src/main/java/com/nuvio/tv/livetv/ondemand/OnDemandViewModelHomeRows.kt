@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.data.LiveTvPosterResolver
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -16,6 +17,7 @@ import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.ENRICH_PER_ROW
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_PAGE
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_PREFETCH_ROWS
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_ROW_DETAILS
+import com.nuvio.tv.ui.util.localizedGenreLabel
 
 /** Posters already found in earlier visits (saved on the device): shown straight away. */
 internal suspend fun OnDemandViewModel.primePosters(items: List<VodItem>, withDetails: Boolean = true) {
@@ -192,7 +194,8 @@ internal suspend fun OnDemandViewModel.publishHomeScreenRows(trim: Boolean = tru
                         .let { if (spec.source == com.nuvio.tv.livetv.home.HomeLiveRow.VOD_CONTINUE) it.copy(id = VodHomeIds.continueMetaId(item.uid)) else it }
                 },
                 hasMore = spec.limit == 0 && spec.rowId !in homeRowEnded,
-                page = (items.size + HOME_PAGE - 1) / HOME_PAGE
+                page = (items.size + HOME_PAGE - 1) / HOME_PAGE,
+                addonName = str(R.string.iptv_settings_on_demand)
             ).let { it.copy(supportsSkip = it.hasMore) }
         }.toMap()
     }
@@ -255,7 +258,8 @@ internal fun OnDemandViewModel.buildHomeRowsNow(): List<com.nuvio.tv.domain.mode
         kind = c.kind,
         items = shown.map { item -> homeCard(item, pattern, false, previous[item.uid]) },
         hasMore = hasMore,
-        page = (items.size + HOME_PAGE - 1) / HOME_PAGE
+        page = (items.size + HOME_PAGE - 1) / HOME_PAGE,
+        addonName = str(R.string.iptv_settings_on_demand)
     )
     homeRowCache[c.uid] = CachedHomeRow(stored, stamp, name, pattern, hasMore, row)
     row

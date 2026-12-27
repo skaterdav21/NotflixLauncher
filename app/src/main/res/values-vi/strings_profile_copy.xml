@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Sao chép khóa API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Bổ sung các khóa hồ sơ này còn thiếu. Khóa đã có được giữ nguyên."</string>
+    <string name="profile_copy_live_tv_title">"Sao chép Live TV"</string>
+    <string name="profile_keep_matched_title">"Luôn giữ giống nhau"</string>
+</resources>

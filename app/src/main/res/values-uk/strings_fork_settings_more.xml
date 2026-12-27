@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Сервер"</string>
+    <string name="music_mx_emby_username">"Ім’я користувача"</string>
+    <string name="music_mx_emby_password">"Пароль"</string>
+    <string name="music_mx_cancel">"Скасувати"</string>
+    <string name="music_mx_disconnect">"Відключити"</string>
+    <string name="music_mx_open">"Відкрити"</string>
+    <string name="music_mx_setup">"Налаштування"</string>
+    <string name="music_mx_off">"Вимк"</string>
+    <string name="music_mx_on">"Увімк"</string>
+    <string name="music_mx_h_playback">"Відтворення"</string>
+    <string name="music_mx_h_downloads">"Завантаження"</string>
+    <string name="music_mx_h_home">"Головна"</string>
+    <string name="launcher_mx_save">"Зберегти"</string>
+    <string name="launcher_mx_close">"Закрити"</string>
+    <string name="music_mx_emby_couldnt_connect">"Не вдалося підключитися."</string>
+    <string name="music_mx_emby_title">"Музика Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Входить на ваш сервер і показує його музичні альбоми в Бібліотеці. Пароль використовується один раз і не зберігається; зберігається лише токен доступу."</string>
+    <string name="music_mx_emby_connected">"Підключено до %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Ваша музика на сервері Emby або Jellyfin. Відео цих серверів — у розділі «Джерела»; тут додається їхня музика."</string>
+    <string name="music_mx_gapless">"Без пауз"</string>
+    <string name="music_mx_fade">"Перехід %1$ds"</string>
+    <string name="music_mx_eq_detail">"Семисмуговий еквалайзер · Музичний профіль"</string>
+    <string name="music_mx_eq_hint">"Виберіть смугу й натискайте Вгору/Вниз, щоб змінити її · OK скидає смугу"</string>
+    <string name="music_mx_h_sound">"Звук"</string>
+    <string name="music_mx_h_timer">"Таймер"</string>
+    <string name="music_mx_quality_detail">"%1$s · діє для нових завантажень."</string>
+    <string name="music_mx_folder_title">"Зберігати копії в папку"</string>
+    <string name="music_mx_folder_on">"Увімкнено · нові завантаження також копіюються сюди"</string>
+    <string name="music_mx_folder_off">"Вимкнено · виберіть папку, щоб мати доступ до завантажень поза застосунком"</string>
+    <string name="music_mx_folder_stop">"Не зберігати копії в папку"</string>
+    <string name="music_mx_folder_stop_detail">"Завантаження залишаються в застосунку. Уже скопійовані файли зберігаються."</string>
+    <string name="launcher_mx_tab_order_hint">"Кнопки Вгору й Вниз вибирають вкладку. Натисніть OK, щоб узяти її, перемістіть, і знову OK, щоб відпустити. Коли завершите — Назад."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Перейменувати в бічному меню"</string>
+    <string name="launcher_mx_menu_name_title">"Назва в бічному меню"</string>
+    <string name="launcher_mx_use_app_name">"Використати назву застосунку"</string>
+    <string name="music_mx_connecting">"Підключення…"</string>
+    <string name="music_mx_connect">"Підключити"</string>
+    <string name="music_mx_timer_minutes">"%1$d хв"</string>
+</resources>

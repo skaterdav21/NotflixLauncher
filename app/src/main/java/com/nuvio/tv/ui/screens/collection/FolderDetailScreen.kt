@@ -1,14 +1,21 @@
 package com.nuvio.tv.ui.screens.collection
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.home.HomePreviewSurface
+import com.nuvio.tv.livetv.home.rememberHomePreview
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -92,7 +99,9 @@ import com.nuvio.tv.ui.screens.home.HomeScreenFocusState
 import com.nuvio.tv.ui.screens.home.key
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.screens.home.ModernHomeContent
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.snapshotFlow
+import com.nuvio.tv.ui.components.fittedTo
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -105,6 +114,48 @@ fun FolderDetailScreen(
     onBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val preview = rememberHomePreview()?.takeIf { it.active }
+    val home = uiState.followLayoutHomeState
+    val followsHome = uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT
+    val modernHero = followsHome && uiState.homeLayout == HomeLayout.MODERN &&
+        uiState.folder != null && !uiState.isLoading && home != null &&
+        !(home.isLoading && home.catalogRows.isEmpty()) && home.modernHomePresentation.rows.list.isNotEmpty()
+    // Modern folders use Home's existing hero. Other layouts reserve the end of
+    // the heading, including while the folder's catalogs are still loading.
+    val classic = followsHome && uiState.homeLayout == HomeLayout.CLASSIC
+    Box(Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+        if (preview == null || event.key != Key.MediaStop) return@onPreviewKeyEvent false
+        if (event.type == KeyEventType.KeyDown) preview.stop()
+        true
+    }) {
+        Box(Modifier.fillMaxSize().padding(top = if (preview != null && classic) PreviewHeight else 0.dp)) {
+            FolderDetailContent(viewModel, uiState, onNavigateToDetail, onBack)
+        }
+        if (preview != null && !modernHero) {
+            HomePreviewSurface(
+                preview,
+                Modifier.align(Alignment.TopEnd)
+                    .padding(end = NuvioTheme.spacing.xxxl, top = if (followsHome) 0.dp else NuvioTheme.spacing.xl)
+                    .height(PreviewHeight).aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
+            )
+        }
+    }
+}
+
+private val PreviewHeight = 90.dp
+
+@Composable
+private fun Modifier.reservePreview(): Modifier =
+    if (rememberHomePreview()?.active == true) padding(end = PreviewHeight * (16f / 9f) + 12.dp).heightIn(min = PreviewHeight) else this
+
+@OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
+@Composable
+private fun FolderDetailContent(
+    viewModel: FolderDetailViewModel,
+    uiState: FolderDetailUiState,
+    onNavigateToDetail: (String, String, String) -> Unit,
+    onBack: () -> Unit
+) {
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()
     val followLayoutFocusState by viewModel.followLayoutFocusState.collectAsStateWithLifecycle()
     val tabFocusStates by viewModel.tabFocusStates.collectAsStateWithLifecycle()
@@ -136,6 +187,11 @@ fun FolderDetailScreen(
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(stringResource(R.string.folder_detail_not_found), color = NuvioTheme.colors.TextSecondary)
         }
+        return
+    }
+
+    if (uiState.viewMode != FolderViewMode.TABBED_GRID && uiState.nothingLoaded()) {
+        FolderNothingHere(uiState.tabs, onRetry = viewModel::retryFailedSources, focusRetry = true)
         return
     }
 
@@ -177,6 +233,7 @@ fun FolderDetailScreen(
             onNavigateToDetail = onNavigateToDetailWithTrailer,
             onLoadMoreCatalog = viewModel::loadMoreForCatalog,
             onSelectTab = viewModel::selectTab,
+            onRetry = viewModel::retryFailedSources,
             onLoadMoreForSelectedTab = { viewModel.loadMoreItems(viewModel.uiState.value.selectedTabIndex) },
             onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                 viewModel.saveFollowLayoutFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
@@ -208,10 +265,20 @@ fun FolderDetailScreen(
         ) {
             when (uiState.viewMode) {
                 FolderViewMode.TABBED_GRID -> TabbedGridContent(
+                    discoverAction = viewModel.discoverSliceSaved?.let { saved ->
+                        {
+                            val isSaved by saved.collectAsStateWithLifecycle(false)
+                            com.nuvio.tv.ui.discover.DiscoverPageButton(
+                                label = stringResource(if (isSaved) R.string.discover_saved_row else R.string.discover_save_row),
+                                onClick = viewModel::toggleDiscoverSlice
+                            )
+                        }
+                    },
                     uiState = uiState,
                     folder = folder,
                     tabFocusState = tabFocusStates[uiState.selectedTabIndex] ?: FolderDetailGridFocusState(),
                     onSelectTab = viewModel::selectTab,
+                    onRetry = viewModel::retryFailedSources,
                     onNavigateToDetail = onNavigateToDetail,
                     isItemWatched = isItemWatched,
                     onLoadMore = { viewModel.loadMoreItems(uiState.selectedTabIndex) },
@@ -235,6 +302,7 @@ fun FolderDetailScreen(
                         onNavigateToDetail = onNavigateToDetail,
                         isItemWatched = isItemWatched,
                         onLoadMoreCatalog = viewModel::loadMoreForCatalog,
+                        onRetry = viewModel::retryFailedSources,
                         onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
                             viewModel.saveRowsFocusState(vi, vo, rk, ikm, m, ma, ri, ii)
                         },
@@ -275,6 +343,7 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .reservePreview()
             .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
@@ -309,7 +378,8 @@ private fun FolderHeader(folder: com.nuvio.tv.domain.model.CollectionFolder) {
             ),
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.spokenHeading()
         )
     }
 }
@@ -321,11 +391,13 @@ private fun TabbedGridContent(
     folder: com.nuvio.tv.domain.model.CollectionFolder,
     tabFocusState: FolderDetailGridFocusState,
     onSelectTab: (Int) -> Unit,
+    onRetry: () -> Unit,
     onNavigateToDetail: (String, String, String) -> Unit,
     onSaveFocusState: (Int, Int, String?) -> Unit,
     onLoadMore: () -> Unit = {},
     isItemWatched: (MetaPreview) -> Boolean = { false },
-    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> }
+    onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
+    discoverAction: (@Composable () -> Unit)? = null
 ) {
     val tabFocusRequesters = remember(uiState.tabs.size) { uiState.tabs.indices.map { FocusRequester() } }
     var gridHasFocus by remember { mutableStateOf(false) }
@@ -339,6 +411,7 @@ private fun TabbedGridContent(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .reservePreview()
             .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -374,8 +447,9 @@ private fun TabbedGridContent(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 300.dp)
+            modifier = Modifier.spokenHeading().widthIn(max = 300.dp)
         )
+        discoverAction?.invoke()
 
         if (uiState.tabs.size > 1) {
             TabRow(
@@ -435,16 +509,17 @@ private fun TabbedGridContent(
             }
         }
         currentTab.error != null -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(
-                    text = currentTab.error,
-                    color = NuvioTheme.colors.TextSecondary
-                )
-            }
+            FolderNothingHere(listOf(currentTab), onRetry, focusRetry = uiState.tabs.size == 1)
+        }
+        currentTab.catalogRow != null && currentTab.catalogRow.items.isEmpty() && !currentTab.catalogRow.isLoading -> {
+            // "All" may still be waiting for its other sources.
+            if (currentTab.isAllTab && uiState.tabs.any { !it.isAllTab && it.isLoading }) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
+            } else FolderNothingHere(listOf(currentTab), onRetry, focusRetry = false)
         }
         currentTab.catalogRow != null -> {
             val items = currentTab.catalogRow.items
-            val posterCardStyle = PosterCardStyle(
+            val usualCardStyle = PosterCardStyle(
                 width = uiState.posterCardWidthDp.dp,
                 height = (uiState.posterCardWidthDp * 1.5f).dp,
                 cornerRadius = uiState.posterCardCornerRadiusDp.dp
@@ -539,6 +614,8 @@ private fun TabbedGridContent(
             }
 
             val globalLandscape = LocalLandscapePosterMode.current
+            BoxWithConstraints {
+            val posterCardStyle = usualCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl * 2, NuvioTheme.spacing.lg, globalLandscape)
             LazyVerticalGrid(
                 state = gridState,
                 columns = GridCells.Adaptive(minSize = if (globalLandscape) posterCardStyle.height else posterCardStyle.width),
@@ -641,6 +718,7 @@ private fun TabbedGridContent(
                     }
                 }
             }
+            }
         }
     }
 }
@@ -652,6 +730,7 @@ private fun RowsContent(
     focusState: HomeScreenFocusState,
     onNavigateToDetail: (String, String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit = { _, _, _ -> },
+    onRetry: () -> Unit,
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemFocus: (MetaPreview) -> Unit = {},
@@ -687,6 +766,8 @@ private fun RowsContent(
     val rowFocusedItemIndex = remember { mutableMapOf<String, Int>() }
     val focusedItemByRow = remember { mutableStateMapOf<String, Int>() }
     val currentFocusedRowKey = remember { mutableStateOf(focusState.focusedRowKey) }
+    // A lazy row can be recreated while scrolling. Only restore focus on entry to the collection.
+    var entryFocusPending by remember { mutableStateOf(true) }
     val folderScope = rememberCoroutineScope()
 
     // Improved Back: scroll to first item in row before exiting collection
@@ -778,6 +859,16 @@ private fun RowsContent(
         modifier = Modifier
             .fillMaxSize()
             .focusRestorer()
+            .onPreviewKeyEvent { event ->
+                // A slow source may still be loading when the user starts browsing.
+                if (entryFocusPending && event.type == KeyEventType.KeyDown) {
+                    when (event.key) {
+                        Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight ->
+                            entryFocusPending = false
+                    }
+                }
+                false
+            }
             .dpadVerticalFastScroll(
                 scrollableState = columnListState,
                 resolveVerticalLanding = { sign ->
@@ -863,7 +954,7 @@ private fun RowsContent(
                                 text = rowTitle,
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
-                                modifier = Modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
+                                modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
                             )
                             Box(
                                 modifier = Modifier
@@ -881,15 +972,15 @@ private fun RowsContent(
                                 text = rowTitle,
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
-                                modifier = Modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
+                                modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md)
                             )
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(containerHeight),
+                                    .heightIn(min = containerHeight),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(text = tab.error, color = NuvioTheme.colors.TextSecondary)
+                                com.nuvio.tv.ui.components.ErrorState(message = tab.error, onRetry = onRetry)
                             }
                         }
                     }
@@ -900,6 +991,13 @@ private fun RowsContent(
                             )
                         }
                         val rowFocusRequester = rowFocusRequesters.getOrPut(rowKey) { FocusRequester() }
+                        val entryIndex = when {
+                            !entryFocusPending -> -1
+                            focusState.hasSavedFocus && focusState.focusedRowKey == rowKey ->
+                                focusState.focusedItemIndex
+                            !focusState.hasSavedFocus && index == 0 -> 0
+                            else -> -1
+                        }
                         CatalogRowSection(
                             catalogRow = catalogRow,
                             onItemClick = onNavigateToDetail,
@@ -929,15 +1027,12 @@ private fun RowsContent(
                             rowFocusRequester = rowFocusRequester,
                             entryFocusRequester = rowEntryFocusRequesters.getOrPut(rowKey) { FocusRequester() },
                             enableRowFocusRestorer = true,
-                            focusedItemIndex = when {
-                                focusState.hasSavedFocus && focusState.focusedRowKey == rowKey ->
-                                    focusState.focusedItemIndex
-                                !focusState.hasSavedFocus && index == 0 -> 0
-                                else -> -1
-                            },
+                            focusedItemIndex = entryIndex,
                             restorerFocusedIndex = rowFocusedItemIndex[rowKey]
                                 ?: if (focusState.hasSavedFocus && focusState.focusedRowKey == rowKey) focusState.focusedItemIndex else -1,
                             onItemFocused = { itemIndex ->
+                                // Android can briefly focus the first poster before the saved one.
+                                if (itemIndex == entryIndex) entryFocusPending = false
                                 currentFocusedRowKey.value = rowKey
                                 rowFocusedItemIndex[rowKey] = itemIndex
                             }
@@ -960,6 +1055,7 @@ private fun FollowLayoutContent(
     onNavigateToDetail: (String, String, String) -> Unit,
     onLoadMoreCatalog: (String, String, String) -> Unit = { _, _, _ -> },
     onSelectTab: (Int) -> Unit = {},
+    onRetry: () -> Unit,
     onLoadMoreForSelectedTab: () -> Unit = {},
     onSaveFocusState: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit,
     onSaveTabFocusState: (Int, Int, String?) -> Unit = { _, _, _ -> },
@@ -1035,6 +1131,7 @@ private fun FollowLayoutContent(
                     focusState = focusState,
                     onNavigateToDetail = onNavigateToDetail,
                     onLoadMoreCatalog = onLoadMoreCatalog,
+                    onRetry = onRetry,
                     onSaveFocusState = onSaveFocusState,
                     isItemWatched = isItemWatched,
                     onItemFocus = handleItemFocus,
@@ -1042,7 +1139,7 @@ private fun FollowLayoutContent(
                     posterCardStyle = classicPosterCardStyle,
                     focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,
                     focusedPosterBackdropExpandDelaySeconds = homeState.focusedPosterBackdropExpandDelaySeconds,
-                    focusedPosterBackdropTrailerEnabled = homeState.focusedPosterBackdropTrailerEnabled,
+                    focusedPosterBackdropTrailerEnabled = homeState.focusedPosterBackdropTrailerEnabled && rememberHomePreview()?.active != true,
                     focusedPosterBackdropTrailerMuted = homeState.focusedPosterBackdropTrailerMuted,
                     trailerPreviewUrls = trailerPreviewUrls,
                     trailerPreviewAudioUrls = trailerPreviewAudioUrls
@@ -1056,6 +1153,7 @@ private fun FollowLayoutContent(
                     folder = uiState.folder ?: return,
                     tabFocusState = tabFocusState,
                     onSelectTab = onSelectTab,
+                    onRetry = onRetry,
                     onNavigateToDetail = onNavigateToDetail,
                     isItemWatched = isItemWatched,
                     onLoadMore = onLoadMoreForSelectedTab,

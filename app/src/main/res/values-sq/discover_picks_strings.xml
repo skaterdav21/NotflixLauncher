@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_picks_why_person_keyword">Sepse të pëlqejnë shumë %1$s dhe %2$s</string>
+    <string name="discover_picks_why_person_loved">Sepse të pëlqen shumë %1$s</string>
+    <string name="discover_picks_why_person">Shpesh shikon %1$s</string>
+    <string name="discover_picks_why_keyword">Sepse të pëlqen %1$s</string>
+    <string name="discover_picks_why_stretch">Diçka pak ndryshe</string>
+    <string name="discover_picks_row_genre_language">%1$s në %2$s</string>
+    <string name="discover_picks_row_genre_keyword">%1$s: %2$s</string>
+    <string name="discover_picks_row_genre">Më shumë %1$s</string>
+    <string name="discover_picks_row_new">Të reja për ty</string>
+    <string name="discover_picks_row_trending">Në trend për ty</string>
+    <string name="discover_picks_row_language">Popullore në %1$s</string>
+    <string name="discover_picks_quick_title">Zgjidh pesë që i do</string>
+    <string name="discover_picks_quick_sub">Kjo i jep Discover një fillim të mirë. Ndryshoji kurdo te “Shija jote”.</string>
+    <string name="discover_picks_quick_row_sub">Një mënyrë e shpejtë për t’i mësuar Discover çfarë të pëlqen</string>
+    <string name="discover_picks_quick_count">%1$d nga %2$d</string>
+    <string name="discover_picks_quick_done">U krye</string>
+    <string name="discover_picks_quick_skip">Kapërce</string>
+    <string name="discover_picks_words_title">Shija jote me fjalë</string>
+    <string name="discover_picks_words_row_sub">Me çelës AI: një përshkrim që mund ta modifikosh dhe renditje me AI</string>
+    <string name="discover_picks_words_sub">E shkruar nga AI jote nga titujt që vlerësove. Mund ta modifikosh. E përdorin Ask dhe renditja me AI.</string>
+    <string name="discover_picks_words_empty">Ende asgjë. Shkruaje vetë ose lëre AI-në ta shkruajë nga titujt që vlerësove.</string>
+    <string name="discover_picks_words_edit">Modifiko</string>
+    <string name="discover_picks_words_write">Shkruaje sërish</string>
+    <string name="discover_picks_words_writing">Po shkruhet…</string>
+    <string name="discover_picks_words_remove">Hiq</string>
+    <string name="discover_picks_sort_title">Lëre AI-në të rendisë zgjedhjet</string>
+    <string name="discover_picks_sort_sub">Rreth një herë në javë, me çelësin tënd. Zgjedhjet e vetë Discover nuk kanë nevojë për AI.</string>
+    <string name="discover_picks_on">Aktiv</string>
+    <string name="discover_picks_off">Joaktiv</string>
+    <string name="discover_picks_sent">Shkon te shërbimi yt AI me çelësin tënd: rreth 100 tituj që Discover gjeti për ty, shija jote me fjalë, titujt që të pëlqyen dhe jo, dhe zhanret që përjashton. Nuk merr historikun e plotë.</string>
+    <string name="discover_picks_refine_violent">Më pak të dhunshme</string>
+    <string name="discover_picks_refine_older">Më të vjetra</string>
+    <string name="discover_picks_refine_newer">Më të reja</string>
+    <string name="discover_picks_refine_lighter">Diçka më e lehtë</string>
+</resources>

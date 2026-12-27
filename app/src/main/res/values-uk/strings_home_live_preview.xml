@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Пряме ТБ на сучасному головному екрані</string>
+    <string name="home_live_keep">Не зупиняти ТБ на головному екрані</string>
+    <string name="home_live_keep_hint">Попередній перегляд телегіда залишається праворуч, поки ви переглядаєте фільми й серіали.</string>
+    <string name="home_live_rows">Перегляд каналів на головному екрані</string>
+    <string name="home_live_rows_hint">Натисніть OK на каналі для перегляду. Ще раз OK — на весь екран. «Назад» поверне в телегід.</string>
+    <string name="home_live_mute">Без звуку в перегляді на головному</string>
+    <string name="home_live_mute_hint">Звук повернеться, коли ви повернетеся до прямого ТБ.</string>
+    <string name="home_live_timeout">Тривалість перегляду на головному</string>
+    <string name="home_live_timeout_hint">Зупиняти трансляцію через цей час на головному екрані.</string>
+    <string name="home_live_never">Ніколи</string>
+    <string name="home_live_error">Канал недоступний. Виберіть його ще раз, щоб повторити.</string>
+</resources>

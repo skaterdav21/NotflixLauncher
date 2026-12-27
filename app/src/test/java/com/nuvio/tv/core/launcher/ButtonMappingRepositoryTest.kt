@@ -2,6 +2,10 @@ package com.nuvio.tv.core.launcher
 
 import android.view.KeyEvent
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +47,7 @@ class ButtonMappingRepositoryTest {
         assertNotNull(home)
         assertEquals(ButtonAction.GoToTopOfHome, home?.singleAction)
         assertEquals(ButtonAction.OpenProfileSwitcher, home?.doubleAction)
-        assertEquals(ButtonAction.None, home?.longAction)
+        assertEquals(ButtonAction.OpenQuickSettings, home?.longAction)
         assertTrue(home?.matchesFactoryHomeDefaults() == true)
         assertNotNull(repository.activeMappingFor(KeyEvent.KEYCODE_HOME, isGlobal = false))
     }
@@ -84,6 +88,40 @@ class ButtonMappingRepositoryTest {
             netflix?.singleAction
         )
         assertEquals(ButtonAction.OpenSearch, netflix?.doubleAction)
+    }
+
+    @Test
+    fun `an unset Home hold from before version 2 becomes the gear panel once and can then be cleared`() = runBlocking {
+        val file = tempFolder.newFile("home_hold.preferences_pb").also { it.delete() }
+        val prefs = PreferenceDataStoreFactory.create(
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+            produceFile = { file }
+        )
+        prefs.edit {
+            it[intPreferencesKey("schema_version")] = 1
+            it[booleanPreferencesKey("initialized")] = true
+            it[stringPreferencesKey("mappings_json")] =
+                """[{"keyCode":3,"displayName":"Home","singleAction":"OPEN_SEARCH","doubleAction":"NONE","longAction":"NONE"}]"""
+        }
+        val dataStore = ButtonMappingDataStore(prefs)
+        assertEquals(ButtonAction.OpenQuickSettings, dataStore.ensureInitialized().homeMapping().longAction)
+        assertEquals(ButtonAction.OpenSearch, dataStore.currentState().homeMapping().singleAction)
+
+        ButtonMappingRepository(dataStore, Dispatchers.Unconfined).clearPressAction(KeyEvent.KEYCODE_HOME, ButtonPressType.LONG_PRESS)
+        assertEquals(ButtonAction.None, dataStore.ensureInitialized().homeMapping().longAction)
+    }
+
+    @Test
+    fun `a Home hold someone chose before version 2 is kept`() = runBlocking {
+        val file = tempFolder.newFile("home_hold_own.preferences_pb").also { it.delete() }
+        val prefs = PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), produceFile = { file })
+        prefs.edit {
+            it[intPreferencesKey("schema_version")] = 1
+            it[booleanPreferencesKey("initialized")] = true
+            it[stringPreferencesKey("mappings_json")] =
+                """[{"keyCode":3,"displayName":"Home","singleAction":"NONE","doubleAction":"NONE","longAction":"OPEN_SEARCH"}]"""
+        }
+        assertEquals(ButtonAction.OpenSearch, ButtonMappingDataStore(prefs).ensureInitialized().homeMapping().longAction)
     }
 
     @Test

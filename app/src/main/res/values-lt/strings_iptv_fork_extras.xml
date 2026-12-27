@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Įrašymo optimizavimas</string>
     <string name="main_settings_search_title">Ieškoti nustatymuose</string>
     <string name="main_settings_search_hint">Įveskite nustatymo pavadinimą arba raktažodį</string>
-    <string name="main_settings_search_submit">Paieška</string>
     <string name="main_settings_search_empty">Nustatymų nerasta.</string>
 </resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Tidak pernah"</string>
+    <string name="nutube_sb_ask_all">"Selalu"</string>
+    <string name="nutube_sb_ask_some">"%1$d dari %2$d"</string>
+    <string name="nutube_still_watching_never">"Mati"</string>
+    <string name="nutube_channel_pinned">"Disematkan"</string>
+    <string name="nutube_hidden_rows_none">"Tidak ada"</string>
+    <string name="nutube_channel_pin">"Sematkan"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Promosi diri"</string>
+    <string name="nutube_sb_interaction">"Ajakan menyukai dan berlangganan"</string>
+    <string name="nutube_sb_intro">"Intro"</string>
+    <string name="nutube_sb_outro">"Outro dan kartu akhir"</string>
+    <string name="nutube_sb_preview">"Pratinjau dan ringkasan"</string>
+    <string name="nutube_sb_music_offtopic">"Bagian nonmusik"</string>
+    <string name="nutube_sb_filler">"Pengisi"</string>
+    <string name="nutube_sb_highlight">"Sorotan"</string>
+    <string name="nutube_sb_segment">"Segmen"</string>
+    <string name="nutube_sb_skipped">"Dilewati: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Lompat ke sorotan?"</string>
+    <string name="nutube_sb_ask_title">"Tanya sebelum melewati"</string>
+    <string name="nutube_sb_ask_sub">"Jenis ini menampilkan kartu yang melewatinya saat Anda menekan OK. Sisanya dilewati sendiri."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Pilih jenis yang harus bertanya dulu"</string>
+    <string name="nutube_sb_highlight_title">"Tawarkan lompat ke sorotan"</string>
+    <string name="nutube_sb_highlight_sub">"Jika penonton telah menandai bagian terbaik video, detik-detik pertama menampilkan kartu untuk melompat ke sana"</string>
+    <string name="nutube_still_watching_setting">"Tanya apakah Anda masih menonton"</string>
+    <string name="nutube_still_watching_setting_sub">"Sebelum putar otomatis memulai video lain, jika tidak ada tombol yang ditekan selama ini"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s pelanggan"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s pelanggan"</string>
+    <string name="nutube_channel_play_newest">"Putar yang terbaru"</string>
+    <string name="nutube_channel_subscribed">"Berlangganan"</string>
+    <string name="nutube_channel_newest">"Terbaru: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Disematkan. Ada di baris Disematkan di bawah tab."</string>
+    <string name="nutube_channel_unpinned_toast">"Dihapus dari baris Disematkan"</string>
+    <string name="nutube_pinned_unpin">"Lepas sematan"</string>
+    <string name="nutube_hide_row">"Sembunyikan baris ini"</string>
+    <string name="nutube_hide_row_desc">"\"%1$s\" tidak lagi tampil di Beranda"</string>
+    <string name="nutube_hide_row_toast">"Baris disembunyikan. Kembalikan dari Pengaturan › nuTube › Baris Beranda Tersembunyi."</string>
+    <string name="nutube_hidden_rows_title">"Baris Beranda Tersembunyi"</string>
+    <string name="nutube_hidden_rows_sub">"Baris yang Anda sembunyikan dari menu kartu. Pilih untuk menampilkannya lagi."</string>
+    <string name="nutube_hidden_rows_show">"Tampilkan lagi di Beranda"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="other">"Setelah %1$d jam"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Subscribe"</string>
+    <string name="nutube_upright_title">"Putar Video Tegak"</string>
+    <string name="nutube_upright_sub">"Di ponsel, video diputar di bagian atas dengan detail dan video terkait di bawahnya, seperti aplikasi YouTube. Miringkan ponsel atau ketuk tombol layar penuh untuk layar penuh."</string>
+    <string name="nutube_full_screen">"Layar penuh"</string>
+    <string name="nutube_full_screen_exit">"Keluar dari layar penuh"</string>
+</resources>

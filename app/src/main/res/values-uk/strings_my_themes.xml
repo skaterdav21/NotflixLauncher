@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Ваші теми</string>
+    <string name="my_themes_about">Теми, створені вами або кимось іншим, зберігаються з цим профілем</string>
+    <string name="my_themes_add">Додати або створити тему</string>
+    <string name="my_themes_yours">Ваша власна тема</string>
+    <string name="my_themes_by">Автор: %1$s</string>
+    <string name="my_themes_scan">Відскануйте телефоном або відкрийте цю адресу на комп\'ютері в тій самій мережі</string>
+    <string name="my_themes_added">Тему «%1$s» додано, вона використовується</string>
+    <string name="my_themes_full">Більше тем у профілі бути не може. Спершу вилучіть одну.</string>
+    <string name="my_themes_remove_about">Якщо вона використовується, її замінить Classic.</string>
+    <string name="my_themes_web_file">Додати файл теми</string>
+    <string name="my_themes_web_choose">Вибрати файл</string>
+    <string name="my_themes_web_wrong">Це не файл теми.</string>
+    <string name="my_themes_web_make">Створіть свою</string>
+    <string name="my_themes_web_make_about">Телевізор змінюється, коли ви натискаєте «Додати». Натисніть ще раз із тією самою назвою, щоб змінювати далі.</string>
+    <string name="my_themes_web_start">Почати з</string>
+    <string name="my_themes_web_name">Назва теми</string>
+    <string name="my_themes_web_maker">Автор</string>
+    <string name="my_themes_web_colors">Кольори</string>
+    <string name="my_themes_web_page">Сторінка</string>
+    <string name="my_themes_web_panel">Меню та вікна</string>
+    <string name="my_themes_web_card">Картки</string>
+    <string name="my_themes_web_accent">Акцентний колір</string>
+    <string name="my_themes_web_ring">Рамка виділення</string>
+    <string name="my_themes_web_menu">Виділений рядок меню</string>
+    <string name="my_themes_web_quiet">Другорядний текст</string>
+    <string name="my_themes_web_corners">Кути</string>
+    <string name="my_themes_web_buttons">Кнопки</string>
+    <string name="my_themes_web_rows">Рядки</string>
+    <string name="my_themes_web_windows">Вікна</string>
+    <string name="my_themes_web_glow">Сяйво навколо виділення</string>
+    <string name="my_themes_web_add">Додати до Nuvio</string>
+    <string name="my_themes_web_save">Зберегти, щоб поділитися</string>
+</resources>

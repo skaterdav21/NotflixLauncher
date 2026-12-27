@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"שרת"</string>
+    <string name="account_server_subtitle">"בשימוש: %1$s. התחברו לשרת Nuvio פרטי או חזרו לקודם."</string>
+    <string name="account_server_official">"השרת הרשמי של Nuvio"</string>
+</resources>

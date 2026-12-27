@@ -124,4 +124,19 @@
     <string name="iptv_gx_logo_phone_title">Logo für %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Füge die Webadresse des Logos ein (ein Bildlink, der auf .png, .jpg, .svg… endet) und tippe dann auf „An TV senden“.</string>
     <string name="iptv_gx_logo_not_address">Das ist keine Webadresse (sie sollte mit http:// oder https:// beginnen). Versuch es erneut von deinem Handy.</string>
+    <string name="iptv_gx_playlist">"Wiedergabeliste"</string>
+    <string name="iptv_gx_logo_src_library">"Bibliothek %1$s"</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d Favorit in dieser Gruppe"</item>
+        <item quantity="other">"%d Favoriten in dieser Gruppe"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d Sender kopieren nach…"</item>
+        <item quantity="other">"%d Sender kopieren nach…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d Sender nach %2$s kopiert"</item>
+        <item quantity="other">"%1$d Sender nach %2$s kopiert"</item>
+    </plurals>
 </resources>

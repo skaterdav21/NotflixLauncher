@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_remove">"Entfernen"</string>
+    <string name="tracking_ratings_title">"Bewertungen"</string>
+    <string name="rating_rate">"Bewerten"</string>
+    <string name="rating_your_rating">"Deine Bewertung"</string>
+    <string name="rating_rate_episode">"Folge bewerten"</string>
+    <string name="rating_rated">"Bewertet: %1$s/10"</string>
+    <string name="rating_value">"%1$s von 10"</string>
+    <string name="rating_syncs_to">"Wird mit %1$s synchronisiert"</string>
+    <string name="rating_saved">"Bewertung gespeichert"</string>
+    <string name="rating_removed">"Bewertung entfernt"</string>
+    <string name="rating_failed">"Bewertung bei %1$s konnte nicht geändert werden"</string>
+    <string name="tracking_ratings_subtitle">"Wo deine Bewertungen gespeichert und angezeigt werden"</string>
+    <string name="tracking_ratings_dialog_subtitle">"Bewerte Titel auf der Detailseite. Gespeichert und angezeigt wird im gewählten Dienst."</string>
+    <string name="tracking_ratings_off_description">"Den Bewerten-Button ausblenden."</string>
+    <string name="tracking_ratings_simkl_description">"Filme und Serien bewerten. Ein bewerteter Titel, der nicht in deinen Simkl-Listen ist, wird hinzugefügt."</string>
+    <string name="tracking_ratings_mdblist_description">"Filme, Serien und Folgen bewerten."</string>
+    <string name="tracking_ratings_trakt_description">"Filme, Serien und Folgen bewerten."</string>
+</resources>

@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Miniaturi la derulare</string>
     <string name="playback_section_seek_thumbnails_desc">Imagini de previzualizare deasupra barei de derulare cât timp derulezi</string>
     <string name="iptv_thumbs_title">Miniaturi la derulare</string>
-    <string name="iptv_thumbs_subtitle">Arată o imagine de previzualizare deasupra barei de derulare cât timp derulezi. Imaginile sunt create pe acest televizor, din video în sine</string>
-    <string name="iptv_thumbs_works_on">\"Funcționează pe: filme și emisiuni în playerul principal (inclusiv linkuri HLS transmise în flux), înregistrările tale, reluări și rezumate sportive, catch-up și derularea înapoi a Live TV (bufferul de pauză).\\nCatch-up: imaginile provin din partea salvată cu Faster Catch-Up Skipping sau direct de la furnizor pentru catch-up transmis în flux (HLS).\\nNu funcționează pe: torrente, linkuri DASH sau fluxuri protejate.\"</string>
+    <string name="iptv_thumbs_subtitle">Arată o imagine de previzualizare deasupra barei de derulare cât timp derulezi. Imaginile sunt create pe acest dispozitiv, din video în sine</string>
+    <string name="iptv_thumbs_works_on">"Funcționează pe: filme și emisiuni în playerul principal (inclusiv linkuri HLS transmise în flux), înregistrările tale, reluări și rezumate sportive, catch-up și derularea înapoi a Live TV (bufferul de pauză).\nCatch-up: imaginile provin din partea salvată cu Faster Catch-Up Skipping sau direct de la furnizor pentru catch-up transmis în flux (HLS).\nNu funcționează pe: torrente, linkuri DASH sau fluxuri protejate."</string>
     <string name="iptv_thumbs_low_memory_note">Acest dispozitiv are memorie limitată. Miniaturile pot cauza sacadări. Dacă se întâmplă, se opresc singure, iar bara de derulare îți arată asta.</string>
     <string name="iptv_thumbs_include_4k">Include 4K și HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Face miniaturi și pentru videoclipuri 4K și HDR. Pornește activat pe dispozitivele cu multă memorie și dezactivat pe cele mai slabe, dar îl poți activa oriunde și îl poți încerca. Miniaturile 4K pot sacada sau pot să nu funcționeze pe dispozitivele mai slabe și folosesc mai multe date. Imaginile videoclipurilor HDR pot părea spălăcite. Linkurile transmise în flux folosesc versiunea lor cea mai mică, așa că pentru ele rareori contează</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Formatul acestui videoclip nu poate face miniaturi pe acest dispozitiv</string>
     <string name="iptv_thumbs_msg_open_failed">Acest videoclip nu a putut fi deschis pentru miniaturi</string>
     <string name="iptv_thumbs_msg_catchup_stream">Fără miniaturi pentru acest flux de reluare</string>
-    <string name="iptv_thumbs_msg_one_decoder">Fără miniaturi: acest TV are nevoie de singurul său decodor video pentru videoclip</string>
+    <string name="iptv_thumbs_msg_one_decoder">Fără miniaturi: acest dispozitiv are nevoie de singurul său decodor video pentru videoclip</string>
+    <string name="iptv_thumbs_msg_4k_off">Miniaturi 4K dezactivate în setări</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Miniaturile de căutare sunt întrerupte pentru a menține redarea fluidă (memorie redusă)</string>
+    <string name="iptv_thumbs_msg_youtube">Nicio miniatură pentru videoclipuri YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Cheie API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Arată imagini gata făcute de la seekr.tv când există, inclusiv pentru torrente. Ai nevoie de propria cheie gratuită de la seekr.tv. Seekr vede ce titluri redai</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nu a acceptat această cheie sau nu poate fi contactat</string>
 </resources>

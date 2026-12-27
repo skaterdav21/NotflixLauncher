@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"לחצו לחיצה ארוכה על משחק כדי לצפות בו כאן בזמן הדפדוף. הקשה פותחת את פרטי המשחק."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"לחצו לחיצה ארוכה על משחק כדי לצפות בו כאן בזמן הדפדוף."</string>
+    <string name="sportsui_on_channel_hold_touch">"ב-%1$s  ·  לחיצה ארוכה לצפייה כאן"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"ב-%1$d מהערוצים שלכם  ·  לחיצה ארוכה לצפייה כאן"</string>
+    <string name="sportsui_finished_ok_results_touch">"הסתיים  ·  הקשה: תוצאות, תקצירים ושידורים חוזרים"</string>
+    <string name="sportsui_not_found_ok_page_touch">"עוד לא נמצא בערוצים שלכם  ·  הקשה: עמוד המשחק"</string>
+    <string name="sportsui_team_card_touch">"הקישו על קבוצה לכרטיס שלה"</string>
+    <string name="sportsui_networks_hint_touch">"הקשה: צפייה  ·  לחיצה ארוכה: עותקים אחרים, בחירת ערוץ"</string>
+    <string name="sportsui_ok_stop_following_touch">"הקישו על אחד כדי להפסיק לעקוב"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"אין הקלטות מתוזמנות. במדריך, לחצו לחיצה ארוכה על תוכנית ובחרו הקלטה."</string>
+    <string name="iptv_recui_empty_series_touch">"אין סדרות להקלטה. במדריך, לחצו לחיצה ארוכה על תוכנית ובחרו הקלטת סדרה."</string>
+    <string name="iptv_recordings_guide_hold_touch">"במדריך Live TV, לחצו לחיצה ארוכה על תוכנית ובחרו הקלטה או הקלטת סדרה. עם + הקלטה חדשה אפשר לתזמן לפי שעה או מילת מפתח."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"לביטול, לחצו לחיצה ארוכה על ההקלטה הזו"</string>
+    <string name="iptv_calendar_hold_more_touch">"לחיצה ארוכה  אפשרויות נוספות"</string>
+    <string name="iptv_calendar_show_again_touch">"הקשה: הצגה מחדש בלוח השנה"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"הקשה מנגנת (או מקליטה, אם זה עוד לא התחיל שם) · לחיצה ארוכה להקלטה"</string>
+    <string name="iptv_calendar_forget_touch">"הקשה: לשכוח (לוח השנה יבחר שוב את הערוץ בעצמו)"</string>
+    <string name="iptv_gx_empty_search_touch">"הקישו על קבוצות מעל הערוצים ואז על חיפוש."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"מאז שהאפליקציה נפתחה."</string>
+    <string name="nutube_hold_like_touch">"לחיצה ארוכה על תגובה כדי לסמן אהבתי."</string>
+    <string name="home_rows_option_hold_page_touch">"לחיצה ארוכה לעמוד המשחק"</string>
+    <string name="home_rows_option_hold_play_touch">"לחיצה ארוכה לניגון המשחק מיד"</string>
+    <string name="nutube_tab_order_hint_touch">"הקישו על כרטיסייה כדי להרים אותה, ואז על המקום הרצוי."</string>
+    <string name="mobile_more">"עוד"</string>
+    <string name="mobile_switch_profile">"החלפת פרופיל"</string>
+    <string name="mobile_move_hint_touch">הקישו על המקום שאליו זה אמור לעבור.</string>
+    <string name="mobile_order_hint_touch">הקישו על פריט כדי להרים אותו, ואז על המקום שאליו הוא אמור לעבור.</string>
+    <string name="pip_size_sub_touch">גודל החלון הקטן, עבור nuTube ושידור חי. הקישו עליו כדי לראות את הלחצנים: השהיה, מסך מלא, הזזה וסגירה.</string>
+</resources>

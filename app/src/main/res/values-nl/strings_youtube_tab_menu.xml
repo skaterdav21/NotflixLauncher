@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Verbergen"</string>
+    <string name="nutube_tab_hide_description">"Terughalen via Instellingen › nuTube › Zichtbare tabbladen"</string>
+    <string name="nutube_tab_move_hint">"Verplaats het met links en rechts en druk op OK om het neer te zetten"</string>
+</resources>

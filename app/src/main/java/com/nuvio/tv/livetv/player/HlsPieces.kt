@@ -189,7 +189,7 @@ internal object HlsPieces {
     /** A local master playlist joining the saved picture and sound playlists. */
     fun writeMaster(file: File, choice: Choice, videoName: String, audioName: String) {
         val lang = choice.audioLanguage?.let { ",LANGUAGE=\"$it\"" } ?: ""
-        val text = "#EXTM3U\n#EXT-X-VERSION:6\n" +
+        val text = "#EXTM3U\n#EXT-X-VERSION:6\n" + // theme-check: ok (a playlist file)
             "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"aud\",NAME=\"Audio\"$lang,DEFAULT=YES,AUTOSELECT=YES,URI=\"$audioName\"\n" +
             "#EXT-X-STREAM-INF:${choice.streamAttrs},AUDIO=\"aud\"\n$videoName\n"
         writeAtomically(file, text)

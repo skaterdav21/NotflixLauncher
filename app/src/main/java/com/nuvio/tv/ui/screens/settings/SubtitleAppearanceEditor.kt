@@ -125,6 +125,7 @@ private fun SubtitleAppearanceControls(
     Box(modifier = modifier) {
         LazyColumn(
             state = listState,
+            modifier = Modifier.settingsArrowRoom(listState),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)
         ) {
@@ -360,7 +361,7 @@ private fun SubtitleAppearancePreview(
             text = AnnotatedString(stringResource(R.string.sub_preview_text)),
             style = style,
             textSizePx = textSizePx,
-            fontFamily = rememberSubtitleFontFamily(style.fontId),
+            fontFamily = rememberSubtitleFontFamily(style.fontId), // theme-check: ok: a preview in the chosen font
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xl)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Odtwórz jako następny</string>
+    <string name="nutube_queue_add">Dodaj do kolejki</string>
+    <string name="nutube_queue_remove">Usuń z kolejki</string>
+    <string name="nutube_queue_added">Dodano do kolejki</string>
+    <string name="nutube_queue_play">Odtwórz kolejkę</string>
+    <string name="nutube_share">Udostępnij</string>
+</resources>

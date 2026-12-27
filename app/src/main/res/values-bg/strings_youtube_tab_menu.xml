@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Скриване"</string>
+    <string name="nutube_tab_hide_description">"Връща се от Настройки › nuTube › Видими раздели"</string>
+    <string name="nutube_tab_move_hint">"Преместете го с наляво и надясно и натиснете OK, за да го пуснете"</string>
+</resources>

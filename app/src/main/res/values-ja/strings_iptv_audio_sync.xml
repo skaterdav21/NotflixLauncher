@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">同期済み</string>
     <string name="iptv_audio_sync_reset">音声の同期をリセット</string>
     <string name="iptv_audio_sync_settings">チャンネルごとの音声同期</string>
-    <string name="iptv_audio_sync_settings_hint">視聴中に設定：⚙ › 音声 › 音声の同期。このテレビでチャンネルごとに保存</string>
+    <string name="iptv_audio_sync_settings_hint">視聴中に設定：⚙ › 音声 › 音声の同期。このデバイスでチャンネルごとに保存</string>
     <string name="iptv_audio_sync_none">なし</string>
     <string name="iptv_audio_sync_reset_all">%1$dチャンネル · すべてリセット</string>
 </resources>

@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Salvează</string>
+    <string name="live_tv_list_channels_title">"Canale din liste"</string>
+    <string name="live_tv_list_channels_description">"Un canal din liste redă titlurile din listele bifate, unul după altul, ca TV în direct. Serialele continuă cu episodul următor."</string>
+    <string name="live_tv_list_channel_new">"Canal din liste nou"</string>
+    <string name="live_tv_list_channel_edit">"Editează canalul din liste"</string>
+    <string name="live_tv_list_channel_name_hint">"Numele canalului (opțional)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Listele din acest canal"</string>
+    <string name="live_tv_list_channel_loading_lists">"Se caută listele tale…"</string>
+    <string name="live_tv_list_channel_no_lists">"Nu s-au găsit liste. Instalează un addon cu cataloage sau creează o colecție."</string>
+    <string name="live_tv_list_channel_delete">"Șterge canalul"</string>
+    <string name="live_tv_list_channel_none">"Încă nu există canale din liste"</string>
+    <string name="live_tv_list_channel_summary">"%1$d liste"</string>
+    <string name="live_tv_list_finding">"Se caută un stream pentru %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox descarcă %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Canalul nu a putut fi redat: %1$s"</string>
 </resources>

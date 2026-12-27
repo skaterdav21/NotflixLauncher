@@ -126,4 +126,23 @@
     <string name="iptv_gx_logo_phone_title">Логотип для %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Вставте веб-адресу логотипа (посилання на зображення, що закінчується на .png, .jpg, .svg…), потім натисніть «Надіслати на ТБ».</string>
     <string name="iptv_gx_logo_not_address">Це не веб-адреса (має починатися з http:// або https://). Спробуйте знову з телефону.</string>
+    <string name="iptv_gx_logo_src_library">"Бібліотека %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d обраний у цій групі"</item>
+        <item quantity="few">"%d обрані в цій групі"</item>
+        <item quantity="many">"%d обраних у цій групі"</item>
+        <item quantity="other">"%d обраного в цій групі"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Копіювати %d канал у…"</item>
+        <item quantity="few">"Копіювати %d канали в…"</item>
+        <item quantity="many">"Копіювати %d каналів у…"</item>
+        <item quantity="other">"Копіювати %d каналу в…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Скопійовано %1$d канал у %2$s"</item>
+        <item quantity="few">"Скопійовано %1$d канали в %2$s"</item>
+        <item quantity="many">"Скопійовано %1$d каналів у %2$s"</item>
+        <item quantity="other">"Скопійовано %1$d каналу в %2$s"</item>
+    </plurals>
 </resources>

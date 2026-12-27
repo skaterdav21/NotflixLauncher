@@ -9,19 +9,35 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Clock & Weather): Home's top bar and
- * Ambient Mode, each with its own clock and weather switch. Everything shows by default; only what was switched off is
- * stored, in the same file as [LauncherClockFormat] so Settings Sync carries it to the other TVs.
+ * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Quick Settings Bar): Home's top bar and
+ * Ambient Mode, each with its own clock and weather switch. What was changed from the stock look is stored in the same
+ * file as [LauncherClockFormat] so Settings Sync carries it to the other TVs. The top bar's keys ("info_bar_hide_…")
+ * were new in 1.2.6, with its new stock look; the older "hide_…" ones are carried over ([InfoBarCarryOver]).
  */
 internal object LauncherClockVisibility {
-    enum class Spot(val key: String) {
-        HOME_CLOCK("hide_home_clock"),
-        HOME_WEATHER("hide_home_weather"),
+    enum class Spot(val key: String, val hiddenByStock: Boolean = false) {
+        HOME_CLOCK("info_bar_hide_clock"),
+        HOME_WEATHER("info_bar_hide_weather"),
         AMBIENT_CLOCK("hide_ambient_clock"),
         AMBIENT_WEATHER("hide_ambient_weather"),
 
-        /** The bell button in Home's top bar. Switched off, the notifications show in the gear panel instead. */
-        NOTIFICATIONS_BUTTON("hide_notifications_button")
+        /** The bell button in Home's top bar. Hidden, the notifications show in the gear panel, with a dot on its button. */
+        NOTIFICATIONS_BUTTON("info_bar_hide_notifications", hiddenByStock = true),
+
+        /** The VPN badge in Home's top bar while the VPN is on. */
+        HOME_VPN_BADGE("info_bar_hide_vpn"),
+
+        /** The spot for Now Playing and the teams' score in Home's top bar. */
+        HOME_NOW_PLAYING("info_bar_hide_now_playing"),
+
+        /** The TV inputs button in Home's top bar. Hidden, the gear panel has a tile for them. */
+        HOME_TV_INPUTS("info_bar_hide_tv_inputs", hiddenByStock = true),
+
+        /** The profile picture being Home's settings button. Switched off, the bar has a gear and the profile apart. */
+        PROFILE_AS_SETTINGS("info_bar_separate_profile"),
+
+        /** The profile's own button in Home's top bar, while it is apart from the settings button. */
+        HOME_PROFILE("info_bar_hide_profile")
     }
 
     private const val PREFS = "launcher_clock"
@@ -29,9 +45,10 @@ internal object LauncherClockVisibility {
     val flow: StateFlow<Set<Spot>?> = _hidden
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .also { InfoBarCarryOver.run(context, it) }
 
     fun hidden(context: Context): Set<Spot> = _hidden.value
-        ?: Spot.entries.filter { prefs(context).getBoolean(it.key, false) }.toSet().also { _hidden.value = it }
+        ?: Spot.entries.filter { prefs(context).getBoolean(it.key, it.hiddenByStock) }.toSet().also { _hidden.value = it }
 
     fun isShown(context: Context, spot: Spot): Boolean = spot !in hidden(context)
 

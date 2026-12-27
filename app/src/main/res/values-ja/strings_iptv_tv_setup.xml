@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"このテレビ向けに設定"</string>
+    <string name="tv_setup_title">"このデバイス向けに設定"</string>
     <string name="tv_setup_desc">"本体、画面、音響システムを調べて設定を提案します。"</string>
     <string name="tv_setup_intro">"本体、画面、音響システムが対応しているものを読み取り、理由付きで設定を提案します。読み取れた情報に基づく提案だけが適用されます。元に戻すですべて元通りになります。"</string>
-    <string name="tv_setup_checking">"このテレビを確認中…"</string>
+    <string name="tv_setup_checking">"このデバイスを確認中…"</string>
     <string name="tv_setup_fact_memory">"メモリ: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"画面: %1$s、%2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"お好みで"</string>
     <string name="tv_setup_check_yourself">"ご自身で確認"</string>
     <string name="tv_setup_apply_title">"すべての提案を適用"</string>
-    <string name="tv_setup_apply_none">"すべてこのテレビに合っています。"</string>
+    <string name="tv_setup_apply_none">"すべてこのデバイスに合っています。"</string>
     <string name="tv_setup_undo_title">"元に戻す"</string>
     <string name="tv_setup_undo_subtitle">"前回の「すべて適用」で変えた設定を元に戻します。"</string>
     <string name="tv_setup_recheck_title">"もう一度確認"</string>
@@ -68,4 +68,13 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"%d 件変更"</item>
     </plurals>
+    <string name="best_match_title">"最適な一致"</string>
+    <string name="best_match_sub">"作品のページを開くとすぐにソースを探し、このデバイスに最適なものを選んで、再生を押すころには準備を済ませます。選んだものは作品名の下と、ソース一覧の先頭の「最適なものを再生」に表示されます。検索されると追加や取得をするアドオンがある場合はオフにしてください。"</string>
+    <string name="load_before_play_title">再生前に読み込む</string>
+    <string name="load_before_play_sub">作品ページを開いている間に、選ばれた動画の最初の数秒を読み込み、再生を押したときに早く始まるようにします。再生しなくても少しデータを使います。モバイルデータでは読み込みません。</string>
+    <string name="switch_sources_that_stop_title">"止まりがちなソースを切り替える"</string>
+    <string name="switch_sources_that_stop_sub">"視聴中にソースが止まったり何度も途切れたりすると、Nuvioがほかのソースをテストし、より速いソースで同じ位置から続けます。自分で選んだソースの場合は、先に確認します。"</string>
+    <string name="source_stops_title">"このソースは何度も止まっています"</string>
+    <string name="source_stops_body">"読み込みが追いついていません。別のソースなら、同じ位置からよりスムーズに再生できるかもしれません。"</string>
+    <string name="source_stopped_switched">"前のソースが何度も止まったため、別のソースを再生しています。"</string>
 </resources>

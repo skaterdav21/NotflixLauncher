@@ -4,6 +4,7 @@
     <string name="iptv_crash_freeze_recovered">Zawieszenie startu filmu naprawione</string>
     <string name="iptv_crash_slow_start">Wolny start filmu</string>
     <string name="iptv_crash_stopped">Notflix Launcher zatrzymało się</string>
-    <string name="iptv_crash_restart">Uruchom aplikację ponownie</string>
+    <string name="iptv_crash_restart">Uruchom ponownie</string>
     <string name="iptv_crash_close">Zamknij</string>
+    <string name="iptv_crash_how_to_send">"Aby wysłać ten raport: połącz telefon z tą samą siecią Wi-Fi co telewizor, zeskanuj kod aparatem, dotknij Kopiuj krótki raport i wklej go do wiadomości. Brak Wi-Fi? Zrób zdjęcie tego ekranu. Przewijaj górą/dołem."</string>
 </resources>

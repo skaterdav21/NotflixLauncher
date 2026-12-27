@@ -21,8 +21,8 @@ data class Player(
     /** Age today, from a birth date like 1994-10-14. */
     fun age(): Int? = runCatching { ChronoUnit.YEARS.between(LocalDate.parse(born), LocalDate.now()).toInt() }.getOrNull()?.takeIf { it in 10..70 }
 
-    /** A smaller copy of the photo (TheSportsDB makes /small ones, 250 pixels). */
-    fun smallPhoto(): String? = photo?.let { if (it.endsWith("/small") || it.endsWith("/medium") || it.endsWith("/tiny")) it else "$it/small" }
+    /** A smaller copy of the photo (TheSportsDB makes /small ones, 250 pixels; others are used as they are). */
+    fun smallPhoto(): String? = photo?.let { if ("thesportsdb.com" !in it || it.endsWith("/small") || it.endsWith("/medium") || it.endsWith("/tiny")) it else "$it/small" }
 
     fun initials(): String = name.split(' ').filter { it.isNotBlank() }.let { w ->
         (w.firstOrNull()?.take(1).orEmpty() + (if (w.size > 1) w.last().take(1) else "")).uppercase()
@@ -36,7 +36,16 @@ internal object SportsPlayers {
     /** A team in players/index.json. */
     data class Entry(val id: String, val name: String, val others: List<String>, val league: String)
 
+    private fun sportOf(league: String): String = league.substringBefore('/', "")
+
+    /** The teams in the list, without those whose id two sports share: the file under it is only one of them. */
     fun parseIndex(raw: String): List<Entry> {
+        val all = readIndex(raw)
+        val shared = all.groupBy { it.id }.filterValues { same -> same.distinctBy { sportOf(it.league) }.size > 1 }.keys
+        return all.filter { it.id !in shared }
+    }
+
+    private fun readIndex(raw: String): List<Entry> {
         val a = JSONObject(raw).optJSONArray("teams") ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val o = a.optJSONObject(i) ?: return@mapNotNull null
@@ -63,8 +72,15 @@ internal object SportsPlayers {
             team.fullName.takeIf { it.isNotBlank() }, team.name,
             team.location?.takeIf { it.isNotBlank() }?.let { "$it ${team.name}" }
         ).map { SportsCatalog.norm(it) }.distinct()
-        val hits = index.filter { e -> (listOf(e.name) + e.others).any { SportsCatalog.norm(it) in wanted } }
+        val sport = SportsCatalog.league(team.leagueId)?.sport
+        val hits = index.filter { e ->
+            // Racing Club plays football and rugby: a league the app knows must be the team's own sport.
+            val theirs = SportsCatalog.league(e.league)?.sport
+            (theirs == null || sport == null || theirs == sport) &&
+                (listOf(e.name) + e.others).any { SportsCatalog.norm(it) in wanted }
+        }
         if (hits.size <= 1) return hits.firstOrNull()
+        hits.firstOrNull { it.league == team.leagueId }?.let { return it }
         val league = SportsCatalog.norm(SportsCatalog.league(team.leagueId)?.name.orEmpty())
         return hits.firstOrNull { SportsCatalog.norm(it.league).let { l -> league.isNotBlank() && (l.contains(league) || league.contains(l)) } }
             ?: hits.firstOrNull { it.name.equals(team.fullName, ignoreCase = true) } ?: hits.first()

@@ -1,4 +1,4 @@
-// Launcher layer's Gradle settings, applied from the end of build.gradle.kts (see LAUNCHER_RULES.md).
+// Launcher layer's Gradle settings, applied from the end of build.gradle.kts (see docs/LAUNCHER_RULES.md).
 // Nuvio One's build.gradle.kts keeps its own values; this script overrides what the launcher changes,
 // so a Nuvio One update to build.gradle.kts rarely conflicts with us.
 //
@@ -14,6 +14,8 @@ def launcherOwner = slash >= 0 ? launcherUpdateRepo.substring(0, slash) : ""
 def launcherRepoName = slash >= 0 ? launcherUpdateRepo.substring(slash + 1) : ""
 android.defaultConfig.buildConfigField("String", "GITHUB_OWNER", "\"${launcherOwner}\"".toString())
 android.defaultConfig.buildConfigField("String", "GITHUB_REPO", "\"${launcherRepoName}\"".toString())
+// Discover, taken from Nuvio Arc; false leaves it out of the menu, Home and Settings.
+android.defaultConfig.buildConfigField("boolean", "DISCOVER_ENABLED", "true")
 
 // App ids. These run after build.gradle.kts's own onVariants callbacks, so the last set() wins.
 androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
@@ -88,7 +90,7 @@ android.buildTypes.configureEach { buildType ->
     android.sourceSets.maybeCreate(buildType.name).manifest.srcFile("src/launcher/AndroidManifest.xml")
 }
 
-// ---- APK size (see "APK size" in LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
+// ---- APK size (see "APK size" in docs/LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
 def launcherTestAbi = (project.findProperty("livetvTestAbi") as String)?.trim()
 def jniLibs = android.packaging.jniLibs
 // TV boxes are ARM: no x86 copies, even in the all-in-one APK. Kept only for an x86_64 (emulator) test APK.
@@ -130,6 +132,10 @@ if (!file("src/main/java/com/nuvio/tv/core/usenet").exists()) {
     jniLibs.excludes.add("lib/*/libnuvio_usenet.so")
     tasks.matching { it.name.startsWith("buildUsenet") }.configureEach { enabled = false }
 }
+// BouncyCastle's tables for a post-quantum signature (Picnic) that nothing here uses.
+android.packaging.resources.excludes.add("org/bouncycastle/pqc/crypto/picnic/**")
+// Every language but English in compressed files instead of resources.arsc.
+apply(from: "language-packs.gradle")
 // The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
 // saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
 if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
@@ -141,7 +147,7 @@ def isSherpaAar = { dep -> dep instanceof FileCollectionDependency && dep.files.
 configurations.named("implementation").configure { conf -> conf.dependencies.removeAll(conf.dependencies.findAll(isSherpaAar)) }
 tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled = false }
 
-// ---- Build speed (CLEANUP_PLAN Step 8). ----
+// ---- Build speed. ----
 // Debug builds aren't debuggable unless -Pdebuggable=true, so Android runs release lint (lint-vital) on them too: 2.7 of
 // a one-line change's 3.3 minutes. Local and cloud debug builds skip it, in the library modules too; CI (the PR build)
 // and release builds keep it.
@@ -149,6 +155,10 @@ if (providers.environmentVariable("CI").orNull != "true") {
     rootProject.allprojects { p ->
         p.tasks.matching { it.name.startsWith("lintVital") && it.name.endsWith("Debug") }.configureEach { enabled = false }
     }
+}
+// Test builds (-PlivetvTestBuild=true) leave it out as well, 3 to 5 minutes on GitHub: real releases run it.
+if ((project.findProperty("livetvTestBuild") as String)?.toBoolean() == true) {
+    rootProject.allprojects { p -> p.tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }
 }
 // vpn-android keeps its CMake state in .cxx but its fetched OpenVPN sources under build/, which clean deletes. CMake
 // then took the sources as fetched and ran git in an empty folder, reaching this repository: the next build failed.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Вилучити з обраних категорій</string>
+    <string name="live_category_favorite">Додати в обрані категорії</string>
+    <string name="live_leagues_top">Топ-ліги</string>
+    <string name="live_leagues_international">Міжнародні та континентальні кубки</string>
+    <string name="live_leagues_club_cups">Клубні кубки</string>
+    <string name="live_leagues_national">Турніри збірних</string>
+    <string name="live_leagues_domestic">Топ-ліги та кубки країн</string>
+    <string name="live_leagues_womens_football">Жіночий футбол</string>
+    <string name="live_leagues_all_mens">Усі чоловічі турніри</string>
+    <string name="live_leagues_all_womens">Усі жіночі турніри</string>
+    <string name="live_leagues_mens">Чоловічі турніри</string>
+    <string name="live_leagues_womens">Жіночі турніри</string>
+    <string name="live_leagues_hide_all">Сховати всі турніри</string>
+    <string name="live_leagues_show_all">Показати всі турніри</string>
+    <string name="live_in_the_bar">На панелі</string>
+    <string name="live_not_in_the_bar">Не на панелі</string>
+    <string name="live_official_trailer">Офіційний трейлер</string>
+    <string name="live_next_event">НАСТУПНА ПОДІЯ · %1$s</string>
+    <string name="live_showing_it">ПОКАЗУЄ</string>
+    <string name="live_maybe_showing">МОЖЛИВО</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">На цьому пристрої немає системного вибору файлів. Спробуйте «На цьому пристрої».</string>
+</resources>

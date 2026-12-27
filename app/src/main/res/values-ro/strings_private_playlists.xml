@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Anulează"</string>
+    <string name="iptv_private_playlists_title">"Playlisturile din acest profil"</string>
+    <string name="iptv_private_playlists_shared_sub">"Comune cu celelalte profiluri. Alege Proprii ca playlisturile, conectările și ghidurile acestui profil să fie doar ale lui."</string>
+    <string name="iptv_private_playlists_own_sub">"Doar acest profil își vede playlisturile, conectările și ghidurile și nu le vede pe cele comune."</string>
+    <string name="iptv_private_playlists_shared">"Comune"</string>
+    <string name="iptv_private_playlists_own">"Proprii"</string>
+    <string name="iptv_private_playlists_to_own_message">"Acest profil va vedea doar playlisturile și ghidurile adăugate cât timp este folosit, iar niciun alt profil nu le va vedea, nici în Live TV, nici aici în Setări. Numerele, numele canalelor și potrivirile din ghid rămân comune."</string>
+    <string name="iptv_private_playlists_copy">"Proprii, pornind cu o copie a celor comune"</string>
+    <string name="iptv_private_playlists_empty">"Proprii, pornind de la zero"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Acest profil va vedea din nou playlisturile comune. Cele adăugate ca proprii rămân, tot doar pentru el."</string>
+    <string name="iptv_private_playlists_share">"Folosește playlisturile comune"</string>
+</resources>

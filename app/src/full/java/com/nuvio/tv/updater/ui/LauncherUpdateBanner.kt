@@ -51,16 +51,27 @@ import com.nuvio.tv.R
 import com.nuvio.tv.updater.UpdateUiState
 import com.nuvio.tv.updater.model.AppUpdate
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.fillMaxHeight
+import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
 
-/** How long the "updated" banner stays before closing by itself. */
+/** How long the "updated" notice stays before closing by itself. */
 private const val AUTO_DISMISS_MS = 20_000
 
 /**
- * Updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
- *  - a new version: Download / Install, Release notes and Close (download progress fills the banner);
- *  - just updated ([installedNotes] set): "Updated to …", Release notes and Dismiss, closing by itself after 20 seconds,
- *    with a thin bar along the bottom running down right to left. The time pauses while the banner has the highlight.
- * The banner doesn't take the highlight; Up from the top of a page reaches it.
+ * An update as a Nuvio dialog in front of the page (it was a banner across the top, as in base Nuvio, that never
+ * took the highlight: Up from the top of a page reached it, and backing out of a page under it could leave nothing
+ * focused and the remote dead). Two kinds:
+ *  - a new version: Download, then Install, with the highlight on it as it opens; Release notes; Close. Download
+ *    progress shows as a bar. Back is Close (this version isn't offered again unless asked for in Settings; a
+ *    finished download brings it back);
+ *  - just updated ([justInstalled]): "Updated to …", Release notes and Dismiss, closing by itself after 20 seconds,
+ *    with a thin bar running down. The time holds while its release notes are open.
+ * A dialog has its own window, so the page keeps its highlight and gets it back when this closes.
  */
 @Composable
 internal fun LauncherUpdateBanner(
@@ -76,7 +87,6 @@ internal fun LauncherUpdateBanner(
     paused: Boolean = false
 ) {
     val context = LocalContext.current
-    var hasFocus by remember { mutableStateOf(false) }
     val downloading = state?.isDownloading == true
     val progress by animateFloatAsState(
         targetValue = if (downloading) (state?.downloadProgress ?: 0f).coerceIn(0f, 1f) else 0f,
@@ -86,7 +96,7 @@ internal fun LauncherUpdateBanner(
     val title = if (justInstalled) {
         stringResource(R.string.update_banner_updated_to, update.tag)
     } else {
-        listOfNotNull(update.tag, update.assetSizeBytes?.let { Formatter.formatShortFileSize(context, it) }).joinToString(" • ")
+        listOfNotNull(stringResource(R.string.update_available), update.tag).joinToString(" · ")
     }
     val subtitle = when {
         justInstalled -> stringResource(R.string.update_banner_see_notes)
@@ -97,112 +107,70 @@ internal fun LauncherUpdateBanner(
         state?.downloadedApkPath != null && state.optimizeDuringInstall && state.optimizeDuringInstallSupported ->
             stringResource(if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) R.string.update_ready_closes_and_reopens else R.string.update_ready_closes)
         state?.downloadedApkPath != null -> stringResource(R.string.update_download_complete)
-        else -> stringResource(R.string.update_available)
+        else -> update.assetSizeBytes?.let { Formatter.formatShortFileSize(context, it) }
     }
     val remaining = remember(update.tag, justInstalled) { Animatable(1f) }
     val currentDismiss by rememberUpdatedState(onDismiss)
     if (justInstalled) {
-        LaunchedEffect(hasFocus, paused) {
-            if (!hasFocus && !paused && remaining.value > 0f) {
+        LaunchedEffect(paused) {
+            if (!paused && remaining.value > 0f) {
                 remaining.animateTo(0f, tween((remaining.value * AUTO_DISMISS_MS).toInt(), easing = LinearEasing))
                 currentDismiss()
             }
         }
     }
-    val fill = NuvioTheme.colors.BackgroundElevated
+    val first = remember { FocusRequester() }
+    LaunchedEffect(update.tag, justInstalled) { first.requestFocusAfterFrames() }
     val accent = NuvioTheme.colors.Secondary
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(fill)
-            .onFocusChanged { hasFocus = it.hasFocus }
+    NuvioDialog(
+        onDismiss = onDismiss,
+        title = title,
+        subtitle = subtitle,
+        width = 560.dp
     ) {
-        // Download progress fills the banner from the left.
-        if (progress > 0f) Box(Modifier.matchParentSize().fillMaxWidth(progress).background(accent.copy(alpha = 0.22f)))
-        Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 32.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            if (justInstalled) {
-                Box(Modifier.size(28.dp).background(NuvioTheme.colors.Success, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
-                }
-            } else {
-                Icon(Icons.Default.CloudDownload, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(28.dp))
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                    subtitle.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (state?.errorMessage != null && !justInstalled) NuvioTheme.colors.Error else NuvioTheme.colors.TextSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            if (!justInstalled && state != null) {
-                BannerButton(
-                    text = stringResource(
-                        when {
-                            downloading -> R.string.update_downloading_ellipsis
-                            state.downloadedApkPath != null -> R.string.update_install
-                            state.errorMessage != null -> R.string.action_retry
-                            else -> R.string.update_download
-                        }
-                    ),
-                    primary = true,
-                    onClick = {
-                        when {
-                            downloading -> Unit
-                            state.downloadedApkPath != null -> onInstall()
-                            else -> onDownload()
-                        }
+        if (downloading) Bar(progress, accent)
+        if (justInstalled) Bar(remaining.value, accent)
+        if (!justInstalled && state != null) {
+            SettingsDialogActionButton(
+                text = stringResource(
+                    when {
+                        downloading -> R.string.update_downloading_ellipsis
+                        state.downloadedApkPath != null -> R.string.update_install
+                        state.errorMessage != null -> R.string.action_retry
+                        else -> R.string.update_download
                     }
-                )
-            }
-            if (update.notes.isNotBlank()) BannerButton(stringResource(R.string.update_release_notes), onClick = onShowReleaseNotes)
-            if (!downloading) {
-                BannerButton(stringResource(if (justInstalled) R.string.update_notes_dismiss else R.string.update_close), onClick = onDismiss)
-            }
-        }
-        if (justInstalled) {
-            // The time left, as a thin bar along the bottom that runs down right to left.
-            Box(
-                Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth(remaining.value)
-                    .height(3.dp)
-                    .background(accent)
+                ),
+                onClick = {
+                    when {
+                        downloading -> Unit
+                        state.downloadedApkPath != null -> onInstall()
+                        else -> onDownload()
+                    }
+                },
+                primary = true,
+                modifier = Modifier.fillMaxWidth().focusRequester(first)
             )
         }
+        if (update.notes.isNotBlank()) {
+            SettingsDialogActionButton(
+                text = stringResource(R.string.update_release_notes),
+                onClick = onShowReleaseNotes,
+                modifier = Modifier.fillMaxWidth().then(if (justInstalled) Modifier.focusRequester(first) else Modifier)
+            )
+        }
+        SettingsDialogActionButton(
+            text = stringResource(if (justInstalled) R.string.update_notes_dismiss else R.string.update_close),
+            onClick = onDismiss,
+            modifier = Modifier.fillMaxWidth().then(if (justInstalled && update.notes.isBlank()) Modifier.focusRequester(first) else Modifier)
+        )
     }
 }
 
+/** A thin bar: download progress, or the time left before the "updated" notice closes. */
 @Composable
-private fun BannerButton(text: String, onClick: () -> Unit, primary: Boolean = false) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.mobileTap(onClick), // TV buttons only take OK: a finger tap on a phone
-        colors = if (primary) {
-            ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.Secondary,
-                focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                contentColor = NuvioTheme.colors.OnSecondary,
-                focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-            )
-        } else {
-            ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                contentColor = NuvioTheme.colors.TextPrimary,
-                focusedContentColor = NuvioTheme.colors.Primary
-            )
-        },
-        shape = ButtonDefaults.shape(RoundedCornerShape(50)),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 8.dp)
-    ) {
-        Text(text, fontWeight = if (primary) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+private fun Bar(fraction: Float, color: androidx.compose.ui.graphics.Color) {
+    Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(NuvioTheme.colors.BackgroundCard)) {
+        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(color))
     }
 }
 

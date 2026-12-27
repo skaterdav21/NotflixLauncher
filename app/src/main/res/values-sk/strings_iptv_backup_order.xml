@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Poradie playlistov a doplnkov"</string>
     <string name="iptv_backup_order_sources_hint">"šípky posunú položku; nové idú na koniec"</string>
     <string name="iptv_backup_order_qualities">"Poradie kvality"</string>
-    <string name="iptv_backup_order_qualities_hint">"dajte FHD nad 4K, ak sa 4K na tomto TV seká"</string>
+    <string name="iptv_backup_order_qualities_hint">"dajte FHD nad 4K, ak sa 4K na tomto zariadení seká"</string>
     <string name="iptv_backup_order_quality_unknown">"Kvalita nie je v názve"</string>
     <string name="iptv_backup_order_reset">"Späť na predvolené poradie"</string>
     <string name="iptv_backup_order_no_sources">"Zatiaľ žiadne playlisty ani doplnky"</string>

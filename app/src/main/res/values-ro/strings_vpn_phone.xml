@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Adaugă de pe telefon"</string>
+    <string name="vpn_phone_send">"Trimite pe televizor"</string>
+    <string name="vpn_phone_add_detail">"Scanează un cod QR, apoi alege pe telefon fișierul WireGuard .conf, OpenVPN .ovpn sau ZIP-ul cu certificate"</string>
+    <string name="vpn_phone_dialog_title">"Adaugă un profil VPN de pe telefon"</string>
+    <string name="vpn_phone_steps">"1. Conectează telefonul la același Wi‑Fi ca acest TV.\n2. Scanează codul cu camera telefonului.\n3. Alege fișierul și atinge Trimite la TV."</string>
+    <string name="vpn_phone_no_network">"Conectează acest TV la Wi‑Fi sau la rețeaua de acasă ca să adaugi un profil VPN de pe telefon."</string>
+    <string name="vpn_phone_waiting">"Se așteaptă telefonul tău…"</string>
+    <string name="vpn_phone_received_tv">"Profil primit. Se salvează…"</string>
+    <string name="vpn_phone_title">"Adaugă un profil VPN"</string>
+    <string name="vpn_phone_heading">"Trimite un profil VPN la TV"</string>
+    <string name="vpn_phone_instructions">"Alege un WireGuard .conf, un OpenVPN .ovpn sau un ZIP cu certificate de la furnizorul VPN. TV-ul îl verifică și îl salvează criptat."</string>
+    <string name="vpn_phone_choose">"Alege un fișier"</string>
+    <string name="vpn_phone_received">"Trimis. Verifică pe TV."</string>
+    <string name="vpn_phone_too_large">"Fișierul este prea mare. Profilurile VPN au sub 1 MB."</string>
+    <string name="vpn_phone_nothing">"Alege mai întâi un fișier."</string>
+    <string name="vpn_phone_private_note">"Fișierul conține cheile tale VPN. Merge direct la TV și nu se salvează nicăieri altundeva."</string>
+</resources>

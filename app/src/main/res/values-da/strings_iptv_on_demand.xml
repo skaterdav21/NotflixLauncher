@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Administrer VOD-grupper</string>
     <string name="iptv_od_fix_scope">Plakat, billeder og detaljer, og hvad den åbner</string>
     <string name="iptv_od_all_playlists">Alle playlister</string>
-    <string name="iptv_od_show_from">VIS ON DEMAND FRA</string>
+    <string name="iptv_od_show_from">Vis On Demand fra</string>
     <string name="iptv_od_playlist">Playliste</string>
     <string name="iptv_od_pl_hidden">Skjult for denne profil</string>
     <string name="iptv_od_pl_both">Film og serier</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Indlæser detaljer…</string>
     <string name="iptv_od_choose_version">Vælg en version</string>
     <string name="iptv_od_play">Afspil</string>
-    <string name="iptv_od_play_version">Afspil · %1$s</string>
     <string name="iptv_od_season">Sæson %1$d</string>
     <string name="iptv_od_no_episodes">Udbyderen har ikke angivet nogen afsnit.</string>
     <string name="iptv_od_download">Download</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Gemmer i %1$s</string>
     <string name="iptv_od_saving_to_free">Gemmer i %1$s · %2$s ledig</string>
     <string name="iptv_od_choose_dl_folder">Vælg downloadmappe</string>
-    <string name="iptv_od_change_folder">Skift mappe</string>
     <string name="iptv_od_no_downloads">Ingen downloads endnu</string>
     <string name="iptv_od_no_downloads_folder">Vælg en downloadmappe, og download derefter film og afsnit fra On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Film og afsnit, du downloader fra On Demand, vises her.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Kø</string>
     <string name="iptv_od_no_movies">Ingen film gemt endnu.</string>
     <string name="iptv_od_no_episodes_saved">Ingen afsnit downloadet endnu.</string>
-    <string name="iptv_od_queue_empty">Intet venter. Downloads, der venter eller ikke blev færdige, vises her.</string>
     <string name="iptv_od_remove_all_of">Fjern alt fra %1$s?</string>
     <string name="iptv_od_episode_count">Afsnit: %1$d</string>
     <string name="iptv_od_episodes_with_files">Afsnit: %1$d, med deres gemte filer</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Gemt · %1$s</string>
     <string name="iptv_od_download_failed">Download mislykkedes</string>
     <string name="iptv_od_progress">%1$s af %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Afsnit</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK for at prøve igen</string>
     <string name="iptv_od_waiting">Venter</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">Downloadmappe</string>
     <string name="iptv_od_dl_folder_hint">Vælg, hvor nye film og afsnit skal gemmes.</string>
     <string name="iptv_od_choose_folder">Vælg mappe</string>
-    <string name="iptv_od_use_browse">Brug Gennemse drev på dette tv.</string>
-    <string name="iptv_od_no_picker">Dette tv har ingen mappevælger.</string>
+    <string name="iptv_od_use_browse">Brug Gennemse drev på denne enhed.</string>
+    <string name="iptv_od_no_picker">Denne enhed har ingen mappevælger.</string>
     <string name="iptv_od_browse_drives">Gennemse drev</string>
     <string name="iptv_od_browse_drives_hint">Intern lagerplads, SD-kort eller USB-drev</string>
-    <string name="iptv_od_no_file_settings">Dette tv åbnede ikke indstillingerne for filadgang.</string>
+    <string name="iptv_od_no_file_settings">Denne enhed åbnede ikke indstillingerne for filadgang.</string>
     <string name="iptv_od_err_choose_episode">Vælg et afsnit at downloade.</string>
     <string name="iptv_od_err_episode_playlist">Vælg et afsnit fra denne playliste.</string>
     <string name="iptv_od_err_choose_folder">Vælg først en downloadmappe.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Ikke forbundet · sæt %1$s i</string>
     <string name="iptv_on_demand_choose_version">Vælg en version</string>
     <string name="iptv_on_demand_choose_version_hint">Din udbyder har denne titel mere end én gang.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serie</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Kunne ikke åbne downloadmappen.</string>
+    <string name="iptv_od_adding_genres">"Tilføjer genrer… %1$s tilbage"</string>
+    <string name="iptv_od_find_in">Find i On Demand</string>
+    <string name="iptv_od_find_none">Intet fundet. Prøv et kortere navn eller det navn, din udbyder bruger.</string>
+    <string name="iptv_ondemand_adding_genres">Tilføjer genrer… %1$,d tilbage</string>
+    <string name="iptv_ondemand_other_category">Andet</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standard</string>
+    <string name="iptv_ondemand_episode_number">Afsnit %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Din udbyder har denne titel mere end én gang.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Kunne ikke åbne downloadmappen.</string>
+    <string name="iptv_od_err_link">Kilden returnerede HTTP %1$d. Vælg kilden igen for at få et nyt link.</string>
+    <string name="iptv_od_err_transfer">Forbindelsen blev afbrudt. Prøv download igen, eller vælg en anden kilde.</string>
+    <string name="iptv_od_err_write">Download kunne ikke gemmes. Tjek ledig plads, og tilslut drevet eller netværksmappen igen.</string>
 </resources>

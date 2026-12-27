@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"اضغط مطوّلًا على مباراة لمشاهدتها هنا أثناء التصفح. النقر يفتح معلومات المباراة."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"اضغط مطوّلًا على مباراة لمشاهدتها هنا أثناء التصفح."</string>
+    <string name="sportsui_on_channel_hold_touch">"على %1$s  ·  اضغط مطوّلًا لمشاهدتها هنا"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"على %1$d من قنواتك  ·  اضغط مطوّلًا لمشاهدتها هنا"</string>
+    <string name="sportsui_finished_ok_results_touch">"انتهت  ·  انقر: النتائج والملخصات والإعادات"</string>
+    <string name="sportsui_not_found_ok_page_touch">"لم يُعثر عليها في قنواتك بعد  ·  انقر: صفحة المباراة"</string>
+    <string name="sportsui_team_card_touch">"انقر على فريق لعرض بطاقته"</string>
+    <string name="sportsui_networks_hint_touch">"انقر: مشاهدة  ·  اضغط مطوّلًا: نسخ أخرى أو اختيار قناة"</string>
+    <string name="sportsui_ok_stop_following_touch">"انقر على أحدها لإلغاء متابعته"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"لا شيء مجدول. في الدليل، اضغط مطوّلًا على برنامج واختر تسجيل."</string>
+    <string name="iptv_recui_empty_series_touch">"لا توجد مسلسلات للتسجيل. في الدليل، اضغط مطوّلًا على برنامج واختر تسجيل المسلسل."</string>
+    <string name="iptv_recordings_guide_hold_touch">"في دليل Live TV، اضغط مطوّلًا على برنامج واختر تسجيل أو تسجيل المسلسل. استخدم + تسجيل جديد للجدولة حسب الوقت أو كلمة مفتاحية."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"للإلغاء، اضغط مطوّلًا على هذا التسجيل"</string>
+    <string name="iptv_calendar_hold_more_touch">"اضغط مطوّلًا  خيارات أكثر"</string>
+    <string name="iptv_calendar_show_again_touch">"انقر: إظهاره في التقويم مجددًا"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"النقر يشغّله (أو يسجّله إن لم يبدأ هناك بعد) · اضغط مطوّلًا للتسجيل"</string>
+    <string name="iptv_calendar_forget_touch">"انقر: نسيانه (يختار التقويم القناة بنفسه مجددًا)"</string>
+    <string name="iptv_gx_empty_search_touch">"انقر على المجموعات فوق القنوات ثم على البحث."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"منذ بدء تشغيل التطبيق."</string>
+    <string name="nutube_hold_like_touch">"اضغط مطوّلًا على تعليق للإعجاب به."</string>
+    <string name="home_rows_option_hold_page_touch">"اضغط مطوّلًا لفتح صفحة المباراة"</string>
+    <string name="home_rows_option_hold_play_touch">"اضغط مطوّلًا لتشغيل المباراة مباشرة"</string>
+    <string name="nutube_tab_order_hint_touch">"اضغط على علامة تبويب لالتقاطها، ثم اضغط على المكان الذي تريد وضعها فيه."</string>
+    <string name="mobile_more">"المزيد"</string>
+    <string name="mobile_switch_profile">"تبديل الملف الشخصي"</string>
+    <string name="mobile_move_hint_touch">المس المكان الذي تريد نقله إليه.</string>
+    <string name="mobile_order_hint_touch">المس عنصرًا لالتقاطه، ثم المس المكان الذي تريد نقله إليه.</string>
+    <string name="pip_size_sub_touch">حجم النافذة الصغيرة في nuTube والبث المباشر. المسها لإظهار أزرارها: إيقاف مؤقت وملء الشاشة ونقل وإغلاق.</string>
+</resources>

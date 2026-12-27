@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="other">"%1$d曲"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="other">"%1$d個のフォルダ"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="other">"%1$d曲 · 続きから再生"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="other">"%1$d曲 · 何度も聴きたくなる曲"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="other">"プレイリスト%1$d件 · このデバイスと YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="other">"アーティスト%1$d組 · YouTube Music でフォロー中"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="other">"%1$d曲 · %2$s · オフライン再生可"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"このデバイスで%1$s"</string>
+    <string name="music_downloads_size_free">"空き%1$s"</string>
+    <string name="music_downloads_active_and_saved">"ダウンロード中 %1$d · このデバイス内 %2$d"</string>
+    <string name="music_emby_page_title">"Embyの音楽"</string>
+    <string name="music_emby_reading_albums">"アルバムを読み込み中…"</string>
+    <string name="music_emby_reading_tracks">"曲を読み込み中…"</string>
+    <string name="music_emby_albums_error">"アルバムを読み込めませんでした。"</string>
+    <string name="music_emby_album_error">"このアルバムを読み込めませんでした。"</string>
+    <string name="music_emby_no_albums">"このサーバーに音楽アルバムはありません。ライブラリがあなたのユーザーに共有されているか確認してください。"</string>
+    <string name="music_emby_no_tracks">"このアルバムには曲がありません。"</string>
+    <string name="music_webdav_root">"ミュージックライブラリ"</string>
+    <string name="music_webdav_folder">"フォルダ"</string>
+    <string name="music_webdav_folder_error">"そのフォルダを読み込めませんでした。"</string>
+    <string name="music_gemini_suggestions_on">"おすすめ オン"</string>
+    <string name="music_gemini_suggestions_off">"おすすめ オフ"</string>
+    <string name="music_gemini_paste_first">"先に Gemini APIキーを貼り付けてください。"</string>
+    <string name="music_gemini_add_first">"先に Gemini APIキーを追加してください。"</string>
+    <string name="music_gemini_key_saved">"Gemini キーを保存しました。"</string>
+    <string name="music_gemini_key_removed">"Gemini キーを削除しました。"</string>
+    <string name="music_gemini_nothing_playable">"今回は Gemini から再生できる曲が返されませんでした。"</string>
+    <string name="music_gemini_updated">"Gemini のおすすめを更新しました。"</string>
+    <string name="music_gemini_failed">"Gemini のおすすめを取得できませんでした。"</string>
+    <string name="music_gemini_cleared">"おすすめを消去しました。"</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="other">"おすすめ%1$d曲の準備完了。%2$d曲は見つかりませんでした。"</item>
+    </plurals>
+    <string name="music_local_needs_access">"音楽ファイルをスキャンするにはストレージへのアクセスが必要です。"</string>
+    <string name="music_local_scan_failed">"ローカルの音楽のスキャンに失敗しました。"</string>
+    <string name="music_source_download">"ダウンロード"</string>
+    <string name="music_source_addon">"アドオン"</string>
+    <string name="music_lyrics_none">"この曲の歌詞は見つかりませんでした。"</string>
+    <string name="music_quality_low">"低"</string>
+    <string name="music_quality_medium">"中"</string>
+    <string name="music_quality_high">"高"</string>
+    <string name="music_quality_low_detail">"約96 kbps · データ節約"</string>
+    <string name="music_quality_medium_detail">"約192 kbps"</string>
+    <string name="music_quality_high_detail">"利用可能な最高音質"</string>
+    <string name="music_lossless_via">"ロスレス対応の出力: %1$s"</string>
+    <string name="music_lossless_no">"現在の出力はロスレス音声に対応していません"</string>
+    <string name="music_output_usb">"USBオーディオ"</string>
+    <string name="music_output_wired">"有線出力"</string>
+    <string name="music_output_dock">"ドック"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"再生の準備完了"</string>
+</resources>

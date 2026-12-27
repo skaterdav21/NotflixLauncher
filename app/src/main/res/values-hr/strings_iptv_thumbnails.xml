@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Sličice za traženje</string>
     <string name="playback_section_seek_thumbnails_desc">Slike pregleda iznad trake za traženje dok tražiš</string>
     <string name="iptv_thumbs_title">Sličice za traženje</string>
-    <string name="iptv_thumbs_subtitle">Prikazuje sliku pregleda iznad trake za traženje dok tražiš. Slike se izrađuju na ovom TV-u iz samog videa</string>
-    <string name="iptv_thumbs_works_on">\"Radi na: filmovima i emisijama u glavnom Playeru (uključujući streamane HLS poveznice), tvojim snimkama, sportskim ponavljanjima i sažecima, Sustigni i premotavanju Live TV-a (međuspremnik pauze).\\nSustigni: slike dolaze iz dijela spremljenog s Faster Catch-Up Skipping ili izravno od davatelja za streamani (HLS) Sustigni.\\nNe radi na: torrentima, DASH poveznicama ili zaštićenim streamovima.\"</string>
+    <string name="iptv_thumbs_subtitle">Prikazuje sliku pregleda iznad trake za traženje dok tražiš. Slike se izrađuju na ovom uređaju iz samog videa</string>
+    <string name="iptv_thumbs_works_on">"Radi na: filmovima i emisijama u glavnom Playeru (uključujući streamane HLS poveznice), tvojim snimkama, sportskim ponavljanjima i sažecima, Sustigni i premotavanju Live TV-a (međuspremnik pauze).\nSustigni: slike dolaze iz dijela spremljenog s Faster Catch-Up Skipping ili izravno od davatelja za streamani (HLS) Sustigni.\nNe radi na: torrentima, DASH poveznicama ili zaštićenim streamovima."</string>
     <string name="iptv_thumbs_low_memory_note">Ovaj uređaj ima ograničenu memoriju. Minijature mogu uzrokovati zastoje. Ako se to dogodi, same se pauziraju i traka za traženje to pokazuje.</string>
     <string name="iptv_thumbs_include_4k">Uključi 4K i HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Izrađuje i minijature za 4K i HDR videozapise. Na uređajima s puno memorije uključeno je od početka, a na slabijima isključeno, ali možeš uključiti bilo gdje i isprobati. 4K minijature mogu zastajkivati ili ne raditi na slabijim uređajima i troše više podataka. Slike HDR videozapisa mogu izgledati isprano. Linkovi koji se streamaju koriste svoju najmanju verziju, pa je to za njih rijetko važno</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Format ovog videa ne može izrađivati minijature na ovom uređaju</string>
     <string name="iptv_thumbs_msg_open_failed">Ovaj video nije bilo moguće otvoriti za minijature</string>
     <string name="iptv_thumbs_msg_catchup_stream">Nema minijatura za ovaj Sustigni stream</string>
-    <string name="iptv_thumbs_msg_one_decoder">Nema minijatura: ovom TV-u jedini video dekoder treba za video</string>
+    <string name="iptv_thumbs_msg_one_decoder">Nema minijatura: ovom uređaju jedini video dekoder treba za video</string>
+    <string name="iptv_thumbs_msg_4k_off">4K sličice isključene u postavkama</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Sličice za premotavanje pauzirane da reprodukcija ostane glatka (malo memorije)</string>
+    <string name="iptv_thumbs_msg_youtube">Nema sličica za YouTube videe</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API ključ</string>
+    <string name="iptv_thumbs_seekr_key_desc">Prikazuje gotove sličice sa seekr.tv kada ih ima, i za torrente. Potreban je vaš besplatni ključ sa seekr.tv. Seekr vidi koje naslove reproducirate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nije prihvatio ovaj ključ ili nije dostupan</string>
 </resources>

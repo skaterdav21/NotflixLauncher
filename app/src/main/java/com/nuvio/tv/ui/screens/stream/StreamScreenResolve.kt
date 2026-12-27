@@ -4,9 +4,11 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DirectDebridResolveResult
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
 import com.nuvio.tv.data.mediaserver.serverPlaybackMessageRes
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.AutoPlayResolveAttempt
 import com.nuvio.tv.ui.screens.player.SourceFallbackHandoff
 import com.nuvio.tv.ui.screens.player.StreamSidecarSubtitles
@@ -102,7 +104,9 @@ suspend fun StreamScreenViewModel.resolveStreamForPlayback(
         if (streamResolutionJob === selectionJob) streamResolutionJob = null
     }
     showDirectDebridPlaybackError(
-        session.failureMessage ?: pendingResolutionError ?: context.getString(R.string.player_stream_fallback_exhausted),
+        plainMessage(
+            context, session.failureMessage ?: pendingResolutionError, context.getString(R.string.player_stream_fallback_exhausted)
+        ),
         refreshStreams = false
     )
     return null
@@ -144,7 +148,7 @@ internal suspend fun StreamScreenViewModel.resolveForPlayback(
         } catch (e: kotlinx.coroutines.CancellationException) { throw e
         } catch (e: Exception) {
             usenetSelectionStarted = false
-            onUsenetFailure(e.message ?: context.getString(R.string.usenet_failed))
+            onUsenetFailure(plainError(context, e, context.getString(R.string.usenet_failed)))
             throw e
         }
     }

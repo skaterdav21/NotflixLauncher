@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Opnameoptimalisatie</string>
     <string name="main_settings_search_title">Instellingen zoeken</string>
     <string name="main_settings_search_hint">Voer een instellingsnaam of trefwoord in</string>
-    <string name="main_settings_search_submit">Zoeken</string>
     <string name="main_settings_search_empty">Geen instellingen gevonden.</string>
 </resources>

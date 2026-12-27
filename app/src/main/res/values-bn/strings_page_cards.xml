@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"প্রতিটি পৃষ্ঠার নিজস্ব কার্ড থাকতে পারে। একটি পৃষ্ঠা বেছে নিন, তারপর আকার ও কোণ ঠিক করুন।"</string>
+    <string name="page_cards_page">"পৃষ্ঠা"</string>
+    <string name="page_cards_same">"হোমের মতো"</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"ব্রাউজ করার সময় এখানে দেখতে একটি ম্যাচ চেপে ধরুন। ট্যাপ করলে ম্যাচের তথ্য খোলে।"</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"ব্রাউজ করার সময় এখানে দেখতে একটি ম্যাচ চেপে ধরুন।"</string>
+    <string name="sportsui_on_channel_hold_touch">"%1$s-এ  ·  এখানে দেখতে চেপে ধরুন"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"আপনার %1$dটি চ্যানেলে  ·  এখানে দেখতে চেপে ধরুন"</string>
+    <string name="sportsui_finished_ok_results_touch">"শেষ  ·  ট্যাপ: ফলাফল, হাইলাইট ও রিপ্লে"</string>
+    <string name="sportsui_not_found_ok_page_touch">"আপনার চ্যানেলে এখনও পাওয়া যায়নি  ·  ট্যাপ: ম্যাচের পেজ"</string>
+    <string name="sportsui_team_card_touch">"দলের কার্ড দেখতে দলে ট্যাপ করুন"</string>
+    <string name="sportsui_networks_hint_touch">"ট্যাপ: দেখুন  ·  চেপে ধরুন: অন্য কপি, চ্যানেল বাছুন"</string>
+    <string name="sportsui_ok_stop_following_touch">"অনুসরণ বন্ধ করতে একটিতে ট্যাপ করুন"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"কিছু নির্ধারিত নেই। গাইডে একটি শো চেপে ধরে রেকর্ড করুন বাছুন।"</string>
+    <string name="iptv_recui_empty_series_touch">"রেকর্ডের জন্য কোনো সিরিজ নেই। গাইডে একটি শো চেপে ধরে সিরিজ রেকর্ড করুন বাছুন।"</string>
+    <string name="iptv_recordings_guide_hold_touch">"Live TV গাইডে একটি শো চেপে ধরে রেকর্ড করুন বা সিরিজ রেকর্ড করুন বাছুন। সময় বা কীওয়ার্ড দিয়ে ঠিক করতে + নতুন রেকর্ডিং ব্যবহার করুন।"</string>
+    <string name="iptv_recordings_cancel_hold_touch">"বাতিল করতে এই রেকর্ডিং চেপে ধরুন"</string>
+    <string name="iptv_calendar_hold_more_touch">"চেপে ধরুন  আরও অপশন"</string>
+    <string name="iptv_calendar_show_again_touch">"ট্যাপ: আবার ক্যালেন্ডারে দেখান"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"ট্যাপ করলে চলে (বা শুরু না হলে রেকর্ড হয়) · রেকর্ড করতে চেপে ধরুন"</string>
+    <string name="iptv_calendar_forget_touch">"ট্যাপ: ভুলে যান (ক্যালেন্ডার আবার নিজেই চ্যানেল বাছবে)"</string>
+    <string name="iptv_gx_empty_search_touch">"চ্যানেলের উপরের গ্রুপে, তারপর সার্চে ট্যাপ করুন।"</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"অ্যাপ চালু হওয়ার পর থেকে।"</string>
+    <string name="nutube_hold_like_touch">"মন্তব্যে লাইক দিতে সেটি চেপে ধরুন।"</string>
+    <string name="home_rows_option_hold_page_touch">"ম্যাচের পেজের জন্য চেপে ধরুন"</string>
+    <string name="home_rows_option_hold_play_touch">"সরাসরি ম্যাচ চালাতে চেপে ধরুন"</string>
+    <string name="nutube_tab_order_hint_touch">"কোনো ট্যাব তুলতে ট্যাপ করুন, তারপর যেখানে রাখবেন সেখানে ট্যাপ করুন।"</string>
+    <string name="mobile_more">"আরও"</string>
+    <string name="mobile_switch_profile">"প্রোফাইল বদলান"</string>
+    <string name="mobile_move_hint_touch">যেখানে যাবে সেই জায়গায় ট্যাপ করুন।</string>
+    <string name="mobile_order_hint_touch">তুলতে একটিতে ট্যাপ করুন, তারপর যেখানে যাবে সেখানে ট্যাপ করুন।</string>
+    <string name="pip_size_sub_touch">nuTube ও লাইভ টিভির ছোট উইন্ডো কত বড়। এর বোতামের জন্য ট্যাপ করুন: বিরতি, পূর্ণ স্ক্রিন, সরানো ও বন্ধ।</string>
+</resources>

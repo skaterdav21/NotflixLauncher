@@ -1,5 +1,11 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.util.datePattern
+import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -73,13 +79,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -88,6 +89,7 @@ import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -99,6 +101,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalTvMaterial3Api::class)
 @Composable
@@ -153,7 +157,7 @@ fun CommentsSection(
         lazyKeyAt = { index -> comments.getOrNull(index)?.id },
         resetKey = "${windowResetKey.orEmpty()}:$commentsScrollResetKey"
     )
-    val visibleFirstCommentId = anchoredCommentId?.toLongOrNull()
+    val visibleFirstCommentId = anchoredCommentId()?.toLongOrNull()
         ?: comments.getOrNull(max(listState.firstVisibleItemIndex, 0))?.id
     val hasFocusableCommentContent = isLoading || !error.isNullOrBlank() || comments.isNotEmpty()
     val commentsFocusTargetId = if (!hasFocusableCommentContent) {
@@ -258,7 +262,8 @@ fun CommentsSection(
             Text(
                 text = stringResource(R.string.detail_comments_title),
                 style = MaterialTheme.typography.titleLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
@@ -362,7 +367,8 @@ fun CommentsSection(
                         ),
                         color = NuvioTheme.colors.TextSecondary
                     )
-                    Button(
+                    NuvioActionButton(
+                        text = stringResource(R.string.action_retry),
                         onClick = onRetry,
                         modifier = Modifier
                             .focusRequester(firstItemFocusRequester)
@@ -374,14 +380,8 @@ fun CommentsSection(
                                 } else {
                                     upFocusModifier
                                 }
-                            ),
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(stringResource(R.string.action_retry))
-                    }
+                            )
+                    )
                 }
             }
 
@@ -412,7 +412,7 @@ fun CommentsSection(
                         }
                         .focusProperties {
                             onEnter = {
-                                commentsTargetFocusRequester?.requestFocus()
+                                commentsTargetFocusRequester?.tryRequestFocus()
                             }
                         }
                         .focusGroup(),
@@ -487,7 +487,8 @@ private fun CommentModeButton(
     rightFocusRequester: FocusRequester? = null,
     onClick: () -> Unit
 ) {
-    Button(
+    NuvioActionButton(
+        text = text,
         onClick = onClick,
         modifier = Modifier
             .focusRequester(focusRequester)
@@ -509,13 +510,8 @@ private fun CommentModeButton(
                 role = Role.Tab
                 this.selected = selected
             },
-        colors = ButtonDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (selected) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary
-        )
-    ) {
-        Text(text)
-    }
+        primary = selected
+    )
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -532,23 +528,14 @@ private fun CommentCard(
         review.comment
     }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
         modifier = modifier
             .width(360.dp)
             .height(230.dp),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = shape
-            )
-        ),
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
+        shape = shape,
+        focusFill = skinFocusFill(NuvioTheme.colors.BackgroundCard), // theme-check: ok: Classic gains the ring only
+        lift = true
     ) {
         Column(
             modifier = Modifier
@@ -607,7 +594,7 @@ private fun CommentCard(
 
 @Composable
 private fun CommentChip(text: String) {
-    val shape = RoundedCornerShape(999.dp)
+    val shape = skinControlShape()
     Box(
         modifier = Modifier
             .background(
@@ -690,33 +677,19 @@ private fun EpisodeCommentPickerDialog(
                         } else {
                             Modifier
                         }
-                        Button(
+                        NuvioActionButton(
+                            text = if (seasonNumber == 0) {
+                                    stringResource(R.string.episodes_specials)
+                                } else {
+                                    stringResource(R.string.episodes_season, seasonNumber)
+                                },
                             onClick = { onSeasonSelected(seasonNumber) },
                             modifier = seasonModifier.semantics {
                                 role = Role.Tab
                                 selected = seasonNumber == season
                             },
-                            colors = ButtonDefaults.colors(
-                                containerColor = if (seasonNumber == season) {
-                                    NuvioTheme.colors.Secondary
-                                } else {
-                                    NuvioTheme.colors.BackgroundCard
-                                },
-                                contentColor = if (seasonNumber == season) {
-                                    NuvioTheme.colors.OnSecondary
-                                } else {
-                                    NuvioTheme.colors.TextPrimary
-                                }
-                            )
-                        ) {
-                            Text(
-                                text = if (seasonNumber == 0) {
-                                    stringResource(R.string.episodes_specials)
-                                } else {
-                                    stringResource(R.string.episodes_season, seasonNumber)
-                                }
-                            )
-                        }
+                            primary = seasonNumber == season
+                        )
                     }
                 }
             }
@@ -738,24 +711,12 @@ private fun EpisodeCommentPickerDialog(
                             .focusRequester(primaryFocusRequester)
                         else -> Modifier.fillMaxWidth()
                     }
-                    Button(
+                    NuvioActionButton(
+                        text = "${selectedEpisodeLabel(episode)}  ${episode.title.localizeEpisodeTitle(androidx.compose.ui.platform.LocalContext.current)}",
                         onClick = { onEpisodeSelected(episode) },
-                        modifier = episodeModifier,
-                        colors = ButtonDefaults.colors(
-                            containerColor = if (episode.id == selectedEpisodeId) {
-                                NuvioTheme.colors.FocusBackground
-                            } else {
-                                NuvioTheme.colors.BackgroundCard
-                            },
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Text(
-                            text = "${selectedEpisodeLabel(episode)}  ${episode.title.localizeEpisodeTitle(androidx.compose.ui.platform.LocalContext.current)}",
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
+                        modifier = episodeModifier.spokenChosen(episode.id == selectedEpisodeId),
+                        selected = episode.id == selectedEpisodeId
+                    )
                 }
             }
         }
@@ -884,7 +845,7 @@ fun CommentOverlay(
                     text = stringResource(R.string.detail_comments_back_hint),
                     modifier = Modifier.padding(start = 18.dp),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.34f)
+                    color = Color.White.copy(alpha = 0.62f)
                 )
             }
         }
@@ -949,13 +910,14 @@ private fun CommentOverlayContent(
                     text = review.authorDisplayName,
                     style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.spokenHeading()
                 )
                 review.authorUsername
                     ?.takeIf { it.isNotBlank() }
                     ?.let { username ->
                         Text(
-                            text = "@$username",
+                            text = "@$username".keepLtr(),
                             style = MaterialTheme.typography.bodyLarge,
                             color = Color.White.copy(alpha = 0.62f)
                         )
@@ -1028,7 +990,7 @@ private fun CommentOverlayContent(
                 )
                 if (review.hasSpoilerContent && !isSpoilerRevealed) {
                     Text(
-                        text = stringResource(R.string.detail_comments_reveal_spoiler_hint),
+                        text = stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_reveal_spoiler_hint, R.string.touch_spoiler)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.62f)
                     )
@@ -1037,7 +999,7 @@ private fun CommentOverlayContent(
                     Text(
                         text = "...",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.42f)
+                        color = Color.White.copy(alpha = 0.62f)
                     )
                 }
             }
@@ -1100,7 +1062,7 @@ private fun formatCommentTimestamp(createdAt: String?, updatedAt: String?): Stri
         }
     }.getOrNull() ?: return null
 
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
+    val formatter = DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault())
     return formatter.format(instant.atZone(ZoneId.systemDefault()))
 }
 

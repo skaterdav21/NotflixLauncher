@@ -211,7 +211,7 @@ class ProfileManagerRemovedProfileDataTest {
             fun record(step: String) { removedOn[step] = Thread.currentThread().name.substringBefore(" @coroutine") }
             every { credentialStore.removeProfile(any()) } answers { record("credentials ${firstArg<Int>()}") }
             coEvery { factory.clearProfile(any()) } coAnswers { record("files ${firstArg<Int>()}") }
-            val manager = ProfileManager(profileDataStore, factory, setOf(credentialStore), context, watchStats, io)
+            val manager = ProfileManager(profileDataStore, factory, setOf(credentialStore), context, io, watchStats)
             manager.profiles.first { profiles -> profiles.any { it.id == 2 } }
 
             manager.deleteProfile(2)
@@ -227,7 +227,7 @@ class ProfileManagerRemovedProfileDataTest {
     @Test
     fun `a sync that lands during a local delete never leaves the id unlisted and unmarked`() = runTest {
         val realFactory = ProfileDataStoreFactory(context)
-        val manager = ProfileManager(profileDataStore, realFactory, setOf(credentialStore), context, watchStats, StandardTestDispatcher(testScheduler))
+        val manager = ProfileManager(profileDataStore, realFactory, setOf(credentialStore), context, StandardTestDispatcher(testScheduler), watchStats)
         val unlisting = CompletableDeferred<Unit>()
         val releaseUnlist = CompletableDeferred<Unit>()
         coEvery { profileDataStore.deleteProfile(2) } coAnswers {
@@ -257,6 +257,7 @@ class ProfileManagerRemovedProfileDataTest {
         "datastore/library_preferences_p$id.preferences_pb",
         "datastore/library_preferences_p$id.preferences_pb.bak",
         "datastore/trakt_auth_store_p$id.preferences_pb.bak",
+        "datastore/trakt_auth_store_p$id.preferences_pb.bak.tmp",
         "cw_enrichment/inprogress_$id.json",
         "cw_enrichment/nextup_$id.json",
         "cw_enrichment/nonextup_$id.json",

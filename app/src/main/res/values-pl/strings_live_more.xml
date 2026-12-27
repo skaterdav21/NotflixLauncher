@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Usuń z ulubionych kategorii</string>
+    <string name="live_category_favorite">Dodaj do ulubionych kategorii</string>
+    <string name="live_leagues_top">Najlepsze ligi</string>
+    <string name="live_leagues_international">Puchary międzynarodowe i kontynentalne</string>
+    <string name="live_leagues_club_cups">Puchary klubowe</string>
+    <string name="live_leagues_national">Turnieje reprezentacji</string>
+    <string name="live_leagues_domestic">Najlepsze ligi i puchary krajowe</string>
+    <string name="live_leagues_womens_football">Piłka nożna kobiet</string>
+    <string name="live_leagues_all_mens">Wszystkie rozgrywki męskie</string>
+    <string name="live_leagues_all_womens">Wszystkie rozgrywki kobiece</string>
+    <string name="live_leagues_mens">Rozgrywki męskie</string>
+    <string name="live_leagues_womens">Rozgrywki kobiece</string>
+    <string name="live_leagues_hide_all">Ukryj wszystkie rozgrywki</string>
+    <string name="live_leagues_show_all">Pokaż wszystkie rozgrywki</string>
+    <string name="live_in_the_bar">Na pasku</string>
+    <string name="live_not_in_the_bar">Poza paskiem</string>
+    <string name="live_official_trailer">Oficjalny zwiastun</string>
+    <string name="live_next_event">NASTĘPNE WYDARZENIE · %1$s</string>
+    <string name="live_showing_it">NADAJE</string>
+    <string name="live_maybe_showing">MOŻE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">To urządzenie nie ma systemowego wyboru plików. Spróbuj Na tym urządzeniu.</string>
+</resources>

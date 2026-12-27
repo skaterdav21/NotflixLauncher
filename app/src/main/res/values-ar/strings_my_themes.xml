@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">ثيماتك</string>
+    <string name="my_themes_about">ثيمات صنعتها أنت أو غيرك، محفوظة مع هذا الملف الشخصي</string>
+    <string name="my_themes_add">إضافة ثيم أو إنشاؤه</string>
+    <string name="my_themes_yours">ثيم من صنعك</string>
+    <string name="my_themes_by">بواسطة %1$s</string>
+    <string name="my_themes_scan">امسح الرمز بهاتفك، أو افتح هذا العنوان على كمبيوتر متصل بالشبكة نفسها</string>
+    <string name="my_themes_added">تمت إضافة %1$s وهو قيد الاستخدام</string>
+    <string name="my_themes_full">هذا أقصى عدد من الثيمات لملف شخصي واحد. أزل واحدًا أولًا.</string>
+    <string name="my_themes_remove_about">إذا كان قيد الاستخدام، فسيحل Classic محله.</string>
+    <string name="my_themes_web_file">إضافة ملف ثيم</string>
+    <string name="my_themes_web_choose">اختيار ملف</string>
+    <string name="my_themes_web_wrong">هذا ليس ملف ثيم.</string>
+    <string name="my_themes_web_make">اصنع ثيمك</string>
+    <string name="my_themes_web_make_about">يتغير التلفزيون عندما تضغط إضافة. اضغط مرة أخرى بالاسم نفسه لتغييره أكثر.</string>
+    <string name="my_themes_web_start">البدء من</string>
+    <string name="my_themes_web_name">اسم الثيم</string>
+    <string name="my_themes_web_maker">من صنع</string>
+    <string name="my_themes_web_colors">الألوان</string>
+    <string name="my_themes_web_page">الصفحة</string>
+    <string name="my_themes_web_panel">القوائم والنوافذ</string>
+    <string name="my_themes_web_card">البطاقات</string>
+    <string name="my_themes_web_accent">اللون المميز</string>
+    <string name="my_themes_web_ring">إطار التحديد</string>
+    <string name="my_themes_web_menu">صف القائمة المحدد</string>
+    <string name="my_themes_web_quiet">النص الثانوي</string>
+    <string name="my_themes_web_corners">الزوايا</string>
+    <string name="my_themes_web_buttons">الأزرار</string>
+    <string name="my_themes_web_rows">الصفوف</string>
+    <string name="my_themes_web_windows">النوافذ</string>
+    <string name="my_themes_web_glow">توهج حول التحديد</string>
+    <string name="my_themes_web_add">إضافة إلى Nuvio</string>
+    <string name="my_themes_web_save">حفظ للمشاركة</string>
+</resources>

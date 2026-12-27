@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Lo que este dispositivo te avisa mientras Nuvio está cerrado.</string>
+    <string name="alerts_allow">Permitir notificaciones</string>
+    <string name="alerts_allow_sub">Nuvio busca novedades cada pocas horas. Estas opciones se quedan en este dispositivo.</string>
+    <string name="alerts_blocked">Android está bloqueando las notificaciones de Nuvio</string>
+    <string name="alerts_blocked_sub">Abre los ajustes de Android y permítelas ahí.</string>
+    <string name="alerts_about">De qué avisarte</string>
+    <string name="alerts_episodes_sub">Cuando sale un episodio nuevo de una serie cuya campana activaste en Calendario.</string>
+    <string name="alerts_videos">Videos nuevos de nuTube</string>
+    <string name="alerts_videos_sub">De los canales a los que te suscribes.</string>
+    <string name="alerts_channels">Canales de nuTube</string>
+    <string name="alerts_channels_sub">Elige de qué canales quieres avisos. Si no eliges ninguno, son todos.</string>
+    <string name="alerts_channels_sign_in">Inicia sesión en nuTube para elegir canales.</string>
+    <string name="alerts_reminders_sub">Programas con recordatorio y partidos a punto de empezar.</string>
+    <string name="alerts_scores_sub">Goles y marcadores finales de tus equipos. Pueden llegar unos minutos tarde mientras Nuvio está cerrado. Los deportes con muchos puntos, como el básquetbol, solo envían el marcador final.</string>
+    <string name="alerts_scores_hidden">Desactivado mientras Ocultar resultados esté activado en los ajustes de Deportes.</string>
+    <string name="alerts_recordings">Grabaciones y descargas</string>
+    <string name="alerts_recordings_sub">Cuando una termina o falla.</string>
+    <string name="alerts_quiet">Horas de silencio</string>
+    <string name="alerts_quiet_sub">Las notificaciones siguen llegando, sin sonido ni vibración.</string>
+    <string name="alerts_quiet_from">Inicio</string>
+    <string name="alerts_quiet_to">Fin</string>
+    <string name="alerts_starts_at">Empieza a las %1$s</string>
+    <string name="alerts_new_episode">Episodio nuevo: %1$s</string>
+    <string name="alerts_scored">Anotó %1$s</string>
+    <string name="alerts_final_score">Marcador final</string>
+    <string name="alerts_recording_done">Grabación terminada</string>
+    <string name="alerts_recording_failed">La grabación falló</string>
+    <string name="alerts_download_done">Descarga terminada</string>
+</resources>

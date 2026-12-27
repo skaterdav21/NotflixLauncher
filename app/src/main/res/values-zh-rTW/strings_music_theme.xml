@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="other">"%1$d 首歌曲"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="other">"%1$d 個資料夾"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="other">"%1$d 首曲目 · 從上次停下處繼續"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="other">"%1$d 首曲目 · 你一聽再聽的歌"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="other">"%1$d 個播放清單 · 此裝置和 YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="other">"%1$d 位藝人 · 你在 YouTube Music 追蹤的"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="other">"%1$d 首曲目 · %2$s · 可離線播放"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"此裝置上 %1$s"</string>
+    <string name="music_downloads_size_free">"剩餘 %1$s"</string>
+    <string name="music_downloads_active_and_saved">"%1$d 個下載中 · 此裝置上 %2$d 個"</string>
+    <string name="music_emby_page_title">"Emby 音樂"</string>
+    <string name="music_emby_reading_albums">"正在讀取你的專輯…"</string>
+    <string name="music_emby_reading_tracks">"正在讀取曲目…"</string>
+    <string name="music_emby_albums_error">"無法讀取專輯。"</string>
+    <string name="music_emby_album_error">"無法讀取此專輯。"</string>
+    <string name="music_emby_no_albums">"此伺服器上沒有音樂專輯。請確認媒體庫已分享給你的使用者。"</string>
+    <string name="music_emby_no_tracks">"此專輯沒有曲目。"</string>
+    <string name="music_webdav_root">"音樂庫"</string>
+    <string name="music_webdav_folder">"資料夾"</string>
+    <string name="music_webdav_folder_error">"無法讀取該資料夾。"</string>
+    <string name="music_gemini_suggestions_on">"建議已開啟"</string>
+    <string name="music_gemini_suggestions_off">"建議已關閉"</string>
+    <string name="music_gemini_paste_first">"請先貼上 Gemini API 金鑰。"</string>
+    <string name="music_gemini_add_first">"請先新增 Gemini API 金鑰。"</string>
+    <string name="music_gemini_key_saved">"Gemini 金鑰已儲存。"</string>
+    <string name="music_gemini_key_removed">"Gemini 金鑰已移除。"</string>
+    <string name="music_gemini_nothing_playable">"Gemini 這次沒有傳回可播放的內容。"</string>
+    <string name="music_gemini_updated">"Gemini 建議已更新。"</string>
+    <string name="music_gemini_failed">"無法取得 Gemini 建議。"</string>
+    <string name="music_gemini_cleared">"建議已清除。"</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="other">"%1$d 則建議已就緒；%2$d 則找不到。"</item>
+    </plurals>
+    <string name="music_local_needs_access">"掃描音樂檔案需要儲存空間存取權。"</string>
+    <string name="music_local_scan_failed">"本機音樂掃描失敗。"</string>
+    <string name="music_source_download">"下載"</string>
+    <string name="music_source_addon">"擴充套件"</string>
+    <string name="music_lyrics_none">"找不到此曲目的歌詞。"</string>
+    <string name="music_quality_low">"低"</string>
+    <string name="music_quality_medium">"中"</string>
+    <string name="music_quality_high">"高"</string>
+    <string name="music_quality_low_detail">"約 96 kbps · 節省流量"</string>
+    <string name="music_quality_medium_detail">"約 192 kbps"</string>
+    <string name="music_quality_high_detail">"可用的最佳音質"</string>
+    <string name="music_lossless_via">"支援無損的輸出：%1$s"</string>
+    <string name="music_lossless_no">"目前的輸出無法傳輸無損音訊"</string>
+    <string name="music_output_usb">"USB 音訊"</string>
+    <string name="music_output_wired">"有線輸出"</string>
+    <string name="music_output_dock">"底座"</string>
+    <string name="music_notification_title">"Nuvio 音樂"</string>
+    <string name="music_notification_ready">"準備播放"</string>
+</resources>

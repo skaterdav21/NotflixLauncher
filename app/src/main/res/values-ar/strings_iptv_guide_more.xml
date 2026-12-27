@@ -126,4 +126,29 @@
     <string name="iptv_gx_logo_phone_title">شعار %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">الصق عنوان الويب الخاص بالشعار (رابط صورة ينتهي بـ.png أو .jpg أو .svg…)، ثم اضغط على «إرسال إلى التلفاز».</string>
     <string name="iptv_gx_logo_not_address">هذا ليس عنوان ويب (يجب أن يبدأ بـhttp:// أو https://). حاول مجددًا من هاتفك.</string>
+    <string name="iptv_gx_logo_src_library">"مكتبة %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="zero">"%d مفضلة في هذه المجموعة"</item>
+        <item quantity="one">"قناة مفضلة واحدة في هذه المجموعة"</item>
+        <item quantity="two">"قناتان مفضلتان في هذه المجموعة"</item>
+        <item quantity="few">"%d قنوات مفضلة في هذه المجموعة"</item>
+        <item quantity="many">"%d قناة مفضلة في هذه المجموعة"</item>
+        <item quantity="other">"%d قناة مفضلة في هذه المجموعة"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="zero">"نسخ %d قناة إلى…"</item>
+        <item quantity="one">"نسخ قناة واحدة إلى…"</item>
+        <item quantity="two">"نسخ قناتين إلى…"</item>
+        <item quantity="few">"نسخ %d قنوات إلى…"</item>
+        <item quantity="many">"نسخ %d قناة إلى…"</item>
+        <item quantity="other">"نسخ %d قناة إلى…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="zero">"تم نسخ %1$d قناة إلى %2$s"</item>
+        <item quantity="one">"تم نسخ قناة واحدة إلى %2$s"</item>
+        <item quantity="two">"تم نسخ قناتين إلى %2$s"</item>
+        <item quantity="few">"تم نسخ %1$d قنوات إلى %2$s"</item>
+        <item quantity="many">"تم نسخ %1$d قناة إلى %2$s"</item>
+        <item quantity="other">"تم نسخ %1$d قناة إلى %2$s"</item>
+    </plurals>
 </resources>

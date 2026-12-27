@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV ngoài VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Kênh, lịch phát sóng, xem lại và On Demand của nhà cung cấp IPTV kết nối trực tiếp, dành cho nhà cung cấp chặn địa chỉ VPN. Mọi thứ khác vẫn đi qua VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Không lưu được cài đặt Live TV. Hãy thử lại."</string>
+</resources>

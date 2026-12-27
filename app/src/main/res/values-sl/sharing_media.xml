@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Zvok in predvajanje</string>
+    <string name="sharing_music_audio_quality">Kakovost zvoka</string>
+    <string name="sharing_music_autoplay">Samodejno predvajanje</string>
+    <string name="sharing_music_skip_silence">Preskoči tišino</string>
+    <string name="sharing_music_playback_speed">Hitrost predvajanja</string>
+    <string name="sharing_music_fade_seconds">Prehod med skladbami</string>
+    <string name="sharing_music_equalizer_preset">Izenačevalnik</string>
+    <string name="sharing_music_prefer_addon_sources">Prednost virom dodatkov</string>
+    <string name="sharing_media_downloads">Prenosi</string>
+    <string name="sharing_music_download_quality">Kakovost prenosa</string>
+    <string name="sharing_music_wifi_only_downloads">Samo prek Wi-Fi</string>
+    <string name="sharing_media_video_playback">Predvajanje videa</string>
+    <string name="sharing_media_feed_and_layout">Vir in postavitev</string>
+    <string name="sharing_media_tabs">Zavihki</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Klepet v živo</string>
+</resources>

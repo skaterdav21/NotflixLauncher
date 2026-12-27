@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">प्रोफ़ाइल और सिंक</string>
+    <string name="settings_sharing_title">अकाउंट &amp; प्रोफाइल</string>
     <string name="sharing_subtitle">चुनें कि कौन सी प्रोफ़ाइल हर सेटिंग उपयोग करती है और कौन सी सेटिंग्स आपके अन्य डिवाइस पर जाती हैं।</string>
     <string name="sharing_copy_subtitle">चुनी गई सेटिंग्स को एक बार दूसरे प्रोफ़ाइल में कॉपी करें। कुछ भी बदलने से पहले आप उन्हें जाँचते हैं।</string>
     <string name="sharing_back">वापस</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">कॉपी लागू करें</string>
     <string name="sharing_managed_separately">अलग से प्रबंधित</string>
     <string name="sharing_use_for">इस सेटिंग का उपयोग इसके लिए करें</string>
-    <string name="sharing_use_for_device_wide">पहले से ही इस टीवी पर हर प्रोफ़ाइल के लिए समान है।</string>
+    <string name="sharing_use_for_device_wide">पहले से ही इस डिवाइस पर हर प्रोफ़ाइल के लिए समान है।</string>
     <string name="sharing_use_for_note">सभी प्रोफ़ाइल एक ही मान साझा करती हैं। This profile पर सेट प्रोफ़ाइल अपना मान रखती है।</string>
     <string name="sharing_all_profiles">सभी प्रोफ़ाइल</string>
     <string name="sharing_this_profile">यह प्रोफ़ाइल</string>
-    <string name="sharing_kept_on_device">इस टीवी पर रखा गया</string>
+    <string name="sharing_kept_on_device">इस डिवाइस पर रखा गया</string>
     <string name="sharing_sync_devices">अन्य डिवाइस पर सिंक करें</string>
     <string name="sharing_sync_performance_note">जब तक आप इसे चालू न करें, बंद रहता है: यह गति, मेमोरी, स्टोरेज या यह टीवी क्या चला सकता है, इस पर असर डाल सकता है।</string>
     <string name="sharing_sync_note">यह सेटिंग अपने दूसरे टीवी और फ़ोन पर उसी प्रोफ़ाइल को भेजें।</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">नाम से सेटिंग खोजें।</string>
     <string name="sharing_search_hint">सेटिंग नाम</string>
     <string name="sharing_search_confirm">खोज</string>
-    <string name="sharing_device_only">केवल यह टीवी</string>
+    <string name="sharing_device_only">केवल यह डिवाइस</string>
     <string name="sharing_syncs">सिंक होता है</string>
     <string name="sharing_no_sync">सिंक नहीं होता</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">सेटिंग</string>
     <string name="sharing_group_sync">अपने अन्य डिवाइस से सिंक करें</string>
     <string name="sharing_group_sync_off">Setup Sync बंद है। डिवाइस के बीच सिंक करने के लिए Live TV सेटिंग्स में इसे चालू करें।</string>
-    <string name="sharing_group_profiles">इस टीवी पर प्रोफ़ाइल</string>
+    <string name="sharing_group_profiles">इस डिवाइस पर प्रोफ़ाइल</string>
     <string name="sharing_group_settings">सभी सेटिंग्स</string>
     <string name="sharing_part_open">अलग-अलग सेटिंग्स चुनें</string>
     <string name="sharing_part_whole">इन सभी को सिंक करें</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">कॉपी के दौरान अकाउंट या प्रोफ़ाइल बदल गई।</string>
     <string name="sharing_err_busy">सेटिंग्स रिस्टोर या कॉपी की जा रही हैं। फिर से कोशिश करें।</string>
     <string name="sharing_err_try_again">इस बीच आपके विकल्प बदल गए। फिर से कोशिश करें।</string>
-    <string name="sharing_err_not_saved_device">आपके चुनाव इस टीवी पर सहेजे नहीं जा सके।</string>
+    <string name="sharing_err_not_saved_device">आपके चुनाव इस डिवाइस पर सहेजे नहीं जा सके।</string>
     <string name="sharing_selected_count">%1$d चुने गए</string>
     <string name="sharing_parts_on">%2$d में से %1$d चालू</string>
     <string name="sharing_cat_profiles">प्रोफ़ाइल और पैरेंटल नियंत्रण</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">आयात प्रगति दिखाएँ</string>
     <string name="sharing_f_live_show_in_search">खोज में Live TV दिखाएँ</string>
-    <string name="sharing_f_live_show_now_line">\\\"अभी\\\" लाइन दिखाएँ</string>
+    <string name="sharing_f_live_show_now_line">\"अभी\" लाइन दिखाएँ</string>
     <string name="sharing_f_live_show_playlist_in_info">जानकारी में प्लेलिस्ट नाम दिखाएँ</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">प्रिव्यू दिखाएँ</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">फ़ुलस्क्रीन हीरो बैकग्राउंड (Modern लेआउट)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">बिल्ट-इन के बजाय ऐड-ऑन विवरण पसंद करें</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">रैंडम एपिसोड बटन</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">खोज में डिस्कवर करें</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">सबसे आगे देखे गए एपिसोड से अगला (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">रेटिंग स्रोत</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">कैटलॉग खोजें</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">विवरण पेजों पर टिप्पणियाँ दिखाएँ</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">अगला में बिना प्रसारित एपिसोड दिखाएँ (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl एनीमे ID पसंद</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">प्लगइन्स</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">पसंदीदा debrid सेवा</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API कुंजी</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API कुंजी</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API कुंजी</string>
     <string name="sharing_f_profile_plugin_settings_repositories">प्लगइन रिपॉज़िटरी</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">स्क्रेपर सेटिंग्स</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d सेटिंग</item>
         <item quantity="other">%d सेटिंग</item>
     </plurals>
+    <string name="sharing_page_subtitle">इस डिवाइस की प्रोफ़ाइलें, आपके दूसरे डिवाइसों से सिंक और बैकअप, सब एक जगह।</string>
+    <string name="sharing_section_profiles">प्रोफ़ाइलें</string>
+    <string name="sharing_section_profiles_summary">प्रोफ़ाइलें प्रबंधित करें और उनके बीच सेटिंग्स कॉपी करें</string>
+    <string name="sharing_manage_profiles_summary">प्रोफ़ाइल जोड़ें, बदलें, हटाएँ और लॉक करें।</string>
+    <string name="sharing_section_backups">बैकअप</string>
+    <string name="sharing_section_choices">हर सेटिंग के विकल्प</string>
+    <string name="sharing_section_choices_summary">प्रोफ़ाइलें कौन-सी सेटिंग्स साझा करती हैं और कौन-सी सिंक होती हैं</string>
+    <string name="sharing_more">और</string>
+    <string name="sharing_copy_choose_label">कॉपी करने के लिए सेटिंग्स</string>
+    <string name="sharing_drive_disconnect">Google Drive का इस्तेमाल बंद करें</string>
+    <string name="live_sync_shortcut_title">सिंक और बैकअप</string>
+    <string name="live_sync_shortcut_on">सिंक चालू है</string>
+    <string name="live_sync_shortcut_off">सिंक बंद है</string>
+    <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER आइकन के रंग के अनुसार"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">छिपे हुए समूह शामिल करें</string>
+    <string name="sharing_err_dest_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई। गंतव्य फिर से चुनें।</string>
+    <string name="sharing_err_profile_changed_review">एक प्रोफ़ाइल बदल गई। कॉपी फिर से देखें।</string>
+    <string name="sharing_err_dest_profile_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई।</string>
+    <string name="sharing_err_playback_backup_restore">प्लेबैक सेटिंग्स का बैकअप वापस नहीं लाया जा सका। उसकी सेटिंग्स देखें।</string>
+    <string name="sharing_group_all">इस समूह की सभी सेटिंग्स</string>
+    <string name="sharing_group_all_note">इस समूह की सभी सेटिंग्स एक साथ बदलता है। इस डिवाइस पर रहने वाली सेटिंग्स नहीं बदलतीं।</string>
+    <string name="sharing_value_mixed">मिश्रित</string>
+    <string name="sharing_sec_playlists">प्लेलिस्ट</string>
+    <string name="sharing_sec_backup_channels">बैकअप चैनल</string>
+    <string name="sharing_sec_channel_list_look">चैनल सूची का रूप</string>
+    <string name="sharing_sec_play_bar">प्ले बार और क्विक चैनल</string>
+    <string name="sharing_sec_search">खोज</string>
+    <string name="sharing_sec_start_up">शुरुआत और चैनल बदलना</string>
+    <string name="sharing_sec_tv_home_screen">टीवी होम स्क्रीन</string>
+    <string name="sharing_sec_audio_output">ऑडियो आउटपुट</string>
+    <string name="sharing_sec_video_hdr">वीडियो और HDR</string>
+    <string name="sharing_sec_sources_autoplay">स्रोत, ऑटोप्ले और अगला एपिसोड</string>
+    <string name="sharing_sec_subtitle_look">सबटाइटल का रूप</string>
+    <string name="sharing_f_live_search_start_guide">गाइड से खोज का टैब</string>
+    <string name="sharing_f_live_search_start_ondemand">ऑन डिमांड से खोज का टैब</string>
+    <string name="sharing_f_live_search_everything_catalog">सब कुछ में फ़िल्में और शो शामिल</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTube के ऊपर लाइन</string>
 </resources>

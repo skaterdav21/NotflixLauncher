@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Why a Live TV channel, catch-up or recording won't play. Most are made in English and shown through core/util/KnownText.kt. -->
+    <string name="iptv_player_err_refused">Provider refused the stream (HTTP %1$s): account limit, expired, or blocked</string>
+    <string name="iptv_player_err_not_found">Stream not found (HTTP 404). Try another stream format in the playlist\'s settings</string>
+    <string name="iptv_player_err_too_many">Too many connections on this account (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Provider\'s server error (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">The provider isn\'t sending this channel properly right now</string>
+    <string name="iptv_player_err_unreachable">Can\'t reach the provider right now</string>
+    <string name="iptv_player_err_no_stream">The provider doesn\'t have this channel\'s stream right now</string>
+    <string name="iptv_player_err_protected">This channel is protected and couldn\'t be unlocked</string>
+    <string name="iptv_player_err_cant_play">This device couldn\'t play this channel\'s picture or sound</string>
+    <string name="iptv_player_err_not_playing">This channel isn\'t playing right now</string>
+    <string name="iptv_player_err_ended">Stream ended</string>
+    <string name="iptv_player_err_catchup_nothing">Catch-up didn\'t start: the provider sent nothing for this show</string>
+    <string name="iptv_player_err_catchup_stopped">The provider stopped sending this show. Try again, or skip to another point</string>
+    <string name="iptv_player_err_recording_stopped">This recording stopped playing</string>
+    <string name="iptv_player_err_addon_damaged">This channel\'s add-on details are damaged. Update the playlist.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s has no link at the moment. Try again later or pick another channel.</string>
+    <string name="iptv_player_err_addon_unreachable">Couldn\'t reach the add-on for %1$s. If it\'s an app on this device (like CNCVerse Bridge), open it and try again.</string>
+    <string name="iptv_player_err_addon_no_answer">The add-on for %1$s didn\'t answer. If it\'s an app on this device (like CNCVerse Bridge), make sure it\'s running, then try again.</string>
+    <string name="iptv_player_err_list_gone">The channel no longer exists</string>
+    <string name="iptv_player_err_list_empty">No titles could be loaded from its lists</string>
+    <string name="iptv_player_err_list_no_stream">No playable stream was found for %1$s</string>
+    <string name="iptv_player_err_list_idle">The channel is not playing anything</string>
+    <string name="iptv_player_err_source_not_ready">That source is not ready (not cached on your debrid service)</string>
+</resources>

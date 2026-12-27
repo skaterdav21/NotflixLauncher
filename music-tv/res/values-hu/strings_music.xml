@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Beállítások</string>
+    <string name="music_settings_applied">Alkalmazva a zenelejátszóra.</string>
+    <string name="music_latest_release">"Legújabb megjelenés"</string>
+    <string name="music_about_artist">"Az előadóról"</string>
+    <string name="music_more_from">"Továbbiak tőle: %1$s"</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Müzik</string>
+    <string name="media_music_hint">Şarkılara, albümlere ve listelere göz atın ya da USB\'den ve kendi sunucularınızdan müzik çalın.</string>
+    <string name="media_keep_video_playing">Geri çıkınca videolar oynamaya devam etsin</string>
+    <string name="media_keep_video_playing_hint">Bir YouTube videosundan çıktığınızda ses, siz gezinirken çalmaya devam eder. Kapalıyken, oynatıcının arka plan düğmesini kullanmazsanız video durur.</string>
+    <string name="media_one_credit">NuTube ve Müzik, zoga2o3-ops, samde ve Nuvio One katkıcılarının özgün TV video ve müzik özelliklerinden uyarlandı. Özgün kodları GPLv3 lisanslıdır. YouTube, Google LLC\'nin ticari markasıdır. Bu uygulama bağımsızdır ve Google tarafından onaylanmamıştır.</string>
+    <string name="media_bitchord_credit">Müzik kitaplığı, şarkı sözleri, parça eşleştirme ve oynatma tasarımı, Kushagra Singh ve katkıcılarının BitChord\'undan Nuvio One aracılığıyla uyarlandı (GPLv3). Söz kaynakları arasında LRCLIB, Better Lyrics, Bini Lyrics ve YouTube Music vardır.</string>
+    <string name="media_smarttube_credit">Ortak medya motoru, Yurii Liskov ve katkıcılarının SmartTube\'undan Nuvio One aracılığıyla gelir. MediaServiceCore ve SharedModules MIT lisansını kullanır. Motor; Apache Commons IO, EclipseSource J2V8 ve V8 JavaScript motorunu içerir.</string>
+    <string name="media_sponsorblock_credit">Bölüm verileri: Ajay Ramachandran ve topluluk katkıcılarının SponsorBlock\'u (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternatif başlıklar ve küçük resimler: Ajay Ramachandran ve topluluk katkıcılarının DeArrow\'u (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Müzik, SIL Open Font License 1.1 kapsamında Schibsted-Grotesk Project Authors\'ın Schibsted Grotesk yazı tipini kullanır.</string>
+</resources>

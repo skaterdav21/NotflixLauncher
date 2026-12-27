@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV εκτός VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Τα κανάλια, ο οδηγός, η επαναληπτική προβολή και το On Demand του παρόχου IPTV συνδέονται απευθείας, για παρόχους που μπλοκάρουν διευθύνσεις VPN. Όλα τα άλλα περνούν από το VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Δεν αποθηκεύτηκε η ρύθμιση Live TV. Δοκιμάστε ξανά."</string>
+</resources>

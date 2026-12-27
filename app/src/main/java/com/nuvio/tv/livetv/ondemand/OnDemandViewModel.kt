@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import com.nuvio.tv.livetv.data.setVodSorts
 import com.nuvio.tv.livetv.data.setVodTidyHidden
+import com.nuvio.tv.ui.util.localizedGenreLabel
 
 /** The left-hand list: "All", "Recently added", then the providers' categories. */
 sealed interface OnDemandSection {
@@ -120,6 +122,19 @@ class OnDemandViewModel @Inject constructor(
 
     init {
         repository.start()
+        viewModelScope.launch {
+            com.nuvio.tv.livetv.data.PlaybackMemory.compact.collect { compact ->
+                if (compact) {
+                    homeWarmJob?.cancel()
+                    homeWarmAnchor = null
+                    // Full provider fields reload by UID and revision in resolveHomeItem.
+                    // The cache itself protects the focused item.
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                        homeFullItems.retain(emptySet())
+                    }
+                }
+            }
+        }
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { VodPictures.tidy(appContext) }
         // A poster provider set in Nuvio (RPDB and the like) shows on On Demand cards too.
         viewModelScope.launch {
@@ -153,6 +168,10 @@ class OnDemandViewModel @Inject constructor(
         }
         viewModelScope.launch { ParentalControls.unlocked.drop(1).collect { reload(keepSelection = true); if (homeActive) loadHome() } }
         viewModelScope.launch { ParentalControls.adultUnlocked.drop(1).collect { reload(keepSelection = true); if (homeActive) loadHome() } }
+        // Changed in the page's own settings panel, with the page still up.
+        viewModelScope.launch {
+            prefs.settings.map { it.vodDefaultSort to it.vodMergeDuplicates }.distinctUntilChanged().drop(1).collect { if (homeActive) loadHome() }
+        }
         // Names change without rereading catalog pages or restarting metadata enrichment.
         viewModelScope.launch {
             kotlinx.coroutines.flow.combine(
@@ -369,7 +388,8 @@ class OnDemandViewModel @Inject constructor(
             // look empty ("Nothing to show yet").
             if (generation != homeGeneration) return@launch
             _home.value = withGroupLabels(VodHomeState(rows = rows, groups = entries, loading = rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending,
-                tidy = tidyOn, collections = collections, emptyFolders = emptyFolders()), labels)
+                availableKinds = visible.mapTo(mutableSetOf()) { it.kind },
+                tidy = tidyOn, tidyKnown = true, collections = collections, emptyFolders = emptyFolders()), labels)
             if (generation != homeGeneration) return@launch
             // Only a screenful per tab initially. Each completed row is published; more
             // groups follow the focused row instead of loading hundreds before first paint.
@@ -437,6 +457,7 @@ class OnDemandViewModel @Inject constructor(
     private suspend fun buildTidy(visible: List<VodCategory>): TidyBuild {
         val kinds = VodKind.entries.filter { k -> visible.any { it.kind == k } }
         val folderNames = LinkedHashMap<String, String>()
+        val folderCounts = HashMap<String, Int>()
         val groups = ArrayList<VodCategory>()
         val extra = HashMap<String, String>()
         val trendRows = HashMap<VodKind, TidyViewSource.TrendRow>()
@@ -472,7 +493,10 @@ class OnDemandViewModel @Inject constructor(
         val lang = com.nuvio.tv.LocaleCache.localeTag.takeIf { it != com.nuvio.tv.LocaleCache.UNSET && it.isNotBlank() }
             ?: java.util.Locale.getDefault().toLanguageTag()
         val local = tidyTry { tidy.genreNames(lang) } ?: emptyMap()
-        fun shown(g: TidyGenres.Genre) = local[g.en.lowercase()] ?: g.en
+        fun shown(g: TidyGenres.Genre) = local[g.en.lowercase()]
+            // TMDB has no name in this language: upstream Nuvio's own genre names, already
+            // translated, instead of the English fallback.
+            ?: localizedGenreLabel(appContext.withAppLocale(), g.en)
         val stamp = tidy.genreStamp.toString()
         val shownGenres = TidyGenres.ALL
             .map { g -> g to kinds.sumOf { counts[it]!![g.bit] } }
@@ -518,6 +542,7 @@ class OnDemandViewModel @Inject constructor(
                 }
             }
             folderNames[TidyIds.genreFolder(g)] = name
+            folderCounts[TidyIds.genreFolder(g)] = kinds.sumOf { counts[it]!![g.bit] }
             genreFolders += com.nuvio.tv.domain.model.CollectionFolder(
                 id = TidyIds.genreFolder(g), title = name, heroBackdropUrl = covers[g.key],
                 tileShape = com.nuvio.tv.domain.model.PosterShape.LANDSCAPE, textCardTint = TidyGenres.tint(g.key)
@@ -534,6 +559,7 @@ class OnDemandViewModel @Inject constructor(
             }
             val cover = pictures(-1).firstOrNull { it !in used }
             folderNames[TidyIds.OTHER_FOLDER] = otherName
+            folderCounts[TidyIds.OTHER_FOLDER] = otherKinds.sumOf { counts[it]!![TidyGenres.ALL.size] }
             genreFolders += com.nuvio.tv.domain.model.CollectionFolder(
                 id = TidyIds.OTHER_FOLDER, title = otherName, heroBackdropUrl = cover,
                 tileShape = com.nuvio.tv.domain.model.PosterShape.LANDSCAPE, textCardTint = TidyGenres.tint(null)
@@ -574,7 +600,7 @@ class OnDemandViewModel @Inject constructor(
         // Directors: movies only (worked out in the background, a few hundred TMDB requests).
         val directorsOn = TidyParts.DIRECTORS !in tidyHidden
         val directors = (if (VodKind.MOVIE in kinds && directorsOn) tidyTry { tidy.directorsIn(tidyExclude, tidyPlaylist) } ?: emptyList() else emptyList())
-            .filter { "dir${it.id}" !in tidyHidden }
+            .filter { "dir${it.first.id}" !in tidyHidden }
         // Names for the settings' hidden list (genres in the app's language, directors by name).
         tidyAllNames = buildMap {
             TidyGenres.ALL.forEach { put(TidyIds.genreFolder(it), shown(it) to false) }
@@ -589,11 +615,12 @@ class OnDemandViewModel @Inject constructor(
             id = TidyIds.FINDING_FOLDER, title = str(R.string.iptv_od_finding_directors),
             tileShape = com.nuvio.tv.domain.model.PosterShape.LANDSCAPE, textCardTint = TidyGenres.tint(null),
             heroDescription = str(R.string.iptv_od_finding_directors_info)
-        )) else directors.map { d ->
-            val c = TidyIds.director(d)
+        )) else directors.map { (d, owned) ->
+            val c = TidyIds.director(d, owned)
             groups += c
-            extra[c.uid] = d.films.size.toString()
+            extra[c.uid] = owned.toString()
             folderNames["dir${d.id}"] = d.name
+            folderCounts["dir${d.id}"] = owned
             // The headshot is the card; the page's top shows a wide picture from one of their films
             // (a tall headshot there only showed the top of their head).
             com.nuvio.tv.domain.model.CollectionFolder(
@@ -609,6 +636,7 @@ class OnDemandViewModel @Inject constructor(
             if (directorFolders.isNotEmpty()) add(com.nuvio.tv.domain.model.Collection(id = TidyIds.DIRECTORS, title = str(R.string.iptv_od_directors), folders = directorFolders))
         }
         tidyFolderNames = folderNames
+        tidyFolderCounts = folderCounts
         return TidyBuild(groups, collections, extra)
     }
 
@@ -968,8 +996,6 @@ class OnDemandViewModel @Inject constructor(
         const val HOME_DETAIL_ITEMS = 512
         const val HOME_DETAIL_CHARS = 1_048_576L
         internal val AFTER_SEPARATOR = Regex("""^.{1,40}?\s(?:-|–|—|:)\s+(.+)$""")
-        /** A season at the end of a series name: "Loki S02", "Dark Season 1", "Casa Temporada 3". */
-        internal val SEASON_TAIL = Regex("(?i)[\\s\\-–—:._]*(?:(?:season|saison|temporada|staffel)\\s*\\d{1,2}|s\\d{1,2})(?:\\s*(?:e|ep|episode|x)\\s*\\d{1,4})?\\s*$")
         internal val YEAR = Regex("""\b(19|20)\d{2}\b""")
         const val ENRICH_PER_ROW = 12
         /** Titles looked up at once for posters. */

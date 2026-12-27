@@ -5,6 +5,7 @@ package com.nuvio.tv.ui.screens.settings
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import androidx.compose.ui.platform.LocalWindowInfo
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent
@@ -12,6 +13,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -87,6 +89,11 @@ import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.components.NuvioDialog
 import kotlin.math.roundToInt
 import java.util.Locale
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun PlaybackStreamSelectionSection(
@@ -117,7 +124,16 @@ internal fun PlaybackStreamSelectionSection(
         title = stringResource(R.string.best_match_title),
         subtitle = stringResource(R.string.best_match_sub),
         checked = settings.bestMatch,
-        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } }
+        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } },
+        expandSubtitleOnFocus = true
+    )
+    // Needs Best Match's pick to know what to load.
+    if (settings.bestMatch) SettingsToggleRow(
+        title = stringResource(R.string.load_before_play_title),
+        subtitle = stringResource(R.string.load_before_play_sub),
+        checked = settings.loadBeforePlay,
+        onToggle = { onUpdate { setLoadBeforePlay(!settings.loadBeforePlay) } },
+        expandSubtitleOnFocus = true
     )
 
     SettingsActionRow(
@@ -162,6 +178,15 @@ internal fun PlaybackStreamSelectionSection(
             onClick = { onOpenDialog(PlaybackDialog.STREAM_REGEX) }
         )
     }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.switch_sources_that_stop_title),
+        subtitle = stringResource(R.string.switch_sources_that_stop_sub),
+        checked = settings.switchSourcesThatStop,
+        onToggle = { onUpdate { setSwitchSourcesThatStop(!settings.switchSourcesThatStop) } },
+        enabled = settings.playerPreference != PlayerPreference.EXTERNAL,
+        expandSubtitleOnFocus = true
+    )
 
     if (settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL) {
         // Excludes the engine switch on error: both react to the same failure. Only the switch
@@ -618,7 +643,6 @@ private fun StreamReuseLastLinkCacheDurationDialog(
         selectedValue = selectedHours,
         onOptionSelected = onDurationSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -706,21 +730,17 @@ private fun StreamAutoPlayProviderSelectionDialog(
                 .heightIn(max = 420.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Card(
+            NuvioRowCard(
                 onClick = { selected = emptySet() },
-                modifier = Modifier.mobileTap(onClick = { selected = emptySet() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .fillMaxWidth()
                     .then(if (focusedItem == null) Modifier.focusRequester(focusRequester) else Modifier)
                     .semantics {
                         role = Role.RadioButton
                         this.selected = selected.isEmpty()
                     },
-                colors = CardDefaults.colors(
-                    containerColor = if (selected.isEmpty()) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground
-                ),
-                shape = CardDefaults.shape(shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
-                scale = CardDefaults.scale(focusedScale = 1f)
+                shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+                fill = if (selected.isEmpty()) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
             ) {
                 Row(
                     modifier = Modifier
@@ -763,7 +783,7 @@ private fun StreamAutoPlayProviderSelectionDialog(
                         key = { it }
                     ) { item ->
                         val isSelected = item in selected
-                        Card(
+                        NuvioRowCard(
                             onClick = {
                                 selected = if (isSelected) {
                                     selected - item
@@ -778,12 +798,8 @@ private fun StreamAutoPlayProviderSelectionDialog(
                                     role = Role.Checkbox
                                     toggleableState = if (isSelected) ToggleableState.On else ToggleableState.Off
                                 },
-                            colors = CardDefaults.colors(
-                                containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            shape = CardDefaults.shape(shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
-                            scale = CardDefaults.scale(focusedScale = 1f)
+                            shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+                            fill = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
                         ) {
                             Row(
                                 modifier = Modifier
@@ -1359,6 +1375,7 @@ private fun StreamRegexDialog(
                 val firstPresetFocusRequester = remember { FocusRequester() }
                 LazyRow(
                     modifier = Modifier.settingsOptionRow(firstPresetFocusRequester),
+                    contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
                     itemsIndexed(
@@ -1366,7 +1383,7 @@ private fun StreamRegexDialog(
                         key = { _, preset -> preset.first }
                     ) { presetIndex, (label, pattern) ->
                         var isFocused by remember { mutableStateOf(false) }
-                        Card(
+                        NuvioRowCard(
                             onClick = {
                                 regex = pattern
                                 regexError = null
@@ -1380,18 +1397,9 @@ private fun StreamRegexDialog(
                                         Modifier
                                     }
                                 ),
-                            colors = CardDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundElevated,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            border = CardDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
-                                )
-                            ),
-                            shape = CardDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(20.dp)),
-                            scale = CardDefaults.scale(focusedScale = 1.02f)
+                            shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+                            fill = NuvioTheme.colors.BackgroundElevated,
+                            lift = true
                         ) {
                             Text(
                                 text = label,
@@ -1403,27 +1411,15 @@ private fun StreamRegexDialog(
                     }
                 }
 
-                Card(
+                NuvioRowCard(
                     onClick = { inputFocusRequester.requestFocus() },
-                    modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // A finger tap in the mobile view
+                    modifier = Modifier
                         .fillMaxWidth()
                         .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundElevated,
-                        focusedContainerColor = NuvioTheme.colors.BackgroundElevated
-                    ),
-                    border = CardDefaults.border(
-                        border = Border(
-                            border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                        ),
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                        )
-                    ),
-                    shape = CardDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
-                    scale = CardDefaults.scale(focusedScale = 1f)
+                    shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+                    fill = NuvioTheme.colors.BackgroundElevated,
+                    focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated), // theme-check: ok: Classic gains the ring only
+                    edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
                 ) {
                     Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)) {
                         BasicTextField(
@@ -1438,7 +1434,8 @@ private fun StreamRegexDialog(
                                 .onKeyEvent { keyEvent ->
                                     keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
                                         keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
-                                },
+                                }
+                                .textBoxKeys(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Text,
@@ -1476,57 +1473,31 @@ private fun StreamRegexDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    Button(
-                        onClick = onDismiss,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundElevated,
-                            contentColor = NuvioTheme.colors.TextPrimary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        shape = ButtonDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-                    ) {
-                        Text(stringResource(R.string.action_cancel))
-                    }
+                    NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss)
                     Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                    Button(
+                    NuvioActionButton(
+                        text = stringResource(R.string.action_none),
                         onClick = {
                             regex = ""
                             regexError = null
-                        },
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundElevated,
-                            contentColor = NuvioTheme.colors.TextPrimary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        shape = ButtonDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-                    ) {
-                        Text(stringResource(R.string.action_none))
-                    }
+                        }
+                    )
                     Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-                    Button(
+                    NuvioActionButton(
+                        text = stringResource(R.string.action_save),
                         onClick = {
                             val value = regex.trim()
                             if (value.isNotEmpty()) {
                                 val valid = runCatching { Regex(value, RegexOption.IGNORE_CASE) }.isSuccess
                                 if (!valid) {
                                     regexError = strInvalidRegex
-                                    return@Button
+                                    return@NuvioActionButton
                                 }
                             }
                             onSave(value)
                         },
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
-                        ),
-                        shape = ButtonDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
-                    ) {
-                        Text(stringResource(R.string.action_save))
-                    }
+                        selected = true
+                    )
                 }
             }
         }

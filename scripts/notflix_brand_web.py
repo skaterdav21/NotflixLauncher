@@ -11,6 +11,8 @@ from notflix_brand_strings import brand
 PAGES = [
     "app/src/main/java/com/nuvio/tv/core/launcher/LauncherSetupPage.kt",
     "app/src/main/assets/navidrome-setup.html",
+    "music-tv/assets/navidrome-setup.html",
+    "music-tv/assets/party/index.html",
 ]
 COLORS = {
     "#08070b": "#070707", "#14111c": "#141212", "#2a2436": "#2a2626", "#f8f6ff": "#f7f7f7",

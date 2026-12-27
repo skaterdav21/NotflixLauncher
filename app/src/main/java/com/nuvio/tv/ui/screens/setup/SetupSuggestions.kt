@@ -27,6 +27,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.settings.TvSetupViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -48,7 +49,7 @@ internal fun SetupSuggestions(onBack: () -> Unit, onDone: () -> Unit, viewModel:
     LaunchedEffect(Unit) { delay(150); repeat(8) { if (primary.tryRequestFocus()) return@LaunchedEffect; delay(150) } }
     TwoPaneLayout(
         left = {
-            Text(stringResource(R.string.setup_suggest_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
+            Text(stringResource(R.string.setup_suggest_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
             Spacer(Modifier.height(20.dp))
             Text(stringResource(R.string.setup_suggest_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
         },

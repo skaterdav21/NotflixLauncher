@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Po regjistron \"%1$s\" deri %2$s</string>
     <string name="iptv_vm_storage_unavailable">hapësira nuk është e disponueshme</string>
     <string name="iptv_vm_rec_start_failed">Regjistrimi i \"%1$s\" nuk nisi dot: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"ta ndalësh"</string>
 </resources>

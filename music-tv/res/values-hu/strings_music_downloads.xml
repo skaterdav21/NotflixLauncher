@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">Dalok mentése ide</string>
+    <string name="music_dl_save_songs_hint">Ide kerülnek a letöltött dalok. Ha nem választasz külön mappát, a többi letöltéssel együtt mentődnek.</string>
+    <string name="music_dl_downloaded">Letöltve</string>
+    <string name="music_dl_downloading_pct">Letöltés %1$d%%</string>
+    <string name="music_dl_on_this_tv">Ezen a tévén</string>
+    <string name="music_dl_remove_album">Eltávolítja a(z) %2$s %1$d letöltött dalát.</string>
+    <string name="music_dl_local_subtitle">Letöltött dalok és zene ezen a tévén és USB-meghajtókon</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">%d dal</item>
+        <item quantity="other">%d dal</item>
+    </plurals>
+</resources>

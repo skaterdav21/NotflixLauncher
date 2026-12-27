@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Copier les clés API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Complète les clés manquantes de ce profil. Celles qu\'il a déjà sont conservées."</string>
+    <string name="profile_copy_live_tv_title">"Copier la TV en direct"</string>
+    <string name="profile_keep_matched_title">"Garder synchronisés"</string>
+</resources>

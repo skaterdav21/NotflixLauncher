@@ -146,6 +146,7 @@ fun AboutSettingsContent(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
+                            .settingsArrowRoom(aboutScrollState)
                             .verticalScroll(aboutScrollState),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -156,10 +157,7 @@ fun AboutSettingsContent(
                             if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
                                 com.nuvio.tv.ui.appearance.NotflixWordmark(height = 40.dp)
                             } else {
-                                MemberBrandWordmark(
-                                    height = 40.dp,
-                                    contentDescription = stringResource(R.string.cd_nuvio_logo)
-                                )
+                                MemberBrandWordmark(height = 40.dp)
                             }
 
                             Text(

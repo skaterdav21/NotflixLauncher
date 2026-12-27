@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.crash
 
 import android.app.Activity
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.R
 import android.content.Intent
 import android.graphics.Color
@@ -21,6 +22,7 @@ import android.widget.TextView
  * cope with a second copy of itself running, so opening it closed the app on some boxes.
  */
 class CrashReportActivity : Activity() {
+    override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
 
     private var server: ReportServer.Handle? = null
 
@@ -57,7 +59,10 @@ class CrashReportActivity : Activity() {
         // 2,000 characters comfortably, so the full trace stays on screen only.
         // The whole report is a web page on the home network (opened from a phone on the same
         // Wi-Fi); the code holds its address. Without a network, the start of the report instead.
-        server = ReportServer.start("Nuvio + IPTV crash report", short = { shortCrash(report) }) { report }
+        server = ReportServer.start(
+            getString(R.string.iptv_crash_page_title), short = { shortCrash(report) },
+            text = { report }, context = this
+        )
         val summary = report.substringBefore("FULL TRACE:").trim().take(1_800)
         val qr = runCatching {
             com.nuvio.tv.core.qr.QrCodeGenerator.generate(server?.url ?: summary, dp(200))
@@ -123,6 +128,12 @@ class CrashReportActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.END
             setPadding(0, dp(12), 0, 0)
+            server?.url?.let { link ->
+                addView(Button(this@CrashReportActivity).apply { // theme-check: ok: the crash screen stands without the app's theme
+                    text = getString(R.string.app_action_open)
+                    setOnClickListener { openLink(link) }
+                })
+            }
             addView(restart)
             addView(close)
         }

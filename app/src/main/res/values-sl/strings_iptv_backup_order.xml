@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Vrstni red seznamov in dodatkov"</string>
     <string name="iptv_backup_order_sources_hint">"puščici premakneta enega; novi gredo na dno"</string>
     <string name="iptv_backup_order_qualities">"Vrstni red kakovosti"</string>
-    <string name="iptv_backup_order_qualities_hint">"postavite FHD nad 4K, če se 4K na tem TV-ju zatika"</string>
+    <string name="iptv_backup_order_qualities_hint">"postavite FHD nad 4K, če se 4K na tej napravi zatika"</string>
     <string name="iptv_backup_order_quality_unknown">"Kakovost ni v imenu"</string>
     <string name="iptv_backup_order_reset">"Nazaj na privzeti vrstni red"</string>
     <string name="iptv_backup_order_no_sources">"Še ni seznamov ali dodatkov"</string>

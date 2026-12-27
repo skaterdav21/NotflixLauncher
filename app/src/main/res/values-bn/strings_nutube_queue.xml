@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">এরপর চালান</string>
+    <string name="nutube_queue_add">সারিতে যোগ করুন</string>
+    <string name="nutube_queue_remove">সারি থেকে সরান</string>
+    <string name="nutube_queue_added">সারিতে যোগ করা হয়েছে</string>
+    <string name="nutube_queue_play">সারি চালান</string>
+    <string name="nutube_share">শেয়ার করুন</string>
+</resources>

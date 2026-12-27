@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Të gjitha</string>
+    <string name="nutube_search_videos">Videot</string>
+    <string name="nutube_subs_all">Të gjitha</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Më të rejat</string>
+    <string name="nutube_subs_latest_videos">Videot e fundit</string>
+    <string name="nutube_subs_most_relevant">Më përkatëset</string>
+    <string name="nutube_like">Pëlqe</string>
+    <string name="nutube_video_actions">Veprimet e videos, komentet dhe listat</string>
+    <string name="media_music_open_failed">Muzika nuk u hap dot. Provo sërish.</string>
+    <string name="nutube_comment_likes">Pëlqime</string>
+    <string name="nutube_comment_liked">E pëlqeve këtë</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s përgjigje</item>
+        <item quantity="other">%1$s përgjigje</item>
+    </plurals>
+</resources>

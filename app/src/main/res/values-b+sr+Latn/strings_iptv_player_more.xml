@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Titlovi</string>
     <string name="iptv_pl_si_buffered">Baferovano</string>
     <string name="iptv_pl_si_source">Izvor</string>
+    <string name="iptv_pl_no_channel">"Nema kanala %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nema pronađenih izvora"</string>
+    <string name="iptv_pl_switching_source">"Promena izvora…"</string>
+    <string name="iptv_pl_source_failed">"Taj izvor ne može da se pusti"</string>
+    <string name="iptv_pl_si_shape_ignored">"(odnos slike strima zanemaren: navodi %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(odnos slike strima)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Spelar in \"%1$s\" till %2$s</string>
     <string name="iptv_vm_storage_unavailable">lagring inte tillgänglig</string>
     <string name="iptv_vm_rec_start_failed">Kunde inte börja spela in \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"du stoppar det"</string>
 </resources>

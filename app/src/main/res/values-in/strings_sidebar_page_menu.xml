@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Pindahkan dengan atas dan bawah, lalu tekan OK untuk meletakkannya"</string>
+    <string name="sidebar_page_hide">"Sembunyikan dari Menu"</string>
+    <string name="sidebar_page_hide_default">"Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_discover">"Temukan pindah ke dalam Pencarian. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_calendar">"Kembali sendiri saat serial Anda punya episode mendatang. Matikan sepenuhnya di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_live_tv">"Juga mematikan baris Live TV di Beranda dan saluran di Pencarian. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_sports">"Juga mematikan pengingat dan skor pertandingan. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_on_demand">"Film dan serial tetap tampil di Pencarian. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_recordings">"Rekaman tetap ada di Live TV. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hide_downloads">"Unduhan tetap ada di On Demand dan Pustaka. Kembalikan di Pengaturan › Bilah Samping"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s tidak ada lagi di menu. Kembalikan di Pengaturan › Bilah Samping."</string>
+</resources>

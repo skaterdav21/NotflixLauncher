@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Вебхуки воспроизведения</string>
+    <string name="webhook_summary">Отправлять события воспроизведения в Home Assistant или другой сервис автоматизации.</string>
+    <string name="webhook_local">Только на этом устройстве. Для всех профилей. Используйте доверенный адрес.</string>
+    <string name="webhook_enable">Отправлять события воспроизведения</string>
+    <string name="webhook_privacy">Передаются названия, время воспроизведения и сведения о некоторых главах. Чтобы отключить, удалите URL.</string>
+    <string name="webhook_url">URL вебхука</string>
+    <string name="webhook_prompt">Введите личный URL вебхука</string>
+    <string name="webhook_configured">Сохранён на этом устройстве. Выберите, чтобы заменить или удалить.</string>
+    <string name="webhook_invalid">Используйте HTTPS или локальный адрес HTTP, например http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Фильмы</string>
+    <string name="webhook_episodes">Серии сериалов</string>
+    <string name="webhook_live">Прямой эфир</string>
+    <string name="webhook_live_detail">Включает название канала. Превью в телегиде и мультипросмотр не учитываются.</string>
+    <string name="webhook_chapters">Смена глав</string>
+    <string name="webhook_credits">Начало титров</string>
+    <string name="webhook_credits_detail">Нужна распознанная метка титров. Только по времени воспроизведения не определяется.</string>
+    <string name="webhook_continuous">Не разрывать серии</string>
+    <string name="webhook_continuous_detail">При автовоспроизведении отправлять смену серии вместо остановки и запуска.</string>
+    <string name="webhook_test">Проверить вебхук</string>
+    <string name="webhook_test_detail">Отправить тестовое событие без данных о просмотре, даже если события выключены.</string>
+    <string name="webhook_sending">Отправка теста…</string>
+    <string name="webhook_sent">Тест доставлен</string>
+    <string name="webhook_failed">Тест не пройден. Проверьте URL, сеть и доступ VPN к локальным устройствам.</string>
+</resources>

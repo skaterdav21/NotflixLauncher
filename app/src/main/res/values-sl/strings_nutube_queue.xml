@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Predvajaj kot naslednje</string>
+    <string name="nutube_queue_add">Dodaj v čakalno vrsto</string>
+    <string name="nutube_queue_remove">Odstrani iz čakalne vrste</string>
+    <string name="nutube_queue_added">Dodano v čakalno vrsto</string>
+    <string name="nutube_queue_play">Predvajaj čakalno vrsto</string>
+    <string name="nutube_share">Deli</string>
+</resources>

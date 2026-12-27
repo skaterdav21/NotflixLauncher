@@ -3,7 +3,7 @@
     <string name="watch_stats_title">İzleme istatistikleri</string>
     <string name="watch_stats_entry_detail">Profile göre izlenen toplamlar ve izleme etkinliği</string>
     <string name="watch_stats_track">İzlemeyi kaydet</string>
-    <string name="watch_stats_track_detail">Tüm profiller için oynatma sayılarını ve izleme süresini bu TV\'de kaydet. Varsayılan olarak kapalı.</string>
+    <string name="watch_stats_track_detail">Tüm profiller için oynatma sayılarını ve izleme süresini bu cihazda kaydet. Varsayılan olarak kapalı.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Profil erişimi denetleniyor…</string>
     <string name="watch_stats_pin_required">PIN gerekli</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">İstatistikler yükleniyor…</string>
     <string name="watch_stats_read_failed">İstatistikler yüklenemedi.</string>
     <string name="watch_stats_watched_totals">Tüm zamanların izlenen toplamları</string>
-    <string name="watch_stats_watched_detail">Bu TV\'deki bu profilin izleme geçmişinden. Trakt veya Simkl geçmişi burada eksik olabilir.</string>
+    <string name="watch_stats_watched_detail">Bu cihazdaki bu profilin izleme geçmişinden. Trakt veya Simkl geçmişi burada eksik olabilir.</string>
     <string name="watch_stats_movies">İzlenen filmler</string>
     <string name="watch_stats_episodes">İzlenen bölümler</string>
     <string name="watch_stats_shows">İzlenen diziler</string>
-    <string name="watch_stats_activity">Bu TV\'de izleme etkinliği</string>
+    <string name="watch_stats_activity">Bu cihazda izleme etkinliği</string>
     <string name="watch_stats_paused">İzleme kapalı. Daha önce izlenen etkinlik hâlâ kullanılabilir.</string>
     <string name="watch_stats_no_activity">Bu dönem için kaydedilmiş izleme etkinliği yok.</string>
     <string name="watch_stats_live_time">Canlı TV süresi</string>

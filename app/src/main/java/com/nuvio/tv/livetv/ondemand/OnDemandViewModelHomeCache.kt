@@ -10,6 +10,7 @@ import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.HomeReadStamp
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_DETAIL_ITEMS
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_PAGE
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.HOME_PREFETCH_ROWS
+import com.nuvio.tv.ui.util.localizedGenreLabel
 
 /** Hidden categories, plus locked ones (kept out of All, Recently added and search). */
 internal fun OnDemandViewModel.excluded(): Set<String> = excludedNow
@@ -88,6 +89,7 @@ internal fun OnDemandViewModel.trimHomeWorkingSet() {
     homeMatched.retain(keep); homeHits.retain(keep)
     homeDetailed.retain(keep); homeTried.retain(keep); homeFullItems.retain(keep)
 }
+
 internal fun OnDemandViewModel.warmHomeWorkingSet() {
     homeWarmJob?.cancel()
     homeWarmJob = viewModelScope.launch {

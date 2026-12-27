@@ -123,4 +123,23 @@
     <string name="iptv_gx_logo_phone_title">Logo per %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Incolla l\'indirizzo web del logo (un link di immagine che finisce in .png, .jpg, .svg…), poi tocca Invia alla TV.</string>
     <string name="iptv_gx_logo_not_address">Quello non è un indirizzo web (dovrebbe iniziare con http:// o https://). Riprova dal telefono.</string>
+    <string name="iptv_gx_logo_src_library">"Libreria di %1$s"</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <string name="iptv_gx_playlist">"Playlist"</string>
+    <string name="iptv_gx_tag_replay">"REPLAY"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d preferito in questo gruppo"</item>
+        <item quantity="many">"%d preferiti in questo gruppo"</item>
+        <item quantity="other">"%d preferiti in questo gruppo"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copia %d canale in…"</item>
+        <item quantity="many">"Copia %d canali in…"</item>
+        <item quantity="other">"Copia %d canali in…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d canale copiato in %2$s"</item>
+        <item quantity="many">"%1$d canali copiati in %2$s"</item>
+        <item quantity="other">"%1$d canali copiati in %2$s"</item>
+    </plurals>
 </resources>

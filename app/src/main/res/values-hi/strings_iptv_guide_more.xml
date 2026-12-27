@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">वापस: ग्रुप चुनें</string>
     <string name="iptv_gx_reading_epg_lists">गाइड की चैनल सूचियाँ पढ़ रहे हैं…</string>
     <string name="iptv_gx_save">सेव</string>
-    <string name="iptv_gx_pin_wrong">\"ग़लत पिन, फिर से कोशिश करें\"</string>
+    <string name="iptv_gx_pin_wrong">"ग़लत पिन, फिर से कोशिश करें"</string>
     <string name="iptv_gx_pin_remove">लॉक हटाने के लिए अपना PIN डालें</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" लॉक है। अपना PIN डालें</string>
     <string name="iptv_gx_remove_lock">लॉक हटाएँ</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">सभी चैनल दिखाएँ?</string>
     <string name="iptv_gx_cancel">रद्द करें</string>
     <string name="iptv_gx_hide_all">सभी छिपाएँ</string>
-    <string name="iptv_gx_show_all">\"सभी दिखाएँ\"</string>
+    <string name="iptv_gx_show_all">"सभी दिखाएँ"</string>
     <string name="iptv_gx_clear_recent">हाल में देखे गए हटाएँ</string>
     <string name="iptv_gx_rename_group">ग्रुप का नाम बदलें…</string>
     <string name="iptv_gx_leave_empty_playlist_name">प्लेलिस्ट का नाम इस्तेमाल करने के लिए खाली छोड़ें</string>
@@ -61,14 +61,14 @@
     <string name="iptv_gx_copy_channels_to_group">चैनलों को ग्रुप में कॉपी करें…</string>
     <string name="iptv_gx_manage_visibility">दिखावट प्रबंधित करें…</string>
     <string name="iptv_gx_reorder_groups">ग्रुप क्रम बदलें…</string>
-    <string name="iptv_gx_move_up">\"ऊपर ले जाएँ\"</string>
-    <string name="iptv_gx_move_down">\"नीचे ले जाएँ\"</string>
+    <string name="iptv_gx_move_up">"ऊपर ले जाएँ"</string>
+    <string name="iptv_gx_move_down">"नीचे ले जाएँ"</string>
     <string name="iptv_gx_new_group">नया ग्रुप…</string>
     <string name="iptv_gx_hide_group">ग्रुप छिपाएँ</string>
     <string name="iptv_gx_delete_group">ग्रुप हटाएँ</string>
     <string name="iptv_gx_no_program_info">कोई कार्यक्रम जानकारी नहीं है</string>
     <string name="iptv_gx_tag_new">नया</string>
-    <string name="iptv_gx_a11y_moving">\"ले जाया जा रहा है\"</string>
+    <string name="iptv_gx_a11y_moving">"ले जाया जा रहा है"</string>
     <string name="iptv_gx_a11y_can_move">ले जाया जा सकता है</string>
     <string name="iptv_gx_a11y_picked">चुना गया</string>
     <string name="iptv_gx_a11y_shown">दिखाया गया</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">पसंदीदा में जोड़ें</string>
     <string name="iptv_gx_h_edit_channel">चैनल बदलें</string>
     <string name="iptv_gx_h_hide_arrange">छिपाएँ और व्यवस्थित करें</string>
-    <string name="iptv_gx_h_guide">\"गाइड\"</string>
+    <string name="iptv_gx_h_guide">"गाइड"</string>
     <string name="iptv_gx_assigned">असाइन किया गया: %1$s</string>
     <string name="iptv_gx_automatic_is">ऑटोमैटिक: %1$s</string>
     <string name="iptv_gx_automatic_none">ऑटोमैटिक: कोई गाइड नहीं मिला</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">%1$s का लोगो</string>
     <string name="iptv_gx_logo_phone_prompt">लोगो का वेब पता पेस्ट करें (तस्वीर का लिंक जो .png, .jpg, .svg… से खत्म होता हो), फिर टीवी पर भेजें पर टैप करें।</string>
     <string name="iptv_gx_logo_not_address">यह वेब पता नहीं है (इसे http:// या https:// से शुरू होना चाहिए)। अपने फ़ोन से फिर कोशिश करें।</string>
+    <string name="iptv_gx_logo_src_library">"%1$s लाइब्रेरी"</string>
+    <string name="iptv_gx_tag_live">"लाइव"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"इस ग्रुप में %d पसंदीदा"</item>
+        <item quantity="other">"इस ग्रुप में %d पसंदीदा"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d चैनल कॉपी करें…"</item>
+        <item quantity="other">"%d चैनल कॉपी करें…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d चैनल %2$s में कॉपी हुआ"</item>
+        <item quantity="other">"%1$d चैनल %2$s में कॉपी हुए"</item>
+    </plurals>
 </resources>

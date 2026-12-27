@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Speichern</string>
+    <string name="live_tv_list_channels_title">"Listen-Sender"</string>
+    <string name="live_tv_list_channels_description">"Ein Listen-Sender spielt die Titel der angekreuzten Listen nacheinander ab, wie Live-TV. Serien laufen mit der nächsten Folge weiter."</string>
+    <string name="live_tv_list_channel_new">"Neuer Listen-Sender"</string>
+    <string name="live_tv_list_channel_edit">"Listen-Sender bearbeiten"</string>
+    <string name="live_tv_list_channel_name_hint">"Sendername (optional)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Listen in diesem Sender"</string>
+    <string name="live_tv_list_channel_loading_lists">"Deine Listen werden gesucht…"</string>
+    <string name="live_tv_list_channel_no_lists">"Keine Listen gefunden. Installiere ein Add-on mit Katalogen oder erstelle eine Sammlung."</string>
+    <string name="live_tv_list_channel_delete">"Sender löschen"</string>
+    <string name="live_tv_list_channel_none">"Noch keine Listen-Sender"</string>
+    <string name="live_tv_list_channel_summary">"%1$d Listen"</string>
+    <string name="live_tv_list_finding">"Stream für %1$s wird gesucht…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox lädt %1$s herunter…"</string>
+    <string name="live_tv_list_unavailable_reason">"Dieser Sender konnte nicht abgespielt werden: %1$s"</string>
 </resources>

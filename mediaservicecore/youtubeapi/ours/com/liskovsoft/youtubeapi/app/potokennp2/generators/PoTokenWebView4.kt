@@ -9,15 +9,20 @@ import android.webkit.WebView
 import androidx.annotation.MainThread
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
+import com.liskovsoft.googlecommon.common.helpers.ConnectionErrors
 import com.liskovsoft.sharedutils.mylogger.Log
 import com.liskovsoft.sharedutils.okhttp.OkHttpManager
 import com.liskovsoft.youtubeapi.app.potokennp2.core.BadWebViewException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.PoTokenException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.PoTokenGenerator
+import com.liskovsoft.youtubeapi.app.potokennp2.core.RendererGoneException
 import com.liskovsoft.youtubeapi.app.potokennp2.core.buildExceptionForJsError
+import com.liskovsoft.youtubeapi.app.potokennp2.misc.BotGuardIdentity
+import com.liskovsoft.youtubeapi.app.potokennp2.misc.destroyBotGuard
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.evaluateJavascriptLegacy
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.hasThermalServiceBug
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.hasUsbServiceBug
+import com.liskovsoft.youtubeapi.app.potokennp2.misc.onRendererGone
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseDescrambledChallengeData
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseIntegrityTokenData
 import com.liskovsoft.youtubeapi.app.potokennp2.misc.parseLooseJSON
@@ -42,9 +47,18 @@ internal class PoTokenWebView4 private constructor(
 ) : PoTokenGenerator {
     private val webView = WebView(context)
     private val poTokenEmitters = mutableListOf<Pair<String, (String) -> Unit>>()
+    @Volatile
     private var initError: Throwable? = null
     override var expirationMs: Long = -1
         private set
+    /**
+     * Its renderer died: the WebView can only be destroyed (see destroyBotGuard). Of the main thread, like close.
+     */
+    private var isRendererGone = false
+    /**
+     * Closed by an error, then by its owner: once
+     */
+    private var isClosed = false
 
     //region Initialization
     init {
@@ -54,7 +68,12 @@ internal class PoTokenWebView4 private constructor(
         // MOD: fix AbstractMethodError (Android 8/9)
         setSafeBrowsingEnabled(webViewSettings, false)
 
+        val ownUserAgent: String? = webViewSettings.userAgentString
         webViewSettings.userAgentString = USER_AGENT
+        BotGuardIdentity.applyClientHints(webViewSettings)
+        // The identity's engine (Chrome version, from the WebView package) is checked against the WebView's own
+        Log.d(TAG, "User agent: %s (the WebView's own: %s, the same engine: %s)", USER_AGENT, ownUserAgent,
+            ownUserAgent?.let { BotGuardIdentity.userAgentOf(it) == USER_AGENT })
         webViewSettings.blockNetworkLoads = true // the WebView does not need internet access
 
         // so that we can run async functions and get back the result
@@ -78,6 +97,15 @@ internal class PoTokenWebView4 private constructor(
                 }
                 return super.onConsoleMessage(m)
             }
+        }
+
+        // Its renderer dying would take the app down with it (see onRendererGone)
+        webView.onRendererGone { didCrash ->
+            isRendererGone = true
+            Log.e(TAG, "The WebView's renderer is gone, crashed: %s", didCrash)
+
+            // What failed before stays the error: the renderer may have died of it
+            if (initError == null) onInitializationErrorCloseAndCancel(RendererGoneException(didCrash)) else close()
         }
     }
 
@@ -122,6 +150,10 @@ internal class PoTokenWebView4 private constructor(
      */
     @JavascriptInterface
     fun downloadAndRunBotguard() {
+        keepInitError { downloadAndRunBotguardInt() }
+    }
+
+    private fun downloadAndRunBotguardInt() {
         Log.d(TAG, "downloadAndRunBotguard() called")
 
         // PATCH(unstem 2026-08): always mint from the homepage's
@@ -163,7 +195,9 @@ internal class PoTokenWebView4 private constructor(
      */
     private fun getChallengeFromHomepage(): Pair<String, String?>? {
         val pageHtml = makeBotguardServiceRequest(
-            "https://www.youtube.com",
+            // The desktop page, with the WEB client's challenge, for the WebView's mobile user agent: the plain URL sends that to
+            // m.youtube.com, whose challenge (MWEB's) BotGuard gave no minter for (webPoSignalOutput empty, 4 of 4 on a Shield)
+            "https://www.youtube.com/?app=desktop",
             null,
             mapOf(
                 "accept" to "*/*",
@@ -259,6 +293,10 @@ internal class PoTokenWebView4 private constructor(
      */
     @JavascriptInterface
     fun onRunBotguardResult(botguardResponse: String) {
+        keepInitError { onRunBotguardResultInt(botguardResponse) }
+    }
+
+    private fun onRunBotguardResultInt(botguardResponse: String) {
         Log.d(TAG, "botguardResponse: $botguardResponse")
 
         // NOTE: both urls can be used to get botguard response.
@@ -305,6 +343,11 @@ internal class PoTokenWebView4 private constructor(
     //region Obtaining poTokens
     override fun generatePoToken(identifier: String): String {
         Log.d(TAG, "generatePoToken() called with identifier $identifier")
+
+        // Closed by an error since it was made (e.g. its renderer was killed between two videos): no token would come, its owner
+        // makes another generator
+        initError?.let { throw it }
+
         val latch = CountDownLatch(1)
         lateinit var pot: String
 
@@ -447,12 +490,35 @@ internal class PoTokenWebView4 private constructor(
     }
 
     /**
+     * What a method the page's script calls threw is the init error. Thrown back into the WebView, it was only "Error invoking
+     * downloadAndRunBotguard: Java exception was raised during method invocation" (FARAJV5R #60), whatever failed: e.g. a request
+     * that couldn't connect, which OkHttpManager throws with its IOException as the cause. An error told before (e.g. a response
+     * code) is kept: what failed after it followed from it.
+     */
+    private inline fun keepInitError(block: () -> Unit) {
+        try {
+            block()
+        } catch (e: Throwable) {
+            Log.e(TAG, "Initialization failed: $e")
+
+            if (initError == null) {
+                // A request that couldn't connect is the network's, not the WebView's: the variant isn't switched for it, and the
+                // fix of the video knows it. Anything else is told as before, with what failed as its cause.
+                onInitializationErrorCloseAndCancel(if (ConnectionErrors.isConnectionError(e)) e
+                    else BadWebViewException("${e::class.simpleName}: ${e.message}", e))
+            }
+        }
+    }
+
+    /**
      * Handles any error happening during initialization, releasing resources and sending the error
      * to [generatorEmitter].
      */
     private fun onInitializationErrorCloseAndCancel(error: Throwable) {
         initError = error
-        popAllPoTokenEmitters()
+        // The tokens being made wake now and throw the error (see generatePoToken), not when their wait runs out: e.g. a renderer
+        // that died while one was made
+        popAllPoTokenEmitters().forEach { (_, emitter) -> emitter("") }
         runOnMainThread {
             close()
             // throw error
@@ -465,16 +531,12 @@ internal class PoTokenWebView4 private constructor(
      */
     @MainThread
     override fun close() {
-        webView.clearHistory()
-        // clears RAM cache and disk cache (globally for all WebViews)
-        webView.clearCache(true)
+        if (isClosed) {
+            return
+        }
 
-        // ensures that the WebView isn't doing anything when destroying it
-        webView.loadUrl("about:blank")
-
-        webView.onPause()
-        webView.removeAllViews()
-        webView.destroy()
+        isClosed = true
+        webView.destroyBotGuard(isRendererGone)
     }
     //endregion
 
@@ -483,9 +545,11 @@ internal class PoTokenWebView4 private constructor(
         // Public API key used by BotGuard, which has been got by looking at BotGuard requests
         private const val GOOGLE_API_KEY = "AIzaSyDyT5W0Jh49F30Pqqtyfdf7pDLFKLJoAnw" // NOSONAR
         private const val REQUEST_KEY = "O43z0dpjhgX20SCx4KAo"
-        private const val USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36(KHTML, like Gecko)"
-        //private const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
-        //    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.3"
+        /**
+         * The WebView as it is, named as a Shield (see BotGuardIdentity): the WebView, the homepage and GenerateIT requests say the same
+         */
+        private val USER_AGENT: String
+            get() = BotGuardIdentity.userAgent
         private const val JS_INTERFACE = "PoTokenWebView"
         private const val BASE_URL = "https://jnn-pa.googleapis.com"
 

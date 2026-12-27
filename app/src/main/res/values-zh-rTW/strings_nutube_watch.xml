@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"從不"</string>
+    <string name="nutube_sb_ask_all">"始終"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"關閉"</string>
+    <string name="nutube_channel_pinned">"已釘選"</string>
+    <string name="nutube_hidden_rows_none">"無"</string>
+    <string name="nutube_channel_pin">"釘選"</string>
+    <string name="nutube_sb_sponsor">"贊助商"</string>
+    <string name="nutube_sb_selfpromo">"自我宣傳"</string>
+    <string name="nutube_sb_interaction">"按讚和訂閱提醒"</string>
+    <string name="nutube_sb_intro">"片頭"</string>
+    <string name="nutube_sb_outro">"片尾和結束畫面"</string>
+    <string name="nutube_sb_preview">"預告和回顧"</string>
+    <string name="nutube_sb_music_offtopic">"非音樂部分"</string>
+    <string name="nutube_sb_filler">"填充內容"</string>
+    <string name="nutube_sb_highlight">"精彩片段"</string>
+    <string name="nutube_sb_segment">"片段"</string>
+    <string name="nutube_sb_skipped">"已略過：%1$s"</string>
+    <string name="nutube_sb_jump_prompt">"跳到精彩片段？"</string>
+    <string name="nutube_sb_ask_title">"略過前詢問"</string>
+    <string name="nutube_sb_ask_sub">"這些類型會顯示一張卡片，按 OK 時略過。其餘會自動略過。"</string>
+    <string name="nutube_sb_ask_dialog_sub">"選擇需要先詢問的類型"</string>
+    <string name="nutube_sb_highlight_title">"提供跳到精彩片段"</string>
+    <string name="nutube_sb_highlight_sub">"當觀眾標記了影片的最佳部分時，開頭幾秒會顯示一張可跳到該處的卡片"</string>
+    <string name="nutube_still_watching_setting">"詢問你是否仍在觀看"</string>
+    <string name="nutube_still_watching_setting_sub">"在自動播放開始下一部影片之前，如果這麼長時間沒有按過任何按鈕"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s 位訂閱者"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s 位訂閱者"</string>
+    <string name="nutube_channel_play_newest">"播放最新"</string>
+    <string name="nutube_channel_subscribed">"已訂閱"</string>
+    <string name="nutube_channel_newest">"最新：%1$s"</string>
+    <string name="nutube_channel_pinned_toast">"已釘選。它在標籤下方的「已釘選」一欄中。"</string>
+    <string name="nutube_channel_unpinned_toast">"已從「已釘選」一欄移除"</string>
+    <string name="nutube_pinned_unpin">"取消釘選"</string>
+    <string name="nutube_hide_row">"隱藏此列"</string>
+    <string name="nutube_hide_row_desc">"「%1$s」不再顯示在首頁"</string>
+    <string name="nutube_hide_row_toast">"已隱藏該列。可從設定 › nuTube › 隱藏的首頁列中恢復。"</string>
+    <string name="nutube_hidden_rows_title">"隱藏的首頁列"</string>
+    <string name="nutube_hidden_rows_sub">"你從卡片選單中隱藏的列。選擇一個即可重新顯示。"</string>
+    <string name="nutube_hidden_rows_show">"重新在首頁顯示"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="other">"%1$d 小時後"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"訂閱"</string>
+    <string name="nutube_upright_title">"直向播放影片"</string>
+    <string name="nutube_upright_sub">"在手機上，影片在上方播放，下方顯示詳細資訊和相關影片，就像 YouTube 應用程式。將手機轉橫向或點全螢幕按鈕即可全螢幕。"</string>
+    <string name="nutube_full_screen">"全螢幕"</string>
+    <string name="nutube_full_screen_exit">"結束全螢幕"</string>
+</resources>

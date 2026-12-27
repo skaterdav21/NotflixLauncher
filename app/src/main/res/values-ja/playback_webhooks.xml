@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">再生Webhook</string>
+    <string name="webhook_summary">再生イベントをHome Assistantなどの自動化サービスに送信します。</string>
+    <string name="webhook_local">このデバイスのみ。すべてのプロフィールに適用されます。信頼できる送信先を使ってください。</string>
+    <string name="webhook_enable">再生イベントを送信</string>
+    <string name="webhook_privacy">タイトル、再生時刻、一部のチャプター情報を共有します。URLを消すと接続を解除します。</string>
+    <string name="webhook_url">Webhook URL</string>
+    <string name="webhook_prompt">自分専用のWebhook URLを入力</string>
+    <string name="webhook_configured">このデバイスに保存済み。選択すると置き換えまたは消去できます。</string>
+    <string name="webhook_invalid">HTTPSか、http://homeassistant.local:8123/api/webhook/… のようなローカルHTTPアドレスを使ってください</string>
+    <string name="webhook_movies">映画</string>
+    <string name="webhook_episodes">ドラマのエピソード</string>
+    <string name="webhook_live">ライブTV</string>
+    <string name="webhook_live_detail">チャンネル名を含みます。番組表のプレビューとマルチビューは対象外です。</string>
+    <string name="webhook_chapters">チャプターの切り替わり</string>
+    <string name="webhook_credits">エンドクレジットの開始</string>
+    <string name="webhook_credits_detail">クレジットの目印が認識される必要があります。再生時間だけでは判定しません。</string>
+    <string name="webhook_continuous">エピソードをまとめる</string>
+    <string name="webhook_continuous_detail">自動再生では停止と開始の代わりにエピソード切り替えを送信します。</string>
+    <string name="webhook_test">Webhookをテスト</string>
+    <string name="webhook_test_detail">再生イベントがオフでも、視聴情報を含まないテストイベントを送信します。</string>
+    <string name="webhook_sending">テストを送信中…</string>
+    <string name="webhook_sent">テストを送信しました</string>
+    <string name="webhook_failed">テストに失敗しました。URL、ネットワーク、ローカル機器へのVPNアクセスを確認してください。</string>
+</resources>

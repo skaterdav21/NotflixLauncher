@@ -7,8 +7,13 @@
     <string name="iptv_addon_pick_title">"チャンネルリストを選択"</string>
     <string name="iptv_addon_pick_loading">"アドオンを確認中…"</string>
     <string name="iptv_addon_pick_empty">"インストール済みのアドオンにチャンネルリストがありません。まずアドオンで1つ（Pengu Play など）をインストールしてください。"</string>
-    <string name="iptv_addon_pick_hint">"リストごとに個別のプレイリストとして追加されます。アドオンがこのテレビのアプリなら、起動したままにしてください。"</string>
+    <string name="iptv_addon_pick_hint">"リストごとに個別のプレイリストとして追加されます。アドオンがこのデバイスのアプリなら、起動したままにしてください。"</string>
     <string name="iptv_addon_pick_added">"追加済み"</string>
     <string name="iptv_addon_guide_matching_on">"番組表の照合: オン"</string>
     <string name="iptv_addon_guide_matching_off">"番組表の照合: オフ"</string>
+    <string name="iptv_addon_link_damaged">このチャンネルのアドオン情報が壊れています。プレイリストを更新してください。</string>
+    <string name="iptv_addon_link_no_link">%1$sには今リンクがありません。あとでもう一度試すか、別のチャンネルを選んでください。</string>
+    <string name="iptv_addon_link_no_longer_offers">アドオンでは「%1$s」を提供しなくなりました。変更または削除された可能性があります。</string>
+    <string name="iptv_addon_link_unreachable_local">%1$sのアドオンに接続できませんでした。このデバイスのアプリ（CNCVerse Bridgeなど）の場合は、アプリを開いてもう一度試してください。</string>
+    <string name="iptv_addon_link_unreachable_remote">%1$sのアドオンが応答しませんでした。このデバイスのアプリ（CNCVerse Bridgeなど）の場合は、起動していることを確認してからもう一度試してください。</string>
 </resources>

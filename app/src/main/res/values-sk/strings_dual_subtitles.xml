@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Vypnuté"</string>
+    <string name="dual_sub_size">"Veľkosť"</string>
+    <string name="dual_sub_color">"Farba"</string>
+    <string name="dual_sub_color_white">"Biela"</string>
+    <string name="dual_sub_title">"Druhé titulky"</string>
+    <string name="dual_sub_slot_1">"Titulky 1"</string>
+    <string name="dual_sub_slot_2">"Titulky 2"</string>
+    <string name="dual_sub_same_as_main">"Rovnaké ako hlavné"</string>
+    <string name="dual_sub_color_soft_yellow">"Jemná žltá"</string>
+    <string name="dual_sub_color_grey">"Sivá"</string>
+    <string name="dual_sub_above_main">"Nad hlavnými"</string>
+    <string name="dual_sub_top">"Hore na obrazovke"</string>
+    <string name="dual_sub_auto">"Zobrazovať automaticky"</string>
+    <string name="dual_sub_auto_desc">"Zapne druhé titulky v tomto jazyku, keď ich video má"</string>
+    <string name="dual_sub_settings_desc">"Zobrazujú sa s hlavnými titulkami vo vlastnom štýle. Vyberiete ich v ponuke titulkov prehrávača na karte Titulky 2. Len ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Žltá"</string>
+    <string name="dual_sub_color_cyan">"Azúrová"</string>
+    <string name="dual_sub_color_green">"Zelená"</string>
+    <string name="dual_sub_position">"Poloha"</string>
+</resources>

@@ -37,7 +37,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave room for the bottom bar
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -61,7 +61,6 @@ import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
 import com.nuvio.tv.ui.screens.player.playerBackOpensCurrentEpisodeStreams
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
-import com.nuvio.tv.ui.screens.search.DiscoverScreen
 import com.nuvio.tv.ui.screens.search.SearchScreen
 import com.nuvio.tv.ui.screens.settings.AboutScreen
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsScreen
@@ -200,6 +199,10 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
             navArgument("downloadMode") {
                 type = NavType.StringType
                 defaultValue = "false"
+            },
+            navArgument("pickForMe") {
+                type = NavType.StringType
+                defaultValue = "false"
             }
         )
     ) { backStackEntry ->
@@ -228,6 +231,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                 streamSavedState[SOURCE_SELECTION_RESTORE_STATE_KEY] = false
             },
             onBackPress = onBackPress@{
+                com.nuvio.tv.livetv.lists.ListChannelSourcePage.cancel() // Fork: a list channel keeps its source
                 if (downloadMode || downloadSelection) {
                     navController.popBackStack()
                     return@onBackPress
@@ -264,7 +268,13 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                     navController.popBackStack()
                 }
             },
-            onStreamSelected = { playbackInfo ->
+            onStreamSelected = onStreamSelected@{ playbackInfo ->
+                // Fork: chosen for a Live TV list channel (ListChannelSourcePage.kt): back to the channel, which plays it
+                if (com.nuvio.tv.livetv.lists.ListChannelSourcePage.take(playbackInfo.url, playbackInfo.headers)) {
+                    com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()
+                    navController.popBackStack()
+                    return@onStreamSelected
+                }
                 val streamUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 streamUrl?.let { url ->
@@ -310,7 +320,12 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
                     )
                 }
             },
-            onAutoPlayResolved = { playbackInfo ->
+            onAutoPlayResolved = onAutoPlayResolved@{ playbackInfo ->
+                if (com.nuvio.tv.livetv.lists.ListChannelSourcePage.take(playbackInfo.url, playbackInfo.headers)) { // Fork: as above
+                    com.nuvio.tv.livetv.ui.LiveTvFullscreen.request()
+                    navController.popBackStack()
+                    return@onAutoPlayResolved
+                }
                 val autoPlayUrl = playbackInfo.url
                     ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
                 autoPlayUrl?.let { url ->

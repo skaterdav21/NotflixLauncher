@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">Зберігати пісні в</string>
+    <string name="music_dl_save_songs_hint">Куди зберігаються завантажені пісні. Якщо не вибрати окрему папку, вони потрапляють до інших завантажень.</string>
+    <string name="music_dl_downloaded">Завантажено</string>
+    <string name="music_dl_downloading_pct">Завантаження %1$d%%</string>
+    <string name="music_dl_on_this_tv">На цьому телевізорі</string>
+    <string name="music_dl_remove_album">Видаляє завантажені пісні (%1$d) з альбому %2$s.</string>
+    <string name="music_dl_local_subtitle">Завантажені пісні та музика на цьому телевізорі й USB-накопичувачах</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">%d пісня</item>
+        <item quantity="few">%d пісні</item>
+        <item quantity="many">%d пісень</item>
+        <item quantity="other">%d пісні</item>
+    </plurals>
+</resources>

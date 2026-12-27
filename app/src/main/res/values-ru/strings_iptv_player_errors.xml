@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Провайдер отклонил поток (HTTP %1$s): лимит аккаунта, срок истёк или аккаунт заблокирован</string>
+    <string name="iptv_player_err_not_found">Поток не найден (HTTP 404). Попробуйте другой формат потока в настройках плейлиста</string>
+    <string name="iptv_player_err_too_many">Слишком много подключений на этом аккаунте (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Ошибка сервера провайдера (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Провайдер сейчас неправильно передаёт этот канал</string>
+    <string name="iptv_player_err_unreachable">Сейчас нет связи с провайдером</string>
+    <string name="iptv_player_err_no_stream">У провайдера сейчас нет потока этого канала</string>
+    <string name="iptv_player_err_protected">Этот канал защищён, разблокировать его не удалось</string>
+    <string name="iptv_player_err_cant_play">Это устройство не смогло воспроизвести изображение или звук канала</string>
+    <string name="iptv_player_err_not_playing">Этот канал сейчас не работает</string>
+    <string name="iptv_player_err_ended">Поток завершился</string>
+    <string name="iptv_player_err_catchup_nothing">Архив не запустился: провайдер ничего не прислал для этой передачи</string>
+    <string name="iptv_player_err_catchup_stopped">Провайдер перестал передавать эту передачу. Попробуйте ещё раз или перейдите к другому месту</string>
+    <string name="iptv_player_err_recording_stopped">Воспроизведение этой записи прервалось</string>
+    <string name="iptv_player_err_addon_damaged">Данные аддона для этого канала повреждены. Обновите плейлист.</string>
+    <string name="iptv_player_err_addon_no_link">Для %1$s сейчас нет ссылки. Попробуйте позже или выберите другой канал.</string>
+    <string name="iptv_player_err_addon_unreachable">Нет связи с аддоном для %1$s. Если это приложение на этом устройстве (например, CNCVerse Bridge), откройте его и попробуйте ещё раз.</string>
+    <string name="iptv_player_err_addon_no_answer">Аддон для %1$s не ответил. Если это приложение на этом устройстве (например, CNCVerse Bridge), убедитесь, что оно запущено, и попробуйте ещё раз.</string>
+    <string name="iptv_player_err_list_gone">Этого канала больше нет</string>
+    <string name="iptv_player_err_list_empty">Из его списков не удалось загрузить ничего</string>
+    <string name="iptv_player_err_list_no_stream">Не найден поток, который можно воспроизвести, для %1$s</string>
+    <string name="iptv_player_err_list_idle">На канале ничего не воспроизводится</string>
+    <string name="iptv_player_err_source_not_ready">Этот источник не готов (его нет в кэше вашего debrid-сервиса)</string>
+</resources>

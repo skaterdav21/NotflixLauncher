@@ -14,10 +14,7 @@
     <string name="iptv_bar_quick_tab_hint">L\'onglet sous la barre (▼ l\'ouvre)</string>
     <string name="iptv_bar_bell">Cloche</string>
     <string name="iptv_bar_bell_hint">Suivre l\'émission, ou mettre le film sur votre Calendrier</string>
-    <string name="iptv_bar_tag_live">● EN DIRECT</string>
     <string name="iptv_bar_tag_catchup">RATTRAPAGE</string>
-    <string name="iptv_bar_tag_paused">DIRECT EN PAUSE</string>
-    <string name="iptv_bar_up_next_heading">À SUIVRE</string>
     <string name="iptv_bar_mv_back_all">Retour : tous les volets</string>
     <string name="iptv_bar_mv_hold_full">Maintenez OK : plein écran</string>
     <string name="iptv_bar_mv_pick_game_again">OK : choisir un autre match</string>
@@ -31,4 +28,7 @@
     <string name="iptv_bar_catchup">Replay</string>
     <string name="iptv_bar_mv_exit">Quitter</string>
     <string name="iptv_bar_tied">à égalité</string>
+    <string name="iptv_bar_mv_live_tv">"TV EN DIRECT"</string>
+    <string name="iptv_bar_description">"Description"</string>
+    <string name="iptv_bar_mv_sports">"SPORTS"</string>
 </resources>

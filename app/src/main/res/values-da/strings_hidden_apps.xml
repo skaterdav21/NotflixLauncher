@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Ingen"</string>
+    <string name="hidden_apps_title">"Skjulte apps"</string>
+    <string name="hidden_apps_desc">"Apps, du har skjult fra rækken på Hjem, Apps-siden eller Hurtige indstillinger. Vælg en for at vise den igen."</string>
+    <string name="hidden_apps_dialog_sub">"Hvor hver app er skjult"</string>
+    <string name="hidden_apps_place_home">"Rækken på Hjem"</string>
+    <string name="hidden_apps_place_page">"Apps-siden"</string>
+    <string name="hidden_apps_place_gear">"Hurtige indstillinger"</string>
+    <string name="hidden_apps_show_everywhere">"Vis overalt"</string>
+    <string name="hidden_apps_show_home">"Vis i rækken på Hjem"</string>
+    <string name="hidden_apps_show_page">"Vis på Apps-siden"</string>
+    <string name="hidden_apps_show_gear">"Vis i Hurtige indstillinger"</string>
+    <string name="app_action_hide_from_gear">"Skjul i Hurtige indstillinger"</string>
+</resources>

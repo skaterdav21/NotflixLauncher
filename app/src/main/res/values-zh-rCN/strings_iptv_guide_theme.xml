@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  按下键阅读更多"</string>
+    <string name="iptv_gt_read_up">"▲  按上键返回"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  按上/下键阅读"</string>
+    <string name="iptv_gt_kind_show">"节目"</string>
+    <string name="iptv_gt_recording">"录像"</string>
+    <string name="iptv_gt_hours_part">"%1$s 小时"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="other">"%1$d 个列表"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"已选 %1$d/%2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. 让手机与此电视连接同一 Wi-Fi。\n2. 用手机相机扫描二维码。\n3. 粘贴台标的网址，然后点按“发送到电视”。"</string>
+    <string name="iptv_gt_updating">"正在更新 Live TV…"</string>
+    <string name="iptv_gt_from_time">"从 %1$s 起"</string>
+    <string name="iptv_gt_live_time">"直播 %1$s"</string>
+    <string name="iptv_gt_behind_live">"落后直播 %1$s"</string>
+    <string name="iptv_gt_key_back">"返回"</string>
+    <string name="iptv_gt_key_switch_list">"切换列表"</string>
+    <string name="iptv_gt_key_pick_list">"选择列表"</string>
+    <string name="iptv_gt_key_next_list">"下一个列表"</string>
+    <string name="iptv_gt_key_games">"比赛"</string>
+    <string name="iptv_gt_key_channels">"频道"</string>
+    <string name="iptv_gt_key_game_info">"比赛信息或选择频道"</string>
+    <string name="iptv_gt_key_watch">"观看"</string>
+    <string name="iptv_gt_key_close_row">"关闭该行"</string>
+    <string name="iptv_gt_now_watching">"●  正在观看：%1$s"</string>
+    <string name="iptv_gt_cant_play_now">"目前无法播放 %1$s"</string>
+    <string name="iptv_gt_last_channel">"上一个频道"</string>
+    <string name="iptv_gt_no_time_zone">"“%1$s”未注明时区，回放开始时间可能有误。请在设置中该播放列表菜单的“回看时区”中选择"</string>
+    <string name="iptv_gt_mono">"单声道"</string>
+    <string name="iptv_gt_stereo">"立体声"</string>
+    <string name="iptv_gt_sound_channels">"%1$d 声道"</string>
+</resources>

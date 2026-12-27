@@ -6,18 +6,6 @@ import com.nuvio.tv.livetv.stalker.StalkerPlayback
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-fun LiveTvPlaybackController.setSleepTimer(minutes: Int?) {
-    sleepJob?.cancel()
-    if (minutes == null) { _sleepAtMs.value = null; return }
-    val at = System.currentTimeMillis() + minutes * 60_000L
-    _sleepAtMs.value = at
-    sleepJob = scope.launch {
-        delay(at - System.currentTimeMillis())
-        _sleepAtMs.value = null
-        stop()
-        _sleepFired.value++
-    }
-}
 internal fun LiveTvPlaybackController.startStallWatch() {
     lastProgressAt = android.os.SystemClock.elapsedRealtime()
     lastPosition = -1L

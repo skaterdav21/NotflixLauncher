@@ -6,8 +6,14 @@
     <string name="iptv_mx_view_label">Pogled: %1$s</string>
     <string name="iptv_mx_show_more">Prikaži še %1$d</string>
     <string name="iptv_mx_ch_line">KAN: %1$s</string>
-    <string name="iptv_mx_tag_playing">PREDVAJA SE</string>
     <string name="iptv_mx_watching">Gledanje</string>
     <string name="iptv_mx_channels">Kanali</string>
     <string name="iptv_mx_a11y_playing">Predvajanje</string>
+    <string name="iptv_mx_tag_upcoming">"PRIHAJA"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Ujema se še %d kanal"</item>
+        <item quantity="two">"Ujemata se še %d kanala"</item>
+        <item quantity="few">"Ujemajo se še %d kanali"</item>
+        <item quantity="other">"Ujema se še %d kanalov"</item>
+    </plurals>
 </resources>

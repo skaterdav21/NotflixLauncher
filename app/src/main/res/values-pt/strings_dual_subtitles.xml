@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Desativado"</string>
+    <string name="dual_sub_size">"Tamanho"</string>
+    <string name="dual_sub_color_white">"Branco"</string>
+    <string name="dual_sub_color_yellow">"Amarelo"</string>
+    <string name="dual_sub_color_cyan">"Ciano"</string>
+    <string name="dual_sub_color_green">"Verde"</string>
+    <string name="dual_sub_position">"Posição"</string>
+    <string name="dual_sub_title">"Segunda legenda"</string>
+    <string name="dual_sub_slot_1">"Legenda 1"</string>
+    <string name="dual_sub_slot_2">"Legenda 2"</string>
+    <string name="dual_sub_same_as_main">"Igual à principal"</string>
+    <string name="dual_sub_color_soft_yellow">"Amarelo suave"</string>
+    <string name="dual_sub_color_grey">"Cinza"</string>
+    <string name="dual_sub_above_main">"Acima da principal"</string>
+    <string name="dual_sub_top">"Topo da tela"</string>
+    <string name="dual_sub_auto">"Mostrar automaticamente"</string>
+    <string name="dual_sub_auto_desc">"Ativa uma segunda legenda neste idioma quando o vídeo tiver uma"</string>
+    <string name="dual_sub_settings_desc">"Aparece com a legenda principal, em estilo próprio. Escolha uma no menu de legendas do player, na aba Legenda 2. Só no ExoPlayer."</string>
+    <string name="dual_sub_color">"Cor"</string>
+</resources>

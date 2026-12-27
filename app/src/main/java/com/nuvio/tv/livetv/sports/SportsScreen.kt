@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.mobile.LocalStatusBarRoom
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -12,6 +13,7 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +47,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
@@ -104,6 +108,8 @@ object SportsLaunch {
     /** Open a game. [from]: the page it was opened from; Back on the game goes back there. */
     fun openEvent(id: String, from: Origin? = null) { openEvent = id; openFrom = from }
     fun takeOpenEvent(): String? = openEvent.also { openEvent = null }
+    /** The pending game to open, without clearing it: the Sports page only takes it once the game is loaded. */
+    fun peekOpenEvent(): String? = openEvent
     fun takeOpenFrom(): Origin? = openFrom.also { openFrom = null }
 
     /** A replay from the start, for Live TV to start when it opens. */
@@ -115,7 +121,7 @@ object SportsLaunch {
     @Volatile private var returnTo: SportsReturn? = null
     @Volatile private var focusEvent: String? = null
     @Volatile private var returnSetAt = 0L
-    fun openedFromSports(eventId: String? = null) { returnTo = SportsReturn(eventId); focusEvent = eventId; returnSetAt = System.currentTimeMillis() }
+    fun openedFromSports(eventId: String? = null) { returnTo = SportsReturn(eventId); focusEvent = eventId; lastReplay = null; returnSetAt = System.currentTimeMillis() }
     /** Back goes to the game, even when this live channel has already moved on to another show. */
     fun openedLiveChannelFromEndedGame(eventId: String) {
         openedFromSports()
@@ -126,7 +132,7 @@ object SportsLaunch {
     fun takeReturnToSports(): Boolean = (returnTo != null).also { returnTo = null }
     val isWatchingFromSports: Boolean get() = returnTo != null
     val watchingEventId: String? get() = returnTo?.eventId
-    fun clearReturn() { returnTo = null; focusEvent = null }
+    fun clearReturn() { returnTo = null; focusEvent = null; lastReplay = null }
     /** Live TV closed some other way: Back there no longer goes to Sports. */
     fun dropReturn() {
         // Not while Live TV is still opening (its screens are swapped in once on the way).
@@ -157,6 +163,11 @@ object SportsLaunch {
     fun takeCatchup(): Catchup? = catchup.also { catchup = null }
 }
 
+private val gameSelectKeys = setOf(
+    android.view.KeyEvent.KEYCODE_DPAD_CENTER, android.view.KeyEvent.KEYCODE_ENTER,
+    android.view.KeyEvent.KEYCODE_NUMPAD_ENTER, android.view.KeyEvent.KEYCODE_BUTTON_A,
+)
+
 internal const val CHIP_MINE = "mine"
 internal const val CHIP_LIVE = "live"
 internal const val CHIP_ALL = "all"
@@ -176,8 +187,8 @@ internal val LIST_WIDTH = 470.dp
  * window on the right, where games play while you browse. With it off: the same cards, two to a
  * row across the whole width, and games open full screen.
  *
- *  - OK on a game: its game page (channels, score by period, scoring plays, follow, remind).
- *  - Hold OK on a game: watch it straight away (in the window, or full screen when it's off).
+ *  - OK on a live game follows Game Autoplay. Other games open their details.
+ *  - Hold OK opens live game details when autoplay is enabled.
  *  - On the game page, OK on a channel plays it in the window; OK on it again goes full screen.
  *
  * The window is the same video player as Live TV's preview and full screen, so the picture
@@ -193,12 +204,15 @@ fun SportsScreen(
     viewModel: SportsViewModel = hiltViewModel(),
     onOpenMultiview: (String?) -> Unit = {}
 ) {
-    val events by viewModel.events.collectAsStateWithLifecycle()
+    val events = viewModel.events.collectAsStateWithLifecycle()
     val known by viewModel.known.collectAsStateWithLifecycle()
     val matches by viewModel.matches.collectAsStateWithLifecycle()
     val follows by viewModel.follows.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val now by viewModel.now.collectAsStateWithLifecycle()
+    val clock = viewModel.now.collectAsStateWithLifecycle()
+    val now by remember(clock) {
+        derivedStateOf(structuralEqualityPolicy()) { clock.value / 60_000L * 60_000L }
+    }
     val use24h by viewModel.use24h.collectAsStateWithLifecycle()
     val loading by viewModel.loading.collectAsStateWithLifecycle()
     val matching by viewModel.matching.collectAsStateWithLifecycle()
@@ -206,6 +220,7 @@ fun SportsScreen(
     val updatedAt by viewModel.updatedAt.collectAsStateWithLifecycle()
     // Scores refresh quietly. Only when they haven't been updated for a while (no connection, or
     // the scores service is down) does the corner say how old they are.
+    val updatedAgo = stringResource(R.string.iptv_sports_scores_updated_ago, SportsStale.ageText(androidx.compose.ui.platform.LocalContext.current, now - updatedAt))
     val updateNote: String? =
         if (!loading && updatedAt > 0L && now - updatedAt > 10 * 60_000L) sportsText(R.string.sportsui_scores_updated, SportsStale.ageText(now - updatedAt))
         else null
@@ -214,6 +229,9 @@ fun SportsScreen(
     // The background: the highlighted game's team colours, else the theme's (SportsBackdrop).
     val backdropPainter = remember { SportsBackdropPainter() }
 
+
+    // Keep the selected page current while a game is open. Only the hub reads the value.
+    val preparedPage = viewModel.pageData.collectAsStateWithLifecycle()
     var day by rememberSaveable { mutableIntStateOf(0) }
     var chip by rememberSaveable { mutableStateOf<String?>(null) }
     // All Events' sport row (Football…): kept here with the day and filter, so opening a game and coming back finds it still picked.
@@ -246,9 +264,15 @@ fun SportsScreen(
         } else if (leftForOrigin) {
             // Last time Back went from a game to where it was opened: this visit starts on the hub.
             openId = null; fromRoute = null; fromLabel = null; leftForOrigin = false
+        } else if (fromRoute != null) {
+            // Sports opened again (the side menu) with that game still showing: it's now a Sports page like any
+            // other, so Back goes to the hub instead of to the page the game first came from (Home, say), which
+            // left the rest of Sports out of reach.
+            fromRoute = null; fromLabel = null
         }
         true
     }
+    com.nuvio.tv.mobile.MobileSportsTurn.Opened(openId, fromRoute?.let { SportsLaunch.Origin(it, fromLabel.orEmpty()) })
     var fixFor by remember { mutableStateOf<SportsEvent?>(null) }
     var overtimeFor by remember { mutableStateOf<SportsEvent?>(null) }
     // A game opened from the row of games across the top of a game page (the highlight stays there).
@@ -269,6 +293,9 @@ fun SportsScreen(
     // The card last highlighted (not page state: moving the highlight mustn't redraw the page).
     val rowFocus = remember { arrayOfNulls<String>(1) }
     var rowsReturning by remember { mutableStateOf(false) }
+    // The side menu closing: back to the game you were on, unless the menu was opened from the top bar.
+    val menuContentFocus = com.nuvio.tv.LocalContentFocusRequester.current
+    val lastOnTopBar = remember { booleanArrayOf(false) }
     // The top bar's first button (My Sports): where Back goes if the page's own button can't take it.
     val sportsFirstChip = remember { FocusRequester() }
     val hubFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
@@ -370,6 +397,8 @@ fun SportsScreen(
     // Hold OK can wait for the game's first channel in the background.
     var pendingPlay by remember { mutableStateOf<SportsEvent?>(null) }
     val autoplayPickSource = stringResource(R.string.iptv_sports_autoplay_pick_source)
+    val noticeContext = androidx.compose.ui.platform.LocalContext.current
+    val sportsTitle = stringResource(R.string.remote_screen_sports)
     val noneShowGame = stringResource(R.string.sportsui_none_show_game)
     data class WatchRequest(val event: SportsEvent, val mode: SportsAutoplayMode, val matches: List<ChannelMatch>)
     var watchRequest by remember { mutableStateOf<WatchRequest?>(null) }
@@ -379,9 +408,15 @@ fun SportsScreen(
         watchRequest = WatchRequest(event, settings.gameAutoplay, visibleMatches)
     }
 
+    fun showDetails(event: SportsEvent) {
+        watchRequest = null
+        pendingPlay = null
+        openId = event.id
+    }
+
     fun openGame(event: SportsEvent) {
         if (settings.gameAutoplay != SportsAutoplayMode.OFF && event.state == GameState.LIVE) watchNow(event)
-        else openId = event.id
+        else showDetails(event)
     }
 
     DisposableEffect(lifecycleOwner) {
@@ -498,23 +533,32 @@ fun SportsScreen(
     // Hold Back: full screen on what's playing in the window (like Live TV's guide). Nothing
     // playing: Back works as usual.
     val hostActivity = androidx.compose.ui.platform.LocalContext.current as? com.nuvio.tv.MainActivity
+    // The Watch button gains focus while OK is still down. Drain that gesture
+    // across the page change, but always allow the next fresh press.
+    var drainGameHold by remember { mutableStateOf(false) }
     var backStartedHere by remember { mutableStateOf(false) }
     fun backToFullscreen() {
         val key = playingKey ?: return
-        SportsLaunch.openedFromSports(playingEventId(key, events, matches, System.currentTimeMillis()))
+        SportsLaunch.openedFromSports(playingEventId(key, events.value, matches, System.currentTimeMillis()))
         onOpenLive()
     }
     com.nuvio.tv.livetv.ui.FrameMeter("Sports")
     // A finished game's replays are looked for as soon as its card is highlighted.
     DisposableEffect(viewModel) {
-        val warm: (SportsEvent) -> Unit = { hubFocus.value = it.id; viewModel.repo.warmGame(it) }
+        val warm: (SportsEvent) -> Unit = { lastOnTopBar[0] = false; hubFocus.value = it.id; viewModel.repo.warmGame(it) }
         val focus: (Any, SportsEvent, Boolean) -> Unit = { owner, event, focused ->
-            focusedGameId = gameCardFocus.update(owner, event.id, focused)
+            val previous = focusedGameId
+            val current = gameCardFocus.update(owner, event.id, focused)
+            focusedGameId = current
+            if (previous != null && previous != current) viewModel.repo.cancelPendingReplayPrefetch(previous)
         }
         GameFocus.onGame = warm
         GameFocus.onFocusChanged = focus
         onDispose {
-            if (GameFocus.onGame === warm) GameFocus.onGame = null
+            if (GameFocus.onGame === warm) {
+                GameFocus.onGame = null
+                viewModel.repo.cancelPendingReplayPrefetch()
+            }
             if (GameFocus.onFocusChanged === focus) GameFocus.onFocusChanged = null
         }
     }
@@ -523,6 +567,11 @@ fun SportsScreen(
             .fillMaxSize()
             .onGloballyPositioned { root = it.boundsInRoot() }
             .onPreviewKeyEvent { e ->
+                if (drainGameHold && e.nativeKeyEvent.keyCode in gameSelectKeys) {
+                    val fresh = e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0 && !e.nativeKeyEvent.isLongPress
+                    if (fresh || e.type == KeyEventType.KeyUp) drainGameHold = false
+                    if (!fresh) return@onPreviewKeyEvent true
+                }
                 if (e.key != Key.Back) return@onPreviewKeyEvent false
                 val native = e.nativeKeyEvent
                 val canGo = videoOn && playingKey != null && playingNow
@@ -559,6 +608,7 @@ fun SportsScreen(
             picker -> SportsPicker(viewModel = viewModel, onClose = { picker = false; returnTo = null; rowsReturning = false; viewModel.repo.markSetUp() })
             tableReq != null -> {
                 BackHandler { tableReq = null }
+                com.nuvio.tv.mobile.MobileInnerPage()
                 TablesPage(
                     viewModel = viewModel,
                     follows = follows,
@@ -569,14 +619,14 @@ fun SportsScreen(
                     videoSlot = videoSlot,
                     header = {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 2.dp)) {
-                            LiveText("‹  " + (opened?.title ?: sportsText(R.string.sportsui_sports)), color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+                            LiveText(stringResource(R.string.iptv_sports_back_label, opened?.title ?: sportsTitle), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
                             Spacer(Modifier.width(10.dp))
                             LiveText(sportsText(R.string.sportsui_tables), size = SportsType.Headline, weight = FontWeight.Black)
                         }
                     },
                     request = tableReq,
                     focusTable = true,
-                    onOpen = { ev -> tableReq = null; openGame(ev) },
+                    onOpen = { ev -> tableReq = null; showDetails(ev) },
                     onQuickWatch = { ev -> if (ev.state == GameState.POST) quickWatch(ev) else watchNow(ev) }
                 )
             }
@@ -585,7 +635,7 @@ fun SportsScreen(
                 matches = matches[opened.id].orEmpty(),
                 follows = follows,
                 settings = settings,
-                now = now,
+                now = clock.value,
                 use24h = use24h,
                 matching = matching,
                 hasChannels = hasChannels,
@@ -597,13 +647,13 @@ fun SportsScreen(
                 onWatch = ::watchNow,
                 suspendChecks = watchRequest != null,
                 onWatchLiveChannel = { overtimeFor = opened },
-                onPlayReplay = { m -> viewModel.playReplay(m) { SportsLaunch.openedFromSports(opened.id); SportsLaunch.watchedReplay(m.channel.key); onOpenLive() } },
+                onPlayReplay = { m -> viewModel.playReplay(m, opened.id) { SportsLaunch.openedFromSports(opened.id); SportsLaunch.watchedReplay(m.channel.key); onOpenLive() } },
                 onFromStart = { m -> fromStart(opened, m) },
                 onFix = { fixFor = opened },
                 onTable = { tableReq = TableRequest(opened.leagueId, opened.sides.map { it.team.id }.toSet()) },
-                onOpenGame = ::openGame,
+                onOpenGame = ::showDetails,
                 onQuickWatch = { ev -> if (ev.state == GameState.POST) quickWatch(ev) else watchNow(ev) },
-                backLabel = fromLabel ?: sportsText(R.string.sportsui_sports),
+                backLabel = fromLabel ?: sportsTitle,
                 others = remember(known, opened.id, opened.startMs) {
                     val day = java.util.Calendar.getInstance().apply {
                         timeInMillis = opened.startMs
@@ -632,7 +682,12 @@ fun SportsScreen(
             // Left moves along the row and never up to the top bar; once there's nowhere further left, it opens
             // Nuvio's menu, as on every other page. From the top bar, Left opens the menu as before.
             else -> Box(
-                Modifier.fillMaxSize().onKeyEvent { e ->
+                Modifier.fillMaxSize().focusRequester(menuContentFocus).focusProperties {
+                    onEnter = {
+                        // My Sports knows its cards by row and game, the other pages by game.
+                        if (!lastOnTopBar[0]) listOfNotNull(rowFocus[0], hubFocus.value).any { requesterFor(it).tryRequestFocus() }
+                    }
+                }.focusGroup().onKeyEvent { e ->
                     if (e.key != Key.DirectionLeft || e.type != KeyEventType.KeyDown || topBarFocused) {
                         return@onKeyEvent false
                     }
@@ -640,17 +695,17 @@ fun SportsScreen(
                     true
                 }
             ) { SportsHub(
+                preparedPage = preparedPage,
                 firstChip = sportsFirstChip,
                 pageChip = sportsPageChip,
                 topBarFocused = topBarFocused,
                 onBackToTop = { hubToTop(toPage = true) },
-                onTopBarFocus = { topBarFocused = it },
+                onTopBarFocus = { topBarFocused = it; if (it) lastOnTopBar[0] = true },
                 events = events,
-                known = known,
                 rowsState = rowsState,
                 rowState = { key, start -> rowStates.getOrPut(key) { androidx.compose.foundation.lazy.LazyListState(start) } },
                 lastRowFocus = rowFocus[0],
-                onRowFocus = { rowFocus[0] = it },
+                onRowFocus = { lastOnTopBar[0] = false; rowFocus[0] = it },
                 rowsReturning = rowsReturning,
                 onRowsReturned = { rowsReturning = false },
                 matches = matches,
@@ -683,6 +738,14 @@ fun SportsScreen(
                 // Opened here: Back comes back here.
                 onOpen = { ev -> fromRoute = null; fromLabel = null; openGame(ev) },
                 onQuickWatch = ::quickWatch,
+                onGameHold = { ev ->
+                    if (ev.state == GameState.LIVE && settings.gameAutoplay != SportsAutoplayMode.OFF) {
+                        drainGameHold = true
+                        fromRoute = null
+                        fromLabel = null
+                        showDetails(ev)
+                    } else quickWatch(ev)
+                },
                 onPick = { picker = true },
                 onOpenMultiview = { onOpenMultiview(viewModel.prepareMultiview()) },
                 onWatchChannel = { ch -> SportsLaunch.openedFromSports(); viewModel.watchChannel(ch); onOpenLive() }
@@ -749,6 +812,7 @@ private fun VideoLayer(
     onAttached: () -> Unit, onHidden: (Boolean) -> Unit
 ) {
     val density = LocalDensity.current
+    val statusBarRoom = LocalStatusBarRoom.current
     val placed = slot != null && root != null && slot.width > 1f
     // A page with no spot for the video (Follow Teams & Leagues…): after a moment, no picture at
     // all rather than one squeezed into a single pixel (some boxes lost their whole picture
@@ -787,7 +851,9 @@ private fun VideoLayer(
                 val dx = slot!!.left - root!!.left
                 val dy = slot.top - root.top
                 translate(-dx, -dy) {
-                    with(backdrop) { drawAt(root.width, root.height) }
+                    // It starts up behind a phone's status bar (SportsBackdrop).
+                    val above = statusBarRoom().toFloat()
+                    translate(0f, -above) { with(backdrop) { drawAt(root.width, root.height + above) } }
                     // A game page's team colours (they'd be missing from the top corners).
                     val wash = SportsPageWash.colors
                     val washAt = SportsPageWash.bounds
@@ -808,10 +874,28 @@ private fun VideoLayer(
                 LiveText("▶", color = SportsLook.Dim, size = SportsType.Big)
                 Spacer(Modifier.height(6.dp))
                 LiveText(sportsText(R.string.sportsui_pick_game_here), color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
-                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
+                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
             }
         }
     }
+}
+
+// Lazy items can attach a frame after their page. Stop as soon as focus succeeds.
+// The caller's LaunchedEffect cancels retries when the selection changes.
+internal suspend fun requestSportsFocus(vararg targets: FocusRequester?): Boolean {
+    if (targets.all { it == null }) return false
+    repeat(4) {
+        androidx.compose.runtime.withFrameNanos { }
+        for (target in targets) {
+            if (target == null) continue
+            try {
+                if (target.requestFocus(FocusDirection.Enter)) return true
+            } catch (_: IllegalStateException) {
+                // Requester not attached yet.
+            }
+        }
+    }
+    return false
 }
 
 // ------------------------------------------------------------------ the list

@@ -13,7 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Clears OneTube's per-profile data when a Nuvio profile is deleted, so a new profile that reuses
+ * Clears nuTube's per-profile data when a Nuvio profile is deleted, so a new profile that reuses
  * the id starts signed out and with an empty Continue Watching row.
  */
 @Singleton

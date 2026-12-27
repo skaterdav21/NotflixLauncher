@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Ninguno"</string>
+    <string name="hidden_apps_title">"Apps ocultas"</string>
+    <string name="hidden_apps_desc">"Apps que ocultaste de la fila de Inicio, la página de apps o la configuración rápida. Selecciona una para volver a mostrarla."</string>
+    <string name="hidden_apps_dialog_sub">"Dónde está oculta cada app"</string>
+    <string name="hidden_apps_place_home">"Fila de Inicio"</string>
+    <string name="hidden_apps_place_page">"Página de apps"</string>
+    <string name="hidden_apps_place_gear">"Configuración rápida"</string>
+    <string name="hidden_apps_show_everywhere">"Mostrar en todas partes"</string>
+    <string name="hidden_apps_show_home">"Mostrar en la fila de Inicio"</string>
+    <string name="hidden_apps_show_page">"Mostrar en la página de apps"</string>
+    <string name="hidden_apps_show_gear">"Mostrar en la configuración rápida"</string>
+    <string name="app_action_hide_from_gear">"Ocultar de la configuración rápida"</string>
+</resources>

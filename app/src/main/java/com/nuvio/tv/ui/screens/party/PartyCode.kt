@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.party
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import android.view.KeyEvent
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -203,6 +205,7 @@ internal fun CodeKeypad(
     firstKeyFocusRequester: FocusRequester,
     submitFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
+    keyHeight: Dp = 44.dp,
 ) {
     val notflix = LocalNotflixPresentation.current.active
     Column(
@@ -250,6 +253,7 @@ internal fun CodeKeypad(
                                 enabled = enabled,
                                 modifier = Modifier
                                     .weight(1f)
+                                    .height(keyHeight)
                                     .then(focusModifier),
                             ) {
                                 Text(
@@ -288,7 +292,7 @@ internal fun CodeKeypad(
                 KeypadButton(
                     onClick = onDelete,
                     enabled = enabled,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).height(keyHeight),
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Backspace,
@@ -302,6 +306,7 @@ internal fun CodeKeypad(
                     primary = true,
                     modifier = Modifier
                         .weight(3f)
+                        .height(keyHeight)
                         .focusRequester(submitFocusRequester),
                 ) {
                     Text(
@@ -326,14 +331,12 @@ private fun KeypadButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier
-            .height(44.dp)
-            .focusProperties { canFocus = enabled },
+        modifier = modifier.focusProperties { canFocus = enabled },
         colors = ButtonDefaults.colors(
             containerColor = if (primary) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color.Black,
+            focusedContainerColor = skinNavFill(true, Color.White),
+            focusedContentColor = skinNavContent(true, Color.Black),
         ),
         scale = ButtonDefaults.scale(focusedScale = 1.04f),
         contentPadding = PaddingValues(0.dp),

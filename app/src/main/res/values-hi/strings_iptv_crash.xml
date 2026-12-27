@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher बंद हो गया</string>
     <string name="iptv_crash_restart">ऐप फिर से शुरू करें</string>
     <string name="iptv_crash_close">बंद करें</string>
+    <string name="iptv_crash_how_to_send">"यह रिपोर्ट भेजने के लिए: फ़ोन को इसी टीवी वाले Wi-Fi से जोड़ें, फ़ोन के कैमरे से कोड स्कैन करें, \"छोटी रिपोर्ट कॉपी करें\" पर टैप करें और उसे अपने मैसेज में पेस्ट करें। Wi-Fi नहीं है? इसके बजाय इस स्क्रीन की फ़ोटो लें। स्क्रोल करने के लिए ऊपर/नीचे दबाएँ।"</string>
 </resources>

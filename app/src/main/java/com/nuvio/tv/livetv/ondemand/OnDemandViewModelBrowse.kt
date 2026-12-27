@@ -156,7 +156,13 @@ suspend fun OnDemandViewModel.posterFor(item: VodItem): String? {
 /** [poster], or your poster provider's picture for the title when one is set (as on Home). */
 internal fun OnDemandViewModel.withProvider(item: VodItem, poster: String, matched: com.nuvio.tv.domain.model.MetaPreview? = null): String =
     VodHomeIds.customPoster(item, matched ?: homeMatched[item.uid], posterPattern) ?: poster
-suspend fun OnDemandViewModel.targetFor(item: VodItem): OnDemandTarget {
+/** Where [item] opens, remembering the title it opens as: that title then offers this copy. */
+suspend fun OnDemandViewModel.targetFor(item: VodItem): OnDemandTarget = findTarget(item).also { t ->
+    if (t is OnDemandTarget.Details) viewModelScope.launch {
+        repository.rememberCopy(item, VodTitleIds.of(t.itemId, tmdb.tmdbIdFor(t.itemId, t.itemType)))
+    }
+}
+internal suspend fun OnDemandViewModel.findTarget(item: VodItem): OnDemandTarget {
     // Adult titles never open Nuvio's details page (which would put them in Continue watching).
     if (repository.isAdult(item)) return OnDemandTarget.Provider(item)
     val type = if (item.kind == VodKind.SERIES) "series" else "movie"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Uit"</string>
+    <string name="dual_sub_size">"Grootte"</string>
+    <string name="dual_sub_color">"Kleur"</string>
+    <string name="dual_sub_color_white">"Wit"</string>
+    <string name="dual_sub_color_yellow">"Geel"</string>
+    <string name="dual_sub_color_cyan">"Cyaan"</string>
+    <string name="dual_sub_color_green">"Groente"</string>
+    <string name="dual_sub_position">"Positie"</string>
+    <string name="dual_sub_title">"Tweede ondertitel"</string>
+    <string name="dual_sub_slot_1">"Ondertitel 1"</string>
+    <string name="dual_sub_slot_2">"Ondertitel 2"</string>
+    <string name="dual_sub_same_as_main">"Zelfde als hoofdondertitel"</string>
+    <string name="dual_sub_color_soft_yellow">"Zachtgeel"</string>
+    <string name="dual_sub_color_grey">"Grijs"</string>
+    <string name="dual_sub_above_main">"Boven de hoofdondertitel"</string>
+    <string name="dual_sub_top">"Bovenaan het scherm"</string>
+    <string name="dual_sub_auto">"Automatisch tonen"</string>
+    <string name="dual_sub_auto_desc">"Zet een tweede ondertitel in deze taal aan als de video er een heeft"</string>
+    <string name="dual_sub_settings_desc">"Wordt met de hoofdondertitel getoond in een eigen stijl. Kies er een in het ondertitelmenu van de speler, op het tabblad Ondertitel 2. Alleen ExoPlayer."</string>
+</resources>

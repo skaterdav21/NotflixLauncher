@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nie"</string>
+    <string name="nutube_sb_ask_all">"Immer"</string>
+    <string name="nutube_sb_ask_some">"%1$d von %2$d"</string>
+    <string name="nutube_still_watching_never">"Aus"</string>
+    <string name="nutube_channel_subscribe">"Abonnieren"</string>
+    <string name="nutube_channel_pinned">"Angepinnt"</string>
+    <string name="nutube_hidden_rows_none">"Keine"</string>
+    <string name="nutube_channel_pin">"Anpinnen"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Eigenwerbung"</string>
+    <string name="nutube_sb_interaction">"Erinnerungen an Like und Abo"</string>
+    <string name="nutube_sb_intro">"Intros"</string>
+    <string name="nutube_sb_outro">"Outros und Endkarten"</string>
+    <string name="nutube_sb_preview">"Vorschauen und Rückblicke"</string>
+    <string name="nutube_sb_music_offtopic">"Teile ohne Musik"</string>
+    <string name="nutube_sb_filler">"Füllmaterial"</string>
+    <string name="nutube_sb_highlight">"Highlight"</string>
+    <string name="nutube_sb_segment">"Abschnitt"</string>
+    <string name="nutube_sb_skipped">"Übersprungen: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Zum Highlight springen?"</string>
+    <string name="nutube_sb_ask_title">"Vor dem Überspringen fragen"</string>
+    <string name="nutube_sb_ask_sub">"Diese Arten zeigen eine Karte, die mit OK überspringt. Der Rest wird von selbst übersprungen."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Wähle die Arten, bei denen zuerst gefragt wird"</string>
+    <string name="nutube_sb_highlight_title">"Sprung zum Highlight anbieten"</string>
+    <string name="nutube_sb_highlight_sub">"Haben Zuschauer die beste Stelle eines Videos markiert, zeigen die ersten Sekunden eine Karte, die dorthin springt"</string>
+    <string name="nutube_still_watching_setting">"Fragen, ob du noch zuschaust"</string>
+    <string name="nutube_still_watching_setting_sub">"Bevor Autoplay ein weiteres Video startet, wenn so lange keine Taste gedrückt wurde"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s Abonnenten"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s Abonnenten"</string>
+    <string name="nutube_channel_play_newest">"Neuestes abspielen"</string>
+    <string name="nutube_channel_subscribed">"Abonniert"</string>
+    <string name="nutube_channel_newest">"Neuestes: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Angepinnt. Du findest es in der Zeile Angepinnt unter den Tabs."</string>
+    <string name="nutube_channel_unpinned_toast">"Aus der Zeile Angepinnt entfernt"</string>
+    <string name="nutube_pinned_unpin">"Lösen"</string>
+    <string name="nutube_hide_row">"Diese Reihe ausblenden"</string>
+    <string name="nutube_hide_row_desc">"„%1$s“ erscheint nicht mehr auf der Startseite"</string>
+    <string name="nutube_hide_row_toast">"Reihe ausgeblendet. Du holst sie unter Einstellungen › nuTube › Ausgeblendete Reihen zurück."</string>
+    <string name="nutube_hidden_rows_title">"Ausgeblendete Reihen"</string>
+    <string name="nutube_hidden_rows_sub">"Reihen, die du im Menü einer Karte ausgeblendet hast. Wähle eine aus, um sie wieder anzuzeigen."</string>
+    <string name="nutube_hidden_rows_show">"Wieder auf der Startseite anzeigen"</string>
+    <string name="nutube_upright_title">"Videos im Hochformat abspielen"</string>
+    <string name="nutube_upright_sub">"Auf dem Handy läuft das Video oben mit dem Titel darunter, wie in der YouTube-App. Drehe das Handy für Vollbild."</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Nach %1$d Stunde"</item>
+        <item quantity="other">"Nach %1$d Stunden"</item>
+    </plurals>
+    <string name="nutube_full_screen">"Vollbild"</string>
+    <string name="nutube_full_screen_exit">"Vollbild verlassen"</string>
+</resources>

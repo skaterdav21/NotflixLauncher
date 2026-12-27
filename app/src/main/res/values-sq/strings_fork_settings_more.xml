@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"Emri i përdoruesit"</string>
+    <string name="music_mx_emby_password">"Fjalëkalimi"</string>
+    <string name="music_mx_cancel">"Anulo"</string>
+    <string name="music_mx_disconnect">"Shkëput"</string>
+    <string name="music_mx_open">"Hapur"</string>
+    <string name="music_mx_setup">"Konfigurimi"</string>
+    <string name="music_mx_off">"Joaktiv"</string>
+    <string name="music_mx_on">"Aktiv"</string>
+    <string name="music_mx_h_playback">"Riprodhimi"</string>
+    <string name="music_mx_h_downloads">"Shkarkimet"</string>
+    <string name="music_mx_h_home">"Faqja kryesore"</string>
+    <string name="launcher_mx_save">"Ruaj"</string>
+    <string name="launcher_mx_close">"Mbyll"</string>
+    <string name="music_mx_emby_couldnt_connect">"Lidhja dështoi."</string>
+    <string name="music_mx_emby_title">"Muzika nga Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Hyn në serverin tënd dhe rendit albumet e tij muzikore te Biblioteka. Fjalëkalimi përdoret një herë dhe nuk ruhet; ruhet vetëm kodi i qasjes."</string>
+    <string name="music_mx_emby_connected">"Lidhur me %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Muzika jote në një server Emby ose Jellyfin. Pjesa e videove e këtyre serverëve është te Burimet; këtu shtohet muzika e tyre."</string>
+    <string name="music_mx_gapless">"Pa ndërprerje"</string>
+    <string name="music_mx_fade">"Kalim %1$ds"</string>
+    <string name="music_mx_eq_detail">"EQ me shtatë breza · Profili i muzikës"</string>
+    <string name="music_mx_eq_hint">"Zgjidh një brez dhe shtyp Lart/Poshtë për ta rregulluar · OK e rivendos atë brez"</string>
+    <string name="music_mx_h_sound">"Zëri"</string>
+    <string name="music_mx_h_timer">"Kohëmatësi"</string>
+    <string name="music_mx_quality_detail">"%1$s · vlen për shkarkimet e reja."</string>
+    <string name="music_mx_folder_title">"Ruaj kopje në një dosje"</string>
+    <string name="music_mx_folder_on">"Aktiv · shkarkimet e reja kopjohen edhe këtu"</string>
+    <string name="music_mx_folder_off">"Joaktiv · zgjidh një dosje për t\'i arritur shkarkimet jashtë aplikacionit"</string>
+    <string name="music_mx_folder_stop">"Mos ruaj më kopje në dosje"</string>
+    <string name="music_mx_folder_stop_detail">"Shkarkimet mbeten në aplikacion. Skedarët e kopjuar tashmë ruhen."</string>
+    <string name="launcher_mx_tab_order_hint">"Lart dhe Poshtë zgjedhin një skedë. Shtyp OK për ta marrë, zhvendose, pastaj OK për ta lënë. Kthehu kur të mbarosh."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Riemërto në menunë anësore"</string>
+    <string name="launcher_mx_menu_name_title">"Emri në menunë anësore"</string>
+    <string name="launcher_mx_use_app_name">"Përdor emrin e aplikacionit"</string>
+    <string name="music_mx_emby_server">"Serveri"</string>
+    <string name="music_mx_connecting">"Po lidhet…"</string>
+    <string name="music_mx_connect">"Lidhu"</string>
+    <string name="music_mx_timer_minutes">"%1$dm"</string>
+</resources>

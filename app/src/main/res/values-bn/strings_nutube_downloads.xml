@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">ডাউনলোড করুন</string>
+    <string name="nutube_downloaded">ডাউনলোড হয়েছে</string>
+    <string name="nutube_dl_where_shown">ডাউনলোড › ভিডিও-তে সংরক্ষিত</string>
+    <string name="nutube_dl_saved">ডাউনলোডে সংরক্ষিত</string>
+    <string name="nutube_dl_in_progress">ডাউনলোড হচ্ছে…</string>
+    <string name="nutube_dl_finding">মান খোঁজা হচ্ছে…</string>
+    <string name="nutube_dl_save_to">সংরক্ষণের জায়গা</string>
+    <string name="nutube_dl_save_videos_to">nuTube ভিডিও কোথায় সংরক্ষণ হবে</string>
+    <string name="nutube_dl_save_videos_hint">nuTube ডাউনলোড কোথায় যায়। আলাদা ফোল্ডার না বাছলে সেগুলো অন্য ডাউনলোডের সাথে থাকে।</string>
+    <string name="nutube_dl_same_as_downloads">সিনেমা ও টিভির মতোই</string>
+    <string name="nutube_dl_own_folder">নিজস্ব ফোল্ডার</string>
+    <string name="nutube_dl_videos">ভিডিও</string>
+    <string name="nutube_dl_none_saved">এখনো কোনো ভিডিও ডাউনলোড হয়নি। nuTube প্লেয়ারে \'ডাউনলোড করুন\' ব্যবহার করুন।</string>
+    <string name="nutube_dl_watched">%1$d%% দেখা হয়েছে</string>
+    <string name="nutube_dl_resume">আবার শুরু করুন</string>
+    <string name="nutube_dl_play_from_start">শুরু থেকে চালান</string>
+    <string name="nutube_dl_open_channel">চ্যানেল খুলুন</string>
+    <string name="nutube_dl_err_expired">এই ভিডিওর ডাউনলোড লিঙ্কের মেয়াদ শেষ। nuTube-এ খুলে আবার ডাউনলোড বেছে নিন।</string>
+    <string name="nutube_dl_err_sound">এই ভিডিওর সংরক্ষণ করার মতো অডিও ফাইল নেই।</string>
+    <string name="nutube_dl_err_live">লাইভ স্ট্রিম ডাউনলোড করা যায় না।</string>
+    <string name="nutube_dl_err_none">এই ভিডিও ডাউনলোড করা যায় না।</string>
+</resources>

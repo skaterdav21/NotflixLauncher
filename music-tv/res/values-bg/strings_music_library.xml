@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Песни</string>
+    <string name="music_lib_albums">Албуми</string>
+    <string name="music_lib_artists">Изпълнители</string>
+    <string name="music_lib_playlist">Плейлист</string>
+    <string name="music_lib_recent">Скорошна активност</string>
+    <string name="music_lib_az">А–Я</string>
+    <string name="music_lib_most">Най-слушани</string>
+    <string name="music_lib_show_list">Показване като списък</string>
+    <string name="music_lib_show_grid">Показване като мрежа</string>
+    <string name="music_lib_liked_where">YouTube Music + този телевизор</string>
+    <string name="music_lib_offline">пуска се без интернет</string>
+    <string name="music_lib_history">История</string>
+    <string name="music_lib_history_sub">Всичко, което слушахте наскоро</string>
+    <string name="music_lib_empty">Тук още няма нищо. Харесайте песни, направете плейлисти или пуснете музика и ще се появят тук.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Всички</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">Този телевизор</string>
+    <string name="music_lib_download_all">Изтегляне на всички</string>
+    <string name="music_lib_search">Търсене в списъка</string>
+    <string name="music_lib_sort">Подреждане</string>
+    <string name="music_lib_sort_added">Наскоро добавени</string>
+    <string name="music_lib_sort_title">Заглавие А–Я</string>
+    <string name="music_lib_sort_artist">Изпълнител А–Я</string>
+    <string name="music_lib_sorted_by">Подредено по %s</string>
+    <string name="music_lib_no_match">Няма съвпадащи песни</string>
+    <string name="music_lib_open">Отваряне</string>
+    <string name="music_lib_finding">Търсене на песни…</string>
+    <string name="music_lib_downloading_n">Изтегляне на %d песни</string>
+    <string name="music_lib_none_found">Няма намерени песни</string>
+    <string name="music_stat_plays">"Пуснати песни"</string>
+    <string name="music_stat_artists">"Слушани изпълнители"</string>
+    <string name="music_stat_top_artist">"Топ изпълнител"</string>
+    <string name="music_stat_top_song">"Топ песен"</string>
+</resources>

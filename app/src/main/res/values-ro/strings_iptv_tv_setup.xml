@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Configurare pentru acest TV</string>
+    <string name="tv_setup_title">Configurare pentru acest dispozitiv</string>
     <string name="tv_setup_desc">Verifică acest dispozitiv, ecranul și sistemul de sunet și sugerează setări.</string>
     <string name="tv_setup_intro">Citește ce suportă acest dispozitiv, ecranul și sistemul de sunet și sugerează setări, fiecare cu motivul ei. Se aplică doar sugestiile bazate pe ce a putut citi. Anularea pune totul la loc.</string>
-    <string name="tv_setup_checking">Se verifică acest TV…</string>
+    <string name="tv_setup_checking">Se verifică acest dispozitiv…</string>
     <string name="tv_setup_fact_memory">Memorie: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ecran: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Alegerea ta</string>
     <string name="tv_setup_check_yourself">Verifică tu</string>
     <string name="tv_setup_apply_title">Aplică toate sugestiile</string>
-    <string name="tv_setup_apply_none">Totul se potrivește deja cu acest TV.</string>
+    <string name="tv_setup_apply_none">Totul se potrivește deja cu acest dispozitiv.</string>
     <string name="tv_setup_undo_title">Anulează</string>
     <string name="tv_setup_undo_subtitle">Readuce setările schimbate la ultima aplicare a tuturor sugestiilor.</string>
     <string name="tv_setup_recheck_title">Verifică din nou</string>
@@ -72,4 +72,13 @@
         <item quantity="few">%d schimbate</item>
         <item quantity="other">%d schimbate</item>
     </plurals>
+    <string name="best_match_title">"Cea mai bună potrivire"</string>
+    <string name="best_match_sub">"Caută surse imediat ce se deschide pagina unui titlu și o alege pe cea mai bună pentru acest dispozitiv, ca să fie gata când apeși Redă. Alegerea apare sub titlu și ca Redă cea mai bună în capul listei de surse. Oprește dacă un addon adaugă sau descarcă ceva atunci când este căutat."</string>
+    <string name="load_before_play_title">Încarcă înainte de redare</string>
+    <string name="load_before_play_sub">Încarcă primele secunde din videoclipul ales cât timp pagina titlului este deschisă, ca să pornească mai repede când apeși Redare. Folosește puține date chiar dacă nu îl redai. Niciodată pe date mobile.</string>
+    <string name="switch_sources_that_stop_title">"Schimbă sursele care se opresc mereu"</string>
+    <string name="switch_sources_that_stop_sub">"Dacă o sursă se blochează sau se oprește mereu în timp ce te uiți, Nuvio testează altele și continuă cu una mai rapidă din același loc. Dacă ai ales tu sursa, întreabă mai întâi."</string>
+    <string name="source_stops_title">"Această sursă se oprește mereu"</string>
+    <string name="source_stops_body">"Nu se încarcă destul de repede. O altă sursă ar putea merge mai fluent, din același loc."</string>
+    <string name="source_stopped_switched">"Sursa anterioară se oprea mereu. Se redă alta."</string>
 </resources>

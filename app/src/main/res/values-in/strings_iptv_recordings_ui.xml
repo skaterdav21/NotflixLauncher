@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d mnt sebelum</string>
     <string name="iptv_recui_no_extra">Tanpa tambahan setelahnya</string>
     <string name="iptv_recui_min_after">+%1$d mnt sesudah</string>
-    <string name="iptv_recui_tab_recorded">Direkam</string>
-    <string name="iptv_recui_tab_scheduled">Terjadwal</string>
     <string name="iptv_recui_tab_series">"Serial"</string>
     <string name="iptv_recui_empty_recorded">Belum ada yang direkam. Apa yang Anda rekam ditampilkan di sini.</string>
     <string name="iptv_recui_empty_scheduled">Belum ada yang dijadwalkan. Di panduan, tahan OK pada acara lalu pilih Rekam.</string>
     <string name="iptv_recui_empty_series">Belum ada serial yang diatur untuk direkam. Di panduan, tahan OK pada acara lalu pilih Rekam Serial.</string>
-    <string name="iptv_recui_new_episodes">Episode baru</string>
-    <string name="iptv_recui_all_episodes">Semua episode</string>
-    <string name="iptv_recui_keep_last">Simpan %1$d terakhir</string>
-    <string name="iptv_recui_keep_all">Simpan semua</string>
     <string name="iptv_recui_stopping">Menghentikan</string>
-    <string name="iptv_recui_of_count">\" (%1$d dari %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d dari %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s dari %2$s</string>
     <string name="iptv_recui_stops_when_done">Berhenti saat rekaman ini selesai</string>
     <string name="iptv_recui_stopping_dots">Menghentikan…</string>
@@ -55,7 +49,7 @@
     <string name="iptv_recui_information">Informasi</string>
     <string name="iptv_recui_delete">Hapus</string>
     <string name="iptv_recui_fix_match_scope">Digunakan untuk setiap rekaman acara ini, sekarang dan nanti</string>
-    <string name="iptv_recui_move_busy_network">\" Ke atau dari folder jaringan, pemindahan berhenti setelah rekaman yang sedang dipindah selesai.\"</string>
+    <string name="iptv_recui_move_busy_network">" Ke atau dari folder jaringan, pemindahan berhenti setelah rekaman yang sedang dipindah selesai."</string>
     <string name="iptv_recui_stop_moving">Hentikan Pemindahan</string>
     <string name="iptv_recui_keep_going">Lanjutkan</string>
     <string name="iptv_recui_move_one">Pindah \"%1$s\"</string>
@@ -69,11 +63,6 @@
     <string name="iptv_recui_delete_title">"Hapus \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Masih merekam. Ini akan menghentikannya dan menghapus yang sudah direkam.</string>
     <string name="iptv_recui_cant_undo">Ini tidak bisa dibatalkan.</string>
-    <string name="iptv_recui_starting">Memulai…</string>
-    <string name="iptv_recui_recorded_length">%1$s direkam</string>
-    <string name="iptv_recui_watch">Tonton</string>
-    <string name="iptv_recui_stop">Berhenti</string>
-    <string name="iptv_recui_gear_a11y">Pengaturan rekaman</string>
     <string name="iptv_recui_today_date">Hari ini · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Besok · %1$s</string>
     <string name="iptv_recui_couldnt_record">Gagal direkam</string>
@@ -97,8 +86,6 @@
     <string name="iptv_recui_today">Hari ini</string>
     <string name="iptv_recui_tomorrow">Besok</string>
     <string name="iptv_recui_duration_h">%1$d j %2$d mnt</string>
-    <string name="iptv_recui_all_watched">Semua sudah ditonton</string>
-    <string name="iptv_recui_watched_of">%1$d dari %2$d sudah ditonton</string>
     <string name="iptv_recui_watched_count">%1$d sudah ditonton</string>
     <string name="iptv_recui_new_count">%1$d baru</string>
     <string name="iptv_recui_resume_ep">Lanjutkan %1$s</string>
@@ -106,4 +93,17 @@
     <string name="iptv_recui_mark_all_watched">Tandai Semua Sudah Ditonton</string>
     <string name="iptv_recui_move_all">Pindah Semua ke…</string>
     <string name="iptv_recui_delete_all_episodes">Hapus Semua Episode</string>
+    <string name="iptv_recui_keep_last_value">"%1$d terakhir"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Rekaman yang sudah dipindahkan tetap di tempat barunya; sisanya tetap di tempatnya."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" belum merekam apa pun: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" belum merekam apa pun. Tunggu beberapa detik."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_default_value">"Default (%1$s)"</string>
+    <string name="iptv_recui_info_playlist">"Playlist"</string>
+    <string name="iptv_recui_info_episode">"Episode"</string>
+    <string name="iptv_recui_info_aired">"Sudah tayang"</string>
+    <string name="iptv_recui_yesterday">"Kemarin"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="other">"%d episode"</item>
+    </plurals>
 </resources>

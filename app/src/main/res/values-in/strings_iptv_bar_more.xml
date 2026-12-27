@@ -14,8 +14,6 @@
     <string name="iptv_bar_quick_tab_hint">Tab di bawah bar (▼ membukanya)</string>
     <string name="iptv_bar_bell">Lonceng</string>
     <string name="iptv_bar_bell_hint">Ikuti acara, atau masukkan film ke Kalendermu</string>
-    <string name="iptv_bar_tag_paused">LIVE DIJEDA</string>
-    <string name="iptv_bar_up_next_heading">BERIKUTNYA</string>
     <string name="iptv_bar_mv_back_all">Kembali: semua panel</string>
     <string name="iptv_bar_mv_hold_full">Tahan OK: layar penuh</string>
     <string name="iptv_bar_mv_pick_game_again">OK: pilih pertandingan lain</string>
@@ -30,4 +28,7 @@
     <string name="iptv_bar_catchup">Tonton ulang</string>
     <string name="iptv_bar_mv_exit">Keluar</string>
     <string name="iptv_bar_tied">seri</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_tag_catchup">"SIARAN ULANG"</string>
 </resources>

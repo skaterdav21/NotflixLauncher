@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Tiesioginė TV šiuolaikiniame pradžios ekrane</string>
+    <string name="home_live_keep">Tiesioginę TV leisti toliau pradžios ekrane</string>
+    <string name="home_live_keep_hint">Gido peržiūra lieka dešinėje, kol naršote filmus ir serialus.</string>
+    <string name="home_live_rows">Kanalų peržiūra pradžios ekrane</string>
+    <string name="home_live_rows_hint">Peržiūrai paspauskite OK ant kanalo. Dar kartą OK – visas ekranas. „Atgal“ grąžina į gidą.</string>
+    <string name="home_live_mute">Nutildyti peržiūrą pradžios ekrane</string>
+    <string name="home_live_mute_hint">Garsas sugrįžta grįžus į tiesioginę TV.</string>
+    <string name="home_live_timeout">Peržiūros laiko riba</string>
+    <string name="home_live_timeout_hint">Po šio laiko sustabdyti tiesioginį srautą pradžios ekrane.</string>
+    <string name="home_live_never">Niekada</string>
+    <string name="home_live_error">Kanalas nepasiekiamas. Pasirinkite jį iš naujo.</string>
+</resources>

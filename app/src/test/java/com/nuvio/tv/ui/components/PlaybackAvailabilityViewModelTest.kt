@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.components
 
 import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.mediaserver.ServerRepository
@@ -15,21 +16,23 @@ import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
+import com.nuvio.tv.parkMain
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -41,6 +44,7 @@ class PlaybackAvailabilityViewModelTest {
     fun `source changes update availability without fetching metadata or executing sources`() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val viewModelStore = ViewModelStore()
+        var viewModelJob: Job? = null
         try {
             val addons = MutableStateFlow<List<Addon>>(emptyList())
             val scrapers = MutableStateFlow<List<ScraperInfo>>(emptyList())
@@ -50,6 +54,7 @@ class PlaybackAvailabilityViewModelTest {
             val metaRepository = mockk<MetaRepository>()
             every { addonRepository.getInstalledAddons() } returns addons
             every { pluginDataStore.scrapers } returns scrapers
+            every { pluginDataStore.repositories } returns MutableStateFlow(listOf(mockk { every { id } returns "repo" }))
             every { pluginDataStore.pluginsEnabled } returns pluginsEnabled
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val usenetSettings = mockk<UsenetSourceSettings>()
@@ -69,6 +74,7 @@ class PlaybackAvailabilityViewModelTest {
                 serverStreams
             )
             viewModelStore.put("availability", viewModel)
+            viewModelJob = viewModel.viewModelScope.coroutineContext.job
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.availability.collect {}
             }
@@ -107,9 +113,7 @@ class PlaybackAvailabilityViewModelTest {
             verify(exactly = 0) { metaRepository.getMetaFromAllAddons(any(), any(), any()) }
             verify(exactly = 0) { metaRepository.getMeta(any(), any(), any()) }
         } finally {
-            viewModelStore.clear()
-            runCurrent()
-            Dispatchers.resetMain()
+            finish(viewModelStore, viewModelJob)
         }
     }
 
@@ -117,12 +121,14 @@ class PlaybackAvailabilityViewModelTest {
     fun `ready usenet sources make movies playable and a failed read does not`() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val viewModelStore = ViewModelStore()
+        var viewModelJob: Job? = null
         try {
             val addonRepository = mockk<AddonRepository>()
             val pluginDataStore = mockk<PluginDataStore>()
             val metaRepository = mockk<MetaRepository>()
             every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
             every { pluginDataStore.scrapers } returns MutableStateFlow(emptyList())
+            every { pluginDataStore.repositories } returns MutableStateFlow(emptyList())
             every { pluginDataStore.pluginsEnabled } returns MutableStateFlow(true)
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val ready = UsenetSourceConfiguration(enabled = true,
@@ -142,6 +148,7 @@ class PlaybackAvailabilityViewModelTest {
                 addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams
             )
             viewModelStore.put("availability", viewModel)
+            viewModelJob = viewModel.viewModelScope.coroutineContext.job
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 viewModel.availability.collect {}
             }
@@ -155,10 +162,15 @@ class PlaybackAvailabilityViewModelTest {
             assertFalse(viewModel.availability.value.canStream("movie", "tt123"))
             assertTrue(viewModel.availability.value.canStream("movie", "server-item"))
         } finally {
-            viewModelStore.clear()
-            runCurrent()
-            Dispatchers.resetMain()
+            finish(viewModelStore, viewModelJob)
         }
+    }
+
+    /** Takes Main away only once the ViewModel's work has ended: its flow on Dispatchers.IO returns to Main even when cancelled. */
+    private fun TestScope.finish(store: ViewModelStore, job: Job?) {
+        store.clear()
+        settle { job?.isCompleted != false }
+        parkMain()
     }
 
     /** The Usenet settings are read on Dispatchers.IO, outside the test scheduler: wait for them. */

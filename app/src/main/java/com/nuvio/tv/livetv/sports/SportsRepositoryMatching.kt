@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.revision
 import com.nuvio.tv.livetv.ui.filterOrSame
 import android.util.Log
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -31,6 +32,9 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MIN_FULL_MATCH_GAP
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.QUICK_MATCH_GAP
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SAFETY_ROUND
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.TAG
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
  * Finding channels for the games is heavy (it reads the whole guide), so it only runs when
@@ -65,7 +69,7 @@ internal suspend fun SportsRepository.matchLoop() {
             GamesKey(n, games, details)
         }.distinctUntilChanged(),
         // Your channels (any added, removed or renamed in a playlist update).
-        channelStore.displayChannels.map { list ->
+        channelStore.allDisplayChannels.map { list ->
             var h = 17L
             for (c in list) h = h * 31 + c.key.hashCode()
             list.size to h
@@ -126,7 +130,7 @@ internal suspend fun SportsRepository.matchLoop() {
     scope.launch {
         val saved = withContext(Dispatchers.IO) { runCatching { File(dir, "matches.json").takeIf { it.exists() }?.readText() }.getOrNull() }
         if (saved != null) {
-            val all = channelStore.displayChannels.first { it.isNotEmpty() }
+            val all = channelStore.allDisplayChannels.first { it.isNotEmpty() }
             if (_matches.value.isEmpty() || synchronized(gameSearches) { gameSearches.isNotEmpty() }) runCatching { restoreMatches(saved, all) }
         }
         val searchedDuringRestore = synchronized(gameSearches) { initialMatchesRead = true; gameSearches.isNotEmpty() }
@@ -144,7 +148,13 @@ internal suspend fun SportsRepository.matchLoop() {
     var lastFullKick = -1
     var lastFullAt = 0L
     var lastQuickAt = 0L
-    combine(trigger, matchKick) { t, k -> t to k }.debounce { if (_matches.value.isEmpty()) 0L else 1_500L }.collect { (key, kick) ->
+    // The stored guide the last full search read: a guide read back from storage at start
+    // (or any reload with the same listings) isn't a new guide.
+    var lastFullRev: Long? = null
+    // The last full search from before the app was closed, if its results were kept: when
+    // nothing it depends on has changed since, the app's opening doesn't search again.
+    var startStamp = withContext(Dispatchers.IO) { readMatchStamp() }
+    combine(trigger, matchKick, matchRetry) { t, k, _ -> t to k }.debounce { if (_matches.value.isEmpty()) 0L else 1_500L }.collect { (key, kick) ->
         // Put off (not lost): it runs when the app is back in front / the update is done.
         if (!foreground.value && viewers.value == 0) { matchMissed = true; return@collect }
         if (!settings.value.showInSidebar && viewers.value == 0) { matchMissed = true; return@collect }
@@ -156,7 +166,12 @@ internal suspend fun SportsRepository.matchLoop() {
         if (status.loading && !status.quiet && _matches.value.isNotEmpty() && !pickPending) { matchMissed = true; return@collect }
         // Optional matching waits outside the shared heavy-work lock while a movie plays;
         // recordings and required score updates remain free to run.
-        com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
+        val held = BackgroundWork.onDemandPlaying.value || matchMissed
+        BackgroundWork.awaitOnDemandIdle()
+        if (held && viewers.value == 0) {
+            delay(1_200)
+            BackgroundWork.awaitOnDemandIdle()
+        }
         // Cleared when the full search starts (below), so a pick made while it waits still counts.
         val picked = pickPending
         val firstSearch = _matches.value.isEmpty()
@@ -192,6 +207,32 @@ internal suspend fun SportsRepository.matchLoop() {
         // Not while video is playing full screen (unless you're on the Sports page).
         awaitNotWatching()
         matchMissed = false
+        val rev = withContext(Dispatchers.IO) { runCatching { guideDb.revision() }.getOrNull() }
+        // Opening the app: last time's search (shown already) still fits when the games, your
+        // channels, Sports settings, follows, the stored guide and the app are all the same,
+        // and it ran today, within the last few hours. Then only the quick top-up runs; any
+        // real change still brings the full search, as does the usual round every few hours.
+        val stamp = startStamp
+        startStamp = null
+        if (stamp != null && lastFullKey == null && !firstSearch && !picked && rev != null) {
+            val now = System.currentTimeMillis()
+            if (stamp.inputs == matchInputs(key) && stamp.guide == rev &&
+                stamp.build == com.nuvio.tv.BuildConfig.VERSION_CODE.toLong() &&
+                now - stamp.at in 0 until SAFETY_ROUND && stamp.at >= dayStart(0)) {
+                lastFullKey = key
+                lastFullKick = kick
+                lastFullAt = stamp.at
+                lastFullRev = rev
+                lastRun = stamp.at
+                lastMatchAt = stamp.at
+                LiveTvLoadReport.add("Sports matching: last search (${(now - stamp.at) / MINUTE} min ago) still fits, no new search at start")
+                if (now - lastQuickAt >= QUICK_MATCH_GAP) {
+                    if (!matchOrDefer(quickOnly = true)) return@collect
+                    lastQuickAt = System.currentTimeMillis()
+                }
+                return@collect
+            }
+        }
         // Only the details of games already listed moved (a score update brought a network or
         // a nudged start time): the quick match (no guide read), at most every 2 minutes. The
         // next full search picks the details up. A full search for every such wiggle ran one
@@ -199,11 +240,13 @@ internal suspend fun SportsRepository.matchLoop() {
         val games = key.firstOrNull() as? GamesKey
         val lastGames = lastFullKey?.firstOrNull() as? GamesKey
         val sameAsLastFull = lastFullKey != null && kick == lastFullKick &&
-            key.drop(1) == lastFullKey?.drop(1) && games?.count == lastGames?.count && games?.games == lastGames?.games
+            key.subList(1, 4) == lastFullKey?.subList(1, 4) &&
+            (key.getOrNull(4) == lastFullKey?.getOrNull(4) || (rev != null && rev == lastFullRev)) &&
+            games?.count == lastGames?.count && games?.games == lastGames?.games
         if (!firstSearch && !picked && sameAsLastFull) {
             if (System.currentTimeMillis() - lastQuickAt >= QUICK_MATCH_GAP) {
-                lastQuickAt = System.currentTimeMillis()
                 if (!matchOrDefer(quickOnly = true)) return@collect
+                lastQuickAt = System.currentTimeMillis()
             }
             return@collect
         }
@@ -223,39 +266,79 @@ internal suspend fun SportsRepository.matchLoop() {
         val wait = MIN_FULL_MATCH_GAP - (System.currentTimeMillis() - lastFullAt)
         if (!firstSearch && !picked && lastFullAt > 0L && wait > 0L) {
             if (System.currentTimeMillis() - lastQuickAt >= QUICK_MATCH_GAP) {
-                lastQuickAt = System.currentTimeMillis()
                 if (!matchOrDefer(quickOnly = true)) return@collect
+                lastQuickAt = System.currentTimeMillis()
             }
             val until = System.currentTimeMillis() + wait
             while (System.currentTimeMillis() < until && !pickPending) delay(1_000)
             if (!foreground.value && viewers.value == 0) { matchMissed = true; return@collect }
             awaitNotWatching()
         }
-        lastFullKey = key
-        lastFullKick = kick
-        lastFullAt = System.currentTimeMillis()
-        lastQuickAt = lastFullAt
+        val playlistChanged = playlistOffPending
         pickPending = false
         playlistOffPending = false
-        lastRun = System.currentTimeMillis()
         val t0 = System.currentTimeMillis()
-        if (!matchOrDefer()) return@collect
+        if (!matchOrDefer()) {
+            if (picked) pickPending = true
+            if (playlistChanged) playlistOffPending = true
+            return@collect
+        }
+        // Only a completed search should throttle retries.
+        lastRun = t0
+        lastFullKey = key
+        lastFullKick = kick
+        lastFullAt = t0
+        lastQuickAt = t0
+        lastFullRev = rev
         lastMatchAt = System.currentTimeMillis()
         val took = lastMatchAt - t0
         if (took > 2_000) LiveTvLoadReport.add("Sports matching took ${took / 1000.0} s (page open: ${viewers.value > 0}; for: $why)")
         runCatching { saveMatches() }
+        if (rev != null) withContext(Dispatchers.IO) {
+            runCatching { writeMatchStamp(MatchStamp(t0, matchInputs(key), rev, com.nuvio.tv.BuildConfig.VERSION_CODE.toLong())) }
     }
+    }
+}
+
+/** What a full search was run for, kept so the next app start can tell if anything changed. */
+internal class MatchStamp(val at: Long, val inputs: Int, val guide: Long, val build: Long)
+
+/**
+ * The search's inputs as one number that reads the same after a restart: the games (not
+ * their details), your channels, Sports settings and follows. Written out as text because
+ * some settings' own hash numbers change from one app start to the next.
+ */
+internal fun SportsRepository.matchInputs(key: List<Any?>): Int {
+    val games = key.firstOrNull() as? GamesKey
+    return "${games?.count}/${games?.games}|${key.subList(1, 4)}".hashCode()
+}
+
+internal fun SportsRepository.readMatchStamp(): MatchStamp? = runCatching {
+    val f = File(dir, "match_stamp.json")
+    if (!f.exists() || !File(dir, "matches.json").exists()) return@runCatching null
+    val o = org.json.JSONObject(f.readText())
+    MatchStamp(o.getLong("at"), o.getInt("in"), o.getLong("rev"), o.getLong("build"))
+}.getOrNull()
+
+internal fun SportsRepository.writeMatchStamp(stamp: MatchStamp) {
+    File(dir, "match_stamp.json").writeText(org.json.JSONObject()
+        .put("at", stamp.at).put("in", stamp.inputs).put("rev", stamp.guide).put("build", stamp.build).toString())
 }
 internal fun SportsRepository.kickMatch(reason: String) { kickReason = reason; matchKick.value++ }
 internal suspend fun SportsRepository.matchOrDefer(quickOnly: Boolean = false): Boolean = try {
+    matchingCheckpoint()
+    if (viewers.value == 0) {
+        BackgroundWork.awaitLiveTune()
+        BackgroundWork.awaitRemoteIdle()
+    }
     if (quickOnly) runMatch(quickOnly = true)
     else com.nuvio.tv.livetv.data.BackgroundWork.heavy { runMatch() }
     true
 } catch (deferred: SportsMatchDeferred) {
     // The matcher has already closed its cursor and released the heavy lock. Keep the
-    // last complete result; closing the movie kicks a fresh search over every channel.
+    // last complete result and retry the interrupted work against the latest inputs.
     matchMissed = true
-    if (!com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value) matchKick.value++
+    if (!BackgroundWork.onDemandPlaying.value) matchRetry.value++
     false
 } catch (cancelled: kotlinx.coroutines.CancellationException) {
     throw cancelled
@@ -303,9 +386,16 @@ internal fun SportsRepository.writeMatches() {
         val o = org.json.JSONObject().put("id", id)
         val items = org.json.JSONArray()
         list.forEach { m ->
-            items.put(org.json.JSONObject().put("k", m.channel.key).put("s", m.score).put("h", m.how)
+            items.put(org.json.JSONObject().put("k", m.channel.key).put("s", m.score).put("h", m.how.englishText()).put("hr", m.how.encode())
                 .put("q", m.quality ?: org.json.JSONObject.NULL).put("c", m.catchup)
-                .put("gt", m.program?.title ?: m.cachedGuideTitle))
+                .put("gt", m.program?.title ?: m.cachedGuideTitle).apply {
+                    val program = m.program
+                    if (m.channel.stalkerRef != null && program != null && m.catchup) {
+                        val shift = guideShiftMs.value
+                        put("gs", program.startMs - shift)
+                        put("ge", program.stopMs - shift)
+                    }
+                })
         }
         arr.put(o.put("m", items))
     }
@@ -329,8 +419,13 @@ internal fun SportsRepository.restoreMatches(text: String, all: List<LiveChannel
         for (j in 0 until items.length()) {
             val it = items.getJSONObject(j)
             val ch = chans[it.getString("k")] ?: continue
-            list += ChannelMatch(ch, it.getInt("s"), it.getString("h"), null, if (it.isNull("q")) null else it.getString("q"),
-                it.optBoolean("c"), it.optString("gt").takeIf(String::isNotEmpty))
+            val title = it.optString("gt").takeIf(String::isNotEmpty)
+            val replay = if (ch.stalkerRef != null && title != null && it.has("gs") && it.has("ge"))
+                stalkerReplay(guideDb, ch, it.optLong("gs"), it.optLong("ge"), title,
+                    guideShiftMs.value, System.currentTimeMillis()) else null
+            list += ChannelMatch(ch, it.getInt("s"), it.optString("hr").takeIf { hr -> hr.isNotEmpty() }?.let(MatchReason::decode)
+                ?: MatchReason.fromEnglish(it.optString("h")), replay, if (it.isNull("q")) null else it.getString("q"),
+                if (ch.stalkerRef != null) replay != null else it.optBoolean("c"), title)
         }
         if (list.isNotEmpty()) out[o.getString("id")] = list
     }
@@ -363,12 +458,12 @@ internal fun SportsRepository.matchChannels(live: com.nuvio.tv.livetv.model.Live
                           sp: SportsSettings = settings.value): List<LiveChannel> {
     // Channels you picked yourself (Fix Channel) count even in a hidden group (also
     // after the provider renamed them).
-    val all = channelStore.displayChannels.value
+    val all = channelStore.allDisplayChannels.value
     val picked = SportsPickedChannels.keys(SportsPickedChannels.resolve(sp, all))
     // Nothing hidden or locked: the channel list itself, not another copy of it.
     return all.filterOrSame { ch ->
         !user.hidesPlaylistOf(ch) &&
-        (ch.key in picked || (ch.key !in user.hiddenChannels && ch.groupId !in user.hiddenGroups)) &&
+        (ch.key in picked || (ch.key !in user.hiddenChannels && (sp.includeHiddenGroups || ch.groupId !in user.hiddenGroups))) &&
             !ParentalControls.isLocked(ch.groupId, ch.group, live, user.lockedGroups) &&
             !(ParentalControls.enabled(live) && live.lockAdultContent && ParentalControls.isAdult(ch.name))
     }
@@ -379,7 +474,7 @@ internal fun SportsRepository.matchChannels(live: com.nuvio.tv.livetv.model.Live
  * the guide; the next round replaces them.
  */
 internal suspend fun SportsRepository.restoreSavedGuideEvents() = withContext(Dispatchers.Default) {
-    channelStore.displayChannels.first { it.isNotEmpty() }
+    channelStore.allDisplayChannels.first { it.isNotEmpty() }
     if (guideListings.value != null) return@withContext
     val live = prefs.settings.first()
     val user = prefs.userState.first()
@@ -409,7 +504,7 @@ suspend fun SportsRepository.findChannelsForGame(event: SportsEvent): Int = with
         val live = prefs.settings.first()
         val user = prefs.userState.first()
         val saved = settings.value
-        val all = channelStore.displayChannels.value
+        val all = channelStore.allDisplayChannels.value
         val channels = matchChannels(live, user, saved)
         val rules = SportsPickedChannels.resolve(saved, all)
         val now = System.currentTimeMillis()
@@ -417,7 +512,7 @@ suspend fun SportsRepository.findChannelsForGame(event: SportsEvent): Int = with
         val context = SportsMatchingEvents.select(events.value, known.value, rules, now)
         val guideVersion = guideDb.changes
         // A dedicated reader has no slot cache or optional index to reuse or evict.
-        val fresh = SportsMatcher(guideDb, checkpoint = { job.ensureActive() }).match(SportsMatcher.Input(
+        val fresh = SportsMatcher(guideDb, lowRam = MemoryBudget.isLowRamTier, checkpoint = { job.ensureActive() }).match(SportsMatcher.Input(
             events = listOf(selected) + context.filterNot { it.id == selected.id }, channels = channels,
             quality = user.channelQuality, shiftMs = live.epgOffsetMinutes * MINUTE,
             settings = rules, now = now, requestedGames = setOf(event.id), onlyGame = event.id,
@@ -432,7 +527,7 @@ suspend fun SportsRepository.findChannelsForGame(event: SportsEvent): Int = with
         }
         job.ensureActive()
         synchronized(gameSearches) {
-            check(all === channelStore.displayChannels.value && guideVersion == guideDb.changes &&
+            check(all === channelStore.allDisplayChannels.value && guideVersion == guideDb.changes &&
                 saved == settings.value && edits == channelEdits && profile == prefs.currentProfile) {
                 "The guide or channel settings changed during the search"
             }
@@ -472,7 +567,7 @@ internal fun SportsRepository.addMatches(found: Map<String, List<ChannelMatch>>,
 internal fun SportsRepository.keepPicksMadeMeanwhile(found: Map<String, List<ChannelMatch>>, before: SportsSettings): Map<String, List<ChannelMatch>> {
     val latest = settings.value
     if (latest.eventChannels == before.eventChannels && latest.blocked == before.blocked) return found
-    val channels = channelStore.displayChannels.value
+    val channels = channelStore.allDisplayChannels.value
     val now = SportsPickedChannels.resolve(latest, channels)
     // Only the picks that changed, not a lookup of every channel.
     val wanted = now.eventChannels.filter { (id, _) -> before.eventChannels[id] != latest.eventChannels[id] }
@@ -483,7 +578,7 @@ internal fun SportsRepository.keepPicksMadeMeanwhile(found: Map<String, List<Cha
     for ((id, v) in now.eventChannels) {
         if (before.eventChannels[id] == latest.eventChannels[id]) continue
         val ch = byKey[v.substringBeforeLast('|')] ?: continue
-        val mine = ChannelMatch(ch, 200, sportsText(R.string.sportsui_your_pick), null, SportsMatcher.nameQuality(ch.name), false)
+        val mine = ChannelMatch(ch, 200, MatchReason.YourPick, null, SportsMatcher.nameQuality(ch.name), false)
         out[id] = listOf(mine) + out[id].orEmpty().filter { it.channel.key != ch.key }
     }
     val newlyBlocked = latest.blocked - before.blocked

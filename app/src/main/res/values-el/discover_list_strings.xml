@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">Νότια Ασία</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">Βραβεία AACTA</string>
+    <string name="discover_award_cesar">Βραβεία Σεζάρ</string>
+    <string name="discover_award_goya">Βραβεία Γκόγια</string>
+    <string name="discover_award_david">David di Donatello</string>
+    <string name="discover_award_german">Γερμανικά βραβεία ταινιών</string>
+    <string name="discover_award_japan_academy">Βραβεία Ακαδημίας Ιαπωνίας</string>
+    <string name="discover_award_korea">Κορεατικά βραβεία ταινιών</string>
+    <string name="discover_award_golden_horse">Χρυσό Άλογο</string>
+    <string name="discover_award_india">Ινδικά βραβεία ταινιών</string>
+    <string name="discover_award_ariel">Βραβεία Άριελ</string>
+    <string name="discover_award_guldbagge">Βραβεία Guldbagge</string>
+    <string name="discover_award_denmark">Δανέζικα βραβεία ταινιών</string>
+    <string name="discover_award_amanda">Βραβεία Αμάντα</string>
+    <string name="discover_award_jussi">Βραβεία Γιούσι</string>
+    <string name="discover_award_bafta_nominees">BAFTA: υποψήφιοι</string>
+    <string name="discover_award_globes_nominees">Χρυσές Σφαίρες: υποψήφιοι</string>
+    <string name="discover_award_emmy_nominees">Emmys: υποψήφιοι</string>
+    <string name="discover_award_tab_picture">Καλύτερη ταινία</string>
+    <string name="discover_award_tab_best_film">Καλύτερη ταινία</string>
+    <string name="discover_award_tab_director">Σκηνοθεσία</string>
+    <string name="discover_award_tab_actor">Ανδρικός ρόλος</string>
+    <string name="discover_award_tab_actress">Γυναικείος ρόλος</string>
+    <string name="discover_award_tab_international">Διεθνής</string>
+    <string name="discover_award_tab_limited">Μίνι σειρά</string>
+    <string name="discover_award_festivals">Νικητές φεστιβάλ</string>
+    <string name="discover_award_european">Ευρωπαϊκά Βραβεία Κινηματογράφου</string>
+    <string name="discover_award_spirit">Βραβεία Independent Spirit</string>
+    <string name="discover_award_canada">Καναδικά Βραβεία Οθόνης</string>
+    <string name="discover_award_hong_kong">Βραβεία Κινηματογράφου Χονγκ Κονγκ</string>
+    <string name="discover_award_golden_rooster">Βραβεία Χρυσός Πετεινός</string>
+    <string name="discover_award_silver_condor">Βραβεία Ασημένιος Κόνδορας</string>
+    <string name="discover_award_grande_otelo">Βραβεία Grande Otelo</string>
+    <string name="discover_award_tab_berlin">Βερολίνο</string>
+    <string name="discover_award_tab_locarno">Λοκάρνο</string>
+    <string name="discover_award_tab_san_sebastian">Σαν Σεμπαστιάν</string>
+    <string name="discover_award_tab_karlovy_vary">Κάρλοβι Βάρι</string>
+    <string name="discover_award_tab_tokyo">Τόκιο</string>
+    <string name="discover_award_tab_toronto">Τορόντο</string>
+    <string name="discover_award_tab_sundance">Σάντανς</string>
+    <string name="discover_slice_lunar_new_year">Ταινίες για τη Σεληνιακή Πρωτοχρονιά</string>
+</resources>

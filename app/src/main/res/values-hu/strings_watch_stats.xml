@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Nézési statisztika</string>
     <string name="watch_stats_entry_detail">Megnézett összesítések és nézési tevékenység profil szerint</string>
     <string name="watch_stats_track">Nézés rögzítése</string>
-    <string name="watch_stats_track_detail">Mentse a lejátszási számokat és nézési időt ezen a TV-n minden profilhoz. Alapértelmezetten ki van kapcsolva.</string>
+    <string name="watch_stats_track_detail">Mentse a lejátszási számokat és nézési időt ezen az eszközön minden profilhoz. Alapértelmezetten ki van kapcsolva.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Profilhozzáférés ellenőrzése…</string>
     <string name="watch_stats_pin_required">PIN szükséges</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Statisztikák betöltése…</string>
     <string name="watch_stats_read_failed">Nem sikerült betölteni a statisztikákat.</string>
     <string name="watch_stats_watched_totals">Élettartam megnézett összesítések</string>
-    <string name="watch_stats_watched_detail">Ennek a profilnak a megnézett előzményeiből ezen a TV-n. A Trakt vagy Simkl előzmények itt hiányosak lehetnek.</string>
+    <string name="watch_stats_watched_detail">Ennek a profilnak a megnézett előzményeiből ezen az eszközön. A Trakt vagy Simkl előzmények itt hiányosak lehetnek.</string>
     <string name="watch_stats_movies">Megnézett filmek</string>
     <string name="watch_stats_episodes">Megnézett epizódok</string>
     <string name="watch_stats_shows">Megnézett sorozatok</string>
-    <string name="watch_stats_activity">Nézési tevékenység ezen a TV-n</string>
+    <string name="watch_stats_activity">Nézési tevékenység ezen az eszközön</string>
     <string name="watch_stats_paused">A követés ki van kapcsolva. A korábban követett tevékenység továbbra is elérhető.</string>
     <string name="watch_stats_no_activity">Ehhez az időszakhoz nincs rögzített nézési tevékenység.</string>
     <string name="watch_stats_live_time">Élő tévé ideje</string>

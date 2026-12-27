@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optimasi rekaman</string>
     <string name="main_settings_search_title">Cari Pengaturan</string>
     <string name="main_settings_search_hint">Masukkan nama pengaturan atau kata kunci</string>
-    <string name="main_settings_search_submit">Pencarian</string>
     <string name="main_settings_search_empty">Tidak ada pengaturan ditemukan.</string>
 </resources>

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Se înregistrează „%1$s” până la %2$s</string>
     <string name="iptv_vm_storage_unavailable">stocare indisponibilă</string>
     <string name="iptv_vm_rec_start_failed">Nu s-a putut porni înregistrarea „%1$s”: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"oprirea manuală"</string>
 </resources>

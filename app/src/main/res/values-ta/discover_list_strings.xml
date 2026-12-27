@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">தெற்காசியா</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">AACTA விருதுகள்</string>
+    <string name="discover_award_cesar">சீசர் விருதுகள்</string>
+    <string name="discover_award_goya">கோயா விருதுகள்</string>
+    <string name="discover_award_david">டேவிட் டி டொனடெல்லோ</string>
+    <string name="discover_award_german">ஜெர்மன் திரைப்பட விருதுகள்</string>
+    <string name="discover_award_japan_academy">ஜப்பான் அகாடமி திரைப்படப் பரிசு</string>
+    <string name="discover_award_korea">கொரிய திரைப்பட விருதுகள்</string>
+    <string name="discover_award_golden_horse">கோல்டன் ஹார்ஸ் விருதுகள்</string>
+    <string name="discover_award_india">இந்தியத் திரைப்பட விருதுகள்</string>
+    <string name="discover_award_ariel">ஏரியல் விருதுகள்</string>
+    <string name="discover_award_guldbagge">குல்ட்பாகே விருதுகள்</string>
+    <string name="discover_award_denmark">டேனிஷ் திரைப்பட விருதுகள்</string>
+    <string name="discover_award_amanda">அமண்டா விருதுகள்</string>
+    <string name="discover_award_jussi">யூசி விருதுகள்</string>
+    <string name="discover_award_bafta_nominees">BAFTA பரிந்துரைகள்</string>
+    <string name="discover_award_globes_nominees">கோல்டன் குளோப் பரிந்துரைகள்</string>
+    <string name="discover_award_emmy_nominees">எம்மி பரிந்துரைகள்</string>
+    <string name="discover_award_tab_picture">சிறந்த படம்</string>
+    <string name="discover_award_tab_best_film">சிறந்த திரைப்படம்</string>
+    <string name="discover_award_tab_director">இயக்குநர்</string>
+    <string name="discover_award_tab_actor">நடிகர்</string>
+    <string name="discover_award_tab_actress">நடிகை</string>
+    <string name="discover_award_tab_international">சர்வதேசம்</string>
+    <string name="discover_award_tab_limited">குறுந்தொடர்</string>
+    <string name="discover_award_festivals">திரைவிழா வெற்றியாளர்கள்</string>
+    <string name="discover_award_european">ஐரோப்பியத் திரைப்பட விருதுகள்</string>
+    <string name="discover_award_spirit">இன்டிபென்டன்ட் ஸ்பிரிட் விருதுகள்</string>
+    <string name="discover_award_canada">கனேடியத் திரை விருதுகள்</string>
+    <string name="discover_award_hong_kong">ஹாங்காங் திரைப்பட விருதுகள்</string>
+    <string name="discover_award_golden_rooster">கோல்டன் ரூஸ்டர் விருதுகள்</string>
+    <string name="discover_award_silver_condor">சில்வர் காண்டர் விருதுகள்</string>
+    <string name="discover_award_grande_otelo">கிராண்டே ஒடெலோ விருதுகள்</string>
+    <string name="discover_award_tab_berlin">பெர்லின்</string>
+    <string name="discover_award_tab_locarno">லொகார்னோ</string>
+    <string name="discover_award_tab_san_sebastian">சான் செபாஸ்டியன்</string>
+    <string name="discover_award_tab_karlovy_vary">கார்லோவி வேரி</string>
+    <string name="discover_award_tab_tokyo">டோக்கியோ</string>
+    <string name="discover_award_tab_toronto">டொராண்டோ</string>
+    <string name="discover_award_tab_sundance">சன்டான்ஸ்</string>
+    <string name="discover_slice_lunar_new_year">சந்திரப் புத்தாண்டுப் படங்கள்</string>
+</resources>

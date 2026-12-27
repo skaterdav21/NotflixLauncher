@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hold OK on a nuTube tab -->
+    <string name="nutube_tab_hide">Hide</string>
+    <string name="nutube_tab_hide_description">Bring it back in Settings › nuTube › Visible Tabs</string>
+    <string name="nutube_tab_move_hint">Use left and right to move it, then press OK to drop it</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Copiază cheile API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Completează cheile care lipsesc din acest profil. Cele existente se păstrează."</string>
+    <string name="profile_copy_live_tv_title">"Copiază Live TV"</string>
+    <string name="profile_keep_matched_title">"Păstrează la fel"</string>
+</resources>

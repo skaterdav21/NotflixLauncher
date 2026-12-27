@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Tidak ada"</string>
+    <string name="hidden_apps_title">"Aplikasi tersembunyi"</string>
+    <string name="hidden_apps_desc">"Aplikasi yang Anda sembunyikan dari baris Beranda, halaman Aplikasi, atau Setelan Cepat. Pilih untuk menampilkannya lagi."</string>
+    <string name="hidden_apps_dialog_sub">"Tempat setiap aplikasi disembunyikan"</string>
+    <string name="hidden_apps_place_home">"Baris Beranda"</string>
+    <string name="hidden_apps_place_page">"Halaman Aplikasi"</string>
+    <string name="hidden_apps_place_gear">"Setelan Cepat"</string>
+    <string name="hidden_apps_show_everywhere">"Tampilkan di mana saja"</string>
+    <string name="hidden_apps_show_home">"Tampilkan di baris Beranda"</string>
+    <string name="hidden_apps_show_page">"Tampilkan di halaman Aplikasi"</string>
+    <string name="hidden_apps_show_gear">"Tampilkan di Setelan Cepat"</string>
+    <string name="app_action_hide_from_gear">"Sembunyikan dari Setelan Cepat"</string>
+</resources>

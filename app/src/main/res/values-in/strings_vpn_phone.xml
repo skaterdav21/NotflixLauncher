@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Tambahkan dari Ponsel"</string>
+    <string name="vpn_phone_send">"Kirim ke TV"</string>
+    <string name="vpn_phone_add_detail">"Pindai kode QR, lalu pilih WireGuard .conf, OpenVPN .ovpn, atau ZIP sertifikat di ponsel Anda"</string>
+    <string name="vpn_phone_dialog_title">"Tambah Profil VPN dari Ponsel"</string>
+    <string name="vpn_phone_steps">"1. Sambungkan ponsel ke Wi‑Fi yang sama dengan TV ini.\n2. Pindai kode dengan kamera ponsel.\n3. Pilih file lalu ketuk Kirim ke TV."</string>
+    <string name="vpn_phone_no_network">"Hubungkan TV ini ke Wi‑Fi atau jaringan rumah untuk menambah profil VPN dari ponsel."</string>
+    <string name="vpn_phone_waiting">"Menunggu ponsel Anda…"</string>
+    <string name="vpn_phone_received_tv">"Profil diterima. Menyimpan…"</string>
+    <string name="vpn_phone_title">"Tambah Profil VPN"</string>
+    <string name="vpn_phone_heading">"Kirim profil VPN ke TV Anda"</string>
+    <string name="vpn_phone_instructions">"Pilih WireGuard .conf, OpenVPN .ovpn, atau ZIP sertifikat dari penyedia VPN Anda. TV memeriksanya dan menyimpannya terenkripsi."</string>
+    <string name="vpn_phone_choose">"Pilih File"</string>
+    <string name="vpn_phone_received">"Terkirim. Lihat TV Anda."</string>
+    <string name="vpn_phone_too_large">"File itu terlalu besar. Profil VPN berukuran di bawah 1 MB."</string>
+    <string name="vpn_phone_nothing">"Pilih file dulu."</string>
+    <string name="vpn_phone_private_note">"File ini berisi kunci VPN Anda. File langsung dikirim ke TV dan tidak disimpan di tempat lain."</string>
+</resources>

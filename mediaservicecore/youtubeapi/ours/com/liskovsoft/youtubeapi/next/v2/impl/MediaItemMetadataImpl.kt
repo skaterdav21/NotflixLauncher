@@ -259,6 +259,8 @@ internal data class MediaItemMetadataImpl(private val watchNextResult: WatchNext
 
     override fun getNewestCommentsKey(): String? = commentsPanel?.getNewCommentsToken()
 
+    override fun getCommentsCount(): String? = commentsPanel?.getCommentsCount()
+
     override fun getCommentsKey(): String? {
         return commentsKeyItem
     }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"伺服器"</string>
+    <string name="account_server_subtitle">"正在使用 %1$s。可連線至自架的 Nuvio 伺服器，或切換回來。"</string>
+    <string name="account_server_official">"Nuvio 官方伺服器"</string>
+</resources>

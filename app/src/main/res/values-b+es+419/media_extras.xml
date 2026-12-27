@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_keep_video_playing">Seguir los videos al volver atrás</string>
+    <string name="media_keep_video_playing_hint">Al salir de un video de YouTube, el sonido sigue mientras navegas. Si está desactivado, el video se detiene salvo que uses el botón de segundo plano del reproductor.</string>
+    <string name="media_one_credit">NuTube y Música se adaptaron de las funciones originales de video y música para TV de zoga2o3-ops, samde y los colaboradores de Nuvio One. Su código original tiene licencia GPLv3. YouTube es una marca de Google LLC. Esta app es independiente y no está respaldada por Google.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.player
 
 import com.nuvio.tv.data.local.TrackPreferenceDataStore
+import com.nuvio.tv.parkMain
 import com.nuvio.tv.ui.screens.player.VideoZoom
 import com.nuvio.tv.ui.screens.player.VideoZoomAxis
 import io.mockk.coEvery
@@ -12,7 +13,6 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.setMain
 import org.junit.After
@@ -27,7 +27,7 @@ class LiveVideoZoomViewModelTest {
     private val store = mockk<TrackPreferenceDataStore>(relaxed = true)
 
     @Before fun setUp() { Dispatchers.setMain(dispatcher) }
-    @After fun tearDown() { Dispatchers.resetMain() }
+    @After fun tearDown() { parkMain() }
 
     @Test
     fun `opening a channel shows the zoom saved for it`() = TestScope(dispatcher).run {

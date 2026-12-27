@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">அடுத்து இயக்கு</string>
+    <string name="nutube_queue_add">வரிசையில் சேர்</string>
+    <string name="nutube_queue_remove">வரிசையிலிருந்து அகற்று</string>
+    <string name="nutube_queue_added">வரிசையில் சேர்க்கப்பட்டது</string>
+    <string name="nutube_queue_play">வரிசையை இயக்கு</string>
+    <string name="nutube_share">பகிர்</string>
+</resources>

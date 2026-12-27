@@ -241,6 +241,11 @@ internal class PostPlayRecommendationController(
     }
 
     private fun evaluate(snapshot: PlaybackSnapshot) {
+        // A Discover Mix picks what plays next itself.
+        if (playbackController.isInMix()) {
+            clearRecommendationState()
+            return
+        }
         // If the player already has an active auto-play (next episode found and queued),
         // recommendations must not appear — clear any in-flight state and bail out.
         if (snapshot.hasActiveAutoPlay) {

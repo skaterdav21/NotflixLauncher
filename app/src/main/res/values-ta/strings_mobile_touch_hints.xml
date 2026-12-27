@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"உலாவும்போதே இங்கே பார்க்க, போட்டியை அழுத்திப் பிடிக்கவும். தட்டினால் போட்டி விவரம் திறக்கும்."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"உலாவும்போதே இங்கே பார்க்க, போட்டியை அழுத்திப் பிடிக்கவும்."</string>
+    <string name="sportsui_on_channel_hold_touch">"%1$s-இல்  ·  இங்கே பார்க்க அழுத்திப் பிடிக்கவும்"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"உங்கள் %1$d சேனல்களில்  ·  இங்கே பார்க்க அழுத்திப் பிடிக்கவும்"</string>
+    <string name="sportsui_finished_ok_results_touch">"முடிந்தது  ·  தட்டு: முடிவுகள், சிறப்பம்சங்கள், மறுஒளிபரப்பு"</string>
+    <string name="sportsui_not_found_ok_page_touch">"உங்கள் சேனல்களில் இன்னும் கிடைக்கவில்லை  ·  தட்டு: போட்டிப் பக்கம்"</string>
+    <string name="sportsui_team_card_touch">"அணியின் அட்டையைக் காண அதைத் தட்டவும்"</string>
+    <string name="sportsui_networks_hint_touch">"தட்டு: பார்  ·  அழுத்திப் பிடி: மற்ற நகல்கள், சேனல் தேர்வு"</string>
+    <string name="sportsui_ok_stop_following_touch">"பின்தொடர்வதை நிறுத்த ஒன்றைத் தட்டவும்"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"எதுவும் திட்டமிடப்படவில்லை. வழிகாட்டியில் நிகழ்ச்சியை அழுத்திப் பிடித்து \"பதிவு செய்யவும்\" தேர்வுசெய்யவும்."</string>
+    <string name="iptv_recui_empty_series_touch">"பதிவுக்குத் தொடர் எதுவும் அமைக்கப்படவில்லை. வழிகாட்டியில் நிகழ்ச்சியை அழுத்திப் பிடித்து \"தொடரைப் பதிவு செய்யவும்\" தேர்வுசெய்யவும்."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Live TV வழிகாட்டியில் நிகழ்ச்சியை அழுத்திப் பிடித்து \"பதிவு செய்யவும்\" அல்லது \"தொடரைப் பதிவு செய்யவும்\" தேர்வுசெய்யவும். நேரம் அல்லது முக்கியச் சொல்லால் திட்டமிட + புதிய பதிவு பயன்படுத்தவும்."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"ரத்துசெய்ய, இந்தப் பதிவை அழுத்திப் பிடிக்கவும்"</string>
+    <string name="iptv_calendar_hold_more_touch">"அழுத்திப் பிடி  மேலும் விருப்பங்கள்"</string>
+    <string name="iptv_calendar_show_again_touch">"தட்டு: நாட்காட்டியில் மீண்டும் காட்டு"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"தட்டினால் இயங்கும் (அல்லது தொடங்கவில்லை எனில் பதிவாகும்) · பதிவு செய்ய அழுத்திப் பிடிக்கவும்"</string>
+    <string name="iptv_calendar_forget_touch">"தட்டு: மறந்துவிடு (நாட்காட்டி மீண்டும் தானே சேனலைத் தேர்ந்தெடுக்கும்)"</string>
+    <string name="iptv_gx_empty_search_touch">"சேனல்களுக்கு மேலுள்ள \"குழுக்கள்\", பிறகு \"தேடல்\" தட்டவும்."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"ஆப் தொடங்கியதிலிருந்து."</string>
+    <string name="nutube_hold_like_touch">"கருத்தை விரும்ப அதை அழுத்திப் பிடிக்கவும்."</string>
+    <string name="home_rows_option_hold_page_touch">"போட்டிப் பக்கத்திற்கு அழுத்திப் பிடிக்கவும்"</string>
+    <string name="home_rows_option_hold_play_touch">"போட்டியை உடனே இயக்க அழுத்திப் பிடிக்கவும்"</string>
+    <string name="nutube_tab_order_hint_touch">"ஒரு தாவலை எடுக்கத் தட்டவும், பிறகு அது போகும் இடத்தைத் தட்டவும்."</string>
+    <string name="mobile_more">"மேலும்"</string>
+    <string name="mobile_switch_profile">"சுயவிவரம் மாற்று"</string>
+    <string name="mobile_move_hint_touch">அது செல்ல வேண்டிய இடத்தைத் தட்டவும்.</string>
+    <string name="mobile_order_hint_touch">எடுக்க ஒன்றைத் தட்டவும், பிறகு அது செல்ல வேண்டிய இடத்தைத் தட்டவும்.</string>
+    <string name="pip_size_sub_touch">nuTube மற்றும் நேரலை டிவிக்கான சிறிய சாளரத்தின் அளவு. அதன் பொத்தான்களுக்குத் தட்டவும்: இடைநிறுத்து, முழுத்திரை, நகர்த்து, மூடு.</string>
+</resources>

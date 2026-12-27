@@ -21,6 +21,12 @@ import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.GUIDE_CACHE_VERSION
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.HOUR
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.TAG
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.normalize
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 /** The tag listings are stored under for [key]: the original's, unless this spot has its own guide. */
 internal fun LiveTvRepository.guideKeyFor(key: String): String =
@@ -384,19 +390,26 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
 
     val changed = changes.keys
     // Stored guide first (when the guide is kept in the database), then what's on screen.
-    val rereadBase = guideInDb && rangeBusy.get() != 0
+    val rereadBase = guideInDb && !windowedGuide && rangeBusy.get() != 0 && !PlaybackMemory.compact.value
     val at = System.currentTimeMillis() - settings.epgOffsetMinutes * 60_000L
     val token = rangeMutex.withLock {
         // No old-assignment cursor may republish rows after this remap or mark them covered.
         val token = guideShowing.incrementAndGet()
         rangeBusy.set(if (rereadBase) token else 0)
         browseRangeJob?.cancel()
-        fullRangeJob?.cancel()
+        fullRangeJob.getAndSet(null)?.cancel()
         if (guideInDb) {
             val fp = guideFingerprint(settings, targets)
             guideDb.setChannels(fp, changed, newLinks, newListings, { isPlaceholder(it) }, newAuto, guideParts(settings, targets, fp))
         }
-        val remapped = if (guideInDb) guideDb.nowNext(at, channels = changed) else newPrograms
+        val wanted = if (windowedGuide && partialGuide.value) {
+            changed.filter { it in _programs.value || it in guideViewport.keys }
+        } else changed.toList()
+        val remapped = when {
+            !guideInDb -> newPrograms
+            PlaybackMemory.compact.value || wanted.isEmpty() -> emptyMap()
+            else -> guideDb.nowNext(at, channels = wanted)
+        }
         _programs.value = HashMap(_programs.value).apply {
             changed.forEach { remove(it) }
             remapped.forEach { (k, list) ->
@@ -405,7 +418,9 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
         }
         guideRangeCache.removeAll(changed)
         guideNowNext.removeAll(changed)
-        if (guideInDb) guideNowNext.record(changed.filter { it in mappedGuideKeys() }, remapped, at)
+        if (guideInDb && !PlaybackMemory.compact.value && wanted.isNotEmpty()) {
+            guideNowNext.record(guideDb.mappedChannels(wanted), remapped, at)
+        }
         fullRangeChannels.removeAll(changed)
         token
     }
@@ -417,8 +432,11 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
         // every channel's now/next, keeping the current guide visible meanwhile.
         val keys = liveGuideKeys()
         val queryAt = guideClock()
-        val request = rangeMutex.withLock { guideNowNext.request(keys, queryAt) }
-        val got = browsingNowNext(queryAt, keys) ?: return@launch
+        val request = rangeMutex.withLock {
+            if (token != guideShowing.get()) return@launch
+            guideNowNext.request(keys, queryAt)
+        }
+        val got = browsingNowNext(queryAt, keys, generation = token) ?: return@launch
         rangeMutex.withLock {
             if (token != guideShowing.get()) return@withLock
             guideNowNext.retainKeys(keys)

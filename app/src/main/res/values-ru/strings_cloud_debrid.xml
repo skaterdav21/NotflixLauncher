@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Просматривайте и воспроизводите файлы в своём облаке %1$s.</string>
+    <string name="cloud_library_sign_in_again">Срок входа в %1$s истёк. Подключите его снова в разделе «%2$s».</string>
+</resources>

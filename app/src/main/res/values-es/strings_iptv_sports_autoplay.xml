@@ -3,7 +3,7 @@
     <string name="iptv_sports_watch_now">Ver</string>
     <string name="iptv_sports_autoplay">Reproducción automática de partidos</string>
     <string name="iptv_sports_autoplay_hint">Qué pasa cuando seleccionas un partido en directo.</string>
-    <string name="iptv_sports_autoplay_off">Apagado</string>
+    <string name="iptv_sports_autoplay_off">Desactivado</string>
     <string name="iptv_sports_autoplay_off_hint">Abre el partido y elige Ver o un canal.</string>
     <string name="iptv_sports_autoplay_immediate">Reproducir al instante</string>
     <string name="iptv_sports_autoplay_immediate_hint">Abre la fuente mejor clasificada a pantalla completa.</string>

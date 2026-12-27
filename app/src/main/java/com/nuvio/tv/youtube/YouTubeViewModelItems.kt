@@ -19,17 +19,23 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.MAX_CLIENT_SWITCHES
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.WATCHED_PERCENT
 
-internal fun YouTubeViewModel.toItems(g: MediaGroup): List<YtItem> = g.mediaItems.orEmpty().filter(::allowed).mapNotNull(::toItem)
+internal fun YouTubeViewModel.toItems(g: MediaGroup, forceShorts: Boolean = false): List<YtItem> = itemsOf(g.mediaItems.orEmpty(), forceShorts)
+/** Cards for [items]; with [forceShorts] each is a Short, also where YouTube's answer doesn't mark it as one. */
+internal fun YouTubeViewModel.itemsOf(items: List<MediaItem>, forceShorts: Boolean = false): List<YtItem> = items
+    .filter { allowed(it, forceShorts) }
+    .mapNotNull { i -> toItem(i)?.let { if (forceShorts && it.kind == YtKind.VIDEO) it.copy(isShorts = true) else it } }
     // The engine can list a playlist twice (for example, once from the account and once from a
     // local group); keep the first card for each id.
     .distinctBy { it.uniqueKey() }
 /** Whether your filters in Settings let [i] through. Channels and playlists always do. */
-internal fun YouTubeViewModel.allowed(i: MediaItem): Boolean {
+internal fun YouTubeViewModel.allowed(i: MediaItem, askedForShorts: Boolean = false): Boolean {
+    // Marked "Not interested" on this TV (YouTubeNotInterested.kt): off whatever the filters say.
+    i.videoId?.let { if (YouTubeNotInterested.contains(context, it)) return false }
     if (!filtersOn) return true
     if (i.type == MediaItem.TYPE_CHANNEL || i.type == MediaItem.TYPE_PLAYLIST) return true
-    if (i.isShorts && YouTubeSettings.hideShorts(context)) return false
+    if (i.isShorts && !askedForShorts && YouTubeSettings.hideShorts(context)) return false
     // The Sports shelves come with Shorts in them; they aren't sports fixtures.
-    if (i.isShorts && _state.value.tab == YtTab.SPORTS) return false
+    if (i.isShorts && !askedForShorts && _state.value.tab == YtTab.SPORTS) return false
     if (i.isUpcoming && YouTubeSettings.hideUpcoming(context)) return false
     if (hiddenWords.isNotEmpty()) {
         val text = "${i.title.orEmpty()} ${i.author.orEmpty()}".lowercase()
@@ -89,13 +95,20 @@ internal fun YouTubeViewModel.resolveBlocking(
     resolveLocked(videoId, title, thumbnail, cancelled)
 }
 
-private fun YouTubeViewModel.resolveLocked(
-    videoId: String,
-    title: String,
-    thumbnail: String?,
-    cancelled: () -> Boolean
-): YtPlayable {
-    // Start from the default client every time, as OneTube did in 1.2.5. Starting from the last client that worked
+/** The qualities [target] can be downloaded in, best first. */
+internal suspend fun YouTubeViewModel.downloadChoices(target: YtDownloadTarget): List<YtDownloadChoice> = downloadChoices(target.videoId)
+
+internal suspend fun YouTubeViewModel.downloadChoices(videoId: String): List<YtDownloadChoice> =
+    kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val info = synchronized(LOOKUP_LOCK) { formatInfo(videoId) { false } }
+        if (info.isLive) error(text(R.string.nutube_dl_err_live))
+        youTubeDownloadChoices(info.adaptiveFormats.orEmpty(), info.clientInfo?.userAgent.orEmpty(), videoId, info.clientInfo?.clientName.orEmpty())
+            .ifEmpty { error(text(R.string.nutube_dl_err_none)) }
+    }
+
+/** The first answer with streams this app can play, asking as each of the engine's clients in turn. */
+private fun YouTubeViewModel.formatInfo(videoId: String, cancelled: () -> Boolean): MediaItemFormatInfo {
+    // Start from the default client every time, as nuTube did in 1.2.5. Starting from the last client that worked
     // let a resumed video land on one whose links YouTube refuses (HTTP 403). VISIONOS returns plain DASH quickly.
     runCatching { service.resetPlaybackClient() }
     val startedAt = android.os.SystemClock.elapsedRealtime()
@@ -107,7 +120,7 @@ private fun YouTubeViewModel.resolveLocked(
     fun nextInfo(): MediaItemFormatInfo {
         if (cancelled()) throw kotlinx.coroutines.CancellationException("lookup for $videoId no longer needed")
         val remaining = remainingMs()
-        if (remaining <= 0L) error(text(R.string.onetube_lookup_timeout))
+        if (remaining <= 0L) error(text(R.string.nutube_lookup_timeout))
         return service.mediaItemService.getFormatInfoObserve(videoId)
             .timeout(minOf(LOOKUP_TIMEOUT_MS, remaining), TimeUnit.MILLISECONDS)
             .blockingFirst()
@@ -117,14 +130,14 @@ private fun YouTubeViewModel.resolveLocked(
     } catch (e: Throwable) {
         if (!e.isLookupTimeout()) throw e
         Log.w(TAG, "first lookup $videoId timed out after ${since()}ms; switching client", e)
-        if (remainingMs() <= 0L) error(text(R.string.onetube_lookup_timeout))
+        if (remainingMs() <= 0L) error(text(R.string.nutube_lookup_timeout))
         service.switchNextClientNow()
         try {
             nextInfo()
         } catch (e2: Throwable) {
             if (e2.isLookupTimeout()) {
                 Log.w(TAG, "lookup $videoId still timed out after ${since()}ms", e2)
-                error(text(R.string.onetube_lookup_timeout))
+                error(text(R.string.nutube_lookup_timeout))
             }
             throw e2
         }
@@ -142,13 +155,26 @@ private fun YouTubeViewModel.resolveLocked(
         } catch (e: Throwable) {
             if (e.isLookupTimeout()) {
                 Log.w(TAG, "lookup $videoId timed out after ${since()}ms", e)
-                error(text(R.string.onetube_lookup_timeout))
+                error(text(R.string.nutube_lookup_timeout))
             }
             throw e
         }
         Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
     }
     if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
+    return info
+}
+
+private fun YouTubeViewModel.resolveLocked(
+    videoId: String,
+    title: String,
+    thumbnail: String?,
+    cancelled: () -> Boolean
+): YtPlayable {
+    val startedAt = android.os.SystemClock.elapsedRealtime()
+    fun since() = android.os.SystemClock.elapsedRealtime() - startedAt
+    val info = formatInfo(videoId, cancelled)
+    if (!info.isLive) runCatching { info.createStoryboard() }.getOrNull()?.let { YouTubeStoryboards.put(videoId, it) }
     Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
         "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
         "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +
@@ -167,9 +193,9 @@ private fun YouTubeViewModel.resolveLocked(
             ?: info.hlsManifestUrl
             ?: info.dashManifestUrl
             ?: info.urlFormats?.firstOrNull()?.url
-    } ?: error(text(R.string.onetube_no_stream))
+    } ?: error(text(R.string.nutube_no_stream))
     Log.i(TAG, "ready $videoId after ${since()}ms")
-    OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
+    NuTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
     // Stream URLs are tied to the client that asked for them, so the player has to present
     // the same user-agent.
     val headers = info.clientInfo?.userAgent?.takeIf { it.isNotBlank() }

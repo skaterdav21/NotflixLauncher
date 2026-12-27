@@ -53,7 +53,7 @@ fun TextFolderCardFace(title: String, tint: Long, modifier: androidx.compose.ui.
         val size = (maxHeight.value * 0.2f).coerceIn(14f, 30f)
         androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
         if (locked) androidx.tv.material3.Icon(
-            androidx.compose.material.icons.Icons.Default.Lock, contentDescription = null,
+            androidx.compose.material.icons.Icons.Default.Lock, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_gx_a11y_locked),
             tint = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
             modifier = androidx.compose.ui.Modifier.padding(bottom = 4.dp).size((size * 0.9f).dp)
         )

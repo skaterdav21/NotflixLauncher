@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_captions">Sottotitoli</string>
     <string name="iptv_pl_si_buffered">In buffer</string>
     <string name="iptv_pl_si_source">Sorgente</string>
+    <string name="iptv_pl_no_channel">"Nessun canale %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nessuna sorgente trovata"</string>
+    <string name="iptv_pl_switching_source">"Cambio di sorgente…"</string>
+    <string name="iptv_pl_source_failed">"Impossibile riprodurre quella sorgente"</string>
+    <string name="iptv_pl_si_shape_ignored">"(formato dello stream ignorato: indica %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(formato dello stream)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
 </resources>

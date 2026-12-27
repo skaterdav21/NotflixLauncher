@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"הגדרה לטלוויזיה הזו"</string>
-    <string name="tv_setup_desc">"בודק את הממיר, המסך ומערכת השמע ומציע הגדרות."</string>
-    <string name="tv_setup_intro">"קורא במה תומכים הממיר, המסך ומערכת השמע ומציע הגדרות, כל אחת עם הסיבה. רק הצעות שמבוססות על מה שנקרא מוחלות. ביטול מחזיר הכול."</string>
-    <string name="tv_setup_checking">"בודק את הטלוויזיה…"</string>
+    <string name="tv_setup_title">"הגדרה למכשיר הזה"</string>
+    <string name="tv_setup_desc">"בודק את המכשיר, המסך ומערכת השמע ומציע הגדרות."</string>
+    <string name="tv_setup_intro">"קורא במה תומכים המכשיר, המסך ומערכת השמע ומציע הגדרות, כל אחת עם הסיבה. רק הצעות שמבוססות על מה שנקרא מוחלות. ביטול מחזיר הכול."</string>
+    <string name="tv_setup_checking">"בודק את המכשיר…"</string>
     <string name="tv_setup_fact_memory">"זיכרון: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"מסך: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"לבחירתך"</string>
     <string name="tv_setup_check_yourself">"כדאי לבדוק בעצמך"</string>
     <string name="tv_setup_apply_title">"החלת כל ההצעות"</string>
-    <string name="tv_setup_apply_none">"הכול כבר מתאים לטלוויזיה הזו."</string>
+    <string name="tv_setup_apply_none">"הכול כבר מתאים למכשיר הזה."</string>
     <string name="tv_setup_undo_title">"ביטול"</string>
     <string name="tv_setup_undo_subtitle">"מחזיר את ההגדרות שהחלת הכול האחרונה שינתה."</string>
     <string name="tv_setup_recheck_title">"בדיקה שוב"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"המסך הזה מציע רק %1$s Hz, לכן ההחלפה לא עוזרת ועלולה להחשיך את התמונה."</string>
     <string name="tv_setup_live_afr_title">"התאמת קצב פריימים (Live TV)"</string>
     <string name="tv_setup_res_title">"התאמת רזולוציה"</string>
-    <string name="tv_setup_res_choice">"קובע אם הטלוויזיה או הממיר מגדילים רזולוציות נמוכות. מה שנראה טוב יותר תלוי בטלוויזיה, אז ההחלטה שלך."</string>
+    <string name="tv_setup_res_choice">"קובע אם הטלוויזיה או המכשיר מגדילים רזולוציות נמוכות. מה שנראה טוב יותר תלוי בטלוויזיה, אז ההחלטה שלך."</string>
     <string name="tv_setup_res_inert">"למסך הזה יש רזולוציה אחת, לכן זה לא עושה כלום."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision פרופיל 7"</string>
     <string name="tv_setup_dv7_dv_screen">"המסך הזה מציג Dolby Vision: אוטומטי ממיר את פרופיל 7 כדי שיוצג כ-Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"השמע עובר דרך %1$s, שמעביר את הפורמטים המקוריים. אילוץ Dolby Digital רק מוריד איכות."</string>
     <string name="tv_setup_ac3_unknown">"השמע לא עובר דרך HDMI (או שאי אפשר לקרוא). להשאיר פועל רק אם משתמשים בכבל אופטי."</string>
     <string name="tv_setup_managed_title">"לתת לאפליקציה לקבוע את המאגר"</string>
-    <string name="tv_setup_managed_reason">"נקבע לפי %1$s GB הזיכרון של הממיר, כך שלעולם לא ייגמר."</string>
+    <string name="tv_setup_managed_reason">"נקבע לפי %1$s GB הזיכרון של המכשיר, כך שלעולם לא ייגמר."</string>
     <string name="tv_setup_large_title">"לאפשר מאגר גדול"</string>
-    <string name="tv_setup_large_small_box">"לממיר הזה יש %1$s GB זיכרון, מעט מדי למאגר גדול."</string>
-    <string name="tv_setup_large_ok">"לממיר הזה יש %1$s GB זיכרון, מספיק לשניהם."</string>
+    <string name="tv_setup_large_small_box">"למכשיר הזה יש %1$s GB זיכרון, מעט מדי למאגר גדול."</string>
+    <string name="tv_setup_large_ok">"למכשיר הזה יש %1$s GB זיכרון, מספיק לשניהם."</string>
     <string name="tv_setup_tunneling_title">"הפעלה במנהרה"</string>
     <string name="tv_setup_tunneling_reason">"בחלק מהממירים יש עם זה בעיות דילוג או סנכרון שמע, ואי אפשר לדעת מראש. כדאי לכבות אם רואים אותן."</string>
     <plurals name="tv_setup_apply_count">
@@ -72,4 +72,13 @@
         <item quantity="two">"שונו %d"</item>
         <item quantity="other">"שונו %d"</item>
     </plurals>
+    <string name="best_match_title">"ההתאמה הטובה ביותר"</string>
+    <string name="best_match_sub">"מחפש מקורות ברגע שעמוד הכותר נפתח ובוחר את הטוב ביותר למכשיר הזה, כדי שיהיה מוכן כשתלחצו על ניגון. הבחירה מוצגת מתחת לכותר וגם כ\"ניגון הטוב ביותר\" בראש רשימת המקורות. כבו אם תוסף כלשהו מוסיף או מוריד תוכן בזמן חיפוש."</string>
+    <string name="load_before_play_title">טעינה לפני הפעלה</string>
+    <string name="load_before_play_sub">טוען את השניות הראשונות של הסרטון שנבחר בזמן שדף הכותר פתוח, כדי שיתחיל מהר יותר כשלוחצים על הפעלה. משתמש במעט נתונים גם אם לא מפעילים אותו. אף פעם לא בנתונים סלולריים.</string>
+    <string name="switch_sources_that_stop_title">"החלפת מקורות שנעצרים שוב ושוב"</string>
+    <string name="switch_sources_that_stop_sub">"אם מקור נתקע או נעצר שוב ושוב בזמן הצפייה, Nuvio בודק מקורות אחרים וממשיך עם מהיר יותר מאותה נקודה. אם בחרתם את המקור בעצמכם, הוא שואל קודם."</string>
+    <string name="source_stops_title">"המקור הזה נעצר שוב ושוב"</string>
+    <string name="source_stops_body">"הוא לא נטען מהר מספיק. ייתכן שמקור אחר יתנגן חלק יותר, מאותה נקודה."</string>
+    <string name="source_stopped_switched">"המקור הקודם נעצר שוב ושוב. מתנגן מקור אחר."</string>
 </resources>

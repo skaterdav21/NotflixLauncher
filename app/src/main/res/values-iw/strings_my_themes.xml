@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">ערכות הנושא שלך</string>
+    <string name="my_themes_about">ערכות נושא שיצרת או שמישהו אחר יצר, שמורות עם הפרופיל הזה</string>
+    <string name="my_themes_add">הוספה או יצירה של ערכת נושא</string>
+    <string name="my_themes_yours">ערכת נושא משלך</string>
+    <string name="my_themes_by">מאת %1$s</string>
+    <string name="my_themes_scan">יש לסרוק עם הטלפון, או לפתוח את הכתובת הזו במחשב באותה רשת</string>
+    <string name="my_themes_added">%1$s נוספה ונמצאת בשימוש</string>
+    <string name="my_themes_full">לא ניתן לשמור עוד ערכות נושא בפרופיל. יש להסיר אחת קודם.</string>
+    <string name="my_themes_remove_about">אם היא בשימוש, Classic תחליף אותה.</string>
+    <string name="my_themes_web_file">הוספת קובץ ערכת נושא</string>
+    <string name="my_themes_web_choose">בחירת קובץ</string>
+    <string name="my_themes_web_wrong">זה לא קובץ של ערכת נושא.</string>
+    <string name="my_themes_web_make">יצירת ערכה משלך</string>
+    <string name="my_themes_web_make_about">הטלוויזיה משתנה בלחיצה על הוספה. לחיצה נוספת עם אותו שם תשנה אותה שוב.</string>
+    <string name="my_themes_web_start">להתחיל מ</string>
+    <string name="my_themes_web_name">שם ערכת הנושא</string>
+    <string name="my_themes_web_maker">נוצר על ידי</string>
+    <string name="my_themes_web_colors">צבעים</string>
+    <string name="my_themes_web_page">דף</string>
+    <string name="my_themes_web_panel">תפריטים וחלונות</string>
+    <string name="my_themes_web_card">כרטיסים</string>
+    <string name="my_themes_web_accent">צבע הדגשה</string>
+    <string name="my_themes_web_ring">מסגרת הסימון</string>
+    <string name="my_themes_web_menu">שורת תפריט מסומנת</string>
+    <string name="my_themes_web_quiet">טקסט משני</string>
+    <string name="my_themes_web_corners">פינות</string>
+    <string name="my_themes_web_buttons">כפתורים</string>
+    <string name="my_themes_web_rows">שורות</string>
+    <string name="my_themes_web_windows">חלונות</string>
+    <string name="my_themes_web_glow">זוהר סביב הסימון</string>
+    <string name="my_themes_web_add">הוספה ל-Nuvio</string>
+    <string name="my_themes_web_save">שמירה לשיתוף</string>
+</resources>

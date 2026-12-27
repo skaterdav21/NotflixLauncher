@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">वह समय बीत चुका है। बाद का दिन या समय चुनें।</string>
     <string name="iptv_mr_bad_time">\"%1$s\" को समय के रूप में पढ़ा नहीं जा सका। 8:30 PM या 20:30 आज़माएँ।</string>
     <string name="iptv_mr_set">तय करें</string>
+    <string name="iptv_mr_repeat_note">"इन दिनों पर हर हफ़्ते रिकॉर्ड करता है, जब तक आप रिकॉर्डिंग में इसे बंद न करें।"</string>
 </resources>

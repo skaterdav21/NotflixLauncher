@@ -50,6 +50,9 @@
     <string name="home_rows_channels_title">Channels</string>
     <string name="home_rows_sports_title">Live Sports Now</string>
     <string name="home_rows_sports_one_title">Live Now: %1$s</string>
+    <string name="home_rows_sports_mix_title">Live Now: %1$s + %2$d more</string>
+    <string name="home_rows_pick_sports_several">Choose several…</string>
+    <string name="home_rows_pick_sports_several_hint">Any mix of sports and leagues in one row</string>
     <string name="home_rows_next">Next: %1$s %2$s</string>
     <string name="home_rows_vod_recent_movies_title">Recently Added Movies</string>
     <string name="home_rows_vod_recent_series_title">Recently Added Series</string>
@@ -165,4 +168,10 @@
     <string name="home_rows_pick_nutube_news_hint">The latest news videos and live coverage. OK plays one</string>
     <string name="home_rows_nutube_sports_title">nuTube: Sports</string>
     <string name="home_rows_pick_nutube_sports_hint">Sports highlights and live games. OK plays one</string>
+    <string name="home_rows_add_hint">Pick what the row shows.</string>
+    <string name="home_rows_pick_sports_all_detail">Games on right now that have a channel, then games about to start. When nothing is on, the next games coming up. The same cards as the Sports page.</string>
+    <string name="home_rows_vod_continue_hint">The movies and episodes from your provider that you started and haven\'t finished, last watched first. OK picks up where you left off</string>
+    <string name="home_rows_limit_all">"All"</string>
+    <string name="home_rows_sports_live_title">Live Now in Sports</string>
+    <string name="home_rows_started_at">Started %1$s</string>
 </resources>

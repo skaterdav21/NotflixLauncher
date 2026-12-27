@@ -510,15 +510,11 @@ internal fun HomeViewModel.clearStaleFullyWatchedForAiredNextUp(
             }
         }
     }
-    val current = fullyWatchedSeriesIds.fullyWatchedSeriesIds.value
-    if (toRemove.any { it in current }) {
-        fullyWatchedSeriesIds.updateWithValidation(
-            ids = current - toRemove,
-            validatedIds = toRemove,
-            revalidateAt = toRemove.associateWith { Long.MAX_VALUE },
-            profileId = pipelineProfileId
-        )
-    }
+    fullyWatchedSeriesIds.updateIdsWithValidation(
+        validatedIds = toRemove,
+        profileId = pipelineProfileId,
+        revalidateAt = toRemove.associateWith { Long.MAX_VALUE }
+    ) { ids -> ids - toRemove }
     synchronized(cwBadgeEpisodeCache) {
         listOf("series:$contentId", "tv:$contentId").forEach { key ->
             val existing = cwBadgeEpisodeCache[key] ?: return@forEach

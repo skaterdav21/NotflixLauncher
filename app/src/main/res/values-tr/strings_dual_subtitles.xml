@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Kapalı"</string>
+    <string name="dual_sub_size">"Boyut"</string>
+    <string name="dual_sub_color">"Renk"</string>
+    <string name="dual_sub_color_white">"Beyaz"</string>
+    <string name="dual_sub_color_yellow">"Sarı"</string>
+    <string name="dual_sub_color_cyan">"Camgöbeği"</string>
+    <string name="dual_sub_color_green">"Yeşil"</string>
+    <string name="dual_sub_position">"Konum"</string>
+    <string name="dual_sub_title">"İkinci Altyazı"</string>
+    <string name="dual_sub_slot_1">"Altyazı 1"</string>
+    <string name="dual_sub_slot_2">"Altyazı 2"</string>
+    <string name="dual_sub_same_as_main">"Ana altyazıyla aynı"</string>
+    <string name="dual_sub_color_soft_yellow">"Yumuşak sarı"</string>
+    <string name="dual_sub_color_grey">"Gri"</string>
+    <string name="dual_sub_above_main">"Ana altyazının üstünde"</string>
+    <string name="dual_sub_top">"Ekranın üstünde"</string>
+    <string name="dual_sub_auto">"Otomatik Göster"</string>
+    <string name="dual_sub_auto_desc">"Videoda varsa bu dilde ikinci bir altyazı açar"</string>
+    <string name="dual_sub_settings_desc">"Ana altyazıyla birlikte kendi stilinde gösterilir. Oynatıcının altyazı menüsünde Altyazı 2 sekmesinden seç. Yalnızca ExoPlayer."</string>
+</resources>

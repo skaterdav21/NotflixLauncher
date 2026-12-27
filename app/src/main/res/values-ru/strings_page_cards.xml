@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"У каждой страницы могут быть свои карточки. Выберите страницу, затем размер и углы."</string>
+    <string name="page_cards_page">"Страница"</string>
+    <string name="page_cards_same">"Как на главной"</string>
+</resources>

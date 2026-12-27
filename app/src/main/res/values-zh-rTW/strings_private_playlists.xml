@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"取消"</string>
+    <string name="iptv_private_playlists_title">"此個人檔案的播放清單"</string>
+    <string name="iptv_private_playlists_shared_sub">"與其他個人檔案共用。選擇「自有」可讓此個人檔案獨自保留其播放清單、登入資訊和指南。"</string>
+    <string name="iptv_private_playlists_own_sub">"只有此個人檔案能看到其播放清單、登入資訊和指南，並且它看不到共用的內容。"</string>
+    <string name="iptv_private_playlists_shared">"共用"</string>
+    <string name="iptv_private_playlists_own">"自有"</string>
+    <string name="iptv_private_playlists_to_own_message">"此個人檔案只會看到使用它時新增的播放清單和指南，其他個人檔案在 Live TV 或此處的設定中都看不到。頻道編號、名稱和指南配對仍保持共用。"</string>
+    <string name="iptv_private_playlists_copy">"自有，從共用內容的副本開始"</string>
+    <string name="iptv_private_playlists_empty">"自有，從空白開始"</string>
+    <string name="iptv_private_playlists_to_shared_message">"此個人檔案將重新看到共用的播放清單。它作為自有新增的播放清單會保留，仍僅供它使用。"</string>
+    <string name="iptv_private_playlists_share">"使用共用的播放清單"</string>
+</resources>

@@ -2,11 +2,10 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,17 +42,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.Border
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlin.math.abs
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.skinAccentFocusInk
+import com.nuvio.tv.ui.components.skinNavFill
 
 private enum class SyncStage {
     WAIT_FOR_SYNC,
@@ -163,18 +164,18 @@ private fun SyncPromptPanel(
         Text(
             text = stringResource(R.string.subtitle_timing_press_sync),
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White
+            color = Color.White,
+            modifier = Modifier.spokenHeading()
         )
 
-        Card(
+        NuvioPlayerCard(
             onClick = onCaptureNow,
-            modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // A finger tap in the mobile view
-                .focusRequester(focusRequester),
-            colors = CardDefaults.colors(
-                containerColor = Color.White.copy(alpha = 0.14f),
-                focusedContainerColor = Color.White.copy(alpha = 0.26f)
-            ),
-            shape = CardDefaults.shape(RoundedCornerShape(14.dp))
+            modifier = Modifier.focusRequester(focusRequester),
+            shape = RoundedCornerShape(NuvioTheme.radii.lg),
+            fill = skinRestFill(Color.White.copy(alpha = 0.14f)),
+            focusFill = Color.White.copy(alpha = 0.26f),
+            ring = PlayerCardRing.STOCK,
+            lift = 1.1f
         ) {
             Text(
                 text = stringResource(R.string.subtitle_timing_sync_button),
@@ -339,35 +340,18 @@ private fun CueRow(
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val focusedContainer = MaterialTheme.colorScheme.secondary.copy(alpha = 0.9f)
-    val focusedTextColor = MaterialTheme.colorScheme.onSecondary
+    val focusedContainer = skinNavFill(focused = true, classic = NuvioTheme.colors.Secondary.copy(alpha = 0.9f))
+    val focusedTextColor = skinAccentFocusInk()
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = if (isFocused) {
-                focusedContainer
-            } else {
-                Color.White.copy(alpha = 0.07f)
-            },
-            focusedContainerColor = focusedContainer
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, Color.Transparent),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedBorder = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, Color.Transparent),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.015f, pressedScale = 1f)
+        fill = Color.White.copy(alpha = 0.07f),
+        themeFocusFill = focusedContainer,
+        ring = PlayerCardRing.NONE,
+        lift = 1.015f
     ) {
         Row(
             modifier = Modifier

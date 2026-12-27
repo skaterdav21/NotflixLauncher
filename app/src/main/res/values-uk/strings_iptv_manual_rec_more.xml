@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Цей час уже минув. Виберіть пізніший день або час.</string>
     <string name="iptv_mr_bad_time">Не вдалося прочитати «%1$s» як час. Спробуйте 8:30 PM або 20:30.</string>
     <string name="iptv_mr_set">Задати</string>
+    <string name="iptv_mr_repeat_note">"Записує щотижня в ці дні, доки ви не зупините в «Записах»."</string>
 </resources>

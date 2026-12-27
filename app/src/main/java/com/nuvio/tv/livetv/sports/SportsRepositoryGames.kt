@@ -21,6 +21,10 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.VIDEO_EMPTY_FRESH_M
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.VIDEO_FRESH_MS
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.VOD_FRESH_MS
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.WARM_DELAY_MS
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
  * A game page opened: look for it in your sports addons (live streams, or for a finished game its
@@ -33,18 +37,10 @@ fun SportsRepository.openGame(ev: SportsEvent) {
     if (ev.state == GameState.POST) lookForVideos(ev)
     if (ev.state == GameState.POST) {
         // Already being looked for since the card was highlighted: carry on with that.
-        synchronized(warmLock) {
-            val w = warmJob
-            if (warmId == ev.id && w != null && w.isActive) {
-                warmJob = null
-                warmId = null
-                if (warmAsking) {
-                    addonJobs[ev.id] = w
+        val prefetch = replayPrefetch.takeForOpen(ev.id)
+        if (prefetch != null) {
+            addonJobs[ev.id] = prefetch
                     return
-                }
-                // Still waiting its moment: ask right away instead.
-                w.cancel()
-            }
         }
         if (vodFresh(ev.id)) return
     }
@@ -76,6 +72,7 @@ fun SportsRepository.findChannelsNow(ev: SportsEvent) {
     }
 }
 internal suspend fun SportsRepository.findOnce(ev: SportsEvent): Boolean = withContext(Dispatchers.Default) {
+    matchingCheckpoint()
     val live = prefs.settings.first()
     val user = prefs.userState.first()
     val channels = matchChannels(live, user)
@@ -83,7 +80,7 @@ internal suspend fun SportsRepository.findOnce(ev: SportsEvent): Boolean = withC
     _finding.update { it + 1 }
     try {
         val now = System.currentTimeMillis()
-        val picks = SportsPickedChannels.resolve(settings.value, channelStore.displayChannels.value)
+        val picks = SportsPickedChannels.resolve(settings.value, channelStore.allDisplayChannels.value)
         val current = events.value.firstOrNull { it.id == ev.id } ?: ev
         val result = sportsCatching {
             matcher.match(SportsMatcher.Input(
@@ -91,6 +88,7 @@ internal suspend fun SportsRepository.findOnce(ev: SportsEvent): Boolean = withC
                 shiftMs = live.epgOffsetMinutes * MINUTE, settings = picks, now = now, cacheSlots = false
             ))
         }.getOrNull() ?: return@withContext false
+        matchingCheckpoint()
         val found = result.matches[ev.id].orEmpty()
         val took = System.currentTimeMillis() - now
         if (found.isEmpty()) {
@@ -115,20 +113,18 @@ internal fun SportsRepository.vodFresh(eventId: String): Boolean =
  * card you're on is looked for.
  */
 fun SportsRepository.warmGame(ev: SportsEvent) {
-    if (ev.state != GameState.POST) return
-    synchronized(warmLock) {
-        if (warmId == ev.id && warmJob?.isActive == true) return
-        if (addonJobs.containsKey(ev.id) || vodFresh(ev.id)) return
-        warmJob?.cancel()
-        warmId = ev.id
-        warmAsking = false
-        warmJob = scope.launch {
-            delay(WARM_DELAY_MS)
-            warmAsking = true
+    if (ev.state != GameState.POST || addonJobs.containsKey(ev.id) || vodFresh(ev.id)) {
+        replayPrefetch.cancelPending()
+        return
+    }
+    replayPrefetch.schedule(ev.id) {
             lookForVideos(ev)
             lookInAddons(ev)
         }
     }
+
+internal fun SportsRepository.cancelPendingReplayPrefetch(eventId: String? = null) {
+    replayPrefetch.cancelPending(eventId)
 }
 
 // ---- official videos (see SportsVideos)
@@ -243,7 +239,7 @@ fun SportsRepository.gameChannelsFor(channelKey: String, exclude: Set<String> = 
     if (others.isEmpty()) return null
     val league = SportsCatalog.league(ev.leagueId)
     val sides = if (league != null) ev.ordered(league.sport) else ev.sides
-    val title = if (sides.size == 2) sides.joinToString(" vs ") { it.team.name } else ev.title
+    val title = if (sides.size == 2) sides.joinToString(" " + context.getString(R.string.iptv_calendar_vs) + " ") { it.team.name } else ev.title
     return GameChannels(title, others, ev, picked.associateBy { it.channel.key })
 }
 /**

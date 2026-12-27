@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">படத்துக்குள் படம்</string>
+    <string name="pip_full_screen">முழுத்திரை</string>
+    <string name="pip_move">சாளரத்தை நகர்த்து</string>
+    <string name="pip_close">மூடு</string>
+    <string name="pip_hold_back_hint">கட்டுப்பாடுகளுக்கு &lt;b&gt;பின்&lt;/b&gt; அழுத்திப் பிடிக்கவும்</string>
+    <string name="pip_size_title">படத்துக்குள் பட அளவு</string>
+    <string name="pip_size_sub">nuTube, நேரலை டிவி சிறு சாளரத்தின் அளவு. அது திரையில் இருக்கும்போது பின் அழுத்திப் பிடித்தால் பொத்தான்கள் வரும்: இடைநிறுத்தம், முழுத்திரை, நகர்த்தல், மூடல்.</string>
+    <string name="pip_size_small">சிறியது</string>
+    <string name="pip_size_medium">நடுத்தரம்</string>
+    <string name="pip_size_large">பெரியது</string>
+</resources>

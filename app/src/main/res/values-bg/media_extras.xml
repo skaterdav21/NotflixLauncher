@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Музика</string>
+    <string name="media_music_hint">Разглеждайте песни, албуми и плейлисти или пускайте музика от USB и ваши сървъри.</string>
+    <string name="media_keep_video_playing">Видеата продължават след „Назад“</string>
+    <string name="media_keep_video_playing_hint">Когато излезете от видео в YouTube, звукът продължава, докато разглеждате. Ако е изключено, видеото спира, освен ако не използвате бутона за фон в плейъра.</string>
+    <string name="media_one_credit">NuTube и Музика са адаптирани от оригиналните телевизионни функции за видео и музика на zoga2o3-ops, samde и сътрудниците на Nuvio One. Оригиналният им код е под лиценз GPLv3. YouTube е търговска марка на Google LLC. Това приложение е независимо и не е одобрено от Google.</string>
+    <string name="media_bitchord_credit">Музикалната библиотека, текстовете, разпознаването на песни и дизайнът на възпроизвеждане са от BitChord на Kushagra Singh и сътрудници, адаптирани чрез Nuvio One (GPLv3). Източниците на текстове включват LRCLIB, Better Lyrics, Bini Lyrics и YouTube Music.</string>
+    <string name="media_smarttube_credit">Споделеният медиен двигател идва от SmartTube на Yurii Liskov и сътрудници, чрез Nuvio One. MediaServiceCore и SharedModules използват лиценз MIT. Двигателят включва Apache Commons IO, EclipseSource J2V8 и JavaScript двигателя V8.</string>
+    <string name="media_sponsorblock_credit">Данни за сегменти от SponsorBlock на Ajay Ramachandran и общността (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Алтернативни заглавия и миниатюри от DeArrow на Ajay Ramachandran и общността (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Музика използва шрифта Schibsted Grotesk на Schibsted-Grotesk Project Authors под лиценз SIL Open Font License 1.1.</string>
+</resources>

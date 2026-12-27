@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Spill av som neste</string>
+    <string name="nutube_queue_add">Legg til i køen</string>
+    <string name="nutube_queue_remove">Fjern fra køen</string>
+    <string name="nutube_queue_added">Lagt til i køen</string>
+    <string name="nutube_queue_play">Spill av køen</string>
+    <string name="nutube_share">Del</string>
+</resources>

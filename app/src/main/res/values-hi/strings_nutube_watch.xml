@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"कभी नहीं"</string>
+    <string name="nutube_sb_ask_all">"हमेशा"</string>
+    <string name="nutube_sb_ask_some">"%2$d में से %1$d"</string>
+    <string name="nutube_still_watching_never">"ऑफ"</string>
+    <string name="nutube_channel_pinned">"पिन किया"</string>
+    <string name="nutube_hidden_rows_none">"कोई नहीं"</string>
+    <string name="nutube_channel_pin">"पिन करें"</string>
+    <string name="nutube_sb_sponsor">"प्रायोजक"</string>
+    <string name="nutube_sb_selfpromo">"आत्म-प्रचार"</string>
+    <string name="nutube_sb_interaction">"लाइक और सब्सक्राइब की याद"</string>
+    <string name="nutube_sb_intro">"इंट्रो"</string>
+    <string name="nutube_sb_outro">"आउट्रो और एंड कार्ड"</string>
+    <string name="nutube_sb_preview">"झलक और रीकैप"</string>
+    <string name="nutube_sb_music_offtopic">"बिना म्यूज़िक वाले हिस्से"</string>
+    <string name="nutube_sb_filler">"फ़िलर"</string>
+    <string name="nutube_sb_highlight">"हाइलाइट"</string>
+    <string name="nutube_sb_segment">"सेगमेंट"</string>
+    <string name="nutube_sb_skipped">"स्किप किया: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"हाइलाइट पर जाएँ?"</string>
+    <string name="nutube_sb_ask_title">"स्किप करने से पहले पूछें"</string>
+    <string name="nutube_sb_ask_sub">"इन प्रकारों पर एक कार्ड दिखता है जो OK दबाने पर स्किप करता है। बाकी अपने आप स्किप होते हैं।"</string>
+    <string name="nutube_sb_ask_dialog_sub">"वे प्रकार चुनें जिनमें पहले पूछा जाए"</string>
+    <string name="nutube_sb_highlight_title">"हाइलाइट पर जाने का विकल्प दें"</string>
+    <string name="nutube_sb_highlight_sub">"जब दर्शकों ने वीडियो का सबसे अच्छा हिस्सा चिह्नित किया हो, तो शुरुआती सेकंड में वहाँ ले जाने वाला कार्ड दिखता है"</string>
+    <string name="nutube_still_watching_setting">"पूछें कि क्या आप अब भी देख रहे हैं"</string>
+    <string name="nutube_still_watching_setting_sub">"जब इतनी देर कोई बटन न दबा हो, तो ऑटोप्ले के अगला वीडियो शुरू करने से पहले"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s सब्सक्राइबर"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s सब्सक्राइबर"</string>
+    <string name="nutube_channel_play_newest">"सबसे नया चलाएँ"</string>
+    <string name="nutube_channel_subscribed">"सब्सक्राइब किया हुआ"</string>
+    <string name="nutube_channel_newest">"सबसे नया: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"पिन किया गया। यह टैब के नीचे पिन की गई लाइन में है।"</string>
+    <string name="nutube_channel_unpinned_toast">"पिन की गई लाइन से हटाया गया"</string>
+    <string name="nutube_pinned_unpin">"अनपिन करें"</string>
+    <string name="nutube_hide_row">"यह रो छिपाएँ"</string>
+    <string name="nutube_hide_row_desc">"\"%1$s\" होम पर दिखना बंद हो जाएगा"</string>
+    <string name="nutube_hide_row_toast">"रो छिपाई गई। इसे सेटिंग्स › nuTube › छिपी हुई होम रो से वापस लाएँ।"</string>
+    <string name="nutube_hidden_rows_title">"छिपी हुई होम रो"</string>
+    <string name="nutube_hidden_rows_sub">"कार्ड के मेनू से छिपाई गई रो। फिर दिखाने के लिए कोई चुनें।"</string>
+    <string name="nutube_hidden_rows_show">"होम पर फिर दिखाएँ"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"%1$d घंटे बाद"</item>
+        <item quantity="other">"%1$d घंटे बाद"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"सब्सक्राइब करें"</string>
+    <string name="nutube_upright_title">"वीडियो सीधे खड़े चलाएँ"</string>
+    <string name="nutube_upright_sub">"फ़ोन पर वीडियो ऊपर चलता है और नीचे विवरण व मिलते वीडियो रहते हैं, YouTube ऐप की तरह। फ़ुल स्क्रीन के लिए फ़ोन को आड़ा करें या फ़ुल-स्क्रीन बटन दबाएँ।"</string>
+    <string name="nutube_full_screen">"फ़ुल स्क्रीन"</string>
+    <string name="nutube_full_screen_exit">"फ़ुल स्क्रीन से निकलें"</string>
+</resources>

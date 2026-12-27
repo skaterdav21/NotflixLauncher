@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Nuvioを閉じている間にこの端末が知らせる内容です。</string>
+    <string name="alerts_allow">通知を許可</string>
+    <string name="alerts_allow_sub">Nuvioは数時間ごとに新しい情報を探します。これらの選択はこの端末だけに保存されます。</string>
+    <string name="alerts_blocked">AndroidがNuvioの通知をブロックしています</string>
+    <string name="alerts_blocked_sub">Androidの設定を開いて許可してください。</string>
+    <string name="alerts_about">知らせる内容</string>
+    <string name="alerts_episodes_sub">カレンダーでベルをオンにした番組の新しいエピソードが公開されたとき。</string>
+    <string name="alerts_videos">nuTubeの新しい動画</string>
+    <string name="alerts_videos_sub">登録しているチャンネルの動画です。</string>
+    <string name="alerts_channels">nuTubeチャンネル</string>
+    <string name="alerts_channels_sub">通知するチャンネルを選びます。何も選ばないとすべてが対象です。</string>
+    <string name="alerts_channels_sign_in">チャンネルを選ぶにはnuTubeにログインしてください。</string>
+    <string name="alerts_reminders_sub">リマインダーを設定した番組と、まもなく始まる試合。</string>
+    <string name="alerts_scores_sub">応援チームの得点と最終スコア。Nuvioを閉じている間は数分遅れることがあります。バスケットボールのように得点の多い競技は最終スコアだけを送ります。</string>
+    <string name="alerts_scores_hidden">スポーツ設定で「スコアを隠す」がオンの間はオフになります。</string>
+    <string name="alerts_recordings">録画とダウンロード</string>
+    <string name="alerts_recordings_sub">完了または失敗したとき。</string>
+    <string name="alerts_quiet">おやすみ時間</string>
+    <string name="alerts_quiet_sub">通知は届きますが、音と振動はありません。</string>
+    <string name="alerts_quiet_from">開始</string>
+    <string name="alerts_quiet_to">終了</string>
+    <string name="alerts_starts_at">%1$sに開始</string>
+    <string name="alerts_new_episode">新しいエピソード: %1$s</string>
+    <string name="alerts_scored">%1$sが得点</string>
+    <string name="alerts_final_score">最終スコア</string>
+    <string name="alerts_recording_done">録画が完了しました</string>
+    <string name="alerts_recording_failed">録画に失敗しました</string>
+    <string name="alerts_download_done">ダウンロードが完了しました</string>
+</resources>

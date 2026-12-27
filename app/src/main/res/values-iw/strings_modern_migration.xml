@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">העבר לראש</string>
+    <string name="mui_move_to_bottom">העבר לסוף</string>
+    <string name="mui_checklist_keys">שמאלה: אף אחד · ימינה: הכול · חזרה: שמירה</string>
+    <string name="mui_cups">גביעים</string>
+    <string name="mui_highlights_recaps">תקצירים ורגעי שיא</string>
+    <string name="mui_league_hold_ok">החזק OK על ליגה לאפשרויות שלה</string>
+    <string name="mui_where_to_watch">איפה לצפות</string>
+    <string name="mui_trailers_highlights">טריילרים ורגעי שיא</string>
+    <string name="mui_no_ufc_events">אין עדיין אירועי UFC.</string>
+    <string name="mui_no_video_event">אין עדיין סרטון לאירוע הזה</string>
+    <string name="mui_none_of_channels">אף אחד מהערוצים שלך לא משדר את זה עדיין</string>
+    <string name="mui_top_bar">הסרגל העליון</string>
+    <string name="mui_top_bar_hint">OK מוסיף כפתור לסרגל או מסיר אותו. החזק OK על ענף בסרגל כדי להזיז אותו.</string>
+    <string name="mui_remove_sport">הסר ענף</string>
+    <string name="sports_row_remove_hint" formatted="true">מוציא אותו מהשורה. כדי להחזיר אותו, לחצו לחיצה ארוכה על “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s נגד %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s אצל %2$s</string>
+    <string name="sports_no_table_for" formatted="true">אין טבלה עבור %1$s</string>
+    <string name="sports_pick_day">בחירת יום</string>
+    <string name="side_menu_apps_sub">כל האפליקציות במכשיר הזה</string>
+    <string name="side_menu_nutube_sub">YouTube: בית, מינויים, פלייליסטים וחיפוש</string>
+    <string name="side_menu_music_sub">YouTube Music: שירים, מילים, הורדות והספרייה שלך</string>
+    <string name="side_menu_pinned_sub">אפליקציה מוצמדת. העיפרון משנה את שמה בתפריט.</string>
+    <string name="touch_thumbs_sub">יש להקיש על כותר כדי לשנות או למחוק את הדירוג שלו</string>
+    <string name="touch_spoiler">יש להקיש כדי להציג את הספוילר.</string>
+    <string name="touch_ambient_sub">ממלא את המסך בתמונות רקע כשלא נגעו בו זמן מה</string>
+    <string name="touch_profile_idle_sub">חוזר לבחירת הפרופיל כשלא השתמשו ב-Nuvio זמן מה.</string>
+    <string name="mui_remove_from_top_bar">הסר מהסרגל העליון</string>
+    <string name="mui_unpin_league">בטל הצמדה של %1$s</string>
+    <string name="mui_stop_following_league">הפסק לעקוב אחרי %1$s</string>
+    <string name="mui_pin_league">הצמד את %1$s</string>
+    <string name="mui_league_off_hint">מוציא אותה מהספורט שלי ומהטבלאות</string>
+    <string name="mui_league_on_hint">מציג אותה בספורט שלי ובטבלאות</string>
+    <string name="mui_league_from_team">%1$s מגיעה מקבוצה שאתה עוקב אחריה</string>
+    <string name="mui_unfollow_team_hint">הפסק לעקוב אחרי הקבוצה כדי להסיר אותה</string>
+    <string name="mui_no_league_matches">אין משחקים ב%1$s</string>
+    <string name="mui_league_unpinned">%1$s בוטלה ההצמדה</string>
+    <string name="mui_league_pinned">%1$s הוצמדה</string>
+    <string name="mui_league_removed">%1$s הוסרה</string>
+</resources>

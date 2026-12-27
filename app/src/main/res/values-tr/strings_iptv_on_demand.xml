@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD Gruplarını Yönet</string>
     <string name="iptv_od_fix_scope">Afişi, görselleri ve ayrıntıları ile neyi açtığı</string>
     <string name="iptv_od_all_playlists">Tüm oynatma listeleri</string>
-    <string name="iptv_od_show_from">ON DEMAND\'İ ŞURADAN GÖSTER</string>
+    <string name="iptv_od_show_from">On Demand\'i şuradan göster</string>
     <string name="iptv_od_playlist">Oynatma listesi</string>
     <string name="iptv_od_pl_hidden">Bu profil için gizli</string>
     <string name="iptv_od_pl_both">Filmler ve diziler</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Ayrıntılar yükleniyor…</string>
     <string name="iptv_od_choose_version">Bir sürüm seçin</string>
     <string name="iptv_od_play">Oynat</string>
-    <string name="iptv_od_play_version">Oynat · %1$s</string>
     <string name="iptv_od_season">%1$d. Sezon</string>
     <string name="iptv_od_no_episodes">Sağlayıcı hiç bölüm listelemedi.</string>
     <string name="iptv_od_download">İndir</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Kaydediliyor: %1$s</string>
     <string name="iptv_od_saving_to_free">Kaydediliyor: %1$s · %2$s boş</string>
     <string name="iptv_od_choose_dl_folder">İndirme Klasörü Seç</string>
-    <string name="iptv_od_change_folder">Klasörü Değiştir</string>
     <string name="iptv_od_no_downloads">Henüz indirme yok</string>
     <string name="iptv_od_no_downloads_folder">Bir indirme klasörü seçin, ardından On Demand\'den film ve bölüm indirin.</string>
     <string name="iptv_od_no_downloads_hint">On Demand\'den indirdiğiniz filmler ve bölümler burada görünür.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Sıra</string>
     <string name="iptv_od_no_movies">Henüz kaydedilmiş film yok.</string>
     <string name="iptv_od_no_episodes_saved">Henüz indirilmiş bölüm yok.</string>
-    <string name="iptv_od_queue_empty">Bekleyen bir şey yok. Bekleyen veya bitmeyen indirmeler burada görünür.</string>
     <string name="iptv_od_remove_all_of">%1$s içindekilerin tümü kaldırılsın mı?</string>
     <string name="iptv_od_episode_count">Bölümler: %1$d</string>
     <string name="iptv_od_episodes_with_files">Bölümler: %1$d, kayıtlı dosyalarıyla birlikte</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Kaydedildi · %1$s</string>
     <string name="iptv_od_download_failed">İndirme başarısız</string>
     <string name="iptv_od_progress">%1$s / %2$s · %%%3$d</string>
-    <string name="iptv_od_episode">Bölüm</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">Yeniden denemek için OK</string>
     <string name="iptv_od_waiting">Bekliyor</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">İndirme klasörü</string>
     <string name="iptv_od_dl_folder_hint">Yeni filmlerin ve bölümlerin nereye kaydedileceğini seçin.</string>
     <string name="iptv_od_choose_folder">Klasör seç</string>
-    <string name="iptv_od_use_browse">Bu TV\'de Sürücülere göz at seçeneğini kullanın.</string>
-    <string name="iptv_od_no_picker">Bu TV klasör seçici sunmuyor.</string>
+    <string name="iptv_od_use_browse">Bu cihazda Sürücülere göz at seçeneğini kullanın.</string>
+    <string name="iptv_od_no_picker">Bu cihaz klasör seçici sunmuyor.</string>
     <string name="iptv_od_browse_drives">Sürücülere göz at</string>
     <string name="iptv_od_browse_drives_hint">Dahili depolama, SD kart veya USB sürücü</string>
-    <string name="iptv_od_no_file_settings">Bu TV dosya erişim ayarlarını açmadı.</string>
+    <string name="iptv_od_no_file_settings">Bu cihaz dosya erişim ayarlarını açmadı.</string>
     <string name="iptv_od_err_choose_episode">İndirilecek bir bölüm seçin.</string>
     <string name="iptv_od_err_episode_playlist">Bu oynatma listesinden bir bölüm seçin.</string>
     <string name="iptv_od_err_choose_folder">Önce bir indirme klasörü seçin.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Bağlı değil · %1$s tak</string>
     <string name="iptv_on_demand_choose_version">Bir sürüm seçin</string>
     <string name="iptv_on_demand_choose_version_hint">Sağlayıcında bu başlık birden fazla var.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Diziler"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">İndirme klasörü açılamadı.</string>
+    <string name="iptv_od_adding_genres">"Türler ekleniyor… kalan: %1$s"</string>
+    <string name="iptv_od_find_in">On Demand içinde bul</string>
+    <string name="iptv_od_find_none">Hiçbir şey bulunamadı. Daha kısa bir ad veya sağlayıcınızın kullandığı adı deneyin.</string>
+    <string name="iptv_ondemand_adding_genres">Türler ekleniyor… %1$,d kaldı</string>
+    <string name="iptv_ondemand_other_category">Diğer</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standart</string>
+    <string name="iptv_ondemand_episode_number">Bölüm %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d dk</string>
+    <string name="iptv_od_provider_more_than_once">Sağlayıcında bu başlık birden fazla var.</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">İndirme klasörü açılamadı.</string>
+    <string name="iptv_od_err_link">Kaynak HTTP %1$d döndürdü. Yeni bağlantı için kaynağı tekrar seçin.</string>
+    <string name="iptv_od_err_transfer">Bağlantı kesildi. İndirmeyi tekrar deneyin veya başka kaynak seçin.</string>
+    <string name="iptv_od_err_write">İndirme kaydedilemedi. Boş alanı kontrol edin ve sürücüyü veya ağ klasörünü yeniden bağlayın.</string>
 </resources>

@@ -79,7 +79,7 @@ internal fun UsenetSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item(key = "header") {

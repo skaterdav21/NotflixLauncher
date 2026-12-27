@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Chuyển lên đầu</string>
+    <string name="mui_move_to_bottom">Chuyển xuống cuối</string>
+    <string name="mui_checklist_keys">Trái: không chọn · Phải: chọn hết · Quay lại: lưu</string>
+    <string name="mui_cups">Cúp</string>
+    <string name="mui_highlights_recaps">Điểm nổi bật &amp; tóm tắt</string>
+    <string name="mui_league_hold_ok">Giữ OK trên một giải để xem tùy chọn</string>
+    <string name="mui_where_to_watch">Xem ở đâu</string>
+    <string name="mui_trailers_highlights">Trailer và điểm nổi bật</string>
+    <string name="mui_no_ufc_events">Chưa có sự kiện UFC nào.</string>
+    <string name="mui_no_video_event">Chưa có video cho sự kiện này</string>
+    <string name="mui_none_of_channels">Chưa kênh nào của bạn chiếu nội dung này</string>
+    <string name="mui_top_bar">Thanh trên cùng</string>
+    <string name="mui_top_bar_hint">OK thêm hoặc bỏ nút khỏi thanh. Giữ OK trên một môn để di chuyển.</string>
+    <string name="mui_remove_sport">Xóa môn</string>
+    <string name="sports_row_remove_hint" formatted="true">Bỏ khỏi hàng. Để thêm lại, hãy nhấn giữ “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s gặp %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s trên sân %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Không có bảng xếp hạng cho %1$s</string>
+    <string name="sports_pick_day">Chọn ngày</string>
+    <string name="side_menu_apps_sub">Mọi ứng dụng trên thiết bị này</string>
+    <string name="side_menu_nutube_sub">YouTube: trang chủ, kênh đăng ký, danh sách phát và tìm kiếm</string>
+    <string name="side_menu_music_sub">YouTube Music: bài hát, lời, bản tải xuống và thư viện của bạn</string>
+    <string name="side_menu_pinned_sub">Ứng dụng đã ghim. Biểu tượng bút chì đổi tên nó trong menu.</string>
+    <string name="touch_thumbs_sub">Chạm vào một tựa để đổi hoặc xóa đánh giá</string>
+    <string name="touch_spoiler">Chạm để hiện nội dung tiết lộ.</string>
+    <string name="touch_ambient_sub">Phủ ảnh nền lên màn hình khi không chạm vào một lúc</string>
+    <string name="touch_profile_idle_sub">Quay lại chọn hồ sơ khi Nuvio không được dùng một lúc.</string>
+    <string name="mui_remove_from_top_bar">Bỏ khỏi thanh trên cùng</string>
+    <string name="mui_unpin_league">Bỏ ghim %1$s</string>
+    <string name="mui_stop_following_league">Bỏ theo dõi %1$s</string>
+    <string name="mui_pin_league">Ghim %1$s</string>
+    <string name="mui_league_off_hint">Bỏ khỏi Thể thao của tôi và Bảng xếp hạng</string>
+    <string name="mui_league_on_hint">Hiện trong Thể thao của tôi và Bảng xếp hạng</string>
+    <string name="mui_league_from_team">%1$s đến từ một đội bạn theo dõi</string>
+    <string name="mui_unfollow_team_hint">Bỏ theo dõi đội để xóa</string>
+    <string name="mui_no_league_matches">Không có trận %1$s</string>
+    <string name="mui_league_unpinned">Đã bỏ ghim %1$s</string>
+    <string name="mui_league_pinned">Đã ghim %1$s</string>
+    <string name="mui_league_removed">Đã xóa %1$s</string>
+</resources>

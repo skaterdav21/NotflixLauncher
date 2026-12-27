@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"يمكن أن يكون لكل صفحة بطاقاتها الخاصة. اختر صفحة ثم حدّد الحجم والزوايا."</string>
+    <string name="page_cards_page">"الصفحة"</string>
+    <string name="page_cards_same">"مثل الرئيسية"</string>
+</resources>

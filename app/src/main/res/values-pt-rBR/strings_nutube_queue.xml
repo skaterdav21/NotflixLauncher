@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Assistir a seguir</string>
+    <string name="nutube_queue_add">Adicionar à fila</string>
+    <string name="nutube_queue_remove">Remover da fila</string>
+    <string name="nutube_queue_added">Adicionado à fila</string>
+    <string name="nutube_queue_play">Reproduzir a fila</string>
+    <string name="nutube_share">Compartilhar</string>
+</resources>

@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Ordre des playlists et extensions"</string>
     <string name="iptv_backup_order_sources_hint">"les flèches en déplacent une ; les nouvelles vont en bas"</string>
     <string name="iptv_backup_order_qualities">"Ordre des qualités"</string>
-    <string name="iptv_backup_order_qualities_hint">"placez FHD avant 4K si la 4K saccade sur ce téléviseur"</string>
+    <string name="iptv_backup_order_qualities_hint">"placez FHD avant 4K si la 4K saccade sur cet appareil"</string>
     <string name="iptv_backup_order_quality_unknown">"Qualité absente du nom"</string>
     <string name="iptv_backup_order_reset">"Revenir à l'ordre par défaut"</string>
     <string name="iptv_backup_order_no_sources">"Aucune playlist ni extension pour l'instant"</string>

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.scrollArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.AnimatedVisibility
@@ -26,6 +27,16 @@ import androidx.tv.material3.Icon
 private const val INDICATOR_FADE_MS = 150
 private val IndicatorIconSize = NuvioTheme.spacing.xxl
 private val IndicatorEdgeInset = NuvioTheme.spacing.xxs
+
+/** For the list under [SettingsVerticalScrollIndicators]: keeps its rows out from under the arrows. */
+internal fun Modifier.settingsArrowRoom(state: ScrollableState): Modifier =
+    scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset)
+
+/** The same for the row under [SettingsHorizontalScrollIndicators], which has no arrows on the phone. */
+@Composable
+internal fun Modifier.settingsRowArrowRoom(state: ScrollableState): Modifier =
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) this
+    else scrollArrowRoom(state, IndicatorIconSize + IndicatorEdgeInset, vertical = false)
 
 @Composable
 internal fun BoxScope.SettingsVerticalScrollIndicators(

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Teikėjas atmetė srautą (HTTP %1$s): pasiektas paskyros limitas, ji nebegalioja arba užblokuota</string>
+    <string name="iptv_player_err_not_found">Srautas nerastas (HTTP 404). Išbandykite kitą srauto formatą grojaraščio nustatymuose</string>
+    <string name="iptv_player_err_too_many">Per daug prisijungimų šioje paskyroje (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Teikėjo serverio klaida (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Teikėjas šiuo metu netinkamai siunčia šį kanalą</string>
+    <string name="iptv_player_err_unreachable">Šiuo metu nepavyksta pasiekti teikėjo</string>
+    <string name="iptv_player_err_no_stream">Teikėjas šiuo metu neturi šio kanalo srauto</string>
+    <string name="iptv_player_err_protected">Šis kanalas apsaugotas ir jo atrakinti nepavyko</string>
+    <string name="iptv_player_err_cant_play">Šis įrenginys negalėjo atkurti šio kanalo vaizdo arba garso</string>
+    <string name="iptv_player_err_not_playing">Šis kanalas šiuo metu neveikia</string>
+    <string name="iptv_player_err_ended">Srautas baigėsi</string>
+    <string name="iptv_player_err_catchup_nothing">Pakartojimas neprasidėjo: teikėjas šiai laidai nieko neatsiuntė</string>
+    <string name="iptv_player_err_catchup_stopped">Teikėjas nustojo siųsti šią laidą. Bandykite dar kartą arba peršokite į kitą vietą</string>
+    <string name="iptv_player_err_recording_stopped">Šio įrašo leidimas nutrūko</string>
+    <string name="iptv_player_err_addon_damaged">Šio kanalo priedo duomenys sugadinti. Atnaujinkite grojaraštį.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s šiuo metu neturi nuorodos. Bandykite vėliau arba pasirinkite kitą kanalą.</string>
+    <string name="iptv_player_err_addon_unreachable">Nepavyko pasiekti „%1$s“ priedo. Jei tai programa šiame įrenginyje (pvz., CNCVerse Bridge), atidarykite ją ir bandykite dar kartą.</string>
+    <string name="iptv_player_err_addon_no_answer">„%1$s“ priedas neatsakė. Jei tai programa šiame įrenginyje (pvz., CNCVerse Bridge), įsitikinkite, kad ji veikia, ir bandykite dar kartą.</string>
+    <string name="iptv_player_err_list_gone">Kanalo nebėra</string>
+    <string name="iptv_player_err_list_empty">Iš jo sąrašų nepavyko įkelti jokių kūrinių</string>
+    <string name="iptv_player_err_list_no_stream">Nerasta tinkamo leisti srauto: %1$s</string>
+    <string name="iptv_player_err_list_idle">Kanalas nieko neleidžia</string>
+    <string name="iptv_player_err_source_not_ready">Tas šaltinis neparuoštas (jo nėra jūsų debrid paslaugos podėlyje)</string>
+</resources>

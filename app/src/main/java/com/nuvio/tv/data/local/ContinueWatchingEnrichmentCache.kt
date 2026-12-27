@@ -171,16 +171,17 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
             ) {
                 return cached.value
             }
-            val parsed: List<CachedNextUpItem> =
+            val read: List<CachedNextUpItem> =
                 gson.fromJson(file.readText(), object : TypeToken<List<CachedNextUpItem>>() {}.type)
                     ?: emptyList()
             // A cache written by another build of the app (its field names differ) reads back
             // with missing values; drop it, it's rebuilt straight away.
-            if (!parsed.all { it.intact() }) {
+            if (!read.all { it.intact() }) {
                 file.delete()
                 nextUpMemoryCache = null
                 return emptyList()
             }
+            val parsed = read
             nextUpMemoryCache = CachedSnapshot(profileId, lastModified, length, parsed)
             parsed
         } catch (e: Exception) {
@@ -255,16 +256,17 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
             ) {
                 return cached.value
             }
-            val parsed: List<CachedInProgressItem> =
+            val read: List<CachedInProgressItem> =
                 gson.fromJson(file.readText(), object : TypeToken<List<CachedInProgressItem>>() {}.type)
                     ?: emptyList()
             // A cache written by another build of the app (its field names differ) reads back
             // with missing values; drop it, it's rebuilt straight away.
-            if (!parsed.all { it.intact() }) {
+            if (!read.all { it.intact() }) {
                 file.delete()
                 inProgressMemoryCache = null
                 return emptyList()
             }
+            val parsed = read
             inProgressMemoryCache = CachedSnapshot(profileId, lastModified, length, parsed)
             parsed
         } catch (e: Exception) {

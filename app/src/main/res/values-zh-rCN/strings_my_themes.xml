@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">你的主题</string>
+    <string name="my_themes_about">你或他人制作的主题，随此个人资料保存</string>
+    <string name="my_themes_add">添加或制作主题</string>
+    <string name="my_themes_yours">你自己的主题</string>
+    <string name="my_themes_by">作者：%1$s</string>
+    <string name="my_themes_scan">用手机扫描，或在同一网络的电脑上打开此地址</string>
+    <string name="my_themes_added">已添加并启用 %1$s</string>
+    <string name="my_themes_full">一个个人资料无法再添加更多主题。请先移除一个。</string>
+    <string name="my_themes_remove_about">如果正在使用，将换回 Classic。</string>
+    <string name="my_themes_web_file">添加主题文件</string>
+    <string name="my_themes_web_choose">选择文件</string>
+    <string name="my_themes_web_wrong">这不是主题文件。</string>
+    <string name="my_themes_web_make">自己制作</string>
+    <string name="my_themes_web_make_about">按“添加”后电视会随之改变。用相同名称再按一次即可继续修改。</string>
+    <string name="my_themes_web_start">起始主题</string>
+    <string name="my_themes_web_name">主题名称</string>
+    <string name="my_themes_web_maker">作者</string>
+    <string name="my_themes_web_colors">颜色</string>
+    <string name="my_themes_web_page">页面</string>
+    <string name="my_themes_web_panel">菜单和窗口</string>
+    <string name="my_themes_web_card">卡片</string>
+    <string name="my_themes_web_accent">强调色</string>
+    <string name="my_themes_web_ring">高亮边框</string>
+    <string name="my_themes_web_menu">高亮的菜单行</string>
+    <string name="my_themes_web_quiet">次要文字</string>
+    <string name="my_themes_web_corners">圆角</string>
+    <string name="my_themes_web_buttons">按钮</string>
+    <string name="my_themes_web_rows">行</string>
+    <string name="my_themes_web_windows">窗口</string>
+    <string name="my_themes_web_glow">高亮周围的光晕</string>
+    <string name="my_themes_web_add">添加到 Nuvio</string>
+    <string name="my_themes_web_save">保存以分享</string>
+</resources>

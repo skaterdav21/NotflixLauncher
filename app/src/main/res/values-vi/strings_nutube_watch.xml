@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Không bao giờ"</string>
+    <string name="nutube_sb_ask_all">"Luôn luôn"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"Tắt"</string>
+    <string name="nutube_channel_pinned">"Đã ghim"</string>
+    <string name="nutube_hidden_rows_none">"Không có"</string>
+    <string name="nutube_channel_pin">"Ghim"</string>
+    <string name="nutube_sb_sponsor">"Nhà tài trợ"</string>
+    <string name="nutube_sb_selfpromo">"Tự quảng bá"</string>
+    <string name="nutube_sb_interaction">"Lời nhắc thích và đăng ký"</string>
+    <string name="nutube_sb_intro">"Đoạn mở đầu"</string>
+    <string name="nutube_sb_outro">"Đoạn kết và thẻ cuối"</string>
+    <string name="nutube_sb_preview">"Xem trước và tóm tắt"</string>
+    <string name="nutube_sb_music_offtopic">"Phần không có nhạc"</string>
+    <string name="nutube_sb_filler">"Phần lan man"</string>
+    <string name="nutube_sb_highlight">"Điểm nhấn"</string>
+    <string name="nutube_sb_segment">"Đoạn"</string>
+    <string name="nutube_sb_skipped">"Đã bỏ qua: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Đến điểm nhấn?"</string>
+    <string name="nutube_sb_ask_title">"Hỏi trước khi bỏ qua"</string>
+    <string name="nutube_sb_ask_sub">"Các loại này hiện một thẻ, nhấn OK để bỏ qua. Các loại còn lại tự bỏ qua."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Chọn những loại cần hỏi trước"</string>
+    <string name="nutube_sb_highlight_title">"Đề nghị đến điểm nhấn"</string>
+    <string name="nutube_sb_highlight_sub">"Khi người xem đã đánh dấu phần hay nhất của video, những giây đầu sẽ hiện thẻ để đến thẳng đó"</string>
+    <string name="nutube_still_watching_setting">"Hỏi xem bạn còn xem không"</string>
+    <string name="nutube_still_watching_setting_sub">"Trước khi tự động phát video khác, nếu không có nút nào được nhấn trong thời gian này"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s người đăng ký"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s người đăng ký"</string>
+    <string name="nutube_channel_play_newest">"Phát video mới nhất"</string>
+    <string name="nutube_channel_subscribed">"Đã đăng ký"</string>
+    <string name="nutube_channel_newest">"Mới nhất: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Đã ghim. Xem ở dòng Đã ghim dưới các thẻ."</string>
+    <string name="nutube_channel_unpinned_toast">"Đã bỏ khỏi dòng Đã ghim"</string>
+    <string name="nutube_pinned_unpin">"Bỏ ghim"</string>
+    <string name="nutube_hide_row">"Ẩn hàng này"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” sẽ không hiện trên Trang chủ nữa"</string>
+    <string name="nutube_hide_row_toast">"Đã ẩn hàng. Bạn có thể hiện lại trong Cài đặt › nuTube › Các hàng Trang chủ đã ẩn."</string>
+    <string name="nutube_hidden_rows_title">"Các hàng Trang chủ đã ẩn"</string>
+    <string name="nutube_hidden_rows_sub">"Các hàng bạn đã ẩn từ menu của thẻ. Chọn một hàng để hiện lại."</string>
+    <string name="nutube_hidden_rows_show">"Hiện lại trên Trang chủ"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="other">"Sau %1$d giờ"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Đăng ký"</string>
+    <string name="nutube_upright_title">"Phát video theo chiều dọc"</string>
+    <string name="nutube_upright_sub">"Trên điện thoại, video phát ở phía trên, bên dưới là chi tiết và video liên quan, giống ứng dụng YouTube. Xoay ngang điện thoại hoặc nhấn nút toàn màn hình để xem toàn màn hình."</string>
+    <string name="nutube_full_screen">"Toàn màn hình"</string>
+    <string name="nutube_full_screen_exit">"Thoát toàn màn hình"</string>
+</resources>

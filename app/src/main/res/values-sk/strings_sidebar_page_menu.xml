@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Presuňte hore a dole a stlačením OK položte"</string>
+    <string name="sidebar_page_hide">"Skryť z menu"</string>
+    <string name="sidebar_page_hide_default">"Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_discover">"Objavovať sa presunie do Hľadať. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_calendar">"Vráti sa sám, keď sa blížia epizódy vašich seriálov. Úplne ho vypnete v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_live_tv">"Vypne aj riadok Live TV na Domov a kanály v Hľadať. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_sports">"Vypne aj pripomienky zápasov a skóre. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmy a seriály sa v Hľadať zobrazia naďalej. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_recordings">"Nahrávky ostanú v Live TV. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hide_downloads">"Stiahnuté ostane v On Demand a Knižnici. Vrátite to v Nastavenia › Bočný panel"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s už nie je v menu. Vrátite to v Nastavenia › Bočný panel."</string>
+</resources>

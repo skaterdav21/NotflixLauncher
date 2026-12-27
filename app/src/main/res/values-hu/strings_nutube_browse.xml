@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Mind</string>
+    <string name="nutube_search_videos">Videók</string>
+    <string name="nutube_subs_all">Mind</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Legújabb</string>
+    <string name="nutube_subs_latest_videos">Legújabb videók</string>
+    <string name="nutube_subs_most_relevant">Legrelevánsabb</string>
+    <string name="nutube_like">Tetszik</string>
+    <string name="nutube_video_actions">Videóműveletek, hozzászólások és lejátszási listák</string>
+    <string name="media_music_open_failed">A Zene nem nyitható meg. Próbáld újra.</string>
+    <string name="nutube_comment_likes">Kedvelések</string>
+    <string name="nutube_comment_liked">Ez tetszett neked</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s válasz</item>
+        <item quantity="other">%1$s válasz</item>
+    </plurals>
+</resources>

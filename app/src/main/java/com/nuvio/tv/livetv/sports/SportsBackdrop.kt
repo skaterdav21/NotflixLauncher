@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -115,7 +116,7 @@ internal fun SportsBackdrop(painter: SportsBackdropPainter, colors: Pair<Color, 
         delay(REST_MS)
         painter.show(style)
     }
-    Box(Modifier.fillMaxSize().drawBehind { with(painter) { drawAt(size.width, size.height) } })
+    Box(Modifier.fillMaxSize().behindStatusBar().drawBehind { with(painter) { drawAt(size.width, size.height) } })
 }
 
 /**

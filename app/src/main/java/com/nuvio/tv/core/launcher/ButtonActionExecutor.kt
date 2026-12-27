@@ -49,6 +49,7 @@ interface ButtonActionPlatformBridge {
     fun openGoogleHome(): Boolean = false
     fun openExternalNowPlaying(): Boolean = false
     fun toggleBackgroundAudio(): Boolean = false
+    fun openRecentApps(): Boolean = false
 }
 
 /**
@@ -104,6 +105,8 @@ class AndroidButtonActionPlatformBridge(
         }.isSuccess
         if (!launched) {
             showMissingAppToast(appLabel.ifBlank { cleanPkg })
+        } else {
+            com.nuvio.tv.core.apps.RecentApps.note(context, cleanPkg)
         }
         return launched
     }
@@ -145,8 +148,11 @@ class AndroidButtonActionPlatformBridge(
     override fun openExternalNowPlaying(): Boolean = ButtonMapperExtraActions.openExternalNowPlaying(context)
 
     override fun toggleBackgroundAudio(): Boolean = ButtonMapperExtraActions.toggleBackgroundAudio()
+    override fun openRecentApps(): Boolean = LauncherAccessibilityService.performGlobalRecents()
 
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
+        // The gear panel opens over the app in front instead of bringing Nuvio up.
+        if (action == ButtonAction.OpenQuickSettings) return com.nuvio.tv.ui.screens.home.GearPanelActivity.open(context)
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -258,6 +264,7 @@ class ButtonActionExecutor(
             ButtonAction.OpenAppDrawer,
             ButtonAction.OpenLiveTv,
             ButtonAction.OpenTvGuide,
+            ButtonAction.PreviousChannel,
             is ButtonAction.OpenPage,
             ButtonAction.OpenQuickSettings -> executeNuvioDestinationAction(action, fromLaunchIntent)
 
@@ -282,6 +289,14 @@ class ButtonActionExecutor(
                     ActionExecutionResult.ExecutedInForeground(action)
                 } else {
                     ActionExecutionResult.Failed(action, "Nothing is playing in the background")
+                }
+
+            // Through the Home button override; many TVs have no recent apps screen and do nothing.
+            ButtonAction.OpenRecentApps ->
+                if (platformBridge.openRecentApps()) {
+                    ActionExecutionResult.ExecutedViaLauncherIntent(action)
+                } else {
+                    ActionExecutionResult.Failed(action, "This TV has no recent apps screen, or the Home button override is off")
                 }
 
             ButtonAction.MediaPlayPause -> dispatchMedia(action, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)

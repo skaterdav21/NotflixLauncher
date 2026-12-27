@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Kurrë"</string>
+    <string name="nutube_sb_ask_all">"Gjithmonë"</string>
+    <string name="nutube_sb_ask_some">"%1$d nga %2$d"</string>
+    <string name="nutube_still_watching_never">"Joaktiv"</string>
+    <string name="nutube_channel_pinned">"Fiksuar"</string>
+    <string name="nutube_hidden_rows_none">"Asnjë"</string>
+    <string name="nutube_channel_pin">"Fikso"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Vetëpromovim"</string>
+    <string name="nutube_sb_interaction">"Kujtesa për pëlqim dhe abonim"</string>
+    <string name="nutube_sb_intro">"Hyrjet"</string>
+    <string name="nutube_sb_outro">"Mbylljet dhe kartat e fundit"</string>
+    <string name="nutube_sb_preview">"Parapamjet dhe përmbledhjet"</string>
+    <string name="nutube_sb_music_offtopic">"Pjesët pa muzikë"</string>
+    <string name="nutube_sb_filler">"Mbushje"</string>
+    <string name="nutube_sb_highlight">"Pika kulmore"</string>
+    <string name="nutube_sb_segment">"Segment"</string>
+    <string name="nutube_sb_skipped">"U kapërcye: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Të kalohet te pika kulmore?"</string>
+    <string name="nutube_sb_ask_title">"Pyet para kapërcimit"</string>
+    <string name="nutube_sb_ask_sub">"Këto lloje tregojnë një kartë që kapërcen kur shtyp OK. Të tjerat kapërcehen vetë."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Zgjidh llojet që pyesin më parë"</string>
+    <string name="nutube_sb_highlight_title">"Ofro kalimin te pika kulmore"</string>
+    <string name="nutube_sb_highlight_sub">"Kur shikuesit kanë shënuar pjesën më të mirë të videos, sekondat e para tregojnë një kartë që të çon atje"</string>
+    <string name="nutube_still_watching_setting">"Pyet nëse po shikon ende"</string>
+    <string name="nutube_still_watching_setting_sub">"Para se luajtja automatike të nisë një video tjetër, kur nuk është shtypur asnjë buton për kaq kohë"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abonentë"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abonentë"</string>
+    <string name="nutube_channel_play_newest">"Luaj më të renë"</string>
+    <string name="nutube_channel_subscribed">"Abonuar"</string>
+    <string name="nutube_channel_newest">"Më e reja: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"U fiksua. Ndodhet te rreshti Fiksuar nën skedat."</string>
+    <string name="nutube_channel_unpinned_toast">"U hoq nga rreshti Fiksuar"</string>
+    <string name="nutube_pinned_unpin">"Hiq fiksimin"</string>
+    <string name="nutube_hide_row">"Fshih këtë rresht"</string>
+    <string name="nutube_hide_row_desc">"\"%1$s\" nuk shfaqet më te Faqja kryesore"</string>
+    <string name="nutube_hide_row_toast">"Rreshti u fsheh. Kthehet nga Cilësimet › nuTube › Rreshtat e fshehur."</string>
+    <string name="nutube_hidden_rows_title">"Rreshtat e fshehur të Faqes kryesore"</string>
+    <string name="nutube_hidden_rows_sub">"Rreshtat që fshehe nga menuja e një karte. Zgjidh një për ta shfaqur sërish."</string>
+    <string name="nutube_hidden_rows_show">"Shfaq sërish te Faqja kryesore"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Pas %1$d ore"</item>
+        <item quantity="other">"Pas %1$d orësh"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Abonohu"</string>
+    <string name="nutube_upright_title">"Luaj videot drejt"</string>
+    <string name="nutube_upright_sub">"Në telefon, videoja luhet lart, me detajet dhe videot e ngjashme poshtë, si te aplikacioni YouTube. Për ekran të plotë, ktheje telefonin anash ose prek butonin e ekranit të plotë."</string>
+    <string name="nutube_full_screen">"Ekran i plotë"</string>
+    <string name="nutube_full_screen_exit">"Dil nga ekrani i plotë"</string>
+</resources>

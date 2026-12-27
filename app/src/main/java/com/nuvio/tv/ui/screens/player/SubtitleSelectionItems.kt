@@ -252,7 +252,7 @@ private fun streamProvidedSubtitleTitle(subtitle: Subtitle): String {
     return subtitle.lang
 }
 
-private fun normalizeOverlayLanguageKey(language: String?): String {
+internal fun normalizeOverlayLanguageKey(language: String?): String {
     if (language == null || PlayerSubtitleUtils.isUnknownLanguage(language)) return SubtitleUnknownLanguageKey
     val normalized = PlayerSubtitleUtils.normalizeLanguageCode(language)
     return when (normalized) {

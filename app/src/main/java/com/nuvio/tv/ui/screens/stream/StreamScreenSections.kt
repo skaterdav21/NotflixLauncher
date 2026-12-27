@@ -4,7 +4,15 @@ package com.nuvio.tv.ui.screens.stream
 
 import androidx.compose.foundation.layout.ColumnScope
 import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.towardEnd
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -14,6 +22,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -66,6 +75,8 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileSourcesPadding
+import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
@@ -106,8 +117,8 @@ internal fun LeftContentSection(
         return
     }
     Box(
-        modifier = modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xl),
-        contentAlignment = Alignment.CenterStart
+        modifier = modifier.padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 0.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)),
+        contentAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.Center else Alignment.CenterStart
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
@@ -121,7 +132,7 @@ internal fun LeftContentSection(
                     onError = { logoLoadFailed = true },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(120.dp),
+                        .height(com.nuvio.tv.mobile.mobileDp(120.dp, 72.dp)),
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.Center
                 )
@@ -132,7 +143,8 @@ internal fun LeftContentSection(
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.spokenHeading()
                 )
             }
 
@@ -148,9 +160,10 @@ internal fun LeftContentSection(
                 )
                 if (episodeName != null) {
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    val localizedEpisodeName = episodeName.localizeEpisodeTitle(LocalContext.current)
                     Text(
-                        text = episodeName.localizeEpisodeTitle(LocalContext.current),
-                        style = MaterialTheme.typography.bodyLarge,
+                        text = localizedEpisodeName,
+                        style = MaterialTheme.typography.bodyLarge.copy(textDirection = localizedEpisodeName.contentTextDirection()),
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -159,13 +172,7 @@ internal fun LeftContentSection(
                 }
                 if (runtime != null) {
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                    val runtimeText = if (runtime >= 60) {
-                        val hours = runtime / 60
-                        val mins = runtime % 60
-                        if (mins > 0) "${hours}h ${mins}m" else "${hours}h"
-                    } else {
-                        "${runtime}m"
-                    }
+                    val runtimeText = com.nuvio.tv.core.util.formatRuntimeMinutes(runtime).orEmpty()
                     Text(
                         text = runtimeText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -219,6 +226,8 @@ internal fun RightStreamSection(
     onAddAddons: () -> Unit = {},
     onExpandStreams: () -> Unit = {},
     hazeState: HazeState?,
+    /** "Find in On Demand", at the top beside where you left off (VodFindCopy.kt). */
+    findCopy: @Composable () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val notflix = LocalNotflixPresentation.current.active
@@ -315,6 +324,10 @@ internal fun RightStreamSection(
                 val headerText = if (downloadMode) {
                     stringResource(R.string.catalog_download_choose_source)
                 } else resumeText
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                ) {
                 headerText?.let { text ->
                     Box(
                         modifier = Modifier
@@ -332,6 +345,8 @@ internal fun RightStreamSection(
                             color = NuvioTheme.colors.TextPrimary
                         )
                     }
+                }
+                    findCopy()
                 }
 
                 // Addon filter chips. Down goes to the Play best box when it's there: on its own, the search from a
@@ -365,7 +380,15 @@ internal fun RightStreamSection(
 
                 // Best quality's pick for this TV, and why (Nuvio One's Play best box).
                 if (!downloadMode && sharedStream == null && streams.isNotEmpty()) {
-                    StreamBestPickCard(streams, onStreamSelected, Modifier.focusRequester(bestPickFocus), onShown = { bestPickShown = it })
+                    // Up goes to the chosen source chip, as from the first source card, not the nearest one.
+                    val selectedChip = if (selectedAddonFilter == null) 1 else orderedAddonNames.indexOf(selectedAddonFilter) + 2
+                    StreamBestPickCard(
+                        streams, onStreamSelected,
+                        Modifier.focusRequester(bestPickFocus).onKeyEvent { event ->
+                            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) { requestChipFocus(selectedChip); true } else false
+                        },
+                        onShown = { bestPickShown = it }
+                    )
                 }
 
                 if (sourceNotice != null) {
@@ -416,7 +439,8 @@ internal fun RightStreamSection(
                                 hasBadgeRules = hasBadgeRules,
                                 onAddonFilterSelected = { onAddonFilterSelectedGuarded(it) },
                                 orderedAddonNames = orderedAddonNames,
-                                onRequestChipFocus = { requestChipFocus(it) },
+                                // Up from the first source: Play Best when it's there, not past it to the chips.
+                                onRequestChipFocus = { if (bestPickShown) bestPickFocus.tryRequestFocus() else requestChipFocus(it) },
                                 onUserNavigatedFromFirstResult = {
                                     userMovedFromFirstResult = true
                                 },
@@ -435,7 +459,7 @@ internal fun RightStreamSection(
 
     Column(
         modifier = modifier
-            .padding(top = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl)
+            .then(Modifier.mobileSourcesPadding(NuvioTheme.spacing.xxxl))
     ) {
         androidx.compose.animation.AnimatedVisibility(
             visible = enter,
@@ -466,7 +490,7 @@ internal fun RightStreamSection(
                         if (hazeState != null) {
                             Color(0xFF1C1C1E).copy(alpha = 0.65f)
                         } else {
-                            NuvioTheme.colors.BackgroundCard.copy(alpha = 0.5f)
+                            NuvioTheme.colors.BackgroundCard.faded(0.5f)
                         }
                     )
                     .padding(NuvioTheme.spacing.lg)

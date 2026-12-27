@@ -122,4 +122,24 @@
     <string name="iptv_gx_logo_phone_title">Logo pour %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Collez l\'adresse web du logo (un lien d\'image se terminant par .png, .jpg, .svg…), puis touchez Envoyer au téléviseur.</string>
     <string name="iptv_gx_logo_not_address">Ce n\'est pas une adresse web (elle doit commencer par http:// ou https://). Réessayez depuis votre téléphone.</string>
+    <string name="iptv_gx_playlist">"Liste de lecture"</string>
+    <string name="iptv_gx_logo_src_library">"Bibliothèque de %1$s"</string>
+    <string name="iptv_gx_archive">"ARCHIVE · %1$s"</string>
+    <string name="iptv_gx_h_guide">"Guide"</string>
+    <string name="iptv_gx_logo_sources">"Sources"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favori dans ce groupe"</item>
+        <item quantity="many">"%d favoris dans ce groupe"</item>
+        <item quantity="other">"%d favoris dans ce groupe"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copier %d chaîne vers…"</item>
+        <item quantity="many">"Copier %d chaînes vers…"</item>
+        <item quantity="other">"Copier %d chaînes vers…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d chaîne copiée vers %2$s"</item>
+        <item quantity="many">"%1$d chaînes copiées vers %2$s"</item>
+        <item quantity="other">"%1$d chaînes copiées vers %2$s"</item>
+    </plurals>
 </resources>

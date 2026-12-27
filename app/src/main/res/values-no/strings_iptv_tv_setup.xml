@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Sett opp for denne TV-en</string>
-    <string name="tv_setup_desc">Sjekker denne boksen, skjermen og lydsystemet og foreslår innstillinger.</string>
-    <string name="tv_setup_intro">Leser hva denne boksen, skjermen og lydsystemet støtter og foreslår innstillinger, hver med begrunnelsen. Bare forslag basert på det den kunne lese, brukes. Angre setter alt tilbake.</string>
-    <string name="tv_setup_checking">Sjekker denne TV-en…</string>
+    <string name="tv_setup_title">Sett opp for denne enheten</string>
+    <string name="tv_setup_desc">Sjekker denne enheten, skjermen og lydsystemet og foreslår innstillinger.</string>
+    <string name="tv_setup_intro">Leser hva denne enheten, skjermen og lydsystemet støtter og foreslår innstillinger, hver med begrunnelsen. Bare forslag basert på det den kunne lese, brukes. Angre setter alt tilbake.</string>
+    <string name="tv_setup_checking">Sjekker denne enheten…</string>
     <string name="tv_setup_fact_memory">Minne: %1$s GB</string>
     <string name="tv_setup_fact_screen">Skjerm: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Ditt valg</string>
     <string name="tv_setup_check_yourself">Sjekk det selv</string>
     <string name="tv_setup_apply_title">Bruk alle forslag</string>
-    <string name="tv_setup_apply_none">Alt stemmer allerede med denne TV-en.</string>
+    <string name="tv_setup_apply_none">Alt stemmer allerede med denne enheten.</string>
     <string name="tv_setup_undo_title">Angre</string>
     <string name="tv_setup_undo_subtitle">Setter tilbake innstillingene den siste Bruk alle endret.</string>
     <string name="tv_setup_recheck_title">Sjekk igjen</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Denne skjermen tilbyr bare %1$s Hz, så bytte gjør ingenting, men kan gjøre bildet svart.</string>
     <string name="tv_setup_live_afr_title">Bildehastighetstilpasning (Live TV)</string>
     <string name="tv_setup_res_title">Oppløsningsmatching</string>
-    <string name="tv_setup_res_choice">Avgjøre om TV-en eller denne boksen oppskalerer lavere oppløsninger. Hva som ser best ut, avhenger av TV-en din, så det er opp til deg.</string>
+    <string name="tv_setup_res_choice">Avgjøre om TV-en eller denne enheten oppskalerer lavere oppløsninger. Hva som ser best ut, avhenger av TV-en din, så det er opp til deg.</string>
     <string name="tv_setup_res_inert">Denne skjermen har én oppløsning, så dette gjør ingenting.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Denne skjermen viser Dolby Vision: Auto konverterer Profile 7 så den spiller som Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">Lyden går over %1$s, som bærer de originale formatene. Å tvinge Dolby Digital senker bare kvaliteten.</string>
     <string name="tv_setup_ac3_unknown">Lyden går ikke over HDMI (eller kan ikke leses). Ha det på bare hvis du bruker en optisk kabel.</string>
     <string name="tv_setup_managed_title">La appen bestemme bufferstørrelsen</string>
-    <string name="tv_setup_managed_reason">Dimensjonert fra denne boksens %1$s GB minne, så det aldri går tomt.</string>
+    <string name="tv_setup_managed_reason">Dimensjonert fra denne enhetens %1$s GB minne, så det aldri går tomt.</string>
     <string name="tv_setup_large_title">Tillat en stor buffer</string>
-    <string name="tv_setup_large_small_box">Denne boksen har %1$s GB minne, for lite for en stor buffer.</string>
-    <string name="tv_setup_large_ok">Denne boksen har %1$s GB minne, nok uansett.</string>
+    <string name="tv_setup_large_small_box">Denne enheten har %1$s GB minne, for lite for en stor buffer.</string>
+    <string name="tv_setup_large_ok">Denne enheten har %1$s GB minne, nok uansett.</string>
     <string name="tv_setup_tunneling_title">Tunnelert avspilling</string>
     <string name="tv_setup_tunneling_reason">Noen bokser har problemer med søk eller lydsynkronisering med den, og det kan ikke leses på forhånd. Slå den av hvis du ser dem.</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">%d endret</item>
         <item quantity="other">%d endret</item>
     </plurals>
+    <string name="best_match_title">"Beste treff"</string>
+    <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne enheten, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
+    <string name="load_before_play_title">Last inn før avspilling</string>
+    <string name="load_before_play_sub">Laster inn de første sekundene av den valgte videoen mens tittelsiden er åpen, så den starter raskere når du trykker på Spill av. Bruker litt data selv om du ikke spiller den av. Aldri på mobildata.</string>
+    <string name="switch_sources_that_stop_title">"Bytt kilder som stadig stopper"</string>
+    <string name="switch_sources_that_stop_sub">"Hvis en kilde henger seg opp eller stadig stopper mens du ser, tester Nuvio andre og fortsetter med en raskere fra samme sted. Har du valgt kilden selv, spør den først."</string>
+    <string name="source_stops_title">"Denne kilden stopper stadig"</string>
+    <string name="source_stops_body">"Den lastes ikke raskt nok. En annen kilde kan kanskje spille jevnere, fra samme sted."</string>
+    <string name="source_stopped_switched">"Den forrige kilden stoppet stadig. Spiller en annen."</string>
 </resources>

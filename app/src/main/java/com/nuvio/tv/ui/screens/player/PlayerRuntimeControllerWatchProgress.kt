@@ -149,11 +149,14 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
     val parentContentType = contentType?.takeIf { it.isNotEmpty() } ?: return
 
     if (position < 1000) return
+    // Which copy it plays from, for resuming your provider's directly.
+    com.nuvio.tv.livetv.ondemand.OnDemandResume.played(context, parentContentId, parentContentType, currentStreamUrl, currentAddonName)
 
     val fallbackPercent = if (duration <= 0L) 5f else null
 
     val progress = currentWatchProgress(parentContentId, parentContentType, position, duration, System.currentTimeMillis())
         .copy(progressPercent = fallbackPercent)
+    val inMix = isInMix()
     // Past the app's own bar, a progress source that counts a watch only from a higher point decides
     // whether this stop finished the item: below its bar the source keeps a pause, and marking the
     // item watched here would show it watched next to the position the source offers to resume.
@@ -178,6 +181,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
                     null
                 }
             )
+            runCatching { episodeShufflePlayback.noteMixPlay(profileId, normalizedProgress, inMix) }
             if (normalizedProgress.isCompleted()) {
                 if (!hasMarkedCurrentEpisodeCompleted) {
                     hasMarkedCurrentEpisodeCompleted = true

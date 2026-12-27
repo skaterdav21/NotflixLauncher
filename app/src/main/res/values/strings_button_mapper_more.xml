@@ -49,7 +49,7 @@
     <string name="button_mapper_x_loading_apps">Loading installed applications…</string>
     <string name="button_mapper_x_no_apps_match">No installed applications match \"%1$s\".</string>
     <string name="button_mapper_x_home_removed">Home mapping was removed. Select to restore default Home button assignments.</string>
-    <string name="button_mapper_x_home_defaults">Single: Go to Top of Home • Double: Profile Switcher • Long: Not Assigned</string>
+    <string name="button_mapper_x_home_defaults">Single: Go to Top of Home • Double: Profile Switcher • Long: Open Quick Settings</string>
     <string name="button_mapper_x_restore">Restore</string>
     <string name="button_mapper_x_mapper_disabled">Mapper Disabled</string>
     <string name="button_mapper_x_factory_default">Factory Default</string>

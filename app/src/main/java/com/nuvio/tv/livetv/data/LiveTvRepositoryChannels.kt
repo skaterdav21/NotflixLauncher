@@ -17,8 +17,13 @@ import java.io.BufferedInputStream
 import java.io.File
 import java.util.zip.GZIPInputStream
 import com.nuvio.tv.livetv.data.LiveTvRepository.Reusable
-import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.CHANNELS_CACHE_VERSION
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.TAG
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 /** Which parts of a saved copy's fingerprint differ (for the start-up report). */
 internal fun LiveTvRepository.fingerprintDiff(old: String, new: String): String {
@@ -29,6 +34,9 @@ internal fun LiveTvRepository.fingerprintDiff(old: String, new: String): String 
 }
 
 // ---------------------------------------------------------------- saved channel list
+
+internal fun LiveTvRepository.indexedSavedGroup(groupId: String, generation: String? = null): SavedChannelIndex.Group? =
+    SavedChannelIndex.readGroup(savedChannelsFile, groupId, generation)
 /** Everything the channel list is built from; a different value means it must be re-read. */
 internal suspend fun LiveTvRepository.channelsFingerprint(
     playlists: List<PlaylistSource>? = null
@@ -48,6 +56,10 @@ internal suspend fun LiveTvRepository.playlistSegment(pl: PlaylistSource): Strin
     // M3U links: the chosen stream format changes the channel links (Auto adds nothing,
     // so lists saved before this setting existed stay valid).
     if (!pl.hasCatalog && pl.streamFormat != "auto") sb.append(":fmt=").append(pl.streamFormat)
+    xtreamLineupFile(pl)?.let { lineup ->
+        sb.append(":lineup=").append(lineup.nameWithoutExtension)
+            .append(':').append(lineup.length()).append(':').append(contentStamp(lineup))
+    }
     if (pl.isStalker) sb.append(":stalker=").append(pl.stalkerConfig?.let { com.nuvio.tv.livetv.stalker.StalkerGateway.configIdentity(it) } ?: "invalid")
     // Stray entries are left out unless that's switched off. Only "off" is added, so lists
     // saved before this setting existed stay valid (they're cleaned at the next update).
@@ -86,8 +98,6 @@ internal suspend fun LiveTvRepository.loadSavedChannels(): Boolean = withContext
                 epg[id] = List(input.readInt()) { input.readUTF() }
             }
             val table = Array(input.readInt()) { input.readUTF() }
-            fun shared(): String = table[input.readInt()]
-            fun opt(): String? = if (input.readBoolean()) input.readUTF() else null
             val count = input.readInt()
             val list = ArrayList<LiveChannel>(count)
             // Channels from a playlist that's turned off (a list saved while one was being
@@ -95,34 +105,8 @@ internal suspend fun LiveTvRepository.loadSavedChannels(): Boolean = withContext
             val liveIds = livePlaylists.mapTo(HashSet()) { it.id }
             var strayFound = false
             repeat(count) {
-                val key = input.readUTF()
-                val sourceId = shared()
-                val sourceName = shared()
-                val name = input.readUTF()
-                val tvgId = opt()
-                val tvgName = opt()
-                val logo = opt()
-                val groupId = shared()
-                val group = shared()
-                val number = input.readInt()
-                val autoNumber = input.readBoolean()
-                val url = input.readUTF()
-                val headerCount = input.readInt()
-                val headers: Map<String, String> = if (headerCount == 0) emptyMap()
-                else HashMap<String, String>(headerCount * 2).apply { repeat(headerCount) { put(shared(), input.readUTF()) } }
-                val catchup = if (input.readBoolean()) CatchupInfo(shared(), opt(), input.readInt(), input.readDouble()) else null
-                val drm = if (input.readBoolean()) {
-                    val scheme = shared()
-                    val license = input.readUTF()
-                    val lh = HashMap<String, String>().apply { repeat(input.readInt()) { put(input.readUTF(), input.readUTF()) } }
-                    com.nuvio.tv.livetv.model.DrmInfo(scheme, license, lh, opt())
-                } else null
-                val tvgShift = input.readInt()
-                val stalkerRef = if (storedVersion >= 9) opt()?.let(com.nuvio.stalker.StalkerStreamRef::decode) else null
-                val guideLanguage = if (storedVersion >= 10) opt() else null
-                if (sourceId !in liveIds) strayFound = true
-                else list += LiveChannel(key, sourceId, sourceName, name, tvgId, tvgName, logo, groupId, group,
-                    number, url, headers, catchup, drm, tvgShift, autoNumber, stalkerRef, guideLanguage = guideLanguage)
+                val channel = readSavedChannel(input, table, storedVersion)
+                if (channel.sourceId !in liveIds) strayFound = true else list += channel
             }
             embeddedEpgUrls.clear()
             embeddedEpgUrls.putAll(epg.filterKeys { it in liveIds })
@@ -176,36 +160,18 @@ internal suspend fun LiveTvRepository.saveChannels() = withContext(BackgroundWor
         }
         val tmp = File(baseDir, "channels_cache3.tmp")
         java.io.DataOutputStream(java.io.BufferedOutputStream(tmp.outputStream(), 256 * 1024)).use { out ->
-            fun opt(v: String?) { out.writeBoolean(v != null); if (v != null) out.writeUTF(v) }
             out.writeUTF(fingerprint)
             out.writeInt(embeddedEpgUrls.size)
             embeddedEpgUrls.forEach { (eid, urls) -> out.writeUTF(eid); out.writeInt(urls.size); urls.forEach { out.writeUTF(it) } }
             out.writeInt(index.size)
             index.keys.forEach { out.writeUTF(it) }
             out.writeInt(list.size)
+            val groupIndex = SavedChannelIndex.Builder()
             list.forEach { c ->
-                out.writeUTF(c.key)
-                out.writeInt(index.getValue(c.sourceId)); out.writeInt(index.getValue(c.sourceName))
-                out.writeUTF(c.name)
-                opt(c.tvgId); opt(c.tvgName); opt(c.logo)
-                out.writeInt(index.getValue(c.groupId)); out.writeInt(index.getValue(c.group))
-                out.writeInt(c.number)
-                out.writeBoolean(c.autoNumber)
-                out.writeUTF(c.url)
-                out.writeInt(c.headers.size)
-                c.headers.forEach { (k, v) -> out.writeInt(index.getValue(k)); out.writeUTF(v) }
-                out.writeBoolean(c.catchup != null)
-                c.catchup?.let { cu -> out.writeInt(index.getValue(cu.type)); opt(cu.source); out.writeInt(cu.days); out.writeDouble(cu.correctionHours) }
-                out.writeBoolean(c.drm != null)
-                c.drm?.let { d ->
-                    out.writeInt(index.getValue(d.scheme)); out.writeUTF(d.license)
-                    out.writeInt(d.licenseHeaders.size); d.licenseHeaders.forEach { (k, v) -> out.writeUTF(k); out.writeUTF(v) }
-                    opt(d.manifestType)
+                groupIndex.record(index.getValue(c.groupId), out.size())
+                writeSavedChannel(out, c, index)
                 }
-                out.writeInt(c.tvgShiftMinutes)
-                opt(c.stalkerRef?.encode())
-                opt(c.guideLanguage)
-            }
+            groupIndex.write(out)
         }
         if (!tmp.renameTo(savedChannelsFile)) { tmp.copyTo(savedChannelsFile, overwrite = true); tmp.delete() }
     }.onFailure { Log.w(TAG, "Couldn't save the channel list", it) }

@@ -21,6 +21,7 @@ import com.liskovsoft.youtubeapi.rss.RssService;
 import com.liskovsoft.youtubeapi.search.v1.SearchServiceWrapper;
 import com.liskovsoft.youtubeapi.search.v2.SearchService2;
 import com.liskovsoft.youtubeapi.search.v2.SearchService2Wrapper;
+import com.liskovsoft.youtubeapi.service.internal.ContinuationSkipper;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.liskovsoft.youtubeapi.utils.UtilsService;
 import com.liskovsoft.youtubeapi.browse.v1.BrowseService;
@@ -39,6 +40,7 @@ import java.util.List;
 
 class YouTubeContentService implements ContentService {
     private static final String TAG = YouTubeContentService.class.getSimpleName();
+    private static final int MAX_SECTION_LIST_PAGES = 50;
     private static YouTubeContentService sInstance;
 
     private YouTubeContentService() {
@@ -100,17 +102,6 @@ class YouTubeContentService implements ContentService {
         checkSigned();
 
         MediaGroup subscriptions = getBrowseService2().getSubscriptions();
-
-        // TEMP fix. Subs not fully populated.
-        //if (subscriptions != null && subscriptions.getMediaItems() != null && subscriptions.getMediaItems().size() <= 5) {
-        //    MediaGroup continuation = continueGroup(subscriptions);
-        //    if (continuation == null || continuation.getMediaItems() == null || continuation.getMediaItems().isEmpty()) {
-        //        if (getMediaServiceData() != null && !getMediaServiceData().isLegacyUIEnabled()) {
-        //            getMediaServiceData().setLegacyUIEnabled(true);
-        //            return getBrowseService2().getSubscriptions();
-        //        }
-        //    }
-        //}
 
         return subscriptions;
     }
@@ -230,6 +221,11 @@ class YouTubeContentService implements ContentService {
     }
 
     @Override
+    public MediaGroup getChannelTab(String channelId, String params) {
+        return getBrowseService2().getChannelTab(channelId, params);
+    }
+
+    @Override
     public MediaGroup getGroup(MediaItem mediaItem) {
         return mediaItem.getReloadPageKey() != null ?
                 getBrowseService2().getGroup(mediaItem.getReloadPageKey(), mediaItem.getType(), mediaItem.getTitle()) :
@@ -340,7 +336,13 @@ class YouTubeContentService implements ContentService {
 
     @Override
     public Observable<MediaGroup> getMyVideosObserve() {
-        return RxHelper.fromCallable(getBrowseService2()::getMyVideos);
+        return RxHelper.fromCallable(this::getMyVideos);
+    }
+
+    private MediaGroup getMyVideos() {
+        checkSigned();
+
+        return getBrowseService2().getMyVideos();
     }
 
     @Override
@@ -454,12 +456,32 @@ class YouTubeContentService implements ContentService {
         List<MediaGroup> groups = groupsAndKey.getFirst();
         String nextKey = groupsAndKey.getSecond();
 
-        while (groups != null && !groups.isEmpty()) {
+        String firstTitle = getFirstTitle(groups);
+        boolean titleChanged = false;
+
+        // The Home feed is endless: after the last page the continuation key points to the beginning of a refreshed feed.
+        // Without a stop condition rows are added until the heap is full.
+        for (int page = 0; page < MAX_SECTION_LIST_PAGES && groups != null && !groups.isEmpty() && !emitter.isDisposed(); page++) {
+            boolean sameTitle = Helpers.equals(firstTitle, getFirstTitle(groups));
+
+            if (firstTitle != null && sameTitle && titleChanged) {
+                Log.d(TAG, "emitGroupsPartial: the feed has started over. Pages loaded: %s", page);
+                break;
+            }
+
+            titleChanged |= !sameTitle;
+
             emitGroupsPartial(emitter, groups);
             groupsAndKey = getBrowseService2().continueSectionList(nextKey, groups.get(0).getType());
             groups = groupsAndKey != null ? groupsAndKey.getFirst() : null;
             nextKey = groupsAndKey != null ? groupsAndKey.getSecond() : null;
         }
+    }
+
+    @Nullable
+    private static String getFirstTitle(List<MediaGroup> groups) {
+        MediaGroup firstGroup = groups != null && !groups.isEmpty() ? groups.get(0) : null;
+        return firstGroup != null ? firstGroup.getTitle() : null;
     }
 
     private void emitGroups(ObservableEmitter<List<MediaGroup>> emitter, List<MediaGroup> groups) {
@@ -612,6 +634,31 @@ class YouTubeContentService implements ContentService {
 
     @Override
     public Observable<MediaGroup> continueGroupObserve(MediaGroup mediaGroup) {
+        if (mediaGroup instanceof BaseMediaGroup &&
+                (mediaGroup.getType() == MediaGroup.TYPE_CHANNEL || mediaGroup.getType() == MediaGroup.TYPE_CHANNEL_UPLOADS)) {
+            return RxHelper.create(emitter -> {
+                if (mediaGroup.getNextPageKey() == null) {
+                    emitter.onComplete();
+                    return;
+                }
+
+                checkSigned();
+                MediaGroup page = ContinuationSkipper.load((BaseMediaGroup) mediaGroup,
+                        group -> (BaseMediaGroup) getBrowseService2().continueGroup(group), emitter::isDisposed);
+
+                if (emitter.isDisposed()) {
+                    return;
+                }
+                if (page == null) {
+                    RxHelper.onError(emitter, "Couldn't load the next channel page");
+                    return;
+                }
+
+                emitter.onNext(page);
+                emitter.onComplete();
+            });
+        }
+
         return RxHelper.fromCallable(() -> continueGroup(mediaGroup));
     }
 

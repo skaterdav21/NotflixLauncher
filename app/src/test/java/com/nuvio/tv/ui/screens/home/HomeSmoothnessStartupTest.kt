@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
+import android.content.res.Configuration
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.core.calendar.CalendarRepository
@@ -422,7 +423,11 @@ class HomeSmoothnessStartupTest {
         val viewModel = HomeViewModel(
             episodeShuffleStore = episodeShuffleStore,
             episodeShuffle = EpisodeShuffle(),
-            appContext = mockk(relaxed = true),
+            // A TV: a phone always shows Modern.
+            appContext = mockk(relaxed = true) {
+                every { resources.configuration } returns
+                    Configuration().apply { uiMode = Configuration.UI_MODE_TYPE_TELEVISION }
+            },
             addonRepository = mockk(relaxed = true),
             startupSyncService = mockk(relaxed = true),
             catalogRepository = mockk(relaxed = true),
@@ -448,6 +453,7 @@ class HomeSmoothnessStartupTest {
             simklSyncRepository = mockk(relaxed = true),
             simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
+            homeLiveRows = emptyHomeLiveRows(),
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true)

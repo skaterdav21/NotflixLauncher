@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Shfleto dhe luaj skedarët në renë tënde %1$s.</string>
+    <string name="cloud_library_sign_in_again">Hyrja jote në %1$s ka skaduar. Lidhe përsëri te %2$s.</string>
+</resources>

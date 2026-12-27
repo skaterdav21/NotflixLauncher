@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -53,8 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -77,6 +75,7 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.PosterCwStylePreview
 import com.nuvio.tv.ui.components.WideCwStylePreview
 import com.nuvio.tv.ui.components.cardDepthVisual
+import com.nuvio.tv.ui.components.NuvioRowCard
 
 @Composable
 internal fun LayoutContinueWatchingSection(
@@ -373,6 +372,7 @@ internal fun LayoutPosterCardSection(
         options = radiusOptions,
         onSelected = { radius -> onEvent(LayoutSettingsEvent.SetPosterCardCornerRadius(radius)) }
     )
+    PageCardSettings(widthOptions, radiusOptions)
     SettingsToggleRow(
         settingId = "LayoutCardSettings.layout_landscape_posters",
         title = stringResource(R.string.layout_landscape_posters),
@@ -451,13 +451,13 @@ internal fun LayoutCustomPosterSection(
     if (isActive) {
         Text(
             text = pattern,
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace), // theme-check: ok: an address, read letter by letter
             color = NuvioTheme.colors.TextSecondary,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(10.dp))
+                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(NuvioTheme.radii.md))
                 .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)
         )
     }
@@ -505,9 +505,9 @@ private fun CwStyleCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -518,22 +518,10 @@ private fun CwStyleCard(
                 role = Role.RadioButton
                 this.selected = isSelected
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = CardDefaults.border(
-            border = if (isSelected) Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            ) else Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(SettingsSecondaryCardRadius)),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset), // theme-check: ok: Classic gains the ring only
+        edge = if (isSelected) NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline) else null // theme-check: ok: the choice in use, not the highlight
     ) {
         Column(
             modifier = Modifier
@@ -613,7 +601,6 @@ private fun ContinueWatchingClickActionDialog(
         selectedValue = currentAction,
         onOptionSelected = onActionSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -648,7 +635,6 @@ private fun ContinueWatchingSortModeDialog(
         selectedValue = currentMode,
         onOptionSelected = onModeSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -880,30 +866,20 @@ private fun CardDepthResetButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-    Button(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }),
-        shape = ButtonDefaults.shape(shape = shape),
-        colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = NuvioTheme.colors.Background
-        ),
-        border = ButtonDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                shape = shape
-            ),
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = shape
-            )
-        )
+        modifier = modifier.semantics { role = Role.Button },
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset), // theme-check: ok: Classic gains the ring only
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+        lift = true
     ) {
         Text(
             text = stringResource(R.string.layout_reset_default),
             style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(ButtonDefaults.ContentPadding)
         )
     }
 }

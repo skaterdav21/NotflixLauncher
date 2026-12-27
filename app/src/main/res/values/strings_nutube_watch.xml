@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SponsorBlock segment kinds -->
+    <string name="nutube_sb_sponsor">Sponsor</string>
+    <string name="nutube_sb_selfpromo">Self-promotion</string>
+    <string name="nutube_sb_interaction">Like and subscribe reminders</string>
+    <string name="nutube_sb_intro">Intros</string>
+    <string name="nutube_sb_outro">Outros and end cards</string>
+    <string name="nutube_sb_preview">Previews and recaps</string>
+    <string name="nutube_sb_music_offtopic">Non-music parts</string>
+    <string name="nutube_sb_filler">Filler</string>
+    <string name="nutube_sb_highlight">Highlight</string>
+    <string name="nutube_sb_segment">Segment</string>
+    <string name="nutube_sb_skipped">Skipped: %1$s</string>
+    <string name="nutube_sb_jump_prompt">Jump to the highlight?</string>
+    <!-- SponsorBlock settings -->
+    <string name="nutube_sb_ask_title">Ask before skipping</string>
+    <string name="nutube_sb_ask_sub">These kinds show a card that skips when you press OK. The rest skip by themselves.</string>
+    <string name="nutube_sb_ask_dialog_sub">Pick the kinds that ask first</string>
+    <string name="nutube_sb_ask_none">Never</string>
+    <string name="nutube_sb_ask_all">Always</string>
+    <string name="nutube_sb_ask_some">%1$d of %2$d</string>
+    <string name="nutube_sb_highlight_title">Offer to jump to the highlight</string>
+    <string name="nutube_sb_highlight_sub">When viewers have marked the best part of a video, the first seconds show a card that jumps to it</string>
+    <!-- Are you still watching? -->
+    <string name="nutube_still_watching_setting">Ask if you\'re still watching</string>
+    <string name="nutube_still_watching_setting_sub">Before autoplay starts another video, when no button has been pressed for this long</string>
+    <string name="nutube_still_watching_never">Off</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">After %1$d hour</item>
+        <item quantity="other">After %1$d hours</item>
+    </plurals>
+    <!-- Player: the channel line -->
+    <string name="nutube_channel_subscribers">%1$s · %2$s subscribers</string>
+    <!-- A channel's page header -->
+    <string name="nutube_channel_subscriber_count">%1$s subscribers</string>
+    <string name="nutube_channel_play_newest">Play Most Recent</string>
+    <string name="nutube_channel_subscribe">Subscribe</string>
+    <string name="nutube_channel_subscribed">Subscribed</string>
+    <string name="nutube_channel_newest">Newest: %1$s</string>
+    <string name="nutube_channel_pin">Pin</string>
+    <string name="nutube_channel_pinned">Pinned</string>
+    <string name="nutube_channel_pinned_toast">Pinned. It\'s in the Pinned line under the tabs.</string>
+    <string name="nutube_channel_unpinned_toast">Taken off the Pinned line</string>
+    <string name="nutube_pinned_unpin">Unpin</string>
+    <string name="nutube_hide_row">Hide this row</string>
+    <string name="nutube_hide_row_desc">“%1$s” stops showing on Home</string>
+    <string name="nutube_hide_row_toast">Row hidden. It comes back from Settings › nuTube › Hidden Home Rows.</string>
+    <string name="nutube_hidden_rows_title">Hidden Home Rows</string>
+    <string name="nutube_hidden_rows_sub">Rows you hid from a card\'s menu. Pick one to show it again.</string>
+    <string name="nutube_hidden_rows_none">None</string>
+    <string name="nutube_hidden_rows_show">Show on Home again</string>
+    <!-- Phone: nuTube videos upright, as in the YouTube app -->
+    <string name="nutube_upright_title">Play Videos Upright</string>
+    <string name="nutube_upright_sub">On a phone, the video plays at the top with its details and related videos under it, like the YouTube app. Turn the phone sideways, or tap the full-screen button, for full screen.</string>
+    <string name="nutube_full_screen">Full screen</string>
+    <string name="nutube_full_screen_exit">Leave full screen</string>
+</resources>

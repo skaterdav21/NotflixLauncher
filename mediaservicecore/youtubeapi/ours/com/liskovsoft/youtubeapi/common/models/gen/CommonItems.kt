@@ -628,7 +628,8 @@ internal data class ThumbnailOverlayItem(
 ) {
     data class ThumbnailOverlayTimeStatusRenderer(
         val text: TextItem?,
-        val style: String?
+        val style: String?,
+        val icon: IconItem?
     )
 
     data class ThumbnailOverlayResumePlaybackRenderer(
@@ -701,5 +702,7 @@ internal data class OverlayPanelHeaderRenderer(
 
 internal data class EngagementPanelTitleHeaderRenderer(
     val menu: Menu?,
-    val title: TextItem?
+    val title: TextItem?,
+    /** Beside the title: on the comments, how many there are ("2.4K"). */
+    val contextualInfo: TextItem?
 )

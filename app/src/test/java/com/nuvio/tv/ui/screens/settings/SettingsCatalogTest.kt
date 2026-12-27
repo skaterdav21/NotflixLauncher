@@ -8,9 +8,8 @@ import org.junit.Test
 class SettingsCatalogTest {
 
     @Test
-    fun `primary profile in advanced debug build sees every category in group order`() {
+    fun `an advanced debug build sees every category in group order`() {
         val categories = visibleSettingsCategories(
-            isPrimaryProfile = true,
             isEssentialMode = false,
             isDebugBuild = true
         )
@@ -18,23 +17,23 @@ class SettingsCatalogTest {
         assertEquals(
             listOf(
                 SettingsCategory.SEARCH,
-                SettingsCategory.ACCOUNT,
                 SettingsCategory.SHARING,
                 SettingsCategory.APPEARANCE,
                 SettingsCategory.LAYOUT,
                 SettingsCategory.SIDE_MENU,
+                SettingsCategory.DEFAULT_LAUNCHER,
                 SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.INTEGRATION,
                 SettingsCategory.PLAYBACK,
+                SettingsCategory.DISCOVER,
                 SettingsCategory.LIVE_TV,
-                SettingsCategory.ON_DEMAND,
                 SettingsCategory.SPORTS,
                 SettingsCategory.YOUTUBE,
+                SettingsCategory.MUSIC,
+                SettingsCategory.ON_DEMAND,
                 SettingsCategory.CALENDAR,
-                SettingsCategory.VPN,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.TRACKING,
-                SettingsCategory.DEFAULT_LAUNCHER,
                 SettingsCategory.LAUNCHER_BUTTONS,
+                SettingsCategory.VPN,
                 SettingsCategory.ADVANCED,
                 SettingsCategory.ABOUT,
                 SettingsCategory.DEBUG
@@ -44,22 +43,9 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `secondary profile does not see account or profiles`() {
-        val categories = visibleSettingsCategories(
-            isPrimaryProfile = false,
-            isEssentialMode = false,
-            isDebugBuild = false
-        )
-
-        assertFalse(SettingsCategory.ACCOUNT in categories)
-        assertFalse(SettingsCategory.PROFILES in categories)
-        assertEquals(listOf(SettingsCategory.SEARCH, SettingsCategory.SHARING), categories.take(2))
-    }
-
-    @Test
     fun `debug is hidden in release builds and in essential mode`() {
-        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false))
-        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(true, isEssentialMode = true, isDebugBuild = true))
+        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false))
+        assertFalse(SettingsCategory.DEBUG in visibleSettingsCategories(isEssentialMode = true, isDebugBuild = true))
     }
 
     @Test
@@ -91,7 +77,6 @@ class SettingsCatalogTest {
     @Test
     fun `dividers are placed only where the group changes`() {
         val categories = visibleSettingsCategories(
-            isPrimaryProfile = true,
             isEssentialMode = false,
             isDebugBuild = true
         )
@@ -99,11 +84,9 @@ class SettingsCatalogTest {
 
         assertEquals(
             listOf(
-                SettingsCategory.APPEARANCE,
                 SettingsCategory.CONTENT_DISCOVERY,
-                SettingsCategory.LIVE_TV,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.DEFAULT_LAUNCHER
+                SettingsCategory.DISCOVER,
+                SettingsCategory.LAUNCHER_BUTTONS
             ),
             dividerBefore
         )
@@ -111,9 +94,8 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `secondary profile rail starts without a divider`() {
+    fun `the rail starts without a divider`() {
         val categories = visibleSettingsCategories(
-            isPrimaryProfile = false,
             isEssentialMode = true,
             isDebugBuild = false
         )
@@ -122,17 +104,20 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `watch party shows for every profile only while available`() {
-        listOf(true, false).forEach { primary ->
-            val available = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true)
-            val unavailable = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = false)
-            assertTrue(SettingsCategory.WATCH_PARTY in available)
-            assertFalse(SettingsCategory.WATCH_PARTY in unavailable)
-        }
+    fun `watch party shows only while available`() {
         assertEquals(
-            listOf(SettingsCategory.SEARCH, SettingsCategory.ACCOUNT, SettingsCategory.SHARING, SettingsCategory.WATCH_PARTY),
-            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(4)
+            listOf(SettingsCategory.SEARCH, SettingsCategory.SHARING, SettingsCategory.WATCH_PARTY),
+            visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(3)
         )
+        assertFalse(SettingsCategory.WATCH_PARTY in visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false))
+    }
+
+    @Test
+    fun `notifications are for phones and tablets only`() {
+        assertFalse(SettingsCategory.NOTIFICATIONS in visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false))
+        listOf(true, false).forEach { essential ->
+            assertTrue(SettingsCategory.NOTIFICATIONS in visibleSettingsCategories(essential, isDebugBuild = false, isPhone = true))
+        }
     }
 
     @Test
@@ -155,12 +140,10 @@ class SettingsCatalogTest {
     }
 
     private fun allCombinations(): List<List<SettingsCategory>> =
-        listOf(true, false).flatMap { primary ->
-            listOf(true, false).flatMap { essential ->
-                listOf(true, false).flatMap { debug ->
-                    listOf(true, false).map { watchParty ->
-                        visibleSettingsCategories(primary, essential, debug, watchParty)
-                    }
+        listOf(true, false).flatMap { essential ->
+            listOf(true, false).flatMap { debug ->
+                listOf(true, false).flatMap { watchParty ->
+                    listOf(true, false).map { phone -> visibleSettingsCategories(essential, debug, watchParty, phone) }
                 }
             }
         }

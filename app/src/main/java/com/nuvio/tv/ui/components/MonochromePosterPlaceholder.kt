@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -68,7 +69,7 @@ fun MonochromePosterPlaceholder(
             Icon(
                 imageVector = Icons.Filled.PlayArrow,
                 contentDescription = null,
-                tint = NuvioTheme.colors.BackgroundCard.copy(alpha = 0.8f),
+                tint = solidCardColor.copy(alpha = 0.8f),
                 modifier = Modifier
                     .size(NuvioTheme.spacing.xl)
                     .offset(x = NuvioTheme.spacing.hairline)

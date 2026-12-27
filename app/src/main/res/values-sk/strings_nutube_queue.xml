@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Prehrať ako ďalšie</string>
+    <string name="nutube_queue_add">Pridať do poradia</string>
+    <string name="nutube_queue_remove">Odstrániť z poradia</string>
+    <string name="nutube_queue_added">Pridané do poradia</string>
+    <string name="nutube_queue_play">Prehrať poradie</string>
+    <string name="nutube_share">Zdieľať</string>
+</resources>

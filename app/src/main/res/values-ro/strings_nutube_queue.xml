@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Redă în continuare</string>
+    <string name="nutube_queue_add">Adaugă în coadă</string>
+    <string name="nutube_queue_remove">Elimină din coadă</string>
+    <string name="nutube_queue_added">Adăugat în coadă</string>
+    <string name="nutube_queue_play">Redă coada</string>
+    <string name="nutube_share">Distribuie</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Aktif"</string>
+    <string name="profile_guard_off">"Mati"</string>
+    <string name="profile_guard_add_title">"Kunci Tambah Profil"</string>
+    <string name="profile_guard_add_description">"Profil baru memerlukan PIN %1$s"</string>
+    <string name="profile_guard_settings_title">"Kunci Pengaturan"</string>
+    <string name="profile_guard_settings_description">"Pengaturan di profil ini memerlukan PIN %1$s"</string>
+    <string name="profile_guard_needs_pin">"Memerlukan PIN"</string>
+    <string name="profile_guard_add_locked">"Tambah Profil dikunci dengan PIN %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Siapa pun kini bisa menambah profil."</string>
+    <string name="profile_guard_settings_locked">"Pengaturan %1$s dikunci dengan PIN %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s bisa membuka Pengaturan lagi."</string>
+    <string name="profile_guard_pin_heading">"Masukkan PIN %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Menambah profil memerlukan PIN profil utama."</string>
+    <string name="profile_guard_pin_settings_support">"Pengaturan di profil ini terkunci. Masukkan PIN profil utama untuk membukanya."</string>
+    <string name="profile_guard_pin_change_support">"Masukkan PIN profil utama untuk mematikan kunci ini."</string>
+</resources>

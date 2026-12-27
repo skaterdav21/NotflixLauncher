@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"ஒருபோதும் இல்லை"</string>
+    <string name="nutube_sb_ask_all">"எப்போதும்"</string>
+    <string name="nutube_sb_ask_some">"%2$d இல் %1$d"</string>
+    <string name="nutube_still_watching_never">"அணை"</string>
+    <string name="nutube_channel_pinned">"பின் செய்யப்பட்டது"</string>
+    <string name="nutube_hidden_rows_none">"எதுவுமில்லை"</string>
+    <string name="nutube_channel_pin">"பின் செய்"</string>
+    <string name="nutube_sb_sponsor">"ஸ்பான்சர்"</string>
+    <string name="nutube_sb_selfpromo">"சுய விளம்பரம்"</string>
+    <string name="nutube_sb_interaction">"விருப்பம், சந்தா நினைவூட்டல்கள்"</string>
+    <string name="nutube_sb_intro">"அறிமுகங்கள்"</string>
+    <string name="nutube_sb_outro">"முடிவுகள், இறுதி அட்டைகள்"</string>
+    <string name="nutube_sb_preview">"முன்னோட்டங்கள், சுருக்கங்கள்"</string>
+    <string name="nutube_sb_music_offtopic">"இசையல்லாத பகுதிகள்"</string>
+    <string name="nutube_sb_filler">"நிரப்புப் பகுதி"</string>
+    <string name="nutube_sb_highlight">"சிறப்பம்சம்"</string>
+    <string name="nutube_sb_segment">"பகுதி"</string>
+    <string name="nutube_sb_skipped">"தவிர்த்தது: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"சிறப்பம்சத்திற்குச் செல்லவா?"</string>
+    <string name="nutube_sb_ask_title">"தவிர்க்கும் முன் கேள்"</string>
+    <string name="nutube_sb_ask_sub">"இந்த வகைகள் ஓர் அட்டையைக் காட்டும், OK அழுத்தினால் தவிர்க்கும். மற்றவை தானாகத் தவிர்க்கப்படும்."</string>
+    <string name="nutube_sb_ask_dialog_sub">"முதலில் கேட்க வேண்டிய வகைகளைத் தேர்வுசெய்யவும்"</string>
+    <string name="nutube_sb_highlight_title">"சிறப்பம்சத்திற்குச் செல்ல வாய்ப்பளி"</string>
+    <string name="nutube_sb_highlight_sub">"வீடியோவின் சிறந்த பகுதியைப் பார்வையாளர்கள் குறித்திருந்தால், முதல் சில வினாடிகளில் அங்கே செல்லும் அட்டை தெரியும்"</string>
+    <string name="nutube_still_watching_setting">"இன்னும் பார்க்கிறீர்களா எனக் கேள்"</string>
+    <string name="nutube_still_watching_setting_sub">"இவ்வளவு நேரம் எந்தப் பொத்தானும் அழுத்தப்படாதபோது, தானியங்கி இயக்கம் அடுத்த வீடியோவைத் தொடங்கும் முன்"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s சந்தாதாரர்கள்"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s சந்தாதாரர்கள்"</string>
+    <string name="nutube_channel_play_newest">"புதியதை இயக்கு"</string>
+    <string name="nutube_channel_subscribed">"சந்தா செய்யப்பட்டது"</string>
+    <string name="nutube_channel_newest">"புதியது: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"பின் செய்யப்பட்டது. தாவல்களின் கீழுள்ள \"பின் செய்தவை\" வரியில் உள்ளது."</string>
+    <string name="nutube_channel_unpinned_toast">"\"பின் செய்தவை\" வரியிலிருந்து அகற்றப்பட்டது"</string>
+    <string name="nutube_pinned_unpin">"பின் நீக்கு"</string>
+    <string name="nutube_hide_row">"இந்த வரிசையை மறை"</string>
+    <string name="nutube_hide_row_desc">"\"%1$s\" இனி முகப்பில் காட்டப்படாது"</string>
+    <string name="nutube_hide_row_toast">"வரிசை மறைக்கப்பட்டது. அமைப்புகள் › nuTube › மறைத்த முகப்பு வரிசைகள் பகுதியில் மீட்கலாம்."</string>
+    <string name="nutube_hidden_rows_title">"மறைத்த முகப்பு வரிசைகள்"</string>
+    <string name="nutube_hidden_rows_sub">"அட்டையின் மெனுவிலிருந்து மறைத்த வரிசைகள். மீண்டும் காட்ட ஒன்றைத் தேர்வுசெய்யவும்."</string>
+    <string name="nutube_hidden_rows_show">"மீண்டும் முகப்பில் காட்டு"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"%1$d மணி நேரத்திற்குப் பின்"</item>
+        <item quantity="other">"%1$d மணி நேரத்திற்குப் பின்"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"குழுசேர்"</string>
+    <string name="nutube_upright_title">"வீடியோக்களை நிமிர்ந்த நிலையில் இயக்கு"</string>
+    <string name="nutube_upright_sub">"ஃபோனில், YouTube செயலி போல, வீடியோ மேலே இயங்கும்; அதன் கீழே விவரங்களும் தொடர்புடைய வீடியோக்களும். முழுத்திரைக்கு ஃபோனைப் பக்கவாட்டில் திருப்பவும் அல்லது முழுத்திரைப் பொத்தானைத் தட்டவும்."</string>
+    <string name="nutube_full_screen">"முழுத் திரை"</string>
+    <string name="nutube_full_screen_exit">"முழுத்திரையை விடு"</string>
+</resources>

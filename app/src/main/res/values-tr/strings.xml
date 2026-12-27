@@ -365,7 +365,7 @@
     <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
     <string name="appearance_launcher_artwork_subtitle">Notflix\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görseller gösterin</string>
+    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görselleri veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -465,14 +465,12 @@
     <string name="settings_account">Hesap</string>
     <string name="settings_profiles">Profiller</string>
     <string name="settings_layout">Düzen</string>
-    <string name="settings_content_discovery">İçerik ve Keşif</string>
+    <string name="settings_content_discovery">İçerik &amp; Eklentiler</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
     <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
-    <string name="settings_integration">Entegrasyonlar</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
     <string name="settings_tracking_description">Takip servislerini bağla ve Kütüphane ile İzlemeye Devam Et için hangisinin kullanılacağını seç.</string>
-    <string name="tracking_accounts_title">Hesaplar</string>
     <string name="tracking_accounts_subtitle">Takip servislerini bağla ve yönet</string>
     <string name="tracking_sources_title">Kaynaklar</string>
     <string name="tracking_sources_subtitle">Notflix\'nun kütüphane ve izleme ilerlemesini nereden okuyacağını seç. Oynatma, bağlı tüm servislere scrobble edilir.</string>
@@ -619,14 +617,12 @@
     <string name="advanced_remember_last_profile_subtitle">Uygulama açılışında profil seçme ekranını atlar</string>
     <string name="confirm_exit_toast">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="settings_debug">Hata Ayıklama</string>
-    <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
     <string name="account_stat_addons">eklentiler</string>
     <string name="account_stat_plugins">uzantılar</string>
     <string name="account_stat_library">kütüphane</string>
     <string name="account_stat_progress">ilerleme</string>
     <string name="account_stat_watched">izlenen</string>
     <string name="settings_integrations_section">Entegrasyonlar</string>
-    <string name="settings_integrations_section_subtitle">Mevcut entegrasyonları yönetin</string>
     <string name="settings_tmdb_subtitle">Meta veri zenginleştirme kontrolleri</string>
     <string name="settings_mdblist_subtitle">Harici değerlendirme sağlayıcıları</string>
     <string name="settings_animeskip_subtitle">Anime jeneriklerini (intro/outro) otomatik atlama ayarları</string>
@@ -925,7 +921,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Sabit Genişlik</string>
     <string name="sub_font_import">Telefondan İçe Aktar</string>
-    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu TV\'de kalır.</string>
+    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu cihazda kalır.</string>
     <string name="sub_font_import_qr">Telefonunuzla tarayarak .ttf veya .otf yazı tipi ekleyin</string>
     <string name="sub_font_missing">Bu cihazda yazı tipi kullanılamıyor. Varsayılan yazı tipi kullanılıyor.</string>
     <string name="sub_font_remove">%1$s yazı tipini kaldır</string>
@@ -1026,8 +1022,6 @@
     <string name="layout_hero_catalogs_sub">Ana alandaki içerikler için bir veya daha fazla katalog seçin.</string>
     <string name="layout_section_content">Ana Sayfa İçeriği</string>
     <string name="layout_section_content_desc">Ana sayfada ve aramada nelerin görüneceğini kontrol edin.</string>
-    <string name="layout_section_sidebar">Kenar Çubuğu ve Gezinme</string>
-    <string name="layout_section_sidebar_desc">Kenar çubuğu stili ve Keşfet\'in nerede görüneceği.</string>
     <string name="layout_section_card_depth_desc">Görsel kartlarda kenar ışığı ve parlaklık.</string>
     <string name="layout_section_custom_poster_desc">Harici bir poster servisinden görseller kullanın.</string>
     <string name="layout_collapse_sidebar">Yan Menüyü Daralt</string>
@@ -1520,13 +1514,6 @@
     <string name="debug_member_tier_two">Destekçi+</string>
     <string name="debug_buffer_logs_title">BUFFER Günlüklerini Etkinleştir</string>
     <string name="debug_buffer_logs_subtitle">Oynatıcı arabellek tanılamalarını düzenli olarak logcat\'e yazar (varsayılan olarak kapalıdır)</string>
-    <string name="debug_section_account">Hesap</string>
-    <string name="debug_manual_signin_title">Manuel Giriş Yap</string>
-    <string name="debug_manual_signin_subtitle">E-posta ve parola ile giriş yapın (Supabase yetkilendirmesi)</string>
-    <string name="debug_email_placeholder">E-Posta</string>
-    <string name="debug_password_placeholder">Şifre</string>
-    <string name="debug_signing_in">Giriş yapılıyor\u2026</string>
-    <string name="debug_sign_in">Giriş Yap</string>
     <string name="debug_error_dialog_title">Oynatma Hatası</string>
     <string name="debug_error_dialog_subtitle">Oynatma sırasında bir hata oluştu.\n\nHata: Test simülasyon hatası - bu gerçek bir hata değil. Kaynak HTTP 503 döndürdü (Hizmet Kullanılamıyor).</string>
     <string name="debug_dismiss">Kapat</string>
@@ -1538,8 +1525,6 @@
     <string name="debug_generating_library">Oluşturuluyor\u2026</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiller</string>
-    <string name="profile_subtitle">Bu hesaptaki kullanıcı profillerini yönetin</string>
     <string name="profile_manage_button">Profilleri Yönet</string>
     <string name="profile_manage_title">Profil Yönetimi</string>
     <string name="profile_manage_subtitle">Düzenlemek, değiştirmek veya yeni bir hesap oluşturmak için profillerden birini seçin</string>
@@ -2091,9 +2076,6 @@
     <string name="account_sign_out_confirm_subtitle">Bu cihazda kütüphane, izleme ilerlemesi, eklenti ve uzantıları eşitlemek için tekrar giriş yapman gerekir.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Oturum Aç</string>
-    <string name="auth_signin_tv_disabled">TV\'de E-Posta / Parola girişi devre dışı. QR ile Giriş sekmesinden devam edin.</string>
-    <string name="auth_signin_qr_btn">QR Kod ile Devam Et</string>
     <string name="auth_email_hint">Kendi sunucundaki hesabınla doğrudan giriş yap.</string>
     <string name="auth_email_instruction">Devam etmek için e-posta ve şifreni gir.</string>
     <string name="auth_email_placeholder">E-posta adresi</string>
@@ -2149,7 +2131,7 @@
     <string name="auth_qr_manual_instruction">Veya %1$s adresine gidin ve şunu girin</string>
     <string name="auth_qr_refresh">QR Kodunu Yenile</string>
     <string name="auth_qr_continue_without_account">Hesapsız devam et</string>
-    <string name="auth_qr_connected">Hesabınız bu TV\'ye bağlandı.</string>
+    <string name="auth_qr_connected">Hesabınız bu cihaza bağlandı.</string>
     <string name="auth_qr_synced_data">Senkronize edilmiş verileriniz</string>
     <string name="auth_qr_generating">QR oluşturuluyor\u2026</string>
     <string name="auth_qr_unavailable">QR kodu kullanılamıyor. Yeniden denemek için yenileyin.</string>
@@ -2160,23 +2142,8 @@
     <string name="auth_qr_terms_link">Şartlar</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Senkronizasyon Kodu Oluştur</string>
-    <string name="sync_generate_subtitle">Senkronizasyon kodunuzu korumak için bir PIN oluşturun. Parolanızı diğer cihazlarda kullanabilirsiniz.</string>
-    <string name="sync_generate_code_label">Cihaz Eşleştirme Kodunuz</string>
-    <string name="sync_generate_instruction">Eşleştirme adresinden diğer cihazınızı bağlamak için bu kodu ve kendinize ait PIN\'i kullanın.</string>
-    <string name="sync_generate_done">Bitti</string>
-    <string name="sync_generate_pin_label">Bir PIN Belirleyin (4 ile 8 karakter arasında)</string>
-    <string name="sync_generate_pin_placeholder">PIN girin</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Cihazı Bağla</string>
-    <string name="sync_claim_subtitle">Cihazınızı eşleştirmek için diğer cihazdan aldığınız senkronizasyon kodunu ve PIN\'i girin.</string>
-    <string name="sync_claim_success">Cihaz eşleştirildi. Eklenti ve uzantılarınız arka planda kopyalanacak.</string>
-    <string name="sync_claim_done">Bitti</string>
-    <string name="sync_claim_code_label">Senkronizasyon Kodu</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN numarasını gir</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Birincil profilin uzantıları eşleştirildi. Başka değişiklik yapmanız kısıtlanmıştır</string>
@@ -2254,13 +2221,7 @@
     <string name="update_latest_version">En güncel sürümü kullanıyorsun.</string>
     <string name="update_unknown_sources">Notflix\'nun indirdiği eklentileri yüklayabilmek adına `Bilinmeyen kaynaklar` veya `Dışarıdan yükleme` iznine ihtiyaç var.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Hesap</string>
     <string name="account_sign_in_description">Kütüphanenizi, izleme ilerlemenizi, eklenti ve uzantılarınızı cihazlar arasında eşleyin. Trakt bağlı değilken Notflix Sync kullanılır.</string>
-    <string name="account_sync_code_title">Eşleştirme Kodu</string>
-    <string name="account_sync_code_description">Hesap oluşturmadan cihazlarınızı eşleyin.</string>
-    <string name="account_linked_devices">Bağlı Cihazlar (%1$d)</string>
-    <string name="account_no_linked_devices">Bağlı cihaz yok</string>
-    <string name="account_unlink">Bağlantıyı Kes</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Bölüm puanları yükleniyor...</string>
@@ -2269,18 +2230,7 @@
     <string name="ratings_season_summary">Sezon %1$d | %2$d Bölüm</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Keşfet</string>
-    <string name="discover_load_more">Daha Fazla</string>
     <string name="discover_loading">Yükleniyor...</string>
-    <string name="discover_filter_type">Tür</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Kategori</string>
-    <string name="discover_select_catalog">Seç</string>
-    <string name="discover_genre_default">Varsayılan</string>
-    <string name="discover_empty_no_catalog_title">Katalog seçin</string>
-    <string name="discover_empty_no_catalog_subtitle">Keşfetmek için bir katalog seçin</string>
-    <string name="discover_empty_no_content_title">İçerik bulunamadı</string>
-    <string name="discover_empty_no_content_subtitle">Farklı bir kategori veya katalog deneyin</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Toplam eklenti: %1$d</string>
@@ -2304,7 +2254,6 @@
     <string name="nav_library">Kütüphanem</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="action_select">Seç</string>
-    <string name="settings_rounded_ui">Yuvarlak Arayüz</string>
 
     <string name="update_waiting_for_stable">Sonraki kararlı sürüm yayınlandığında alacaksınız</string>
     <string name="update_download_complete">İndirme tamamlandı. Kurulum için hazır.</string>
@@ -2542,24 +2491,12 @@
     <string name="profile_pin_lock_removed_for_profile">%1$s için PIN kilidi kaldırıldı.</string>
 
     <!-- Account Screen -->
-    <string name="account_signin_create_title">Giriş Yap / Hesap Oluştur</string>
-    <string name="account_signin_create_desc">E-posta ve şifre ile hesabınıza giriş yapın ya da yeni hesap oluşturun.</string>
-    <string name="account_generate_sync_desc">Bu cihazda bir kod oluşturun, diğer cihazlar buna bağlansın.</string>
-    <string name="account_enter_sync_desc">Bir senkronizasyon koduyla bu cihazı başka bir cihaza bağlayın.</string>
-    <string name="account_signed_in_as">Giriş yapılan hesap</string>
-    <string name="account_generate_sync_signed_in_desc">Diğer cihazların bu hesapla senkronize olması için bir kod oluşturun.</string>
-    <string name="account_unknown_device">Bilinmeyen Cihaz</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Bağlanıyor...</string>
-    <string name="sync_generate_generating">Oluşturuluyor...</string>
-    <string name="sync_generate_code_btn">Kod Oluştur</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Sonuç yok</string>
     <string name="search_no_results_subtitle">Farklı kelimelerle aramayı deneyin</string>
-    <string name="discover_disabled_title">Keşfet kapalı</string>
-    <string name="discover_disabled_subtitle">Ayarlardan Arama Keşfet\'i açın</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Liste Oluştur</string>
@@ -2689,7 +2626,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Fragman kontrolleri</string>
     <string name="cd_seek_bar">İlerleme çubuğu</string>
-    <string name="cd_unlink">Bağlantıyı kes</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt logosu</string>
     <string name="cd_trakt_qr">Trakt etkinleştirme QR kodu</string>
@@ -2706,7 +2642,6 @@
     <string name="cd_nuvio">Notflix</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Giriş başarılı</string>
     <string name="debug_generate_description">Hata ayıklama için %1$s öğesi oluşturuldu #%2$d</string>
     <string name="debug_generate_result_failed">Başarısız: %1$s</string>
     <string name="debug_generate_library_result_added">Kütüphaneye %1$d öğe eklendi</string>
@@ -3239,25 +3174,10 @@
     <string name="stream_test_video_bitrate">Ortalama Video Bitrate: %1$s</string>
     <string name="stream_test_error_connection">Bağlantı başarısız. Son oynatılan video linkinin süresi dolmuş veya sunucuya erişilemiyor olabilir. Lütfen videoyu tekrar oynatıp testi yeniden deneyin.</string>
     <string name="random_episode_title">Karıştır</string>
-    <string name="layout_random_episode_sub">Herhangi bir diziden bölümleri karıştırır. Kapatıldığında karıştırma duraklatılır.</string>
-    <string name="random_episode_unwatched">İzlenmemiş Bölümler</string>
-    <string name="random_episode_include_watched">Tüm Bölümler</string>
-    <string name="random_episode_empty_subtitle">Karıştırılacak bölüm bulunamadı.</string>
-    <string name="random_episode_caught_up">Tüm bölümleri izlediniz. Tekrar izlemek için \"Tüm Bölümler\" seçeneğini kullanın.</string>
-    <string name="random_episode_loading">Bölümler yükleniyor…</string>
-    <string name="shuffle_starting">Karıştırma başlatılıyor…</string>
-    <string name="shuffle_choose_episodes">Hangi bölümlerin karıştırılacağını seçin.</string>
-    <string name="shuffle_preview_title">Seçilen Bölüm</string>
-    <string name="shuffle_play_episode">Bölümü Oynat</string>
-    <string name="shuffle_again">Yeniden Karıştır</string>
-    <string name="shuffle_only_episode">Seçiminizdeki tek bölüm bu.</string>
-    <string name="shuffle_artwork_hidden">Spoiler olmaması için görsel gizlendi</string>
     <string name="shuffle_stop">Karıştırmayı Durdur</string>
     <string name="shuffle_enabled_all">Karıştırma açık · Tüm bölümler</string>
     <string name="shuffle_enabled_unwatched">Karıştırma açık · İzlenmemiş bölümler</string>
     <string name="shuffle_disabled">Karıştırma kapalı</string>
-    <string name="shuffle_save_failed">Karıştırma güncellenemedi. Tekrar deneyin.</string>
-    <string name="shuffle_change_selection">Bölümleri Seç</string>
     <string name="shuffle_badge">Bölüm karıştırma etkin</string>
 
 
@@ -3473,4 +3393,158 @@
     <string name="audio_autoplay_trailers_sub_direct_only">Fragmanları ayrıntı ve oynatma sonrası ekranlarında otomatik oynatır. Doğrudan fragman bağlantısı veren bir meta eklentisi gerekir; bu sürüm YouTube fragmanlarını desteklemez.</string>
     <string name="layout_autoplay_trailer_sub_direct_only">Seçili içerik için varsa fragman önizlemesi oynatır. Doğrudan fragman bağlantısı veren bir meta eklentisi gerekir; bu sürüm YouTube fragmanlarını desteklemez.</string>
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Varsa fragmanı genişletilmiş arka planda oynatır. Doğrudan fragman bağlantısı veren bir meta eklentisi gerekir; bu sürüm YouTube fragmanlarını desteklemez.</string>
+    <string name="cw_premiere">"Prömiyer"</string>
+    <string name="cw_premiere_date">"Prömiyer: %1$s"</string>
+    <string name="cw_premiere_today">"Prömiyer Bugün"</string>
+    <string name="cw_premiere_tomorrow">"Prömiyer Yarın"</string>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="one">"Prömiyere %d Gün"</item>
+        <item quantity="other">"Prömiyere %d Gün"</item>
+    </plurals>
+    <string name="cd_in_library">"Kütüphanede"</string>
+    <string name="library_added_to_status">"%1$s listesine eklendi"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" Simge Rengini İzlesin"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Açık: açılış animasyonundaki LAUNCHER sözcüğü simgenin renklerini alır"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Kapalı: açılış animasyonundaki LAUNCHER sözcüğü beyazdır"</string>
+    <string name="settings_content_discovery_addons_list_subtitle">"Eklentilerinizi yükleyin, kaldırın ve sıralayın"</string>
+    <string name="settings_content_discovery_section_sources">"Kaynaklar"</string>
+    <string name="sub_show_only_preferred_languages_needs_language">"Önce tercih edilen veya ikincil bir altyazı dili seçin"</string>
+    <string name="layout_hide_calendar">"Takvimi Gizle"</string>
+    <string name="layout_hide_calendar_sub">"Takvimi kenar çubuğundan kaldırın."</string>
+    <string name="layout_modern_poster_labels_sub">"Ana ekran satırlarında posterlerin altında başlığı ve yılı gösterin."</string>
+    <string name="layout_use_episode_thumbnails_calendar">"Takvimde Bölüm Küçük Resimleri"</string>
+    <string name="layout_use_episode_thumbnails_calendar_sub">"Poster kartları bölüm küçük resimlerini göstermez, bu yüzden yalnızca bölüm takvimi için geçerlidir. Kapalıyken arka plan görseli kullanılır."</string>
+    <string name="layout_blur_calendar">"Takvimde İzlenmeyenleri Bulanıklaştır"</string>
+    <string name="layout_blur_calendar_sub">"Poster kartları bölüm küçük resimlerini göstermez, bu yüzden yalnızca bölüm takvimi için geçerlidir."</string>
+    <string name="layout_show_premieres_in_cw">"Prömiyerleri İzlemeye Devam Et\'te Göster"</string>
+    <string name="layout_show_premieres_in_cw_sub">"Kütüphanenizdeki yeni dizilerin ilk bölümünü İzlemeye Devam Et\'te gösterin."</string>
+    <string name="layout_show_library_badge">"\"Kütüphanede\" Rozetini Göster"</string>
+    <string name="layout_show_library_badge_sub">"Kütüphanenizdeki yapımların posterlerini yer imi rozetiyle işaretleyin."</string>
+    <string name="debrid_format_server_results">"Medya Sunucuları İçin Kullan"</string>
+    <string name="debrid_format_server_results_description">"Medya sunucusu sonuçlarını normal ayrıntıları yerine bu şablonlarla gösterin."</string>
+    <string name="stream_info_dolby_vision">"Dolby Vision"</string>
+    <string name="subtitle_no_subtitles_found">"Altyazı bulunamadı"</string>
+    <string name="search_placeholder_live">"Kanal ve program ara"</string>
+    <string name="search_placeholder_on_demand">"On Demand\'de ara"</string>
+    <string name="search_placeholder_live_on_demand">"Kanal, program ve On Demand ara"</string>
+    <string name="search_start_subtitle_live">"Kanal adı, numarası veya program yazın"</string>
+    <string name="search_start_subtitle_on_demand">"Bir film veya dizi adı yazın"</string>
+    <string name="search_no_results_live">"Kanal veya program bulunamadı"</string>
+    <string name="search_no_results_on_demand">"On Demand\'de sonuç bulunamadı"</string>
+    <string name="search_no_results_live_on_demand">"Kanal, program veya On Demand bulunamadı"</string>
+    <string name="calendar_title">"Takvim"</string>
+    <string name="calendar_today">"Bugün"</string>
+    <string name="calendar_tomorrow">"Yarın"</string>
+    <string name="calendar_yesterday">"Dün"</string>
+    <string name="calendar_updating">"Güncelleniyor…"</string>
+    <string name="calendar_empty_title">"Yaklaşan bölüm yok"</string>
+    <string name="calendar_empty_subtitle">"Kütüphanenizdeki dizilerin ve izlediğiniz dizilerin yeni bölümleri burada görünür"</string>
+    <string name="calendar_view_month">"Ay"</string>
+    <string name="calendar_view_agenda">"Ajanda"</string>
+    <string name="calendar_previous_month">"Önceki ay"</string>
+    <string name="calendar_next_month">"Sonraki ay"</string>
+    <string name="calendar_day_empty">"Yayın yok"</string>
+    <string name="calendar_aired">"Yayınlandı"</string>
+    <string name="calendar_upcoming">"Yaklaşan"</string>
+    <string name="calendar_premiere">"Prömiyer"</string>
+    <string name="calendar_next_airing">"Sıradaki: %1$s"</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="one">"%d bölüm"</item>
+        <item quantity="other">"%d bölüm"</item>
+    </plurals>
+    <string name="nav_addons">"Eklentiler"</string>
+    <string name="nav_movies">"Filmler"</string>
+    <string name="nav_series">"Diziler"</string>
+    <string name="update_optimized_install_title">"Güncelleme sırasında uygulama kapanır"</string>
+    <string name="update_optimized_install_message">"Optimize edilmiş yükleme açıkken, Android güncellemeyi yükleyip optimize ederken uygulama kapanır ve işlem bitene kadar açılamaz. Bu yaklaşık bir dakika sürebilir. Bu normaldir: bekleyin, sonra uygulamayı yeniden açın."</string>
+    <string name="update_optimized_install_message_reopens">"Optimize edilmiş yükleme açıkken, Android güncellemeyi yükleyip optimize ederken uygulama kapanır ve işlem bitene kadar açılamaz. Bu yaklaşık bir dakika sürebilir. Bu normaldir: işlem bitince uygulama kendiliğinden yeniden açılır."</string>
+    <string name="update_use_system_installer">"Android yükleyicisini optimizasyonsuz kullan"</string>
+    <string name="update_ignore">"Yoksay"</string>
+    <string name="web_debrid_preset_detailed">"Ayrıntılı Hazır Ayar"</string>
+    <string name="autosync_status_partial">"Kısmen eşitlendi"</string>
+    <string name="autosync_status_disabled">"Kapatıldı"</string>
+    <string name="subtitle_sync_panel_title">"Altyazı eşitleme"</string>
+    <string name="subtitle_sync_force_audio">"Sese eşitle"</string>
+    <string name="subtitle_sync_force_audio_desc">"Gömülü altyazıları yok sayıp bu altyazıyı konuşmalarla eşleştirin"</string>
+    <string name="subtitle_sync_use_embedded">"Gömülü altyazıya eşitle"</string>
+    <string name="subtitle_sync_use_embedded_desc">"Videodaki altyazılarla eşleştirilen zamanlamaya dönün"</string>
+    <string name="subtitle_sync_disable">"Otomatik eşitlemeyi kapat"</string>
+    <string name="subtitle_sync_disable_desc">"Bu altyazıyı özgün zamanlamasıyla gösterin"</string>
+    <string name="subtitle_sync_enable">"Otomatik eşitlemeyi aç"</string>
+    <string name="subtitle_sync_enable_desc">"Bu altyazıyı yeniden eşitleyin"</string>
+    <string name="subtitle_sync_stat_source">"Eşitleme kaynağı"</string>
+    <string name="subtitle_sync_source_embedded">"Gömülü altyazılar"</string>
+    <string name="subtitle_sync_source_audio">"Ses"</string>
+    <string name="subtitle_sync_stat_offset">"Geçerli kaydırma"</string>
+    <string name="subtitle_sync_stat_offset_kept">"Ölçülen kaydırma (uygulanmadı)"</string>
+    <string name="subtitle_sync_stat_speed">"Hız düzeltmesi"</string>
+    <string name="subtitle_sync_stat_segments">"Farklı kaydırmalı bölümler"</string>
+    <string name="subtitle_sync_stat_coverage">"Eşleşen satırlar"</string>
+    <string name="subtitle_sync_stat_user_delay">"Sizin gecikmeniz"</string>
+    <string name="player_subtitles_turned_on">"Altyazı açık"</string>
+    <string name="player_subtitles_turned_off">"Altyazı kapalı"</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">"%d klip"</item>
+        <item quantity="other">"%d klip"</item>
+    </plurals>
+    <string name="music_settings_detail_hide_explicit">"Oynatma listelerinde, karıştırmada, radyoda ve sırada müstehcen olarak işaretli şarkıları atlar. Kaynağın işaretlemediği şarkılar yine çalınır."</string>
+    <string name="music_settings_hide_explicit">"Müstehcen Şarkıları Gizle"</string>
+    <string name="player_zoom_both">"Yakınlaştır"</string>
+    <string name="player_zoom_height">"Yükseklik"</string>
+    <string name="player_zoom_position_horizontal">"Yatay konum"</string>
+    <string name="player_zoom_position_vertical">"Dikey konum"</string>
+    <string name="player_zoom_remember">"Yakınlaştırmayı Her Dizide Hatırla"</string>
+    <string name="player_zoom_remember_sub">"Sonraki bölüm ayarladığınız yakınlaştırmayla açılır. Filmler de hatırlanır."</string>
+    <string name="player_zoom_reset">"Yakınlaştırmayı sıfırla"</string>
+    <string name="player_zoom_title">"Manuel Yakınlaştırma"</string>
+    <string name="player_zoom_unavailable_tunneling">"Tünelleme açıkken manuel yakınlaştırma kullanılamaz"</string>
+    <string name="player_zoom_width">"Genişlik"</string>
+    <string name="vod_downloads_title">"İndirilenler"</string>
+    <string name="youtube_continue_unavailable">"Bu YouTube videosu şu anda açılamadı."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Ana Ekranda İzlemeye Devam Et"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube sayfasında başlattığınız videoları Nuvio ana ekranında ayrı bir satırda gösterin."</string>
+    <string name="ambient_mode_music_subtitle">"Arka planda müzik çalarken ekran koruyucunun başlamasına izin verin"</string>
+    <string name="ambient_mode_music_title">"Müzik Sırasında Ekran Koruyucu"</string>
+    <string name="youtube_continue_watching">"İzlemeye Devam Et - nuTube"</string>
+    <string name="youtube_continue_watching_video">"YouTube videosu"</string>
+    <string name="sub_libass_mode">"Libass İşleme Modu"</string>
+    <string name="debrid_dialog_title">"Torbox API Anahtarı"</string>
+    <string name="debrid_stream_min_quality_title">"En Düşük Kalite"</string>
+    <string name="player_mark_link_not_working">"Ölü Bağlantı Olarak İşaretle"</string>
+    <string name="player_mark_dead_title">"Ölü bağlantı olarak işaretlensin mi?"</string>
+    <string name="player_mark_dead_message">"Bu bağlantı bu cihazda ölü olarak işaretlenecek. Kaynak listesinden çıkar ve en iyi kalite otomatik oynatma bundan sonra onu atlar. Bu cihazda geri alınamaz."</string>
+    <string name="player_mark_dead_confirm">"Ölü İşaretle"</string>
+    <string name="dead_link_title">"Bu Bağlantı Çalışmıyor"</string>
+    <string name="dead_link_body">"Bu video, yapımın olması gerekenden çok daha kısa; bu yüzden bir yer tutucu gibi görünüyor. Bir daha seçilmeyecek."</string>
+    <string name="dead_link_play_next_best">"Sıradaki En İyiyi Oynat"</string>
+    <string name="dead_link_keep_watching">"İzlemeye Devam Et"</string>
+    <string name="stream_play_best">En İyisini Oynat  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Bu cihaz için seçildi: %1$s oynatır</string>
+    <string name="stream_picked_speed">%1$s · internet yaklaşık %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">en fazla 1080p</string>
+    <string name="stream_picked_and">%1$s ve %2$s</string>
+    <string name="detail_finding_best_source">En iyi kaynak bulunuyor…</string>
+    <string name="detail_ring_bell_long">Zili aç: yeni bölümler Ana Sayfa\'da ve takviminizde</string>
+    <string name="poster_menu_ring_bell">Yeni bölümleri bildir</string>
+    <string name="hero_view_details">Ayrıntıları gör</string>
+    <string name="cw_dialog_not_today">Bugün değil</string>
+    <string name="cw_dialog_not_today_desc">Yarın Ana Sayfa\'ya döner.</string>
+    <string name="search_still_searching">Hâlâ aranıyor…</string>
+    <string name="search_looking_on_demand">On Demand film ve dizilerinize bakılıyor</string>
+    <string name="player_no_previous_video">Önceki video yok</string>
+    <string name="player_no_next_video">Sonraki video yok</string>
+    <string name="setup_adb_connect_intro">Geliştirici seçenekleri → Kablosuz hata ayıklama → Cihazı eşleme koduyla eşle bölümündeki eşleme adresini ve kodunu kullanın, ardından Kablosuz hata ayıklama ana ekranındaki adresle bağlanın (bağlantı noktası farklıdır). Aşağıda PORT yerine o bağlantı noktasını yazın.</string>
+    <string name="setup_adb_wireless">Kablosuz hata ayıklama (Android 11 ve üzeri)</string>
+    <string name="setup_adb_network">Ağ üzerinden hata ayıklama (eski TV\'ler, birçok Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Ana Sayfa satırlarınızdan, koleksiyon klasörlerinden ve kitaplık listelerinden oluşturulan kanallar: canlı TV gibi yapımları arka arkaya oynatır</string>
+    <string name="home_poster_dialog_subtitle">İçerik işlemleri</string>
+    <string name="trakt_unaired_hidden">Gizli</string>
+    <string name="profile_pin_unlock_action">Kilidi aç</string>
+    <string name="subtitle_on">Açık</string>
+    <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
+    <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
+    <string name="profile_subtitle">Bu hesaptaki kullanıcı profillerini yönetin</string>
+    <string name="profile_title">Profiller</string>
+    <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
+    <string name="settings_integration">Entegrasyonlar</string>
 </resources>

@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Manage VOD Groups</string>
     <string name="iptv_od_fix_scope">Its poster, artwork and details, and what it opens</string>
     <string name="iptv_od_all_playlists">All playlists</string>
-    <string name="iptv_od_show_from">SHOW ON DEMAND FROM</string>
+    <string name="iptv_od_show_from">Show On Demand From</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Hidden for this profile</string>
     <string name="iptv_od_pl_both">Movies &amp; series</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Loading details…</string>
     <string name="iptv_od_choose_version">Choose a version</string>
     <string name="iptv_od_play">Play</string>
-    <string name="iptv_od_play_version">Play · %1$s</string>
     <string name="iptv_od_season">Season %1$d</string>
     <string name="iptv_od_no_episodes">The provider didn\'t list any episodes.</string>
     <string name="iptv_od_download">Download</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Saving to %1$s</string>
     <string name="iptv_od_saving_to_free">Saving to %1$s · %2$s free</string>
     <string name="iptv_od_choose_dl_folder">Choose Download Folder</string>
-    <string name="iptv_od_change_folder">Change Folder</string>
     <string name="iptv_od_no_downloads">No downloads yet</string>
     <string name="iptv_od_no_downloads_folder">Choose a download folder, then download movies and episodes from On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Movies and episodes you download from On Demand appear here.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Queue</string>
     <string name="iptv_od_no_movies">No movies saved yet.</string>
     <string name="iptv_od_no_episodes_saved">No episodes downloaded yet.</string>
-    <string name="iptv_od_queue_empty">Nothing waiting. Downloads that are waiting or didn\'t finish show here.</string>
     <string name="iptv_od_remove_all_of">Remove all of %1$s?</string>
     <string name="iptv_od_episode_count">Episodes: %1$d</string>
     <string name="iptv_od_episodes_with_files">Episodes: %1$d, with their saved files</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Saved · %1$s</string>
     <string name="iptv_od_download_failed">Download failed</string>
     <string name="iptv_od_progress">%1$s of %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Episode</string>
     <string name="iptv_od_movie">Movie</string>
     <string name="iptv_od_ok_retry">OK to retry</string>
     <string name="iptv_od_waiting">Waiting</string>
@@ -101,17 +97,17 @@
     <string name="iptv_od_size">Size · %1$s</string>
     <string name="iptv_od_download_q">Download?</string>
     <string name="iptv_od_folder_write_failed">Couldn\'t write to this folder. Reconnect the drive or choose another folder.</string>
-    <string name="iptv_od_selected_folder">Selected folder</string>
+    <string name="iptv_od_selected_folder">Selected Folder</string>
     <string name="iptv_od_no_access">The device didn\'t grant access. Choose a writable folder.</string>
     <string name="iptv_od_allow_files">Allow file access to browse attached drives.</string>
-    <string name="iptv_od_dl_folder">Download folder</string>
+    <string name="iptv_od_dl_folder">Download Folder</string>
     <string name="iptv_od_dl_folder_hint">Choose where to save new movies and episodes.</string>
-    <string name="iptv_od_choose_folder">Choose folder</string>
-    <string name="iptv_od_use_browse">Use Browse drives on this TV.</string>
-    <string name="iptv_od_no_picker">This TV does not provide a folder picker.</string>
-    <string name="iptv_od_browse_drives">Browse drives</string>
+    <string name="iptv_od_choose_folder">Choose Folder</string>
+    <string name="iptv_od_use_browse">Use Browse Drives on this device.</string>
+    <string name="iptv_od_no_picker">This device does not provide a folder picker.</string>
+    <string name="iptv_od_browse_drives">Browse Drives</string>
     <string name="iptv_od_browse_drives_hint">Internal storage, SD card or USB drive</string>
-    <string name="iptv_od_no_file_settings">This TV didn\'t open file access settings.</string>
+    <string name="iptv_od_no_file_settings">This device didn\'t open file access settings.</string>
     <string name="iptv_od_err_choose_episode">Choose an episode to download.</string>
     <string name="iptv_od_err_episode_playlist">Choose an episode from this playlist.</string>
     <string name="iptv_od_err_choose_folder">Choose a download folder first.</string>
@@ -172,7 +168,7 @@
     <string name="iptv_od_move_choose_hint">A folder on a USB stick or drive you\'ve plugged in</string>
     <string name="iptv_od_move_subtitle">%1$d saved · %2$s · now on %3$s</string>
     <string name="iptv_od_move_none_here">No other folders are plugged in. Choose a folder on a USB stick or drive.</string>
-    <string name="iptv_od_move_this_device">This device</string>
+    <string name="iptv_od_move_this_device">This Device</string>
     <string name="iptv_od_move_busy">Downloads are already being moved. Wait for that to finish or stop it first.</string>
     <string name="iptv_od_move_nothing">Nothing to move: these are already on %1$s.</string>
     <string name="iptv_od_move_not_connected">%1$s isn\'t connected or can\'t be written to.</string>
@@ -203,4 +199,21 @@
     <string name="iptv_on_demand_kind_series">"Series"</string>
     <string name="iptv_on_demand_kind_movie">"Movie"</string>
     <string name="iptv_od_dl_folder_failed">"Couldn\'t open the download folder."</string>
+    <string name="iptv_od_adding_genres">"Adding genres… %1$s to go"</string>
+    <string name="iptv_od_find_in">Find in On Demand</string>
+    <string name="iptv_od_find_none">Nothing found. Try a shorter name, or the name your provider uses.</string>
+    <string name="iptv_od_err_link">The source returned HTTP %1$d. Choose the source again to get a new link.</string>
+    <string name="iptv_od_err_transfer">The connection was interrupted. Retry the download or choose another source.</string>
+    <string name="iptv_od_err_write">Could not save the download. Check free space and reconnect the drive or network folder.</string>
+    <string name="iptv_ondemand_adding_genres">Adding genres… %1$,d to go</string>
+    <string name="iptv_ondemand_other_category">Other</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standard</string>
+    <string name="iptv_ondemand_episode_number">Episode %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Your provider has this title more than once.</string>
+    <string name="iptv_od_on_demand">On Demand</string>
+    <string name="iptv_od_header">On Demand</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Couldn\'t open the download folder.</string>
 </resources>

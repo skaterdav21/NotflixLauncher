@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">个人资料与同步</string>
+    <string name="settings_sharing_title">账户 &amp; 个人资料</string>
     <string name="sharing_subtitle">选择每个设置适用于哪些个人资料，以及哪些设置同步到你的其他设备。</string>
     <string name="sharing_copy_subtitle">将选定的设置一次性复制到其他个人资料。任何更改前都会先让你确认。</string>
     <string name="sharing_back">返回</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">应用复制</string>
     <string name="sharing_managed_separately">单独管理</string>
     <string name="sharing_use_for">此设置用于</string>
-    <string name="sharing_use_for_device_wide">此电视上的所有个人资料已相同。</string>
+    <string name="sharing_use_for_device_wide">此设备上的所有个人资料已相同。</string>
     <string name="sharing_use_for_note">所有个人资料共享一个值。设为“此个人资料”的会保留自己的值。</string>
     <string name="sharing_all_profiles">所有个人资料</string>
     <string name="sharing_this_profile">此个人资料</string>
-    <string name="sharing_kept_on_device">仅保存在此电视上</string>
+    <string name="sharing_kept_on_device">仅保存在此设备上</string>
     <string name="sharing_sync_devices">同步到其他设备</string>
     <string name="sharing_sync_performance_note">默认关闭，需手动开启：它可能影响速度、内存、存储或此电视可播放的内容。</string>
     <string name="sharing_sync_note">将此设置发送到你的其他电视和手机上的同一个人资料。</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">按名称查找设置。</string>
     <string name="sharing_search_hint">设置名称</string>
     <string name="sharing_search_confirm">搜索</string>
-    <string name="sharing_device_only">仅此电视</string>
+    <string name="sharing_device_only">仅此设备</string>
     <string name="sharing_syncs">会同步</string>
     <string name="sharing_no_sync">不同步</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">设置</string>
     <string name="sharing_group_sync">同步到你的其他设备</string>
     <string name="sharing_group_sync_off">设置同步已关闭。在 Live TV 设置中开启后即可在设备间同步。</string>
-    <string name="sharing_group_profiles">此电视上的个人资料</string>
+    <string name="sharing_group_profiles">此设备上的个人资料</string>
     <string name="sharing_group_settings">所有设置</string>
     <string name="sharing_part_open">选择单个设置</string>
     <string name="sharing_part_whole">同步全部</string>
     <string name="sharing_choose_what_syncs">选择同步内容</string>
-    <string name="sharing_choose_what_syncs_summary">打开“个人资料与同步”，在那里也可以选择单个设置。</string>
+    <string name="sharing_choose_what_syncs_summary">打开“账户 &amp; 个人资料”，在那里也可以选择单个设置。</string>
     <string name="sharing_choose_settings">选择设置…</string>
-    <string name="sharing_choose_settings_summary">在“设置 › 个人资料与同步”中只复制部分设置。</string>
+    <string name="sharing_choose_settings_summary">在“设置 › 账户 &amp; 个人资料”中只复制部分设置。</string>
     <string name="sharing_err_main_profile_change">打开主个人资料以更改其他个人资料。</string>
     <string name="sharing_err_profile_removed">此个人资料已被移除。</string>
     <string name="sharing_err_not_saved">无法保存设置。</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">复制过程中账户或个人资料发生了变化。</string>
     <string name="sharing_err_busy">设置正在恢复或复制中。请重试。</string>
     <string name="sharing_err_try_again">你的选择在此期间发生了变化。请重试。</string>
-    <string name="sharing_err_not_saved_device">无法在此电视上保存你的选择。</string>
+    <string name="sharing_err_not_saved_device">无法在此设备上保存你的选择。</string>
     <string name="sharing_selected_count">已选 %1$d 项</string>
     <string name="sharing_parts_on">%2$d 项中已开启 %1$d 项</string>
     <string name="sharing_cat_profiles">个人资料与家长控制</string>
     <string name="sharing_cat_channels">Live TV 与频道</string>
     <string name="sharing_cat_guide">节目指南与回看</string>
     <string name="sharing_cat_sports">运动</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">主页、菜单与日历</string>
     <string name="sharing_cat_playback">播放</string>
     <string name="sharing_cat_appearance">外观与无障碍</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">主页与发现</string>
     <string name="sharing_sec_home_menu_calendar">主页、菜单与日历</string>
     <string name="sharing_sec_image_memory_rendering">图像内存与渲染</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Live TV 播放</string>
     <string name="sharing_sec_memory">内存</string>
     <string name="sharing_sec_multiview">多画面</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">全屏焦点区块背景（现代布局）</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">从观看进度最远的剧集生成下一集</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">优先使用扩展详情而非内置详情</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">随机剧集按钮</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">在搜索中显示发现</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">在下一集中显示未播出剧集</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">从观看进度最远的剧集生成下一集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">评分来源</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">发现目录</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">在详情页面显示评论</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">在下一集中显示未播出剧集（Trakt）</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl 动漫 ID 偏好</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Live TV 行长度</string>
     <string name="sharing_f_live_home_row_opens_guide">Live TV 行打开节目指南</string>
     <string name="sharing_f_live_home_row_playlist_names">Live TV 行上的播放列表名称</string>
-    <string name="sharing_f_live_home_row_show_next">\"显示下一个节目\"</string>
+    <string name="sharing_f_live_home_row_show_next">"显示下一个节目"</string>
     <string name="sharing_f_live_home_row_sort">Live TV 行顺序</string>
     <string name="sharing_f_live_home_row_source">Live TV 行来源</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">音量增强（dB）</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">音频输出声道</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">倒回缓冲（毫秒）</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"让应用决定缓冲区大小\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"让应用决定缓冲区大小"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">缓冲引擎</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">播放前缓冲（毫秒）</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">卡顿后缓冲（毫秒）</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">低画质流分组</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">流画质规则</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">复用上次链接的时长（小时）</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"移除 HDR10+ 数据\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"移除 HDR10+ 数据"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">目标缓冲内存</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">隧道表面填充</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">隧道模式</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">插件</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">首选 debrid 服务</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API 密钥</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API 密钥</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API 密钥</string>
     <string name="sharing_f_profile_plugin_settings_repositories">插件仓库</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">刮削器设置</string>
@@ -677,4 +676,42 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 项设置</item>
     </plurals>
+    <string name="sharing_page_subtitle">此设备上的个人资料、与其他设备的同步以及备份，都在一处。</string>
+    <string name="sharing_section_profiles">个人资料</string>
+    <string name="sharing_section_profiles_summary">管理个人资料并在它们之间复制设置</string>
+    <string name="sharing_manage_profiles_summary">添加、编辑、删除和锁定个人资料。</string>
+    <string name="sharing_section_backups">备份</string>
+    <string name="sharing_section_choices">每项设置的选择</string>
+    <string name="sharing_section_choices_summary">哪些设置在个人资料间共享，哪些会同步</string>
+    <string name="sharing_more">更多</string>
+    <string name="sharing_copy_choose_label">要复制的设置</string>
+    <string name="sharing_drive_disconnect">停止使用 Google 云端硬盘</string>
+    <string name="live_sync_shortcut_title">同步和备份</string>
+    <string name="live_sync_shortcut_on">同步已开启</string>
+    <string name="live_sync_shortcut_off">同步已关闭</string>
+    <string name="live_sync_shortcut_opens">打开 设置 › 个人资料与同步</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER 跟随图标颜色"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">包含隐藏的分组</string>
+    <string name="sharing_err_dest_removed">目标资料已被删除。请重新选择目标。</string>
+    <string name="sharing_err_profile_changed_review">资料已更改。请重新检查副本。</string>
+    <string name="sharing_err_dest_profile_removed">目标资料已被删除。</string>
+    <string name="sharing_err_playback_backup_restore">播放设置备份无法恢复。请检查相关设置。</string>
+    <string name="sharing_group_all">此组中的所有设置</string>
+    <string name="sharing_group_all_note">一次更改此组中的所有设置。只保存在此设备上的设置不会更改。</string>
+    <string name="sharing_value_mixed">不一致</string>
+    <string name="sharing_sec_playlists">播放列表</string>
+    <string name="sharing_sec_backup_channels">备用频道</string>
+    <string name="sharing_sec_channel_list_look">频道列表外观</string>
+    <string name="sharing_sec_play_bar">播放栏和快捷频道</string>
+    <string name="sharing_sec_search">搜索</string>
+    <string name="sharing_sec_start_up">启动和换台</string>
+    <string name="sharing_sec_tv_home_screen">电视主屏幕</string>
+    <string name="sharing_sec_audio_output">音频输出</string>
+    <string name="sharing_sec_video_hdr">视频和 HDR</string>
+    <string name="sharing_sec_sources_autoplay">来源、自动播放和下一集</string>
+    <string name="sharing_sec_subtitle_look">字幕外观</string>
+    <string name="sharing_f_live_search_start_guide">从节目指南搜索的标签页</string>
+    <string name="sharing_f_live_search_start_ondemand">从点播搜索的标签页</string>
+    <string name="sharing_f_live_search_everything_catalog">“全部”包含电影和剧集</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTube 上方的分隔线</string>
 </resources>

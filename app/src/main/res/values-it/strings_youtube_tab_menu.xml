@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Nascondi"</string>
+    <string name="nutube_tab_hide_description">"Ripristinala in Impostazioni › nuTube › Schede visibili"</string>
+    <string name="nutube_tab_move_hint">"Usa sinistra e destra per spostarla, poi premi OK per lasciarla"</string>
+</resources>

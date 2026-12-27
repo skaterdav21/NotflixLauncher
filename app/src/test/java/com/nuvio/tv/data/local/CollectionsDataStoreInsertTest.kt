@@ -141,8 +141,8 @@ class CollectionsDataStoreInsertTest {
         val committed="""[{"id":"saved","title":"Saved collection","folders":[]}]"""
         val dataDirectory=java.io.File(directory,"datastore").apply{mkdirs()}
         val primary=java.io.File(dataDirectory,"collections_p2.preferences_pb")
-        primary.sink().buffer().use { PreferencesSerializer.writeTo(preferencesOf(key to "[]"),it) }
-        factory.writeShadowCopy("collections_p2",preferencesOf(key to committed))
+        primary.sink().buffer().use { PreferencesSerializer.writeTo(preferencesOf(key to committed),it) }
+        factory.writeShadowCopy("collections_p2",skipIfUpToDate=false)
         primary.writeBytes(byteArrayOf(0)) // Invalid protobuf; recovery must read the shadow copy.
         assertEquals(committed,raw())
     }

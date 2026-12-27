@@ -30,6 +30,8 @@ public interface ContentService {
     MediaGroup getGroup(String reloadPageKey);
     /** Opens a playlist by its id, for cards that carry no continuation key. */
     MediaGroup getPlaylist(String playlistId);
+    /** One tab of a channel's page (Videos, Shorts, Playlists), by the tab's own key. Null when it has nothing. */
+    MediaGroup getChannelTab(String channelId, String params);
     MediaGroup continueGroup(MediaGroup mediaGroup);
     void enableHistory(boolean enable);
     void clearHistory();

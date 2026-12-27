@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Sve</string>
+    <string name="nutube_search_videos">Videozapisi</string>
+    <string name="nutube_subs_all">Sve</string>
+    <string name="nutube_subs_az">A–Ž</string>
+    <string name="nutube_subs_latest">Najnovije</string>
+    <string name="nutube_subs_latest_videos">Najnoviji videozapisi</string>
+    <string name="nutube_subs_most_relevant">Najrelevantnije</string>
+    <string name="nutube_like">Sviđa mi se</string>
+    <string name="nutube_video_actions">Radnje za video, komentari i popisi</string>
+    <string name="media_music_open_failed">Glazbu nije moguće otvoriti. Pokušaj ponovno.</string>
+    <string name="nutube_comment_likes">Oznake sviđa mi se</string>
+    <string name="nutube_comment_liked">Ovo ti se sviđa</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s odgovor</item>
+        <item quantity="few">%1$s odgovora</item>
+        <item quantity="other">%1$s odgovora</item>
+    </plurals>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Pridať z telefónu"</string>
+    <string name="vpn_phone_send">"Odoslať do televízora"</string>
+    <string name="vpn_phone_add_detail">"Naskenujte QR kód a v telefóne vyberte WireGuard .conf, OpenVPN .ovpn alebo ZIP s certifikátmi"</string>
+    <string name="vpn_phone_dialog_title">"Pridať profil VPN z telefónu"</string>
+    <string name="vpn_phone_steps">"1. Pripojte telefón k rovnakej Wi‑Fi ako tento televízor.\n2. Naskenujte kód fotoaparátom telefónu.\n3. Vyberte súbor a ťuknite na Poslať do TV."</string>
+    <string name="vpn_phone_no_network">"Pripojte televízor k domácej Wi‑Fi alebo sieti a pridajte profil VPN z telefónu."</string>
+    <string name="vpn_phone_waiting">"Čaká sa na váš telefón…"</string>
+    <string name="vpn_phone_received_tv">"Profil prijatý. Ukladá sa…"</string>
+    <string name="vpn_phone_title">"Pridať profil VPN"</string>
+    <string name="vpn_phone_heading">"Poslať profil VPN do televízora"</string>
+    <string name="vpn_phone_instructions">"Vyberte WireGuard .conf, OpenVPN .ovpn alebo ZIP s certifikátmi od poskytovateľa VPN. Televízor ho skontroluje a uloží zašifrovaný."</string>
+    <string name="vpn_phone_choose">"Vybrať súbor"</string>
+    <string name="vpn_phone_received">"Odoslané. Pozrite sa na televízor."</string>
+    <string name="vpn_phone_too_large">"Súbor je príliš veľký. Profily VPN majú menej ako 1 MB."</string>
+    <string name="vpn_phone_nothing">"Najprv vyberte súbor."</string>
+    <string name="vpn_phone_private_note">"Súbor obsahuje vaše kľúče VPN. Ide priamo do televízora a nikde inde sa neukladá."</string>
+</resources>

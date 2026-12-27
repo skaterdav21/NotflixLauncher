@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_kind_show">"காட்டு"</string>
+    <string name="iptv_gt_read_down">"▼  மேலும் படிக்கக் கீழே"</string>
+    <string name="iptv_gt_read_up">"▲  திரும்ப மேலே"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  படிக்க மேலே / கீழே"</string>
+    <string name="iptv_gt_recording">"பதிவாகிறது"</string>
+    <string name="iptv_gt_hours_part">"%1$s மணி"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d பட்டியல்"</item>
+        <item quantity="other">"%1$d பட்டியல்கள்"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%2$d இல் %1$d தேர்ந்தது"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. உங்கள் ஃபோனை இந்த TV இருக்கும் அதே Wi-Fi இல் இணைக்கவும்.\n2. ஃபோன் கேமராவால் குறியீட்டை ஸ்கேன் செய்யவும்.\n3. லோகோவின் இணைய முகவரியை ஒட்டி TV க்கு அனுப்பு என்பதைத் தட்டவும்."</string>
+    <string name="iptv_gt_updating">"Live TV புதுப்பிக்கிறது…"</string>
+    <string name="iptv_gt_from_time">"%1$s முதல்"</string>
+    <string name="iptv_gt_live_time">"நேரலை %1$s"</string>
+    <string name="iptv_gt_behind_live">"நேரலைக்குப் பின் %1$s"</string>
+    <string name="iptv_gt_key_back">"பின்"</string>
+    <string name="iptv_gt_key_switch_list">"பட்டியல் மாற்று"</string>
+    <string name="iptv_gt_key_pick_list">"பட்டியல் தேர்"</string>
+    <string name="iptv_gt_key_next_list">"அடுத்த பட்டியல்"</string>
+    <string name="iptv_gt_key_games">"ஆட்டங்கள்"</string>
+    <string name="iptv_gt_key_channels">"சேனல்கள்"</string>
+    <string name="iptv_gt_key_game_info">"ஆட்டத் தகவல் அல்லது சேனல் தேர்"</string>
+    <string name="iptv_gt_key_watch">"பார்"</string>
+    <string name="iptv_gt_key_close_row">"வரிசையை மூடு"</string>
+    <string name="iptv_gt_now_watching">"●  இப்போது பார்ப்பது: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s ஐ இப்போது இயக்க முடியாது"</string>
+    <string name="iptv_gt_last_channel">"கடைசிச் சேனல்"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" தன் நேர மண்டலத்தைச் சொல்லவில்லை, எனவே மறுஒளிபரப்புகள் தவறான நேரத்தில் தொடங்கலாம். அமைப்புகளில் பிளேலிஸ்ட் மெனுவில் Catch-up நேர மண்டலத்தில் அதைத் தேர்ந்தெடுக்கவும்"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d ch"</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">Deportes</string>
+    <string name="remote_no_previous_channel">Mira otro canal primero.</string>
+    <string name="remote_button_stop">Detener</string>
+    <string name="remote_action_next_channel">Canal siguiente</string>
+    <string name="remote_action_previous_channel">Canal anterior de la lista</string>
+</resources>

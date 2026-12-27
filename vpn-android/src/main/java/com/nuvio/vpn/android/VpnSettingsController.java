@@ -306,6 +306,48 @@ public final class VpnSettingsController {
         });
     }
 
+    /**
+     * Imports a profile a phone sent to the TV (Add From Your Phone). The bytes stay in memory and
+     * are wiped once read. OpenVPN when the name ends in .ovpn or .zip, or the text has no
+     * WireGuard [Interface] section; WireGuard otherwise.
+     */
+    public void importProfileBytes(byte[] data, String fileName) {
+        if (state.busy || data == null) return;
+        String name = fileName == null ? "" : fileName.trim();
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
+        boolean openVpn;
+        if (lower.endsWith(".ovpn") || lower.endsWith(".zip")) openVpn = true;
+        else if (lower.endsWith(".conf")) openVpn = false;
+        else openVpn = !new String(data, 0, Math.min(data.length, 64 * 1024), java.nio.charset.StandardCharsets.UTF_8)
+                .contains("[Interface]");
+        ProfileImport.Protocol protocol = openVpn ? ProfileImport.Protocol.OPENVPN : ProfileImport.Protocol.WIREGUARD;
+        publish(new State(true, true, state.shared, state.allowLan, state.mode, state.profiles,
+                text(R.string.vpn_profiles_importing), false, null));
+        run(() -> {
+            int message = R.string.vpn_profiles_imported;
+            boolean failed = false;
+            String reason = null;
+            String prompt = null;
+            try (InputStream input = new java.io.ByteArrayInputStream(data)) {
+                try (ProfileImport.Candidate candidate = ProfileImport.read(input, protocol)) {
+                    if (protocol == ProfileImport.Protocol.WIREGUARD) WireGuardProfiles.parse(candidate);
+                    String id = java.util.UUID.randomUUID().toString();
+                    if (protocol == ProfileImport.Protocol.OPENVPN && OpenVpnSession.evaluate(candidate.copyContents()) == 2)
+                        prompt = id;
+                    store.save(id, cleanName(name, protocol), candidate);
+                }
+            } catch (Exception | LinkageError e) {
+                message = R.string.vpn_profiles_import_failed;
+                failed = true;
+                reason = importFailureReason(e);
+                prompt = null;
+            } finally {
+                java.util.Arrays.fill(data, (byte) 0);
+            }
+            refreshWith(message, failed, reason, prompt);
+        });
+    }
+
     /** Plain reason for a failed import. Only fixed app messages are shown, never file contents. */
     private String importFailureReason(Throwable e) {
         if (e instanceof LinkageError) return text(R.string.vpn_import_reason_engine);
@@ -340,8 +382,12 @@ public final class VpnSettingsController {
         try (Cursor cursor = app.getContentResolver().query(uri, new String[] {OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (cursor != null && cursor.moveToFirst()) name = cursor.getString(0);
         } catch (Exception ignored) { /* Display names are optional/untrusted metadata. */ }
+        return cleanName(name, protocol);
+    }
+
+    private static String cleanName(String name, ProfileImport.Protocol protocol) {
         if (name != null) {
-            name = name.replaceFirst("(?i)\\.(ovpn|conf)$", "")
+            name = name.replaceFirst("(?i)\\.(ovpn|conf|zip)$", "")
                     .replaceAll("[^\\p{L}\\p{N} ._()-]", "_").trim();
             if (name.length() > 60) name = name.substring(0, 60);
         }

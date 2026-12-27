@@ -23,4 +23,10 @@
     <string name="iptv_recordings_watched">Переглянуто</string>
     <string name="iptv_recordings_new">НОВЕ</string>
     <string name="iptv_recordings_breadcrumb">Записи  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"І ще %d запис триває"</item>
+        <item quantity="few">"І ще %d записи тривають"</item>
+        <item quantity="many">"І ще %d записів триває"</item>
+        <item quantity="other">"І ще %d запису триває"</item>
+    </plurals>
 </resources>

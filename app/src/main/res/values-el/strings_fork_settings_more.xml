@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Διακομιστής"</string>
+    <string name="music_mx_emby_username">"Όνομα χρήστη"</string>
+    <string name="music_mx_emby_password">"Κωδικός πρόσβασης"</string>
+    <string name="music_mx_connecting">"Σύνδεση…"</string>
+    <string name="music_mx_connect">"Σύνδεση"</string>
+    <string name="music_mx_cancel">"Ακύρωση"</string>
+    <string name="music_mx_disconnect">"Αποσύνδεση"</string>
+    <string name="music_mx_open">"Ανοιχτό"</string>
+    <string name="music_mx_setup">"Ρύθμιση"</string>
+    <string name="music_mx_off">"Ανενεργό"</string>
+    <string name="music_mx_on">"Ενεργό"</string>
+    <string name="music_mx_h_playback">"Αναπαραγωγή"</string>
+    <string name="music_mx_h_downloads">"Λήψεις"</string>
+    <string name="music_mx_h_home">"Αρχική"</string>
+    <string name="launcher_mx_save">"Αποθήκευση"</string>
+    <string name="launcher_mx_close">"Κλείσιμο"</string>
+    <string name="music_mx_emby_couldnt_connect">"Δεν ήταν δυνατή η σύνδεση."</string>
+    <string name="music_mx_emby_title">"Μουσική Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Συνδέεται στον διακομιστή σας και δείχνει τα άλμπουμ του στη Βιβλιοθήκη. Ο κωδικός χρησιμοποιείται μία φορά και δεν αποθηκεύεται, κρατάμε μόνο το διακριτικό πρόσβασης."</string>
+    <string name="music_mx_emby_connected">"Συνδέθηκε στο %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Η μουσική σας σε διακομιστή Emby ή Jellyfin. Τα βίντεο αυτών των διακομιστών είναι στις Πηγές, εδώ προστίθεται η μουσική τους."</string>
+    <string name="music_mx_gapless">"Χωρίς κενά"</string>
+    <string name="music_mx_fade">"Μετάβαση %1$dδ"</string>
+    <string name="music_mx_eq_detail">"Ισοσταθμιστής επτά ζωνών · Προφίλ μουσικής"</string>
+    <string name="music_mx_eq_hint">"Επιλέξτε ζώνη και πατήστε Πάνω/Κάτω για ρύθμιση · Το OK την επαναφέρει"</string>
+    <string name="music_mx_h_sound">"Ήχος"</string>
+    <string name="music_mx_h_timer">"Χρονοδιακόπτης"</string>
+    <string name="music_mx_quality_detail">"%1$s · ισχύει για νέες λήψεις."</string>
+    <string name="music_mx_folder_title">"Αποθήκευση αντιγράφων σε φάκελο"</string>
+    <string name="music_mx_folder_on">"Ενεργό · οι νέες λήψεις αντιγράφονται και εδώ"</string>
+    <string name="music_mx_folder_off">"Ανενεργό · επιλέξτε φάκελο για να έχετε τις λήψεις και εκτός εφαρμογής"</string>
+    <string name="music_mx_folder_stop">"Διακοπή αποθήκευσης αντιγράφων στον φάκελο"</string>
+    <string name="music_mx_folder_stop_detail">"Οι λήψεις μένουν στην εφαρμογή. Τα αρχεία που έχουν ήδη αντιγραφεί διατηρούνται."</string>
+    <string name="launcher_mx_tab_order_hint">"Επιλέξτε καρτέλα με Πάνω και Κάτω. Πατήστε OK για να την πιάσετε, μετακινήστε την και OK για να την αφήσετε. Πίσω όταν τελειώσετε."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Μετονομασία στο πλευρικό μενού"</string>
+    <string name="launcher_mx_menu_name_title">"Όνομα στο πλευρικό μενού"</string>
+    <string name="launcher_mx_use_app_name">"Χρήση του ονόματος της εφαρμογής"</string>
+    <string name="music_mx_timer_minutes">"%1$dλ"</string>
+</resources>

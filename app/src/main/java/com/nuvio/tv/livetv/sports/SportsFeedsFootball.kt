@@ -108,6 +108,7 @@ internal fun SportsFeeds.Companion.parseFootballLeague(league: League, raw: Stri
                 source = EventSource.FIXTURES,
                 endMs = end,
                 note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) sportsText(R.string.sportsui_time_tbc) else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
+                noteCode = if (!hasTime && now < start + DATE_ONLY_OVER_MS) "tbc" else null,
                 about = e.str("about"),
                 // A race's finishing order (or a fight card's results), once it's in.
                 standings = e.optJSONArray("results")?.let { r ->
@@ -152,11 +153,33 @@ internal fun SportsFeeds.Companion.parseFootballLeague(league: League, raw: Stri
                 GameState.OFF -> e.str("status") ?: sportsText(R.string.sportsui_postponed)
                 GameState.PRE -> null
             },
+            statusCode = when (state) {
+                GameState.LIVE -> {
+                    val feed = e.str("status")
+                    when {
+                        feed == null -> "live"
+                        feed.trim().equals("Live", ignoreCase = true) -> "live"
+                        else -> null
+                    }
+                }
+                GameState.POST -> "ft"
+                GameState.OFF -> {
+                    val feed = e.str("status")
+                    when {
+                        feed == null -> "postponed"
+                        feed.trim().equals("Postponed", ignoreCase = true) -> "postponed"
+                        else -> null
+                    }
+                }
+                GameState.PRE -> null
+            },
             away = if (done) a.copy(winner = aS!! > hs!!) else a,
             home = if (done) h.copy(winner = hs!! > aS!!) else h,
             source = EventSource.FIXTURES,
             endMs = start + league.minutes * 60_000L,
-            note = if (!hasTime) sportsText(R.string.sportsui_time_tbc) else null
+            note = if (!hasTime) "Time to be confirmed" else null,
+            noteCode = if (!hasTime) "tbc" else null,
+            round = round
         )
     }
     return out
@@ -186,12 +209,15 @@ internal fun SportsFeeds.Companion.tsdbSummary(raw: String, ev: SportsEvent): JS
             val home = m.optBoolean("home")
             if (home) hs++ else aS++
             val who = m.str("player") ?: kind
-            val text = who + (m.str("assist")?.let { " (assist: $it)" } ?: "") +
+            val assist = m.str("assist")
+            val text = who +
                 (detail.takeIf { it.isNotBlank() && !it.equals("Normal Goal", true) }?.let { " · $it" } ?: "")
-            plays.put(JSONObject()
+            val play = JSONObject()
                 .put("clock", JSONObject().put("displayValue", m.str("min")?.let { "$it'" } ?: ""))
                 .put("team", JSONObject().put("abbreviation", if (home) homeAbbr else awayAbbr))
-                .put("text", text).put("awayScore", aS).put("homeScore", hs))
+                .put("text", text).put("awayScore", aS).put("homeScore", hs)
+            assist?.let { play.put("assist", it) }
+            plays.put(play)
         }
     }
     out.put("scoringPlays", plays)

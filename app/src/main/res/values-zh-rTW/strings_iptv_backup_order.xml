@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"播放清單和外掛順序"</string>
     <string name="iptv_backup_order_sources_hint">"箭頭移動一項；新的放在最後"</string>
     <string name="iptv_backup_order_qualities">"畫質順序"</string>
-    <string name="iptv_backup_order_qualities_hint">"如果這台電視播放 4K 卡頓，把 FHD 放到 4K 上面"</string>
+    <string name="iptv_backup_order_qualities_hint">"如果此裝置播放 4K 卡頓，把 FHD 放到 4K 上面"</string>
     <string name="iptv_backup_order_quality_unknown">"名稱中沒有畫質"</string>
     <string name="iptv_backup_order_reset">"恢復預設順序"</string>
     <string name="iptv_backup_order_no_sources">"還沒有播放清單或外掛"</string>

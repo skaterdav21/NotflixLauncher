@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Tắt"</string>
+    <string name="dual_sub_size">"Dung lượng"</string>
+    <string name="dual_sub_color">"Màu sắc"</string>
+    <string name="dual_sub_color_white">"Trắng"</string>
+    <string name="dual_sub_title">"Phụ đề thứ hai"</string>
+    <string name="dual_sub_slot_1">"Phụ đề 1"</string>
+    <string name="dual_sub_slot_2">"Phụ đề 2"</string>
+    <string name="dual_sub_same_as_main">"Giống phụ đề chính"</string>
+    <string name="dual_sub_color_soft_yellow">"Vàng nhạt"</string>
+    <string name="dual_sub_color_grey">"Xám"</string>
+    <string name="dual_sub_above_main">"Trên phụ đề chính"</string>
+    <string name="dual_sub_top">"Đầu màn hình"</string>
+    <string name="dual_sub_auto">"Tự động hiện"</string>
+    <string name="dual_sub_auto_desc">"Bật phụ đề thứ hai bằng ngôn ngữ này khi video có sẵn"</string>
+    <string name="dual_sub_settings_desc">"Hiện cùng phụ đề chính với kiểu riêng. Chọn trong menu phụ đề của trình phát, ở thẻ Phụ đề 2. Chỉ dành cho ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Vàng"</string>
+    <string name="dual_sub_color_cyan">"Xanh lơ"</string>
+    <string name="dual_sub_color_green">"Xanh lá"</string>
+    <string name="dual_sub_position">"Vị trí"</string>
+</resources>

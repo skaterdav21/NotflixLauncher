@@ -30,9 +30,6 @@ dependencies {
         exclude(group = "com.squareup.okhttp3", module = "okhttp")
     }
 
-    implementation("org.chromium.net:cronet-api:105.5195.68")
-    implementation("org.chromium.net:cronet-embedded:105.5195.68")
-
     implementation("com.google.code.gson:gson:2.10.1")
     api("io.reactivex.rxjava2:rxandroid:2.1.1")
     api("io.reactivex.rxjava2:rxjava:2.2.21")

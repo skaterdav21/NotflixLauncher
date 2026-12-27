@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">曲の保存先</string>
+    <string name="music_dl_save_songs_hint">ダウンロードした曲の保存先です。専用フォルダを選ばない場合は、ほかのダウンロードと同じ場所になります。</string>
+    <string name="music_dl_downloaded">ダウンロード済み</string>
+    <string name="music_dl_downloading_pct">ダウンロード中 %1$d%%</string>
+    <string name="music_dl_on_this_tv">このテレビ内</string>
+    <string name="music_dl_remove_album">%2$sのダウンロード済みの曲%1$d件を削除します。</string>
+    <string name="music_dl_local_subtitle">ダウンロードした曲と、このテレビやUSBドライブの音楽</string>
+    <plurals name="music_dl_songs">
+        <item quantity="other">%d曲</item>
+    </plurals>
+</resources>

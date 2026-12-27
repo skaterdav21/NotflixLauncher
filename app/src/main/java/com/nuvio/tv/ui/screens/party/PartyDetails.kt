@@ -57,6 +57,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyMember
@@ -498,6 +499,7 @@ private fun InviteDialog(
             }
         }
         SettingsDialogActionRow {
+            OpenLinkButton(link)
             Box(modifier = Modifier.focusRequester(closeFocusRequester)) {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_close),

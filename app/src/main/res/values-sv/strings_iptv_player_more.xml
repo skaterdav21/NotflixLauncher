@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Textning</string>
     <string name="iptv_pl_si_buffered">Buffrat</string>
     <string name="iptv_pl_si_source">Källa</string>
+    <string name="iptv_pl_no_channel">"Ingen kanal %1$s"</string>
+    <string name="iptv_pl_no_sources">"Inga källor hittades"</string>
+    <string name="iptv_pl_switching_source">"Byter källa…"</string>
+    <string name="iptv_pl_source_failed">"Kunde inte spela den källan"</string>
+    <string name="iptv_pl_si_shape_ignored">"(strömmens bildformat ignoreras: den anger %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(strömmens bildformat)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

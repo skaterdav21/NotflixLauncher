@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Ukloni iz omiljenih kategorija</string>
+    <string name="live_category_favorite">Dodaj u omiljene kategorije</string>
+    <string name="live_leagues_top">Najjače lige</string>
+    <string name="live_leagues_international">Međunarodni i kontinentalni kupovi</string>
+    <string name="live_leagues_club_cups">Klupski kupovi</string>
+    <string name="live_leagues_national">Turniri reprezentacija</string>
+    <string name="live_leagues_domestic">Najjače domaće lige i kupovi</string>
+    <string name="live_leagues_womens_football">Ženski fudbal</string>
+    <string name="live_leagues_all_mens">Sva muška natjecanja</string>
+    <string name="live_leagues_all_womens">Sva ženska natjecanja</string>
+    <string name="live_leagues_mens">Muška natjecanja</string>
+    <string name="live_leagues_womens">Ženska natjecanja</string>
+    <string name="live_leagues_hide_all">Sakrij sva natjecanja</string>
+    <string name="live_leagues_show_all">Prikaži sva natjecanja</string>
+    <string name="live_in_the_bar">U traci</string>
+    <string name="live_not_in_the_bar">Nije u traci</string>
+    <string name="live_official_trailer">Službena najava</string>
+    <string name="live_next_event">SLJEDEĆI DOGAĐAJ · %1$s</string>
+    <string name="live_showing_it">PRIKAZUJE</string>
+    <string name="live_maybe_showing">MOŽDA</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Ovaj uređaj nema sistemski birač datoteka. Pokušaj Na ovom uređaju.</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profili i sinkronizacija</string>
+    <string name="settings_sharing_title">Račun &amp; Profili</string>
     <string name="sharing_subtitle">Odaberi koji profili koriste svaku postavku i koje postavke idu na tvoje druge uređaje.</string>
     <string name="sharing_copy_subtitle">Kopiraj odabrane postavke u druge profile jednom. Provjeravaš ih prije bilo kakve promjene.</string>
     <string name="sharing_back">Natrag</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Primijeni kopiranje</string>
     <string name="sharing_managed_separately">Upravlja se odvojeno</string>
     <string name="sharing_use_for">Koristi ovu postavku za</string>
-    <string name="sharing_use_for_device_wide">Već je isto za svaki profil na ovom TV-u.</string>
+    <string name="sharing_use_for_device_wide">Već je isto za svaki profil na ovom uređaju.</string>
     <string name="sharing_use_for_note">Svi profili dijele jednu vrijednost. Profil postavljen na Ovaj profil zadržava svoju.</string>
     <string name="sharing_all_profiles">Svi profili</string>
     <string name="sharing_this_profile">Ovaj profil</string>
-    <string name="sharing_kept_on_device">Zadržava se na ovom TV-u</string>
+    <string name="sharing_kept_on_device">Zadržava se na ovom uređaju</string>
     <string name="sharing_sync_devices">Sinkroniziraj na druge uređaje</string>
     <string name="sharing_sync_performance_note">Isključeno dok ne uključiš: može utjecati na brzinu, memoriju, pohranu ili ono što ovaj TV može reproducirati.</string>
     <string name="sharing_sync_note">Pošalji ovu postavku istom profilu na tvojim drugim TV-ovima i telefonima.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Pronađi postavku po nazivu.</string>
     <string name="sharing_search_hint">Naziv postavke</string>
     <string name="sharing_search_confirm">Pretraživanje</string>
-    <string name="sharing_device_only">Samo ovaj TV</string>
+    <string name="sharing_device_only">Samo ovaj uređaj</string>
     <string name="sharing_syncs">Sinkronizira se</string>
     <string name="sharing_no_sync">Ne sinkronizira se</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Postavka</string>
     <string name="sharing_group_sync">Sinkroniziraj na tvoje druge uređaje</string>
     <string name="sharing_group_sync_off">Sinkronizacija postavljanja je isključena. Uključi je u postavkama Live TV za sinkronizaciju između uređaja.</string>
-    <string name="sharing_group_profiles">Profili na ovom TV-u</string>
+    <string name="sharing_group_profiles">Profili na ovom uređaju</string>
     <string name="sharing_group_settings">Sve postavke</string>
     <string name="sharing_part_open">Odaberi pojedinačne postavke</string>
     <string name="sharing_part_whole">Sinkroniziraj sve ovo</string>
     <string name="sharing_choose_what_syncs">Odaberi što se sinkronizira</string>
-    <string name="sharing_choose_what_syncs_summary">Otvara Profili i sinkronizacija, gdje možeš odabrati i pojedinačne postavke.</string>
+    <string name="sharing_choose_what_syncs_summary">Otvara Račun &amp; Profili, gdje možeš odabrati i pojedinačne postavke.</string>
     <string name="sharing_choose_settings">Odaberi postavke…</string>
-    <string name="sharing_choose_settings_summary">Kopiraj samo neke postavke, u Postavke › Profili i sinkronizacija.</string>
+    <string name="sharing_choose_settings_summary">Kopiraj samo neke postavke, u Postavke › Račun &amp; Profili.</string>
     <string name="sharing_err_main_profile_change">Otvori glavni profil za promjenu drugih profila.</string>
     <string name="sharing_err_profile_removed">Ovaj profil je uklonjen.</string>
     <string name="sharing_err_not_saved">Postavke nije moguće spremiti.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Račun ili profil se promijenio tijekom kopiranja.</string>
     <string name="sharing_err_busy">Postavke se vraćaju ili kopiraju. Pokušaj ponovno.</string>
     <string name="sharing_err_try_again">Tvoji odabiri su se u međuvremenu promijenili. Pokušaj ponovno.</string>
-    <string name="sharing_err_not_saved_device">Tvoje odabire nije moguće spremiti na ovom TV-u.</string>
+    <string name="sharing_err_not_saved_device">Tvoje odabire nije moguće spremiti na ovom uređaju.</string>
     <string name="sharing_selected_count">Odabrano: %1$d</string>
     <string name="sharing_parts_on">%1$d od %2$d uključeno</string>
     <string name="sharing_cat_profiles">Profili i roditeljska kontrola</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">Prikaži napredak uvoza</string>
     <string name="sharing_f_live_show_in_search">Prikaži Live TV u pretraživanju</string>
-    <string name="sharing_f_live_show_now_line">Prikaži liniju \\\"sada\\\"</string>
+    <string name="sharing_f_live_show_now_line">Prikaži liniju \"sada\"</string>
     <string name="sharing_f_live_show_playlist_in_info">Prikaži naziv popisa u informacijama</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">Prikaži pretpregled</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Hero pozadina preko cijelog zaslona (moderni izgled)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Sljedeće od najdalje gledane epizode</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Preferiraj detalje dodataka nad ugrađenima</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Gumb za nasumičnu epizodu</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Otkrivanje u pretraživanju</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Prikaži neemitirane epizode u Sljedeće</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Sljedeće od najdalje epizode (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Izvor ocjena</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Katalog otkrivanja</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Prikaži komentare na stranicama s detaljima</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Prikaži neemitirane epizode u Sljedeće (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Postavka ID-a animea na Simklu</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Pluginovi</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferirana Debrid usluga</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API ključ</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API ključ</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API ključ</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repozitoriji plugina</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Postavke scrapera</string>
@@ -679,4 +678,42 @@
         <item quantity="few">%d postavke</item>
         <item quantity="other">%d postavki</item>
     </plurals>
+    <string name="sharing_page_subtitle">Profili na ovom uređaju, sinkronizacija s drugim uređajima i sigurnosne kopije na jednom mjestu.</string>
+    <string name="sharing_section_profiles">Profili</string>
+    <string name="sharing_section_profiles_summary">Upravljajte profilima i kopirajte postavke među njima</string>
+    <string name="sharing_manage_profiles_summary">Dodajte, uredite, izbrišite i zaključajte profile.</string>
+    <string name="sharing_section_backups">Sigurnosne kopije</string>
+    <string name="sharing_section_choices">Izbori za svaku postavku</string>
+    <string name="sharing_section_choices_summary">Koje postavke profili dijele, a koje se sinkroniziraju</string>
+    <string name="sharing_more">Više</string>
+    <string name="sharing_copy_choose_label">Postavke za kopiranje</string>
+    <string name="sharing_drive_disconnect">Prestani koristiti Google Drive</string>
+    <string name="live_sync_shortcut_title">Sinkronizacija i sigurnosne kopije</string>
+    <string name="live_sync_shortcut_on">Sinkronizacija je uključena</string>
+    <string name="live_sync_shortcut_off">Sinkronizacija je isključena</string>
+    <string name="live_sync_shortcut_opens">Otvara Postavke › Profili i sinkronizacija</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Uključi skrivene grupe</string>
+    <string name="sharing_err_dest_removed">Odredišni profil je uklonjen. Ponovno odaberi odredišta.</string>
+    <string name="sharing_err_profile_changed_review">Profil se promijenio. Ponovno pregledaj kopiju.</string>
+    <string name="sharing_err_dest_profile_removed">Odredišni profil je uklonjen.</string>
+    <string name="sharing_err_playback_backup_restore">Sigurnosna kopija postavki reprodukcije nije se mogla vratiti. Provjeri njezine postavke.</string>
+    <string name="sharing_group_all">Sve postavke u ovoj grupi</string>
+    <string name="sharing_group_all_note">Mijenja sve postavke u ovoj grupi odjednom. Postavke koje ostaju na ovom uređaju ne mijenjaju se.</string>
+    <string name="sharing_value_mixed">Mješovito</string>
+    <string name="sharing_sec_playlists">Popisi za reprodukciju</string>
+    <string name="sharing_sec_backup_channels">Rezervni kanali</string>
+    <string name="sharing_sec_channel_list_look">Izgled popisa kanala</string>
+    <string name="sharing_sec_play_bar">Traka reprodukcije i Brzi kanali</string>
+    <string name="sharing_sec_search">Pretraživanje</string>
+    <string name="sharing_sec_start_up">Pokretanje i promjena kanala</string>
+    <string name="sharing_sec_tv_home_screen">Početni zaslon televizora</string>
+    <string name="sharing_sec_audio_output">Audioizlaz</string>
+    <string name="sharing_sec_video_hdr">Video i HDR</string>
+    <string name="sharing_sec_sources_autoplay">Izvori, automatska reprodukcija i sljedeća epizoda</string>
+    <string name="sharing_sec_subtitle_look">Izgled titlova</string>
+    <string name="sharing_f_live_search_start_guide">Kartica pretraživanja iz vodiča</string>
+    <string name="sharing_f_live_search_start_ondemand">Kartica pretraživanja iz Na zahtjev</string>
+    <string name="sharing_f_live_search_everything_catalog">Sve uključuje filmove i serije</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Linija iznad nuTubea</string>
 </resources>

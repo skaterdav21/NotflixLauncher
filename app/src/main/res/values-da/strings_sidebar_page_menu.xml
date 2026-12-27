@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Flyt den med op og ned, og tryk OK for at slippe den"</string>
+    <string name="sidebar_page_hide">"Skjul fra menuen"</string>
+    <string name="sidebar_page_hide_default">"Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_discover">"Opdag flytter ind i Søg. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_calendar">"Kommer selv tilbage, når dine serier har afsnit på vej. Slå den helt fra under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_live_tv">"Slår også Live TV-rækken på Hjem og kanaler i Søg fra. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_sports">"Slår også kamppåmindelser og resultater fra. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_on_demand">"Film og serier vises stadig i Søg. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_recordings">"Optagelser bliver i Live TV. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hide_downloads">"Downloads bliver i On Demand og Bibliotek. Få den tilbage under Indstillinger › Sidebjælke"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s er væk fra menuen. Få den tilbage under Indstillinger › Sidebjælke."</string>
+</resources>

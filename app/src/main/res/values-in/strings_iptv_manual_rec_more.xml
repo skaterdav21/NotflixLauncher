@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Waktu itu sudah lewat. Pilih hari atau waktu yang lebih lambat.</string>
     <string name="iptv_mr_bad_time">Tidak bisa membaca \"%1$s\" sebagai waktu. Coba 8:30 PM atau 20:30.</string>
     <string name="iptv_mr_set">Atur</string>
+    <string name="iptv_mr_repeat_note">"Merekam setiap minggu pada hari-hari ini sampai Anda menghentikannya di Rekaman."</string>
 </resources>

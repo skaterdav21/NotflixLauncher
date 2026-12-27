@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"用上下键移动，然后按 OK 放下"</string>
+    <string name="sidebar_page_hide">"从菜单隐藏"</string>
+    <string name="sidebar_page_hide_default">"可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_discover">"“发现”会移到“搜索”中。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_calendar">"当你的剧集有新集即将播出时会自动恢复。可在设置 › 侧边栏中彻底关闭"</string>
+    <string name="sidebar_page_hide_live_tv">"同时会关闭首页上的 Live TV 行和搜索中的频道。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_sports">"同时会关闭比赛提醒和比分。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_on_demand">"电影和剧集仍会显示在搜索中。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_recordings">"“录像”仍保留在 Live TV 中。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hide_downloads">"“下载”仍保留在 On Demand 和媒体库中。可在设置 › 侧边栏中恢复"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s 已从菜单移除。可在设置 › 侧边栏中恢复。"</string>
+</resources>

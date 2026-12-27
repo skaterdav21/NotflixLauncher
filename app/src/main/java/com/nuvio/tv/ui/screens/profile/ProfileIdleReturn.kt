@@ -46,6 +46,7 @@ object ProfileIdle {
 object ProfileIdleStore {
     private const val PREFS = "launcher_profile_idle"
     private const val KEY = "minutes"
+    private const val KEY_STANDBY = "on_standby"
     const val DEFAULT_MINUTES = 15
     val OPTIONS_MINUTES = listOf(0, 5, 10, 15, 30, 60, 120) // Off first
 
@@ -59,8 +60,21 @@ object ProfileIdleStore {
         return _minutes.value
     }
 
+    private val _onStandby = kotlinx.coroutines.flow.MutableStateFlow<Boolean?>(null)
+    /** "Return to Profile Picker on Standby": the picker as soon as the TV goes off (owner, Dec 20). Off by default. */
+    val onStandby: kotlinx.coroutines.flow.StateFlow<Boolean?> = _onStandby
+
+    fun onStandby(context: Context): Boolean = _onStandby.value
+        ?: context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_STANDBY, false)
+            .also { _onStandby.value = it }
+
+    fun setOnStandby(context: Context, on: Boolean) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_STANDBY, on).apply()
+        _onStandby.value = on
+    }
+
     /** Settings Sync wrote this from another TV: read it again. */
-    fun reload(context: Context) { _minutes.value = -1; get(context) }
+    fun reload(context: Context) { _minutes.value = -1; get(context); _onStandby.value = null; onStandby(context) }
 
     fun set(context: Context, minutes: Int) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, minutes).apply()
@@ -92,6 +106,16 @@ fun ProfileIdleReturn(enabled: Boolean, screensaverShowing: Boolean = false, onI
             dueAfterSaver = false
             ProfileIdle.touch()
             onIdleNow()
+        }
+    }
+    // The TV going to standby: the picker is already up when it wakes, if they asked for that.
+    LaunchedEffect(Unit) {
+        com.nuvio.tv.core.launcher.StartPageReturn.screenOn.collect { on ->
+            if (!on && ProfileIdleStore.onStandby(context)) {
+                ProfileIdle.touch()
+                dueAfterSaver = false
+                onIdleNow()
+            }
         }
     }
     LaunchedEffect(lifecycle) {

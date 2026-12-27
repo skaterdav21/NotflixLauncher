@@ -33,6 +33,7 @@ object DebridProviders {
     const val TORBOX_ID = "torbox"
     const val PREMIUMIZE_ID = "premiumize"
     const val REAL_DEBRID_ID = "realdebrid"
+    const val ALL_DEBRID_ID = "alldebrid"
 
     val Torbox = DebridProvider(
         id = TORBOX_ID,
@@ -68,13 +69,24 @@ object DebridProviders {
         id = REAL_DEBRID_ID,
         displayName = "Real-Debrid",
         shortName = "RD",
-        visibleInUi = false,
-        capabilities = setOf(DebridProviderCapability.ClientResolve)
+        authMethod = DebridProviderAuthMethod.DeviceCode,
+        capabilities = setOf(DebridProviderCapability.CloudLibrary)
     )
 
-    private val registered = listOf(Torbox, Premiumize, RealDebrid)
+    val AllDebrid = DebridProvider(
+        id = ALL_DEBRID_ID,
+        displayName = "AllDebrid",
+        shortName = "AD",
+        authMethod = DebridProviderAuthMethod.DeviceCode,
+        capabilities = setOf(DebridProviderCapability.CloudLibrary)
+    )
+
+    private val registered = listOf(Torbox, Premiumize, RealDebrid, AllDebrid)
 
     fun all(): List<DebridProvider> = registered
+
+    /** The ones the Nuvio account keeps the key of: it doesn't know AllDebrid, whose key stays on the device. */
+    fun accountSynced(): List<DebridProvider> = registered - AllDebrid
 
     fun visible(): List<DebridProvider> = registered.filter { it.visibleInUi }
 
@@ -83,7 +95,8 @@ object DebridProviders {
         return registered.firstOrNull { it.id.equals(normalized, ignoreCase = true) }
     }
 
-    fun isSupported(id: String?): Boolean = byId(id) != null
+    /** Whether a stream from this service can be opened here; AllDebrid is there for its cloud files only. */
+    fun isSupported(id: String?): Boolean = byId(id).let { it != null && it != AllDebrid }
 
     fun isVisible(id: String?): Boolean = byId(id)?.visibleInUi == true
 
@@ -109,10 +122,7 @@ object DebridProviders {
         }
 
     fun configuredResolverServices(settings: DebridSettings): List<DebridServiceCredential> =
-        configuredServices(settings).filter { credential ->
-            credential.provider.supports(DebridProviderCapability.ClientResolve) ||
-                credential.provider.supports(DebridProviderCapability.LocalTorrentResolve)
-        }
+        configuredServices(settings).filter { credential -> credential.provider.resolvesStreams }
 
     fun preferredResolverService(settings: DebridSettings): DebridServiceCredential? {
         val services = configuredResolverServices(settings)
@@ -138,6 +148,10 @@ object DebridProviders {
             .ifBlank { "Debrid" }
     }
 }
+
+/** Whether it can open streams, and not only its own cloud files. */
+val DebridProvider.resolvesStreams: Boolean
+    get() = supports(DebridProviderCapability.ClientResolve) || supports(DebridProviderCapability.LocalTorrentResolve)
 
 fun DebridProvider.supports(capability: DebridProviderCapability): Boolean =
     capability in capabilities

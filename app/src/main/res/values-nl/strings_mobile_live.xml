@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Nu op tv</string>
+    <string name="mobile_live_timeline">Tijdlijn</string>
+    <string name="mobile_live_all_groups">Zendergroepen</string>
+</resources>

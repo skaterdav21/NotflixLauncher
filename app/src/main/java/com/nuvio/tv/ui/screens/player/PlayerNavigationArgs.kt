@@ -40,7 +40,7 @@ internal data class PlayerNavigationArgs(
     val profileId: Int?,
     val audioDelayMs: Int? = null,
     val audioDelayLanguage: String? = null,
-    val youtubeLive: Boolean = false, // OneTube
+    val youtubeLive: Boolean = false, // nuTube
     val fromLinkCache: Boolean = false,
     /** The source was picked by auto source selection (or reused from the link cache). */
     val autoPlayNav: Boolean = false,

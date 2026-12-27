@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">播放 Webhook</string>
+    <string name="webhook_summary">將播放事件傳送到 Home Assistant 或其他自動化服務。</string>
+    <string name="webhook_local">僅限此裝置。適用於所有個人檔案。請使用可信任的位址。</string>
+    <string name="webhook_enable">傳送播放事件</string>
+    <string name="webhook_privacy">會分享標題、播放時間和部分章節資訊。清除網址即可中斷連線。</string>
+    <string name="webhook_url">Webhook 網址</string>
+    <string name="webhook_prompt">輸入你的私人 Webhook 網址</string>
+    <string name="webhook_configured">已儲存在此裝置。選取即可取代或清除。</string>
+    <string name="webhook_invalid">請使用 HTTPS 或區域 HTTP 位址，例如 http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">電影</string>
+    <string name="webhook_episodes">影集單集</string>
+    <string name="webhook_live">電視直播</string>
+    <string name="webhook_live_detail">包含頻道名稱。不含節目指南預覽和多畫面。</string>
+    <string name="webhook_chapters">章節切換</string>
+    <string name="webhook_credits">片尾開始</string>
+    <string name="webhook_credits_detail">需要可辨識的片尾標記。絕不僅憑播放時間判斷。</string>
+    <string name="webhook_continuous">保持集數連貫</string>
+    <string name="webhook_continuous_detail">自動連播時傳送換集事件，而不是先停止再開始。</string>
+    <string name="webhook_test">測試 Webhook</string>
+    <string name="webhook_test_detail">即使播放事件已關閉，也可傳送不含觀看資訊的測試事件。</string>
+    <string name="webhook_sending">正在傳送測試…</string>
+    <string name="webhook_sent">測試已送達</string>
+    <string name="webhook_failed">測試失敗。請檢查網址、網路以及 VPN 對區域裝置的存取。</string>
+</resources>

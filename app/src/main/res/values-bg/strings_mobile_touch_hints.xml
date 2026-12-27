@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Натиснете и задръжте мач, за да го гледате тук, докато разглеждате. Докосването отваря информация за мача."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Натиснете и задръжте мач, за да го гледате тук, докато разглеждате."</string>
+    <string name="sportsui_on_channel_hold_touch">"По %1$s  ·  Натиснете и задръжте, за да гледате тук"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"По %1$d от каналите ви  ·  Натиснете и задръжте, за да гледате тук"</string>
+    <string name="sportsui_finished_ok_results_touch">"Приключи  ·  Докосване: резултати, най-доброто и повторения"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Още не е намерено в каналите ви  ·  Докосване: страница на мача"</string>
+    <string name="sportsui_team_card_touch">"Докоснете отбор, за да видите картата му"</string>
+    <string name="sportsui_networks_hint_touch">"Докосване: гледане  ·  Задържане: други копия, избор на канал"</string>
+    <string name="sportsui_ok_stop_following_touch">"Докоснете, за да спрете да следвате"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Няма нищо планирано. Във водача натиснете и задръжте предаване и изберете „Запис“."</string>
+    <string name="iptv_recui_empty_series_touch">"Няма сериали за запис. Във водача натиснете и задръжте предаване и изберете „Запис на сериал“."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Във водача на Live TV натиснете и задръжте предаване и изберете „Запис“ или „Запис на сериал“. С „+ Нов запис“ планирате по час или ключова дума."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"За отмяна натиснете и задръжте този запис"</string>
+    <string name="iptv_calendar_hold_more_touch">"Задържане  Още опции"</string>
+    <string name="iptv_calendar_show_again_touch">"Докосване: показване отново в Календара"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Докосването го пуска (или го записва, ако още не е започнало) · Задръжте, за да запишете"</string>
+    <string name="iptv_calendar_forget_touch">"Докосване: забравяне (Календарът отново сам избира канала)"</string>
+    <string name="iptv_gx_empty_search_touch">"Докоснете „Групи“ над каналите, после „Търсене“."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"От стартирането на приложението."</string>
+    <string name="nutube_hold_like_touch">"Натиснете и задръжте коментар, за да го харесате."</string>
+    <string name="home_rows_option_hold_page_touch">"Натиснете и задръжте за страницата на мача"</string>
+    <string name="home_rows_option_hold_play_touch">"Натиснете и задръжте, за да пуснете мача веднага"</string>
+    <string name="nutube_tab_order_hint_touch">"Докоснете раздел, за да го вземете, после докоснете мястото му."</string>
+    <string name="mobile_more">"Още"</string>
+    <string name="mobile_switch_profile">"Смяна на профила"</string>
+    <string name="mobile_move_hint_touch">Докоснете мястото, където да отиде.</string>
+    <string name="mobile_order_hint_touch">Докоснете елемент, за да го вземете, после мястото, където да отиде.</string>
+    <string name="pip_size_sub_touch">Колко голям е малкият прозорец за nuTube и ТВ на живо. Докоснете го за бутоните му: пауза, цял екран, преместване и затваряне.</string>
+</resources>

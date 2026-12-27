@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d песня"</item>
+        <item quantity="few">"%1$d песни"</item>
+        <item quantity="many">"%1$d песен"</item>
+        <item quantity="other">"%1$d песни"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d папка"</item>
+        <item quantity="few">"%1$d папки"</item>
+        <item quantity="many">"%1$d папок"</item>
+        <item quantity="other">"%1$d папки"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d трек · продолжите с того же места"</item>
+        <item quantity="few">"%1$d трека · продолжите с того же места"</item>
+        <item quantity="many">"%1$d треков · продолжите с того же места"</item>
+        <item quantity="other">"%1$d трека · продолжите с того же места"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d трек · то, к чему вы возвращаетесь"</item>
+        <item quantity="few">"%1$d трека · то, к чему вы возвращаетесь"</item>
+        <item quantity="many">"%1$d треков · то, к чему вы возвращаетесь"</item>
+        <item quantity="other">"%1$d трека · то, к чему вы возвращаетесь"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d плейлист · на устройстве и в YouTube Music"</item>
+        <item quantity="few">"%1$d плейлиста · на устройстве и в YouTube Music"</item>
+        <item quantity="many">"%1$d плейлистов · на устройстве и в YouTube Music"</item>
+        <item quantity="other">"%1$d плейлиста · на устройстве и в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d исполнитель · ваши подписки в YouTube Music"</item>
+        <item quantity="few">"%1$d исполнителя · ваши подписки в YouTube Music"</item>
+        <item quantity="many">"%1$d исполнителей · ваши подписки в YouTube Music"</item>
+        <item quantity="other">"%1$d исполнителя · ваши подписки в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d трек · %2$s · офлайн"</item>
+        <item quantity="few">"%1$d трека · %2$s · офлайн"</item>
+        <item quantity="many">"%1$d треков · %2$s · офлайн"</item>
+        <item quantity="other">"%1$d трека · %2$s · офлайн"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s на устройстве"</string>
+    <string name="music_downloads_size_free">"%1$s свободно"</string>
+    <string name="music_downloads_active_and_saved">"Загружается: %1$d · на устройстве: %2$d"</string>
+    <string name="music_emby_page_title">"Музыка Emby"</string>
+    <string name="music_emby_reading_albums">"Чтение альбомов…"</string>
+    <string name="music_emby_reading_tracks">"Чтение треков…"</string>
+    <string name="music_emby_albums_error">"Не удалось прочитать альбомы."</string>
+    <string name="music_emby_album_error">"Не удалось прочитать этот альбом."</string>
+    <string name="music_emby_no_albums">"На этом сервере нет музыкальных альбомов. Проверьте, что библиотека доступна вашему пользователю."</string>
+    <string name="music_emby_no_tracks">"В этом альбоме нет треков."</string>
+    <string name="music_webdav_root">"Музыкальная библиотека"</string>
+    <string name="music_webdav_folder">"Папка"</string>
+    <string name="music_webdav_folder_error">"Не удалось прочитать эту папку."</string>
+    <string name="music_gemini_suggestions_on">"Подсказки вкл."</string>
+    <string name="music_gemini_suggestions_off">"Подсказки выкл."</string>
+    <string name="music_gemini_paste_first">"Сначала вставьте API-ключ Gemini."</string>
+    <string name="music_gemini_add_first">"Сначала добавьте API-ключ Gemini."</string>
+    <string name="music_gemini_key_saved">"Ключ Gemini сохранён."</string>
+    <string name="music_gemini_key_removed">"Ключ Gemini удалён."</string>
+    <string name="music_gemini_nothing_playable">"Gemini на этот раз не предложил ничего воспроизводимого."</string>
+    <string name="music_gemini_updated">"Подсказки Gemini обновлены."</string>
+    <string name="music_gemini_failed">"Не удалось получить подсказки Gemini."</string>
+    <string name="music_gemini_cleared">"Подсказки очищены."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"Готова %1$d подсказка; не найдено: %2$d."</item>
+        <item quantity="few">"Готовы %1$d подсказки; не найдено: %2$d."</item>
+        <item quantity="many">"Готово %1$d подсказок; не найдено: %2$d."</item>
+        <item quantity="other">"Готово %1$d подсказки; не найдено: %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Для поиска музыкальных файлов нужен доступ к хранилищу."</string>
+    <string name="music_local_scan_failed">"Не удалось просканировать локальную музыку."</string>
+    <string name="music_source_download">"Загрузка"</string>
+    <string name="music_source_addon">"Аддон"</string>
+    <string name="music_lyrics_none">"Текст для этого трека не найден."</string>
+    <string name="music_quality_low">"Низкое"</string>
+    <string name="music_quality_medium">"Среднее"</string>
+    <string name="music_quality_high">"Высокое"</string>
+    <string name="music_quality_low_detail">"~96 кбит/с · экономит трафик"</string>
+    <string name="music_quality_medium_detail">"~192 кбит/с"</string>
+    <string name="music_quality_high_detail">"Лучшее доступное"</string>
+    <string name="music_lossless_via">"Выход с поддержкой lossless: %1$s"</string>
+    <string name="music_lossless_no">"Текущий выход не передаёт звук без потерь"</string>
+    <string name="music_output_usb">"USB-аудио"</string>
+    <string name="music_output_wired">"проводной выход"</string>
+    <string name="music_output_dock">"док-станция"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Готово к воспроизведению"</string>
+</resources>

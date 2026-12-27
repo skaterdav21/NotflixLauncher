@@ -30,7 +30,10 @@ class ServerCatalogViewModel @Inject constructor(
     val row: StateFlow<CatalogRow?> = _row.asStateFlow()
     val failed: StateFlow<Boolean> = _failed.asStateFlow()
 
-    init {
+    init { load() }
+
+    fun load() {
+        _failed.value = false
         viewModelScope.launch {
             _row.value = loadOrNull {
                 when {

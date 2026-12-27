@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"Benutzername"</string>
+    <string name="music_mx_emby_password">"Passwort"</string>
+    <string name="music_mx_connecting">"Verbinden…"</string>
+    <string name="music_mx_connect">"Verbinden"</string>
+    <string name="music_mx_cancel">"Abbrechen"</string>
+    <string name="music_mx_disconnect">"Trennen"</string>
+    <string name="music_mx_open">"Öffnen"</string>
+    <string name="music_mx_setup">"Einrichtung"</string>
+    <string name="music_mx_off">"Aus"</string>
+    <string name="music_mx_on">"An"</string>
+    <string name="music_mx_h_playback">"Wiedergabe"</string>
+    <string name="music_mx_h_home">"Startseite"</string>
+    <string name="launcher_mx_save">"Speichern"</string>
+    <string name="launcher_mx_close">"Schließen"</string>
+    <string name="music_mx_emby_couldnt_connect">"Verbindung fehlgeschlagen."</string>
+    <string name="music_mx_emby_title">"Musik von Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Meldet sich bei deinem Server an und zeigt seine Alben in der Bibliothek. Dein Passwort wird einmal verwendet und nicht gespeichert; nur das Zugriffstoken bleibt erhalten."</string>
+    <string name="music_mx_emby_connected">"Verbunden mit %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Deine Musik auf einem Emby- oder Jellyfin-Server. Die Videos dieser Server findest du unter Quellen; hier kommt ihre Musik dazu."</string>
+    <string name="music_mx_gapless">"Nahtlos"</string>
+    <string name="music_mx_fade">"Überblenden %1$ds"</string>
+    <string name="music_mx_eq_detail">"Sieben-Band-EQ · Musikprofil"</string>
+    <string name="music_mx_eq_hint">"Wähle ein Band und drücke Hoch/Runter zum Anpassen · OK setzt das Band zurück"</string>
+    <string name="music_mx_h_sound">"Klang"</string>
+    <string name="music_mx_h_timer">"Timer"</string>
+    <string name="music_mx_quality_detail">"%1$s · gilt für neue Downloads."</string>
+    <string name="music_mx_folder_title">"Kopien in einem Ordner speichern"</string>
+    <string name="music_mx_folder_on">"An · neue Downloads werden auch hierher kopiert"</string>
+    <string name="music_mx_folder_off">"Aus · wähle einen Ordner, um Downloads außerhalb der App zu erreichen"</string>
+    <string name="music_mx_folder_stop">"Keine Kopien mehr im Ordner speichern"</string>
+    <string name="music_mx_folder_stop_detail">"Downloads bleiben in der App. Bereits kopierte Dateien bleiben erhalten."</string>
+    <string name="launcher_mx_tab_order_hint">"Hoch und Runter wählen einen Tab. Mit OK aufnehmen, verschieben, mit OK ablegen. Zurück, wenn du fertig bist."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Im Seitenmenü umbenennen"</string>
+    <string name="launcher_mx_menu_name_title">"Name im Seitenmenü"</string>
+    <string name="launcher_mx_use_app_name">"Namen der App verwenden"</string>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_h_downloads">"Downloads"</string>
+    <string name="music_mx_timer_minutes">"%1$d Min."</string>
+</resources>

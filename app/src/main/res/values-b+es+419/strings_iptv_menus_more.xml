@@ -5,4 +5,14 @@
     <string name="iptv_mx_watching">Viendo</string>
     <string name="iptv_mx_channels">Canales</string>
     <string name="iptv_mx_a11y_playing">Reproduciendo</string>
+    <string name="iptv_mx_tag_upcoming">"PRÓXIMAMENTE"</string>
+    <string name="iptv_mx_view_cards">"Tarjetas"</string>
+    <string name="iptv_mx_view_label">"Vista: %1$s"</string>
+    <string name="iptv_mx_show_more">"Mostrar %1$d más"</string>
+    <string name="iptv_mx_ch_line">"CAN: %1$s"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Coincide %d canal más"</item>
+        <item quantity="many">"Coinciden %d canales más"</item>
+        <item quantity="other">"Coinciden %d canales más"</item>
+    </plurals>
 </resources>

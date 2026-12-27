@@ -737,7 +737,7 @@ class HomeStartupReviewFixesTest {
     @Test
     fun `enabling episode shuffle waits for the real watched map instead of pairing a stale empty one`() =
         runHomeTest {
-            val shuffleProfiles = MutableStateFlow(EpisodeShuffleProfile(profileId = 1, available = false))
+            val shuffleProfiles = MutableStateFlow(EpisodeShuffleProfile(profileId = 1))
             val watchedGate = CompletableDeferred<List<WatchedItem>>()
             val viewModel = newViewModel(
                 episodeShuffleStore = mockk(relaxed = true) { every { profiles } returns shuffleProfiles },
@@ -799,7 +799,6 @@ class HomeStartupReviewFixesTest {
             // Enable shuffle without watched episodes while watchedItems has not emitted yet.
             shuffleProfiles.value = EpisodeShuffleProfile(
                 profileId = 1,
-                available = true,
                 shows = mapOf("show1" to EpisodeShuffleSettings(enabled = true, includeWatched = false))
             )
             advance(1_000)
@@ -1070,6 +1069,7 @@ class HomeStartupReviewFixesTest {
             simklSyncRepository = simklSyncRepository,
             simklRewatchWriter = mockk(relaxed = true),
             serverCatalog = serverCatalog,
+            homeLiveRows = emptyHomeLiveRows(),
             calendarRepository = calendarRepository,
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true),

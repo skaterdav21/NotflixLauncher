@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">দক্ষিণ এশিয়া</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">AACTA পুরস্কার</string>
+    <string name="discover_award_cesar">সিজার পুরস্কার</string>
+    <string name="discover_award_goya">গোয়া পুরস্কার</string>
+    <string name="discover_award_david">ডেভিড দি দোনাতেল্লো</string>
+    <string name="discover_award_german">জার্মান চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_japan_academy">জাপান অ্যাকাডেমি চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_korea">কোরিয়ান চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_golden_horse">গোল্ডেন হর্স পুরস্কার</string>
+    <string name="discover_award_india">ভারতীয় চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_ariel">আরিয়েল পুরস্কার</string>
+    <string name="discover_award_guldbagge">গুলডবাগে পুরস্কার</string>
+    <string name="discover_award_denmark">ড্যানিশ চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_amanda">আমান্ডা পুরস্কার</string>
+    <string name="discover_award_jussi">ইউসি পুরস্কার</string>
+    <string name="discover_award_bafta_nominees">BAFTA মনোনীত</string>
+    <string name="discover_award_globes_nominees">গোল্ডেন গ্লোব মনোনীত</string>
+    <string name="discover_award_emmy_nominees">এমি মনোনীত</string>
+    <string name="discover_award_tab_picture">সেরা ছবি</string>
+    <string name="discover_award_tab_best_film">সেরা চলচ্চিত্র</string>
+    <string name="discover_award_tab_director">পরিচালক</string>
+    <string name="discover_award_tab_actor">অভিনেতা</string>
+    <string name="discover_award_tab_actress">অভিনেত্রী</string>
+    <string name="discover_award_tab_international">আন্তর্জাতিক</string>
+    <string name="discover_award_tab_limited">সীমিত সিরিজ</string>
+    <string name="discover_award_festivals">উৎসবে পুরস্কৃত</string>
+    <string name="discover_award_european">ইউরোপীয় চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_spirit">ইন্ডিপেন্ডেন্ট স্পিরিট পুরস্কার</string>
+    <string name="discover_award_canada">কানাডিয়ান স্ক্রিন পুরস্কার</string>
+    <string name="discover_award_hong_kong">হংকং চলচ্চিত্র পুরস্কার</string>
+    <string name="discover_award_golden_rooster">গোল্ডেন রুস্টার পুরস্কার</string>
+    <string name="discover_award_silver_condor">সিলভার কন্ডর পুরস্কার</string>
+    <string name="discover_award_grande_otelo">গ্রান্দে ওতেলো পুরস্কার</string>
+    <string name="discover_award_tab_berlin">বার্লিন</string>
+    <string name="discover_award_tab_locarno">লোকার্নো</string>
+    <string name="discover_award_tab_san_sebastian">সান সেবাস্তিয়ান</string>
+    <string name="discover_award_tab_karlovy_vary">কার্লোভি ভ্যারি</string>
+    <string name="discover_award_tab_tokyo">টোকিও</string>
+    <string name="discover_award_tab_toronto">টরন্টো</string>
+    <string name="discover_award_tab_sundance">সানড্যান্স</string>
+    <string name="discover_slice_lunar_new_year">চান্দ্র নববর্ষের ছবি</string>
+</resources>

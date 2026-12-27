@@ -11,11 +11,13 @@ import android.provider.Settings
 internal object LauncherSetup {
     // Check the actual HOME resolver rather than trusting the role dialog's result: some TV
     // firmware can report a successful request without changing where HOME is dispatched.
-    fun isDefaultHome(context: Context): Boolean = runCatching {
+    fun isDefaultHome(context: Context): Boolean = homePackage(context) == context.packageName
+
+    /** The app Android opens for Home right now (its chooser counts as one). */
+    fun homePackage(context: Context): String? = runCatching {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-            ?.activityInfo?.packageName == context.packageName
-    }.getOrDefault(false)
+        context.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)?.activityInfo?.packageName
+    }.getOrNull()
 
     /** The system's HOME role is held by this app (what `cmd role get-role-holders` reports). */
     fun isHomeRoleHeld(context: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && runCatching {
@@ -30,8 +32,8 @@ internal object LauncherSetup {
     fun homeAppSet(context: Context): Boolean = isHomeRoleHeld(context) || isDefaultHome(context)
 
     /** Home opens this launcher: dispatched to us natively, or taken over by the running accessibility override. */
-    fun homeWorks(context: Context): Boolean = isDefaultHome(context) ||
-        (LauncherAccessibilityService.isServiceEnabled(context) && LauncherAccessibilityService.isOperational.value)
+    fun homeWorks(context: Context): Boolean = isDefaultHome(context) || (accessibilityFallbackAllowed(context) &&
+        LauncherAccessibilityService.isServiceEnabled(context) && LauncherAccessibilityService.isOperational.value)
 
     /**
      * Android 13+ "restricted settings": for an app that was not installed from a store, the system
@@ -74,65 +76,6 @@ internal object LauncherSetup {
         return System.currentTimeMillis() - at > 5_000L
     }
 
-    // An update can silently switch the Home button override off (Android re-applies the restricted-settings
-    // block to the new install). Remember that it was on, so after an update we can tell the user and
-    // not leave Home quietly landing on the TV's own launcher.
-    private const val OVERRIDE_WAS_ON = "override_was_on"
-    private const val OVERRIDE_LOST_NOTICE = "override_lost_notice"
-
-    fun noteOverrideWasOn(context: Context) {
-        preferences(context).edit().putBoolean(OVERRIDE_WAS_ON, true).apply()
-    }
-
-    /**
-     * Call at app start and after an update. If the override was on before and is off now, raise a notice
-     * (once) and reopen the setup so the user sees it.
-     */
-    fun checkOverrideLost(context: Context, requireOperational: Boolean = false) {
-        if (!isOverrideLostAfterUpdate(context, requireOperational)) return
-        preferences(context).edit().putBoolean(OVERRIDE_WAS_ON, false).putBoolean(OVERRIDE_LOST_NOTICE, true)
-            .putLong(UPDATE_PENDING_AT, 0L).apply()
-        com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs.reopen(context)
-    }
-
-    /**
-     * Just updated, the override was on before, and it is not working now. With [requireOperational] a service
-     * that is switched on in Settings but not bound also counts as lost: after an update Android can refuse to
-     * start it (restricted settings) while the setting itself reads "on", and the watchdog keeps writing it back.
-     */
-    fun isOverrideLostAfterUpdate(context: Context, requireOperational: Boolean = false): Boolean {
-        val prefs = preferences(context)
-        // Only after an update (a new version code, or the update broadcast), never because the user
-        // switched the override off on purpose.
-        val current = runCatching {
-            @Suppress("DEPRECATION")
-            context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
-        }.getOrDefault(0L)
-        val last = prefs.getLong(LAST_SEEN_VERSION, current)
-        prefs.edit().putLong(LAST_SEEN_VERSION, current).apply()
-        val pendingAt = prefs.getLong(UPDATE_PENDING_AT, 0L)
-        val updatedJustNow = pendingAt != 0L && System.currentTimeMillis() - pendingAt < 10 * 60 * 1000L
-        if (last == current && !updatedJustNow) return false
-        if (!prefs.getBoolean(OVERRIDE_WAS_ON, false)) return false
-        val enabled = LauncherAccessibilityService.isServiceEnabled(context)
-        val working = if (requireOperational) enabled && LauncherAccessibilityService.isOperational.value else enabled
-        return !working
-    }
-
-    /** Called from the update broadcast: for the next ten minutes [checkOverrideLost] treats the app as just updated. */
-    fun markUpdatePendingCheck(context: Context) {
-        preferences(context).edit().putLong(UPDATE_PENDING_AT, System.currentTimeMillis()).apply()
-    }
-
-    private const val LAST_SEEN_VERSION = "last_seen_version_code"
-    private const val UPDATE_PENDING_AT = "update_pending_override_at"
-
-    fun overrideLostNotice(context: Context): Boolean = preferences(context).getBoolean(OVERRIDE_LOST_NOTICE, false)
-
-    fun clearOverrideLostNotice(context: Context) {
-        preferences(context).edit().putBoolean(OVERRIDE_LOST_NOTICE, false).apply()
-    }
-
     // After a trip to a system settings screen (accessibility, notification access) the user has to find
     // their way back. We note that we sent them, and bring the launcher to the front as soon as the
     // thing they went to turn on is on.
@@ -173,10 +116,8 @@ internal object LauncherSetup {
     }
 
     fun handlesHome(context: Context): Boolean {
-        val nativeHome = isDefaultHome(context)
-        observeNativeHome(context, nativeHome)
-        return nativeHome || (accessibilityFallbackAllowed(context) &&
-            LauncherAccessibilityService.isServiceEnabled(context) && LauncherAccessibilityService.isOperational.value)
+        observeNativeHome(context, isDefaultHome(context))
+        return homeWorks(context)
     }
 
     private const val NATIVE_HOME_OBSERVED = "native_home_observed"
@@ -192,20 +133,23 @@ internal object LauncherSetup {
 
     // After native HOME has been selected, respect a subsequent choice of a different default launcher.
     // Explicitly selecting the existing Home override action opts back into the authorized fallback.
-    internal fun accessibilityFallbackAllowed(context: Context): Boolean =
-        !preferences(context).getBoolean(NATIVE_HOME_OBSERVED, false)
+    // Still holding the Home role means nobody chose another: the TV's own launcher came back (some TVs turn it on
+    // again at a restart) and outranks this app, so the override has to take over again.
+    internal fun accessibilityFallbackAllowed(context: Context): Boolean = !wasNativeHome(context) || isHomeRoleHeld(context)
+
+    private const val STOCK_OFF = "stock_launcher_off"
+
+    /** The TV's own launcher was turned off or removed from this app. */
+    fun stockTurnedOff(context: Context): Boolean = preferences(context).getBoolean(STOCK_OFF, false)
+
+    fun setStockTurnedOff(context: Context, off: Boolean) = preferences(context).edit().putBoolean(STOCK_OFF, off).apply()
 
     internal fun allowAccessibilityFallback(context: Context) {
         preferences(context).edit().putBoolean(NATIVE_HOME_OBSERVED, false).apply()
     }
 
-    /** A phone (narrow screen) is never asked to become the launcher. */
-    private fun isPhone(context: Context): Boolean {
-        val c = context.resources.configuration
-        // A TV is never a phone: most 1080p TV boxes report a 540dp short side.
-        return (c.uiMode and android.content.res.Configuration.UI_MODE_TYPE_MASK) != android.content.res.Configuration.UI_MODE_TYPE_TELEVISION &&
-            c.smallestScreenWidthDp < 600
-    }
+    /** A phone or tablet is never asked to become the launcher. */
+    private fun isPhone(context: Context): Boolean = com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)
 
     internal const val AUTO_REQUEST_ATTEMPTED = "auto_home_request_attempted"
     internal const val REQUEST_FAILED = "native_home_request_failed"

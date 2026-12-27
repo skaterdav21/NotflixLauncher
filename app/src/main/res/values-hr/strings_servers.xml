@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Naslove s tvog medijskog poslužitelja nije moguće dodati u ovu biblioteku. Uključi Koristi metapodatke dodataka za poslužitelj kako bi ih spremio ovdje.</string>
     <string name="library_source_servers">Poslužitelji</string>
     <string name="library_servers_empty_title">Nema odabranih biblioteka</string>
-    <string name="library_servers_empty_message">Odaberi koje se biblioteke prikazuju u Postavkama, pod Sadržaj i otkrivanje, zatim Medijski poslužitelji.</string>
+    <string name="library_servers_empty_message">Odaberi koje se biblioteke prikazuju u Postavkama, pod Sadržaj &amp; Dodaci, zatim Medijski poslužitelji.</string>
     <string name="library_server_load_failed">Nije moguće učitati %1$s</string>
     <string name="plex_add_description">Prijavi se kodom na plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Poveži ovaj TV sa svojim Plex računom. Plex lozinka se ovdje nikada ne unosi.</string>
+    <string name="plex_sign_in_subtitle">Poveži ovaj uređaj sa svojim Plex računom. Plex lozinka se ovdje nikada ne unosi.</string>
     <string name="servers_code_starting">Dohvaćanje koda…</string>
     <string name="plex_code_instructions">Na mobitelu ili računalu otvori %1$s, prijavi se u Plex i unesi ovaj kod.</string>
     <string name="plex_code_waiting">Čeka se unos koda…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Izvan mreže</string>
     <string name="plex_reach_relay_detail">Plex Relay ograničava kvalitetu videa</string>
-    <string name="plex_reach_offline_detail">Nije dostupno s ovog TV-a</string>
+    <string name="plex_reach_offline_detail">Nije dostupno s ovog uređaja</string>
     <string name="plex_users_title">Odaberi Plex Home korisnika</string>
     <string name="plex_users_subtitle">Tko gleda na %1$s?</string>
     <string name="plex_user_admin">Administrator</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Unesi adresu na kojoj otvaraš Silo u pregledniku.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Traženje Silo poslužitelja…</string>
-    <string name="silo_code_subtitle">Odobri ovaj TV na %1$s s mobitela ili računala.</string>
+    <string name="silo_code_subtitle">Odobri ovaj uređaj na %1$s s mobitela ili računala.</string>
     <string name="silo_code_instructions">Skeniraj kod ili otvori ovu adresu na prijavljenom uređaju i unesi kod.</string>
     <string name="silo_code_waiting">Čeka se odobrenje…</string>
     <string name="silo_code_denied">Ova prijava je odbijena.</string>

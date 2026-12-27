@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -10,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -60,7 +60,7 @@ internal fun CommercialStatusLine(rec: LiveTvRecording) {
     val label = commercialStatusLabel(rec) ?: return
     val colors = NuvioTheme.colors
     Column {
-        LiveText(label, size = 12.sp, color = colors.TextTertiary, maxLines = 1)
+        LiveText(label, size = LiveType.Small, color = colors.TextTertiary, maxLines = 1)
         val stage = progress
         if (scanning == rec.id && rec.commercialScanPending && stage is CommercialScanProgress.Scanning) {
             ProgressLine(stage.fraction, colors.Secondary, Modifier.padding(top = 3.dp).width(160.dp))

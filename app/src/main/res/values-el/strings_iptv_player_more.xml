@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Υπότιτλοι</string>
     <string name="iptv_pl_si_buffered">Στην προσωρινή μνήμη</string>
     <string name="iptv_pl_si_source">Πηγή</string>
+    <string name="iptv_pl_no_channel">"Δεν υπάρχει κανάλι %1$s"</string>
+    <string name="iptv_pl_no_sources">"Δεν βρέθηκαν πηγές"</string>
+    <string name="iptv_pl_switching_source">"Αλλαγή πηγής…"</string>
+    <string name="iptv_pl_source_failed">"Δεν ήταν δυνατή η αναπαραγωγή αυτής της πηγής"</string>
+    <string name="iptv_pl_si_shape_ignored">"(αγνοείται το σχήμα της ροής: δηλώνει %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(σχήμα της ροής)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

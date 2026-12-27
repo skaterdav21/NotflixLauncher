@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_cx_all">\"Toate\"</string>
-    <string name="iptv_cx_ok_sports">OK  Deschide în Sport</string>
-    <string name="iptv_cx_ok_live">OK  Opțiuni Live TV</string>
-    <string name="iptv_cx_ok_show">OK  Pagina emisiunii</string>
-    <string name="iptv_cx_bell_on">Clopoțel activat</string>
+    <string name="iptv_cx_all">"Toate"</string>
+    <string name="iptv_cx_on_demand_playlist">"On Demand - %1$s"</string>
 </resources>

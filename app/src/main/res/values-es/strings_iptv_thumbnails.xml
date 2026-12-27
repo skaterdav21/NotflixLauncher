@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">Miniaturas de avance</string>
     <string name="playback_section_seek_thumbnails_desc">Imágenes de vista previa sobre la barra de avance mientras te desplazas</string>
     <string name="iptv_thumbs_title">Miniaturas de avance</string>
-    <string name="iptv_thumbs_subtitle">Muestra una imagen de vista previa sobre la barra de avance mientras te desplazas. Las imágenes se crean en este televisor a partir del propio vídeo</string>
+    <string name="iptv_thumbs_subtitle">Muestra una imagen de vista previa sobre la barra de avance mientras te desplazas. Las imágenes se crean en este dispositivo a partir del propio vídeo</string>
     <string name="iptv_thumbs_works_on">"Funciona en: películas y series del reproductor principal (incluidos los enlaces HLS transmitidos), tus grabaciones, repeticiones y resúmenes deportivos, diferido y al retroceder en TV en directo (el búfer de pausa).\nCatch-up: las imágenes salen de la parte guardada con Saltos más rápidos en diferido, o directamente del proveedor en el diferido transmitido (HLS).\nNo funciona en: torrents, enlaces DASH ni transmisiones protegidas."</string>
     <string name="iptv_thumbs_low_memory_note">Este dispositivo tiene poca memoria. Las miniaturas pueden provocar tirones. Si ocurre, se pausan solas y la barra de avance lo indica.</string>
     <string name="iptv_thumbs_include_4k">Incluir 4K y HDR</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">El formato de este vídeo no permite crear miniaturas en este dispositivo</string>
     <string name="iptv_thumbs_msg_open_failed">No se pudo abrir este vídeo para crear miniaturas</string>
     <string name="iptv_thumbs_msg_catchup_stream">Sin miniaturas para esta transmisión de diferido</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Sin miniaturas: esta TV necesita su único decodificador de vídeo para el vídeo"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Sin miniaturas: este dispositivo necesita su único decodificador de vídeo para el vídeo"</string>
+    <string name="iptv_thumbs_msg_4k_off">Miniaturas 4K desactivadas en ajustes</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Miniaturas de búsqueda en pausa para que la reproducción sea fluida (poca memoria)</string>
+    <string name="iptv_thumbs_msg_youtube">Sin miniaturas para vídeos de YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Clave API de Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Muestra imágenes ya preparadas de seekr.tv cuando las tiene, también para torrents. Necesitas tu propia clave gratuita de seekr.tv. Seekr ve qué títulos reproduces</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr no ha aceptado esta clave o no se ha podido conectar</string>
 </resources>

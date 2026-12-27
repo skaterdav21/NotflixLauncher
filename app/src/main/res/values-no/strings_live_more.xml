@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Fjern fra favorittkategorier</string>
+    <string name="live_category_favorite">Legg til i favorittkategorier</string>
+    <string name="live_leagues_top">Toppligaer</string>
+    <string name="live_leagues_international">Internasjonale og kontinentale cuper</string>
+    <string name="live_leagues_club_cups">Klubbcuper</string>
+    <string name="live_leagues_national">Landslagsturneringer</string>
+    <string name="live_leagues_domestic">Toppligaer og nasjonale cuper</string>
+    <string name="live_leagues_womens_football">Kvinnefotball</string>
+    <string name="live_leagues_all_mens">Alle turneringer for menn</string>
+    <string name="live_leagues_all_womens">Alle turneringer for kvinner</string>
+    <string name="live_leagues_mens">Turneringer for menn</string>
+    <string name="live_leagues_womens">Turneringer for kvinner</string>
+    <string name="live_leagues_hide_all">Skjul alle turneringer</string>
+    <string name="live_leagues_show_all">Vis alle turneringer</string>
+    <string name="live_in_the_bar">På linjen</string>
+    <string name="live_not_in_the_bar">Ikke på linjen</string>
+    <string name="live_official_trailer">Offisiell trailer</string>
+    <string name="live_next_event">NESTE HENDELSE · %1$s</string>
+    <string name="live_showing_it">VISER DET</string>
+    <string name="live_maybe_showing">KANSKJE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Denne enheten har ingen filvelger. Prøv På denne enheten.</string>
+</resources>

@@ -153,7 +153,7 @@ fun ParentalGuideOverlay(
                     Text(
                         text = warning.severity,
                         fontSize = 11.sp,
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = Color.White.copy(alpha = 0.7f),
                     )
                 }
             }

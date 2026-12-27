@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Никогда"</string>
+    <string name="nutube_sb_ask_all">"Всегда"</string>
+    <string name="nutube_sb_ask_some">"%1$d из %2$d"</string>
+    <string name="nutube_still_watching_never">"Выкл"</string>
+    <string name="nutube_channel_subscribe">"Подписаться"</string>
+    <string name="nutube_channel_pinned">"Закреплено"</string>
+    <string name="nutube_hidden_rows_none">"Нет"</string>
+    <string name="nutube_channel_pin">"Закрепить"</string>
+    <string name="nutube_sb_sponsor">"Спонсор"</string>
+    <string name="nutube_sb_selfpromo">"Самореклама"</string>
+    <string name="nutube_sb_interaction">"Просьбы о лайке и подписке"</string>
+    <string name="nutube_sb_intro">"Вступления"</string>
+    <string name="nutube_sb_outro">"Концовки и финальные заставки"</string>
+    <string name="nutube_sb_preview">"Анонсы и пересказы"</string>
+    <string name="nutube_sb_music_offtopic">"Части без музыки"</string>
+    <string name="nutube_sb_filler">"Отступления"</string>
+    <string name="nutube_sb_highlight">"Лучший момент"</string>
+    <string name="nutube_sb_segment">"Фрагмент"</string>
+    <string name="nutube_sb_skipped">"Пропущено: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Перейти к лучшему моменту?"</string>
+    <string name="nutube_sb_ask_title">"Спрашивать перед пропуском"</string>
+    <string name="nutube_sb_ask_sub">"Для этих видов появляется карточка, OK пропускает. Остальные пропускаются сами."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Выберите, о чём спрашивать"</string>
+    <string name="nutube_sb_highlight_title">"Предлагать лучший момент"</string>
+    <string name="nutube_sb_highlight_sub">"Если зрители отметили лучшую часть видео, в первые секунды появится карточка для перехода к ней"</string>
+    <string name="nutube_still_watching_setting">"Спрашивать, смотрите ли вы ещё"</string>
+    <string name="nutube_still_watching_setting_sub">"Перед автозапуском следующего видео, если столько времени не нажималась ни одна кнопка"</string>
+    <string name="nutube_channel_subscribers">"%1$s · подписчиков: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Подписчиков: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Включить новейшее"</string>
+    <string name="nutube_channel_subscribed">"Вы подписаны"</string>
+    <string name="nutube_channel_newest">"Новейшее: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Закреплено. Смотрите строку «Закреплённые» под вкладками."</string>
+    <string name="nutube_channel_unpinned_toast">"Убрано из строки «Закреплённые»"</string>
+    <string name="nutube_pinned_unpin">"Открепить"</string>
+    <string name="nutube_hide_row">"Скрыть этот ряд"</string>
+    <string name="nutube_hide_row_desc">"«%1$s» больше не появится на главной"</string>
+    <string name="nutube_hide_row_toast">"Ряд скрыт. Вернуть его можно так: Настройки › nuTube › Скрытые ряды главной."</string>
+    <string name="nutube_hidden_rows_title">"Скрытые ряды главной"</string>
+    <string name="nutube_hidden_rows_sub">"Ряды, которые вы скрыли через меню карточки. Выберите, чтобы снова показать."</string>
+    <string name="nutube_hidden_rows_show">"Снова показать на главной"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Через %1$d час"</item>
+        <item quantity="few">"Через %1$d часа"</item>
+        <item quantity="many">"Через %1$d часов"</item>
+        <item quantity="other">"Через %1$d часа"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Вертикальное видео"</string>
+    <string name="nutube_upright_sub">"На телефоне видео играет сверху, а под ним — сведения и похожие видео, как в приложении YouTube. Для полного экрана поверните телефон или нажмите кнопку полного экрана."</string>
+    <string name="nutube_full_screen">"Во весь экран"</string>
+    <string name="nutube_full_screen_exit">"Выйти из полного экрана"</string>
+</resources>

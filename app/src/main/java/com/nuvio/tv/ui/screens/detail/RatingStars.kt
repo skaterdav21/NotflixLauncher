@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.min as minDp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingRatings
+import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlin.math.min
@@ -154,6 +155,7 @@ internal fun RatingStars(
                         true
                     }
                 }
+                .mobileScrub { x -> select(kotlin.math.ceil((if (rtl) 1f - x else x) * TrackingRatings.MAX).toInt()) } // Phone: tap or slide along the stars
                 .focusable()
                 .background(container, shape)
                 .border(NuvioTheme.spacing.xxs, border, shape)

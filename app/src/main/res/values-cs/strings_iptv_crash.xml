@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher přestalo pracovat</string>
     <string name="iptv_crash_restart">Restartovat aplikaci</string>
     <string name="iptv_crash_close">Zavřít</string>
+    <string name="iptv_crash_how_to_send">"Odeslání hlášení: připojte telefon ke stejné Wi-Fi jako tuto TV, naskenujte kód fotoaparátem telefonu, klepněte na Kopírovat krátké hlášení a vložte ho do zprávy. Nemáte Wi-Fi? Vyfoťte místo toho tuto obrazovku. Posouvejte tlačítky nahoru/dolů."</string>
 </resources>

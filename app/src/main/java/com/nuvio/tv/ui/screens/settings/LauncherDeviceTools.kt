@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Restore
@@ -18,9 +19,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.DebuggingStatus
 import com.nuvio.tv.core.launcher.DeviceAction
+import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
 import com.nuvio.tv.core.launcher.LocalAdbSetup
-import com.nuvio.tv.core.launcher.TvFamily
 import com.nuvio.tv.core.launcher.friendlyError
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -39,18 +40,18 @@ private val TOOLS = listOf(
 /** Only on Google TV and the Shield, which keep taking Home back. */
 private val STOCK_TOOLS = listOf(
     DeviceTool(
-        DeviceAction.DISABLE_STOCK, R.string.launcher_tool_disable_stock, R.string.launcher_tool_disable_stock_desc,
-        Icons.Default.Tv, R.string.launcher_tool_disable_stock_confirm
+        DeviceAction.DISABLE_STOCK, R.string.launcher_tool_disable_stock, R.string.launcher_tool_stock_off_desc,
+        Icons.Default.Tv, R.string.launcher_tool_stock_off_confirm
     ),
     DeviceTool(
         DeviceAction.UNINSTALL_STOCK, R.string.launcher_tool_uninstall_stock, R.string.launcher_tool_uninstall_stock_desc,
-        Icons.Default.Tv, R.string.launcher_tool_uninstall_stock_confirm
+        Icons.Default.Tv, R.string.launcher_tool_stock_remove_confirm
     ),
     DeviceTool(DeviceAction.ENABLE_STOCK, R.string.launcher_tool_enable_stock, R.string.launcher_tool_enable_stock_desc, Icons.Default.Tv)
 )
 
 /**
- * Settings → Launcher → Troubleshooting: the launcher tools that were on the phone page's More options (check Home,
+ * Settings → Launcher → Advanced Launcher Options: the launcher tools that were on the phone page's More options (check Home,
  * go back to the TV's own launcher, and on Google TV and the Shield turn that launcher off, remove it or turn it back
  * on), run on this TV through its own debugging connection ([setup]). They need the phone setup to have paired once.
  */
@@ -59,25 +60,15 @@ internal fun LauncherDeviceTools(setup: LocalAdbSetup) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val tools = remember {
-        TOOLS + DebuggingStatus.family(context).let { if (it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD) STOCK_TOOLS else emptyList() }
+        TOOLS + if (DebuggingStatus.ownLauncherTools(context)) STOCK_TOOLS else emptyList()
     }
     var confirming by remember { mutableStateOf<DeviceTool?>(null) }
     // The tool that ran, and what it said (null while it runs).
     var result by remember { mutableStateOf<Pair<DeviceTool, String?>?>(null) }
-    val needsPairing = stringResource(R.string.launcher_tool_needs_pairing)
 
     fun run(tool: DeviceTool) {
         result = tool to null
-        scope.launch {
-            val outcome = withTimeoutOrNull(RUN_TIMEOUT_MS) { setup.run(tool.action, null) }
-                ?: Result.failure(IllegalStateException("timed out"))
-            result = tool to outcome.fold(
-                onSuccess = { it },
-                onFailure = {
-                    friendlyError(it) + if (LauncherSelfSetup.wasSetUpFromPhone(context)) "" else "\n\n" + needsPairing
-                }
-            )
-        }
+        scope.launch { result = tool to runDeviceTool(context, setup, tool.action) }
     }
 
     tools.forEach { tool ->
@@ -109,6 +100,16 @@ internal fun LauncherDeviceTools(setup: LocalAdbSetup) {
                 color = NuvioTheme.colors.TextPrimary
             )
         }
+    }
+}
+
+/** Runs one launcher tool on this TV and says how it went, in words for the user. */
+internal suspend fun runDeviceTool(context: Context, setup: LocalAdbSetup, action: DeviceAction): String {
+    val outcome = withTimeoutOrNull(RUN_TIMEOUT_MS) { HomeKeeper.withWirelessDebugging(context) { setup.run(action, null) } }
+        ?: Result.failure(IllegalStateException("timed out"))
+    return outcome.getOrElse {
+        friendlyError(context, it) +
+            if (LauncherSelfSetup.wasSetUpFromPhone(context)) "" else "\n\n" + context.getString(R.string.launcher_tool_needs_pairing)
     }
 }
 

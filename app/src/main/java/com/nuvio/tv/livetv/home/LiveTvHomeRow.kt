@@ -1,19 +1,7 @@
 package com.nuvio.tv.livetv.home
 
-
-import com.nuvio.tv.mobile.mobileTap
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
-
-
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-
-import androidx.compose.foundation.layout.size
-
-import androidx.compose.foundation.focusable
-
+import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,34 +16,43 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.ui.focus.focusRequester
-import kotlinx.coroutines.launch
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
@@ -63,7 +60,11 @@ import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.livetv.ui.LiveType
+import com.nuvio.tv.livetv.ui.LiveLook
 
 /** What the home screen row can do (provided by the navigation, so the home screen needn't know). */
 data class LiveTvHomeActions(
@@ -80,341 +81,139 @@ data class LiveTvHomeActions(
 val LocalLiveTvHomeActions = compositionLocalOf { LiveTvHomeActions() }
 
 /**
- * Where the Live TV row goes on the home screen: true = above Continue watching, false =
- * below, null = hidden (turned off, or Live TV hidden from the menu).
+ * Whether this Home page has the Live TV row (a drawer above Continue Watching, see [LiveTvHomeDrawer]): turned on
+ * for this profile, and Live TV is in the menu.
  */
 @Composable
-fun rememberLiveTvHomeRowPosition(): Boolean? {
+fun rememberLiveTvHomeRowOn(): Boolean {
     // Collections reuse the home screen's layouts: the Live TV row belongs on Home only.
-    if (!LocalLiveTvHomeActions.current.onHome) return null
+    if (!LocalLiveTvHomeActions.current.onHome) return false
     val context = LocalContext.current
-    val prefs = remember {
+    val entryPoint = remember {
         dagger.hilt.android.EntryPointAccessors.fromApplication(
             context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java
-        ).liveTvPreferences()
+        )
     }
-    val s by prefs.settings.collectAsStateWithLifecycle(initialValue = null)
-    val profiles = remember {
-        dagger.hilt.android.EntryPointAccessors.fromApplication(
-            context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java
-        ).profileManager()
-    }
-    val profileId by profiles.activeProfileId.collectAsStateWithLifecycle()
-    val settings = s ?: return null
+    val settings by entryPoint.liveTvPreferences().settings.collectAsStateWithLifecycle(initialValue = null)
+    val profileId by entryPoint.profileManager().activeProfileId.collectAsStateWithLifecycle()
     // On or off per Nuvio profile.
-    if (profileId in settings.homeRowHiddenProfiles || !settings.showInSidebar) return null
-    // Always above Continue watching (tucked away until you press Up from the top row).
-    return true
+    return settings?.let { it.showInSidebar && profileId !in it.homeRowHiddenProfiles } == true
+}
+
+/** The remote's last use, for "are you still watching" (set by the app's key handling). */
+object LiveTvHomeFocus {
+    @Volatile var lastKeyAt = 0L
 }
 
 /**
- * The Live TV row is tucked away until you press Up from the top row, and tucks itself away
- * again when the highlight goes back down into your rows. [open] is that state; [available]
- * says whether the row exists at all (so the hint by the top row's title knows to show).
+ * Notflix Home: the Live TV row in its launcher rows (not a drawer), when it is on for this profile.
+ * The row never takes the first focus, so [takeInitialFocus] only keeps the call sites unchanged.
  */
-object LiveTvHomeReveal {
-    val open = kotlinx.coroutines.flow.MutableStateFlow(false)
-    val available = kotlinx.coroutines.flow.MutableStateFlow(false)
-
-    /** The one-pixel reveal spot above the top row, while it is on screen. */
-    @Volatile internal var catcher: androidx.compose.ui.focus.FocusRequester? = null
-
-    /** Asks the row to open (if it isn't) and take the highlight on its first channel. */
-    internal val revealRequests = kotlinx.coroutines.flow.MutableStateFlow(0)
-
-    /**
-     * Up from the top row: opens the row and moves the highlight onto it. It doesn't go through the reveal spot,
-     * because a "move Up" (or a focus request on the spot) can't reach it when the page has scrolled it out of
-     * view, and Up then skipped the row for the top-right buttons. True when the row takes the press.
-     */
-    fun revealFromBelow(): Boolean {
-        if (!available.value || LiveTvHomeFocus.rowHasFocus) return false
-        open.value = true
-        revealRequests.value++
-        return true
-    }
-    /** Nuvio's update banner is showing above the page (set by MainActivity). */
-    val updateBannerShown = kotlinx.coroutines.flow.MutableStateFlow(false)
-}
-
-/** Marks the top row's title: the "Live TV ▲" hint goes right after it. */
-val LocalLiveTvHintHere = androidx.compose.runtime.staticCompositionLocalOf { false }
-
-/**
- * The hint next to the top row's title (or in its place when titles are off): a small pill
- * saying Live TV is one press of Up away. Shown while the row is tucked away.
- */
+@Suppress("UNUSED_PARAMETER")
 @Composable
-fun LiveTvHomeHint(modifier: Modifier = Modifier) {
-    if (!LocalLiveTvHintHere.current) return
-    val available by LiveTvHomeReveal.available.collectAsStateWithLifecycle()
-    val open by LiveTvHomeReveal.open.collectAsStateWithLifecycle()
-    androidx.compose.animation.AnimatedVisibility(
-        visible = available && !open,
-        enter = androidx.compose.animation.fadeIn(),
-        exit = androidx.compose.animation.fadeOut(),
-        modifier = modifier
-    ) {
-        val shape = androidx.compose.foundation.shape.RoundedCornerShape(50)
-        Row(
-            modifier = Modifier
-                .padding(start = 12.dp)
-                // A phone has no Up key: a tap on the hint opens the row.
-                .mobileTap(onClick = { LiveTvHomeReveal.revealFromBelow() })
-                .clip(shape)
-                .background(Color.White.copy(alpha = 0.10f))
-                .border(1.dp, Color.White.copy(alpha = 0.18f), shape)
-                .padding(start = 8.dp, end = 9.dp, top = 3.dp, bottom = 3.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(Modifier.size(7.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFE24B4A)))
-            Spacer(Modifier.width(6.dp))
-            LiveText(stringResource(R.string.iptv_home_row_live_tv), size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
-            Spacer(Modifier.width(4.dp))
-            androidx.tv.material3.Icon(
-                androidx.compose.material.icons.Icons.Default.KeyboardArrowUp, contentDescription = null,
-                tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(14.dp)
-            )
-        }
-    }
+fun LiveTvHomeRow(above: Boolean, startPadding: Dp, takeInitialFocus: Boolean = above) {
+    if (!above || !rememberLiveTvHomeRowOn()) return
+    LiveTvHomeRow(
+        startPadding = startPadding,
+        titleStyle = androidx.tv.material3.MaterialTheme.typography.titleMedium,
+        topGap = 0.dp,
+        titleGap = NuvioTheme.spacing.lg,
+        bottomGap = 0.dp,
+        inDrawer = false
+    )
 }
 
 /**
- * "Live TV" row on Nuvio's home screen: your favorites (or a group) with what's on now. Half
- * the height of Continue watching; OK plays full screen (or opens the guide, by setting).
- * Placed above or below Continue watching; hidden entirely when turned off.
+ * The Live TV drawer's content: your favorites (or a group) with what's on now. Half the height of Continue
+ * watching; OK plays full screen (or opens the guide, by setting). Goes in a [LiveTvHomeDrawerHost].
  */
 @Composable
 fun LiveTvHomeRow(
-    above: Boolean,
-    /**
-     * Modern layout: hide the row while the highlight is elsewhere (that layout scrolls rows
-     * above the highlighted one out of view, and a thin sliver of this row stayed visible).
-     */
-    hideUnlessFocused: Boolean = false,
     /** Line up with the home layout's own rows (Classic 48, Modern 52, Grid 0 as the grid pads). */
-    startPadding: androidx.compose.ui.unit.Dp = 48.dp,
+    startPadding: Dp,
     /** The home layout's row-title style, so the title matches the other rows. */
-    titleStyle: androidx.compose.ui.text.TextStyle? = null,
-    /** Notflix home: its billboard keeps the first focus, so the row must not take it. */
-    takeInitialFocus: Boolean = above
-) {
-    val context = LocalContext.current
-    val prefs = remember {
-        dagger.hilt.android.EntryPointAccessors.fromApplication(
-            context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java
-        ).liveTvPreferences()
-    }
-    val s by prefs.settings.collectAsStateWithLifecycle(initialValue = null)
-    val settings = s ?: return
-    // Off, or not this spot: draw nothing (and don't load Live TV at all).
-    val profileId by remember {
-        dagger.hilt.android.EntryPointAccessors.fromApplication(
-            context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java
-        ).profileManager()
-    }.activeProfileId.collectAsStateWithLifecycle()
-    if (profileId in settings.homeRowHiddenProfiles || !settings.showInSidebar || !above) return
-    if (!LocalLiveTvHomeActions.current.onHome) return
-    if (HomeRowFocus.homeShownAt == 0L) HomeRowFocus.homeShownAt = android.os.SystemClock.uptimeMillis()
-    LiveTvHomeRowContent(settings, takeInitialFocus = takeInitialFocus, startPadding = startPadding, titleStyle = titleStyle, hideUnlessFocused = hideUnlessFocused && above)
-}
-
-/** The home screen opens on the Live TV row (when it's on top) once per app start. */
-private object HomeRowFocus {
-    @Volatile var done = false
-    /** When the home screen first appeared this app start (after any profile picker). */
-    @Volatile var homeShownAt = 0L
-}
-
-/**
- * Picking Home in Nuvio's side menu asks the Live TV row (when it's on top) to take the
- * highlight, instead of Nuvio jumping to Continue watching.
- */
-object LiveTvHomeFocus {
-    val requests = kotlinx.coroutines.flow.MutableStateFlow(0)
-    @Volatile var pending = false
-    fun request() {
-        pending = true
-        requests.value++
-    }
-
-    /** When the remote was last used (set by the app's key handling). */
-    @Volatile var lastKeyAt = 0L
-
-    /** Whether the Live TV row has the highlight right now, and when it last lost it. */
-    @Volatile var rowHasFocus = false
-    @Volatile var lostAt = 0L
-    @Volatile private var restoreAfterMenu = false
-
-    /** The side menu opened: remember whether it was opened from the Live TV row. */
-    fun menuOpened() {
-        restoreAfterMenu = rowHasFocus || android.os.SystemClock.uptimeMillis() - lostAt < 700
-    }
-
-    /**
-     * The side menu closed over Home: Nuvio puts the highlight back on its own rows, which
-     * don't include the Live TV row. Only if the menu was opened from the Live TV row does the
-     * highlight go back to it; otherwise Nuvio's own choice (the row you were on) stands.
-     */
-    fun menuClosed() {
-        if (restoreAfterMenu) { LiveTvHomeReveal.open.value = true; request() }
-        restoreAfterMenu = false
-    }
-}
-
-@Composable
-private fun LiveTvHomeRowContent(
-    settings: com.nuvio.tv.livetv.model.LiveTvSettings,
-    takeInitialFocus: Boolean,
-    startPadding: androidx.compose.ui.unit.Dp,
-    titleStyle: androidx.compose.ui.text.TextStyle?,
-    hideUnlessFocused: Boolean,
+    titleStyle: TextStyle,
+    /** Space over the title, under it, and between the row and the one below: the layout's own gaps. */
+    topGap: Dp,
+    titleGap: Dp,
+    bottomGap: Dp,
+    /** False for Notflix Home, where the row sits in its launcher rows instead of the drawer. */
+    inDrawer: Boolean = true,
     viewModel: LiveTvHomeRowViewModel = hiltViewModel()
 ) {
-    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val firstCard = remember { androidx.compose.ui.focus.FocusRequester() }
-    // Each card's focus handle, and the one you were last on (to come back to it).
-    val cardFocus = remember { mutableMapOf<String, androidx.compose.ui.focus.FocusRequester>() }
-    var lastFocusedKey by remember { mutableStateOf<String?>(null) }
+    val settings = viewModel.settings.collectAsStateWithLifecycle().value
     val actions = LocalLiveTvHomeActions.current
     val entries by viewModel.homeRow.collectAsStateWithLifecycle()
     val now by viewModel.now.collectAsStateWithLifecycle()
+    val preview = LocalHomePreview.current
     val playback by viewModel.playbackState.collectAsStateWithLifecycle()
-    // The hint by the top row's title shows only while there's a row to open.
-    androidx.compose.runtime.DisposableEffect(entries.isNotEmpty()) {
-        LiveTvHomeReveal.available.value = entries.isNotEmpty()
-        onDispose { LiveTvHomeReveal.available.value = false; LiveTvHomeReveal.open.value = false }
-    }
-    if (entries.isEmpty()) return
-    val open by LiveTvHomeReveal.open.collectAsStateWithLifecycle()
-    // A one-pixel spot above the top row (always there): Up from the top row lands here, which
-    // opens the row, and the highlight moves straight onto the first channel.
-    var catcherFocused by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+    HomeGuideWindow(listState, entries, now, viewModel::requestCards)
+    val scope = rememberCoroutineScope()
+    // Each card's focus handle, and the one you were last on (to come back to it).
+    val cardFocus = remember { mutableMapOf<String, FocusRequester>() }
+    var lastFocusedKey by remember { mutableStateOf<String?>(null) }
+
     var rowHasFocus by remember { mutableStateOf(false) }
-    // Up from the row leaves it for the top bar: the row stays open, so Down comes back to it.
-    var leavingUp by remember { mutableStateOf(false) }
-    val catcherRequester = remember { androidx.compose.ui.focus.FocusRequester() }
-    androidx.compose.runtime.DisposableEffect(catcherRequester) {
-        LiveTvHomeReveal.catcher = catcherRequester
-        onDispose { if (LiveTvHomeReveal.catcher === catcherRequester) LiveTvHomeReveal.catcher = null }
+    if (preview?.active == true && rowHasFocus) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val focused = entries.firstOrNull { it.channel.key == lastFocusedKey }
+        androidx.compose.runtime.DisposableEffect(preview, focused, now, settings.use24HourClock) {
+            preview.rowHero = focused?.let { channelHero(context, "home-channel", it, settings.use24HourClock, now) }
+            onDispose { preview.rowHero = null }
+        }
     }
-    // With an update banner above the page, Up from the Live TV row goes on to the banner.
-    val bannerShown by LiveTvHomeReveal.updateBannerShown.collectAsStateWithLifecycle()
-    val catcherLabel = stringResource(R.string.iptv_home_row_live_tv) // TalkBack reads the row's name, not a blank
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(1.dp)
-            .semantics { contentDescription = catcherLabel }
-            .focusRequester(catcherRequester)
-            .focusProperties { canFocus = !open && !(bannerShown && rowHasFocus) }
-            .onFocusChanged {
-                catcherFocused = it.isFocused
-                if (it.isFocused) LiveTvHomeReveal.open.value = true
+    val hasChannels = entries.isNotEmpty()
+    DisposableEffect(hasChannels, inDrawer) {
+        if (!inDrawer) return@DisposableEffect onDispose { }
+        val focusRow = { fromStart: Boolean ->
+            val wanted = if (fromStart) entries.firstOrNull()?.channel?.key else lastFocusedKey
+            // Else whatever card is on screen: the list is still on its way back to its start, or the channel is gone.
+            cardFocus[wanted]?.tryRequestFocus() == true ||
+                listState.layoutInfo.visibleItemsInfo.any { cardFocus[it.key]?.tryRequestFocus() == true }
+        }
+        LiveTvHomeDrawer.focusRow = focusRow
+        LiveTvHomeDrawer.available = hasChannels
+        onDispose {
+            if (LiveTvHomeDrawer.focusRow === focusRow) {
+                LiveTvHomeDrawer.focusRow = null
+                LiveTvHomeDrawer.available = false
+                LiveTvHomeDrawer.close()
             }
-            .focusable()
-    )
-    val revealRequest by LiveTvHomeReveal.revealRequests.collectAsStateWithLifecycle()
-    var revealHandled by remember { mutableStateOf(LiveTvHomeReveal.revealRequests.value) }
-    androidx.compose.runtime.LaunchedEffect(open, catcherFocused, revealRequest) {
-        if (!open || (!catcherFocused && revealRequest == revealHandled)) return@LaunchedEffect
-        revealHandled = revealRequest
-        // No wait for the fade: the row is already built at full size (see LiveTvRowVisibility), so the page's one
-        // scroll to the first channel happens as it fades in. The old 280 ms pause was the delay on the way up.
-        runCatching { listState.scrollToItem(0) }
-        runCatching { firstCard.requestFocus() }
+        }
     }
-    // Home chosen from Nuvio's side menu: the row takes the highlight (after Nuvio's own).
-    val focusRequests by LiveTvHomeFocus.requests.collectAsStateWithLifecycle()
-    androidx.compose.runtime.LaunchedEffect(focusRequests) {
-        if (!LiveTvHomeFocus.pending) return@LaunchedEffect
-        LiveTvHomeFocus.pending = false
-        // Back from the menu: the card you were on (Nuvio restores its own rows first).
-        kotlinx.coroutines.delay(250)
-        val target = lastFocusedKey?.let { cardFocus[it] }
-        runCatching { (target ?: firstCard).requestFocus() }.onFailure { runCatching { firstCard.requestFocus() } }
-    }
-    val heroScope = androidx.compose.runtime.rememberCoroutineScope()
-    val heroPageList = LocalLiveTvPageListState.current
-    val alpha by androidx.compose.animation.core.animateFloatAsState(
-        1f, label = "liveRowAlpha"
-    )
-    LiveTvRowVisibility(open = open, pageList = LocalLiveTvPageListState.current) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                // Up leaves the row for what is above it: the update banner, or the TV inputs,
-                // Notifications and Settings buttons (see the spot above). Same in every layout.
-                .onPreviewKeyEvent {
-                    if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
-                        // Hero Landing takes Up from this row. In order: the row tucks away, the page settles at its
-                        // top, then the highlight goes to the carousel and the page slides down under it. Doing it
-                        // all at once left the page half way between the two.
-                        if (it.key == androidx.compose.ui.input.key.Key.DirectionUp && com.nuvio.tv.ui.screens.home.HeroLanding.attached) {
-                            leavingUp = false
-                            heroScope.launch {
-                                LiveTvHomeReveal.open.value = false
-                                androidx.compose.runtime.withFrameNanos { }
-                                androidx.compose.runtime.withFrameNanos { }
-                                runCatching { heroPageList?.scrollToItem(0) }
-                                com.nuvio.tv.ui.screens.home.HeroLanding.focusHero()
-                            }
-                            return@onPreviewKeyEvent true
-                        }
-                        leavingUp = it.key == androidx.compose.ui.input.key.Key.DirectionUp
-                    }
-                    false
-                }
-                .onFocusChanged {
-                    if (rowHasFocus && !it.hasFocus) {
-                        LiveTvHomeFocus.lostAt = android.os.SystemClock.uptimeMillis()
-                        // Highlight gone back into your rows (or anywhere else but up): tuck the row away.
-                        if (!leavingUp) LiveTvHomeReveal.open.value = false
-                    }
-                    if (it.hasFocus) leavingUp = false
-                    rowHasFocus = it.hasFocus
-                    LiveTvHomeFocus.rowHasFocus = it.hasFocus
-                }
-                .graphicsLayer { this.alpha = alpha }
-                // Classic and Grid: no extra padding, so the gaps match Continue Watching's (Modern keeps its own).
-                // Modern: the row shares a list item with Continue Watching, so it needs the gap the list puts
-                // between its own rows (spacing.xl) below it, or Continue Watching's title sits right under the tiles.
-                .padding(
-                    top = if (hideUnlessFocused) 6.dp else 0.dp,
-                    bottom = if (hideUnlessFocused) NuvioTheme.spacing.xl else 0.dp
-                )
-        ) {
-            Row(
-                modifier = Modifier.padding(start = startPadding, end = startPadding, bottom = if (hideUnlessFocused) 14.dp else NuvioTheme.spacing.lg), // Modern: its rows use 14.dp (rowTitleBottom)
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Your own title wins; otherwise the title says what the row holds.
-                val title = settings.homeRowTitle.ifBlank {
-                    when (settings.homeRowSource) {
-                        "recent" -> stringResource(R.string.iptv_settings_recently_watched)
-                        "favorites", "" -> stringResource(R.string.iptv_settings_favorites)
-                        else -> stringResource(R.string.iptv_home_row_live_tv)
-                    }
-                }
-                if (titleStyle != null) {
-                    androidx.tv.material3.Text(text = title, style = titleStyle, color = NuvioTheme.colors.TextPrimary)
-                } else {
-                    LiveText(title, size = 16.sp, weight = FontWeight.SemiBold)
-                }
+    if (!hasChannels) return
+    // Closed: back to the first channel, ready for the next Up.
+    val open = !inDrawer || LiveTvHomeDrawer.open
+    LaunchedEffect(open) { if (!open) listState.scrollToItem(0) }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(top = topGap, bottom = bottomGap)) {
+        // Your own title wins; otherwise the title says what the row holds.
+        val title = settings.homeRowTitle.ifBlank {
+            when (settings.homeRowSource) {
+                "recent" -> stringResource(R.string.iptv_settings_recently_watched)
+                "favorites", "" -> stringResource(R.string.iptv_settings_favorites)
+                else -> stringResource(R.string.iptv_home_row_live_tv)
             }
-            HomeRowScroll(startPadding) {
+        }
+        Text(
+            text = title,
+            style = titleStyle,
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.padding(start = startPadding, end = startPadding, bottom = titleGap)
+        )
+        HomeRowScroll(startPadding) {
             LazyRow(
                 state = listState,
+                modifier = Modifier.rowEdgeFade(listState, startPadding),
                 contentPadding = PaddingValues(start = startPadding, end = maxOf(startPadding, 24.dp)),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 itemsIndexed(entries, key = { _, it -> it.channel.key }) { index, e ->
-                    val requester = cardFocus.getOrPut(e.channel.key) { androidx.compose.ui.focus.FocusRequester() }
                     HomeCard(
-                        // A closed row stays built in Modern (see LiveTvRowVisibility): the remote can't reach its cards then.
-                        modifier = (if (index == 0) Modifier.focusRequester(firstCard) else Modifier).focusRequester(requester)
-                            .focusProperties { canFocus = open },
+                        modifier = Modifier
+                            .focusRequester(cardFocus.getOrPut(e.channel.key) { FocusRequester() })
+                            .focusProperties { canFocus = !inDrawer || LiveTvHomeDrawer.open },
                         // Keep the highlighted card fully on screen, and the very start of the row
                         // in view at the first card.
                         onFocused = {
@@ -440,6 +239,13 @@ private fun LiveTvHomeRowContent(
                         showNext = settings.homeRowShowNext,
                         use24h = settings.use24HourClock,
                         onClick = {
+                            if (preview?.settings?.previewHomeChannels == true) {
+                                if (preview.select(e.channel) { viewModel.playFromHome(e.channel) }) {
+                                    viewModel.markFullscreenOpened()
+                                    actions.openFullscreen()
+                                }
+                                return@HomeCard
+                            }
                             viewModel.playFromHome(e.channel)
                             if (settings.homeRowOpensGuide) actions.openGuide() else {
                                 viewModel.markFullscreenOpened()
@@ -448,7 +254,6 @@ private fun LiveTvHomeRowContent(
                         }
                     )
                 }
-            }
             }
         }
     }
@@ -479,17 +284,18 @@ private fun HomeCard(
         modifier = modifier
             .width(if (compact) 180.dp else 230.dp)
             .height(if (compact) 54.dp else 72.dp)
-            .clip(shape)
-            .background(colors.background)
+            .skinCard(shape, colors.background)
             // A light white outline so cards stand out from the background; the highlight color
             // takes over when a card is highlighted.
             .border(
                 if (focused) 2.dp else 1.dp,
-                if (focused) colors.border else Color.White.copy(alpha = 0.22f),
+                if (focused) colors.border else LiveLook.Tint.copy(alpha = 0.22f),
                 shape
             )
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -508,18 +314,22 @@ private fun HomeCard(
                     modifier = Modifier.size(if (compact) 34.dp else 42.dp).clip(RoundedCornerShape(6.dp))
                 )
             } else {
-                ChannelLogo(entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp)
+                ChannelLogo(
+                    entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp,
+                    // The text beside it is the show when there is one, so the logo says the channel
+                    modifier = if (p == null) Modifier else Modifier.semantics { contentDescription = entry.channel.name }
+                )
             }
         }
         Spacer(Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (playing) {
-                    LiveText("● ", color = NuvioTheme.colors.Error, size = 10.sp)
+                    LiveText("● ", modifier = Modifier.clearAndSetSemantics { }, color = NuvioTheme.colors.Error, size = LiveType.Tiny)
                 }
                 LiveText(
                     p?.title ?: entry.channel.name,
-                    color = colors.text, size = 13.sp, weight = FontWeight.SemiBold, marquee = focused
+                    color = colors.text, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused
                 )
             }
             if (!compact) {
@@ -527,7 +337,7 @@ private fun HomeCard(
                     Spacer(Modifier.height(4.dp))
                     Box(
                         modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp))
-                            .background(Color.White.copy(alpha = 0.18f))
+                            .background(LiveLook.Tint.copy(alpha = 0.18f))
                     ) {
                         Box(
                             modifier = Modifier.fillMaxWidth(p.progress(now)).height(3.dp)
@@ -539,73 +349,11 @@ private fun HomeCard(
                 val sub = if (showNext && entry.next != null) {
                     stringResource(R.string.iptv_home_row_next, formatClock(entry.next.startMs, use24h), entry.next.title)
                 } else {
-                    listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(it.stopMs, now) })
+                    listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(androidx.compose.ui.platform.LocalContext.current, it.stopMs, now) })
                         .joinToString(" · ")
                 }
-                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = 10.sp, marquee = focused)
+                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, marquee = focused)
             }
         }
     }
 }
-
-/** How long the Live TV row takes to slide open / closed on the home screen. */
-/**
- * Modern layout: the page's vertical list. Its being there marks Modern, where the row stays built while closed (see
- * LiveTvRowVisibility). Null in the other layouts.
- */
-val LocalLiveTvPageListState = androidx.compose.runtime.staticCompositionLocalOf<androidx.compose.foundation.lazy.LazyListState?> { null }
-
-/**
- * Modern Home, the row above Continue Watching closing: the page's own layout lets the row's space go at once, so the
- * highlight's scroll is worked out on the final layout, and the page's rows are drawn [offset] lower, easing to 0, so
- * they glide up into the space. Shrinking the row a little each frame instead fought that scroll: a hard close, then
- * the rows overshot and sprang back.
- */
-internal object LiveTvRowSlide {
-    var fromPx by androidx.compose.runtime.mutableFloatStateOf(0f)
-    val progress = androidx.compose.animation.core.Animatable(1f)
-    /** Read while drawing (graphicsLayer), so the glide only redraws the page. */
-    fun offset() = fromPx * progress.value
-}
-
-/**
- * Shows [content] while [open], fading in and out. With the page's list available (Modern), the row stays built while
- * closed, with no height, invisible and its cards not reachable by the remote, so opening doesn't build every card and
- * picture in the frame Up is pressed (the stutter on the way up). Opening is instant; closing glides the page up into
- * the row's space (LiveTvRowSlide). The row is only ever above Continue Watching (see LiveTvHomeRow).
- */
-@Composable
-private fun LiveTvRowVisibility(
-    open: Boolean,
-    pageList: androidx.compose.foundation.lazy.LazyListState?,
-    content: @Composable () -> Unit
-) {
-    if (pageList == null) {
-        androidx.compose.animation.AnimatedVisibility(
-            visible = open,
-            enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(OPEN_MS)),
-            exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(CLOSE_MS))
-        ) { content() }
-        return
-    }
-    // The row's height while open, kept without recomposing (read in layout, used when it closes).
-    val openHeight = remember { IntArray(1) }
-    androidx.compose.runtime.SideEffect { LiveTvRowSlide.fromPx = if (open) 0f else openHeight[0].toFloat() }
-    androidx.compose.runtime.LaunchedEffect(open) {
-        if (open) LiveTvRowSlide.progress.snapTo(1f)
-        else LiveTvRowSlide.progress.animateTo(0f, androidx.compose.animation.core.tween(CLOSE_MS))
-    }
-    Box(
-        modifier = Modifier.layout { measurable, constraints ->
-            val placeable = measurable.measure(constraints)
-            if (open) openHeight[0] = placeable.height
-            // Closed: no height, drawn just above where it was (the page is drawn lower while it glides).
-            layout(placeable.width, if (open) placeable.height else 0) { placeable.place(0, if (open) 0 else -placeable.height) }
-        }
-    ) {
-        Box(Modifier.graphicsLayer { alpha = if (open) 1f else LiveTvRowSlide.progress.value }) { content() }
-    }
-}
-
-private const val OPEN_MS = 280
-private const val CLOSE_MS = 220

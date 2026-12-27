@@ -52,7 +52,6 @@ import javax.inject.Singleton
 import javax.net.ssl.SSLException
 
 private const val TAG = "AuthManager"
-private const val AUTH_ENDPOINT_SIGNUP = "/auth/v1/signup"
 private const val AUTH_ENDPOINT_PASSWORD = "/auth/v1/token?grant_type=password"
 private const val AUTH_ENDPOINT_REFRESH = "/auth/v1/token?grant_type=refresh_token"
 private const val AUTH_ENDPOINT_START_DEVICE_LOGIN = "/rest/v1/rpc/start_device_login_session"
@@ -211,30 +210,9 @@ class AuthManager @Inject constructor(
         }
     }
 
-    suspend fun signUpWithEmail(email: String, password: String): Result<Unit> {
-        return try {
-            val payload = buildJsonObject {
-                put("email", email)
-                put("password", password)
-            }.toString()
-            val body = executeSupabaseJsonRequest(
-                endpoint = AUTH_ENDPOINT_SIGNUP,
-                url = supabaseUrl(AUTH_ENDPOINT_SIGNUP),
-                headers = supabaseHeaders(),
-                body = payload
-            ).body
-            runCatching {
-                val result = json.decodeFromString<TvLoginExchangeResult>(body)
-                auth.importTokenResponse(result)
-            }
-            Result.success(Unit)
-        } catch (e: Exception) {
-            Log.e(TAG, "Sign up failed", e)
-            Result.failure(e)
-        }
-    }
-
+    /** For someone's own server. A Nuvio account signs in on Nuvio's page, so its password never comes through the app. */
     suspend fun signInWithEmail(email: String, password: String): Result<Unit> {
+        if (!serverConfiguration.isCustom) return Result.failure(IllegalStateException("Nuvio accounts sign in on nuvio.tv"))
         return try {
             val payload = buildJsonObject {
                 put("email", email)
@@ -300,6 +278,13 @@ class AuthManager @Inject constructor(
         if (authSessionNoticeDataStore.markUnexpectedNuvioLogoutIfNeeded()) {
             accountLocalDataResetService.clearAfterSignOut()
         }
+    }
+
+    /** The Nuvio login as a server can check it, or null when signed out. [renew] gets a new one first. */
+    suspend fun accessToken(renew: Boolean): String? {
+        val session = auth.currentSessionOrNull() ?: return null
+        if (renew) refreshCurrentSessionSerialized(observedRefreshToken = session.refreshToken, reason = "Login refused")
+        return auth.currentSessionOrNull()?.accessToken
     }
 
     suspend fun refreshSessionIfJwtExpired(error: Throwable): Boolean {

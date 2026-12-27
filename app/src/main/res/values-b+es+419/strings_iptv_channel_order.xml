@@ -2,4 +2,10 @@
 <resources>
     <string name="iptv_backup_order_loading">Cargando…</string>
     <string name="iptv_backup_order_remove">Eliminar</string>
+    <string name="iptv_backup_order_groups">"Grupos preferidos"</string>
+    <string name="iptv_backup_order_groups_hint">"desempatan dentro del orden de arriba"</string>
+    <string name="iptv_backup_order_add_group">"Agregar un grupo preferido"</string>
+    <string name="iptv_backup_order_choose_playlist">"Elige una playlist"</string>
+    <string name="iptv_backup_order_search_groups">"Buscar en los grupos de esta playlist"</string>
+    <string name="iptv_backup_order_no_groups">"Ningún grupo coincide"</string>
 </resources>

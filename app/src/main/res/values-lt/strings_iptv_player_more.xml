@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Subtitrai</string>
     <string name="iptv_pl_si_buffered">Buferyje</string>
     <string name="iptv_pl_si_source">Šaltinis</string>
+    <string name="iptv_pl_no_channel">"Nėra kanalo %1$s"</string>
+    <string name="iptv_pl_no_sources">"Šaltinių nerasta"</string>
+    <string name="iptv_pl_switching_source">"Keičiamas šaltinis…"</string>
+    <string name="iptv_pl_source_failed">"Nepavyko paleisti to šaltinio"</string>
+    <string name="iptv_pl_si_shape_ignored">"(srauto kraštinių santykis ignoruojamas: nurodyta %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(srauto kraštinių santykis)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

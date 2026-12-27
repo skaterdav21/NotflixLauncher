@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Registrazione di \"%1$s\" fino a %2$s</string>
     <string name="iptv_vm_storage_unavailable">archiviazione non disponibile</string>
     <string name="iptv_vm_rec_start_failed">Non è stato possibile avviare la registrazione di \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"non lo fermi"</string>
 </resources>

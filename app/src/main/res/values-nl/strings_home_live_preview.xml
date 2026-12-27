@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Live TV op het moderne startscherm</string>
+    <string name="home_live_keep">Live TV laten spelen op het startscherm</string>
+    <string name="home_live_keep_hint">Het gidsvoorbeeld blijft rechts staan terwijl je films en series bekijkt.</string>
+    <string name="home_live_rows">Zendervoorbeeld op het startscherm</string>
+    <string name="home_live_rows_hint">Druk op OK op een zender voor een voorbeeld. Nogmaals OK voor volledig scherm. Terug gaat naar de gids.</string>
+    <string name="home_live_mute">Voorbeeld op startscherm dempen</string>
+    <string name="home_live_mute_hint">Het geluid komt terug als je teruggaat naar Live TV.</string>
+    <string name="home_live_timeout">Tijdslimiet voorbeeld op startscherm</string>
+    <string name="home_live_timeout_hint">Stop de livestream na deze tijd op het startscherm.</string>
+    <string name="home_live_never">Nooit</string>
+    <string name="home_live_error">Zender niet beschikbaar. Selecteer de zender opnieuw om het nogmaals te proberen.</string>
+</resources>

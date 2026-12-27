@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Isključeno"</string>
+    <string name="dual_sub_size">"Veličina"</string>
+    <string name="dual_sub_color">"Boja"</string>
+    <string name="dual_sub_title">"Drugi titl"</string>
+    <string name="dual_sub_slot_1">"Titl 1"</string>
+    <string name="dual_sub_slot_2">"Titl 2"</string>
+    <string name="dual_sub_same_as_main">"Isto kao glavni"</string>
+    <string name="dual_sub_color_soft_yellow">"Blago žuta"</string>
+    <string name="dual_sub_color_grey">"Siva"</string>
+    <string name="dual_sub_above_main">"Iznad glavnog"</string>
+    <string name="dual_sub_top">"Vrh ekrana"</string>
+    <string name="dual_sub_auto">"Prikaži automatski"</string>
+    <string name="dual_sub_auto_desc">"Uključuje drugi titl na ovom jeziku kad ga video ima"</string>
+    <string name="dual_sub_settings_desc">"Prikazuje se uz glavni titl u vlastitom stilu. Odaberi ga u meniju titlova u plejeru, na tabu Titl 2. Samo ExoPlayer."</string>
+    <string name="dual_sub_color_white">"Bijela"</string>
+    <string name="dual_sub_color_yellow">"Žuta"</string>
+    <string name="dual_sub_color_cyan">"Cijan"</string>
+    <string name="dual_sub_color_green">"Zelena"</string>
+    <string name="dual_sub_position">"Položaj"</string>
+</resources>

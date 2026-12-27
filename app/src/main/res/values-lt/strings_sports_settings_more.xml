@@ -34,17 +34,24 @@
     <string name="sportsui_sx_check_preview">Automatiškai su peržiūra</string>
     <string name="sportsui_sx_check_preview_short">Su peržiūra</string>
     <string name="sportsui_sx_check_preview_desc">Tikrinti, kol rodomas tiesioginis vaizdas, jei tas IPTV prisijungimas turi laisvą jungtį.</string>
-    <string name="sportsui_sx_turn_on">\"Įjungti\"</string>
+    <string name="sportsui_sx_turn_on">"Įjungti"</string>
     <string name="sportsui_sx_follow_nothing">Kol kas nieko. Stebėkite komandas ir lygas, kad matytumėte jas „Mano sportas“.</string>
-    <string name="sportsui_sx_and_more">\" ir dar %1$d\"</string>
+    <string name="sportsui_sx_and_more">" ir dar %1$d"</string>
     <string name="sportsui_sx_region_sub">Kiekvienos rungtynės rodo tik šio regiono (ar kalbos) kanalus, kitus – vienu paspaudimu. Taip pat kiekvienų rungtynių puslapyje</string>
     <string name="sportsui_sx_groups_sub">Šių grupių kanalai patenka į kiekvienų rungtynių sąrašo viršų (pvz., jūsų JK sporto kanalai). Be jų pirmi rodomi jūsų regiono kanalai</string>
     <string name="sportsui_sx_none">Nėra</string>
     <string name="sportsui_sx_about">Rezultatai, tvarkaraščiai, komandų logotipai ir spalvos gaunami iš nemokamo viešo ESPN srauto. Kai kurios įvykių datos – iš sporting-events.org, o imtynių tvarkaraštis ir logotipai – iš TheSportsDB. Smiginis, snukeris, regbis ir kitos sporto šakos, kurių jie neapima, randamos jūsų TV programoje.</string>
-    <string name="sportsui_sx_same_as_tv">Tas pats kaip šiame televizoriuje (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Tas pats kaip šiame įrenginyje (%1$s)</string>
     <string name="sportsui_sx_forget_them">Pamiršti</string>
     <string name="sportsui_sx_cancel">Atšaukti</string>
     <string name="sportsui_sx_from_guide">Iš jūsų programos</string>
     <string name="sportsui_sx_channel_gone">Kanalo jūsų grojaraščiuose daugiau nėra</string>
     <string name="sportsui_sx_forget_all">Pamiršti visus kanalų taisymus</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Iššokantys rezultatai žiūrint"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minutė prieš"</item>
+        <item quantity="few">"%d minutės prieš"</item>
+        <item quantity="many">"%d minutės prieš"</item>
+        <item quantity="other">"%d minučių prieš"</item>
+    </plurals>
 </resources>

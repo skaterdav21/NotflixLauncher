@@ -38,10 +38,11 @@ internal fun SetupComputerStepsDialog(command: String, onDismiss: () -> Unit) {
         usePlatformDefaultWidth = false
     ) {
         Text(stringResource(R.string.setup_computer_intro), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary)
-        Text(connect.intro, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-        connect.commands.forEach { c ->
+        Text(stringResource(R.string.setup_adb_connect_intro), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+        // The reference page itself is English; this dialog shows the same two steps in the app's language.
+        connect.commands.forEachIndexed { i, c ->
             Column {
-                Text(c.title, style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
+                Text(stringResource(if (i == 0) R.string.setup_adb_wireless else R.string.setup_adb_network), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
                 CommandBox(c.command)
             }
         }

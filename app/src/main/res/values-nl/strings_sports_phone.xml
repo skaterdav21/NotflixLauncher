@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Tikken: wedstrijdinfo  ·  Ingedrukt houden: kijken"</string>
+    <string name="sportsui_hint_touch_window">"Tikken: wedstrijdinfo  ·  Ingedrukt houden: kijken in de speler"</string>
+    <string name="sportsui_hold_game_touch">"Houd een wedstrijd ingedrukt, of open hem en kies een zender"</string>
+</resources>

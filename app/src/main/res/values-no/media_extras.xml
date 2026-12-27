@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Musikk</string>
+    <string name="media_music_hint">Bla i sanger, album og spillelister, eller spill musikk fra USB og egne servere.</string>
+    <string name="media_keep_video_playing">La videoer spille videre etter Tilbake</string>
+    <string name="media_keep_video_playing_hint">Går du ut av en YouTube-video, fortsetter lyden mens du blar. Når det er av, stopper videoen, med mindre du bruker bakgrunnsknappen i spilleren.</string>
+    <string name="media_one_credit">NuTube og Musikk er tilpasset fra de opprinnelige TV-funksjonene for video og musikk av zoga2o3-ops, samde og bidragsytere til Nuvio One. Den opprinnelige koden er lisensiert under GPLv3. YouTube er et varemerke for Google LLC. Appen er uavhengig og er ikke godkjent av Google.</string>
+    <string name="media_bitchord_credit">Musikkbibliotek, sangtekster, sanggjenkjenning og avspillingsdesign fra BitChord av Kushagra Singh og bidragsytere, tilpasset via Nuvio One (GPLv3). Kilder for sangtekster omfatter LRCLIB, Better Lyrics, Bini Lyrics og YouTube Music.</string>
+    <string name="media_smarttube_credit">Den felles mediemotoren kommer fra SmartTube av Yurii Liskov og bidragsytere, via Nuvio One. MediaServiceCore og SharedModules bruker MIT-lisensen. Motoren inneholder Apache Commons IO, EclipseSource J2V8 og JavaScript-motoren V8.</string>
+    <string name="media_sponsorblock_credit">Segmentdata fra SponsorBlock av Ajay Ramachandran og bidragsytere i fellesskapet (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Alternative titler og miniatyrbilder fra DeArrow av Ajay Ramachandran og bidragsytere i fellesskapet (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Musikk bruker Schibsted Grotesk fra Schibsted-Grotesk Project Authors under SIL Open Font License 1.1.</string>
+</resources>

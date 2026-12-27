@@ -9,6 +9,7 @@ import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.trakt.TraktPublicListSearchResult
 import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
 import com.nuvio.tv.data.remote.api.TmdbCompanySearchResult
@@ -728,7 +729,7 @@ class CollectionEditorViewModel @Inject constructor(
                 val mapped = results.getOrDefault(emptyList())
                 it.copy(
                     traktSearchResults = mapped,
-                    traktSearchError = results.exceptionOrNull()?.message
+                    traktSearchError = results.exceptionOrNull()?.let { plainError(appContext, it, string(R.string.iptv_calendar_ui_check_your_connection_and_try_again)) }
                         ?: if (mapped.isEmpty()) string(R.string.collection_editor_no_trakt_lists_found) else null
                 )
             }
@@ -743,7 +744,8 @@ class CollectionEditorViewModel @Inject constructor(
                 it.copy(
                     traktTrendingResults = trending.getOrDefault(it.traktTrendingResults),
                     traktPopularResults = popular.getOrDefault(it.traktPopularResults),
-                    traktSearchError = trending.exceptionOrNull()?.message ?: popular.exceptionOrNull()?.message ?: it.traktSearchError
+                    traktSearchError = (trending.exceptionOrNull() ?: popular.exceptionOrNull())
+                        ?.let { error -> plainError(appContext, error, string(R.string.iptv_calendar_ui_check_your_connection_and_try_again)) } ?: it.traktSearchError
                 )
             }
         }
@@ -828,7 +830,8 @@ class CollectionEditorViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     tmdbCompanyResults = results.getOrDefault(emptyList()),
-                    tmdbSearchError = results.exceptionOrNull()?.message
+                    tmdbSearchError = results.exceptionOrNull()?.let { plainError(appContext, it, string(R.string.iptv_calendar_ui_check_your_connection_and_try_again)) }
+                        ?: string(R.string.search_no_results_title).takeIf { results.getOrNull().isNullOrEmpty() }
                 )
             }
         }
@@ -842,7 +845,8 @@ class CollectionEditorViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     tmdbCollectionResults = results.getOrDefault(emptyList()),
-                    tmdbSearchError = results.exceptionOrNull()?.message
+                    tmdbSearchError = results.exceptionOrNull()?.let { plainError(appContext, it, string(R.string.iptv_calendar_ui_check_your_connection_and_try_again)) }
+                        ?: string(R.string.search_no_results_title).takeIf { results.getOrNull().isNullOrEmpty() }
                 )
             }
         }
@@ -976,8 +980,9 @@ class CollectionEditorViewModel @Inject constructor(
                 if (metadata.isFailure) {
                     _uiState.update {
                         it.copy(
-                            tmdbSearchError = metadata.exceptionOrNull()?.message
-                                ?: string(R.string.collections_editor_error_load_tmdb_source)
+                            tmdbSearchError = plainError(
+                                appContext, metadata.exceptionOrNull(), string(R.string.collections_editor_error_load_tmdb_source)
+                            )
                         )
                     }
                     return@launch
@@ -1039,8 +1044,9 @@ class CollectionEditorViewModel @Inject constructor(
             if (metadata.isFailure || resolved?.traktListId == null) {
                 _uiState.update {
                     it.copy(
-                        traktSearchError = metadata.exceptionOrNull()?.message
-                            ?: string(R.string.collections_editor_error_load_trakt_list)
+                        traktSearchError = plainError(
+                            appContext, metadata.exceptionOrNull(), string(R.string.collections_editor_error_load_trakt_list)
+                        )
                     )
                 }
                 return@launch

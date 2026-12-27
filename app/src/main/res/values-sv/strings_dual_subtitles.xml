@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Av"</string>
+    <string name="dual_sub_size">"Storlek"</string>
+    <string name="dual_sub_color">"Färg"</string>
+    <string name="dual_sub_color_white">"Vit"</string>
+    <string name="dual_sub_title">"Andra undertexten"</string>
+    <string name="dual_sub_slot_1">"Undertext 1"</string>
+    <string name="dual_sub_slot_2">"Undertext 2"</string>
+    <string name="dual_sub_same_as_main">"Samma som huvudtexten"</string>
+    <string name="dual_sub_color_soft_yellow">"Mjukt gul"</string>
+    <string name="dual_sub_color_grey">"Grå"</string>
+    <string name="dual_sub_above_main">"Ovanför huvudtexten"</string>
+    <string name="dual_sub_top">"Överst på skärmen"</string>
+    <string name="dual_sub_auto">"Visa automatiskt"</string>
+    <string name="dual_sub_auto_desc">"Slår på en andra undertext på det här språket när videon har en"</string>
+    <string name="dual_sub_settings_desc">"Visas med huvudtexten i egen stil. Välj en i spelarens undertextmeny, på fliken Undertext 2. Bara ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Gul"</string>
+    <string name="dual_sub_color_cyan">"Cyan"</string>
+    <string name="dual_sub_color_green">"Grön"</string>
+    <string name="dual_sub_position">"Position"</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">El proveedor ha rechazado el stream (HTTP %1$s): límite de la cuenta, caducada o bloqueada</string>
+    <string name="iptv_player_err_not_found">No se ha encontrado el stream (HTTP 404). Prueba otro formato de stream en los ajustes de la playlist</string>
+    <string name="iptv_player_err_too_many">Demasiadas conexiones en esta cuenta (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Error del servidor del proveedor (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">El proveedor no está enviando bien este canal ahora mismo</string>
+    <string name="iptv_player_err_unreachable">No se puede conectar con el proveedor ahora mismo</string>
+    <string name="iptv_player_err_no_stream">El proveedor no tiene el stream de este canal ahora mismo</string>
+    <string name="iptv_player_err_protected">Este canal está protegido y no se ha podido desbloquear</string>
+    <string name="iptv_player_err_cant_play">Este dispositivo no ha podido reproducir la imagen o el sonido de este canal</string>
+    <string name="iptv_player_err_not_playing">Este canal no se está reproduciendo ahora mismo</string>
+    <string name="iptv_player_err_ended">El stream ha terminado</string>
+    <string name="iptv_player_err_catchup_nothing">El catch-up no ha empezado: el proveedor no ha enviado nada de este programa</string>
+    <string name="iptv_player_err_catchup_stopped">El proveedor ha dejado de enviar este programa. Inténtalo de nuevo o salta a otro punto</string>
+    <string name="iptv_player_err_recording_stopped">Esta grabación ha dejado de reproducirse</string>
+    <string name="iptv_player_err_addon_damaged">Los datos del complemento de este canal están dañados. Actualiza la playlist.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s no tiene ningún enlace en este momento. Inténtalo más tarde o elige otro canal.</string>
+    <string name="iptv_player_err_addon_unreachable">No se ha podido conectar con el complemento de %1$s. Si es una app en este dispositivo (como CNCVerse Bridge), ábrela e inténtalo de nuevo.</string>
+    <string name="iptv_player_err_addon_no_answer">El complemento de %1$s no ha respondido. Si es una app en este dispositivo (como CNCVerse Bridge), asegúrate de que esté abierta e inténtalo de nuevo.</string>
+    <string name="iptv_player_err_list_gone">El canal ya no existe</string>
+    <string name="iptv_player_err_list_empty">No se ha podido cargar ningún título de sus listas</string>
+    <string name="iptv_player_err_list_no_stream">No se ha encontrado ningún stream reproducible para %1$s</string>
+    <string name="iptv_player_err_list_idle">El canal no está reproduciendo nada</string>
+    <string name="iptv_player_err_source_not_ready">Esa fuente no está lista (no está en caché en tu servicio debrid)</string>
+</resources>

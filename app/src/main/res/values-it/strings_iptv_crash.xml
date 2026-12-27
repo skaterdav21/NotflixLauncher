@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher si è fermato</string>
     <string name="iptv_crash_restart">Riavvia app</string>
     <string name="iptv_crash_close">Chiudi</string>
+    <string name="iptv_crash_how_to_send">"Per inviare questo rapporto: collega il telefono allo stesso Wi-Fi di questa TV, scansiona il codice con la fotocamera, tocca Copia rapporto breve e incollalo nel messaggio. Niente Wi-Fi? Fai una foto a questa schermata. Usa su/giù per scorrere."</string>
 </resources>

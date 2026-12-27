@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"Uživatelské jméno"</string>
+    <string name="music_mx_emby_password">"Heslo"</string>
+    <string name="music_mx_cancel">"Zrušit"</string>
+    <string name="music_mx_disconnect">"Odpojit"</string>
+    <string name="music_mx_open">"Otevřeno"</string>
+    <string name="music_mx_setup">"Nastavení"</string>
+    <string name="music_mx_off">"Vypnuto"</string>
+    <string name="music_mx_on">"Zapnuto"</string>
+    <string name="music_mx_h_playback">"Přehrávání"</string>
+    <string name="music_mx_h_downloads">"Stažené"</string>
+    <string name="music_mx_h_home">"Domů"</string>
+    <string name="launcher_mx_save">"Uložit"</string>
+    <string name="launcher_mx_close">"Zavřít"</string>
+    <string name="music_mx_emby_couldnt_connect">"Nelze se připojit."</string>
+    <string name="music_mx_emby_title">"Hudba z Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Přihlásí se k vašemu serveru a zobrazí jeho hudební alba v Knihovně. Heslo se použije jednou a neukládá se; uchová se jen přístupový token."</string>
+    <string name="music_mx_emby_connected">"Připojeno k %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Vaše hudba na serveru Emby nebo Jellyfin. Videa z těchto serverů jsou ve Zdrojích; zde se přidává hudba."</string>
+    <string name="music_mx_gapless">"Bez mezer"</string>
+    <string name="music_mx_fade">"Prolínání %1$ds"</string>
+    <string name="music_mx_eq_detail">"Sedmipásmový EQ · Hudební profil"</string>
+    <string name="music_mx_eq_hint">"Vyberte pásmo a upravte ho tlačítky Nahoru/Dolů · OK pásmo vynuluje"</string>
+    <string name="music_mx_h_sound">"Zvuk"</string>
+    <string name="music_mx_h_timer">"Časovač"</string>
+    <string name="music_mx_quality_detail">"%1$s · platí pro nová stahování."</string>
+    <string name="music_mx_folder_title">"Ukládat kopie do složky"</string>
+    <string name="music_mx_folder_on">"Zapnuto · nová stahování se kopírují i sem"</string>
+    <string name="music_mx_folder_off">"Vypnuto · vyberte složku, abyste měli stažené soubory i mimo aplikaci"</string>
+    <string name="music_mx_folder_stop">"Přestat ukládat kopie do složky"</string>
+    <string name="music_mx_folder_stop_detail">"Stažené položky zůstávají v aplikaci. Už zkopírované soubory zůstanou."</string>
+    <string name="launcher_mx_tab_order_hint">"Nahoru a Dolů vybírají kartu. Stiskem OK ji uchopíte, přesunete a dalším OK položíte. Až skončíte, stiskněte Zpět."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Přejmenovat v boční nabídce"</string>
+    <string name="launcher_mx_menu_name_title">"Název v boční nabídce"</string>
+    <string name="launcher_mx_use_app_name">"Použít název aplikace"</string>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_connecting">"Připojování…"</string>
+    <string name="music_mx_connect">"Připojit"</string>
+    <string name="music_mx_timer_minutes">"%1$d min"</string>
+</resources>

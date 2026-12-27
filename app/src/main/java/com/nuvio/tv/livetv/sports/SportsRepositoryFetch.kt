@@ -16,6 +16,9 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.HOUR
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.MINUTE
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.RAW_SEP
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SEASON_KEY
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
  * Non-league football: the list of leagues and teams (twice a day, for Pick Your Teams),
@@ -117,7 +120,7 @@ internal suspend fun SportsRepository.fetchScoreboard(l: League, @Suppress("UNUS
  * job being a few minutes behind, doesn't turn into a direct ESPN call for every one of the
  * ~150 leagues this covers, every few minutes.
  */
-internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>, now: Long, espnProblem: String? = null): List<String>? {
+internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>, now: Long, directProblem: String? = null): List<String>? {
     scoreCheckpoint(l.id)
     // days = [yesterday, today, tomorrow]; today can go a little longer between shared
     // refreshes than the app would ask for it itself, edge days much longer still.
@@ -126,7 +129,7 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
     if (read?.unchanged == true) {
         if (leagueData.value[l.id] != null) return null
         feeds.forgetShared(l.id, "day")
-        return fetchViaSharedCache(l, days, now, espnProblem)
+        return fetchViaSharedCache(l, days, now, directProblem)
     }
     val found = read?.raws.orEmpty()
     val byDay = days.map { d -> d to found[d] }
@@ -135,15 +138,17 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
     if (missing.isEmpty()) return have
     val longStale = now - lastChecked(l.id, leagueData.value[l.id]) > 90 * MINUTE
     // ESPN asked only when it hasn't just turned this TV away (or was asked a moment ago).
-    var espnWhy = espnProblem
-    val direct = if (espnProblem == null && !feeds.espnRefused(now) && (longStale || have.isEmpty())) missing.mapNotNull { d ->
+    var directWhy = directProblem
+    val direct = if (directProblem == null && feeds.scoreboardRefusal(l, now) == null && (longStale || have.isEmpty())) missing.mapNotNull { d ->
         scoreCheckpoint(l.id)
-        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { if (espnWhy == null) espnWhy = describe(it) }.getOrNull()
+        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { if (directWhy == null) directWhy = describe(it) }.getOrNull()
     } else emptyList()
-    val all = have + direct
+    val all = (have + direct).ifEmpty { feeds.spare.scoreboards(l.id, days, now, feeds::get) }
     if (all.isEmpty()) {
-        val espn = espnWhy ?: if (feeds.espnRefused(now)) "HTTP 403" else "no answer"
-        throw java.io.IOException("ESPN: $espn; ${read?.problem ?: "the shared copy didn't have it yet"}")
+        val provider = SportsScoreProvider.forPath(l.espnPath).label
+        val reason = directWhy ?: feeds.scoreboardRefusal(l, now)?.let { "HTTP $it" }
+            ?: context.getString(R.string.iptv_sports_no_answer)
+        throw java.io.IOException("$provider: $reason; ${read?.problem ?: context.getString(R.string.iptv_sports_shared_copy_not_yet)}")
     }
     return all
 }
@@ -167,12 +172,20 @@ internal suspend fun SportsRepository.fetchWeekViaSharedCache(l: League, singleD
     val missing = byDay.filter { it.second == null }.map { it.first }
     if (missing.isEmpty()) return have
     val longStale = now - lastChecked("wk|" + l.id, weekData.value[l.id]) > 8 * HOUR
-    val direct = if (!feeds.espnRefused(now) && (longStale || have.isEmpty())) missing.mapNotNull { d ->
+    val direct = if (feeds.scoreboardRefusal(l, now) == null && (longStale || have.isEmpty())) missing.mapNotNull { d ->
         com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
         sportsCatching { feeds.scoreboardDayRaw(l, d) }.getOrNull()
     } else emptyList()
     return have + direct
 }
+/** [describe] for the page: only reasons a person can use (null: none, so the page gives none). */
+internal fun plainReason(e: Throwable): String? = when (e) {
+    is java.net.UnknownHostException -> sportsText(R.string.sportsui_err_no_internet)
+    is java.net.SocketTimeoutException -> sportsText(R.string.sportsui_err_timed_out)
+    else -> null
+}
+/** "(…)" left empty when there was no reason to give. */
+internal val EMPTY_BRACKETS = Regex("""\s*[(（]\s*[)）]""")
 internal fun SportsRepository.describe(e: Throwable): String = when (e) {
     is java.net.UnknownHostException -> sportsText(R.string.sportsui_err_no_internet)
     is java.net.SocketTimeoutException -> sportsText(R.string.sportsui_err_timed_out)
@@ -442,7 +455,8 @@ internal fun SportsRepository.loadCache(skip: Set<String> = emptySet()) {
     }
     lap("fixtures")
     // Added to the page's own leagues, read first (see start).
-    leagueData.update { it + m }
+    // Anything fetched meanwhile is newer than its saved copy.
+    leagueData.update { m + it }
     fixtureData.value = fx
     // The week ahead, team seasons and non-league football, as last saved.
     val wk = runCatching { wkTask.get() }.getOrElse { HashMap() }

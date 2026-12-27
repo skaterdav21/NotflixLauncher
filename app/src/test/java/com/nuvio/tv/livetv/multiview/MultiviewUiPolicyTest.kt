@@ -59,7 +59,7 @@ class MultiviewUiPolicyTest {
     fun `dual is side by side and triple has a full width bottom pane`() {
         assertEquals(MultiviewPaneBounds(0, 0f, 0f, .5f, 1f), multiviewPaneBounds(MultiviewLayout.TWO)[0])
         assertEquals(MultiviewPaneBounds(1, .5f, 0f, 1f, 1f), multiviewPaneBounds(MultiviewLayout.TWO)[1])
-        assertEquals(MultiviewPaneBounds(2, 0f, .5f, 1f, 1f), multiviewPaneBounds(MultiviewLayout.THREE)[2])
+        assertEquals(MultiviewPaneBounds(0, 0f, .5f, 1f, 1f), multiviewPaneBounds(MultiviewLayout.THREE)[0])
     }
 
     @Test
@@ -78,10 +78,10 @@ class MultiviewUiPolicyTest {
         assertEquals(1, multiviewNextPane(MultiviewLayout.TWO, 0, MultiviewDirection.RIGHT))
         assertEquals(0, multiviewNextPane(MultiviewLayout.TWO, 0, MultiviewDirection.LEFT))
         assertEquals(1, multiviewNextPane(MultiviewLayout.TWO, 1, MultiviewDirection.DOWN))
-        assertEquals(2, multiviewNextPane(MultiviewLayout.THREE, 0, MultiviewDirection.DOWN))
-        assertEquals(2, multiviewNextPane(MultiviewLayout.THREE, 1, MultiviewDirection.DOWN))
-        assertEquals(2, multiviewNextPane(MultiviewLayout.THREE, 2, MultiviewDirection.RIGHT))
-        assertEquals(0, multiviewNextPane(MultiviewLayout.THREE, 2, MultiviewDirection.UP))
+        assertEquals(0, multiviewNextPane(MultiviewLayout.THREE, 1, MultiviewDirection.DOWN))
+        assertEquals(0, multiviewNextPane(MultiviewLayout.THREE, 2, MultiviewDirection.DOWN))
+        assertEquals(0, multiviewNextPane(MultiviewLayout.THREE, 0, MultiviewDirection.RIGHT))
+        assertEquals(1, multiviewNextPane(MultiviewLayout.THREE, 0, MultiviewDirection.UP))
         assertEquals(3, multiviewNextPane(MultiviewLayout.FOUR, 1, MultiviewDirection.DOWN))
         assertEquals(2, multiviewNextPane(MultiviewLayout.FOUR, 3, MultiviewDirection.LEFT))
         assertEquals(1, multiviewNextPane(MultiviewLayout.FOUR, 3, MultiviewDirection.UP))
@@ -211,5 +211,14 @@ class MultiviewUiPolicyTest {
         assertEquals(3, multiviewNextFullPane(listOf(0, 1, 3), 0, forward = false))
         assertEquals(2, multiviewNextFullPane(listOf(2), 2, forward = true))
         assertEquals(1, multiviewNextFullPane(emptyList(), 1, forward = true))
+    }
+
+    @Test
+    fun `a tap takes the sound first and opens the picker on the pane that has it`() {
+        assertEquals(MultiviewTap.TAKE_SOUND, multiviewTap(playing = true, hasSound = false, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = true, hasSound = true, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = false, hasSound = false, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = false, hasSound = true, fullScreen = true))
+        assertEquals(MultiviewTap.HIDE_OVERLAYS, multiviewTap(playing = true, hasSound = true, fullScreen = true))
     }
 }

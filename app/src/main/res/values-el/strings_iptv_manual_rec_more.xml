@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">Αυτή η ώρα έχει ήδη περάσει. Διαλέξτε μεταγενέστερη ημέρα ή ώρα.</string>
     <string name="iptv_mr_bad_time">Δεν ήταν δυνατή η ανάγνωση του \"%1$s\" ως ώρα. Δοκιμάστε 8:30 PM ή 20:30.</string>
     <string name="iptv_mr_set">Ορισμός</string>
+    <string name="iptv_mr_repeat_note">"Εγγράφει κάθε εβδομάδα αυτές τις ημέρες μέχρι να το σταματήσετε στις Εγγραφές."</string>
 </resources>

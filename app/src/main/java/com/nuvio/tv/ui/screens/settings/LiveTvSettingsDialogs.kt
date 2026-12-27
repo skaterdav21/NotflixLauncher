@@ -30,13 +30,15 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.EpgSource
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.model.completePlaylistAddress
+import com.nuvio.tv.livetv.model.playlistAddressHttps
 import com.nuvio.tv.livetv.model.playlistAddressPrefix
+import com.nuvio.tv.livetv.model.withoutPlaylistAddressScheme
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import java.text.DateFormat
-import java.util.Date
+import androidx.compose.material.icons.filled.Download
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /** One switch in a playlist's Guides settings. [key]: null for the playlist's own built-in guide. */
 internal data class GuideRow(val key: String?, val title: String, val subtitle: String?, val on: Boolean)
@@ -100,7 +102,9 @@ internal fun PlaylistProfilesDialog(
         subtitle = context.getString(R.string.iptv_settings_show_on_profiles_description, source.name),
         width = 560.dp
     ) {
+        val jumps = com.nuvio.tv.ui.components.rememberLongListJumps() // ▶ to Done, ◀ to the top
         LazyColumn(
+            state = jumps.state,
             modifier = Modifier.heightIn(max = 360.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
         ) {
@@ -111,12 +115,12 @@ internal fun PlaylistProfilesDialog(
                     subtitle = null,
                     checked = shown,
                     onToggle = { onToggle(p.id, !shown) },
-                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                    modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).then(jumps.item(first = i == 0))
                 )
             }
         }
         SettingsDialogActionRow {
-            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true)
+            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true, modifier = jumps.actions().then(jumps.leftmostAction()))
         }
     }
 }
@@ -141,7 +145,9 @@ internal fun PlaylistGuidesDialog(
         subtitle = context.getString(R.string.iptv_settings_guides_description, source.name),
         width = 560.dp
     ) {
+        val jumps = com.nuvio.tv.ui.components.rememberLongListJumps() // ▶ to Done, ◀ to the top
         LazyColumn(
+            state = jumps.state,
             modifier = Modifier.heightIn(max = 360.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
         ) {
@@ -151,7 +157,7 @@ internal fun PlaylistGuidesDialog(
                     subtitle = r.subtitle,
                     checked = r.on,
                     onToggle = { if (r.key == null) onOwnGuide(!r.on) else onGuide(r.key, !r.on) },
-                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                    modifier = (if (i == 0) Modifier.focusRequester(first) else Modifier).then(jumps.item(first = i == 0))
                 )
             }
         }
@@ -164,7 +170,7 @@ internal fun PlaylistGuidesDialog(
             )
         }
         SettingsDialogActionRow {
-            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true)
+            SettingsDialogActionButton(text = context.getString(R.string.iptv_settings_done), onClick = onDismiss, primary = true, modifier = jumps.actions().then(jumps.leftmostAction()))
         }
     }
 }
@@ -175,7 +181,7 @@ internal fun StalkerSourceDialog(
     source: PlaylistSource? = null,
     hidePassword: Boolean = false,
     onDismiss: () -> Unit,
-    onSave: (String, com.nuvio.stalker.StalkerConfig, Boolean, Boolean, Boolean, String) -> Unit
+    onSave: (String, com.nuvio.stalker.StalkerConfig, Boolean, Boolean, Boolean, String, Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val config = source?.stalkerConfig
@@ -214,10 +220,11 @@ internal fun StalkerSourceDialog(
         toggle2 = context.getString(R.string.iptv_settings_include_movies_series_on_demand) to (source?.importVod ?: true),
         onDismiss = onDismiss,
         onSave = { _, _ -> },
-        onSaveAll = { values, guide, vod, live ->
+        sportsOnly = source?.sportsOnly ?: false,
+        onSaveAll = { values, guide, vod, live, sports ->
             onSave(values[0], com.nuvio.stalker.StalkerConfig(values[1], values[2], values[3 + o], values[4 + o], values[5 + o],
                 values[6 + o], values[7 + o], values[8 + o], values[9 + o].ifBlank { "UTC" }, values[10 + o].ifBlank { "en" }), guide, vod, live,
-                if (o == 1) values[3] else "")
+                if (o == 1) values[3] else "", sports)
         }
     )
 }
@@ -238,29 +245,32 @@ internal fun SourceFormDialog(
     onDismiss: () -> Unit,
     onSave: (List<String>, Boolean) -> Unit,
     toggle: Pair<String, Boolean>? = null,
-    /** A second switch (Xtream: import movies & series); its value goes to [onSaveBoth]. */
+    /** Import movies and series independently of the live channel switches. */
     toggle2: Pair<String, Boolean>? = null,
-    onSaveBoth: ((List<String>, Boolean, Boolean) -> Unit)? = null,
+    sportsOnly: Boolean = false,
     /** Xtream: "Include TV channels", shown first. Its value goes to [onSaveAll]. */
     toggleLive: Pair<String, Boolean>? = null,
-    onSaveAll: ((values: List<String>, guide: Boolean, vod: Boolean, live: Boolean) -> Unit)? = null,
+    onSaveAll: ((values: List<String>, guide: Boolean, vod: Boolean, live: Boolean, sports: Boolean) -> Unit)? = null,
     advancedFrom: Int? = null,
     validate: ((List<String>) -> String?)? = null,
-    preserveWhitespaceAt: Set<Int> = emptySet()
+    preserveWhitespaceAt: Set<Int> = emptySet(),
+    subtitle: String? = null
 ) {
     val context = LocalContext.current
     val values = remember { fields.map { mutableStateOf(it.initial) } }
+    val https = remember { fields.map { mutableStateOf(playlistAddressHttps(it.initial, false)) } }
     var showAdvanced by remember { mutableStateOf(false) }
     var formError by remember { mutableStateOf<String?>(null) }
     var toggleValue by remember { mutableStateOf(toggle?.second ?: true) }
     var toggle2Value by remember { mutableStateOf(toggle2?.second ?: true) }
     var toggleLiveValue by remember { mutableStateOf(toggleLive?.second ?: true) }
+    var sportsOnlyValue by remember { mutableStateOf(sportsOnly) }
     val firstField = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         delay(80)
         runCatching { firstField.requestFocus() }
     }
-    NuvioDialog(onDismiss = onDismiss, title = title, width = 620.dp) {
+    NuvioDialog(onDismiss = onDismiss, title = title, subtitle = subtitle, width = 620.dp) {
         // The fields scroll inside the dialog, so Save and Cancel always stay on screen
         // (with a user agent field and the guide switch, they used to fall off the bottom).
         Column(
@@ -282,12 +292,24 @@ internal fun SourceFormDialog(
                 )
                 NuvioTextField(
                     value = values[i].value,
-                    onValueChange = { values[i].value = it },
+                    onValueChange = {
+                        values[i].value = it
+                        https[i].value = playlistAddressHttps(it, https[i].value)
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = field.hint,
-                    prefixText = if (field.defaultHttp) playlistAddressPrefix(values[i].value) else null,
+                    prefixText = if (field.defaultHttp) playlistAddressPrefix(values[i].value, https[i].value) else null,
                     focusRequester = if (i == 0) firstField else null,
                     secret = field.secret
+                )
+                if (field.defaultHttp) SettingsToggleRow(
+                    title = context.getString(R.string.iptv_settings_use_https),
+                    subtitle = context.getString(R.string.iptv_settings_use_https_sub),
+                    checked = https[i].value,
+                    onToggle = {
+                        https[i].value = !https[i].value
+                        values[i].value = withoutPlaylistAddressScheme(values[i].value)
+                    }
                 )
             }
         }
@@ -297,6 +319,14 @@ internal fun SourceFormDialog(
                 subtitle = context.getString(R.string.iptv_settings_adds_the_provider_s_live_channels_to_the),
                 checked = toggleLiveValue,
                 onToggle = { toggleLiveValue = !toggleLiveValue }
+            )
+        }
+        if (onSaveAll != null && toggleLiveValue) {
+            SettingsToggleRow(
+                title = context.getString(R.string.iptv_settings_sports_only),
+                subtitle = context.getString(R.string.iptv_settings_sports_only_help),
+                checked = sportsOnlyValue,
+                onToggle = { sportsOnlyValue = !sportsOnlyValue }
             )
         }
         // The guide switch only matters when TV channels are included.
@@ -325,15 +355,14 @@ internal fun SourceFormDialog(
                 onClick = {
                     val v = values.mapIndexed { i, value ->
                         when {
-                            fields[i].defaultHttp -> completePlaylistAddress(value.value)
+                            fields[i].defaultHttp -> completePlaylistAddress(value.value, https[i].value)
                             i in preserveWhitespaceAt -> value.value
                             else -> value.value.trim()
                         }
                     }
                     formError = validate?.invoke(v)
                     if (formError == null) when {
-                        onSaveAll != null -> onSaveAll(v, toggleValue, toggle2Value, toggleLiveValue)
-                        onSaveBoth != null -> onSaveBoth(v, toggleValue, toggle2Value)
+                        onSaveAll != null -> onSaveAll(v, toggleValue, toggle2Value, toggleLiveValue, sportsOnlyValue)
                         else -> onSave(v, toggleValue)
                     }
                 },
@@ -397,34 +426,6 @@ internal fun ConfirmDeleteDialog(
             SettingsDialogActionButton(text = confirmLabel, onClick = onConfirm, primary = true)
         }
     }
-}
-
-/** The restore prompt's text: what's replaced, when the saved copy was made and where, and a warning when it's old. */
-internal fun restoreMessage(context: Context, loaded: Boolean, info: com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?, localChangedAt: Long): String {
-    val base = context.getString(R.string.iptv_settings_this_tv_s_live_tv_setup_playlists_guides)
-    if (!loaded) return context.getString(R.string.iptv_settings_1_s_checking_when_it_was_saved, base)
-    if (info == null || info.savedAtMs <= 0L) return base
-    val now = System.currentTimeMillis()
-    val days = ((now - info.savedAtMs) / (24 * 60 * 60_000L)).toInt()
-    val ago = when {
-        now - info.savedAtMs < 60 * 60_000L -> context.getString(R.string.iptv_settings_less_than_an_hour_ago)
-        days < 1 -> context.getString(R.string.iptv_settings_today)
-        days == 1 -> context.getString(R.string.iptv_settings_yesterday)
-        days < 14 -> context.resources.getQuantityString(R.plurals.iptv_settings_days_ago, days, days)
-        days < 60 -> context.resources.getQuantityString(R.plurals.iptv_settings_weeks_ago, days / 7, days / 7)
-        else -> context.resources.getQuantityString(R.plurals.iptv_settings_months_ago, days / 30, days / 30)
-    }
-    val stamp = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, context.settingsLocale).format(java.util.Date(info.savedAtMs))
-    val where = if (info.fromThisTv) context.getString(R.string.iptv_settings_this_tv) else info.device
-    val saved = context.getString(R.string.iptv_settings_saved_1_s_on_2_s_3_s, stamp, where, ago)
-    val warning = when {
-        localChangedAt > info.savedAtMs + 60_000L ->
-            context.getString(R.string.iptv_settings_this_tv_has_changes_made_after_that_copy)
-        days >= 7 ->
-            context.getString(R.string.iptv_settings_that_copy_is_1_s_if_your_playlists, ago)
-        else -> null
-    }
-    return listOfNotNull(base, saved, warning).joinToString("\n\n")
 }
 
 @Composable

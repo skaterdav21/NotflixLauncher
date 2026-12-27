@@ -17,4 +17,6 @@
     <string name="iptv_mr_time_passed">Det tidspunktet har allerede passert. Velg en senere dag eller et senere tidspunkt.</string>
     <string name="iptv_mr_bad_time">Kunne ikke lese «%1$s» som et klokkeslett. Prøv 8:30 PM eller 20:30.</string>
     <string name="iptv_mr_set">Angi</string>
+    <string name="iptv_mr_repeat_note">"Tar opp hver uke på disse dagene til du stopper det i Opptak."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
 </resources>

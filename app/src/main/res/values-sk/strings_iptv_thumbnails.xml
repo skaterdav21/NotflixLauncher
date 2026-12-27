@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Miniatúry pri posúvaní</string>
     <string name="playback_section_seek_thumbnails_desc">Náhľadové obrázky nad lištou posunu pri posúvaní</string>
     <string name="iptv_thumbs_title">Miniatúry pri posúvaní</string>
-    <string name="iptv_thumbs_subtitle">Zobrazuje náhľadový obrázok nad lištou posunu pri posúvaní. Obrázky sa vytvárajú na tomto televízore zo samotného videa</string>
-    <string name="iptv_thumbs_works_on">\"Funguje na: filmoch a seriáloch v hlavnom prehrávači (vrátane streamovaných odkazov HLS), vašich nahrávkach, športových záznamoch a zostrihoch, catch-up a pretáčaní Live TV (buffer pozastavenia).\\nCatch-up: obrázky pochádzajú z časti uloženej funkciou Rýchlejšie preskakovanie catch-up alebo priamo od poskytovateľa pri streamovanom (HLS) catch-up.\\nNefunguje na: torrentoch, odkazoch DASH ani chránených streamoch.\"</string>
+    <string name="iptv_thumbs_subtitle">Zobrazuje náhľadový obrázok nad lištou posunu pri posúvaní. Obrázky sa vytvárajú na tomto zariadení zo samotného videa</string>
+    <string name="iptv_thumbs_works_on">"Funguje na: filmoch a seriáloch v hlavnom prehrávači (vrátane streamovaných odkazov HLS), vašich nahrávkach, športových záznamoch a zostrihoch, catch-up a pretáčaní Live TV (buffer pozastavenia).\nCatch-up: obrázky pochádzajú z časti uloženej funkciou Rýchlejšie preskakovanie catch-up alebo priamo od poskytovateľa pri streamovanom (HLS) catch-up.\nNefunguje na: torrentoch, odkazoch DASH ani chránených streamoch."</string>
     <string name="iptv_thumbs_low_memory_note">Toto zariadenie má obmedzenú pamäť. Miniatúry môžu spôsobovať trhanie. Ak sa tak stane, samy sa pozastavia a lišta posunu to oznámi.</string>
     <string name="iptv_thumbs_include_4k">Zahrnúť 4K a HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Vytvára miniatúry aj pre videá 4K a HDR. Začína zapnuté pre zariadenia s dostatkom pamäte a vypnuté pre slabšie, ale môžete to zapnúť kdekoľvek a vyskúšať. Miniatúry 4K môžu na slabších zariadeniach trhať alebo nefungovať a spotrebujú viac dát. Obrázky videí HDR môžu vyzerať vyblednuto. Streamované odkazy používajú svoju najmenšiu verziu, takže pri nich na tom zriedka záleží</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Formát tohto videa nedokáže na tomto zariadení vytvárať miniatúry</string>
     <string name="iptv_thumbs_msg_open_failed">Toto video sa nedalo otvoriť pre miniatúry</string>
     <string name="iptv_thumbs_msg_catchup_stream">Žiadne miniatúry pre tento catch-up stream</string>
-    <string name="iptv_thumbs_msg_one_decoder">Žiadne miniatúry: tento televízor potrebuje svoj jediný video dekodér pre video</string>
+    <string name="iptv_thumbs_msg_one_decoder">Žiadne miniatúry: toto zariadenie potrebuje svoj jediný video dekodér pre video</string>
+    <string name="iptv_thumbs_msg_4k_off">4K náhľady vypnuté v nastaveniach</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Náhľady pri posúvaní pozastavené, aby prehrávanie zostalo plynulé (málo pamäte)</string>
+    <string name="iptv_thumbs_msg_youtube">Žiadne náhľady pre videá YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API kľúč</string>
+    <string name="iptv_thumbs_seekr_key_desc">Zobrazuje hotové náhľady zo seekr.tv, ak ich má, aj pre torrenty. Potrebujete vlastný bezplatný kľúč zo seekr.tv. Seekr vidí, ktoré tituly prehrávate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr tento kľúč neprijal alebo nie je dostupný</string>
 </resources>

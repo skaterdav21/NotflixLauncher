@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Pages"</string>
+    <string name="button_mapper_page_discover">"Découvrir"</string>
+    <string name="button_mapper_page_music">"Musique"</string>
+    <string name="button_mapper_page_calendar">"Calendrier"</string>
+    <string name="button_mapper_page_on_demand">"À la demande"</string>
+    <string name="button_mapper_page_recordings">"Enregistrements"</string>
+    <string name="button_mapper_page_downloads">"Téléchargements"</string>
+    <string name="button_mapper_open_page">"Ouvrir %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Page Applis"</string>
+    <string name="button_mapper_open_page_subtitle">"Ouvrir la page %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Ouvrir les réglages rapides"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Ouvrir les réglages rapides par-dessus ce qui est à l\'écran</string>
+    <string name="button_mapper_open_google_home">"Ouvrir Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Ouvrir le panneau Google Home des réglages rapides (Google TV uniquement)"</string>
+    <string name="button_mapper_open_now_playing">"Aller à la lecture en cours"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Ouvrir ce qui est en cours de lecture : Musique, une vidéo nuTube ou l\'appli qui joue"</string>
+    <string name="button_mapper_background_audio_play_pause">"Lire/mettre en pause l\'audio en arrière-plan"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Mettre en pause ou reprendre ce qu\'affiche la carte Lecture en cours de l\'accueil, même sous une vidéo"</string>
+    <string name="button_mapper_open_recent_apps">"Ouvrir les applis récentes"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Ouvrir l\'écran des applis récentes d\'Android (nécessite le remplacement du bouton Accueil ; toutes les TV n\'en ont pas)"</string>
+    <string name="button_mapper_page_sports">"Sports"</string>
+    <string name="button_mapper_page_collections">"Collections"</string>
+</resources>

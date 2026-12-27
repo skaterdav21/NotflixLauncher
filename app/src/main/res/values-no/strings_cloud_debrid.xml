@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Bla gjennom og spill av filene i %1$s-skyen din.</string>
+    <string name="cloud_library_sign_in_again">Påloggingen din til %1$s er utløpt. Koble til på nytt under %2$s.</string>
+</resources>

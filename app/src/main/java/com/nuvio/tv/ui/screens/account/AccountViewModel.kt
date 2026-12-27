@@ -49,6 +49,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.IOException
 import java.security.SecureRandom
 import java.time.OffsetDateTime
 import java.util.Base64
@@ -132,21 +133,6 @@ class AccountViewModel @Inject constructor(
                 )
                 _uiState.update { it.copy(syncOverview = updated) }
             }
-        }
-    }
-
-    fun signUp(email: String, password: String) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, error = null) }
-            authManager.signUpWithEmail(email, password).fold(
-                onSuccess = {
-                    pushLocalDataToRemote()
-                    _uiState.update { it.copy(isLoading = false) }
-                },
-                onFailure = { e ->
-                    _uiState.update { it.copy(isLoading = false, error = userFriendlyError(e)) }
-                }
-            )
         }
     }
 
@@ -351,11 +337,11 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun pollQrLogin() {
-        viewModelScope.launch {
-            Log.d(TAG, "QR_LOGIN[${activeQrLoginTraceId ?: "-"}] manual poll requested")
-            pollQrLoginOnce()
-        }
+    /** Back from Nuvio's page in the browser: asks for the answer right away, as Android may have paused the asking meanwhile. */
+    fun resumeQrLogin() {
+        if (_uiState.value.qrLoginCode == null || qrLoginExchangeInFlight) return
+        _uiState.update { it.copy(error = null) }
+        startQrLoginPolling(rightAway = true)
     }
 
     fun exchangeQrLogin() {
@@ -380,6 +366,7 @@ class AccountViewModel @Inject constructor(
                 authManager.exchangeTvLoginSession(code = code, deviceNonce = nonce, traceId = traceId).fold(
                     onSuccess = {
                         Log.d(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange ok elapsedMs=${SystemClock.elapsedRealtime() - startedAtMs}")
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         pullRemoteData().onFailure { e ->
                             Log.e(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange pullRemoteData failed, continuing error=${e.diagnosticSummary()}", e)
                         }
@@ -388,6 +375,12 @@ class AccountViewModel @Inject constructor(
                     },
                     onFailure = { e ->
                         Log.e(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange failed elapsedMs=${SystemClock.elapsedRealtime() - startedAtMs} error=${e.diagnosticSummary()}", e)
+                        if (e is IOException) { // Approved, but the connection dropped: ask again with the same code
+                            _uiState.update { it.copy(isLoading = false) }
+                            if (activeQrLoginTraceId == traceId) startQrLoginPolling()
+                            return@fold
+                        }
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -585,7 +578,7 @@ class AccountViewModel @Inject constructor(
         return context.getString(resId)
     }
 
-    private fun startQrLoginPolling() {
+    private fun startQrLoginPolling(rightAway: Boolean = false) {
         cancelQrLoginPolling()
         val traceId = activeQrLoginTraceId
         qrLoginPollAttempt = 0
@@ -594,7 +587,7 @@ class AccountViewModel @Inject constructor(
             while (isActive) {
                 val interval = _uiState.value.qrLoginPollIntervalSeconds.coerceAtLeast(2)
                 Log.d(TAG, "QR_LOGIN[${activeQrLoginTraceId ?: "-"}] polling delay intervalSeconds=$interval nextAttempt=${qrLoginPollAttempt + 1}")
-                delay(interval * 1000L)
+                if (!rightAway || qrLoginPollAttempt > 0) delay(interval * 1000L)
                 pollQrLoginOnce()
             }
         }
@@ -652,12 +645,16 @@ class AccountViewModel @Inject constructor(
                     "expired", "used", "cancelled" -> {
                         Log.w(TAG, "QR_LOGIN[${traceId ?: "-"}] poll attempt=$attempt terminal status=$normalizedStatus")
                         cancelQrLoginPolling()
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                     }
                 }
             },
             onFailure = { e ->
                 Log.e(TAG, "QR_LOGIN[${traceId ?: "-"}] poll attempt=$attempt failed elapsedMs=${SystemClock.elapsedRealtime() - startedAtMs} error=${e.diagnosticSummary()}", e)
+                // A phone app loses its connection while the browser is in front: only an answer from Nuvio ends the wait.
+                if (e is IOException) return@fold
                 cancelQrLoginPolling()
+                com.nuvio.tv.mobile.SignInPage.comeBack(context)
                 _uiState.update { it.copy(error = userFriendlyError(e)) }
             }
         )

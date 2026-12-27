@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.profile
 
 import androidx.compose.foundation.layout.Row
+import com.nuvio.tv.ui.theme.faded
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -67,6 +68,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.tv.material3.Button
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.CustomProfileBackgroundImage
@@ -75,6 +79,7 @@ import com.nuvio.tv.ui.components.ProfileGlowBackground
 import com.nuvio.tv.ui.components.ProfileBackgroundImage
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 
 @Composable
 internal fun ProfileSelectionBackground(
@@ -138,20 +143,21 @@ internal fun ProfileSelectionMainContent(
     onProfileLongPress: (UserProfile) -> Unit,
     onAddProfileClick: () -> Unit
 ) {
-    val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
+    val phoneLook = com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
+    val low = com.nuvio.tv.mobile.rememberIsCompact() && !com.nuvio.tv.mobile.rememberIsMobileView() // Held sideways there's little height: the names must still fit
     Column(
         modifier = Modifier
             .fillMaxSize()
             .then(if (phoneLook) Modifier.statusBarsPadding() else Modifier)
             .padding(
                 horizontal = if (phoneLook) 16.dp else ProfileSelectionSpacing.ScreenPaddingHorizontal,
-                vertical = if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical
+                vertical = if (low) 8.dp else if (phoneLook) 40.dp else ProfileSelectionSpacing.ScreenPaddingVertical
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        LauncherLogo(modifier = Modifier.height(ProfileSelectionSpacing.LogoHeight))
+        LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight))
 
-        Spacer(modifier = Modifier.height(ProfileSelectionSpacing.LogoToHeading))
+        Spacer(modifier = Modifier.height(if (low) 8.dp else ProfileSelectionSpacing.LogoToHeading))
 
         Text(
             text = screenTitle,
@@ -198,7 +204,7 @@ internal fun ProfileSelectionMainContent(
 
         if (!phoneLook || isManagementMode) Text(
             text = screenHint,
-            color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.9f),
+            color = NuvioTheme.colors.TextTertiary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium
         )
@@ -409,7 +415,7 @@ private fun ProfileCard(
                 false
             }
             .then(
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // A finger long-press manages the profile
+                if (com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView()) { // A finger long-press manages the profile
                     Modifier.mobileTapLong(enabled, onClick, onLongPress)
                 } else {
                     Modifier.clickable(
@@ -420,7 +426,11 @@ private fun ProfileCard(
                     )
                 }
             )
-            .semantics { role = Role.Button }
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                if (enabled) this.onClick { onClick(); true } else disabled() // The finger's own tap says neither
+            }
+            .spokenMore(onLongPress.takeIf { enabled })
             .padding(
                 horizontal = ProfileSelectionSpacing.CardPaddingHorizontal,
                 vertical = ProfileSelectionSpacing.CardPaddingVertical
@@ -431,7 +441,7 @@ private fun ProfileCard(
             modifier = Modifier.size(
                 if (compact) ProfileSelectionSpacing.CompactAvatarContainer
                 else ProfileSelectionSpacing.AvatarContainer
-            ),
+            ).clearAndSetSemantics {}, // The name and badge below say what the picture and star show
             contentAlignment = Alignment.Center
         ) {
             Box(
@@ -440,7 +450,7 @@ private fun ProfileCard(
                     .clip(CircleShape)
                     .border(
                         width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.copy(alpha = 0.75f),
+                        color = NuvioTheme.colors.Border.faded(0.75f),
                         shape = CircleShape
                     )
                     .border(
@@ -616,7 +626,7 @@ private fun AddProfileCard(
                     .clip(CircleShape)
                     .border(
                         width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.copy(alpha = 0.5f),
+                        color = NuvioTheme.colors.Border.faded(0.5f),
                         shape = CircleShape
                     )
                     .border(

@@ -16,4 +16,16 @@
     <string name="iptv_series_backup_no_catchup_notice">Esta cópia não tem catch-up, então não pode ser usada.</string>
     <string name="iptv_series_backup_close">Fechar</string>
     <string name="iptv_recordings_watched">Assistido</string>
+    <string name="iptv_recordings_recordings">"Gravações"</string>
+    <string name="iptv_recordings_no_recordings_yet">"Nenhuma gravação ainda"</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">"Para cancelar, segure OK nesta gravação"</string>
+    <string name="iptv_recordings_moving_recordings">"Movendo gravações"</string>
+    <string name="iptv_recordings_new">"NOVO"</string>
+    <string name="iptv_recordings_breadcrumb">"Gravações  ›  %1$s"</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">"No guia da TV ao vivo, segure OK em um programa e escolha Gravar ou Gravar série. Use + Nova gravação para agendar por horário ou palavra-chave."</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"E mais %d gravando agora"</item>
+        <item quantity="many">"E mais %d gravando agora"</item>
+        <item quantity="other">"E mais %d gravando agora"</item>
+    </plurals>
 </resources>

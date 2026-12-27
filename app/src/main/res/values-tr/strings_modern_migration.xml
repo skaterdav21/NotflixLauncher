@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">En üste taşı</string>
+    <string name="mui_move_to_bottom">En alta taşı</string>
+    <string name="mui_checklist_keys">Sol: hiçbiri · Sağ: tümü · Geri: kaydet</string>
+    <string name="mui_cups">Kupalar</string>
+    <string name="mui_highlights_recaps">Öne çıkanlar ve özetler</string>
+    <string name="mui_league_hold_ok">Seçenekler için bir ligde OK\'a basılı tutun</string>
+    <string name="mui_where_to_watch">Nereden izlenir</string>
+    <string name="mui_trailers_highlights">Fragmanlar ve öne çıkanlar</string>
+    <string name="mui_no_ufc_events">Henüz UFC etkinliği yok.</string>
+    <string name="mui_no_video_event">Bu etkinlik için henüz video yok</string>
+    <string name="mui_none_of_channels">Kanallarınızın hiçbiri bunu henüz yayınlamıyor</string>
+    <string name="mui_top_bar">Üst çubuk</string>
+    <string name="mui_top_bar_hint">OK çubuğa düğme ekler veya kaldırır. Taşımak için çubuktaki bir sporda OK\'a basılı tutun.</string>
+    <string name="mui_remove_sport">Sporu kaldır</string>
+    <string name="sports_row_remove_hint" formatted="true">Satırdan kaldırır. Geri getirmek için “%1$s” öğesini basılı tutun.</string>
+    <string name="sports_match_vs" formatted="true">%1$s - %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s, %2$s deplasmanında</string>
+    <string name="sports_no_table_for" formatted="true">%1$s için puan tablosu yok</string>
+    <string name="sports_pick_day">Bir gün seçin</string>
+    <string name="side_menu_apps_sub">Bu cihazdaki tüm uygulamalar</string>
+    <string name="side_menu_nutube_sub">YouTube: ana sayfa, abonelikler, oynatma listeleri ve arama</string>
+    <string name="side_menu_music_sub">YouTube Music: şarkılar, sözler, indirilenler ve kitaplığınız</string>
+    <string name="side_menu_pinned_sub">Sabitlenmiş uygulama. Kalem, menüdeki adını değiştirir.</string>
+    <string name="touch_thumbs_sub">Puanını değiştirmek veya silmek için bir başlığa dokunun</string>
+    <string name="touch_spoiler">Spoiler\'ı göstermek için dokunun.</string>
+    <string name="touch_ambient_sub">Bir süre dokunulmadığında ekranı arka plan görselleriyle doldurur</string>
+    <string name="touch_profile_idle_sub">Nuvio bir süre kullanılmadığında profil seçimine döner.</string>
+    <string name="mui_remove_from_top_bar">Üst çubuktan kaldır</string>
+    <string name="mui_unpin_league">%1$s sabitlemesini kaldır</string>
+    <string name="mui_stop_following_league">%1$s takibini bırak</string>
+    <string name="mui_pin_league">%1$s sabitle</string>
+    <string name="mui_league_off_hint">Sporlarım ve Tablolar\'dan kaldırır</string>
+    <string name="mui_league_on_hint">Sporlarım ve Tablolar\'da gösterir</string>
+    <string name="mui_league_from_team">%1$s takip ettiğiniz bir takımdan geliyor</string>
+    <string name="mui_unfollow_team_hint">Kaldırmak için takımı takipten çıkın</string>
+    <string name="mui_no_league_matches">%1$s maçı yok</string>
+    <string name="mui_league_unpinned">%1$s sabitlemesi kaldırıldı</string>
+    <string name="mui_league_pinned">%1$s sabitlendi</string>
+    <string name="mui_league_removed">%1$s kaldırıldı</string>
+</resources>

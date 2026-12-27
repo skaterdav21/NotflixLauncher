@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.draw.alpha
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,17 +28,16 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.util.keepLtr
 import androidx.compose.ui.res.stringResource
 import kotlin.math.roundToInt
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.SubtitleStyleSettings
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
 
 @Composable
 internal fun SubtitleStyleRail(
@@ -85,12 +82,9 @@ internal fun SubtitleStyleRail(
                 .heightIn(max = 720.dp)
         ) {
             item {
-                Card(
+                NuvioPlayerCard(
                     onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) },
-                    colors = overlayCardColors(selected = false),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier.mobileTap(onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) }) // A finger tap in the mobile view
-                        .fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth()
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.DelaySet]))
                         .onPreviewKeyEvent { event ->
                             when (event.nativeKeyEvent.keyCode) {
@@ -110,7 +104,7 @@ internal fun SubtitleStyleRail(
                             }
                         }
                         .onFocusChanged { if (it.isFocused) onStyleFocused(StyleFocusKey.DelaySet) },
-                    scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+                    ring = PlayerCardRing.STOCK
                 ) {
                     Row(
                         modifier = Modifier
@@ -338,12 +332,9 @@ internal fun SubtitleStyleRail(
                 }
             }
             item {
-                Card(
+                NuvioPlayerCard(
                     onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) },
-                    colors = overlayCardColors(selected = false),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier.mobileTap(onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) }) // A finger tap in the mobile view
-                        .then(styleCardModifier)
+                    modifier = Modifier.then(styleCardModifier)
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.Reset]))
                         .onPreviewKeyEvent { event ->
                             when (event.nativeKeyEvent.keyCode) {
@@ -363,7 +354,7 @@ internal fun SubtitleStyleRail(
                             }
                         }
                         .onFocusChanged { if (it.isFocused) onStyleFocused(StyleFocusKey.Reset) },
-                    scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+                    ring = PlayerCardRing.STOCK
                 ) {
                     Text(
                         text = stringResource(R.string.subtitle_reset_defaults),

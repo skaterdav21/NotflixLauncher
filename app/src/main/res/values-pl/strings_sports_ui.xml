@@ -43,7 +43,7 @@
     <string name="sportsui_badge_tac">TAKT.</string>
     <string name="sportsui_behind_leader">strata do lidera: %1$s</string>
     <string name="sportsui_best">NAJLEPSZE</string>
-    <string name="sportsui_best_match">NAJLEPSZE DOPASOWANIE</string>
+    <string name="sportsui_best_match">NAJLEPSZY</string>
     <string name="sportsui_by_half">WEDŁUG POŁÓW</string>
     <string name="sportsui_by_inning">WEDŁUG ZMIAN</string>
     <string name="sportsui_by_period">WEDŁUG TERCJI</string>
@@ -251,7 +251,6 @@
     <string name="sportsui_live_table">Tabela na żywo</string>
     <string name="sportsui_live_table_row">Tabela na żywo: %1$s</string>
     <string name="sportsui_live_word">Na żywo</string>
-    <string name="sportsui_loading_details">Wczytuję szczegóły meczu…</string>
     <string name="sportsui_looking_channel">Szukam kanału dla: %1$s…</string>
     <string name="sportsui_looking_channels">Przeszukuję Twoje kanały…</string>
     <string name="sportsui_looking_replays">Szukam powtórek i skrótów…</string>
@@ -323,7 +322,6 @@
     <string name="sportsui_nothing_coming_up">Brak nadchodzących meczów.</string>
     <string name="sportsui_nothing_day">Brak wydarzeń tego dnia.</string>
     <string name="sportsui_nothing_in_sport">Brak nadchodzących meczów: %1$s.</string>
-    <string name="sportsui_nothing_more">Na razie nic więcej o tym meczu.</string>
     <string name="sportsui_nothing_now">Teraz nic nie jest transmitowane.</string>
     <string name="sportsui_nothing_teams_day">Brak meczów Twoich drużyn tego dnia.</string>
     <string name="sportsui_nothing_yet">Na razie nic: wybierz drużynę poniżej.</string>
@@ -331,7 +329,6 @@
     <string name="sportsui_now_caps">TERAZ</string>
     <string name="sportsui_now_prefix">"Teraz: "</string>
     <string name="sportsui_nuvio_sports_tip">" Wskazówka: %1$s (%2$s) ma powtórki większości meczów: dodaj go w Dodatkach."</string>
-    <string name="sportsui_nxt">NAST.</string>
     <string name="sportsui_off_player">Zjeżdża: %1$s</string>
     <string name="sportsui_ok_follow">OK, ABY OBSERWOWAĆ</string>
     <string name="sportsui_ok_full_table">OK · PEŁNA TABELA ›</string>
@@ -375,7 +372,7 @@
     <string name="sportsui_player_of_game">ZAWODNIK MECZU</string>
     <string name="sportsui_players">Zawodnicy</string>
     <string name="sportsui_playing">ODTWARZANIE</string>
-    <string name="sportsui_playing_on_tv">Odtwarzane na tym telewizorze</string>
+    <string name="sportsui_playing_on_tv">Odtwarzane na tym urządzeniu</string>
     <string name="sportsui_playoff_line">Granica play-off</string>
     <string name="sportsui_playoffs">Play-off</string>
     <string name="sportsui_plus_n_streams">+%1$d transmisji</string>
@@ -495,11 +492,11 @@
     <string name="sportsui_starts">Start</string>
     <string name="sportsui_starts_at_early">Start o %1$s (%2$d min wcześniej)</string>
     <string name="sportsui_starts_now">Start teraz</string>
-    <string name="sportsui_stat_away">WYJAZD</string>
+    <string name="sportsui_stat_away">NA WYJEŹDZIE</string>
     <string name="sportsui_stat_behind">STRATA</string>
     <string name="sportsui_stat_form">FORMA</string>
     <string name="sportsui_stat_goal_diff">RÓŻN. BRAMEK</string>
-    <string name="sportsui_stat_home">DOM</string>
+    <string name="sportsui_stat_home">U SIEBIE</string>
     <string name="sportsui_stat_place">MIEJSCE</string>
     <string name="sportsui_stat_points">PUNKTY</string>
     <string name="sportsui_stat_record">BILANS</string>
@@ -522,7 +519,6 @@
     <string name="sportsui_tables_none">Żadna z Twoich lig nie ma tabeli (puchary, golf, tenis i walki jej nie mają).</string>
     <string name="sportsui_tables_show_scores_bar">Wybierz „Pokaż wyniki” na pasku Sport, aby zobaczyć tabele.</string>
     <string name="sportsui_tables_show_scores_hub">Wróć do Centrum sportu i wybierz „Pokaż wyniki”, aby zobaczyć tabele.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ karty · Wstecz: zamknij</string>
     <string name="sportsui_team_stats">STATYSTYKI DRUŻYN</string>
     <string name="sportsui_teams">Drużyny</string>
     <string name="sportsui_teams_failed">Nie udało się pobrać drużyn tej ligi. Spróbuj ponownie za jakiś czas.</string>
@@ -611,4 +607,12 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Brak jeszcze powiązań. Na meczu przytrzymaj OK → Napraw kanał, wybierz właściwy kanał, a potem wybierz kanał albo drużynę, aby go zachować.</string>
     <string name="sportsui_settings_notice_updating">Aktualizowanie Sportu…</string>
     <string name="sportsui_settings_notice_removed">Usunięto: %1$s</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Strona Sport, przypomnienia o meczach i wyniki na pasku informacji są wyłączone. Włącza się je i wyłącza w Ustawienia → Pasek boczny."</string>
+    <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Kolejność rzędów twoich drużyn i lig w Moje sporty"</string>
+    <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Wszystkie wydarzenia pokazuje ligi z twojego regionu oraz te, które obserwujesz"</string>
+    <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV jest opóźnione względem meczu. Wyniki, zegary i powiadomienia czekają tyle czasu, by nie pojawiły się, zanim to zobaczysz"</string>
+    <string name="sportsui_settings_looks_through_your_channels_and_guide_for_today">"Przeszukuje teraz kanały i przewodnik pod kątem dzisiejszych meczów"</string>
+    <string name="sportsui_settings_remind_me">"Przypomnij mi"</string>
+    <string name="sportsui_settings_leagues_on_the_sports_page">"Ligi na stronie Sport"</string>
+    <string name="sportsui_settings_ok_ticks_a_group_its_channels_go_to">"OK zaznacza grupę. Jej kanały trafiają na górę listy każdego meczu, nad kanały z innych miejsc. Kanały wybrane przez Napraw kanał nadal są pierwsze."</string>
 </resources>

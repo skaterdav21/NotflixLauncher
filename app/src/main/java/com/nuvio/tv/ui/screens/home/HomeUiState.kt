@@ -213,6 +213,13 @@ sealed class HomeRow {
     @Immutable
     data class LiveRow(val key: String, val title: String) : HomeRow()
 
+    /**
+     * Where Continue Watching, nuTube's Continue Watching or Upcoming was put in Home Screen Rows
+     * ([hidden]: turned off there). See HomePlacedRows.kt.
+     */
+    @Immutable
+    data class Placed(val key: String, val hidden: Boolean = false) : HomeRow()
+
     /** The installed apps, placed like any other row. */
     @Immutable
     data class InstalledApps(val apps: List<com.nuvio.tv.core.apps.InstalledApp>) : HomeRow()
@@ -274,6 +281,9 @@ sealed class GridItem {
     ) : GridItem()
     @Immutable
     data class InstalledAppsRow(val apps: List<com.nuvio.tv.core.apps.InstalledApp>) : GridItem()
+    /** Continue Watching, nuTube's or Upcoming where it was put in Home Screen Rows (HomePlacedRows.kt). */
+    @Immutable
+    data class Placed(val key: String, val hidden: Boolean) : GridItem()
 
     @Immutable
     data class CollectionFolder(

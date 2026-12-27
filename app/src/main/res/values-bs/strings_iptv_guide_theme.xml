@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_kind_show">"Prikaži"</string>
+    <string name="iptv_gt_read_down">"▼  Dolje za više"</string>
+    <string name="iptv_gt_read_up">"▲  Gore za povratak"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Gore / dolje za čitanje"</string>
+    <string name="iptv_gt_recording">"Snima se"</string>
+    <string name="iptv_gt_hours_part">"%1$s h"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d lista"</item>
+        <item quantity="few">"%1$d liste"</item>
+        <item quantity="other">"%1$d listi"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"Odabrano %1$d od %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Spoji telefon na istu Wi-Fi mrežu kao i ovaj TV.\n2. Skeniraj kôd kamerom telefona.\n3. Zalijepi web adresu logotipa i dodirni Pošalji na TV."</string>
+    <string name="iptv_gt_updating">"Ažurira se Live TV…"</string>
+    <string name="iptv_gt_from_time">"Od %1$s"</string>
+    <string name="iptv_gt_live_time">"Uživo %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s iza programa uživo"</string>
+    <string name="iptv_gt_key_back">"NAZAD"</string>
+    <string name="iptv_gt_key_switch_list">"promijeni listu"</string>
+    <string name="iptv_gt_key_pick_list">"odaberi listu"</string>
+    <string name="iptv_gt_key_next_list">"sljedeća lista"</string>
+    <string name="iptv_gt_key_games">"utakmice"</string>
+    <string name="iptv_gt_key_channels">"kanali"</string>
+    <string name="iptv_gt_key_game_info">"informacije o utakmici ili odabir kanala"</string>
+    <string name="iptv_gt_key_watch">"gledaj"</string>
+    <string name="iptv_gt_key_close_row">"zatvori red"</string>
+    <string name="iptv_gt_now_watching">"●  Sada gledaš: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s se trenutno ne može reproducirati"</string>
+    <string name="iptv_gt_last_channel">"zadnji kanal"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" nije naveo vremensku zonu, pa snimci mogu počinjati u pogrešno vrijeme. Odaberi je pod Vremenska zona arhive u meniju liste u Postavkama"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kan."</string>
+</resources>

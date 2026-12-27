@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">الكل</string>
+    <string name="nutube_search_videos">الفيديوهات</string>
+    <string name="nutube_subs_all">الكل</string>
+    <string name="nutube_subs_az">أ–ي</string>
+    <string name="nutube_subs_latest">الأحدث</string>
+    <string name="nutube_subs_latest_videos">أحدث الفيديوهات</string>
+    <string name="nutube_subs_most_relevant">الأكثر صلة</string>
+    <string name="nutube_like">أعجبني</string>
+    <string name="nutube_video_actions">إجراءات الفيديو والتعليقات وقوائم التشغيل</string>
+    <string name="media_music_open_failed">تعذر فتح الموسيقى. حاول مجددًا.</string>
+    <string name="nutube_comment_likes">الإعجابات</string>
+    <string name="nutube_comment_liked">أعجبك هذا</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="zero">لا ردود (%1$s)</item>
+        <item quantity="one">رد واحد (%1$s)</item>
+        <item quantity="two">ردّان (%1$s)</item>
+        <item quantity="few">%1$s ردود</item>
+        <item quantity="many">%1$s ردًا</item>
+        <item quantity="other">%1$s رد</item>
+    </plurals>
+</resources>

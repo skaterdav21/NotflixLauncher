@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Zvuk i reprodukcija</string>
+    <string name="sharing_music_audio_quality">Kvaliteta zvuka</string>
+    <string name="sharing_music_autoplay">Automatska reprodukcija</string>
+    <string name="sharing_music_skip_silence">Preskakanje tišine</string>
+    <string name="sharing_music_playback_speed">Brzina reprodukcije</string>
+    <string name="sharing_music_fade_seconds">Prijelaz između pjesama</string>
+    <string name="sharing_music_equalizer_preset">Ekvalizator</string>
+    <string name="sharing_music_prefer_addon_sources">Prednost izvorima dodataka</string>
+    <string name="sharing_media_downloads">Preuzimanja</string>
+    <string name="sharing_music_download_quality">Kvaliteta preuzimanja</string>
+    <string name="sharing_music_wifi_only_downloads">Samo putem Wi-Fi mreže</string>
+    <string name="sharing_media_video_playback">Reprodukcija videa</string>
+    <string name="sharing_media_feed_and_layout">Sadržaj i raspored</string>
+    <string name="sharing_media_tabs">Kartice</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Chat uživo</string>
+</resources>

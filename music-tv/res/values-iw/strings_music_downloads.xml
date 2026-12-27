@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_dl_save_songs_to">שמירת שירים אל</string>
+    <string name="music_dl_save_songs_hint">לאן נשמרים השירים שהורדתם. אם לא תבחרו תיקייה נפרדת, הם יהיו עם שאר ההורדות.</string>
+    <string name="music_dl_downloaded">הורד</string>
+    <string name="music_dl_downloading_pct">מוריד %1$d%%</string>
+    <string name="music_dl_on_this_tv">בטלוויזיה הזו</string>
+    <string name="music_dl_remove_album">הסרת %1$d שירים שהורדו מ-%2$s.</string>
+    <string name="music_dl_local_subtitle">שירים שהורדתם ומוזיקה בטלוויזיה הזו ובכונני USB</string>
+    <plurals name="music_dl_songs">
+        <item quantity="one">שיר אחד</item>
+        <item quantity="two">%d שירים</item>
+        <item quantity="other">%d שירים</item>
+    </plurals>
+</resources>

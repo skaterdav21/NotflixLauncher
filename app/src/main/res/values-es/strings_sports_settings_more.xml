@@ -26,7 +26,7 @@
     <string name="sportsui_sx_t_show_condensed_games">Mostrar partidos condensados</string>
     <string name="sportsui_sx_t_a_finished_game_s_page_lists_condensed_games_the">La página de un partido terminado muestra partidos condensados: el partido completo reducido a la acción</string>
     <string name="sportsui_sx_when_it_starts">Cuando empiece</string>
-    <string name="sportsui_sx_check_off">Apagado</string>
+    <string name="sportsui_sx_check_off">Desactivado</string>
     <string name="sportsui_sx_check_off_desc">Sin comprobaciones automáticas.</string>
     <string name="sportsui_sx_check_idle">Auto cuando no hay nada</string>
     <string name="sportsui_sx_check_idle_short">Solo sin nada</string>
@@ -36,15 +36,21 @@
     <string name="sportsui_sx_check_preview_desc">Comprobar mientras se ve vídeo en directo si ese inicio de sesión de IPTV tiene una conexión libre.</string>
     <string name="sportsui_sx_turn_on">"Activar"</string>
     <string name="sportsui_sx_follow_nothing">Nada todavía. Sigue equipos y ligas para verlos en Mis Deportes.</string>
-    <string name="sportsui_sx_and_more">\" y %1$d más\"</string>
+    <string name="sportsui_sx_and_more">" y %1$d más"</string>
     <string name="sportsui_sx_region_sub">Cada partido muestra solo los canales de esta región (o idioma), con los demás a un clic. También en la página de cada partido</string>
     <string name="sportsui_sx_groups_sub">Los canales de estos grupos van al principio de la lista de cada partido (tus canales de deportes del Reino Unido, por ejemplo). Sin ninguno, van primero los canales de tu región</string>
     <string name="sportsui_sx_none">Ninguno</string>
     <string name="sportsui_sx_about">Los marcadores, horarios, escudos y colores de los equipos vienen del feed público gratuito de ESPN. Algunas fechas de eventos vienen de sporting-events.org, y el calendario y los escudos de lucha libre de TheSportsDB. Los dardos, el snooker, el rugby y otros deportes que no cubren se encuentran en tu propia guía de TV.</string>
-    <string name="sportsui_sx_same_as_tv">Igual que este televisor (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Igual que este dispositivo (%1$s)</string>
     <string name="sportsui_sx_forget_them">Olvidarlas</string>
     <string name="sportsui_sx_cancel">Cancelar</string>
     <string name="sportsui_sx_from_guide">De tu guía</string>
     <string name="sportsui_sx_channel_gone">El canal ya no está en tus listas</string>
     <string name="sportsui_sx_forget_all">Olvidar todas las correcciones de canales</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Avisos de marcador mientras ves algo"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minuto antes"</item>
+        <item quantity="many">"%d minutos antes"</item>
+        <item quantity="other">"%d minutos antes"</item>
+    </plurals>
 </resources>

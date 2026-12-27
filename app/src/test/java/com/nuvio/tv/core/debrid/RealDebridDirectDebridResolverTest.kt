@@ -175,6 +175,12 @@ class RealDebridDirectDebridResolverTest {
             return addResponse
         }
 
+        override suspend fun listTorrents(
+            authorization: String,
+            page: Int,
+            limit: Int
+        ): Response<List<RealDebridTorrentInfoDto>> = Response.success(emptyList())
+
         override suspend fun getTorrentInfo(
             authorization: String,
             id: String

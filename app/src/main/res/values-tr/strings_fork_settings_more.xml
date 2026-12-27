@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Sunucu"</string>
+    <string name="music_mx_emby_username">"Kullanıcı adı"</string>
+    <string name="music_mx_emby_password">"Şifre"</string>
+    <string name="music_mx_connecting">"Bağlanılıyor…"</string>
+    <string name="music_mx_connect">"Bağlan"</string>
+    <string name="music_mx_cancel">"İptal"</string>
+    <string name="music_mx_open">"Açık"</string>
+    <string name="music_mx_setup">"Kurulum"</string>
+    <string name="music_mx_off">"Kapalı"</string>
+    <string name="music_mx_on">"Açık"</string>
+    <string name="music_mx_h_playback">"Oynatma"</string>
+    <string name="music_mx_h_downloads">"İndirilenler"</string>
+    <string name="music_mx_h_home">"Ana Sayfa"</string>
+    <string name="launcher_mx_save">"Kaydet"</string>
+    <string name="launcher_mx_close">"Kapat"</string>
+    <string name="music_mx_emby_couldnt_connect">"Bağlanılamadı."</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin müziği"</string>
+    <string name="music_mx_emby_intro">"Sunucuna giriş yapar ve müzik albümlerini Kütüphane\'de listeler. Parolan bir kez kullanılır ve kaydedilmez; yalnızca erişim belirteci saklanır."</string>
+    <string name="music_mx_emby_connected">"%1$s bağlı (%2$s)"</string>
+    <string name="music_mx_emby_card">"Bir Emby veya Jellyfin sunucusundaki müziğin. Bu sunucuların video kısmı Kaynaklar\'da; bu, müziklerini ekler."</string>
+    <string name="music_mx_gapless">"Boşluksuz"</string>
+    <string name="music_mx_fade">"Geçiş %1$dsn"</string>
+    <string name="music_mx_eq_detail">"Yedi bantlı ekolayzer · Müzik profili"</string>
+    <string name="music_mx_eq_hint">"Bir banda gel ve ayarlamak için Yukarı/Aşağı bas · OK o bandı sıfırlar"</string>
+    <string name="music_mx_h_sound">"Ses"</string>
+    <string name="music_mx_h_timer">"Zamanlayıcı"</string>
+    <string name="music_mx_quality_detail">"%1$s · yeni indirmeler için geçerli."</string>
+    <string name="music_mx_folder_title">"Kopyaları Bir Klasöre Kaydet"</string>
+    <string name="music_mx_folder_on">"Açık · yeni indirmeler buraya da kopyalanır"</string>
+    <string name="music_mx_folder_off">"Kapalı · indirmelere uygulama dışından ulaşmak için bir klasör seç"</string>
+    <string name="music_mx_folder_stop">"Klasöre Kopya Kaydetmeyi Durdur"</string>
+    <string name="music_mx_folder_stop_detail">"İndirmeler uygulamada kalır. Kopyalanmış dosyalar korunur."</string>
+    <string name="launcher_mx_tab_order_hint">"Yukarı ve Aşağı bir sekme seçer. Almak için OK\'e bas, taşı, bırakmak için yine OK. Bitince Geri."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Yan menüde yeniden adlandır"</string>
+    <string name="launcher_mx_menu_name_title">"Yan Menüdeki Ad"</string>
+    <string name="launcher_mx_use_app_name">"Uygulamanın Adını Kullan"</string>
+    <string name="music_mx_disconnect">"Bağlantıyı kes"</string>
+    <string name="music_mx_timer_minutes">"%1$d dk"</string>
+</resources>

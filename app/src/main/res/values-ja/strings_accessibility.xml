@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_seek_position">%2$s中%1$s</string>
+    <string name="a11y_picture_number">画像 %2$d件中%1$d件目</string>
+    <string name="a11y_list_position">%1$s、%3$d件中%2$d番目</string>
+</resources>

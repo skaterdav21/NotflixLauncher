@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Aufnahme von „%1$s“ bis %2$s</string>
     <string name="iptv_vm_storage_unavailable">Speicher nicht verfügbar</string>
     <string name="iptv_vm_rec_start_failed">Aufnahme von „%1$s“ konnte nicht gestartet werden: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"du sie beendest"</string>
 </resources>

@@ -8,18 +8,12 @@
     <string name="iptv_recui_min_before">+%1$d min ervoor</string>
     <string name="iptv_recui_no_extra">Geen extra erna</string>
     <string name="iptv_recui_min_after">+%1$d min erna</string>
-    <string name="iptv_recui_tab_recorded">Opgenomen</string>
-    <string name="iptv_recui_tab_scheduled">Gepland</string>
     <string name="iptv_recui_tab_series">Serie</string>
     <string name="iptv_recui_empty_recorded">Nog niets opgenomen. Wat je opneemt, verschijnt hier.</string>
     <string name="iptv_recui_empty_scheduled">Niets gepland. Houd in de gids OK ingedrukt op een programma en kies Opnemen.</string>
     <string name="iptv_recui_empty_series">Geen serie ingesteld om op te nemen. Houd in de gids OK ingedrukt op een programma en kies Serie opnemen.</string>
-    <string name="iptv_recui_new_episodes">Nieuwe afleveringen</string>
-    <string name="iptv_recui_all_episodes">Alle afleveringen</string>
-    <string name="iptv_recui_keep_last">Bewaar laatste %1$d</string>
-    <string name="iptv_recui_keep_all">Alles bewaren</string>
     <string name="iptv_recui_stopping">Stoppen</string>
-    <string name="iptv_recui_of_count">\" (%1$d van %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d van %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s van %2$s</string>
     <string name="iptv_recui_stops_when_done">Stopt als deze opname klaar is</string>
     <string name="iptv_recui_stopping_dots">Stoppen…</string>
@@ -55,7 +49,7 @@
     <string name="iptv_recui_information">Informatie</string>
     <string name="iptv_recui_delete">Verwijderen</string>
     <string name="iptv_recui_fix_match_scope">Wordt gebruikt voor elke opname van deze serie, nu en later</string>
-    <string name="iptv_recui_move_busy_network">\" Naar of van de netwerkmap stopt het zodra de opname die nu wordt verplaatst klaar is.\"</string>
+    <string name="iptv_recui_move_busy_network">" Naar of van de netwerkmap stopt het zodra de opname die nu wordt verplaatst klaar is."</string>
     <string name="iptv_recui_stop_moving">Verplaatsen stoppen</string>
     <string name="iptv_recui_keep_going">Doorgaan</string>
     <string name="iptv_recui_move_one">Verplaats \"%1$s\"</string>
@@ -69,11 +63,6 @@
     <string name="iptv_recui_delete_title">"\"%1$s\" verwijderen?"</string>
     <string name="iptv_recui_delete_recording_detail">De opname loopt nog. Hiermee stop je hem en verwijder je wat er is opgenomen.</string>
     <string name="iptv_recui_cant_undo">Dit kan niet ongedaan worden gemaakt.</string>
-    <string name="iptv_recui_starting">Starten…</string>
-    <string name="iptv_recui_recorded_length">%1$s opgenomen</string>
-    <string name="iptv_recui_watch">Kijken</string>
-    <string name="iptv_recui_stop">Stoppen</string>
-    <string name="iptv_recui_gear_a11y">Opname-instellingen</string>
     <string name="iptv_recui_today_date">Vandaag · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Morgen · %1$s</string>
     <string name="iptv_recui_couldnt_record">Kon niet worden opgenomen</string>
@@ -100,8 +89,6 @@
     <string name="iptv_recui_tomorrow">Morgen</string>
     <string name="iptv_recui_yesterday">Gisteren</string>
     <string name="iptv_recui_duration_h">%1$d u %2$d min</string>
-    <string name="iptv_recui_all_watched">Alles gekeken</string>
-    <string name="iptv_recui_watched_of">%1$d van %2$d gekeken</string>
     <string name="iptv_recui_watched_count">%1$d gekeken</string>
     <string name="iptv_recui_new_count">%1$d nieuw</string>
     <string name="iptv_recui_resume_ep">%1$s hervatten</string>
@@ -113,4 +100,11 @@
         <item quantity="one">%d aflevering</item>
         <item quantity="other">%d afleveringen</item>
     </plurals>
+    <string name="iptv_recui_info_playlist">"Afspeellijst"</string>
+    <string name="iptv_recui_keep_last_value">"Laatste %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Al verplaatste opnames blijven verplaatst; de rest blijft waar die is."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" heeft nog niets opgenomen: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" heeft nog niets opgenomen. Wacht een paar seconden."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
 </resources>

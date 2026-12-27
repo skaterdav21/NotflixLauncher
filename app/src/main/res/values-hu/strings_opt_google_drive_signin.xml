@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"A Google-bejelentkezés sikerült, de a Drive-hozzáférés nem kapott engedélyt. Csatlakozz újra, és jelöld be a Google Drive négyzetet az engedélyeknél."</string>
+</resources>

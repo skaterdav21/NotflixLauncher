@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">保存</string>
+    <string name="live_tv_list_channels_title">"列表频道"</string>
+    <string name="live_tv_list_channels_description">"列表频道会像电视直播一样，依次播放你勾选的列表中的影片。剧集会播放下一集。"</string>
+    <string name="live_tv_list_channel_new">"新建列表频道"</string>
+    <string name="live_tv_list_channel_edit">"编辑列表频道"</string>
+    <string name="live_tv_list_channel_name_hint">"频道名称（可选）"</string>
+    <string name="live_tv_list_channel_lists_heading">"此频道中的列表"</string>
+    <string name="live_tv_list_channel_loading_lists">"正在查找你的列表…"</string>
+    <string name="live_tv_list_channel_no_lists">"未找到列表。请安装带目录的扩展，或创建一个收藏。"</string>
+    <string name="live_tv_list_channel_delete">"删除频道"</string>
+    <string name="live_tv_list_channel_none">"还没有列表频道"</string>
+    <string name="live_tv_list_channel_summary">"%1$d 个列表"</string>
+    <string name="live_tv_list_finding">"正在为 %1$s 查找流…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox 正在下载 %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"无法播放此频道：%1$s"</string>
 </resources>

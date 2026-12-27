@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiller ve Senkronizasyon</string>
+    <string name="settings_sharing_title">Hesap &amp; Profiller</string>
     <string name="sharing_subtitle">Hangi profillerin her ayarı kullanacağını ve hangi ayarların diğer cihazlarına gideceğini seç.</string>
     <string name="sharing_copy_subtitle">Seçilen ayarları bir kez diğer profillere kopyala. Bir şey değişmeden önce kontrol edersin.</string>
     <string name="sharing_back">Geri</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Kopyayı uygula</string>
     <string name="sharing_managed_separately">Ayrı yönetilir</string>
     <string name="sharing_use_for">Bu ayarı şunun için kullan</string>
-    <string name="sharing_use_for_device_wide">Bu TV\'deki her profil için zaten aynı.</string>
+    <string name="sharing_use_for_device_wide">Bu cihazdaki her profil için zaten aynı.</string>
     <string name="sharing_use_for_note">Tüm profiller tek bir değeri paylaşır. Bu profil olarak ayarlanan profil kendi değerini korur.</string>
     <string name="sharing_all_profiles">Tüm profiller</string>
     <string name="sharing_this_profile">Bu profil</string>
-    <string name="sharing_kept_on_device">Bu TV\'de tutulur</string>
+    <string name="sharing_kept_on_device">Bu cihazda tutulur</string>
     <string name="sharing_sync_devices">Diğer cihazlarla senkronize et</string>
     <string name="sharing_sync_performance_note">Sen açmadıkça kapalı: hızı, belleği, depolamayı veya bu TV\'nin oynatabileceklerini etkileyebilir.</string>
     <string name="sharing_sync_note">Bu ayarı diğer TV ve telefonlarındaki aynı profile gönder.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Bir ayarı adıyla bul.</string>
     <string name="sharing_search_hint">Ayar adı</string>
     <string name="sharing_search_confirm">Arama</string>
-    <string name="sharing_device_only">Yalnızca bu TV</string>
+    <string name="sharing_device_only">Yalnızca bu cihaz</string>
     <string name="sharing_syncs">Senkronize olur</string>
     <string name="sharing_no_sync">Senkronize olmaz</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Ayar</string>
     <string name="sharing_group_sync">Diğer cihazlarınla senkronize et</string>
     <string name="sharing_group_sync_off">Kurulum Senkronizasyonu kapalı. Cihazlar arasında senkronize etmek için Live TV ayarlarından aç.</string>
-    <string name="sharing_group_profiles">Bu TV\'deki profiller</string>
+    <string name="sharing_group_profiles">Bu cihazdaki profiller</string>
     <string name="sharing_group_settings">Tüm ayarlar</string>
     <string name="sharing_part_open">Tek tek ayarları seç</string>
     <string name="sharing_part_whole">Bunların hepsini senkronize et</string>
     <string name="sharing_choose_what_syncs">Neyin senkronize olacağını seç</string>
-    <string name="sharing_choose_what_syncs_summary">Profiller ve Senkronizasyon\'u açar; orada tek tek ayarları da seçebilirsin.</string>
+    <string name="sharing_choose_what_syncs_summary">Hesap &amp; Profiller\'u açar; orada tek tek ayarları da seçebilirsin.</string>
     <string name="sharing_choose_settings">Ayarları seç…</string>
-    <string name="sharing_choose_settings_summary">Yalnızca bazı ayarları kopyala: Ayarlar › Profiller ve Senkronizasyon.</string>
+    <string name="sharing_choose_settings_summary">Yalnızca bazı ayarları kopyala: Ayarlar › Hesap &amp; Profiller.</string>
     <string name="sharing_err_main_profile_change">Diğer profilleri değiştirmek için ana profili aç.</string>
     <string name="sharing_err_profile_removed">Bu profil kaldırıldı.</string>
     <string name="sharing_err_not_saved">Ayarlar kaydedilemedi.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">Kopyalama sırasında hesap veya profil değişti.</string>
     <string name="sharing_err_busy">Ayarlar geri yükleniyor veya kopyalanıyor. Tekrar dene.</string>
     <string name="sharing_err_try_again">Bu arada seçimlerin değişti. Tekrar dene.</string>
-    <string name="sharing_err_not_saved_device">Seçimlerin bu TV\'ye kaydedilemedi.</string>
+    <string name="sharing_err_not_saved_device">Seçimlerin bu cihaza kaydedilemedi.</string>
     <string name="sharing_selected_count">%1$d seçildi</string>
     <string name="sharing_parts_on">%2$d içinde %1$d açık</string>
     <string name="sharing_cat_profiles">Profiller ve ebeveyn kontrolleri</string>
     <string name="sharing_cat_channels">Live TV ve kanallar</string>
     <string name="sharing_cat_guide">Rehber ve geri izleme</string>
     <string name="sharing_cat_sports">Spor</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Ana ekran, menü ve Takvim</string>
     <string name="sharing_cat_playback">Oynatma</string>
     <string name="sharing_cat_appearance">Görünüm ve erişilebilirlik</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Ana ekran ve keşfet</string>
     <string name="sharing_sec_home_menu_calendar">Ana ekran, menü ve Takvim</string>
     <string name="sharing_sec_image_memory_rendering">Görüntü belleği ve oluşturma</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Live TV oynatma</string>
     <string name="sharing_sec_memory">Bellek</string>
     <string name="sharing_sec_multiview">Çoklu görünüm</string>
@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">İçe aktarma ilerlemesini göster</string>
     <string name="sharing_f_live_show_in_search">Live TV\'yi aramada göster</string>
-    <string name="sharing_f_live_show_now_line">\\\"şimdi\\\" satırını göster</string>
+    <string name="sharing_f_live_show_now_line">\"şimdi\" satırını göster</string>
     <string name="sharing_f_live_show_playlist_in_info">Bilgide oynatma listesi adını göster</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">Önizlemeyi göster</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Tam ekran hero arka planı (Modern düzen)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Sıradaki, izlenen en ileri bölümden</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Dahili yerine eklenti detaylarını tercih et</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Rastgele bölüm düğmesi</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Aramada Keşfet</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Yayınlanmamış bölümleri Sıradaki\'nde göster</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Sıradaki, en ileri bölümden (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Puan kaynağı</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Keşfet kataloğu</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Detay sayfalarında yorumları göster</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Yayınlanmamış bölümleri Sıradaki\'nde göster (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Simkl anime ID tercihi</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Live TV satırı uzunluğu</string>
     <string name="sharing_f_live_home_row_opens_guide">Live TV satırı rehberi açar</string>
     <string name="sharing_f_live_home_row_playlist_names">Live TV satırında oynatma listesi adları</string>
-    <string name="sharing_f_live_home_row_show_next">\"Sıradakini göster\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Sıradakini göster"</string>
     <string name="sharing_f_live_home_row_sort">Live TV satırı sırası</string>
     <string name="sharing_f_live_home_row_source">Live TV satırı kaynağı</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Ses yükseltme (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Ses çıkış kanalları</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Geri sarma tamponu (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Arabelleği uygulama belirlesin\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Arabelleği uygulama belirlesin"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Tampon motoru</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Oynatmadan önce tampon (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Takılmadan sonra tampon (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Düşük kaliteli yayın grupları</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Yayın kalitesi kuralları</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Son bağlantıyı yeniden kullan (saat)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"HDR10+ verisini kaldır\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"HDR10+ verisini kaldır"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Hedef tampon belleği</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Tünellenmiş yüzey doldurma</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Tünelleme</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Uzantılar</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Tercih edilen debrid hizmeti</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API anahtarı</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API anahtarı</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API anahtarı</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Eklenti depoları</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Kazıyıcı ayarları</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d ayar</item>
         <item quantity="other">%d ayar</item>
     </plurals>
+    <string name="sharing_page_subtitle">Bu cihazdaki profiller, diğer cihazlarınızla senkronizasyon ve yedekler tek bir yerde.</string>
+    <string name="sharing_section_profiles">Profiller</string>
+    <string name="sharing_section_profiles_summary">Profilleri yönetin ve aralarında ayar kopyalayın</string>
+    <string name="sharing_manage_profiles_summary">Profil ekleyin, düzenleyin, silin ve kilitleyin.</string>
+    <string name="sharing_section_backups">Yedekler</string>
+    <string name="sharing_section_choices">Her ayar için seçimler</string>
+    <string name="sharing_section_choices_summary">Profillerin hangi ayarları paylaştığı ve hangilerinin senkronize edildiği</string>
+    <string name="sharing_more">Daha fazla</string>
+    <string name="sharing_copy_choose_label">Kopyalanacak ayarlar</string>
+    <string name="sharing_drive_disconnect">Google Drive kullanmayı bırak</string>
+    <string name="live_sync_shortcut_title">Senkronizasyon ve yedekler</string>
+    <string name="live_sync_shortcut_on">Senkronizasyon açık</string>
+    <string name="live_sync_shortcut_off">Senkronizasyon kapalı</string>
+    <string name="live_sync_shortcut_opens">Ayarlar › Profiller ve Senkronizasyon açılır</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER Simge Rengini İzlesin"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Gizli grupları dahil et</string>
+    <string name="sharing_err_dest_removed">Bir hedef profil kaldırıldı. Hedefleri yeniden seç.</string>
+    <string name="sharing_err_profile_changed_review">Bir profil değişti. Kopyayı yeniden gözden geçir.</string>
+    <string name="sharing_err_dest_profile_removed">Bir hedef profil kaldırıldı.</string>
+    <string name="sharing_err_playback_backup_restore">Oynatma ayarları yedeği geri yüklenemedi. Ayarlarını kontrol et.</string>
+    <string name="sharing_group_all">Bu gruptaki tüm ayarlar</string>
+    <string name="sharing_group_all_note">Bu gruptaki tüm ayarları tek seferde değiştirir. Bu cihazda kalan ayarlar değişmez.</string>
+    <string name="sharing_value_mixed">Karışık</string>
+    <string name="sharing_sec_playlists">Oynatma listeleri</string>
+    <string name="sharing_sec_backup_channels">Yedek kanallar</string>
+    <string name="sharing_sec_channel_list_look">Kanal listesi görünümü</string>
+    <string name="sharing_sec_play_bar">Oynatma çubuğu ve Hızlı kanallar</string>
+    <string name="sharing_sec_search">Arama</string>
+    <string name="sharing_sec_start_up">Başlangıç ve kanal değiştirme</string>
+    <string name="sharing_sec_tv_home_screen">TV ana ekranı</string>
+    <string name="sharing_sec_audio_output">Ses çıkışı</string>
+    <string name="sharing_sec_video_hdr">Video ve HDR</string>
+    <string name="sharing_sec_sources_autoplay">Kaynaklar, otomatik oynatma ve sonraki bölüm</string>
+    <string name="sharing_sec_subtitle_look">Altyazı görünümü</string>
+    <string name="sharing_f_live_search_start_guide">Rehberden arama sekmesi</string>
+    <string name="sharing_f_live_search_start_ondemand">İsteğe Bağlı\'dan arama sekmesi</string>
+    <string name="sharing_f_live_search_everything_catalog">Her şey film ve dizileri içerir</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTube üstündeki çizgi</string>
 </resources>

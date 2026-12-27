@@ -2,7 +2,8 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -66,9 +67,11 @@ import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
 import com.nuvio.tv.ui.util.languageCodeToName
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import com.nuvio.tv.ui.components.NuvioPlayerCard
 
 @Composable
 internal fun AudioSelectionOverlay(
@@ -197,7 +200,7 @@ internal fun AudioSelectionOverlay(
                 text = stringResource(R.string.audio_dialog_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Color.White,
-                modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
+                modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.sm)
             )
 
             Row(
@@ -323,10 +326,9 @@ private fun AudioTrackCard(
         track.sampleRate?.let { "${it / 1000} kHz" }
     ).joinToString(" | ")
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
                 this.selected = isSelected
@@ -334,22 +336,7 @@ private fun AudioTrackCard(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { end = rightFocusRequester }
             .onFocusChanged { if (it.isFocused) onFocused() },
-        colors = CardDefaults.colors(
-            containerColor = if (isSelected) NuvioTheme.colors.Secondary else Color.Transparent,
-            focusedContainerColor = if (isSelected) NuvioTheme.colors.Secondary else Color.Transparent
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        selected = isSelected
     ) {
         val primaryTextColor = if (isSelected) NuvioTheme.colors.OnSecondary else Color.White
         val secondaryTextColor = if (isSelected) {
@@ -639,7 +626,7 @@ private fun AudioControlsContent(
 
             if (isNightModeAvailable) {
                 val nightModeOn = nightMode != NightMode.OFF
-                Card(
+                NuvioPlayerCard(
                     onClick = {
                         val levels = NightMode.entries
                         onNightModeChange(levels[(levels.indexOf(nightMode) + 1) % levels.size])
@@ -652,22 +639,8 @@ private fun AudioControlsContent(
                             up = persistUpFocusRequester
                             down = persistFocusRequester
                         },
-                    colors = CardDefaults.colors(
-                        containerColor = if (nightModeOn) NuvioTheme.colors.Secondary else Color.Transparent,
-                        focusedContainerColor = if (nightModeOn) NuvioTheme.colors.Secondary else Color.Transparent
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    border = CardDefaults.border(
-                        border = Border(
-                            border = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f)),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+                    selected = nightModeOn,
+                    edge = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))
                 ) {
                     Text(
                         text = stringResource(R.string.audio_night_mode_value, nightModeLevelLabel(nightMode)),
@@ -678,10 +651,9 @@ private fun AudioControlsContent(
                 }
             }
 
-            Card(
+            NuvioPlayerCard(
                 onClick = { onPersistAmplificationChange(!persistAmplification) },
-                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // A finger tap in the mobile view
-                    .fillMaxWidth()
+                modifier = Modifier.fillMaxWidth()
                     .focusRequester(persistFocusRequester)
                     .semantics {
                         role = Role.Switch
@@ -695,22 +667,7 @@ private fun AudioControlsContent(
                         start = persistLeftFocusRequester
                         up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
                     },
-                colors = CardDefaults.colors(
-                    containerColor = if (persistAmplification) NuvioTheme.colors.Secondary else Color.Transparent,
-                    focusedContainerColor = if (persistAmplification) NuvioTheme.colors.Secondary else Color.Transparent
-                ),
-                shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                border = CardDefaults.border(
-                    border = Border(
-                        border = BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
-                    ),
-                    focusedBorder = Border(
-                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
-                    )
-                ),
-                scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+                selected = persistAmplification
             ) {
                 Text(
                     text = if (persistAmplification) {
@@ -858,7 +815,7 @@ private fun StepCard(
             },
         colors = CardDefaults.colors(
             containerColor = if (enabled) Color.Transparent else Color.White.copy(alpha = 0.06f),
-            focusedContainerColor = if (enabled) Color.Transparent else Color.White.copy(alpha = 0.06f)
+            focusedContainerColor = if (enabled) skinFocusFill(Color.Transparent) else Color.White.copy(alpha = 0.06f)
         ),
         shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
         border = CardDefaults.border(
@@ -867,7 +824,7 @@ private fun StepCard(
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(
+                border = skinControlRing(
                     width = NuvioTheme.spacing.xxs,
                     alpha = if (enabled) 1f else 0f
                 ),

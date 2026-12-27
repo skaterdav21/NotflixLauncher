@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Wł."</string>
+    <string name="profile_guard_off">"Wyłączone"</string>
+    <string name="profile_guard_add_title">"Zablokuj Dodaj profil"</string>
+    <string name="profile_guard_add_description">"Nowe profile wymagają kodu PIN profilu %1$s"</string>
+    <string name="profile_guard_settings_title">"Zablokuj Ustawienia"</string>
+    <string name="profile_guard_settings_description">"Ustawienia w tym profilu wymagają kodu PIN profilu %1$s"</string>
+    <string name="profile_guard_needs_pin">"Wymaga kodu PIN"</string>
+    <string name="profile_guard_add_locked">"Dodawanie profilu jest zablokowane kodem PIN profilu %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Teraz każdy może dodać profil."</string>
+    <string name="profile_guard_settings_locked">"Ustawienia profilu %1$s są zablokowane kodem PIN profilu %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s znów może otwierać Ustawienia."</string>
+    <string name="profile_guard_pin_heading">"Wpisz PIN profilu %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Dodanie profilu wymaga kodu PIN głównego profilu."</string>
+    <string name="profile_guard_pin_settings_support">"Ustawienia w tym profilu są zablokowane. Wpisz PIN głównego profilu, aby je otworzyć."</string>
+    <string name="profile_guard_pin_change_support">"Wpisz PIN głównego profilu, aby wyłączyć tę blokadę."</string>
+</resources>

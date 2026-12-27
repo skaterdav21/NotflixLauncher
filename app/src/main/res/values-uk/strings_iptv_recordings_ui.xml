@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d хв до</string>
     <string name="iptv_recui_no_extra">Без додаткового часу після</string>
     <string name="iptv_recui_min_after">+%1$d хв після</string>
-    <string name="iptv_recui_tab_recorded">Записано</string>
-    <string name="iptv_recui_tab_scheduled">Заплановано</string>
     <string name="iptv_recui_tab_series">"Серіали"</string>
     <string name="iptv_recui_empty_recorded">Поки нічого не записано. Те, що ви запишете, з’явиться тут.</string>
     <string name="iptv_recui_empty_scheduled">Нічого не заплановано. У гіді утримуйте OK на шоу та виберіть «Записати».</string>
     <string name="iptv_recui_empty_series">Немає серіалів, поставлених на запис. У гіді утримуйте OK на шоу та виберіть «Записати серіал».</string>
-    <string name="iptv_recui_new_episodes">Нові серії</string>
-    <string name="iptv_recui_all_episodes">Усі серії</string>
-    <string name="iptv_recui_keep_last">Зберігати останні: %1$d</string>
-    <string name="iptv_recui_keep_all">Зберігати всі</string>
     <string name="iptv_recui_stopping">Зупинка</string>
-    <string name="iptv_recui_of_count">\" (%1$d з %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d з %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s з %2$s</string>
     <string name="iptv_recui_stops_when_done">Зупиняється, коли цей запис завершено</string>
     <string name="iptv_recui_stopping_dots">Зупинка…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">Інформація</string>
     <string name="iptv_recui_delete">Видалити</string>
     <string name="iptv_recui_fix_match_scope">Використовується для кожного запису цієї передачі, зараз і пізніше</string>
-    <string name="iptv_recui_move_busy_network">\" До мережевої папки або з неї: зупиняється, щойно завершиться запис, який переміщується зараз.\"</string>
+    <string name="iptv_recui_move_busy_network">" До мережевої папки або з неї: зупиняється, щойно завершиться запис, який переміщується зараз."</string>
     <string name="iptv_recui_stop_moving">Зупинити переміщення</string>
     <string name="iptv_recui_keep_going">Продовжити</string>
     <string name="iptv_recui_move_one">Перемістити «%1$s»</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"Видалити «%1$s»?"</string>
     <string name="iptv_recui_delete_recording_detail">Запис ще триває. Це зупинить його та видалить записане.</string>
     <string name="iptv_recui_cant_undo">Це не можна скасувати.</string>
-    <string name="iptv_recui_starting">Запуск…</string>
-    <string name="iptv_recui_recorded_length">%1$s записано</string>
-    <string name="iptv_recui_watch">Дивитися</string>
-    <string name="iptv_recui_stop">Стоп</string>
-    <string name="iptv_recui_gear_a11y">Налаштування запису</string>
     <string name="iptv_recui_today_date">Сьогодні · %1$s</string>
     <string name="iptv_recui_tomorrow_date">Завтра · %1$s</string>
     <string name="iptv_recui_couldnt_record">Не вдалося записати</string>
@@ -100,8 +89,6 @@
     <string name="iptv_recui_today">Сьогодні</string>
     <string name="iptv_recui_tomorrow">Завтра</string>
     <string name="iptv_recui_duration_h">%1$d год %2$d хв</string>
-    <string name="iptv_recui_all_watched">Усе переглянуто</string>
-    <string name="iptv_recui_watched_of">Переглянуто %1$d з %2$d</string>
     <string name="iptv_recui_watched_count">Переглянуто: %1$d</string>
     <string name="iptv_recui_new_count">Нових: %1$d</string>
     <string name="iptv_recui_resume_ep">Продовжити %1$s</string>
@@ -109,4 +96,17 @@
     <string name="iptv_recui_mark_all_watched">Позначити всі як переглянуті</string>
     <string name="iptv_recui_move_all">Перемістити всі до…</string>
     <string name="iptv_recui_delete_all_episodes">Видалити всі серії</string>
+    <string name="iptv_recui_keep_last_value">"Останні %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"«%1$s»%2$s · %3$s. Уже переміщені записи залишаться на новому місці; решта — там, де є."</string>
+    <string name="iptv_recui_nothing_yet_why">"«%1$s» ще нічого не записано: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"«%1$s» ще нічого не записано. Зачекайте кілька секунд."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"Вийшло"</string>
+    <string name="iptv_recui_yesterday">"Вчора"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d серія"</item>
+        <item quantity="few">"%d серії"</item>
+        <item quantity="many">"%d серій"</item>
+        <item quantity="other">"%d серії"</item>
+    </plurals>
 </resources>

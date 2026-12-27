@@ -28,7 +28,7 @@ import com.nuvio.tv.ui.components.rememberAppMoveState
 /**
  * The launcher's Apps row inside Modern Home, kept out of `ModernHomeRows.kt` so that file stays close to
  * Nuvio One's. `ModernRowSection` calls [rememberModernAppsRow] once, then [ModernAppsRowEffects], the
- * [moveKeysModifier] and [ModernAppsRowTile] at the places the row needs them (see LAUNCHER_RULES.md).
+ * [moveKeysModifier] and [ModernAppsRowTile] at the places the row needs them (see docs/LAUNCHER_RULES.md).
  */
 /** Where the row was scrolled to before an app moved, and the carried app's last seen index. */
 internal class AppMoveHolder {
@@ -84,10 +84,9 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
         if (appsViewModel == null || index < 0) contextMenuApp.value = null else InstalledAppActionsDialog(
             app = app,
             canMove = shown.size > 1,
-            onOpen = { appsViewModel.launch(app) },
             onMove = {
                 appMove.pickUp(app.packageName)
-                android.widget.Toast.makeText(appMoveContext, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(appMoveContext, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
             },
             onAppInfo = { appsViewModel.openAppInfo(app) },
             onRename = { appsViewModel.rename(app, it) },
@@ -98,6 +97,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
             },
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { appsViewModel.setPinned(app, it) },
+            canChangeBackground = true,
             onDismiss = { contextMenuApp.value = null }
         )
     }
@@ -191,7 +191,7 @@ internal fun LazyItemScope.ModernAppsRowTile(
             loadImage = appsVm::image,
             onClick = {
                 onFocused()
-                appsVm.launch(payload.app)
+                if (!appMove.placeAt(payload.app.packageName, apps.shownApps().map { it.packageName })) appsVm.launch(payload.app)
             },
             onLongClick = { apps.contextMenuApp.value = payload.app },
             modifier = Modifier

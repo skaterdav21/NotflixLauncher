@@ -106,7 +106,7 @@ internal class StreamFallbackSession(
         if (allowance <= 0L) error(messages.budgetExhausted)
         val start = nanoTime()
         fun elapsed() = (nanoTime() - start) / 1_000_000L
-        val label = "attempt=$attempts source=\"${stream.name}\" release=\"${stream.title?.lineSequence()?.firstOrNull()}\""
+        val label = "attempt=$attempts source=\"${stream.name}\" release=\"${stream.title?.lineSequence()?.firstOrNull()}\"" // theme-check: ok (a log line)
         logPreparation("start $label allowanceMs=$allowance spentMs=$preparationSpentMs")
         try {
             val prepared = withTimeoutOrNull(allowance) { Prepared(resolve()) }

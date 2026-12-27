@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Žiūrėjimo statistika</string>
     <string name="watch_stats_entry_detail">Žiūrėjimo suvestinės ir žiūrėjimo veikla pagal profilį</string>
     <string name="watch_stats_track">Sekti žiūrėjimo veiklą</string>
-    <string name="watch_stats_track_detail">Išsaugokite paleidimų skaičių ir žiūrėjimo laiką šiame televizoriuje visiems profiliams. Pagal numatytuosius nustatymus išjungta.</string>
+    <string name="watch_stats_track_detail">Išsaugokite paleidimų skaičių ir žiūrėjimo laiką šiame įrenginyje visiems profiliams. Pagal numatytuosius nustatymus išjungta.</string>
     <string name="watch_stats_profile">Profilis</string>
     <string name="watch_stats_check_access">Tikrinama profilio prieiga…</string>
     <string name="watch_stats_pin_required">Reikalingas PIN kodas</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Įkeliama statistika…</string>
     <string name="watch_stats_read_failed">Nepavyko įkelti statistikos.</string>
     <string name="watch_stats_watched_totals">Viso laiko žiūrėjimo suvestinės</string>
-    <string name="watch_stats_watched_detail">Iš šio profilio žiūrėjimo istorijos šiame televizoriuje. Trakt arba Simkl istorija čia gali būti neišsami.</string>
+    <string name="watch_stats_watched_detail">Iš šio profilio žiūrėjimo istorijos šiame įrenginyje. Trakt arba Simkl istorija čia gali būti neišsami.</string>
     <string name="watch_stats_movies">Pažiūrėti filmai</string>
     <string name="watch_stats_episodes">Pažiūrėtos serijos</string>
     <string name="watch_stats_shows">Pažiūrėti serialai</string>
-    <string name="watch_stats_activity">Žiūrėjimo veikla šiame televizoriuje</string>
+    <string name="watch_stats_activity">Žiūrėjimo veikla šiame įrenginyje</string>
     <string name="watch_stats_paused">Sekimas išjungtas. Anksčiau sekta veikla vis dar pasiekiama.</string>
     <string name="watch_stats_no_activity">Šiuo laikotarpiu žiūrėjimo veiklos neužfiksuota.</string>
     <string name="watch_stats_live_time">Live TV laikas</string>

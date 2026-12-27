@@ -8,8 +8,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.discover.DiscoverPosterRateLine
+import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
 
 /** A Home poster's long-hold menu, in the launcher's menu look ([NuvioMenuDialog]). */
 @Composable
@@ -28,7 +32,10 @@ internal fun HomePosterOptionsDialog(
     onToggleWatched: () -> Unit,
     /** Live TV fork: On Demand cards can be taken off Home (or off Continue Watching). */
     onRemoveFromHome: (() -> Unit)? = null,
-    removeLabel: Int = R.string.livetv_home_remove_home
+    removeLabel: Int = R.string.livetv_home_remove_home,
+    /** The title for Discover's rating row and Add to a Mix; null for one Discover can't know. */
+    discoverItem: MetaPreview? = null,
+    discoverAddonBaseUrl: String? = null
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
@@ -48,5 +55,9 @@ internal fun HomePosterOptionsDialog(
             enabled = !isWatchedPending,
             onClick = onToggleWatched
         )
+        discoverItem?.let {
+            DiscoverAddToMixLine(it, onDone = onDismiss)
+            DiscoverPosterRateLine(DiscoverTitle(it.id, it.apiType, it.name, it.poster), addonBaseUrl = discoverAddonBaseUrl, onDone = onDismiss)
+        }
     }
 }

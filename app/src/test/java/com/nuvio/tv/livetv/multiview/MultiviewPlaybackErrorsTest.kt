@@ -1,8 +1,8 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.R
 import androidx.media3.common.PlaybackException
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class MultiviewPlaybackErrorsTest {
@@ -12,24 +12,22 @@ class MultiviewPlaybackErrorsTest {
             "private provider URL and credentials", IllegalStateException("private license key"),
             PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
         )
-        val message = MultiviewPlaybackErrors.describe(failure)
         assertEquals(
-            "This TV can't decode this stream alongside the others. Remove a pane or choose another channel.",
-            message,
+            R.string.iptv_multiview_error_decode,
+            MultiviewPlaybackErrors.describe(failure),
         )
-        assertFalse(message.contains("private"))
     }
 
     @Test
     fun `DRM and network errors use fixed recovery messages`() {
         assertEquals(
-            "This protected channel couldn't be unlocked. Try another channel.",
+            R.string.iptv_multiview_error_drm,
             MultiviewPlaybackErrors.describe(
                 PlaybackException("private", null, PlaybackException.ERROR_CODE_DRM_LICENSE_ACQUISITION_FAILED),
             ),
         )
         assertEquals(
-            "Can't reach this stream. Check the connection or try again.",
+            R.string.iptv_multiview_error_unreachable,
             MultiviewPlaybackErrors.describe(
                 PlaybackException("private", null, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT),
             ),

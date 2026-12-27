@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import android.content.Context
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -20,16 +21,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.R
 
 /** Before a game, one team's numbers: league place, last five, chance of winning. */
 internal data class PreGameTeam(val place: Int?, val form: String?, val win: Double?) {
@@ -65,10 +68,13 @@ private fun PreLabel(text: String) = LiveText(text, color = NuvioColors.TextPrim
  */
 @Composable
 internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
+    // The place as "1st"/"1er"/"第1" in the language on screen (ICU knows the form).
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ordinalFormat = androidx.compose.runtime.remember(context) { Standings.ordinalFormat(context) }
     if (t.isEmpty) return
     if (wide) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(end = 10.dp)) {
-            t.place?.let { Column { PreLabel(sportsText(R.string.sportsui_table_caps)); LiveText(Standings.ordinal(it), color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.Black) } }
+            t.place?.let { Column { PreLabel(stringResource(R.string.iptv_sports_table_fallback)); LiveText(Standings.ordinal(it, ordinalFormat), color = Color.White, size = 17.sp, weight = FontWeight.Black) } }
             t.form?.takeIf { it.isNotEmpty() }?.let { f ->
                 Column { PreLabel(sportsText(R.string.sportsui_form_caps)); Spacer(Modifier.height(3.dp)); Row { f.forEach { FormSquare(it, 13.dp) } } }
             }
@@ -76,8 +82,8 @@ internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
         }
     } else {
         Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(end = 6.dp)) {
-            val top = listOfNotNull(t.place?.let { Standings.ordinal(it) }, t.win?.let { sportsText(R.string.sportsui_pct_win, Math.round(it).toInt()) }).joinToString("  ·  ")
-            if (top.isNotEmpty()) LiveText(top, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
+            val top = listOfNotNull(t.place?.let { Standings.ordinal(it, ordinalFormat) }, t.win?.let { stringResource(R.string.iptv_sports_win_chance_short, Math.round(it)) }).joinToString("  ·  ")
+            if (top.isNotEmpty()) LiveText(top, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
             t.form?.takeIf { it.isNotEmpty() }?.let { f ->
                 Spacer(Modifier.height(3.dp))
                 Row { f.forEach { FormSquare(it, 9.dp) } }
@@ -86,17 +92,21 @@ internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
     }
 }
 
-private val dayFmt = SimpleDateFormat("EEE d MMM", Locale.getDefault())
+private val dayFmt = SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault())
 private val monthFmt = SimpleDateFormat("MMM", Locale.getDefault())
 
 /** "in 1 day 16 h", "in 5 h 20", "in 12 min". */
-internal fun countdownLabel(startMs: Long, now: Long): String {
+internal fun countdownLabel(context: Context, startMs: Long, now: Long): String {
     val m = ((startMs - now) / 60_000L).toInt()
     return when {
-        m <= 0 -> sportsText(R.string.sportsui_starting_word)
-        m < 60 -> sportsText(R.string.sportsui_in_min, m)
-        m < 24 * 60 -> sportsText(R.string.sportsui_in_h_min, m / 60, m % 60)
-        else -> { val d = m / (24 * 60); val h = (m % (24 * 60)) / 60; if (h > 0) sportsText(R.string.sportsui_in_d_h, d, h) else sportsText(R.string.sportsui_in_d, d) }
+        m <= 0 -> context.getString(R.string.iptv_sports_starting)
+        m < 60 -> context.getString(R.string.iptv_sports_countdown_minutes, m)
+        m < 24 * 60 -> context.getString(R.string.iptv_sports_countdown_hours, m / 60, m % 60)
+        else -> {
+            val d = m / (24 * 60); val h = (m % (24 * 60)) / 60
+            if (h > 0) context.getString(if (d == 1) R.string.iptv_sports_countdown_day_hours else R.string.iptv_sports_countdown_days_hours, d, h)
+            else context.getString(if (d == 1) R.string.iptv_sports_countdown_day else R.string.iptv_sports_countdown_days, d)
+        }
     }
 }
 
@@ -112,13 +122,14 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        val context = androidx.compose.ui.platform.LocalContext.current
         if (ev.hasTime) {
-            LiveText(synchronized(dayFmt) { dayFmt.format(Date(ev.startMs)) }.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold)
-            LiveText(formatClock(ev.startMs, use24h), color = NuvioColors.TextPrimary, size = SportsType.Headline, weight = FontWeight.Black, maxLines = 1)
-            LiveText(countdownLabel(ev.startMs, now), color = SportsLook.Dim, size = SportsType.Small)
+            LiveText(synchronized(dayFmt) { dayFmt.format(Date(ev.startMs)) }.uppercase(), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Bold)
+            LiveText(formatClock(ev.startMs, use24h), color = Color.White, size = 22.sp, weight = FontWeight.Black, maxLines = 1)
+            LiveText(countdownLabel(context, ev.startMs, now), color = SportsLook.Dim, size = 11.sp)
         } else {
-            LiveText(startLabel(ev, use24h), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black)
-            ev.note?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Small, maxLines = 1) }
+            LiveText(startLabel(context, ev, use24h), color = Color.White, size = 18.sp, weight = FontWeight.Black)
+            displayNote(context, ev)?.let { LiveText(it, color = SportsLook.Dim, size = 11.sp, maxLines = 1) }
         }
         (channel?.takeIf { it.isNotBlank() } ?: ev.broadcasts.firstOrNull())?.let { b ->
             Spacer(Modifier.height(5.dp))
@@ -131,7 +142,7 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
             sides.forEach { s -> if (s.team.abbr.isNotBlank()) text = text.replace(s.team.name, s.team.abbr) }
             val month = m.dateMs?.let { synchronized(monthFmt) { monthFmt.format(Date(it)) } }
             Spacer(Modifier.height(4.dp))
-            LiveText(sportsText(R.string.sportsui_last_met) + " " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = SportsType.Tiny, maxLines = 1, align = TextAlign.Center)
+            LiveText(stringResource(R.string.iptv_sports_last_met, text + (month?.let { " · $it" } ?: "")), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
         }
     }
 }

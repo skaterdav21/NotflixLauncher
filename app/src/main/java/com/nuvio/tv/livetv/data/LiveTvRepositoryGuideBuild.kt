@@ -10,6 +10,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport as LIVE_REPORT
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -29,6 +30,12 @@ import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.guideCountry
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.idName
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.normalize
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.sameCountry
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 internal suspend fun LiveTvRepository.buildPrograms(settings: LiveTvSettings, targets: List<EpgTarget>, forceRead: Boolean = false) {
     val t0 = System.currentTimeMillis()
@@ -73,9 +80,11 @@ internal fun LiveTvRepository.scheduleSkippedGuideRetry() {
  * takes moments), and nothing is copied: before, every update read every guide file from
  * start to finish, stored it, copied it out per playlist channel and deleted the first copy,
  * even when only one playlist or one guide had changed.
- * [forceRead]: read every guide file again anyway ("Update now", Full EPG Scan).
+ * [forceRead]: read every guide file again for Full EPG Scan or recovery.
  */
 internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSettings, targets: List<EpgTarget>, forceRead: Boolean = false) = withContext(BackgroundWork.cpu()) {
+    val automatic = BackgroundWork.isAutomaticUpdate()
+    val paceParser = automatic && com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier
     val all = _channels.value
     if (all.isEmpty()) {
         rangeMutex.withLock {
@@ -150,8 +159,20 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         }
     }
 
-    val byTvgId = HashMap<String, MutableList<LiveChannel>>()
-    val byName = HashMap<String, MutableList<LiveChannel>>()
+    val nameMatchers = GuideNameMatchers()
+    val byTvgId = HashMap<String, List<LiveChannel>>()
+    val byName = HashMap<String, List<LiveChannel>>()
+    fun addToIndex(index: MutableMap<String, List<LiveChannel>>, key: String, channel: LiveChannel) {
+        // Most IDs and names belong to one channel. Only allocate a growable array for aliases.
+        when (val matches = index[key]) {
+            null -> index[key] = listOf(channel)
+            is ArrayList -> matches.add(channel)
+            else -> index[key] = ArrayList<LiveChannel>(matches.size + 1).apply {
+                addAll(matches)
+                add(channel)
+            }
+        }
+    }
     // No guide can use these indexes when this setup has no EPG sources.
     // Add-on lists with guide matching switched off: their channels only get listings that
     // were picked by hand (they have no guide ids, so name matching is all they'd get).
@@ -161,25 +182,31 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         // An add-on channel's own id: its list's own guide (when it has one) lists it under that.
         val addonId = if (c.tvgId.isNullOrBlank()) AddonChannels.channelId(c.url) else null
         if (addonId != null) {
-            byTvgId.getOrPut(addonId.lowercase()) { ArrayList() }.add(c)
+            addToIndex(byTvgId, addonId.lowercase(), c)
             // Guide matching off: only the add-on's own guide (by id), no matching by name.
             if (c.sourceId in noNameMatch) return@forEach
-            val tvgKey = normalize(c.tvgName ?: "")
-            if (tvgKey.isNotEmpty()) byName.getOrPut(tvgKey) { ArrayList() }.add(c)
-            normalize(c.name).takeIf { it.isNotEmpty() && it != tvgKey }?.let { byName.getOrPut(it) { ArrayList() }.add(c) }
+            val tvgKey = normalize(c.tvgName ?: "", nameMatchers)
+            if (tvgKey.isNotEmpty()) addToIndex(byName, tvgKey, c)
+            if (c.name != c.tvgName) normalize(c.name, nameMatchers).takeIf { it.isNotEmpty() && it != tvgKey }
+                ?.let { addToIndex(byName, it, c) }
             return@forEach
         }
         if (c.sourceId in noNameMatch) return@forEach
-        c.tvgId?.lowercase()?.let { byTvgId.getOrPut(it) { ArrayList() }.add(c) }
+        c.tvgId?.lowercase()?.let { addToIndex(byTvgId, it, c) }
         // Each channel goes into a name's list once, even when its names read the same.
-        val tvgKey = normalize(c.tvgName ?: "")
-        if (tvgKey.isNotEmpty()) byName.getOrPut(tvgKey) { ArrayList() }.add(c)
-        val nameKey = normalize(c.name)
-        if (nameKey.isNotEmpty() && nameKey != tvgKey) byName.getOrPut(nameKey) { ArrayList() }.add(c)
+        val tvgKey = normalize(c.tvgName ?: "", nameMatchers)
+        if (tvgKey.isNotEmpty()) addToIndex(byName, tvgKey, c)
+        val nameKey = if (c.name == c.tvgName) tvgKey else normalize(c.name, nameMatchers)
+        if (nameKey.isNotEmpty() && nameKey != tvgKey) addToIndex(byName, nameKey, c)
         // The tvg-id read as a name ("GloboSP.br" ~ a guide channel called "Globo SP").
-        c.tvgId?.let { idName(it) }?.takeIf { it.length >= 3 && it != tvgKey && it != nameKey }?.let { k ->
-            byName.getOrPut(k) { ArrayList() }.add(c)
+        c.tvgId?.let { idName(it, nameMatchers) }?.takeIf { it.length >= 3 && it != tvgKey && it != nameKey }?.let { k ->
+            addToIndex(byName, k, c)
         }
+    }
+    if (com.nuvio.tv.BuildConfig.IS_DEBUG_BUILD) {
+        val rt = Runtime.getRuntime()
+        LIVE_REPORT.add("Guide matching: indexed ${byTvgId.size} ids and ${byName.size} names; " +
+            "Java heap ${(rt.totalMemory() - rt.freeMemory()) / 1048576} MB")
     }
 
     // What an earlier run left when it was interrupted (the app closed mid-update) is marked for
@@ -236,30 +263,33 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         // only a guide channel matched through more than one list gets a merged set.
         val idHits = HashMap<String, Collection<LiveChannel>>()
         val nameHits = HashMap<String, Collection<LiveChannel>>()
-        fun matchList(xmlChannels: Collection<Pair<String, List<String>>>) {
-            xmlChannels.forEach { (id, names) ->
+        val matchedNames = HashSet<String>()
+        fun matchEntry(id: String, names: List<String>) {
                 byTvgId[id.lowercase()]?.let { addHit(idHits, id, it) }
                 // Names match only within the same country: "AT| TV1" isn't Bulgaria's "TV1.bg".
-                val theirs = guideCountry(id)
-                (names.map { normalize(it) } + normalize(id) + idName(id)).distinct().forEach { k ->
-                    byName[k]?.let { l ->
-                        val ok = sameCountry(l, theirs)
+            val theirs = guideCountry(id, nameMatchers)
+            matchedNames.clear()
+            fun matchName(key: String) {
+                val candidates = byName[key] ?: return
+                if (!matchedNames.add(key)) return
+                val ok = sameCountry(candidates, theirs)
                         if (ok.isNotEmpty()) addHit(nameHits, id, ok)
                     }
-                }
-            }
+            names.forEach { matchName(normalize(it, nameMatchers)) }
+            matchName(normalize(id, nameMatchers))
+            matchName(idName(id, nameMatchers))
         }
         // A guide with no channel list: a guide channel is wanted when a playlist channel could
         // use it (the same id / name test the matching uses) or it's picked by hand.
         fun wantedUnlisted(id: String): Boolean =
-            byTvgId.containsKey(id.lowercase()) || byName.containsKey(normalize(id)) || byName.containsKey(idName(id)) || id in pinnedIds
+            byTvgId.containsKey(id.lowercase()) || byName.containsKey(normalize(id, nameMatchers)) || byName.containsKey(idName(id, nameMatchers)) || id in pinnedIds
         fun done(entries: List<EpgChannelEntry>, meta: Map<String, EpgDatabase.StagedMeta>, reused: Boolean): GuideRead {
             if (idHits.isEmpty() && nameHits.isEmpty()) {
                 // Guide had no <channel> list before programs: match program channel ids directly.
                 meta.keys.forEach { id ->
                     byTvgId[id.lowercase()]?.let { addHit(idHits, id, it) }
-                    (byName[normalize(id)] ?: byName[idName(id)])?.let { l ->
-                        val ok = sameCountry(l, guideCountry(id))
+                    (byName[normalize(id, nameMatchers)] ?: byName[idName(id, nameMatchers)])?.let { l ->
+                        val ok = sameCountry(l, guideCountry(id, nameMatchers))
                         if (ok.isNotEmpty()) addHit(nameHits, id, ok)
                     }
                 }
@@ -281,7 +311,10 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
             val entries = list.map { (id, names, icon) -> EpgChannelEntry(id, names, icon) }
             idHits.clear(); nameHits.clear()
             val wanted = if (state.listed > 0) {
-                matchList(entries.take(state.listed).map { it.id to it.names })
+                for (i in 0 until minOf(entries.size, state.listed)) {
+                    val entry = entries[i]
+                    matchEntry(entry.id, entry.names)
+                }
                 idHits.keys + nameHits.keys + pinnedIds
             } else {
                 val extra = runCatching { guideDb.sourceExtraIds(src) }.getOrNull() ?: return null
@@ -353,6 +386,9 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         }
         setStatus(loading = true, message = readingGuideMessage(target.name, order + 1, targets.size))
         val readStart = System.currentTimeMillis()
+        if (com.nuvio.tv.BuildConfig.IS_DEBUG_BUILD) {
+            LIVE_REPORT.add("Guide \"${target.name}\": starting XMLTV staging")
+        }
         val writer = runCatching { guideDb.startSource(src) }
             .onFailure { Log.w(TAG, "Couldn't start storing ${target.name}", it) }.getOrNull()
         if (writer == null) { LIVE_REPORT.add("Guide \"${target.name}\": couldn't be stored"); return fallBack() }
@@ -364,6 +400,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         val countOnly: Set<String> =
             if (force || before == null) emptySet()
             else before.meta.filterValues { !it.hasRows && it.count > 0 }.keys - pinnedIds
+        var batches = 0
         val parsed = runCatching {
             openMaybeGzip(file, showProgress).use { input ->
                 XmltvParser.parse(
@@ -374,10 +411,15 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                     // Each channel's shows go to the database as soon as they're read, with
                     // this guide's own time shift applied as they're stored.
                     onPrograms = { xid, list ->
+                        // The staging writer owns this thread. Yield a short timeslice without
+                        // suspending its transaction or delaying playback/visible guide reads.
+                        if (paceParser && ++batches % 64 == 0 && !manualQueued.value && BackgroundWork.remoteInputActive()) {
+                            Thread.sleep(4)
+                        }
                         writer.add(xid, cleanListings(list).shiftedBy(target.shiftMs), { isPlaceholder(it) }, keepRows = xid !in countOnly)
                     },
                     selectChannels = { xmlChannels ->
-                        matchList(xmlChannels.values.map { it.id to it.displayNames })
+                        xmlChannels.values.forEach { matchEntry(it.id, it.displayNames) }
                         if (xmlChannels.isEmpty()) null
                         else (idHits.keys + nameHits.keys + pinnedIds).also { selected = it; listed = xmlChannels.size }
                     }
@@ -443,6 +485,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
 
     val reads = LinkedHashMap<String, GuideRead>()
     for ((order, target) in targets.withIndex()) {
+        if (automatic) BackgroundWork.awaitRemoteIdle(manualQueued)
         val read = readGuide(order, target, force = forceRead) ?: continue
         reads[target.fileId] = read
         val meta = read.meta
@@ -459,7 +502,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                 runCatching { File(file.parentFile, file.name + ".meta").delete() }
             }
             if (lastStop > 0) {
-                val fmt = java.text.SimpleDateFormat("EEE d MMM, ${com.nuvio.tv.livetv.ui.LiveClock.timePattern()}", java.util.Locale.getDefault())
+                val fmt = java.text.SimpleDateFormat(datePattern("EEEdMMM") + ", " + com.nuvio.tv.livetv.ui.LiveClock.timePattern(), java.util.Locale.getDefault())
                 val hours = ((lastStop - System.currentTimeMillis()) / HOUR).coerceAtLeast(0)
                 LIVE_REPORT.add(
                     "Guide \"${target.name}\": listings until ${fmt.format(java.util.Date(lastStop))} " +
@@ -635,26 +678,29 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
             " ($reusedCount of $readCount guide files used as stored, ${readCount - reusedCount} read)"
     )
     if (stored) {
-        // Only now/next stays global. Detailed hours are read for visible/recent channels.
+        // Rebuilding the persistent guide must not implicitly expand the display cache.
         val at = guideClock()
-        val window = runCatching { guideDb.nowNext(at) }
+        val window = if (windowedGuide || PlaybackMemory.compact.value) null else runCatching { guideDb.nowNext(at) }
             .onFailure { Log.w(TAG, "Couldn't read the guide back", it) }.getOrDefault(emptyMap())
+        val visibleGuide = readVisibleGuide()
         rangeMutex.withLock {
             // A stored guide still being put on screen from before this update is dropped.
             guideShowing.incrementAndGet()
             rangeBusy.set(0)
             guideRangeCache.clear()
             guideNowNext.clear()
-            guideNowNext.record(mappedGuideKeys(), window, at)
+            val defer = window == null || PlaybackMemory.compact.value
+            partialGuide.value = defer
+            if (!defer) guideNowNext.record(mappedGuideKeys(), window.orEmpty(), at)
             fullRangeChannels.clear()
-            _programs.value = window
+            replaceGuideBase(if (defer) emptyMap() else window.orEmpty(), visibleGuide)
         }
         lightPrograms = true
         browseRangeJob?.cancel()
-        fullRangeJob?.cancel()
-        _guideGeneration.value++
+        fullRangeJob.getAndSet(null)?.cancel()
         guideInDb = true
         storedGuideMode.value = true
+        _guideGeneration.value++
         saveSkipped(skipped)
         if (skipped.isNotEmpty()) LIVE_REPORT.add("Guide: ${skipped.size} hidden channels left out")
         scheduleCompact()
@@ -662,6 +708,15 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         // Not stored: what was on screen before stays until the next update.
         LIVE_REPORT.add("Guide couldn't be stored: the guide stays as it was until the next update")
     }
+}
+
+/** One matching pass owns these mutable matchers. Android allocates native ICU state for
+ * each new Matcher, so allocating one per name can fill the native heap on large guides. */
+internal class GuideNameMatchers {
+    private val matchers = HashMap<Regex, java.util.regex.Matcher>()
+
+    fun match(pattern: Regex, input: String): java.util.regex.Matcher =
+        matchers.getOrPut(pattern) { pattern.toPattern().matcher("") }.reset(input)
 }
 /**
  * Adds [chans] to a guide channel's matches. The first match keeps the index's own list as it

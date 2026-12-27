@@ -30,6 +30,7 @@ import com.nuvio.tv.livetv.model.PanelRowLists
 import com.nuvio.tv.livetv.ui.RowGroupOption
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /**
@@ -181,7 +182,7 @@ private fun AddRowGroupsDialog(
                             text = heading.uppercase(),
                             style = MaterialTheme.typography.labelMedium,
                             color = NuvioTheme.colors.TextTertiary,
-                            modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
+                            modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
                         )
                     }
                 }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Saját témák</string>
+    <string name="my_themes_about">Témák, amelyeket te vagy mások készítettek, ezzel a profillal mentve</string>
+    <string name="my_themes_add">Téma hozzáadása vagy készítése</string>
+    <string name="my_themes_yours">Saját témád</string>
+    <string name="my_themes_by">Készítette: %1$s</string>
+    <string name="my_themes_scan">Olvasd be a telefonoddal, vagy nyisd meg ezt a címet egy ugyanazon a hálózaton lévő számítógépen</string>
+    <string name="my_themes_added">A(z) %1$s téma hozzáadva és használatban van</string>
+    <string name="my_themes_full">Egy profilnak nem lehet több témája. Előbb távolíts el egyet.</string>
+    <string name="my_themes_remove_about">Ha használatban van, a Classic lép a helyére.</string>
+    <string name="my_themes_web_file">Témafájl hozzáadása</string>
+    <string name="my_themes_web_choose">Fájl kiválasztása</string>
+    <string name="my_themes_web_wrong">Ez nem témafájl.</string>
+    <string name="my_themes_web_make">Készíts sajátot</string>
+    <string name="my_themes_web_make_about">A tévé megváltozik, amikor megnyomod a Hozzáadást. Nyomd meg újra ugyanazzal a névvel, ha tovább módosítanád.</string>
+    <string name="my_themes_web_start">Kiindulás</string>
+    <string name="my_themes_web_name">Téma neve</string>
+    <string name="my_themes_web_maker">Készítő</string>
+    <string name="my_themes_web_colors">Színek</string>
+    <string name="my_themes_web_page">Oldal</string>
+    <string name="my_themes_web_panel">Menük és ablakok</string>
+    <string name="my_themes_web_card">Kártyák</string>
+    <string name="my_themes_web_accent">Kiemelőszín</string>
+    <string name="my_themes_web_ring">Kijelölés kerete</string>
+    <string name="my_themes_web_menu">Kijelölt menüsor</string>
+    <string name="my_themes_web_quiet">Másodlagos szöveg</string>
+    <string name="my_themes_web_corners">Sarkok</string>
+    <string name="my_themes_web_buttons">Gombok</string>
+    <string name="my_themes_web_rows">Sorok</string>
+    <string name="my_themes_web_windows">Ablakok</string>
+    <string name="my_themes_web_glow">Ragyogás a kijelölés körül</string>
+    <string name="my_themes_web_add">Hozzáadás a Nuvióhoz</string>
+    <string name="my_themes_web_save">Mentés megosztáshoz</string>
+</resources>

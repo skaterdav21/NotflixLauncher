@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Išjungta"</string>
+    <string name="dual_sub_size">"Dydis"</string>
+    <string name="dual_sub_color">"Spalva"</string>
+    <string name="dual_sub_color_white">"Balta"</string>
+    <string name="dual_sub_title">"Antri subtitrai"</string>
+    <string name="dual_sub_slot_1">"Subtitrai 1"</string>
+    <string name="dual_sub_slot_2">"Subtitrai 2"</string>
+    <string name="dual_sub_same_as_main">"Kaip pagrindiniai"</string>
+    <string name="dual_sub_color_soft_yellow">"Švelniai geltona"</string>
+    <string name="dual_sub_color_grey">"Pilka"</string>
+    <string name="dual_sub_above_main">"Virš pagrindinių"</string>
+    <string name="dual_sub_top">"Ekrano viršuje"</string>
+    <string name="dual_sub_auto">"Rodyti automatiškai"</string>
+    <string name="dual_sub_auto_desc">"Įjungia antrus subtitrus šia kalba, kai vaizdo įrašas juos turi"</string>
+    <string name="dual_sub_settings_desc">"Rodomi kartu su pagrindiniais subtitrais savo stiliumi. Pasirinkite juos grotuvo subtitrų meniu, skirtuke „Subtitrai 2“. Tik ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Geltona"</string>
+    <string name="dual_sub_color_cyan">"Žydra"</string>
+    <string name="dual_sub_color_green">"Žalia"</string>
+    <string name="dual_sub_position">"Padėtis"</string>
+</resources>

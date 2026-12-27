@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">浏览并播放你的 %1$s 云端文件。</string>
+    <string name="cloud_library_sign_in_again">你的 %1$s 登录已过期。请在“%2$s”中重新连接。</string>
+</resources>

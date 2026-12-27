@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Nazad: odaberite grupu</string>
     <string name="iptv_gx_reading_epg_lists">Čitam liste kanala vodiča…</string>
     <string name="iptv_gx_save">Spremi</string>
-    <string name="iptv_gx_pin_wrong">\"Pogrešan PIN, pokušajte ponovo\"</string>
+    <string name="iptv_gx_pin_wrong">"Pogrešan PIN, pokušajte ponovo"</string>
     <string name="iptv_gx_pin_remove">Unesite svoj PIN da uklonite zaključavanje</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" je zaključano. Unesite svoj PIN</string>
     <string name="iptv_gx_remove_lock">Ukloni zaključavanje</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Prikazati sve kanale?</string>
     <string name="iptv_gx_cancel">Otkaži</string>
     <string name="iptv_gx_hide_all">Sakrij sve</string>
-    <string name="iptv_gx_show_all">\"Prikaži sve\"</string>
+    <string name="iptv_gx_show_all">"Prikaži sve"</string>
     <string name="iptv_gx_clear_recent">Obriši nedavno gledano</string>
     <string name="iptv_gx_rename_group">Preimenuj grupu…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Ostavite prazno za naziv liste</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">Nema informacija o programu</string>
     <string name="iptv_gx_tag_live">UŽIVO</string>
     <string name="iptv_gx_tag_new">NOVO</string>
-    <string name="iptv_gx_a11y_moving">\"Pomjeranje\"</string>
+    <string name="iptv_gx_a11y_moving">"Pomjeranje"</string>
     <string name="iptv_gx_a11y_can_move">Može se premjestiti</string>
     <string name="iptv_gx_a11y_picked">Odabrano</string>
     <string name="iptv_gx_a11y_shown">Prikazano</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">Dodaj u favorite</string>
     <string name="iptv_gx_h_edit_channel">Uredi kanal</string>
     <string name="iptv_gx_h_hide_arrange">Sakrij i rasporedi</string>
-    <string name="iptv_gx_h_guide">\"Vodič\"</string>
+    <string name="iptv_gx_h_guide">"Vodič"</string>
     <string name="iptv_gx_assigned">Dodijeljeno: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatski: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatski: nije pronađen vodič</string>
@@ -126,4 +126,20 @@
     <string name="iptv_gx_logo_phone_title">Logo za %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Zalijepite web adresu logotipa (link slike koji završava na .png, .jpg, .svg…), pa dodirnite Pošalji na TV.</string>
     <string name="iptv_gx_logo_not_address">To nije web adresa (treba počinjati s http:// ili https://). Pokušajte ponovo s telefona.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteka %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d omiljeni u ovoj grupi"</item>
+        <item quantity="few">"%d omiljena u ovoj grupi"</item>
+        <item quantity="other">"%d omiljenih u ovoj grupi"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopiraj %d kanal u…"</item>
+        <item quantity="few">"Kopiraj %d kanala u…"</item>
+        <item quantity="other">"Kopiraj %d kanala u…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d kanal kopiran u %2$s"</item>
+        <item quantity="few">"%1$d kanala kopirana u %2$s"</item>
+        <item quantity="other">"%1$d kanala kopirano u %2$s"</item>
+    </plurals>
 </resources>

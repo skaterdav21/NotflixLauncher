@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_mixes_title">சேனல்கள்</string>
+    <string name="discover_mixes_add">சேனலில் சேர்</string>
+    <string name="discover_mixes_add_title">%1$s ஐ சேனலில் சேர்</string>
+    <string name="discover_mixes_already_in">இந்தச் சேனலில் ஏற்கனவே உள்ளது</string>
+    <string name="discover_mixes_new">புதிய தனிப்பயன் சேனல்</string>
+    <string name="discover_mixes_name_title">இந்தச் சேனலுக்குப் பெயரிடுங்கள்</string>
+    <string name="discover_mixes_name_label">சேனல் பெயர்</string>
+    <string name="discover_mixes_name_default">%1$s சேனல்</string>
+    <string name="discover_mixes_name_two">%1$s &amp; %2$s</string>
+    <plurals name="discover_mixes_name_more">
+        <item quantity="one">%1$s, %2$s &amp; மேலும் %3$d</item>
+        <item quantity="other">%1$s, %2$s &amp; மேலும் %3$d</item>
+    </plurals>
+    <string name="discover_mixes_save">சேமி</string>
+    <string name="discover_mixes_cancel">ரத்து</string>
+    <plurals name="discover_mixes_shows">
+        <item quantity="one">%1$d தலைப்பு</item>
+        <item quantity="other">%1$d தலைப்புகள்</item>
+    </plurals>
+    <string name="discover_mixes_kind">சேனல்</string>
+    <string name="discover_mixes_about">%1$s இலிருந்து சீரற்ற எபிசோடுகள், ஒன்றன் பின் ஒன்றாக.</string>
+    <string name="discover_mixes_fits">இந்தச் சேனலுக்குப் பொருந்தும் நிகழ்ச்சிகள்</string>
+    <string name="discover_mixes_add_show">சேர்</string>
+    <string name="discover_mixes_watch_again">மீண்டும் பார்</string>
+    <string name="discover_mixes_find_show">நிகழ்ச்சியைத் தேடு</string>
+    <string name="discover_mixes_up_next">அடுத்து</string>
+    <string name="discover_mixes_episode">S%1$d E%2$d • %3$s</string>
+    <string name="discover_mixes_episode_short">S%1$d E%2$d</string>
+    <string name="discover_mixes_choosing">எபிசோட் தேர்வு செய்யப்படுகிறது…</string>
+    <string name="discover_mixes_play">இயக்கு</string>
+    <string name="discover_mixes_remix">மீண்டும் கலை</string>
+    <string name="discover_mixes_unwatched_only">பார்க்காதவை மட்டும்</string>
+    <string name="discover_mixes_keep_playing">தொடர்ந்து இயக்கு</string>
+    <string name="discover_mixes_pick_sources">எனக்காக மூலங்களைத் தேர்ந்தெடு</string>
+    <string name="discover_mixes_edit">சேனலைத் திருத்து</string>
+    <string name="discover_mixes_next_in">%1$s இல் அடுத்து</string>
+    <plurals name="discover_mixes_starts_in">
+        <item quantity="one">%1$d விநாடியில் தொடங்கும்</item>
+        <item quantity="other">%1$d விநாடிகளில் தொடங்கும்</item>
+    </plurals>
+    <string name="discover_mixes_play_now">இப்போது இயக்கு</string>
+    <string name="discover_mixes_stop">நிறுத்து</string>
+    <string name="discover_mixes_all_seen">இந்தச் சேனலின் எல்லா எபிசோடுகளையும் பார்த்துவிட்டீர்கள்</string>
+    <string name="discover_mixes_all_seen_hint">தொடர ஒரு நிகழ்ச்சியைச் சேர்க்கவும், அல்லது பிடித்தவற்றை மீண்டும் பார்க்கவும்.</string>
+    <string name="discover_mixes_no_shows">இந்தச் சேனலில் இன்னும் நிகழ்ச்சிகள் இல்லை</string>
+    <string name="discover_mixes_add_hint">நீள அழுத்த மெனுவிலிருந்து மேலும் திரைப்படங்கள், நிகழ்ச்சிகளைச் சேர்க்கவும்</string>
+    <string name="discover_mixes_unavailable">எபிசோடுகளை ஏற்ற முடியவில்லை</string>
+    <string name="discover_mixes_unavailable_hint">இந்த நிகழ்ச்சிகளுக்கு உங்கள் ஆட்-ஆன்கள் பதிலளிக்கவில்லை. மீண்டும் முயல \'மீண்டும் கலை\' அழுத்தவும்.</string>
+    <string name="discover_mixes_edit_title">%1$s ஐத் திருத்து</string>
+    <string name="discover_mixes_rename">மறுபெயரிடு</string>
+    <string name="discover_mixes_remove">%1$s ஐ அகற்று</string>
+    <string name="discover_mixes_delete">இந்தச் சேனலை நீக்கு</string>
+    <string name="discover_mixes_delete_title">%1$s ஐ நீக்கவா?</string>
+    <string name="discover_mixes_delete_detail">உங்கள் நிகழ்ச்சிகளும் பார்வை வரலாறும் அப்படியே இருக்கும்</string>
+    <string name="discover_mixes_delete_confirm">நீக்கு</string>
+    <string name="discover_mixes_menu_subtitle">சேனல் செயல்கள்</string>
+    <string name="discover_mixes_menu_open">சேனலைத் திற</string>
+    <string name="discover_mixes_menu_remove">என் சேனல்களிலிருந்து அகற்று</string>
+    <string name="discover_mixes_menu_hide">அடுத்த ஆண்டு வரை மறை</string>
+</resources>

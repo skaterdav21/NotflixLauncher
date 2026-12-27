@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Μουσική</string>
+    <string name="media_music_hint">Περιηγηθείτε σε τραγούδια, άλμπουμ και λίστες ή παίξτε μουσική από USB και δικούς σας διακομιστές.</string>
+    <string name="media_keep_video_playing">Συνέχιση βίντεο με το Πίσω</string>
+    <string name="media_keep_video_playing_hint">Όταν βγαίνετε από βίντεο του YouTube, ο ήχος συνεχίζει ενώ περιηγείστε. Όταν είναι ανενεργό, το βίντεο σταματά, εκτός αν χρησιμοποιήσετε το κουμπί παρασκηνίου του player.</string>
+    <string name="media_one_credit">Το NuTube και η Μουσική βασίζονται στις αρχικές λειτουργίες βίντεο και μουσικής για τηλεόραση των zoga2o3-ops, samde και των συντελεστών του Nuvio One. Ο αρχικός κώδικας διατίθεται με άδεια GPLv3. Το YouTube είναι εμπορικό σήμα της Google LLC. Η εφαρμογή είναι ανεξάρτητη και δεν υποστηρίζεται από την Google.</string>
+    <string name="media_bitchord_credit">Η μουσική βιβλιοθήκη, οι στίχοι, η αντιστοίχιση κομματιών και η σχεδίαση αναπαραγωγής προέρχονται από το BitChord των Kushagra Singh και συντελεστών, προσαρμοσμένα μέσω του Nuvio One (GPLv3). Πηγές στίχων: LRCLIB, Better Lyrics, Bini Lyrics και YouTube Music.</string>
+    <string name="media_smarttube_credit">Η κοινή μηχανή πολυμέσων προέρχεται από το SmartTube των Yurii Liskov και συντελεστών, μέσω του Nuvio One. Τα MediaServiceCore και SharedModules χρησιμοποιούν άδεια MIT. Η μηχανή περιλαμβάνει Apache Commons IO, EclipseSource J2V8 και τη μηχανή JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Δεδομένα τμημάτων από το SponsorBlock των Ajay Ramachandran και συντελεστών της κοινότητας (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Εναλλακτικοί τίτλοι και μικρογραφίες από το DeArrow των Ajay Ramachandran και συντελεστών της κοινότητας (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Η Μουσική χρησιμοποιεί τη γραμματοσειρά Schibsted Grotesk των Schibsted-Grotesk Project Authors με άδεια SIL Open Font License 1.1.</string>
+</resources>

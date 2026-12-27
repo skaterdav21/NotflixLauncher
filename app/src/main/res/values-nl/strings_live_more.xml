@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Uit favoriete categorieën verwijderen</string>
+    <string name="live_category_favorite">Aan favoriete categorieën toevoegen</string>
+    <string name="live_leagues_top">Topcompetities</string>
+    <string name="live_leagues_international">Internationale en continentale bekers</string>
+    <string name="live_leagues_club_cups">Clubbekers</string>
+    <string name="live_leagues_national">Toernooien voor nationale elftallen</string>
+    <string name="live_leagues_domestic">Topcompetities en bekers per land</string>
+    <string name="live_leagues_womens_football">Vrouwenvoetbal</string>
+    <string name="live_leagues_all_mens">Alle mannencompetities</string>
+    <string name="live_leagues_all_womens">Alle vrouwencompetities</string>
+    <string name="live_leagues_mens">Mannencompetities</string>
+    <string name="live_leagues_womens">Vrouwencompetities</string>
+    <string name="live_leagues_hide_all">Alle competities verbergen</string>
+    <string name="live_leagues_show_all">Alle competities tonen</string>
+    <string name="live_in_the_bar">In de balk</string>
+    <string name="live_not_in_the_bar">Niet in de balk</string>
+    <string name="live_official_trailer">Officiële trailer</string>
+    <string name="live_next_event">VOLGENDE EVENEMENT · %1$s</string>
+    <string name="live_showing_it">ZENDT HET UIT</string>
+    <string name="live_maybe_showing">MISSCHIEN</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Dit apparaat heeft geen bestandskiezer. Probeer Op dit apparaat.</string>
+</resources>

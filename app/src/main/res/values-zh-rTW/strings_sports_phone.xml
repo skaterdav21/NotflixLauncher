@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"點按：比賽資訊  ·  長按：觀看"</string>
+    <string name="sportsui_hint_touch_window">"點按：比賽資訊  ·  長按：在播放器中觀看"</string>
+    <string name="sportsui_hold_game_touch">"長按比賽，或開啟比賽並選擇頻道"</string>
+</resources>

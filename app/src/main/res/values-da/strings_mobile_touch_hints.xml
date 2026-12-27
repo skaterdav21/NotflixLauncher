@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Tryk og hold på en kamp for at se den her, mens du kigger rundt. Et tryk åbner kampinfo."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Tryk og hold på en kamp for at se den her, mens du kigger rundt."</string>
+    <string name="sportsui_on_channel_hold_touch">"På %1$s  ·  Tryk og hold for at se her"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"På %1$d af dine kanaler  ·  Tryk og hold for at se her"</string>
+    <string name="sportsui_finished_ok_results_touch">"Slut  ·  Tryk: resultater, højdepunkter og genudsendelser"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Ikke fundet på dine kanaler endnu  ·  Tryk: kampside"</string>
+    <string name="sportsui_team_card_touch">"Tryk på et hold for at se dets kort"</string>
+    <string name="sportsui_networks_hint_touch">"Tryk: se  ·  Tryk og hold: andre kopier, vælg kanal"</string>
+    <string name="sportsui_ok_stop_following_touch">"Tryk på en for at holde op med at følge"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Intet planlagt. Tryk og hold på et program i guiden, og vælg Optag."</string>
+    <string name="iptv_recui_empty_series_touch">"Ingen serier sat til optagelse. Tryk og hold på et program i guiden, og vælg Optag serie."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Tryk og hold på et program i Live TV-guiden, og vælg Optag eller Optag serie. Brug + Ny optagelse til at planlægge efter tid eller søgeord."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Tryk og hold på denne optagelse for at annullere"</string>
+    <string name="iptv_calendar_hold_more_touch">"Tryk og hold  Flere muligheder"</string>
+    <string name="iptv_calendar_show_again_touch">"Tryk: vis den i Kalender igen"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Et tryk viser det (eller optager det, hvis det ikke er begyndt) · Tryk og hold for at optage"</string>
+    <string name="iptv_calendar_forget_touch">"Tryk: glem det (Kalender vælger selv kanalen igen)"</string>
+    <string name="iptv_gx_empty_search_touch">"Tryk på Grupper over kanalerne og derefter Søg."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Siden appen startede."</string>
+    <string name="nutube_hold_like_touch">"Tryk og hold på en kommentar for at synes godt om den."</string>
+    <string name="home_rows_option_hold_page_touch">"Tryk og hold for kampsiden"</string>
+    <string name="home_rows_option_hold_play_touch">"Tryk og hold for at afspille kampen med det samme"</string>
+    <string name="nutube_tab_order_hint_touch">"Tryk på en fane for at tage den, og tryk derefter på stedet, den skal hen."</string>
+    <string name="mobile_more">"Mere"</string>
+    <string name="mobile_switch_profile">"Skift profil"</string>
+    <string name="mobile_move_hint_touch">Tryk på det sted, den skal hen.</string>
+    <string name="mobile_order_hint_touch">Tryk på en for at tage den, og tryk så på det sted, den skal hen.</string>
+    <string name="pip_size_sub_touch">Hvor stort det lille vindue er, til nuTube og live-tv. Tryk på det for at få dets knapper: pause, fuld skærm, flyt og luk.</string>
+</resources>

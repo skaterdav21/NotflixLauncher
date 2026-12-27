@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d melodie"</item>
+        <item quantity="few">"%1$d melodii"</item>
+        <item quantity="other">"%1$d de melodii"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d folder"</item>
+        <item quantity="few">"%1$d foldere"</item>
+        <item quantity="other">"%1$d de foldere"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d piesă · reia de unde ai rămas"</item>
+        <item quantity="few">"%1$d piese · reia de unde ai rămas"</item>
+        <item quantity="other">"%1$d de piese · reia de unde ai rămas"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d piesă · cele la care revii mereu"</item>
+        <item quantity="few">"%1$d piese · cele la care revii mereu"</item>
+        <item quantity="other">"%1$d de piese · cele la care revii mereu"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playlist · pe acest dispozitiv și YouTube Music"</item>
+        <item quantity="few">"%1$d playlisturi · pe acest dispozitiv și YouTube Music"</item>
+        <item quantity="other">"%1$d de playlisturi · pe acest dispozitiv și YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d artist · cei pe care îi urmărești pe YouTube Music"</item>
+        <item quantity="few">"%1$d artiști · cei pe care îi urmărești pe YouTube Music"</item>
+        <item quantity="other">"%1$d de artiști · cei pe care îi urmărești pe YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d piesă · %2$s · se redă offline"</item>
+        <item quantity="few">"%1$d piese · %2$s · se redau offline"</item>
+        <item quantity="other">"%1$d de piese · %2$s · se redau offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s pe acest dispozitiv"</string>
+    <string name="music_downloads_size_free">"%1$s liberi"</string>
+    <string name="music_downloads_active_and_saved">"%1$d se descarcă · %2$d pe dispozitiv"</string>
+    <string name="music_emby_page_title">"Muzică Emby"</string>
+    <string name="music_emby_reading_albums">"Se citesc albumele tale…"</string>
+    <string name="music_emby_reading_tracks">"Se citesc piesele…"</string>
+    <string name="music_emby_albums_error">"Albumele nu au putut fi citite."</string>
+    <string name="music_emby_album_error">"Albumul nu a putut fi citit."</string>
+    <string name="music_emby_no_albums">"Niciun album muzical pe acest server. Verifică dacă biblioteca este partajată cu utilizatorul tău."</string>
+    <string name="music_emby_no_tracks">"Acest album nu are piese."</string>
+    <string name="music_webdav_root">"Bibliotecă muzicală"</string>
+    <string name="music_webdav_folder">"Folder"</string>
+    <string name="music_webdav_folder_error">"Folderul nu a putut fi citit."</string>
+    <string name="music_gemini_suggestions_on">"Sugestii activate"</string>
+    <string name="music_gemini_suggestions_off">"Sugestii dezactivate"</string>
+    <string name="music_gemini_paste_first">"Lipește mai întâi o cheie API Gemini."</string>
+    <string name="music_gemini_add_first">"Adaugă mai întâi o cheie API Gemini."</string>
+    <string name="music_gemini_key_saved">"Cheia Gemini a fost salvată."</string>
+    <string name="music_gemini_key_removed">"Cheia Gemini a fost eliminată."</string>
+    <string name="music_gemini_nothing_playable">"Gemini nu a returnat nimic redabil de data aceasta."</string>
+    <string name="music_gemini_updated">"Sugestiile Gemini au fost actualizate."</string>
+    <string name="music_gemini_failed">"Nu s-au putut obține sugestii de la Gemini."</string>
+    <string name="music_gemini_cleared">"Sugestii șterse."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d sugestie pregătită; %2$d de negăsit."</item>
+        <item quantity="few">"%1$d sugestii pregătite; %2$d de negăsit."</item>
+        <item quantity="other">"%1$d de sugestii pregătite; %2$d de negăsit."</item>
+    </plurals>
+    <string name="music_local_needs_access">"E necesar accesul la stocare pentru a scana fișierele muzicale."</string>
+    <string name="music_local_scan_failed">"Scanarea muzicii locale a eșuat."</string>
+    <string name="music_source_download">"Descărcare"</string>
+    <string name="music_source_addon">"Add-on"</string>
+    <string name="music_lyrics_none">"Nu s-au găsit versuri pentru această piesă."</string>
+    <string name="music_quality_low">"Scăzută"</string>
+    <string name="music_quality_medium">"Medie"</string>
+    <string name="music_quality_high">"Ridicată"</string>
+    <string name="music_quality_low_detail">"~96 kbps · economisește date"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Cea mai bună disponibilă"</string>
+    <string name="music_lossless_via">"Ieșire compatibilă cu audio fără pierderi: %1$s"</string>
+    <string name="music_lossless_no">"Ieșirea actuală nu poate transmite audio fără pierderi"</string>
+    <string name="music_output_usb">"Audio USB"</string>
+    <string name="music_output_wired">"ieșire cu fir"</string>
+    <string name="music_output_dock">"dock"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Gata de redare"</string>
+</resources>

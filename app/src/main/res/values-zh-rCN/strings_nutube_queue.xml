@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">接下来播放</string>
+    <string name="nutube_queue_add">加入队列</string>
+    <string name="nutube_queue_remove">从队列中移除</string>
+    <string name="nutube_queue_added">已加入队列</string>
+    <string name="nutube_queue_play">播放队列</string>
+    <string name="nutube_share">分享</string>
+</resources>

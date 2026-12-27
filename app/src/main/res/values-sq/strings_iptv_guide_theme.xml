@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Poshtë për të lexuar më shumë"</string>
+    <string name="iptv_gt_read_up">"▲  Lart për t\'u kthyer"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Lart / Poshtë për të lexuar"</string>
+    <string name="iptv_gt_kind_show">"Emision"</string>
+    <string name="iptv_gt_recording">"Regjistrimi"</string>
+    <string name="iptv_gt_hours_part">"%1$s orë"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d listë"</item>
+        <item quantity="other">"%1$d lista"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d nga %2$d të zgjedhura"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Lidhe telefonin me të njëjtin Wi-Fi si ky televizor.\n2. Skano kodin me kamerën e telefonit.\n3. Ngjit adresën web të logos dhe prek Dërgo te TV."</string>
+    <string name="iptv_gt_updating">"Po përditësohet Live TV…"</string>
+    <string name="iptv_gt_from_time">"Nga %1$s"</string>
+    <string name="iptv_gt_live_time">"Direkt %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s pas transmetimit direkt"</string>
+    <string name="iptv_gt_key_back">"KTHEHU"</string>
+    <string name="iptv_gt_key_switch_list">"ndërro listën"</string>
+    <string name="iptv_gt_key_pick_list">"zgjidh një listë"</string>
+    <string name="iptv_gt_key_next_list">"lista tjetër"</string>
+    <string name="iptv_gt_key_games">"ndeshjet"</string>
+    <string name="iptv_gt_key_channels">"kanalet"</string>
+    <string name="iptv_gt_key_game_info">"info e ndeshjes ose zgjidh kanalin"</string>
+    <string name="iptv_gt_key_watch">"shiko"</string>
+    <string name="iptv_gt_key_close_row">"mbyll rreshtin"</string>
+    <string name="iptv_gt_now_watching">"●  Po shikon: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s nuk mund të luhet tani"</string>
+    <string name="iptv_gt_last_channel">"kanali i fundit"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" nuk e tregoi brezin orar, ndaj ritransmetimet mund të nisin në orë të gabuar. Zgjidhe te \"Brezi orar i catch-up\" në menunë e listës te Cilësimet"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d kanale"</string>
+</resources>

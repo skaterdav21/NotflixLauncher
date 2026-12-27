@@ -61,7 +61,7 @@ class DeviceLocalPlayerPreferences @Inject constructor(
     }
 
     val transparentLetterbox: Flow<Boolean> = store.data.map { prefs ->
-        prefs[transparentLetterboxKey] ?: false
+        (prefs[transparentLetterboxKey] ?: false) && !com.nuvio.tv.mobile.isPhoneStore(context)
     }
 
     suspend fun setTransparentLetterbox(enabled: Boolean) {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">ТВ на живо в модерния начален екран</string>
+    <string name="home_live_keep">ТВ на живо продължава на началния екран</string>
+    <string name="home_live_keep_hint">Прегледът от програмата остава вдясно, докато разглеждате филми и сериали.</string>
+    <string name="home_live_rows">Преглед на каналите на началния екран</string>
+    <string name="home_live_rows_hint">Натиснете OK върху канал за преглед. Още веднъж OK за цял екран. „Назад“ връща към програмата.</string>
+    <string name="home_live_mute">Заглушаване на прегледа на началния екран</string>
+    <string name="home_live_mute_hint">Звукът се връща, когато се върнете към ТВ на живо.</string>
+    <string name="home_live_timeout">Времетраене на прегледа</string>
+    <string name="home_live_timeout_hint">Спиране на потока след това време на началния екран.</string>
+    <string name="home_live_never">Никога</string>
+    <string name="home_live_error">Каналът не е достъпен. Изберете го отново.</string>
+</resources>

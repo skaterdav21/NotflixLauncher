@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Все</string>
+    <string name="nutube_search_videos">Видео</string>
+    <string name="nutube_subs_all">Все</string>
+    <string name="nutube_subs_az">А–Я</string>
+    <string name="nutube_subs_latest">Новые</string>
+    <string name="nutube_subs_latest_videos">Новые видео</string>
+    <string name="nutube_subs_most_relevant">Самые актуальные</string>
+    <string name="nutube_like">Нравится</string>
+    <string name="nutube_video_actions">Действия с видео, комментарии и плейлисты</string>
+    <string name="media_music_open_failed">Не удалось открыть Музыку. Повторите.</string>
+    <string name="nutube_comment_likes">Лайки</string>
+    <string name="nutube_comment_liked">Вам понравилось</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s ответ</item>
+        <item quantity="few">%1$s ответа</item>
+        <item quantity="many">%1$s ответов</item>
+        <item quantity="other">%1$s ответа</item>
+    </plurals>
+</resources>

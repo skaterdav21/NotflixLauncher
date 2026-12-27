@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Zadajte adresu, na ktorej otvárate Silo v prehliadači.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Hľadá sa Silo…</string>
-    <string name="silo_code_subtitle">Schváľte tento televízor na %1$s z telefónu alebo počítača.</string>
+    <string name="silo_code_subtitle">Schváľte toto zariadenie na %1$s z telefónu alebo počítača.</string>
     <string name="silo_code_instructions">Naskenujte kód alebo otvorte túto adresu na prihlásenom zariadení a zadajte kód.</string>
     <string name="silo_code_waiting">Čaká sa na schválenie…</string>
     <string name="silo_code_denied">Toto prihlásenie bolo zamietnuté.</string>

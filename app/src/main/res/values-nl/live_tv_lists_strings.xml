@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Opslaan</string>
+    <string name="live_tv_list_channels_title">"Lijstzenders"</string>
+    <string name="live_tv_list_channels_description">"Een lijstzender speelt de titels van de aangevinkte lijsten na elkaar af, zoals live-tv. Series gaan verder met de volgende aflevering."</string>
+    <string name="live_tv_list_channel_new">"Nieuwe lijstzender"</string>
+    <string name="live_tv_list_channel_edit">"Lijstzender bewerken"</string>
+    <string name="live_tv_list_channel_name_hint">"Zendernaam (optioneel)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Lijsten in deze zender"</string>
+    <string name="live_tv_list_channel_loading_lists">"Je lijsten zoeken…"</string>
+    <string name="live_tv_list_channel_no_lists">"Geen lijsten gevonden. Installeer een add-on met catalogi of maak een collectie."</string>
+    <string name="live_tv_list_channel_delete">"Zender verwijderen"</string>
+    <string name="live_tv_list_channel_none">"Nog geen lijstzenders"</string>
+    <string name="live_tv_list_channel_summary">"%1$d lijsten"</string>
+    <string name="live_tv_list_finding">"Stream zoeken voor %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox downloadt %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Kan deze zender niet afspelen: %1$s"</string>
 </resources>

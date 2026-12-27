@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Oldalak"</string>
+    <string name="button_mapper_page_discover">"Felfedezés"</string>
+    <string name="button_mapper_page_music">"Zene"</string>
+    <string name="button_mapper_page_calendar">"Naptár"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Felvételek"</string>
+    <string name="button_mapper_page_downloads">"Letöltések"</string>
+    <string name="button_mapper_page_collections">"Gyűjtemények"</string>
+    <string name="button_mapper_open_page">"Megnyitás: %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Alkalmazások oldal"</string>
+    <string name="button_mapper_open_page_subtitle">"%1$s oldal megnyitása"</string>
+    <string name="button_mapper_open_quick_settings">"Gyorsbeállítások megnyitása"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">A Gyorsbeállítások megnyitása bármi felett, ami épp a képernyőn van</string>
+    <string name="button_mapper_open_google_home">"Google Home megnyitása"</string>
+    <string name="button_mapper_open_google_home_subtitle">"A Gyorsbeállítások Google Home paneljének megnyitása (csak Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Ugrás a most játszotthoz"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Megnyitja, ami éppen szól: a Zenét, egy nuTube-videót vagy a lejátszó alkalmazást"</string>
+    <string name="button_mapper_background_audio_play_pause">"Háttérhang lejátszása/szünet"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"A Kezdőlap Most játszott kártyáján lévő tartalom szüneteltetése vagy folytatása, akár videó alatt is"</string>
+    <string name="button_mapper_open_recent_apps">"Legutóbbi alkalmazások megnyitása"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Az Android legutóbbi alkalmazások képernyője (kell hozzá a Home gomb felülbírálása; nem minden TV-n van)"</string>
+</resources>

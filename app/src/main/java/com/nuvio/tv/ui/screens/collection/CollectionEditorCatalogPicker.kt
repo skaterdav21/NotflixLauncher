@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -17,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -32,9 +32,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -43,7 +40,9 @@ import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.catalogTypesMatch
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -62,6 +61,8 @@ fun CatalogPickerContent(
     val firstCatalogFocusRequester = remember { FocusRequester() }
     val doneButtonFocusRequester = remember { FocusRequester() }
     val pickerListState = rememberLazyListState()
+    // Fork: ▶ goes to Done, ◀ back to the top (LongListJumps).
+    val jumps = com.nuvio.tv.ui.components.rememberLongListJumps(pickerListState, actionsAtTop = true)
 
     LaunchedEffect(Unit) {
         val target = if (catalogs.isNotEmpty()) firstCatalogFocusRequester else doneButtonFocusRequester
@@ -83,12 +84,14 @@ fun CatalogPickerContent(
             Text(
                 text = stringResource(R.string.collections_editor_select_catalogs),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             NuvioButton(
                 onClick = onBack,
                 modifier = Modifier
                     .focusRequester(doneButtonFocusRequester)
+                    .then(jumps.actions()).then(jumps.leftmostAction())
                     .focusProperties { canFocus = pickerListState.firstVisibleItemIndex == 0 }
                     .blockHorizontalFocus()
             ) { Text(stringResource(R.string.collections_editor_done)) }
@@ -99,7 +102,7 @@ fun CatalogPickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = pickerListState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(pickerListState),
             contentPadding = PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
@@ -110,32 +113,20 @@ fun CatalogPickerContent(
                 val isAdded = alreadyAdded.any {
                     it is AddonCatalogCollectionSource && it.addonId == catalog.addonId && catalogTypesMatch(it.type, catalog.type) && it.catalogId == catalog.catalogId
                 }
-                Card(
+                NuvioRowCard(
                     onClick = { onToggle(catalog) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .blockHorizontalFocus()
                         .then(if (index == 0) Modifier.focusRequester(firstCatalogFocusRequester) else Modifier)
+                        .then(jumps.item(first = index == 0))
                         .semantics {
                             role = Role.Checkbox
                             toggleableState = if (isAdded) ToggleableState.On else ToggleableState.Off
                         },
-                    colors = CardDefaults.colors(
-                        containerColor = if (isAdded) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        border = if (isAdded) Border(
-                            border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ) else Border.None,
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1.01f)
+                    fill = if (isAdded) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
+                    edge = if (isAdded) BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)) else null,
+                    lift = true
                 ) {
                     Row(
                         modifier = Modifier

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">\"%1$s\" রেকর্ড হচ্ছে, %2$s পর্যন্ত</string>
     <string name="iptv_vm_storage_unavailable">স্টোরেজ নেই</string>
     <string name="iptv_vm_rec_start_failed">\"%1$s\" রেকর্ড শুরু করা যায়নি: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"আপনি বন্ধ না করা"</string>
 </resources>

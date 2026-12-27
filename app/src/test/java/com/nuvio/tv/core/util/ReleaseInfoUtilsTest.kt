@@ -34,7 +34,7 @@ class ReleaseInfoUtilsTest {
     }
 
     @Test
-    fun `catalog date only release starts at the viewers local midnight`() {
+    fun `catalog date only release starts at local midnight`() {
         val item = preview(released = "2026-07-15")
         val today = LocalDate.of(2026, 7, 14)
 

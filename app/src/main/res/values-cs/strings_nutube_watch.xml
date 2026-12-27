@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nikdy"</string>
+    <string name="nutube_sb_ask_all">"Vždy"</string>
+    <string name="nutube_sb_ask_some">"%1$d z %2$d"</string>
+    <string name="nutube_still_watching_never">"Vypnuto"</string>
+    <string name="nutube_channel_pinned">"Připnuto"</string>
+    <string name="nutube_hidden_rows_none">"Žádné"</string>
+    <string name="nutube_channel_pin">"Připnout"</string>
+    <string name="nutube_sb_sponsor">"Sponzor"</string>
+    <string name="nutube_sb_selfpromo">"Vlastní propagace"</string>
+    <string name="nutube_sb_interaction">"Výzvy k lajkům a odběrům"</string>
+    <string name="nutube_sb_intro">"Úvody"</string>
+    <string name="nutube_sb_outro">"Závěry a koncové karty"</string>
+    <string name="nutube_sb_preview">"Ukázky a shrnutí"</string>
+    <string name="nutube_sb_music_offtopic">"Části bez hudby"</string>
+    <string name="nutube_sb_filler">"Vycpávka"</string>
+    <string name="nutube_sb_highlight">"Vrchol videa"</string>
+    <string name="nutube_sb_segment">"Segment"</string>
+    <string name="nutube_sb_skipped">"Přeskočeno: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Přejít na vrchol videa?"</string>
+    <string name="nutube_sb_ask_title">"Zeptat se před přeskočením"</string>
+    <string name="nutube_sb_ask_sub">"U těchto druhů se ukáže karta, která po stisku OK přeskočí. Ostatní se přeskočí samy."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Vyberte druhy, u kterých se zeptat"</string>
+    <string name="nutube_sb_highlight_title">"Nabídnout přechod na vrchol videa"</string>
+    <string name="nutube_sb_highlight_sub">"Když diváci označili nejlepší část videa, první sekundy ukážou kartu, která na ni přejde"</string>
+    <string name="nutube_still_watching_setting">"Ptát se, jestli stále sledujete"</string>
+    <string name="nutube_still_watching_setting_sub">"Než automatické přehrávání spustí další video, pokud jste tak dlouho nestiskli žádné tlačítko"</string>
+    <string name="nutube_channel_subscribers">"%1$s · odběratelé: %2$s"</string>
+    <string name="nutube_channel_subscriber_count">"Odběratelé: %1$s"</string>
+    <string name="nutube_channel_play_newest">"Přehrát nejnovější"</string>
+    <string name="nutube_channel_subscribed">"Odebíráno"</string>
+    <string name="nutube_channel_newest">"Nejnovější: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Připnuto. Je v řádku Připnuté pod kartami."</string>
+    <string name="nutube_channel_unpinned_toast">"Odebráno z řádku Připnuté"</string>
+    <string name="nutube_pinned_unpin">"Odepnout"</string>
+    <string name="nutube_hide_row">"Skrýt tento řádek"</string>
+    <string name="nutube_hide_row_desc">"„%1$s“ se přestane zobrazovat na domovské stránce"</string>
+    <string name="nutube_hide_row_toast">"Řádek skryt. Vrátíte ho v Nastavení › nuTube › Skryté řádky domovské stránky."</string>
+    <string name="nutube_hidden_rows_title">"Skryté řádky domovské stránky"</string>
+    <string name="nutube_hidden_rows_sub">"Řádky, které jste skryli z nabídky karty. Výběrem řádek znovu zobrazíte."</string>
+    <string name="nutube_hidden_rows_show">"Znovu zobrazit na domovské stránce"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Po %1$d hodině"</item>
+        <item quantity="few">"Po %1$d hodinách"</item>
+        <item quantity="many">"Po %1$d hodiny"</item>
+        <item quantity="other">"Po %1$d hodinách"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Odebírat"</string>
+    <string name="nutube_upright_title">"Přehrávat videa na výšku"</string>
+    <string name="nutube_upright_sub">"V telefonu se video přehrává nahoře a pod ním jsou podrobnosti a související videa jako v aplikaci YouTube. Pro celou obrazovku otočte telefon na šířku nebo klepněte na tlačítko celé obrazovky."</string>
+    <string name="nutube_full_screen">"Celá obrazovka"</string>
+    <string name="nutube_full_screen_exit">"Ukončit celou obrazovku"</string>
+</resources>

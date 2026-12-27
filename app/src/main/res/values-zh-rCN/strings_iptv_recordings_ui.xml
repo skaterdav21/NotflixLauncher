@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">提前 %1$d 分钟</string>
     <string name="iptv_recui_no_extra">结束后不延长</string>
     <string name="iptv_recui_min_after">延后 %1$d 分钟</string>
-    <string name="iptv_recui_tab_recorded">已录制</string>
-    <string name="iptv_recui_tab_scheduled">已预约</string>
     <string name="iptv_recui_tab_series">"剧集"</string>
     <string name="iptv_recui_empty_recorded">尚未录制任何内容。你录制的内容会显示在这里。</string>
     <string name="iptv_recui_empty_scheduled">没有已安排的录制。在节目单中按住 OK 选择“录制”。</string>
     <string name="iptv_recui_empty_series">没有设置录制的剧集。在节目单中按住 OK 选择“录制剧集”。</string>
-    <string name="iptv_recui_new_episodes">新剧集</string>
-    <string name="iptv_recui_all_episodes">全部剧集</string>
-    <string name="iptv_recui_keep_last">保留最近 %1$d 集</string>
-    <string name="iptv_recui_keep_all">全部保留</string>
     <string name="iptv_recui_stopping">正在停止</string>
-    <string name="iptv_recui_of_count">\"（%1$d / %2$d）\"</string>
+    <string name="iptv_recui_of_count">"（%1$d / %2$d）"</string>
     <string name="iptv_recui_size_of">%1$s / %2$s</string>
     <string name="iptv_recui_stops_when_done">本录制完成后停止</string>
     <string name="iptv_recui_stopping_dots">正在停止…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">信息</string>
     <string name="iptv_recui_delete">删除</string>
     <string name="iptv_recui_fix_match_scope">用于此节目的每次录制，包括现在和以后</string>
-    <string name="iptv_recui_move_busy_network">\" 移入或移出网络文件夹时，会在当前正在移动的录制完成后停止。\"</string>
+    <string name="iptv_recui_move_busy_network">" 移入或移出网络文件夹时，会在当前正在移动的录制完成后停止。"</string>
     <string name="iptv_recui_stop_moving">停止移动</string>
     <string name="iptv_recui_keep_going">继续</string>
     <string name="iptv_recui_move_one">移动“%1$s”</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"删除“%1$s”？"</string>
     <string name="iptv_recui_delete_recording_detail">它仍在录制。这会停止录制并删除已录好的内容。</string>
     <string name="iptv_recui_cant_undo">此操作无法恢复。</string>
-    <string name="iptv_recui_starting">正在开始…</string>
-    <string name="iptv_recui_recorded_length">已录制 %1$s</string>
-    <string name="iptv_recui_watch">观看</string>
-    <string name="iptv_recui_stop">停止</string>
-    <string name="iptv_recui_gear_a11y">录制设置</string>
     <string name="iptv_recui_today_date">今天 · %1$s</string>
     <string name="iptv_recui_tomorrow_date">明天 · %1$s</string>
     <string name="iptv_recui_couldnt_record">无法录制</string>
@@ -100,8 +89,6 @@
     <string name="iptv_recui_today">今天</string>
     <string name="iptv_recui_tomorrow">明天</string>
     <string name="iptv_recui_duration_h">%1$d 小时 %2$d 分钟</string>
-    <string name="iptv_recui_all_watched">全部已看</string>
-    <string name="iptv_recui_watched_of">已看 %1$d / %2$d</string>
     <string name="iptv_recui_watched_count">已看 %1$d 个</string>
     <string name="iptv_recui_new_count">%1$d 个新的</string>
     <string name="iptv_recui_resume_ep">继续观看 %1$s</string>
@@ -109,4 +96,14 @@
     <string name="iptv_recui_mark_all_watched">全部标记为已看</string>
     <string name="iptv_recui_move_all">全部移至…</string>
     <string name="iptv_recui_delete_all_episodes">删除全部剧集</string>
+    <string name="iptv_recui_keep_last_value">"最近 %1$d 个"</string>
+    <string name="iptv_recui_move_busy_detail">"“%1$s”%2$s · %3$s。已移动的录像保持移动后的位置；其余留在原处。"</string>
+    <string name="iptv_recui_nothing_yet_why">"“%1$s”尚未录制任何内容：%2$s"</string>
+    <string name="iptv_recui_nothing_yet">"“%1$s”尚未录制任何内容。请稍等几秒。"</string>
+    <string name="iptv_recui_setting_value">"%1$s：%2$s"</string>
+    <string name="iptv_recui_info_aired">"播出"</string>
+    <string name="iptv_recui_yesterday">"昨天"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="other">"%d 集"</item>
+    </plurals>
 </resources>

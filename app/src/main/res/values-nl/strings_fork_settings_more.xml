@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"Gebruikersnaam"</string>
+    <string name="music_mx_emby_password">"Wachtwoord"</string>
+    <string name="music_mx_connecting">"Verbinden…"</string>
+    <string name="music_mx_connect">"Verbinden"</string>
+    <string name="music_mx_cancel">"Annuleren"</string>
+    <string name="music_mx_disconnect">"Loskoppelen"</string>
+    <string name="music_mx_open">"Openen"</string>
+    <string name="music_mx_setup">"Instellen"</string>
+    <string name="music_mx_off">"Uit"</string>
+    <string name="music_mx_on">"Aan"</string>
+    <string name="music_mx_h_playback">"Afspelen"</string>
+    <string name="music_mx_h_home">"Startscherm"</string>
+    <string name="launcher_mx_save">"Opslaan"</string>
+    <string name="launcher_mx_close">"Sluiten"</string>
+    <string name="music_mx_emby_couldnt_connect">"Kan geen verbinding maken."</string>
+    <string name="music_mx_emby_title">"Muziek van Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Meldt zich aan bij je server en toont de albums in de Bibliotheek. Je wachtwoord wordt één keer gebruikt en niet opgeslagen; alleen het toegangstoken wordt bewaard."</string>
+    <string name="music_mx_emby_connected">"Verbonden met %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Je muziek op een Emby- of Jellyfin-server. De video\'s van deze servers staan onder Bronnen; dit voegt hun muziek toe."</string>
+    <string name="music_mx_gapless">"Naadloos"</string>
+    <string name="music_mx_fade">"Overgang %1$ds"</string>
+    <string name="music_mx_eq_detail">"Zevenbands EQ · Muziekprofiel"</string>
+    <string name="music_mx_eq_hint">"Kies een band en druk op Omhoog/Omlaag om hem aan te passen · OK herstelt die band"</string>
+    <string name="music_mx_h_sound">"Geluid"</string>
+    <string name="music_mx_h_timer">"Timer"</string>
+    <string name="music_mx_quality_detail">"%1$s · geldt voor nieuwe downloads."</string>
+    <string name="music_mx_folder_title">"Kopieën opslaan in een map"</string>
+    <string name="music_mx_folder_on">"Aan · nieuwe downloads worden ook hierheen gekopieerd"</string>
+    <string name="music_mx_folder_off">"Uit · kies een map om downloads buiten de app te bereiken"</string>
+    <string name="music_mx_folder_stop">"Geen kopieën meer opslaan in de map"</string>
+    <string name="music_mx_folder_stop_detail">"Downloads blijven in de app. Al gekopieerde bestanden blijven bewaard."</string>
+    <string name="launcher_mx_tab_order_hint">"Omhoog en Omlaag kiezen een tabblad. Druk op OK om het op te pakken, verplaats het en druk op OK om het neer te zetten. Terug als je klaar bent."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Hernoemen in het zijmenu"</string>
+    <string name="launcher_mx_menu_name_title">"Naam in het zijmenu"</string>
+    <string name="launcher_mx_use_app_name">"Naam van de app gebruiken"</string>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_h_downloads">"Downloads"</string>
+    <string name="music_mx_timer_minutes">"%1$d min"</string>
+</resources>

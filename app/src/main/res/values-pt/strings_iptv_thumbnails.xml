@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"Miniaturas de busca"</string>
     <string name="playback_section_seek_thumbnails_desc">"Imagens de prévia acima da barra de busca enquanto você avança ou volta"</string>
     <string name="iptv_thumbs_title">"Miniaturas de busca"</string>
-    <string name="iptv_thumbs_subtitle">"Mostra uma imagem de prévia acima da barra de busca enquanto você avança ou volta. As imagens são feitas nesta TV a partir do próprio vídeo"</string>
+    <string name="iptv_thumbs_subtitle">"Mostra uma imagem de prévia acima da barra de busca enquanto você avança ou volta. As imagens são feitas neste dispositivo a partir do próprio vídeo"</string>
     <string name="iptv_thumbs_works_on">"Funciona em: filmes e séries no player principal (incluindo links HLS por streaming), suas gravações, replays e melhores momentos de esportes, catch-up e ao voltar a TV ao vivo (buffer de pausa).\nCatch-up: as imagens vêm da parte salva com \"Avanço mais rápido no catch-up\", ou direto do provedor no catch-up por streaming (HLS).\nNão funciona em: torrents, links DASH ou streams protegidos."</string>
     <string name="iptv_thumbs_low_memory_note">"Este aparelho tem pouca memória. As miniaturas podem causar travadas. Se isso acontecer, elas pausam sozinhas e a barra de busca avisa."</string>
     <string name="iptv_thumbs_include_4k">"Incluir 4K e HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"O formato deste vídeo não permite fazer miniaturas neste aparelho"</string>
     <string name="iptv_thumbs_msg_open_failed">"Não foi possível abrir este vídeo para as miniaturas"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"Sem miniaturas para este stream de catch-up"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Sem miniaturas: esta TV precisa do seu único decodificador de vídeo para o vídeo"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Sem miniaturas: este dispositivo precisa do seu único decodificador de vídeo para o vídeo"</string>
+    <string name="iptv_thumbs_msg_4k_off">Miniaturas 4K desligadas nas configurações</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Miniaturas de busca pausadas para manter a reprodução suave (memória baixa)</string>
+    <string name="iptv_thumbs_msg_youtube">Sem miniaturas para vídeos do YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Chave da API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Mostra imagens já prontas do seekr.tv quando existem, também para torrents. Precisa da sua própria chave gratuita do seekr.tv. O Seekr vê que títulos reproduz</string>
+    <string name="iptv_thumbs_seekr_key_refused">O Seekr não aceitou esta chave ou está inacessível</string>
 </resources>

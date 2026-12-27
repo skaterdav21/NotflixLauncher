@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">設定</string>
+    <string name="music_settings_applied">已套用到音樂播放器。</string>
+    <string name="music_latest_release">"最新發行"</string>
+    <string name="music_about_artist">"關於藝人"</string>
+    <string name="music_more_from">"%1$s 的更多作品"</string>
+</resources>

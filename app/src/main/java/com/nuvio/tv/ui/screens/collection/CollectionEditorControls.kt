@@ -1,6 +1,10 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioButtonSurface
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -25,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.nuvio.tv.mobile.mobileTap
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -39,8 +42,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -54,14 +55,11 @@ import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.TraktCollectionSource
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.R
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal suspend fun requestFocusWhenReady(
     requester: FocusRequester,
@@ -150,7 +148,7 @@ fun NuvioTextField(
         modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // A finger tap starts typing
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
-            focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(
@@ -158,7 +156,7 @@ fun NuvioTextField(
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             ),
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = RoundedCornerShape(NuvioTheme.radii.md)
             )
         ),
@@ -178,7 +176,8 @@ fun NuvioTextField(
                             isEditing = false
                             keyboardController?.hide()
                         }
-                    },
+                    }
+                    .textBoxKeys(),
                 singleLine = true,
                 visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation()
                     else androidx.compose.ui.text.input.VisualTransformation.None,
@@ -236,28 +235,7 @@ fun NuvioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     content: @Composable () -> Unit
-) {
-    Button(
-        onClick = onClick,
-        modifier = modifier.then(if (!enabled) Modifier.alpha(0.35f) else Modifier),
-        enabled = enabled,
-        colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-            focusedContentColor = NuvioTheme.colors.Primary
-        ),
-        border = ButtonDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-        ),
-        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        content = { content() }
-    )
-}
+) = NuvioButtonSurface(onClick, modifier, enabled = enabled) { content() }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -288,24 +266,20 @@ internal fun UnsavedChangesDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.collections_cancel),
                 onClick = onDiscard,
                 enabled = !isSaving,
                 modifier = (if (canSave) Modifier else Modifier.focusRequester(primaryFocusRequester))
-                    .semantics { role = Role.Button }
-            ) {
-                Text(stringResource(R.string.collections_cancel))
-            }
+            )
             if (canSave) {
-                Button(
+                NuvioActionButton(
+                    text = stringResource(R.string.collections_editor_save),
                     onClick = onSave,
                     enabled = !isSaving,
                     modifier = Modifier
                         .focusRequester(primaryFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_editor_save))
-                }
+                )
             }
         }
     }

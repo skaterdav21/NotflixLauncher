@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Bild-in-Bild</string>
+    <string name="pip_full_screen">Vollbild</string>
+    <string name="pip_move">Fenster verschieben</string>
+    <string name="pip_close">Schließen</string>
+    <string name="pip_hold_back_hint">&lt;b&gt;Zurück&lt;/b&gt; halten für Steuerung</string>
+    <string name="pip_size_title">Bild-in-Bild-Größe</string>
+    <string name="pip_size_sub">Wie groß das kleine Fenster für nuTube und Live TV ist. Halte Zurück, während es zu sehen ist, für seine Tasten: Pause, Vollbild, Verschieben und Schließen.</string>
+    <string name="pip_size_small">Klein</string>
+    <string name="pip_size_medium">Mittel</string>
+    <string name="pip_size_large">Groß</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">תמונה בתוך תמונה</string>
+    <string name="pip_full_screen">מסך מלא</string>
+    <string name="pip_move">הזזת החלון</string>
+    <string name="pip_close">סגירה</string>
+    <string name="pip_hold_back_hint">לחיצה ארוכה על &lt;b&gt;חזרה&lt;/b&gt; לפקדים</string>
+    <string name="pip_size_title">גודל התמונה בתוך תמונה</string>
+    <string name="pip_size_sub">גודל החלון הקטן, ל-nuTube ולטלוויזיה החיה. כשהוא על המסך, לחיצה ארוכה על ״חזרה״ מציגה את הכפתורים: השהיה, מסך מלא, הזזה וסגירה.</string>
+    <string name="pip_size_small">קטן</string>
+    <string name="pip_size_medium">בינוני</string>
+    <string name="pip_size_large">גדול</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Visi</string>
+    <string name="nutube_search_videos">Vaizdo įrašai</string>
+    <string name="nutube_subs_all">Visi</string>
+    <string name="nutube_subs_az">A–Ž</string>
+    <string name="nutube_subs_latest">Naujausi</string>
+    <string name="nutube_subs_latest_videos">Naujausi vaizdo įrašai</string>
+    <string name="nutube_subs_most_relevant">Aktualiausi</string>
+    <string name="nutube_like">Patinka</string>
+    <string name="nutube_video_actions">Vaizdo įrašo veiksmai, komentarai ir grojaraščiai</string>
+    <string name="media_music_open_failed">Nepavyko atidaryti Muzikos. Bandykite dar kartą.</string>
+    <string name="nutube_comment_likes">Patiktukai</string>
+    <string name="nutube_comment_liked">Jums tai patiko</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s atsakymas</item>
+        <item quantity="few">%1$s atsakymai</item>
+        <item quantity="many">%1$s atsakymo</item>
+        <item quantity="other">%1$s atsakymų</item>
+    </plurals>
+</resources>

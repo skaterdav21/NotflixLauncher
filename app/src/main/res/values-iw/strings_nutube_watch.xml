@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"אף פעם"</string>
+    <string name="nutube_sb_ask_all">"תמיד"</string>
+    <string name="nutube_sb_ask_some">"%1$d מתוך %2$d"</string>
+    <string name="nutube_still_watching_never">"כבוי"</string>
+    <string name="nutube_channel_pinned">"מוצמד"</string>
+    <string name="nutube_hidden_rows_none">"ללא"</string>
+    <string name="nutube_channel_pin">"הצמדה"</string>
+    <string name="nutube_sb_sponsor">"חסות"</string>
+    <string name="nutube_sb_selfpromo">"קידום עצמי"</string>
+    <string name="nutube_sb_interaction">"תזכורות ללייק ולהרשמה"</string>
+    <string name="nutube_sb_intro">"פתיחים"</string>
+    <string name="nutube_sb_outro">"סיומים ומסכי סיום"</string>
+    <string name="nutube_sb_preview">"תצוגות מקדימות וסיכומים"</string>
+    <string name="nutube_sb_music_offtopic">"קטעים ללא מוזיקה"</string>
+    <string name="nutube_sb_filler">"מילוי"</string>
+    <string name="nutube_sb_highlight">"רגע השיא"</string>
+    <string name="nutube_sb_segment">"קטע"</string>
+    <string name="nutube_sb_skipped">"דילגנו על: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"לעבור לרגע השיא?"</string>
+    <string name="nutube_sb_ask_title">"לשאול לפני דילוג"</string>
+    <string name="nutube_sb_ask_sub">"הסוגים האלה מציגים כרטיס שמדלג כשלוחצים OK. השאר מדולגים לבד."</string>
+    <string name="nutube_sb_ask_dialog_sub">"בחרו את הסוגים ששואלים קודם"</string>
+    <string name="nutube_sb_highlight_title">"הצעה לעבור לרגע השיא"</string>
+    <string name="nutube_sb_highlight_sub">"כשצופים סימנו את החלק הטוב ביותר בסרטון, בשניות הראשונות מופיע כרטיס שעובר אליו"</string>
+    <string name="nutube_still_watching_setting">"לשאול אם אתם עדיין צופים"</string>
+    <string name="nutube_still_watching_setting_sub">"לפני שההפעלה האוטומטית מתחילה סרטון נוסף, כשלא נלחץ שום לחצן במשך הזמן הזה"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s מנויים"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s מנויים"</string>
+    <string name="nutube_channel_play_newest">"ניגון החדש ביותר"</string>
+    <string name="nutube_channel_subscribed">"רשומים"</string>
+    <string name="nutube_channel_newest">"החדש ביותר: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"הוצמד. הוא בשורת המוצמדים מתחת לכרטיסיות."</string>
+    <string name="nutube_channel_unpinned_toast">"הוסר משורת המוצמדים"</string>
+    <string name="nutube_pinned_unpin">"ביטול הצמדה"</string>
+    <string name="nutube_hide_row">"הסתרת השורה הזו"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” לא יוצג יותר במסך הבית"</string>
+    <string name="nutube_hide_row_toast">"השורה הוסתרה. אפשר להחזיר אותה בהגדרות › nuTube › שורות בית מוסתרות."</string>
+    <string name="nutube_hidden_rows_title">"שורות בית מוסתרות"</string>
+    <string name="nutube_hidden_rows_sub">"שורות שהסתרתם מתפריט של כרטיס. בחרו אחת כדי להציג אותה שוב."</string>
+    <string name="nutube_hidden_rows_show">"הצגה מחדש במסך הבית"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"אחרי שעה %1$d"</item>
+        <item quantity="two">"אחרי %1$d שעות"</item>
+        <item quantity="many">"אחרי %1$d שעות"</item>
+        <item quantity="other">"אחרי %1$d שעות"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"הרשמה"</string>
+    <string name="nutube_upright_title">"ניגון סרטונים לאורך"</string>
+    <string name="nutube_upright_sub">"בטלפון, הסרטון מתנגן למעלה, עם הפרטים והסרטונים הקשורים מתחתיו, כמו באפליקציית YouTube. סובבו את הטלפון לרוחב, או הקישו על לחצן המסך המלא, למסך מלא."</string>
+    <string name="nutube_full_screen">"מסך מלא"</string>
+    <string name="nutube_full_screen_exit">"יציאה ממסך מלא"</string>
+</resources>

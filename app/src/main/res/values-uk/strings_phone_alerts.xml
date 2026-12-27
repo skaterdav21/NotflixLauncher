@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Про що повідомляє цей пристрій, поки Nuvio закрито.</string>
+    <string name="alerts_allow">Дозволити сповіщення</string>
+    <string name="alerts_allow_sub">Nuvio шукає новини кожні кілька годин. Ці налаштування залишаються на цьому пристрої.</string>
+    <string name="alerts_blocked">Android блокує сповіщення Nuvio</string>
+    <string name="alerts_blocked_sub">Відкрийте налаштування Android і дозвольте їх там.</string>
+    <string name="alerts_about">Про що повідомляти</string>
+    <string name="alerts_episodes_sub">Коли виходить нова серія серіалу, для якого ви ввімкнули дзвіночок у розділі «Календар».</string>
+    <string name="alerts_videos">Нові відео nuTube</string>
+    <string name="alerts_videos_sub">З каналів, на які ви підписані.</string>
+    <string name="alerts_channels">Канали nuTube</string>
+    <string name="alerts_channels_sub">Виберіть, про які канали повідомляти. Якщо не вибрати, то про всі.</string>
+    <string name="alerts_channels_sign_in">Увійдіть у nuTube, щоб вибрати канали.</string>
+    <string name="alerts_reminders_sub">Передачі з нагадуванням і матчі, які скоро почнуться.</string>
+    <string name="alerts_scores_sub">Голи й підсумкові рахунки ваших команд. Поки Nuvio закрито, вони можуть прийти на кілька хвилин пізніше. Види спорту, де очки набирають постійно, як-от баскетбол, надсилають лише підсумковий рахунок.</string>
+    <string name="alerts_scores_hidden">Вимкнено, поки в налаштуваннях спорту ввімкнено «Приховувати рахунки».</string>
+    <string name="alerts_recordings">Записи й завантаження</string>
+    <string name="alerts_recordings_sub">Коли щось завершено або не вдалося.</string>
+    <string name="alerts_quiet">Тихі години</string>
+    <string name="alerts_quiet_sub">Сповіщення й далі надходять, без звуку та вібрації.</string>
+    <string name="alerts_quiet_from">Початок</string>
+    <string name="alerts_quiet_to">Кінець</string>
+    <string name="alerts_starts_at">Початок о %1$s</string>
+    <string name="alerts_new_episode">Нова серія: %1$s</string>
+    <string name="alerts_scored">Рахунок змінився: %1$s</string>
+    <string name="alerts_final_score">Підсумковий рахунок</string>
+    <string name="alerts_recording_done">Запис завершено</string>
+    <string name="alerts_recording_failed">Не вдалося записати</string>
+    <string name="alerts_download_done">Завантаження завершено</string>
+</resources>

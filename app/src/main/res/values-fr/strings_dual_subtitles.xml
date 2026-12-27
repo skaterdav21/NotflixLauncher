@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Désactivé"</string>
+    <string name="dual_sub_size">"Taille"</string>
+    <string name="dual_sub_color">"Couleur"</string>
+    <string name="dual_sub_color_white">"Blanc"</string>
+    <string name="dual_sub_color_yellow">"Jaune"</string>
+    <string name="dual_sub_color_green">"Vert"</string>
+    <string name="dual_sub_title">"Deuxième sous-titre"</string>
+    <string name="dual_sub_slot_1">"Sous-titre 1"</string>
+    <string name="dual_sub_slot_2">"Sous-titre 2"</string>
+    <string name="dual_sub_same_as_main">"Identique au principal"</string>
+    <string name="dual_sub_color_soft_yellow">"Jaune doux"</string>
+    <string name="dual_sub_color_grey">"Gris"</string>
+    <string name="dual_sub_above_main">"Au-dessus du principal"</string>
+    <string name="dual_sub_top">"Haut de l\'écran"</string>
+    <string name="dual_sub_auto">"Afficher automatiquement"</string>
+    <string name="dual_sub_auto_desc">"Active un deuxième sous-titre dans cette langue quand la vidéo en a un"</string>
+    <string name="dual_sub_settings_desc">"Affiché avec le sous-titre principal, dans son propre style. Choisissez-en un dans le menu des sous-titres du lecteur, onglet Sous-titre 2. ExoPlayer uniquement."</string>
+    <string name="dual_sub_color_cyan">"Cyan"</string>
+    <string name="dual_sub_position">"Position"</string>
+</resources>

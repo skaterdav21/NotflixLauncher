@@ -1,0 +1,27 @@
+{
+  "name": "nuvio-launcher-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Off on purpose: request logs would keep addresses and times.
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["41 * * * *"] },
+  "vars": { "NUVIO_KEYS_URL": "https://api.nuvio.tv/auth/v1/.well-known/jwks.json" },
+  "d1_databases": [{ "binding": "DB", "database_name": "nuvio-launcher-sync", "database_id": "9a827156-25ee-40b8-b8ed-fe5f568b4d29", "migrations_dir": "migrations" }],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } },
+    { "name": "LOGIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // For test builds: their signing key is public, so they never reach real people's data.
+  "env": {
+    "test": {
+      "vars": { "NUVIO_KEYS_URL": "https://api.nuvio.tv/auth/v1/.well-known/jwks.json" },
+      "d1_databases": [{ "binding": "DB", "database_name": "nuvio-launcher-sync-test", "database_id": "50a2130d-f2ef-455c-a76f-7d4ad486d55d", "migrations_dir": "migrations" }],
+      "ratelimits": [
+        { "name": "LIMIT", "namespace_id": "4103", "simple": { "limit": 120, "period": 60 } },
+        { "name": "LOGIN_LIMIT", "namespace_id": "4104", "simple": { "limit": 10, "period": 60 } }
+      ]
+    }
+  }
+}

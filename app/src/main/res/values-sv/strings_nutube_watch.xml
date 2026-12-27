@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Aldrig"</string>
+    <string name="nutube_sb_ask_all">"Alltid"</string>
+    <string name="nutube_sb_ask_some">"%1$d av %2$d"</string>
+    <string name="nutube_still_watching_never">"Av"</string>
+    <string name="nutube_channel_pinned">"Fäst"</string>
+    <string name="nutube_hidden_rows_none">"Ingen"</string>
+    <string name="nutube_channel_pin">"Fäst"</string>
+    <string name="nutube_sb_sponsor">"Sponsring"</string>
+    <string name="nutube_sb_selfpromo">"Egenreklam"</string>
+    <string name="nutube_sb_interaction">"Påminnelser om att gilla och prenumerera"</string>
+    <string name="nutube_sb_intro">"Intron"</string>
+    <string name="nutube_sb_outro">"Avslut och slutkort"</string>
+    <string name="nutube_sb_preview">"Förhandstittar och sammanfattningar"</string>
+    <string name="nutube_sb_music_offtopic">"Delar utan musik"</string>
+    <string name="nutube_sb_filler">"Utfyllnad"</string>
+    <string name="nutube_sb_highlight">"Höjdpunkt"</string>
+    <string name="nutube_sb_segment">"Avsnitt i videon"</string>
+    <string name="nutube_sb_skipped">"Hoppade över: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Gå till höjdpunkten?"</string>
+    <string name="nutube_sb_ask_title">"Fråga innan något hoppas över"</string>
+    <string name="nutube_sb_ask_sub">"De här typerna visar ett kort som hoppar över när du trycker OK. Resten hoppas över av sig själva."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Välj vilka typer som frågar först"</string>
+    <string name="nutube_sb_highlight_title">"Erbjud hopp till höjdpunkten"</string>
+    <string name="nutube_sb_highlight_sub">"När tittare har markerat den bästa delen av en video visar de första sekunderna ett kort som tar dig dit"</string>
+    <string name="nutube_still_watching_setting">"Fråga om du fortfarande tittar"</string>
+    <string name="nutube_still_watching_setting_sub">"Innan automatisk uppspelning startar nästa video, när ingen knapp har tryckts så här länge"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s prenumeranter"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s prenumeranter"</string>
+    <string name="nutube_channel_play_newest">"Spela den senaste"</string>
+    <string name="nutube_channel_subscribed">"Prenumererar"</string>
+    <string name="nutube_channel_newest">"Senaste: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fäst. Den finns på raden Fästa under flikarna."</string>
+    <string name="nutube_channel_unpinned_toast">"Borttagen från raden Fästa"</string>
+    <string name="nutube_pinned_unpin">"Lossa"</string>
+    <string name="nutube_hide_row">"Dölj den här raden"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” visas inte längre på Hem"</string>
+    <string name="nutube_hide_row_toast">"Raden är dold. Du får tillbaka den i Inställningar › nuTube › Dolda rader på Hem."</string>
+    <string name="nutube_hidden_rows_title">"Dolda rader på Hem"</string>
+    <string name="nutube_hidden_rows_sub">"Rader du dolt från ett korts meny. Välj en för att visa den igen."</string>
+    <string name="nutube_hidden_rows_show">"Visa på Hem igen"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Efter %1$d timme"</item>
+        <item quantity="other">"Efter %1$d timmar"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Prenumerera"</string>
+    <string name="nutube_upright_title">"Spela videor stående"</string>
+    <string name="nutube_upright_sub">"På telefonen spelas videon högst upp med information och relaterade videor under, som i YouTube-appen. Vrid telefonen på sidan, eller tryck på helskärmsknappen, för helskärm."</string>
+    <string name="nutube_full_screen">"Helskärm"</string>
+    <string name="nutube_full_screen_exit">"Lämna helskärm"</string>
+</resources>

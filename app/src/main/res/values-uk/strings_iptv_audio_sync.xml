@@ -6,7 +6,7 @@
     <string name="iptv_audio_sync_off">Синхронно</string>
     <string name="iptv_audio_sync_reset">Скинути синхронізацію звуку</string>
     <string name="iptv_audio_sync_settings">Синхронізація звуку для каналів</string>
-    <string name="iptv_audio_sync_settings_hint">Налаштовується під час перегляду: ⚙ › Звук › Синхронізація звуку. Зберігається для кожного каналу на цьому ТБ</string>
+    <string name="iptv_audio_sync_settings_hint">Налаштовується під час перегляду: ⚙ › Звук › Синхронізація звуку. Зберігається для кожного каналу на цьому пристрої</string>
     <string name="iptv_audio_sync_none">Немає</string>
     <string name="iptv_audio_sync_reset_all">Каналів: %1$d · Скинути все</string>
 </resources>

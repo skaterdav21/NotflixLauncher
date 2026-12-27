@@ -4,6 +4,17 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 /** Record a show from the guide (or cancel it if it's already set). */
 fun LiveTvViewModel.toggleScheduled(channel: LiveChannel, program: EpgProgram, onResult: (String) -> Unit = com.nuvio.tv.livetv.record.LiveTvNotice::show) {
@@ -44,7 +55,11 @@ fun LiveTvViewModel.toggleRecording(channel: LiveChannel, onResult: (String) -> 
         onResult(vmText(R.string.iptv_vm_rec_stopped))
         return
     }
-    startRecording(channel, showEndStopMs(channel) ?: (System.currentTimeMillis() + 60 * 60_000L), onResult)
+    resolveRecordingProgram(channel) { show ->
+        val stop = show?.let { it.stopMs + settings.value.recordPostMinutes.coerceAtLeast(0) * 60_000L }
+            ?: (System.currentTimeMillis() + 60 * 60_000L)
+        startRecording(channel, stop, show, onResult)
+    }
 }
 /** When "until the show ends" stops: the show on now's end plus Keep Recording After. Null with no listing. */
 fun LiveTvViewModel.showEndStopMs(channel: LiveChannel): Long? {

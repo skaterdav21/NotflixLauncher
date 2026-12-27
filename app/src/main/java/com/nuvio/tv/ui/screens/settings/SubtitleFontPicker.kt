@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.QrCode2
@@ -38,12 +36,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -56,6 +52,8 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.rememberSubtitleFontFamily
 import com.nuvio.tv.ui.screens.player.subtitleFontLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
 
 @Composable
 internal fun SubtitleFontPickerDialog(
@@ -166,20 +164,16 @@ private fun SubtitleFontOption(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
                 this.selected = selected
             },
-        colors = CardDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+        fill = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
     ) {
         Row(
             modifier = Modifier
@@ -190,7 +184,7 @@ private fun SubtitleFontOption(
             Text(
                 text = "Aa",
                 style = MaterialTheme.typography.titleLarge,
-                fontFamily = rememberSubtitleFontFamily(fontId),
+                fontFamily = rememberSubtitleFontFamily(fontId), // theme-check: ok: each choice in its own font
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier.width(52.dp)
             )
@@ -223,18 +217,13 @@ private fun SubtitleFontActionCard(
     modifier: Modifier = Modifier,
     showLabel: Boolean = false
 ) {
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).semantics {
+        modifier = modifier.semantics {
             role = Role.Button
             contentDescription = label
         },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
     ) {
         Row(
             modifier = Modifier.padding(NuvioTheme.spacing.lg),

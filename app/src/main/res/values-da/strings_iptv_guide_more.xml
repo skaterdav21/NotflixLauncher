@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Tilbage: vælg gruppen</string>
     <string name="iptv_gx_reading_epg_lists">Læser guidernes kanallister…</string>
     <string name="iptv_gx_save">Gem</string>
-    <string name="iptv_gx_pin_wrong">\"Forkert PIN, prøv igen\"</string>
+    <string name="iptv_gx_pin_wrong">"Forkert PIN, prøv igen"</string>
     <string name="iptv_gx_pin_remove">Indtast din PIN for at fjerne låsen</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" er låst. Indtast din PIN</string>
     <string name="iptv_gx_remove_lock">Fjern lås</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">Vis alle kanaler?</string>
     <string name="iptv_gx_cancel">Annuller</string>
     <string name="iptv_gx_hide_all">Skjul alle</string>
-    <string name="iptv_gx_show_all">\"Vis alle\"</string>
+    <string name="iptv_gx_show_all">"Vis alle"</string>
     <string name="iptv_gx_clear_recent">Ryd senest sete</string>
     <string name="iptv_gx_rename_group">Omdøb gruppe…</string>
     <string name="iptv_gx_leave_empty_playlist_name">Lad stå tom for at bruge playlistens navn</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">Slet gruppe</string>
     <string name="iptv_gx_no_program_info">Ingen programoplysninger</string>
     <string name="iptv_gx_tag_new">NY</string>
-    <string name="iptv_gx_a11y_moving">\"Flytter\"</string>
+    <string name="iptv_gx_a11y_moving">"Flytter"</string>
     <string name="iptv_gx_a11y_can_move">Kan flyttes</string>
     <string name="iptv_gx_a11y_picked">Valgt</string>
     <string name="iptv_gx_a11y_shown">Vist</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">Tilføj til favoritter</string>
     <string name="iptv_gx_h_edit_channel">Rediger kanal</string>
     <string name="iptv_gx_h_hide_arrange">Skjul og arranger</string>
-    <string name="iptv_gx_h_guide">\"Guide\"</string>
+    <string name="iptv_gx_h_guide">"Guide"</string>
     <string name="iptv_gx_assigned">Tildelt: %1$s</string>
     <string name="iptv_gx_automatic_is">Automatisk: %1$s</string>
     <string name="iptv_gx_automatic_none">Automatisk: ingen guide fundet</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">Logo til %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Indsæt logoets webadresse (et billedlink, der slutter med .png, .jpg, .svg…), og tryk derefter på Send til tv.</string>
     <string name="iptv_gx_logo_not_address">Det er ikke en webadresse (den skal starte med http:// eller https://). Prøv igen fra din telefon.</string>
+    <string name="iptv_gx_logo_src_library">"%1$s-bibliotek"</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorit i gruppen"</item>
+        <item quantity="other">"%d favoritter i gruppen"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Kopier %d kanal til…"</item>
+        <item quantity="other">"Kopier %d kanaler til…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d kanal kopieret til %2$s"</item>
+        <item quantity="other">"%1$d kanaler kopieret til %2$s"</item>
+    </plurals>
 </resources>

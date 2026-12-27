@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"API-sleutels kopiëren"</string>
+    <string name="profile_copy_api_keys_subtitle">"Vult sleutels in die dit profiel mist. Sleutels die het al heeft, blijven."</string>
+    <string name="profile_copy_live_tv_title">"Live-tv kopiëren"</string>
+    <string name="profile_keep_matched_title">"Gelijk houden"</string>
+</resources>

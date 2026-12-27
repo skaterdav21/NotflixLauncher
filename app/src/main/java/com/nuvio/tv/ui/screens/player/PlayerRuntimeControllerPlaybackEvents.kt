@@ -276,6 +276,9 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                             fromRequestedMedia && playingForWatchClock && !eofNow,
                         live = isLive || mpvDurationGrowth.grew
                     )
+                    if (firstFrameReady && fromRequestedMedia && !eofNow && !pausedForCache) {
+                        updatePlaybackWebhook(playingForWatchClock, !playingNow, pos, playerDuration)
+                    }
                     if (!eofNow) mpvEofSeenClear = true
                     val mpvEofReached = mpvEofSeenClear && eofNow
                     val naturalEnded = !isLive && (nearEnd || mpvEofReached) && shouldTreatAsNaturalPlaybackCompletion(
@@ -347,6 +350,9 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
                     isPlaying = player.isPlaying
                 )
+                if (hasRenderedFirstFrame && player.playbackState == Player.STATE_READY) {
+                    updatePlaybackWebhook(player.isPlaying, !player.playWhenReady, pos, playerDuration)
+                }
                 // A recording that has played to its end finishes (and returns to
                 // Recordings) whatever its length; Nuvio's own end check skips anything under
                 // about two minutes as a placeholder clip.
@@ -541,6 +547,12 @@ internal fun PlayerRuntimeController.handleNaturalPlaybackEnded() {
         return
     }
 
+    webhookSession.finish(
+        nextEpisodeAutoPlayJob?.isActive == true ||
+            (streamAutoPlayNextEpisodeEnabledSetting && _uiState.value.nextEpisode?.hasAired == true &&
+                nextEpisodeVideo != null)
+    )
+
     emitAddonPlayerEvent(AddonPlayerAction.STOP)
     emitCompletionScrobbleStop(progressPercent = 100f)
     if (contentType.equals("cloud", ignoreCase = true)) {
@@ -574,6 +586,7 @@ internal fun PlayerRuntimeController.handleNaturalPlaybackEnded() {
  * and [PlayerUiState.postPlayMode] in the same state update as the error message.
  */
 internal fun PlayerRuntimeController.cancelNextEpisodeAutoPlayOnFatalError() {
+    webhookSession.stop()
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
     stillWatchingPromptJob?.cancel()
@@ -840,6 +853,7 @@ fun PlayerRuntimeController.onEvent(
             )
             forgetRewindSubtitles()
             disableSubtitlesByUser()
+            stopSecondAddonSubtitle()
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
@@ -852,6 +866,7 @@ fun PlayerRuntimeController.onEvent(
                 )
             }
         }
+        is SecondSubtitleEvent -> onSecondSubtitleEvent(event)
         is PlayerEvent.OnSelectAddonSubtitle -> {
             logSwitchTrace(
                 stage = "event-select-subtitle-addon",
@@ -921,6 +936,7 @@ fun PlayerRuntimeController.onEvent(
         // The video's page (actions, recommendations, comments, playlists).
         PlayerEvent.OnShowYouTubeRecommendations,
         PlayerEvent.OnShowYouTubeComments,
+        PlayerEvent.OnShowYouTubeDescription,
         PlayerEvent.OnShowYouTubePlaylists -> {
             val recommendations = YouTubePageScrollUi.ENABLED &&
                 event is PlayerEvent.OnShowYouTubeRecommendations
@@ -932,6 +948,7 @@ fun PlayerRuntimeController.onEvent(
                     youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
                     youTubePanelStartWithPlaylists = playlists,
+                    youTubePanelStartWithDescription = event is PlayerEvent.OnShowYouTubeDescription,
                     youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,

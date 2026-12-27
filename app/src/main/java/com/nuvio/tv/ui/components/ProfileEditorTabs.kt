@@ -97,7 +97,7 @@ private fun ProfileEditorTabItem(
             .background(backgroundColor)
             .border(
                 border = if (isFocused) {
-                    NuvioTheme.focusRing.border(2.dp)
+                    skinControlRing(2.dp)
                 } else {
                     BorderStroke(1.dp, if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.Border)
                 },

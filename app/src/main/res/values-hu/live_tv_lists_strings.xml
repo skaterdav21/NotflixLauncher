@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Mentés</string>
+    <string name="live_tv_list_channels_title">"Listacsatornák"</string>
+    <string name="live_tv_list_channels_description">"A listacsatorna a bejelölt listák címeit játssza le egymás után, mint az élő tévé. A sorozatok a következő résszel folytatódnak."</string>
+    <string name="live_tv_list_channel_new">"Új listacsatorna"</string>
+    <string name="live_tv_list_channel_edit">"Listacsatorna szerkesztése"</string>
+    <string name="live_tv_list_channel_name_hint">"Csatorna neve (nem kötelező)"</string>
+    <string name="live_tv_list_channel_lists_heading">"A csatorna listái"</string>
+    <string name="live_tv_list_channel_loading_lists">"Listáid keresése…"</string>
+    <string name="live_tv_list_channel_no_lists">"Nincsenek listák. Telepíts egy katalógusos kiegészítőt, vagy készíts gyűjteményt."</string>
+    <string name="live_tv_list_channel_delete">"Csatorna törlése"</string>
+    <string name="live_tv_list_channel_none">"Még nincsenek listacsatornák"</string>
+    <string name="live_tv_list_channel_summary">"%1$d lista"</string>
+    <string name="live_tv_list_finding">"Stream keresése: %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"A Torbox letölti: %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Nem sikerült lejátszani ezt a csatornát: %1$s"</string>
 </resources>

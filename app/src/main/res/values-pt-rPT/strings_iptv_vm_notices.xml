@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">A gravar \"%1$s\" até %2$s</string>
     <string name="iptv_vm_storage_unavailable">armazenamento indisponível</string>
     <string name="iptv_vm_rec_start_failed">Não foi possível iniciar a gravação de \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"o parar"</string>
 </resources>

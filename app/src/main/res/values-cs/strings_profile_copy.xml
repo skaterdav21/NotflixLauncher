@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"Kopírovat klíče API"</string>
+    <string name="profile_copy_api_keys_subtitle">"Doplní klíče, které tomuto profilu chybí. Klíče, které už má, zůstanou."</string>
+    <string name="profile_copy_live_tv_title">"Kopírovat Live TV"</string>
+    <string name="profile_keep_matched_title">"Udržovat shodné"</string>
+</resources>

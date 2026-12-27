@@ -9,6 +9,7 @@ import com.nuvio.tv.core.tracking.TrackingMediaKind
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.data.local.PlayerSettings
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.StreamSidecarSubtitles
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -222,7 +223,7 @@ internal suspend fun StreamScreenViewModel.launchExternalPlayerPrepared(
                     directAutoPlayProgress = null,
                     playbackErrorMessage = context.getString(
                         R.string.player_error_failed_start_torrent,
-                        e.message ?: context.getString(R.string.error_unknown)
+                        plainError(context, e, context.getString(R.string.error_unknown))
                     )
                 )
             }

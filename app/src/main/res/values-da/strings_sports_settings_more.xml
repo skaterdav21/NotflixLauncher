@@ -34,17 +34,22 @@
     <string name="sportsui_sx_check_preview">Auto med forhåndsvisning</string>
     <string name="sportsui_sx_check_preview_short">Med forhåndsvisning</string>
     <string name="sportsui_sx_check_preview_desc">Tjek, mens livevideo afspilles, hvis det IPTV-login har en ledig forbindelse.</string>
-    <string name="sportsui_sx_turn_on">\"Slå til\"</string>
+    <string name="sportsui_sx_turn_on">"Slå til"</string>
     <string name="sportsui_sx_follow_nothing">Intet endnu. Følg hold og ligaer for at se dem under Min Sport.</string>
-    <string name="sportsui_sx_and_more">\" og %1$d mere\"</string>
+    <string name="sportsui_sx_and_more">" og %1$d mere"</string>
     <string name="sportsui_sx_region_sub">Hver kamp viser kun denne regions (eller dette sprogs) kanaler, med de andre ét klik væk. Også på hver kamps side</string>
     <string name="sportsui_sx_groups_sub">Kanaler i disse grupper kommer øverst på hver kamps liste (f.eks. dine britiske sportskanaler). Uden nogen kommer kanaler fra din region først</string>
     <string name="sportsui_sx_none">Ingen</string>
     <string name="sportsui_sx_about">Resultater, program, holdlogoer og farver kommer fra ESPN\'s gratis offentlige feed. Nogle begivenhedsdatoer kommer fra sporting-events.org, og brydningsprogrammet og logoer fra TheSportsDB. Dart, snooker, rugby og andre sportsgrene, de ikke dækker, findes i din egen tv-guide.</string>
-    <string name="sportsui_sx_same_as_tv">Samme som dette tv (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Samme som denne enhed (%1$s)</string>
     <string name="sportsui_sx_forget_them">Glem dem</string>
     <string name="sportsui_sx_cancel">Annuller</string>
     <string name="sportsui_sx_from_guide">Fra din guide</string>
     <string name="sportsui_sx_channel_gone">Kanalen er ikke længere i dine playlister</string>
     <string name="sportsui_sx_forget_all">Glem alle kanalrettelser</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Resultat-popups, mens du ser"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minut før"</item>
+        <item quantity="other">"%d minutter før"</item>
+    </plurals>
 </resources>

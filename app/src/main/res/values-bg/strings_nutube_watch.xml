@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Никога"</string>
+    <string name="nutube_sb_ask_all">"Винаги"</string>
+    <string name="nutube_sb_ask_some">"%1$d от %2$d"</string>
+    <string name="nutube_still_watching_never">"Изключено"</string>
+    <string name="nutube_channel_pinned">"Закачено"</string>
+    <string name="nutube_hidden_rows_none">"Няма"</string>
+    <string name="nutube_channel_pin">"Закачане"</string>
+    <string name="nutube_sb_sponsor">"Спонсор"</string>
+    <string name="nutube_sb_selfpromo">"Самореклама"</string>
+    <string name="nutube_sb_interaction">"Напомняния за харесване и абонамент"</string>
+    <string name="nutube_sb_intro">"Встъпления"</string>
+    <string name="nutube_sb_outro">"Заключения и крайни карти"</string>
+    <string name="nutube_sb_preview">"Откъси и обобщения"</string>
+    <string name="nutube_sb_music_offtopic">"Части без музика"</string>
+    <string name="nutube_sb_filler">"Пълнеж"</string>
+    <string name="nutube_sb_highlight">"Акцент"</string>
+    <string name="nutube_sb_segment">"Сегмент"</string>
+    <string name="nutube_sb_skipped">"Пропуснато: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Преход към акцента?"</string>
+    <string name="nutube_sb_ask_title">"Питане преди пропускане"</string>
+    <string name="nutube_sb_ask_sub">"За тези видове се показва карта, която пропуска при натискане на OK. Останалите се пропускат сами."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Изберете видовете, за които да се пита"</string>
+    <string name="nutube_sb_highlight_title">"Предлагане на преход към акцента"</string>
+    <string name="nutube_sb_highlight_sub">"Когато зрители са отбелязали най-добрата част от видеото, в първите секунди се показва карта за преход към нея"</string>
+    <string name="nutube_still_watching_setting">"Питане дали още гледате"</string>
+    <string name="nutube_still_watching_setting_sub">"Преди автоматично пускане на друго видео, ако толкова дълго не е натискан бутон"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s абонати"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s абонати"</string>
+    <string name="nutube_channel_play_newest">"Пускане на най-новото"</string>
+    <string name="nutube_channel_subscribed">"Абонирани сте"</string>
+    <string name="nutube_channel_newest">"Най-ново: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Закачено. Намира се в реда „Закачени“ под разделите."</string>
+    <string name="nutube_channel_unpinned_toast">"Премахнато от реда „Закачени“"</string>
+    <string name="nutube_pinned_unpin">"Откачане"</string>
+    <string name="nutube_hide_row">"Скриване на този ред"</string>
+    <string name="nutube_hide_row_desc">"„%1$s“ вече няма да се показва в Начало"</string>
+    <string name="nutube_hide_row_toast">"Редът е скрит. Връща се от Настройки › nuTube › Скрити редове в Начало."</string>
+    <string name="nutube_hidden_rows_title">"Скрити редове в Начало"</string>
+    <string name="nutube_hidden_rows_sub">"Редове, които сте скрили от менюто на карта. Изберете някой, за да го покажете отново."</string>
+    <string name="nutube_hidden_rows_show">"Показване отново в Начало"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"След %1$d час"</item>
+        <item quantity="other">"След %1$d часа"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Абониране"</string>
+    <string name="nutube_upright_title">"Видеата изправени"</string>
+    <string name="nutube_upright_sub">"На телефон видеото се възпроизвежда горе, а под него са подробностите и сродните видеа, както в приложението YouTube. За цял екран завъртете телефона или докоснете бутона за цял екран."</string>
+    <string name="nutube_full_screen">"Цял екран"</string>
+    <string name="nutube_full_screen_exit">"Изход от цял екран"</string>
+</resources>

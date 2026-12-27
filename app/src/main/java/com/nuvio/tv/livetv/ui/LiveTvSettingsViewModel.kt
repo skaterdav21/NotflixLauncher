@@ -1,5 +1,11 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.setSportsOnly
+import com.nuvio.tv.livetv.data.setXtreamLineup
+import com.nuvio.tv.livetv.data.setKeepOwnPlaylists
+import com.nuvio.tv.livetv.data.keepsOwnPlaylists
+import com.nuvio.tv.livetv.data.myEpgSources
+import com.nuvio.tv.livetv.data.myPlaylists
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -114,8 +120,12 @@ class LiveTvSettingsViewModel @Inject constructor(
     /** Saves a backup on this TV; [onDone] gets where it went (null if it couldn't be saved). */
     fun saveBackupOnTv(onDone: (String?) -> Unit) = viewModelScope.launch {
         val where = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val (name, bytes) = backupFile()
-            com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            try {
+                val (name, bytes) = backupFile()
+                com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            } catch (_: com.nuvio.tv.settings.sharing.SettingsBusyException) {
+                null
+            }
         }
         onDone(where)
     }
@@ -128,7 +138,7 @@ class LiveTvSettingsViewModel @Inject constructor(
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.nuvio.tv.livetv.sync.LiveTvBackupFile.read(context, saved) }
 
     /**
-     * Replaces this TV's Live TV setup with [backup] (like restoring from Google Drive): playlists
+     * Replaces this TV's Live TV setup with [backup]: playlists
      * and guides that changed download again. With Setup Sync on, the other TVs follow.
      */
     fun restoreBackup(backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup, onDone: (Boolean) -> Unit) = viewModelScope.launch {
@@ -145,10 +155,18 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun setPlaylistShownOn(playlistId: String, profileId: Int, shown: Boolean) =
         viewModelScope.launch { prefs.setPlaylistShownOn(playlistId, profileId, shown) }
 
+    // Only the playlists and guides this profile sees (another profile's own stay out of sight).
     val playlists: StateFlow<List<PlaylistSource>> =
-        prefs.playlists.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        prefs.myPlaylists.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val epgSources: StateFlow<List<EpgSource>> =
-        prefs.epgSources.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        prefs.myEpgSources.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    /** Settings → Live TV → Playlists on This Profile: this profile keeps its own playlists. */
+    val keepsOwnPlaylists: StateFlow<Boolean> =
+        prefs.keepsOwnPlaylists.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    fun setKeepOwnPlaylists(own: Boolean, copyShared: Boolean) = viewModelScope.launch {
+        prefs.setKeepOwnPlaylists(own, copyShared)
+        if (own && copyShared) repository.refreshAll()
+    }
     val settings: StateFlow<LiveTvSettings> =
         prefs.settings.stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
     val userState: StateFlow<LiveUserState> =
@@ -160,7 +178,6 @@ class LiveTvSettingsViewModel @Inject constructor(
 
     init {
         repository.ensureLoaded()
-        driveSync.start()
         cloudSync.start()
     }
 
@@ -192,18 +209,22 @@ class LiveTvSettingsViewModel @Inject constructor(
         }
     }
 
-    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true) =
-        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod) }
+    fun setXtreamLineup(id: String, url: String) {
+        viewModelScope.launch { repository.setXtreamLineup(id, url) }
+    }
 
-    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "") =
+    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false) =
+        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod, sportsOnly) }
+
+    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList(), sportsOnly: Boolean = false) =
         viewModelScope.launch {
-            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl)
+            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl, backupHosts, sportsOnly)
             onDemand.refreshSoon()
         }
 
-    fun addStalker(name: String, config: com.nuvio.stalker.StalkerConfig, importVod: Boolean = true, importLive: Boolean = true, useEmbeddedEpg: Boolean = true, epgUrl: String = "") =
+    fun addStalker(name: String, config: com.nuvio.stalker.StalkerConfig, importVod: Boolean = true, importLive: Boolean = true, useEmbeddedEpg: Boolean = true, epgUrl: String = "", sportsOnly: Boolean = false) =
         viewModelScope.launch {
-            repository.addStalker(name, config, importVod, importLive, useEmbeddedEpg, epgUrl)
+            repository.addStalker(name, config, importVod, importLive, useEmbeddedEpg, epgUrl, sportsOnly)
             onDemand.refreshSoon()
         }
 
@@ -245,6 +266,10 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun setCatchupPreferHls(on: Boolean) = viewModelScope.launch {
         prefs.updateSettings { it.copy(catchupPreferHls = on) }
         if (on) repository.forgetLearnedCatchupHls()
+    }
+
+    fun setSportsOnly(id: String, enabled: Boolean) = viewModelScope.launch {
+        repository.setSportsOnly(id, enabled)
     }
 
     fun setPlaylistLogoSource(id: String, logoSource: String) =
@@ -290,7 +315,7 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun testPoster(title: String) = viewModelScope.launch {
         posterTest.value = context.withAppLocale().getString(R.string.iptv_settings_support_poster_searching)
         posterTest.value = runCatching { posterResolver.diagnose(title) }.getOrElse {
-            context.withAppLocale().getString(R.string.iptv_settings_support_poster_test_failed, it.message ?: it.javaClass.simpleName)
+            context.withAppLocale().getString(R.string.iptv_settings_support_poster_test_failed, plainError(context, it, context.withAppLocale().getString(R.string.iptv_repository_status_generic_error)))
         }
     }
     fun removeReminder(channelKey: String, startMs: Long) = viewModelScope.launch { prefs.removeReminder(channelKey, startMs) }
@@ -334,12 +359,14 @@ internal fun buildRowGroupOptions(
     user: LiveUserState,
     lists: List<PlaylistSource>,
     channels: List<com.nuvio.tv.livetv.model.LiveChannel>,
-    fallbackPlaylistName: String = "Playlist"
+    fallbackPlaylistName: String
 ): List<RowGroupOption> {
     val names = lists.associate { it.id to it.name }
     val order = lists.withIndex().associate { (i, p) -> p.id to i }
     val found = LinkedHashMap<String, Triple<String, String, Int>>()
+    val sportsOnly = lists.filter { it.sportsOnly }.mapTo(HashSet()) { it.id }
     channels.forEach { c ->
+        if (c.sourceId in sportsOnly) return@forEach
         val cur = found[c.groupId]
         found[c.groupId] = Triple(cur?.first ?: c.group, cur?.second ?: c.sourceId, (cur?.third ?: 0) + 1)
     }

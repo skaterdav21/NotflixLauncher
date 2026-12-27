@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d låt"</item>
+        <item quantity="other">"%1$d låtar"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d mapp"</item>
+        <item quantity="other">"%1$d mappar"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d spår · fortsätt där du var"</item>
+        <item quantity="other">"%1$d spår · fortsätt där du var"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d spår · det du alltid återvänder till"</item>
+        <item quantity="other">"%1$d spår · de du alltid återvänder till"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d spellista · på den här enheten och YouTube Music"</item>
+        <item quantity="other">"%1$d spellistor · på den här enheten och YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d artist · de du följer på YouTube Music"</item>
+        <item quantity="other">"%1$d artister · de du följer på YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d spår · %2$s · spelas offline"</item>
+        <item quantity="other">"%1$d spår · %2$s · spelas offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s på den här enheten"</string>
+    <string name="music_downloads_size_free">"%1$s ledigt"</string>
+    <string name="music_downloads_active_and_saved">"%1$d laddas ner · %2$d på enheten"</string>
+    <string name="music_emby_page_title">"Emby-musik"</string>
+    <string name="music_emby_reading_albums">"Läser dina album…"</string>
+    <string name="music_emby_reading_tracks">"Läser spåren…"</string>
+    <string name="music_emby_albums_error">"Det gick inte att läsa albumen."</string>
+    <string name="music_emby_album_error">"Det gick inte att läsa albumet."</string>
+    <string name="music_emby_no_albums">"Inga musikalbum på servern. Kontrollera att biblioteket delas med din användare."</string>
+    <string name="music_emby_no_tracks">"Albumet har inga spår."</string>
+    <string name="music_webdav_root">"Musikbibliotek"</string>
+    <string name="music_webdav_folder">"Mapp"</string>
+    <string name="music_webdav_folder_error">"Det gick inte att läsa mappen."</string>
+    <string name="music_gemini_suggestions_on">"Förslag på"</string>
+    <string name="music_gemini_suggestions_off">"Förslag av"</string>
+    <string name="music_gemini_paste_first">"Klistra in en Gemini API-nyckel först."</string>
+    <string name="music_gemini_add_first">"Lägg till en Gemini API-nyckel först."</string>
+    <string name="music_gemini_key_saved">"Gemini-nyckeln sparad."</string>
+    <string name="music_gemini_key_removed">"Gemini-nyckeln borttagen."</string>
+    <string name="music_gemini_nothing_playable">"Gemini returnerade inget spelbart den här gången."</string>
+    <string name="music_gemini_updated">"Gemini-förslagen uppdaterade."</string>
+    <string name="music_gemini_failed">"Det gick inte att hämta förslag från Gemini."</string>
+    <string name="music_gemini_cleared">"Förslagen rensade."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d förslag klart; %2$d hittades inte."</item>
+        <item quantity="other">"%1$d förslag klara; %2$d hittades inte."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Lagringsåtkomst krävs för att skanna efter musikfiler."</string>
+    <string name="music_local_scan_failed">"Skanningen av lokal musik misslyckades."</string>
+    <string name="music_source_download">"Nedladdning"</string>
+    <string name="music_source_addon">"Tillägg"</string>
+    <string name="music_lyrics_none">"Ingen låttext hittades för spåret."</string>
+    <string name="music_quality_low">"Låg"</string>
+    <string name="music_quality_medium">"Medel"</string>
+    <string name="music_quality_high">"Hög"</string>
+    <string name="music_quality_low_detail">"~96 kbps · sparar data"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Bästa tillgängliga"</string>
+    <string name="music_lossless_via">"Utgång för förlustfritt ljud: %1$s"</string>
+    <string name="music_lossless_no">"Nuvarande utgång klarar inte förlustfritt ljud"</string>
+    <string name="music_output_usb">"USB-ljud"</string>
+    <string name="music_output_wired">"kabelutgång"</string>
+    <string name="music_output_dock">"docka"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Redo att spela"</string>
+</resources>

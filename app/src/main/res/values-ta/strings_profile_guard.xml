@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"இயக்கம்"</string>
+    <string name="profile_guard_off">"அணை"</string>
+    <string name="profile_guard_add_title">"\"சுயவிவரம் சேர்\" பூட்டு"</string>
+    <string name="profile_guard_add_description">"புதிய சுயவிவரங்களுக்கு %1$s-இன் PIN தேவை"</string>
+    <string name="profile_guard_settings_title">"அமைப்புகளைப் பூட்டு"</string>
+    <string name="profile_guard_settings_description">"இந்தச் சுயவிவரத்தின் அமைப்புகளுக்கு %1$s-இன் PIN தேவை"</string>
+    <string name="profile_guard_needs_pin">"PIN தேவை"</string>
+    <string name="profile_guard_add_locked">"\"சுயவிவரம் சேர்\" %2$s-இன் PIN-ஆல் பூட்டப்பட்டுள்ளது."</string>
+    <string name="profile_guard_add_unlocked">"இப்போது யாரும் சுயவிவரம் சேர்க்கலாம்."</string>
+    <string name="profile_guard_settings_locked">"%1$s-இன் அமைப்புகள் %2$s-இன் PIN-ஆல் பூட்டப்பட்டுள்ளன."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s மீண்டும் அமைப்புகளைத் திறக்கலாம்."</string>
+    <string name="profile_guard_pin_heading">"%1$s-இன் PIN-ஐ உள்ளிடவும்"</string>
+    <string name="profile_guard_pin_add_support">"சுயவிவரம் சேர்க்க முதன்மைச் சுயவிவரத்தின் PIN தேவை."</string>
+    <string name="profile_guard_pin_settings_support">"இந்தச் சுயவிவரத்தின் அமைப்புகள் பூட்டப்பட்டுள்ளன. திறக்க முதன்மைச் சுயவிவரத்தின் PIN-ஐ உள்ளிடவும்."</string>
+    <string name="profile_guard_pin_change_support">"இந்தப் பூட்டை நீக்க முதன்மைச் சுயவிவரத்தின் PIN-ஐ உள்ளிடவும்."</string>
+</resources>

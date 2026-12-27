@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Phụ đề</string>
     <string name="iptv_pl_si_buffered">Đã đệm</string>
     <string name="iptv_pl_si_source">Nguồn</string>
+    <string name="iptv_pl_no_channel">"Không có kênh %1$s"</string>
+    <string name="iptv_pl_no_sources">"Không tìm thấy nguồn"</string>
+    <string name="iptv_pl_switching_source">"Đang đổi nguồn…"</string>
+    <string name="iptv_pl_source_failed">"Không phát được nguồn đó"</string>
+    <string name="iptv_pl_si_shape_ignored">"(bỏ qua tỷ lệ của luồng: luồng ghi là %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(tỷ lệ của luồng)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

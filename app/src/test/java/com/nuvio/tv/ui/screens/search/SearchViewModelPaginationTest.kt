@@ -17,6 +17,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
 import com.nuvio.tv.domain.repository.WatchProgressRepository
+import com.nuvio.tv.parkMain
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
 import io.mockk.every
 import io.mockk.mockk
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -60,7 +60,7 @@ class SearchViewModelPaginationTest {
 
     @After
     fun tearDown() {
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     @Test
@@ -113,20 +113,6 @@ class SearchViewModelPaginationTest {
             "a page from the previous query merged into the current rows: $titles",
             titles.any { it.startsWith("wolf page") }
         )
-    }
-
-    @Test
-    fun `Discover uses the cursor returned by the catalog to load its next page`() = runTest {
-        val repository = RecordingCatalogRepository(returnedPageSize = 50)
-        val viewModel = newViewModel(repository, discoverLocation = DiscoverLocation.IN_SEARCH)
-        runCurrent()
-        viewModel.ensureDiscoverLoaded()
-        advanceUntilIdle()
-
-        viewModel.onEvent(SearchEvent.LoadNextDiscoverResults)
-        advanceUntilIdle()
-
-        assertEquals(listOf(0, 50), repository.skips)
     }
 
     /** Answers every query, recording what it was asked for and paging indefinitely. */
@@ -243,7 +229,6 @@ class SearchViewModelPaginationTest {
             addonRepository = SingleAddonRepository(addon),
             catalogRepository = repository,
             metaRepository = mockk(relaxed = true),
-            discoverSelectionDataStore = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferences,
             searchHistoryDataStore = history,
             watchProgressRepository = watchProgress,

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Merekam \"%1$s\" sampai %2$s</string>
     <string name="iptv_vm_storage_unavailable">penyimpanan tidak tersedia</string>
     <string name="iptv_vm_rec_start_failed">Gagal mulai merekam \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"Anda menghentikannya"</string>
 </resources>

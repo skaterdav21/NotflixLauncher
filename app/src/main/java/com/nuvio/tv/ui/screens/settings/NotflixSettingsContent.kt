@@ -113,8 +113,8 @@ internal fun NotflixSettingsContent(
             NotflixSettingsPage.ANIME_SKIP -> AnimeSkipSettingsContent()
             NotflixSettingsPage.DEBRID -> DebridSettingsContent()
             NotflixSettingsPage.ADDON_SERVICES -> ContentDiscoverySettingsContent(
-                onNavigateToAddons, onNavigateToPlugins, onNavigateToCatalogOrder = {}, onNavigateToCollections = {}, showPlugins = AppFeaturePolicy.pluginsEnabled,
-                showCatalogOrder = false, showCollections = false, initialFocusRequester = null, startAtServers = true)
+                onNavigateToAddons, onNavigateToPlugins, showPlugins = AppFeaturePolicy.pluginsEnabled,
+                initialFocusRequester = null, startAtServers = true)
 
             NotflixSettingsPage.SYSTEM -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {

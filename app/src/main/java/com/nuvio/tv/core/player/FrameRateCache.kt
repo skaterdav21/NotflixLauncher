@@ -18,7 +18,7 @@ internal fun FrameRateUtils.sanitizeHeaders(headers: Map<String, String>?): Map<
     return sanitized
 }
 /**
- * Headers used for NextLib bypass decision and NextLib probe invocation.
+ * Headers used for Ffmpeg bypass decision and Ffmpeg probe invocation.
  * Range is stripped because it is never meaningful for frame-rate probing.
  */
 internal fun FrameRateUtils.streamHeadersForAfrProbe(headers: Map<String, String>): Map<String, String> {
@@ -34,11 +34,11 @@ internal fun FrameRateUtils.extractorProbeHeaders(headers: Map<String, String>):
     }
 }
 /**
- * True when headers contain values NextLib cannot forward (auth tokens, cookies, etc.).
+ * True when headers contain values Ffmpeg cannot forward (auth tokens, cookies, etc.).
  * Synthetic / always-present headers (Range, User-Agent, Connection) are ignored so public
- * and debrid streams that only inject UA still get NextLib probing.
+ * and debrid streams that only inject UA still get Ffmpeg probing.
  */
-internal fun FrameRateUtils.hasNextLibBlockingHeaders(headers: Map<String, String>): Boolean {
+internal fun FrameRateUtils.hasFfmpegBlockingHeaders(headers: Map<String, String>): Boolean {
     return headers.any { (k, v) ->
         v.isNotBlank() &&
             !k.equals("Range", ignoreCase = true) &&

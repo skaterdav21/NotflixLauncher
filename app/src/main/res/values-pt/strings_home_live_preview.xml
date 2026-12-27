@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">TV ao vivo na tela inicial moderna</string>
+    <string name="home_live_keep">Manter a TV ao vivo na tela inicial</string>
+    <string name="home_live_keep_hint">A prévia do guia fica à direita enquanto você navega por filmes e séries.</string>
+    <string name="home_live_rows">Prévia de canais na tela inicial</string>
+    <string name="home_live_rows_hint">Pressione OK num canal para ver a prévia. OK de novo para tela cheia. Voltar retorna ao guia.</string>
+    <string name="home_live_mute">Silenciar a prévia da tela inicial</string>
+    <string name="home_live_mute_hint">O som volta quando você retorna à TV ao vivo.</string>
+    <string name="home_live_timeout">Tempo limite da prévia</string>
+    <string name="home_live_timeout_hint">Parar a transmissão depois desse tempo na tela inicial.</string>
+    <string name="home_live_never">Nunca</string>
+    <string name="home_live_error">Canal indisponível. Selecione o canal novamente para tentar.</string>
+</resources>

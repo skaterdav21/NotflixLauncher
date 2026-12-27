@@ -5,9 +5,9 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 
 /**
- * Our own livetv-cloud service. Its /v2/ door (cloud sync and the sports files) is only for our own
- * builds, which carry the app key ([BuildConfig.LIVETV_APP_KEY], from a GitHub secret). A build
- * without the key keeps using the old addresses (/v1/ sync and the public nuvio-data files).
+ * NuvioPlusIPTV's livetv-cloud service, for the sports files only (Setup Sync uses the person's own Google Drive).
+ * Its /v2/ door asks for the app key ([BuildConfig.LIVETV_APP_KEY], from a GitHub secret). A build without the key
+ * reads the public files.
  */
 internal object ForkService {
     const val URL = "https://livetv-cloud.nuvioplusiptv.workers.dev"
@@ -18,10 +18,6 @@ internal object ForkService {
 
     val appKey: String = BuildConfig.LIVETV_APP_KEY.trim()
     val hasKey: Boolean get() = appKey.isNotEmpty()
-
-    /** "/v1/setup" -> "/v2/setup" when this build has the key. */
-    fun syncPath(v1Path: String): String =
-        if (hasKey && v1Path.startsWith("/v1/")) "/v2/" + v1Path.removePrefix("/v1/") else v1Path
 
     /**
      * Sends requests for the public nuvio-data files (sports, and On Demand's genre file) to the service's /v2/data/ instead,

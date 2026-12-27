@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"استخدم أعلى وأسفل لنقله ثم اضغط OK لوضعه"</string>
+    <string name="sidebar_page_hide">"إخفاء من القائمة"</string>
+    <string name="sidebar_page_hide_default">"يمكنك استعادته من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_discover">"ينتقل استكشاف إلى داخل البحث. يمكنك استعادته من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_calendar">"يعود تلقائيًا عندما تقترب حلقات من مسلسلاتك. أوقفه نهائيًا من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_live_tv">"يوقف أيضًا صف Live TV في الرئيسية والقنوات في البحث. يمكنك استعادته من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_sports">"يوقف أيضًا تذكيرات المباريات ونتائجها. يمكنك استعادته من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_on_demand">"تبقى الأفلام والمسلسلات ظاهرة في البحث. يمكنك استعادته من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_recordings">"تبقى التسجيلات في Live TV. يمكنك استعادتها من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hide_downloads">"تبقى التنزيلات في On Demand والمكتبة. يمكنك استعادتها من الإعدادات › الشريط الجانبي"</string>
+    <string name="sidebar_page_hidden_notice">"أُزيل %1$s من القائمة. يمكنك استعادته من الإعدادات › الشريط الجانبي."</string>
+</resources>

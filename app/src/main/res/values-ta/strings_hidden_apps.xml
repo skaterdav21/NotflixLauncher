@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"எதுவுமில்லை"</string>
+    <string name="hidden_apps_title">"மறைத்த ஆப்ஸ்"</string>
+    <string name="hidden_apps_desc">"முகப்பு வரிசை, ஆப்ஸ் பக்கம் அல்லது விரைவு அமைப்புகளில் நீங்கள் மறைத்த ஆப்ஸ். மீண்டும் காட்ட ஒன்றைத் தேர்ந்தெடுக்கவும்."</string>
+    <string name="hidden_apps_dialog_sub">"ஒவ்வொரு ஆப்பும் எங்கே மறைக்கப்பட்டுள்ளது"</string>
+    <string name="hidden_apps_place_home">"முகப்பு வரிசை"</string>
+    <string name="hidden_apps_place_page">"ஆப்ஸ் பக்கம்"</string>
+    <string name="hidden_apps_place_gear">"விரைவு அமைப்புகள்"</string>
+    <string name="hidden_apps_show_everywhere">"எங்கும் காட்டு"</string>
+    <string name="hidden_apps_show_home">"முகப்பு வரிசையில் காட்டு"</string>
+    <string name="hidden_apps_show_page">"ஆப்ஸ் பக்கத்தில் காட்டு"</string>
+    <string name="hidden_apps_show_gear">"விரைவு அமைப்புகளில் காட்டு"</string>
+    <string name="app_action_hide_from_gear">"விரைவு அமைப்புகளிலிருந்து மறை"</string>
+</resources>

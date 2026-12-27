@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Giao diện của bạn</string>
+    <string name="my_themes_about">Giao diện do bạn hoặc người khác tạo, lưu cùng hồ sơ này</string>
+    <string name="my_themes_add">Thêm hoặc tạo giao diện</string>
+    <string name="my_themes_yours">Giao diện của riêng bạn</string>
+    <string name="my_themes_by">Tác giả: %1$s</string>
+    <string name="my_themes_scan">Quét bằng điện thoại hoặc mở địa chỉ này trên máy tính cùng mạng</string>
+    <string name="my_themes_added">Đã thêm và đang dùng %1$s</string>
+    <string name="my_themes_full">Một hồ sơ không thể có thêm giao diện. Hãy xóa bớt một giao diện trước.</string>
+    <string name="my_themes_remove_about">Nếu đang dùng, giao diện Classic sẽ thay thế.</string>
+    <string name="my_themes_web_file">Thêm tệp giao diện</string>
+    <string name="my_themes_web_choose">Chọn tệp</string>
+    <string name="my_themes_web_wrong">Đó không phải là tệp giao diện.</string>
+    <string name="my_themes_web_make">Tự tạo giao diện</string>
+    <string name="my_themes_web_make_about">TV thay đổi khi bạn nhấn Thêm. Nhấn lại với cùng tên để tiếp tục chỉnh sửa.</string>
+    <string name="my_themes_web_start">Bắt đầu từ</string>
+    <string name="my_themes_web_name">Tên giao diện</string>
+    <string name="my_themes_web_maker">Người tạo</string>
+    <string name="my_themes_web_colors">Màu sắc</string>
+    <string name="my_themes_web_page">Trang</string>
+    <string name="my_themes_web_panel">Menu và cửa sổ</string>
+    <string name="my_themes_web_card">Thẻ</string>
+    <string name="my_themes_web_accent">Màu nhấn</string>
+    <string name="my_themes_web_ring">Viền chọn</string>
+    <string name="my_themes_web_menu">Hàng menu đang chọn</string>
+    <string name="my_themes_web_quiet">Chữ phụ</string>
+    <string name="my_themes_web_corners">Góc</string>
+    <string name="my_themes_web_buttons">Nút</string>
+    <string name="my_themes_web_rows">Hàng</string>
+    <string name="my_themes_web_windows">Cửa sổ</string>
+    <string name="my_themes_web_glow">Quầng sáng quanh mục đang chọn</string>
+    <string name="my_themes_web_add">Thêm vào Nuvio</string>
+    <string name="my_themes_web_save">Lưu để chia sẻ</string>
+</resources>

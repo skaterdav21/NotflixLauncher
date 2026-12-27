@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Audio dhe luajtja</string>
+    <string name="sharing_music_audio_quality">Cilësia e audios</string>
+    <string name="sharing_music_autoplay">Luajtje automatike</string>
+    <string name="sharing_music_skip_silence">Kapërce heshtjen</string>
+    <string name="sharing_music_playback_speed">Shpejtësia e luajtjes</string>
+    <string name="sharing_music_fade_seconds">Kalimet mes këngëve</string>
+    <string name="sharing_music_equalizer_preset">Ekualizuesi</string>
+    <string name="sharing_music_prefer_addon_sources">Prefero burimet e shtesave</string>
+    <string name="sharing_media_downloads">Shkarkimet</string>
+    <string name="sharing_music_download_quality">Cilësia e shkarkimit</string>
+    <string name="sharing_music_wifi_only_downloads">Vetëm me Wi-Fi</string>
+    <string name="sharing_media_video_playback">Luajtja e videos</string>
+    <string name="sharing_media_feed_and_layout">Prurja dhe paraqitja</string>
+    <string name="sharing_media_tabs">Skedat</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Bisedë direkte</string>
+</resources>

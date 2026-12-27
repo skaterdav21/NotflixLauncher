@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Βελτιστοποίηση εγγραφών</string>
     <string name="main_settings_search_title">Αναζήτηση ρυθμίσεων</string>
     <string name="main_settings_search_hint">Εισάγετε όνομα ρύθμισης ή λέξη-κλειδί</string>
-    <string name="main_settings_search_submit">Αναζήτηση</string>
     <string name="main_settings_search_empty">Δεν βρέθηκαν ρυθμίσεις.</string>
 </resources>

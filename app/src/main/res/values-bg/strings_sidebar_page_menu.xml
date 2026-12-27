@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Преместете го с нагоре и надолу и натиснете OK, за да го пуснете"</string>
+    <string name="sidebar_page_hide">"Скриване от менюто"</string>
+    <string name="sidebar_page_hide_default">"Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_discover">"„Открийте“ се мести в „Търсене“. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_calendar">"Връща се само, когато сериалите ви имат предстоящи епизоди. Изключва се напълно от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_live_tv">"Изключва и реда Live TV в Начало, и каналите в „Търсене“. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_sports">"Изключва и напомнянията за мачове и резултатите. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_on_demand">"Филмите и сериалите пак се показват в „Търсене“. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_recordings">"„Записи“ остава в Live TV. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hide_downloads">"„Изтегляния“ остава в On Demand и „Библиотека“. Връща се от Настройки › Странична лента"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s вече не е в менюто. Връща се от Настройки › Странична лента."</string>
+</resources>

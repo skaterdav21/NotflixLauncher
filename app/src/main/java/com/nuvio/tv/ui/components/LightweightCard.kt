@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.ui.theme.NuvioTheme
 import android.os.Build
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.Animatable
@@ -92,7 +94,7 @@ fun LightweightCard(
         onClick = onClick,
         shape = shape,
         containerColor = containerColor,
-        modifier = modifier,
+        modifier = modifier.knownToMenu(),
         focusedBorder = focusedBorder,
         focusedGlow = focusedGlow,
         focusedScale = focusedScale,
@@ -120,7 +122,7 @@ fun LightweightBoxCard(
         onClick = onClick,
         shape = shape,
         containerColor = containerColor,
-        modifier = modifier,
+        modifier = modifier.knownToMenu(),
         focusedBorder = focusedBorder,
         focusedGlow = focusedGlow,
         focusedScale = focusedScale,
@@ -144,12 +146,16 @@ private fun buildLightweightCardModifier(
     suppressFocusChrome: State<Boolean>?,
     contentModifier: Modifier = Modifier
 ): Modifier {
-    val hasEligibleGlow = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+    val ownGlow = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
         focusedGlow != Glow.None &&
         focusedGlow.elevation > 0.dp
+    // Glass: a highlighted poster glows in the ring's colour.
+    val skinGlow = !ownGlow && NuvioTheme.skin.glow && focusedBorder != Border.None &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && !PerformanceMode.active.value
+    val hasEligibleGlow = ownGlow || skinGlow
     val glowColor: Color
     val glowBlurRadiusPx: Float
-    if (hasEligibleGlow) {
+    if (ownGlow) {
         glowColor = if (focusedGlow.elevationColor == MaterialTheme.colorScheme.surface) {
             MaterialTheme.colorScheme.surfaceColorAtElevation(focusedGlow.elevation)
         } else {
@@ -157,8 +163,8 @@ private fun buildLightweightCardModifier(
         }
         glowBlurRadiusPx = with(LocalDensity.current) { focusedGlow.elevation.toPx() }
     } else {
-        glowColor = Color.Transparent
-        glowBlurRadiusPx = 0f
+        glowColor = if (skinGlow) NuvioTheme.colors.FocusRing.copy(alpha = 0.65f) else Color.Transparent
+        glowBlurRadiusPx = if (skinGlow) with(LocalDensity.current) { NuvioTheme.spacing.md.toPx() } else 0f
     }
 
     val bridge = remember { LightweightCardFocusBridge() }

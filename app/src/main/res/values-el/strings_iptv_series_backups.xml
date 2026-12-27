@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">Προβλήθηκε</string>
     <string name="iptv_recordings_new">ΝΕΟ</string>
     <string name="iptv_recordings_breadcrumb">Εγγραφές  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"Και %d ακόμη εγγραφή τώρα"</item>
+        <item quantity="other">"Και %d ακόμη εγγραφές τώρα"</item>
+    </plurals>
 </resources>

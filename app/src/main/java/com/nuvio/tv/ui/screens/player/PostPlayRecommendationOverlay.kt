@@ -102,8 +102,13 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.skinAccentFocusFill
+import com.nuvio.tv.ui.components.skinAccentFocusInk
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.skinControlRing
 
 @Composable
 fun PostPlayRecommendationOverlay(
@@ -275,6 +280,7 @@ fun PostPlayRecommendationOverlay(
                     trailerAudioUrl = recommendation.trailerAudioUrl,
                     isPlaying = state.isTrailerPlaying,
                     onEnded = onTrailerEnded,
+                    takesSound = false,
                     cropToFill = true,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -540,11 +546,14 @@ private fun PostPlayRecommendationSummary(
             var logoLoadFailed by remember(displayedRecommendation.logo) { mutableStateOf(false) }
             val showLogo = !displayedRecommendation.logo.isNullOrBlank() && !logoLoadFailed
             if (showLogo) {
-                AsyncImage(
-                    model = ImageRequest.Builder(context)
+                val logoRequest = remember(context, displayedRecommendation.logo) {
+                    ImageRequest.Builder(context)
                         .data(displayedRecommendation.logo)
                         .crossfade(true)
-                        .build(),
+                        .build()
+                }
+                AsyncImage(
+                    model = logoRequest,
                     contentDescription = displayedRecommendation.title,
                     onError = { logoLoadFailed = true },
                     contentScale = ContentScale.Fit,
@@ -732,13 +741,13 @@ private fun PostPlayRecommendationNavigationButton(
             .focusRequester(focusRequester),
         colors = IconButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContainerColor = skinAccentFocusFill(),
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = skinAccentFocusInk()
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = CircleShape
             )
         ),
@@ -765,7 +774,7 @@ private fun PostPlayRecommendationButton(
     // Notflix: rectangle as in M26 (grey primary, dark translucent secondary, white when focused).
     val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     var focused by remember { mutableStateOf(false) }
-    val shape = if (notflix) RoundedCornerShape(4.dp) else RoundedCornerShape(NuvioTheme.spacing.xxl)
+    val shape = if (notflix) RoundedCornerShape(4.dp) else skinControlShape()
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     Button(
@@ -779,6 +788,7 @@ private fun PostPlayRecommendationButton(
         modifier = modifier
             .focusRequester(focusRequester)
             .onFocusChanged { focused = it.isFocused }
+            .spokenMore(onLongPress)
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
                 if (onLongPress != null &&
@@ -817,9 +827,9 @@ private fun PostPlayRecommendationButton(
             focusedContentColor = Color.Black
         ) else ButtonDefaults.colors(
             containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
+            focusedContainerColor = if (primary) Color.White else skinAccentFocusFill(),
             contentColor = if (primary) Color.Black else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (primary) Color.Black else NuvioTheme.colors.OnSecondary
+            focusedContentColor = if (primary) Color.Black else skinAccentFocusInk()
         ),
         shape = ButtonDefaults.shape(shape = shape),
         border = if (notflix) ButtonDefaults.border(
@@ -827,7 +837,7 @@ private fun PostPlayRecommendationButton(
             focusedBorder = Border(border = androidx.compose.foundation.BorderStroke(3.dp, Color.White), shape = shape)
         ) else ButtonDefaults.border(
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                border = skinControlRing(NuvioTheme.spacing.xxs),
                 shape = shape
             )
         ),

@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableIntStateOf
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.mobileReorderDrag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.filled.Reorder
@@ -22,8 +26,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.livetv.model.BackupOrder
@@ -268,27 +270,28 @@ private fun GroupPicker(
 }
 
 @Composable
-private fun Heading(text: String, hint: String?) {
-    Text(
-        text = if (hint == null) text else "$text · $hint",
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+private fun Heading(text: String, hint: String?) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg), hint)
 
 @Composable
 private fun OrderRow(
     title: String, subtitle: String?, canUp: Boolean, canDown: Boolean, onMove: (Int) -> Unit,
     onRemove: (() -> Unit)? = null
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    var height by remember { mutableIntStateOf(0) }
+    Row(
+        Modifier.onSizeChanged { height = it.height },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
         SettingsActionRow(
             title = title,
             subtitle = subtitle,
             // The arrows beside it move it; OK on the name does nothing.
             onClick = {},
             trailingIcon = androidx.compose.material.icons.Icons.Default.Reorder,
+            // A finger drags the row by it, with room around it for the finger.
+            trailingModifier = if (rememberIsPhoneDevice()) {
+                Modifier.mobileReorderDrag(true, step = { height.toFloat() }) { onMove(it) }.padding(NuvioTheme.spacing.md)
+            } else Modifier,
             modifier = Modifier.weight(1f)
         )
         ArrowButton(up = true, enabled = canUp) { onMove(-1) }

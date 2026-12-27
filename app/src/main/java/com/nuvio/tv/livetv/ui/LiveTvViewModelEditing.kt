@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.setChannelNumbers
 import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.model.ChannelGroup
@@ -33,6 +34,17 @@ import com.nuvio.tv.livetv.data.setFavoritesIn
 import com.nuvio.tv.livetv.data.setFavoritesOrder
 import com.nuvio.tv.livetv.data.setGroupHidden
 import com.nuvio.tv.livetv.data.setGroupName
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 fun LiveTvViewModel.toggleFavorite(channel: LiveChannel) = viewModelScope.launch { prefs.toggleFavorite(channel.key) }
 fun LiveTvViewModel.moveFavorite(channel: LiveChannel, delta: Int) = viewModelScope.launch {
@@ -44,7 +56,7 @@ fun LiveTvViewModel.moveFavorite(channel: LiveChannel, delta: Int) = viewModelSc
 }
 /** A group's channels as the guide shows them (for Pick favorites from the group menu). */
 fun LiveTvViewModel.channelsInGroup(groupId: String): List<LiveChannel> =
-    buildUi(displayChannels.value, userState.value, settings.value, groupId, "", true, exactGroup = true).channels
+    buildUi(displayChannels.value, userState.value, settings.value, groupId, "", true, exactGroup = true, context = recorder.appContext).channels
 /** Saves Pick favorites: of [inList], exactly [chosen] are favorites. */
 fun LiveTvViewModel.saveFavorites(inList: List<LiveChannel>, chosen: Set<String>) = viewModelScope.launch {
     prefs.setFavoritesIn(inList.map { it.key }, chosen)
@@ -90,6 +102,17 @@ fun LiveTvViewModel.saveGroupOrder(ids: List<String>) {
     if (settings.value.groupSort != "custom") viewModelScope.launch { prefs.updateSettings { it.copy(groupSort = "custom") } }
     if (ids.isEmpty()) return
     viewModelScope.launch { prefs.moveGroup(ids.first(), 0, ids) }
+}
+
+/**
+ * Moves a category one place in your own order. Whatever order is on screen (a sort by name, say) becomes
+ * "my order" first, so the move starts from what you see.
+ */
+internal fun LiveTvViewModel.moveGroupManual(groupId: String, delta: Int) {
+    viewModelScope.launch {
+        if (settings.value.groupSort != "custom") prefs.updateSettings { it.copy(groupSort = "custom") }
+        prefs.moveGroup(groupId, delta, uiState.value.orderableGroupIds)
+    }
 }
 fun LiveTvViewModel.moveGroup(groupId: String, delta: Int) {
     viewModelScope.launch { prefs.moveGroup(groupId, delta, uiState.value.orderableGroupIds) }
@@ -137,13 +160,17 @@ fun LiveTvViewModel.deleteGroup(groupId: String) = viewModelScope.launch {
     prefs.deleteCustomGroup(groupId)
     if (session.currentGroupId.value == groupId) selectGroup(uiState.value.defaultGroupId)
 }
+
+/** Sports replays can come from a playlist omitted from all regular channel pickers. */
+internal fun LiveTvViewModel.sportsChannelByKey(key: String): LiveChannel? =
+    channelStore.allDisplayChannels.value.firstOrNull { it.key == key }
 fun LiveTvViewModel.channelByKey(key: String?): LiveChannel? =
     key?.let { k ->
-        channelKeyLookup.find(displayChannels.value, k)
+        channelStore.displayedChannel(k)
             ?: playback.playingChannel?.takeIf { it.key == k }
             // A copy spot: its original, shown as that spot.
             ?: if (ChannelPlacement.isPlacement(k)) {
-                channelKeyLookup.find(displayChannels.value, ChannelPlacement.baseKeyOf(k))
+                channelStore.displayedChannel(ChannelPlacement.baseKeyOf(k))
                     ?.let { com.nuvio.tv.livetv.model.placedChannel(it, k, userState.value) }
             } else null
     }
@@ -180,6 +207,24 @@ fun LiveTvViewModel.sortListByName(groupId: String) = viewModelScope.launch {
     val keys = ChannelNameSort.sort(channelsInGroup(groupId)).map { it.key }
     if (groupId == ChannelGroup.FAVORITES) prefs.setFavoritesOrder(keys) else prefs.setCustomGroupOrder(groupId, keys)
     prefs.markOwnOrder(groupId)
+}
+
+/**
+ * A channel moved one place takes the number of the place it moves to, and the channel it passes takes
+ * the number it leaves (so the numbers keep following the order). Not with "Number channels 1, 2, 3 in
+ * each group", which numbers by position already.
+ */
+internal fun LiveTvViewModel.swapChannelNumbers(a: LiveChannel, b: LiveChannel) {
+    if (settings.value.sequentialNumbers) return
+    viewModelScope.launch {
+        val all = repository.channels.value
+        val originalA = all.firstOrNull { it.key == a.key }?.number
+        val originalB = all.firstOrNull { it.key == b.key }?.number
+        prefs.setChannelNumbers(mapOf(
+            a.key to b.number.takeIf { it != originalA },
+            b.key to a.number.takeIf { it != originalB },
+        ))
+    }
 }
 fun LiveTvViewModel.saveOrder(groupId: String, keys: List<String>) = viewModelScope.launch {
     if (isOwnList(groupId) && settings.value.channelSort != ChannelSort.PLAYLIST) prefs.markOwnOrder(groupId)

@@ -20,49 +20,46 @@ import kotlinx.coroutines.launch
  * Fork: "Open the App On" for a launcher that is never closed. Its page used to be used only when the
  * app started, which a launcher hardly ever does. Now it is also where you land:
  * - after switching profile (the profile you pick opens on its own page), and
- * - the first time the launcher shows after the TV was off (asleep), whatever was on screen before, and
  * - when the launcher brings itself up (after boot, or when the Home button takeover reconnects).
  *
- * Pressing Home still goes to Home, as before.
+ * Pressing Home still goes to Home. Waking the TV from standby changes nothing: whatever was on screen is still
+ * there, and the Home some TVs send as they wake is ignored ([partOfWake]).
  */
 internal object StartPageReturn {
-    /** A Home request arriving this soon after landing on the start page came with the wake-up itself. */
+    /** A Home request arriving this soon after the screen came on was sent by the TV as it woke. */
     private const val WAKE_HOME_GRACE_MS = 3_000L
 
-    private val wakePending = MutableStateFlow(false)
+    private val startPending = MutableStateFlow(false)
     private val screenIsOn = MutableStateFlow(true)
 
-    /** True from the screen going off until the launcher has opened the start page again. */
-    val pending: StateFlow<Boolean> = wakePending
+    /** True from the launcher bringing itself up until it has opened the start page. */
+    val pending: StateFlow<Boolean> = startPending
 
     /** Whether the screen is on (the start page is opened once it is, not while the TV is asleep). */
     val screenOn: StateFlow<Boolean> = screenIsOn
 
-    @Volatile private var landedAtMs = 0L
+    @Volatile private var wokeAtMs: Long? = null
 
     /** On a start the launcher makes itself (the Home takeover, after boot): open the start page, not Home. */
     const val EXTRA_START_PAGE = "com.nuvio.tv.extra.START_PAGE"
 
     /** From [LauncherHost], for an intent carrying [EXTRA_START_PAGE]. */
     fun startedByLauncher() {
-        wakePending.value = true
+        startPending.value = true
     }
 
     /** From [LauncherInFront]'s screen receiver. */
     fun screenChanged(on: Boolean) {
-        if (!on) wakePending.value = true
+        if (on) wokeAtMs = SystemClock.elapsedRealtime()
         screenIsOn.value = on
     }
 
-    /** Takes the wake-up if one is waiting; true if the caller should open the start page. */
-    fun takeWake(): Boolean {
-        if (!wakePending.compareAndSet(true, false)) return false
-        landedAtMs = SystemClock.elapsedRealtime()
-        return true
-    }
+    /** Takes the launcher's own start if one is waiting; true if the caller should open the start page. */
+    fun takeStart(): Boolean = startPending.compareAndSet(true, false)
 
-    /** A Home request that is really part of the wake-up just handled (the TV sends Home as it wakes). */
-    fun partOfWake(): Boolean = SystemClock.elapsedRealtime() - landedAtMs < WAKE_HOME_GRACE_MS
+    /** The TV is asleep or has only just woken: a request to come up now is the TV's (or the launcher's), not a press of Home. */
+    fun partOfWake(): Boolean =
+        !screenIsOn.value || wokeAtMs?.let { SystemClock.elapsedRealtime() - it < WAKE_HOME_GRACE_MS } == true
 
     /**
      * Keeps each profile's "Open the App On" page saved where the first screen can read it instantly.

@@ -9,18 +9,12 @@
     <string name="iptv_recui_min_before">+%1$d דק׳ לפני</string>
     <string name="iptv_recui_no_extra">ללא תוספת אחרי</string>
     <string name="iptv_recui_min_after">+%1$d דק׳ אחרי</string>
-    <string name="iptv_recui_tab_recorded">הוקלט</string>
-    <string name="iptv_recui_tab_scheduled">מתוזמן</string>
     <string name="iptv_recui_tab_series">"סדרות"</string>
     <string name="iptv_recui_empty_recorded">עדיין לא הוקלט דבר. מה שתקליטו יופיע כאן.</string>
     <string name="iptv_recui_empty_scheduled">שום דבר לא מתוזמן. במדריך, החזיקו את OK על תוכנית ובחרו הקלטה.</string>
     <string name="iptv_recui_empty_series">אין סדרות שמוגדרות להקלטה. במדריך, החזיקו את OK על תוכנית ובחרו הקלטת סדרה.</string>
-    <string name="iptv_recui_new_episodes">פרקים חדשים</string>
-    <string name="iptv_recui_all_episodes">כל הפרקים</string>
-    <string name="iptv_recui_keep_last">שמירת %1$d האחרונים</string>
-    <string name="iptv_recui_keep_all">שמירת הכול</string>
     <string name="iptv_recui_stopping">עוצר</string>
-    <string name="iptv_recui_of_count">\" (%1$d מתוך %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d מתוך %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s מתוך %2$s</string>
     <string name="iptv_recui_stops_when_done">נעצר כשההקלטה הזו מסתיימת</string>
     <string name="iptv_recui_stopping_dots">עוצר…</string>
@@ -56,7 +50,7 @@
     <string name="iptv_recui_information">מידע</string>
     <string name="iptv_recui_delete">מחיקה</string>
     <string name="iptv_recui_fix_match_scope">משמש לכל הקלטה של תוכנית זו, עכשיו ומאוחר יותר</string>
-    <string name="iptv_recui_move_busy_network">\" אל תיקיית הרשת או ממנה, זה נעצר כשההקלטה שמועברת כרגע מסתיימת.\"</string>
+    <string name="iptv_recui_move_busy_network">" אל תיקיית הרשת או ממנה, זה נעצר כשההקלטה שמועברת כרגע מסתיימת."</string>
     <string name="iptv_recui_stop_moving">עצירת ההעברה</string>
     <string name="iptv_recui_keep_going">המשך</string>
     <string name="iptv_recui_move_one">העברת \"%1$s\"</string>
@@ -70,11 +64,6 @@
     <string name="iptv_recui_delete_title">"למחוק את \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">זה עדיין מקליט. פעולה זו עוצרת את ההקלטה ומוחקת את מה שהוקלט.</string>
     <string name="iptv_recui_cant_undo">לא ניתן לבטל זאת.</string>
-    <string name="iptv_recui_starting">מתחיל…</string>
-    <string name="iptv_recui_recorded_length">%1$s הוקלט</string>
-    <string name="iptv_recui_watch">צפייה</string>
-    <string name="iptv_recui_stop">עצירה</string>
-    <string name="iptv_recui_gear_a11y">הגדרות הקלטה</string>
     <string name="iptv_recui_today_date">היום · %1$s</string>
     <string name="iptv_recui_tomorrow_date">מחר · %1$s</string>
     <string name="iptv_recui_couldnt_record">לא ניתן היה להקליט</string>
@@ -102,8 +91,6 @@
     <string name="iptv_recui_tomorrow">מחר</string>
     <string name="iptv_recui_yesterday">אתמול</string>
     <string name="iptv_recui_duration_h">%1$d ש\' %2$d דק\'</string>
-    <string name="iptv_recui_all_watched">הכול נצפה</string>
-    <string name="iptv_recui_watched_of">%1$d מתוך %2$d נצפו</string>
     <string name="iptv_recui_watched_count">%1$d נצפו</string>
     <string name="iptv_recui_new_count">%1$d חדשים</string>
     <string name="iptv_recui_resume_ep">המשך %1$s</string>
@@ -111,4 +98,15 @@
     <string name="iptv_recui_mark_all_watched">סימון הכול כנצפה</string>
     <string name="iptv_recui_move_all">העברת הכול אל…</string>
     <string name="iptv_recui_delete_all_episodes">מחיקת כל הפרקים</string>
+    <string name="iptv_recui_keep_last_value">"%1$d האחרונים"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. הקלטות שכבר הועברו נשארות במקום החדש; השאר נשארות במקומן."</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" עוד לא הקליט כלום: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" עוד לא הקליט כלום. חכו כמה שניות."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"פרק %d"</item>
+        <item quantity="two">"%d פרקים"</item>
+        <item quantity="many">"%d פרקים"</item>
+        <item quantity="other">"%d פרקים"</item>
+    </plurals>
 </resources>

@@ -41,7 +41,7 @@ internal fun HomeViewModel.observeYouTubeContinueWatching() {
                 // fillFromHistory: finished videos are kept as filler, so the row has a useful
                 // number of cards instead of only the one or two still part-way through.
                 // withAccountHistory: videos watched before this device kept its own list come
-                // from the account, in the same order OneTube's History tab shows them.
+                // from the account, in the same order nuTube's History tab shows them.
                 YouTubeProgress.continueWatching(
                     appContext,
                     fillFromHistory = true,

@@ -3,16 +3,21 @@ package com.nuvio.tv.ui.screens.player
 import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
+import com.nuvio.tv.core.player.LinkSweep
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.Stream
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val SOURCE_FALLBACK_POLL_COUNT = 30
 private const val SOURCE_FALLBACK_POLL_INTERVAL_MS = 500L
+/** Debrid results that can't be played, before giving up. */
+private const val SOURCE_FALLBACK_MAX_UNRESOLVED = 15
 
 /**
  * Treats a source that shows no first frame within the configured start-up time as failed, so it
@@ -81,6 +86,9 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     if (hasRenderedFirstFrame && !tunneledFirstFrameAssumed) return false
     val failedUrl = currentStreamUrl
     if (failedUrl.isBlank() || failedUrl != autoSelectedSourceUrl) return false
+    // Without a network every source fails; trying them all would only use them up.
+    if (!isConnected()) return false
+    com.nuvio.tv.core.player.SourceHealth.rest(com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKeys())
     if (sourceFallbackAttempts >= streamAutoPlayFallbackMaxSources) {
         // The last source tried was saved for reuse when it started playing, but it failed.
         streamCacheKey?.let { key -> scope.launch { streamLinkCacheDataStore.remove(key) } }
@@ -103,16 +111,11 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
         val installedAddonNames = streamAddonsFor(videoId).map { it.displayName }.toSet()
 
         var polls = 0
-        while (sourceFallbackAttempts < streamAutoPlayFallbackMaxSources) {
+        var unresolved = 0
+        while (sourceFallbackAttempts < streamAutoPlayFallbackMaxSources && unresolved < SOURCE_FALLBACK_MAX_UNRESOLVED) {
             val sources = _uiState.value
-            val next = nextSourceFallbackCandidate(
-                streams = sources.sourceAllStreams,
-                settings = settings,
-                installedAddonNames = installedAddonNames,
-                triedKeys = sourceFallbackTriedKeys,
-                failedAddonName = failedAddonName,
-                failedInfoHash = failedInfoHash
-            )
+            // Fork: dead links are passed over before they are tried, so they don't use up the attempts.
+            val next = nextWorkingSource(sources.sourceAllStreams, settings, installedAddonNames, failedAddonName, failedInfoHash)
             if (next == null) {
                 val searchDone = !sources.isLoadingSourceStreams &&
                     (sources.sourceAllStreams.isNotEmpty() || sources.sourceStreamsError != null)
@@ -122,15 +125,16 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
                 continue
             }
             sourceFallbackTriedKeys += next.sourceFallbackKey()
-            sourceFallbackAttempts++
 
             val playable = (directDebridResolver.resolveToPlayableStream(next, season, episode)
                 as? DirectDebridPlayableResult.Success)?.stream
             val url = playable?.getStreamUrl()
             if (playable == null || url.isNullOrBlank() || url == failedUrl) {
                 Log.d(PlayerRuntimeController.TAG, "Fallback source from ${next.addonName} has no playable link, trying the next one")
+                unresolved++
                 continue
             }
+            sourceFallbackAttempts++
             Log.i(
                 PlayerRuntimeController.TAG,
                 "Source failed to start, falling back to ${playable.name ?: playable.addonName} from ${playable.addonName}"
@@ -155,6 +159,23 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
     return true
 }
 
+private suspend fun PlayerRuntimeController.nextWorkingSource(
+    streams: List<Stream>, settings: PlayerSettings, installedAddonNames: Set<String>, failedAddonName: String?, failedInfoHash: String?
+): Stream? {
+    val order = withContext(Dispatchers.Default) {
+        LinkSweep.pickOrder(untriedSources(streams, sourceFallbackTriedKeys, failedAddonName, failedInfoHash), settings, installedAddonNames)
+    }
+    return LinkSweep.firstAlive(order) { SourceSpeedTest.isDead(context, it) }
+}
+
+/** [streams] without the sources already tried and other copies of the torrent that failed. */
+internal fun untriedSources(streams: List<Stream>, triedKeys: Set<String>, failedAddonName: String?, failedInfoHash: String?): List<Stream> =
+    streams.filterNot { stream ->
+        stream.sourceFallbackKey() in triedKeys ||
+            (failedInfoHash != null && stream.addonName == failedAddonName &&
+                stream.getEffectiveInfoHash().equals(failedInfoHash, ignoreCase = true))
+    }
+
 /**
  * The best stream auto source selection would pick from [streams], leaving out the sources
  * already tried and other copies of the torrent that failed.
@@ -167,11 +188,7 @@ internal fun nextSourceFallbackCandidate(
     failedAddonName: String?,
     failedInfoHash: String?
 ): Stream? {
-    val untried = streams.filterNot { stream ->
-        stream.sourceFallbackKey() in triedKeys ||
-            (failedInfoHash != null && stream.addonName == failedAddonName &&
-                stream.getEffectiveInfoHash().equals(failedInfoHash, ignoreCase = true))
-    }
+    val untried = untriedSources(streams, triedKeys, failedAddonName, failedInfoHash)
     return StreamAutoPlaySelector.selectAutoPlayStream(
         streams = untried,
         mode = settings.streamAutoPlayMode,

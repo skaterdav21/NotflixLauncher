@@ -23,4 +23,10 @@
     <string name="iptv_recordings_watched">Ogledano</string>
     <string name="iptv_recordings_new">NOVO</string>
     <string name="iptv_recordings_breadcrumb">Posnetki  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"In še %d snemanje zdaj"</item>
+        <item quantity="two">"In še %d snemanji zdaj"</item>
+        <item quantity="few">"In še %d snemanja zdaj"</item>
+        <item quantity="other">"In še %d snemanj zdaj"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Κάτω για περισσότερα"</string>
+    <string name="iptv_gt_read_up">"▲  Πάνω για επιστροφή"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Πάνω / Κάτω για ανάγνωση"</string>
+    <string name="iptv_gt_kind_show">"Εκπομπή"</string>
+    <string name="iptv_gt_recording">"Εγγραφή"</string>
+    <string name="iptv_gt_hours_part">"%1$s ώρες"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d λίστα"</item>
+        <item quantity="other">"%1$d λίστες"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"Επιλέχθηκαν %1$d από %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Συνδέστε το τηλέφωνό σας στο ίδιο Wi-Fi με αυτή την τηλεόραση.\n2. Σαρώστε τον κωδικό με την κάμερα του τηλεφώνου.\n3. Επικολλήστε τη διεύθυνση του λογοτύπου και πατήστε Αποστολή στην TV."</string>
+    <string name="iptv_gt_updating">"Ενημέρωση Live TV…"</string>
+    <string name="iptv_gt_from_time">"Από %1$s"</string>
+    <string name="iptv_gt_live_time">"Ζωντανά %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s πίσω από το ζωντανό"</string>
+    <string name="iptv_gt_key_back">"ΠΙΣΩ"</string>
+    <string name="iptv_gt_key_switch_list">"αλλαγή λίστας"</string>
+    <string name="iptv_gt_key_pick_list">"επιλογή λίστας"</string>
+    <string name="iptv_gt_key_next_list">"επόμενη λίστα"</string>
+    <string name="iptv_gt_key_games">"αγώνες"</string>
+    <string name="iptv_gt_key_channels">"κανάλια"</string>
+    <string name="iptv_gt_key_game_info">"πληροφορίες αγώνα ή επιλογή καναλιού"</string>
+    <string name="iptv_gt_key_watch">"προβολή"</string>
+    <string name="iptv_gt_key_close_row">"κλείσιμο σειράς"</string>
+    <string name="iptv_gt_now_watching">"●  Προβάλλεται τώρα: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"Το %1$s δεν μπορεί να παίξει τώρα"</string>
+    <string name="iptv_gt_last_channel">"το τελευταίο κανάλι"</string>
+    <string name="iptv_gt_no_time_zone">"Το %1$s δεν δήλωσε ζώνη ώρας, οπότε οι επαναλήψεις ίσως ξεκινούν σε λάθος ώρα. Επιλέξτε την στη Ζώνη ώρας catch-up, στο μενού της λίστας στις Ρυθμίσεις"</string>
+    <string name="iptv_gt_mono">"μονοφωνικός"</string>
+    <string name="iptv_gt_stereo">"στερεοφωνικός"</string>
+    <string name="iptv_gt_sound_channels">"%1$d καν."</string>
+</resources>

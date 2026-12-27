@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Включить следующим</string>
+    <string name="nutube_queue_add">Добавить в очередь</string>
+    <string name="nutube_queue_remove">Убрать из очереди</string>
+    <string name="nutube_queue_added">Добавлено в очередь</string>
+    <string name="nutube_queue_play">Воспроизвести очередь</string>
+    <string name="nutube_share">Поделиться</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.player
 
+import com.nuvio.tv.livetv.model.ChannelPlacement
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
 import android.util.Log
@@ -57,8 +58,6 @@ internal fun LiveTvPlaybackController.tryLeadSeek(p: ExoPlayer, w: androidx.medi
  * ending at all (".../user/pass/123", which the server answers as HLS) -> ".../123.ts".
  * Null if it isn't one.
  */
-internal fun LiveTvPlaybackController.tsLinkFor(url: String): String? = LiveStreamFormats.tsLinkFor(url)
-internal fun LiveTvPlaybackController.isMalformedManifest(error: PlaybackException): Boolean = LiveStreamFormats.isMalformedManifest(error)
 
 // ---- start-up guard: a channel that made the app close while it was starting isn't
 // started by itself again next time (it used to close the app again, over and over).
@@ -80,13 +79,15 @@ internal fun LiveTvPlaybackController.redact(url: String): String =
  * The channel playing comes from Dispatcharr, which buffers before sending and moves to a
  * channel's next stream when a viewer reconnects: given longer to start before a reconnect.
  */
+internal fun LiveTvPlaybackController.videoTrackAbsent(p: ExoPlayer): Boolean =
+    p.currentTracks.isTypeSelected(C.TRACK_TYPE_AUDIO) && !p.currentTracks.isTypeSupported(C.TRACK_TYPE_VIDEO)
 internal fun LiveTvPlaybackController.slowStarter(): Boolean {
     val ch = currentChannel ?: return false
     return ch.sourceId in dispatcharrSources() ||
         com.nuvio.tv.livetv.model.PlaylistSource.isDispatcharrLink(currentUrl ?: ch.url)
 }
 internal fun LiveTvPlaybackController.canTryBackup(channel: LiveChannel): Boolean =
-    channel.key !in triedBackups && directBackupUrl(channel) !in triedBackupUrls
+    ChannelPlacement.baseKeyOf(channel.key) !in triedBackups && directBackupUrl(channel) !in triedBackupUrls
 // Stalker resolves a temporary address at tune time; multiple channels can share its placeholder.
 internal fun LiveTvPlaybackController.directBackupUrl(channel: LiveChannel): String? = channel.url.takeIf {
     channel.stalkerRef == null && (it.startsWith("https://", true) || it.startsWith("http://", true))
@@ -129,6 +130,10 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
         val url = currentUrl ?: return@launch
         val p = _player ?: return@launch
         val resumeAt = ownReplayResumeAt(p)
+        // The previous error is useful during the backoff. Once the retry starts, its own
+        // buffering must be subject to the same stall timeout as the first attempt.
+        startStallWatch()
+        _state.value = _state.value.copy(error = null, isBuffering = true)
         p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
         p.prepare()
         if (resumeAt > 0) p.seekTo(resumeAt)

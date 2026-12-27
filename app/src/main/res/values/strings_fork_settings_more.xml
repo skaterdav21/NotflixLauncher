@@ -33,7 +33,6 @@
     <string name="music_mx_folder_stop">Stop Saving Copies to the Folder</string>
     <string name="music_mx_folder_stop_detail">Downloads stay in the app. Files already copied are kept.</string>
     <string name="music_mx_timer_minutes">%1$dm</string>
-    <string name="launcher_mx_onetube_bg_title">Keep playing in the background</string>
     <string name="launcher_mx_onetube_bg_sub">nuTube audio continues in the background while you navigate Notflix.</string>
     <string name="launcher_mx_tab_order_hint">Up and Down choose a tab. Press OK to pick it up, move it, then OK to put it down. Back when you\'re done.</string>
     <string name="launcher_mx_menu_rename_a11y">Rename in the side menu</string>

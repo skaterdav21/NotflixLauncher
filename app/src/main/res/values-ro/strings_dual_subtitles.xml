@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dual_sub_off">"Oprit"</string>
+    <string name="dual_sub_size">"Dimensiune"</string>
+    <string name="dual_sub_color">"Culoare"</string>
+    <string name="dual_sub_color_white">"Alb"</string>
+    <string name="dual_sub_title">"A doua subtitrare"</string>
+    <string name="dual_sub_slot_1">"Subtitrarea 1"</string>
+    <string name="dual_sub_slot_2">"Subtitrarea 2"</string>
+    <string name="dual_sub_same_as_main">"La fel ca principala"</string>
+    <string name="dual_sub_color_soft_yellow">"Galben pal"</string>
+    <string name="dual_sub_color_grey">"Gri"</string>
+    <string name="dual_sub_above_main">"Deasupra celei principale"</string>
+    <string name="dual_sub_top">"Sus"</string>
+    <string name="dual_sub_auto">"Afișează automat"</string>
+    <string name="dual_sub_auto_desc">"Activează o a doua subtitrare în această limbă când videoclipul are una"</string>
+    <string name="dual_sub_settings_desc">"Apare împreună cu subtitrarea principală, în stil propriu. Alege una din meniul de subtitrări al playerului, în fila Subtitrarea 2. Doar ExoPlayer."</string>
+    <string name="dual_sub_color_yellow">"Galben"</string>
+    <string name="dual_sub_color_cyan">"Cyan"</string>
+    <string name="dual_sub_color_green">"Verde"</string>
+    <string name="dual_sub_position">"Poziție"</string>
+</resources>

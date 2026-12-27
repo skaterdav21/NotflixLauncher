@@ -34,7 +34,7 @@ class AppIconManager @Inject constructor(
     )
 
     // Old "+ IPTV" entries from Nuvio+IPTV. No longer offered; kept in the manifest only so anyone still on
-    // one is moved back to the matching plain icon (see normalizeLauncherEntries). Remove after 1.2.6.
+    // one is moved back to the matching plain icon (see normalizeLauncherEntries). Remove after 1.3.0.
     private val iptvClasses = mapOf(
         AppIconOption.ORIGINAL to "com.nuvio.tv.livetv.branding.IptvIconDefault",
         AppIconOption.ARCTIC_BLUE to "com.nuvio.tv.livetv.branding.IptvIconArcticBlue",

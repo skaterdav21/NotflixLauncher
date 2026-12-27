@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.nuvio.tv.mobile.isPhoneStore
+import com.nuvio.tv.mobile.withoutTvPicture
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.core.player.SubtitleFontStore
@@ -138,6 +140,8 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
     // Best Match replaced "Search Sources Before Play"; the old key is read so an earlier "off" carries over.
     internal val bestMatchKey = booleanPreferencesKey("best_match")
+    internal val loadBeforePlayKey = booleanPreferencesKey("load_before_play")
+    internal val switchSourcesThatStopKey = booleanPreferencesKey("switch_sources_that_stop")
     private val searchSourcesBeforePlayLegacyKey = booleanPreferencesKey("search_sources_before_play")
     private val migrationAutoPlayBestQualityDefaultDoneKey = booleanPreferencesKey("migration_auto_play_best_quality_default_done")
     internal val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
@@ -196,6 +200,8 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val subtitleShadowEnabledKey = booleanPreferencesKey("subtitle_shadow_enabled")
     internal val subtitleShadowOpacityKey = intPreferencesKey("subtitle_shadow_opacity")
     internal val subtitleShadowSizeKey = intPreferencesKey("subtitle_shadow_size")
+    internal val subtitleSecondStyleKey = stringPreferencesKey("subtitle_second_style")
+    internal val subtitleSecondAutoLanguageKey = stringPreferencesKey("subtitle_second_auto_language")
     internal val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
     internal val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
     internal val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
@@ -226,6 +232,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val migrationLoadControlDefaultsRetunedDoneKey = booleanPreferencesKey("migration_load_control_defaults_retuned_done")
     private val migrationLoadControlMinBufferRetunedDoneKey = booleanPreferencesKey("migration_load_control_min_buffer_retuned_done")
     private val migrationVodCacheSplitDoneKey = booleanPreferencesKey("migration_vod_cache_split_done")
+    private val migrationQuickerStartDoneKey = booleanPreferencesKey("migration_quicker_start_done")
     private val migrationBackBufferDurationBumpedDoneKey = booleanPreferencesKey("migration_back_buffer_duration_bumped_done")
     private val migrationMaxBufferBumpedDoneKey = booleanPreferencesKey("migration_max_buffer_bumped_done")
     private val migrationTargetBufferSizeBumpedDoneKey = booleanPreferencesKey("migration_target_buffer_size_bumped_done")
@@ -306,6 +313,12 @@ class PlayerSettingsDataStore @Inject constructor(
 
                     if (previousRetunedDefaultsDetected) prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
                     prefs[migrationLoadControlMinBufferRetunedDoneKey] = true
+                }
+
+                // Fork: a saved start buffer of 5 seconds is the old default, written by the steps above.
+                if (prefs[migrationQuickerStartDoneKey] != true) {
+                    if (prefs[bufferForPlaybackMsKey] == 5_000) prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
+                    prefs[migrationQuickerStartDoneKey] = true
                 }
 
                 // VOD cache split: previously the disk cache was implicitly on with the
@@ -589,7 +602,9 @@ class PlayerSettingsDataStore @Inject constructor(
                 ),
                 streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: true,
                 streamAutoPlayNextEpisodeFallbackEnabled = prefs[streamAutoPlayNextEpisodeFallbackEnabledKey] ?: true,
-                streamAutoPlayFallbackOnFailure = prefs[streamAutoPlayFallbackOnFailureKey] ?: false,
+                streamAutoPlayFallbackOnFailure = prefs[streamAutoPlayFallbackOnFailureKey]
+                    ?: (prefs[autoSwitchInternalPlayerOnErrorKey] != true), // The two exclude each other.
+                switchSourcesThatStop = prefs[switchSourcesThatStopKey] ?: true,
                 streamAutoPlayFallbackMaxSources = prefs[streamAutoPlayFallbackMaxSourcesKey]
                     ?.coerceIn(
                         PlayerSettings.MIN_SOURCE_FALLBACK_MAX_SOURCES,
@@ -610,6 +625,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
                 preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: true,
+                loadBeforePlay = prefs[loadBeforePlayKey] ?: true,
                 bestMatch = prefs[bestMatchKey] ?: prefs[searchSourcesBeforePlayLegacyKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
@@ -692,14 +708,14 @@ class PlayerSettingsDataStore @Inject constructor(
                         size = prefs[subtitleSizeKey] ?: 100,
                         verticalOffset = prefs[subtitleVerticalOffsetKey] ?: 5,
                         bold = prefs[subtitleBoldKey] ?: false,
-                        textColor = prefs[subtitleTextColorKey] ?: Color.White.toArgb(),
+                        textColor = prefs[subtitleTextColorKey] ?: Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         backgroundColor = prefs[subtitleBackgroundColorKey] ?: Color.Transparent.toArgb(),
                         outlineEnabled = prefs[subtitleOutlineEnabledKey] ?: true,
-                        outlineColor = prefs[subtitleOutlineColorKey] ?: Color.Black.toArgb(),
+                        outlineColor = prefs[subtitleOutlineColorKey] ?: Color.Black.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         outlineWidth = (prefs[subtitleOutlineWidthKey] ?: SubtitleStyleSettings.OUTLINE_WIDTH_DEFAULT)
                             .coerceIn(SubtitleStyleSettings.OUTLINE_WIDTH_MIN, SubtitleStyleSettings.OUTLINE_WIDTH_MAX),
                         hdrStyleEnabled = prefs[subtitleHdrStyleEnabledKey] ?: false,
-                        hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(),
+                        hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(), // theme-check: ok (the user's subtitle colour, not the app's)
                         hdrBrightness = prefs[subtitleHdrBrightnessKey] ?: SubtitleStyleSettings.HDR_BRIGHTNESS_DEFAULT,
                         hdrDimPlayerControls = prefs[subtitleHdrDimPlayerControlsKey] ?: false,
                         fontId = SubtitleFontStore.get(context).currentId(prefs[subtitleFontIdKey] ?: SubtitleFonts.DEFAULT),
@@ -713,6 +729,8 @@ class PlayerSettingsDataStore @Inject constructor(
                         customFontId = prefs[subtitleCustomFontIdKey]?.takeIf { it.isNotBlank() }
                     )
                 },
+                secondSubtitleStyle = SecondSubtitleStyle.decode(prefs[subtitleSecondStyleKey]),
+                secondSubtitleAutoLanguage = prefs[subtitleSecondAutoLanguageKey],
                 bufferSettings = BufferSettings(
                     minBufferMs = prefs[minBufferMsKey] ?: BufferSettings.DEFAULT_MIN_BUFFER_MS,
                     maxBufferMs = prefs[maxBufferMsKey] ?: BufferSettings.DEFAULT_MAX_BUFFER_MS,
@@ -722,7 +740,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     backBufferDurationMs = prefs[backBufferDurationMsKey] ?: BufferSettings.DEFAULT_BACK_BUFFER_DURATION_MS,
                     retainBackBufferFromKeyframe = prefs[retainBackBufferFromKeyframeKey] ?: false
                 )
-            ).withAssSubtitleStyle(prefs)
+            ).withAssSubtitleStyle(prefs).withoutTvPicture(isPhoneStore(context))
         } catch (e: ClassCastException) {
             Log.w("PlayerSettingsDataStore", "Corrupt preference value, using defaults", e)
             PlayerSettings()
@@ -805,10 +823,10 @@ class PlayerSettingsDataStore @Inject constructor(
                 size = prefs[assSubtitleSizeKey] ?: SubtitleStyleSettings.ASS_SIZE_DEFAULT,
                 verticalOffset = prefs[assSubtitleVerticalOffsetKey] ?: defaults.verticalOffset,
                 bold = prefs[assSubtitleBoldKey] ?: defaults.bold,
-                textColor = prefs[assSubtitleTextColorKey] ?: defaults.textColor,
+                textColor = prefs[assSubtitleTextColorKey] ?: defaults.textColor, // theme-check: ok (the user's subtitle colour, not the app's)
                 backgroundColor = prefs[assSubtitleBackgroundColorKey] ?: defaults.backgroundColor,
                 outlineEnabled = prefs[assSubtitleOutlineEnabledKey] ?: defaults.outlineEnabled,
-                outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor,
+                outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor, // theme-check: ok (the user's subtitle colour, not the app's)
                 outlineWidth = (prefs[assSubtitleOutlineWidthKey] ?: defaults.outlineWidth)
                     .coerceIn(SubtitleStyleSettings.OUTLINE_WIDTH_MIN, SubtitleStyleSettings.OUTLINE_WIDTH_MAX),
                 fontId = SubtitleFontStore.get(context).currentId(prefs[assSubtitleFontIdKey] ?: defaults.fontId),

@@ -112,13 +112,13 @@ private fun NuTubeQualityDialog(player: ExoPlayer, onDismiss: () -> Unit) {
     val chosen = NuTubeQualityChoice.height(context)
     val playing = NuTubeQualityChoice.current(player)
     NuvioMenuDialog(
-        title = stringResource(R.string.onetube_quality),
-        subtitle = stringResource(R.string.onetube_quality_subtitle),
+        title = stringResource(R.string.nutube_quality),
+        subtitle = stringResource(R.string.nutube_quality_subtitle),
         onDismiss = onDismiss,
         suppressFirstKeyUp = false
     ) {
         NuvioMenuRow(
-            stringResource(R.string.onetube_quality_auto),
+            stringResource(R.string.nutube_quality_auto),
             onClick = {
                 NuTubeQualityChoice.save(context, 0)
                 NuTubeQualityChoice.apply(player, null)

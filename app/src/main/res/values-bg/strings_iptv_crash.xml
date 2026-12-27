@@ -4,6 +4,7 @@
     <string name="iptv_crash_freeze_recovered">Замръзване при стартиране на филм — възстановено</string>
     <string name="iptv_crash_slow_start">Бавно стартиране на филм</string>
     <string name="iptv_crash_stopped">Notflix Launcher спря</string>
-    <string name="iptv_crash_restart">Рестартирай приложението</string>
+    <string name="iptv_crash_restart">Рестартиране</string>
     <string name="iptv_crash_close">Затвори</string>
+    <string name="iptv_crash_how_to_send">"За да изпратите този отчет: свържете телефона си към същата Wi-Fi мрежа като телевизора, сканирайте кода с камерата, докоснете „Копиране на кратък отчет“ и го поставете в съобщението си. Няма Wi-Fi? Вместо това снимайте екрана. Превъртайте с нагоре/надолу."</string>
 </resources>

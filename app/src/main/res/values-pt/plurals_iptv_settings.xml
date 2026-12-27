@@ -45,19 +45,4 @@
         <item quantity="many">"%1$d segundos"</item>
         <item quantity="other">"%1$d segundos"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"há %1$d dia"</item>
-        <item quantity="many">"há %1$d dias"</item>
-        <item quantity="other">"há %1$d dias"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"há %1$d semana"</item>
-        <item quantity="many">"há %1$d semanas"</item>
-        <item quantity="other">"há %1$d semanas"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"há %1$d mês"</item>
-        <item quantity="many">"há %1$d meses"</item>
-        <item quantity="other">"há %1$d meses"</item>
-    </plurals>
 </resources>

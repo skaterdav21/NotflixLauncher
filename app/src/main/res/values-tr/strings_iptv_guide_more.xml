@@ -126,4 +126,17 @@
     <string name="iptv_gx_logo_phone_title">%1$s için logo</string>
     <string name="iptv_gx_logo_phone_prompt">Logonun web adresini yapıştır (.png, .jpg, .svg… ile biten bir resim bağlantısı), sonra TV\'ye Gönder\'e dokun.</string>
     <string name="iptv_gx_logo_not_address">Bu bir web adresi değil (http:// veya https:// ile başlamalı). Telefonundan tekrar dene.</string>
+    <string name="iptv_gx_logo_src_library">"%1$s kütüphanesi"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"Bu grupta %d favori"</item>
+        <item quantity="other">"Bu grupta %d favori"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d kanalı şuraya kopyala…"</item>
+        <item quantity="other">"%d kanalı şuraya kopyala…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d kanal %2$s konumuna kopyalandı"</item>
+        <item quantity="other">"%1$d kanal %2$s konumuna kopyalandı"</item>
+    </plurals>
 </resources>

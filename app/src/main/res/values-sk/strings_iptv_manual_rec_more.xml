@@ -15,4 +15,8 @@
     <string name="iptv_mr_time_passed">Tento čas už uplynul. Vyberte neskorší deň alebo čas.</string>
     <string name="iptv_mr_bad_time">Nepodarilo sa prečítať „%1$s“ ako čas. Skúste 20:30 alebo 8:30 PM.</string>
     <string name="iptv_mr_set">Nastaviť</string>
+    <string name="iptv_mr_repeat_note">"Nahráva každý týždeň v tieto dni, kým to nezastavíte v Nahrávkach."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
 </resources>

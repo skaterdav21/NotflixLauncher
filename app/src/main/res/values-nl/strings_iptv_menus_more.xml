@@ -4,8 +4,14 @@
     <string name="iptv_mx_view_cards">Kaarten</string>
     <string name="iptv_mx_view_label">Weergave: %1$s</string>
     <string name="iptv_mx_show_more">Toon nog %1$d</string>
-    <string name="iptv_mx_tag_playing">SPEELT AF</string>
     <string name="iptv_mx_watching">Aan het kijken</string>
     <string name="iptv_mx_channels">"Zenders"</string>
     <string name="iptv_mx_a11y_playing">Wordt afgespeeld</string>
+    <string name="iptv_mx_tag_upcoming">"BINNENKORT"</string>
+    <string name="iptv_mx_view_posters">"Posters"</string>
+    <string name="iptv_mx_ch_line">"CH: %1$s"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Nog %d zender komt overeen"</item>
+        <item quantity="other">"Nog %d zenders komen overeen"</item>
+    </plurals>
 </resources>

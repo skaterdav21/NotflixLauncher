@@ -38,6 +38,14 @@ class StreamQualityRankTest {
     }
 
     @Test
+    fun linksNotOnTheDebridServiceYetGoLast() {
+        val waiting = stream("Movie.2024.2160p.BluRay.REMUX.HEVC-FraMeSToR.mkv").copy(name = "[TB download] Torrentio\n4k")
+        val quiet = stream("Movie.2024.1080p.WEB-DL.H.264-FLUX.mkv")
+        val ready = stream("Movie.2024.1080p.WEB-DL.H.264-FLUX.mkv").copy(name = "[TB+] Torrentio\n1080p")
+        assertEquals(listOf(ready, quiet, waiting), StreamQualityRank.rank(listOf(waiting, quiet, ready)))
+    }
+
+    @Test
     fun nothingLeftFallsBackToEverything() {
         val cam = stream("Movie.2024.CAM.x264.mkv")
         assertEquals(listOf(cam), StreamQualityRank.rank(listOf(cam, cam.copy(url = "https://b"))).take(1))

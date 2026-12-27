@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Statistika ogledov</string>
     <string name="watch_stats_entry_detail">Skupne vsote ogledov in dejavnost gledanja po profilih</string>
     <string name="watch_stats_track">Sledite dejavnosti gledanja</string>
-    <string name="watch_stats_track_detail">Shrani število predvajanj in čas gledanja na tem televizorju za vse profile. Privzeto izklopljeno.</string>
+    <string name="watch_stats_track_detail">Shrani število predvajanj in čas gledanja na tej napravi za vse profile. Privzeto izklopljeno.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Preverjanje dostopa do profila…</string>
     <string name="watch_stats_pin_required">Zahtevan je PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Nalaganje statistike…</string>
     <string name="watch_stats_read_failed">Statistike ni bilo mogoče naložiti.</string>
     <string name="watch_stats_watched_totals">Skupno ogledano</string>
-    <string name="watch_stats_watched_detail">Iz zgodovine ogledov tega profila na tem televizorju. Zgodovina Trakt ali Simkl je lahko tukaj nepopolna.</string>
+    <string name="watch_stats_watched_detail">Iz zgodovine ogledov tega profila na tej napravi. Zgodovina Trakt ali Simkl je lahko tukaj nepopolna.</string>
     <string name="watch_stats_movies">Ogledani filmi</string>
     <string name="watch_stats_episodes">Ogledane epizode</string>
     <string name="watch_stats_shows">Ogledane serije</string>
-    <string name="watch_stats_activity">Dejavnost gledanja na tem televizorju</string>
+    <string name="watch_stats_activity">Dejavnost gledanja na tej napravi</string>
     <string name="watch_stats_paused">Sledenje je izklopljeno. Predhodno sledena dejavnost je še vedno na voljo.</string>
     <string name="watch_stats_no_activity">Za to obdobje ni zabeležene dejavnosti gledanja.</string>
     <string name="watch_stats_live_time">Čas Live TV</string>

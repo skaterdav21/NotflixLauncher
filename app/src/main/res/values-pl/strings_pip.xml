@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Obraz w obrazie</string>
+    <string name="pip_full_screen">Pełny ekran</string>
+    <string name="pip_move">Przesuń okno</string>
+    <string name="pip_close">Zamknij</string>
+    <string name="pip_hold_back_hint">Przytrzymaj &lt;b&gt;Wstecz&lt;/b&gt;, aby sterować</string>
+    <string name="pip_size_title">Rozmiar obrazu w obrazie</string>
+    <string name="pip_size_sub">Wielkość małego okna dla nuTube i TV na żywo. Gdy jest na ekranie, przytrzymaj Wstecz, aby zobaczyć przyciski: pauza, pełny ekran, przesuń i zamknij.</string>
+    <string name="pip_size_small">Mały</string>
+    <string name="pip_size_medium">Średni</string>
+    <string name="pip_size_large">Duży</string>
+</resources>

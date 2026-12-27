@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Nhạc</string>
+    <string name="media_music_hint">Duyệt bài hát, album và danh sách phát, hoặc phát nhạc từ USB và máy chủ của riêng bạn.</string>
+    <string name="media_keep_video_playing">Tiếp tục phát video khi nhấn Quay lại</string>
+    <string name="media_keep_video_playing_hint">Khi thoát video YouTube, âm thanh vẫn phát trong lúc bạn duyệt. Khi tắt, video sẽ dừng, trừ khi bạn dùng nút phát nền của trình phát.</string>
+    <string name="media_one_credit">NuTube và Nhạc được chuyển thể từ các tính năng video và nhạc trên TV ban đầu của zoga2o3-ops, samde và những người đóng góp cho Nuvio One. Mã gốc được cấp phép theo GPLv3. YouTube là nhãn hiệu của Google LLC. Ứng dụng này độc lập và không được Google chứng thực.</string>
+    <string name="media_bitchord_credit">Thư viện nhạc, lời bài hát, ghép bài và thiết kế trình phát từ BitChord của Kushagra Singh và những người đóng góp, được chuyển thể qua Nuvio One (GPLv3). Nguồn lời bài hát gồm LRCLIB, Better Lyrics, Bini Lyrics và YouTube Music.</string>
+    <string name="media_smarttube_credit">Bộ máy đa phương tiện dùng chung lấy từ SmartTube của Yurii Liskov và những người đóng góp, qua Nuvio One. MediaServiceCore và SharedModules dùng giấy phép MIT. Bộ máy gồm Apache Commons IO, EclipseSource J2V8 và công cụ JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Dữ liệu đoạn lấy từ SponsorBlock của Ajay Ramachandran và cộng đồng đóng góp (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Tiêu đề và hình thu nhỏ thay thế lấy từ DeArrow của Ajay Ramachandran và cộng đồng đóng góp (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">Nhạc dùng phông Schibsted Grotesk của Schibsted-Grotesk Project Authors theo SIL Open Font License 1.1.</string>
+</resources>

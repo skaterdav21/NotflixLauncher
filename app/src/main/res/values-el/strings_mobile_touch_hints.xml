@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Πατήστε παρατεταμένα έναν αγώνα για να τον δείτε εδώ όσο περιηγείστε. Το πάτημα ανοίγει τις πληροφορίες του."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Πατήστε παρατεταμένα έναν αγώνα για να τον δείτε εδώ όσο περιηγείστε."</string>
+    <string name="sportsui_on_channel_hold_touch">"Στο %1$s  ·  Πατήστε παρατεταμένα για προβολή εδώ"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Σε %1$d από τα κανάλια σας  ·  Πατήστε παρατεταμένα για προβολή εδώ"</string>
+    <string name="sportsui_finished_ok_results_touch">"Έληξε  ·  Πάτημα: αποτελέσματα, στιγμιότυπα και επαναλήψεις"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Δεν βρέθηκε ακόμα στα κανάλια σας  ·  Πάτημα: σελίδα αγώνα"</string>
+    <string name="sportsui_team_card_touch">"Πατήστε μια ομάδα για την κάρτα της"</string>
+    <string name="sportsui_networks_hint_touch">"Πάτημα: προβολή  ·  Παρατεταμένο: άλλα αντίγραφα, επιλογή καναλιού"</string>
+    <string name="sportsui_ok_stop_following_touch">"Πατήστε για να σταματήσετε να το ακολουθείτε"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Τίποτα προγραμματισμένο. Στον οδηγό, πατήστε παρατεταμένα μια εκπομπή και επιλέξτε Εγγραφή."</string>
+    <string name="iptv_recui_empty_series_touch">"Καμία σειρά για εγγραφή. Στον οδηγό, πατήστε παρατεταμένα μια εκπομπή και επιλέξτε Εγγραφή σειράς."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Στον οδηγό Live TV, πατήστε παρατεταμένα μια εκπομπή και επιλέξτε Εγγραφή ή Εγγραφή σειράς. Με το + Νέα εγγραφή προγραμματίζετε με ώρα ή λέξη-κλειδί."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Για ακύρωση, πατήστε παρατεταμένα αυτή την εγγραφή"</string>
+    <string name="iptv_calendar_hold_more_touch">"Πατήστε παρατεταμένα  Περισσότερες επιλογές"</string>
+    <string name="iptv_calendar_show_again_touch">"Πάτημα: εμφάνιση ξανά στο Ημερολόγιο"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Το πάτημα το παίζει (ή το εγγράφει, αν δεν έχει αρχίσει εκεί) · Παρατεταμένο για εγγραφή"</string>
+    <string name="iptv_calendar_forget_touch">"Πάτημα: διαγραφή επιλογής (το Ημερολόγιο διαλέγει ξανά μόνο του το κανάλι)"</string>
+    <string name="iptv_gx_empty_search_touch">"Πατήστε Ομάδες πάνω από τα κανάλια και μετά Αναζήτηση."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Από τότε που ξεκίνησε η εφαρμογή."</string>
+    <string name="nutube_hold_like_touch">"Πατήστε παρατεταμένα ένα σχόλιο για «Μου αρέσει»."</string>
+    <string name="home_rows_option_hold_page_touch">"Πατήστε παρατεταμένα για τη σελίδα του αγώνα"</string>
+    <string name="home_rows_option_hold_play_touch">"Πατήστε παρατεταμένα για άμεση αναπαραγωγή του αγώνα"</string>
+    <string name="nutube_tab_order_hint_touch">"Πατήστε μια καρτέλα για να την πιάσετε και μετά τη θέση όπου θα πάει."</string>
+    <string name="mobile_more">"Περισσότερα"</string>
+    <string name="mobile_switch_profile">"Αλλαγή προφίλ"</string>
+    <string name="mobile_move_hint_touch">Πατήστε τη θέση όπου θα πάει.</string>
+    <string name="mobile_order_hint_touch">Πατήστε ένα για να το πιάσετε και μετά τη θέση όπου θα πάει.</string>
+    <string name="pip_size_sub_touch">Πόσο μεγάλο είναι το μικρό παράθυρο, για nuTube και Ζωντανή TV. Πατήστε το για τα κουμπιά του: παύση, πλήρης οθόνη, μετακίνηση και κλείσιμο.</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.EpgProgram
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -10,6 +12,7 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.LiveTitle
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tmdbOf
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
+import androidx.annotation.StringRes
 
 internal fun CalendarRepository.liveKey(p: EpgProgram, ch: com.nuvio.tv.livetv.model.LiveChannel?): String =
     com.nuvio.tv.livetv.data.LiveTvPosterResolver.searchTitleFor(p, ch).lowercase() + "|" + (p.year ?: "")
@@ -51,20 +54,20 @@ fun CalendarRepository.isLiveBellOn(t: LiveTitle, p: EpgProgram, ch: com.nuvio.t
 /** Rings or un-rings the bell from Live TV. Returns a message to show. */
 suspend fun CalendarRepository.toggleLiveBell(t: LiveTitle, p: EpgProgram, ch: com.nuvio.tv.livetv.model.LiveChannel?): String {
     if (t.kind == "series") {
-        val id = t.followId ?: return "Couldn't find \"${t.name}\" to follow"
+        val id = t.followId ?: return text(R.string.iptv_calendar_cant_find_to_follow, t.name)
         val existing = follows.value.firstOrNull { it.id == id || (t.imdb != null && (it.id == t.imdb || it.imdbId == t.imdb)) }
         val on = toggleFollow(existing ?: CalendarFollow(id = id, type = "series", name = t.name, poster = t.poster, imdbId = t.imdb))
-        return if (on) "Bell on: new episodes of ${t.name} will show on Home and in your Calendar" else "Bell turned off for ${t.name}"
+        return if (on) text(R.string.iptv_calendar_bell_on_notice, t.name) else text(R.string.iptv_calendar_bell_off_notice, t.name)
     }
-    if (ch == null) return "Couldn't tell which channel this is on"
-    if (p.stopMs <= System.currentTimeMillis()) return "This movie has already aired"
+    if (ch == null) return text(R.string.iptv_calendar_cant_tell_channel)
+    if (p.stopMs <= System.currentTimeMillis()) return text(R.string.iptv_calendar_movie_aired)
     val id = CalendarFollow.airingId(ch.key, p.startMs)
     val existing = follows.value.firstOrNull { it.id == id }
     val on = toggleFollow(existing ?: CalendarFollow(
         id = id, type = CalendarFollow.TYPE_AIRING, name = t.name, poster = t.poster, imdbId = t.imdb,
         channelKey = ch.key, channelName = ch.name, startMs = p.startMs, stopMs = p.stopMs
     ))
-    return if (on) "${t.name} is on your Calendar (${ch.name})" else "${t.name} taken off your Calendar"
+    return if (on) text(R.string.iptv_calendar_on_calendar, t.name, ch.name) else text(R.string.iptv_calendar_off_calendar, t.name)
 }
 
 // ------------------------------------------------------------------ show pages
@@ -95,10 +98,10 @@ suspend fun CalendarRepository.showInfo(id: String, imdbId: String?, type: Strin
         }?.let { withGuide(listOf(it), settings.value).first() }
         val status = when {
             next != null -> null
-            data.show.status.equals("Ended", true) -> "Ended"
-            data.show.status.equals("To Be Determined", true) -> "Waiting for news of another season"
-            data.show.status.equals("Running", true) -> "No new episodes announced yet"
-            data.show.status.equals("In Development", true) -> "In development"
+            data.show.status.equals("Ended", true) -> text(R.string.iptv_calendar_status_ended)
+            data.show.status.equals("To Be Determined", true) -> text(R.string.iptv_calendar_status_waiting)
+            data.show.status.equals("Running", true) -> text(R.string.iptv_calendar_status_running)
+            data.show.status.equals("In Development", true) -> text(R.string.iptv_calendar_status_in_development)
             else -> null
         }
         CalendarShowInfo(nextEntry, status, upcoming.mapNotNull { e -> whenOf(e)?.let { (e.season to e.number) to it } }.toMap())
@@ -130,5 +133,5 @@ internal fun CalendarRepository.publishHome() {
         .filter { it.kind == CalendarKind.MOVIE && it.followed && CalendarTag.AT_HOME in it.tags && !it.watched &&
             !it.day.isAfter(today) && !it.day.isBefore(today.minusDays(14)) }
         .distinctBy { it.contentId }
-    CalendarHomeFeed.publish(released, upcoming, movies)
+    CalendarHomeFeed.publish(context.withAppLocale(), released, upcoming, movies)
 }

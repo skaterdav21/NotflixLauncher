@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
@@ -8,59 +11,99 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
-import com.nuvio.tv.core.launcher.LauncherSetup
+import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.core.launcher.PreviousChannelButton
+import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.livetv.sync.rememberCloudSync
+import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.home.HomeViewModel
 
 /**
  * The launcher's Compose hooks for `MainActivity`, kept here so `MainActivity.kt` only needs a call to each.
- * See `LAUNCHER_RULES.md`.
+ * See `docs/LAUNCHER_RULES.md`.
  */
 
 /**
  * The first-run setup (Home app, Home button, notifications), with Nuvio sign-in at its start when [needsSignIn]
- * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). An update can quietly
- * switch the Home button override off: if it was on and is off now, the setup reopens at the checklist with
- * a notice instead of leaving Home on the stock launcher.
+ * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). When an update
+ * took the Home button away and it couldn't be put back by itself, a pop-up offers to ([HomeKeeper]).
+ * Whoever is signed in without having seen Setup Sync gets its page here too ([SetupSyncGate]).
  *
- * Draws the wizard while it is needed and returns true; the caller shows nothing else then.
+ * Draws the wizard or that page while it is needed and returns true; the caller shows nothing else then.
  */
 @Composable
-fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) {
-        // The mobile view has no launcher setup (no Home button to take over). Mark it done, so turning
-        // the phone sideways later does not bring the wizard up either.
+fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignInFinished: () -> Unit): Boolean {
+    if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+        // A phone or tablet has no launcher setup, either way up (no Home button to take over). Mark it done, so turning
+        // it sideways later does not bring the wizard up either.
         LaunchedEffect(Unit) { LauncherSetupWizardPrefs.markDone(activity) }
-        return false
+        return !needsSignIn && SetupSyncGate(isSignedIn)
     }
     var showLauncherSetup by remember {
-        LauncherSetup.checkOverrideLost(activity)
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
-    // Settings → Launcher → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
+    // Settings → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
     // Only requests made after this point: an activity restart must not replay an old one.
     val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
     val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()
+    LaunchedEffect(Unit) { HomeKeeper.start(activity) }
     LaunchedEffect(openRequest) { if (openRequest > handledRequests) showLauncherSetup = true }
     if (showLauncherSetup) {
         LauncherSetupWizard(
             needsSignIn = needsSignIn,
+            isSignedIn = isSignedIn,
             onSignInFinished = onSignInFinished,
             onFinished = {
                 LauncherSetupWizardPrefs.markDone(activity)
+                HomeKeeper.dismiss(activity)
                 showLauncherSetup = false
             }
         )
+    } else {
+        val problem by HomeKeeper.problem.collectAsState()
+        problem?.let {
+            HomeProblemDialog(
+                problem = it,
+                adbSetup = remember { LocalAdbSetupFactory.create(activity) },
+                onSetUpWithPhone = { LauncherSetupWizardPrefs.openFromStart(activity) },
+                onSetUpOnTv = { LauncherSetupWizardPrefs.reopen(activity) },
+                onDismiss = { HomeKeeper.dismiss(activity) }
+            )
+        }
     }
-    return showLauncherSetup
+    return showLauncherSetup || (!needsSignIn && SetupSyncGate(isSignedIn))
+}
+
+/**
+ * Setup Sync's page for a device that never got it: the launcher setup was skipped or done before an update, or a
+ * phone or tablet has none. Whoever uses the app without a Nuvio account ([isSignedIn]) gets nothing about sync.
+ * Decided once, before Home: a later sign-in from Settings must not take the pages away (CloudSyncHost asks there).
+ */
+@Composable
+internal fun SetupSyncGate(isSignedIn: () -> Boolean, sync: LiveTvCloudSync? = rememberCloudSync()): Boolean {
+    if (sync == null) return false
+    var asking by remember { mutableStateOf(isSignedIn() && sync.needsAsking()) }
+    if (!asking) return false
+    LaunchedEffect(Unit) { runCatching { sync.start(duringSetup = true) } }
+    Box(Modifier.fillMaxSize().background(Color.Black).brandGradientBackground()) { // theme-check: ok: the setup's own backdrop, as in LauncherSetupWizard
+        SetupSyncPage(sync, onBack = null, onDone = { asking = false })
+    }
+    return true
 }
 
 /**
@@ -74,7 +117,7 @@ fun LauncherNavigationEffects(
     navController: NavHostController,
     layoutChosen: Boolean?,
     actualRoute: String?,
-    /** Fork: the profile in use's "Open the App On" page (or Home), for a wake-up (StartPageReturn). */
+    /** Fork: the profile in use's "Open the App On" page (or Home), for when the launcher brings itself up (StartPageReturn). */
     startRoute: () -> String = { Screen.Home.route },
 ) {
     SideEffect { com.nuvio.tv.core.launcher.NavigationSounds.route = actualRoute }
@@ -89,8 +132,10 @@ fun LauncherNavigationEffects(
         // switch they open on that profile's own page, which this used to replace with Home.
         if (homeRequestNonce == host.handledHomeRequestNonce) return@LaunchedEffect
         host.handledHomeRequestNonce = homeRequestNonce
-        // Fork: the Home the TV sends as it wakes opens the start page instead (StartPageReturn).
-        if (com.nuvio.tv.core.launcher.StartPageReturn.takeWake() || com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) {
+        // Fork: waking from standby carries on where you were, whatever the TV or the launcher sends as it wakes.
+        val ownStart = com.nuvio.tv.core.launcher.StartPageReturn.takeStart()
+        if (com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) return@LaunchedEffect
+        if (ownStart) {
             val target = startRoute()
             if (target != Screen.Home.route) {
                 com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
@@ -113,14 +158,14 @@ fun LauncherNavigationEffects(
             }
         }
     }
-    // Fork: woken with no Home from the TV: open the start page once the screen is on and the launcher shows.
-    val wakePending by com.nuvio.tv.core.launcher.StartPageReturn.pending.collectAsStateWithLifecycle()
+    // Fork: the launcher brought itself up with no Home request: open the start page once the screen is on.
+    val startPending by com.nuvio.tv.core.launcher.StartPageReturn.pending.collectAsStateWithLifecycle()
     val screenOn by com.nuvio.tv.core.launcher.StartPageReturn.screenOn.collectAsStateWithLifecycle()
-    LaunchedEffect(wakePending, screenOn, layoutChosen) {
-        if (!wakePending || !screenOn || layoutChosen != true) return@LaunchedEffect
-        if (!com.nuvio.tv.core.launcher.StartPageReturn.takeWake()) return@LaunchedEffect
+    LaunchedEffect(startPending, screenOn, layoutChosen) {
+        if (!startPending || !screenOn || layoutChosen != true) return@LaunchedEffect
+        if (!com.nuvio.tv.core.launcher.StartPageReturn.takeStart() || com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) return@LaunchedEffect
         val target = startRoute()
-        // Home as the start page: the usual Home request (top of Home), which sees it's part of the wake.
+        // Home as the start page: the usual Home request (top of Home).
         if (target == Screen.Home.route) host.pendingHomeRequestNonce.value += 1
         else com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
     }
@@ -149,6 +194,7 @@ fun LauncherNavigationEffects(
         }
         com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
     }
+    LauncherGearPanel(host, navController, layoutChosen, actualRoute, homeRequestNonce)
     val mappedRoute by host.pendingMappedRouteRequest.collectAsStateWithLifecycle()
     val mappedRouteNonce by host.pendingMappedRouteNonce.collectAsStateWithLifecycle()
     LaunchedEffect(mappedRoute, mappedRouteNonce, layoutChosen) {
@@ -164,12 +210,65 @@ fun LauncherNavigationEffects(
             }
         }
     }
+    val lastChannel by host.pendingLastChannel.collectAsStateWithLifecycle()
+    val lastChannelScope = rememberCoroutineScope()
+    val lastChannelContext = LocalContext.current
+    LaunchedEffect(lastChannel, layoutChosen) {
+        if (!lastChannel || layoutChosen != true) return@LaunchedEffect
+        host.pendingLastChannel.value = false
+        lastChannelScope.launch { runCatching { PreviousChannelButton.openLastWatched(lastChannelContext, navController) } }
+    }
+    val pendingParty by host.pendingParty.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingParty, layoutChosen) {
+        val party = pendingParty ?: return@LaunchedEffect
+        if (layoutChosen != true) return@LaunchedEffect
+        host.pendingParty.value = null
+        navController.openParty(party)
+    }
     LaunchedEffect(pendingHomeScrollReset, actualRoute) {
         if (!pendingHomeScrollReset || actualRoute != Screen.Home.route) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
         requestHomeScrollToTop(navController)
         pendingHomeScrollReset = false
     }
+}
+
+/**
+ * The gear panel over whatever screen is showing (holding Home), which stays as it is underneath. On Home itself
+ * Home's own panel opens. Pressing Home ([homeRequestNonce]) or going to another screen closes it.
+ */
+@Composable
+private fun LauncherGearPanel(
+    host: LauncherHost,
+    navController: NavHostController,
+    layoutChosen: Boolean?,
+    actualRoute: String?,
+    homeRequestNonce: Int,
+) {
+    val requested by host.pendingGearPanel.collectAsStateWithLifecycle()
+    var showing by remember(actualRoute, homeRequestNonce) { mutableStateOf(false) }
+    LaunchedEffect(requested, layoutChosen) {
+        if (!requested || layoutChosen != true) return@LaunchedEffect
+        host.pendingGearPanel.value = false
+        if (navController.currentDestination?.route == Screen.Home.route) {
+            com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
+        } else {
+            showing = true
+        }
+    }
+    if (!showing) return
+    com.nuvio.tv.ui.screens.home.HomeSettingsDrawer(
+        onDismiss = { showing = false },
+        onOpenNuvioSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+        onOpenLibrary = {
+            navController.navigate(Screen.Library.route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        },
+        onOpenWatchParty = navController::openParty
+    )
 }
 
 /**

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Telefondan ekle"</string>
+    <string name="vpn_phone_add_detail">"Bir QR kodu tara, sonra telefonunda WireGuard .conf, OpenVPN .ovpn veya sertifika ZIP dosyasını seç"</string>
+    <string name="vpn_phone_dialog_title">"Telefonundan VPN Profili Ekle"</string>
+    <string name="vpn_phone_steps">"1. Telefonunu bu TV ile aynı Wi‑Fi\'ya bağla.\n2. Kodu telefonunun kamerasıyla tara.\n3. Dosyayı seç ve TV\'ye Gönder\'e dokun."</string>
+    <string name="vpn_phone_no_network">"Telefonundan VPN profili eklemek için bu TV\'yi ev Wi‑Fi\'na veya ağına bağla."</string>
+    <string name="vpn_phone_waiting">"Telefonun bekleniyor…"</string>
+    <string name="vpn_phone_received_tv">"Profil alındı. Kaydediliyor…"</string>
+    <string name="vpn_phone_title">"VPN Profili Ekle"</string>
+    <string name="vpn_phone_heading">"TV\'ne bir VPN profili gönder"</string>
+    <string name="vpn_phone_instructions">"VPN sağlayıcından bir WireGuard .conf, OpenVPN .ovpn veya sertifika ZIP dosyası seç. TV onu kontrol eder ve şifreli kaydeder."</string>
+    <string name="vpn_phone_choose">"Dosya Seç"</string>
+    <string name="vpn_phone_received">"Gönderildi. TV\'ne bak."</string>
+    <string name="vpn_phone_too_large">"O dosya çok büyük. VPN profilleri 1 MB\'tan küçüktür."</string>
+    <string name="vpn_phone_nothing">"Önce bir dosya seç."</string>
+    <string name="vpn_phone_private_note">"Dosyada VPN anahtarların var. Doğrudan TV\'ne gider ve başka hiçbir yere kaydedilmez."</string>
+    <string name="vpn_phone_send">"TV\'ye Gönder"</string>
+</resources>

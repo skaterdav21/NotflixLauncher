@@ -14,9 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.CardGlow
-import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Glow
 import coil3.BitmapImage
 import coil3.Image
@@ -24,18 +21,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-fun rememberArtworkBackedCardGlow(
-    cover: Image?,
-    isFocused: Boolean,
-    fallbackSeed: String,
-    enabled: Boolean,
-    fallbackColor: Color = NuvioTheme.colors.FocusBackground
-): CardGlow {
-    val focusedGlow = rememberArtworkBackedFocusGlow(cover, isFocused, fallbackSeed, enabled, fallbackColor)
-    return remember(focusedGlow) { CardDefaults.glow(focusedGlow = focusedGlow) }
-}
 
 /** The focused [Glow] of [rememberArtworkBackedCardGlow], for cards that take a plain [Glow]. */
 @Composable
@@ -70,6 +55,9 @@ fun rememberArtworkBackedFocusGlow(
         )
     }
 }
+
+/** A loaded picture's own colour, not too dark or light, or null when it can't be read. Call it off the main thread. */
+fun artworkColor(image: Image): Color? = (image as? BitmapImage)?.let { sampleCoverGlow(it.bitmap) }
 
 private fun sampleCoverGlow(bitmap: Bitmap): Color? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || bitmap.config != Bitmap.Config.HARDWARE) {

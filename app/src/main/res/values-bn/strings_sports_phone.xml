@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"ট্যাপ: ম্যাচের তথ্য  ·  চেপে ধরুন: দেখুন"</string>
+    <string name="sportsui_hint_touch_window">"ট্যাপ: ম্যাচের তথ্য  ·  চেপে ধরুন: প্লেয়ারে দেখুন"</string>
+    <string name="sportsui_hold_game_touch">"একটি ম্যাচ চেপে ধরুন, বা খুলে একটি চ্যানেল বাছুন"</string>
+</resources>

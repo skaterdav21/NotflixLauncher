@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">על מה המכשיר הזה מעדכן אותך כש-Nuvio סגור.</string>
+    <string name="alerts_allow">אפשר התראות</string>
+    <string name="alerts_allow_sub">Nuvio מחפש חדשות כל כמה שעות. הבחירות האלה נשארות במכשיר הזה.</string>
+    <string name="alerts_blocked">Android חוסם את ההתראות של Nuvio</string>
+    <string name="alerts_blocked_sub">יש לפתוח את הגדרות Android ולאפשר אותן שם.</string>
+    <string name="alerts_about">על מה לעדכן אותך</string>
+    <string name="alerts_episodes_sub">כשיוצא פרק חדש של סדרה שהפעלת את הפעמון שלה בלוח שנה.</string>
+    <string name="alerts_videos">סרטונים חדשים ב-nuTube</string>
+    <string name="alerts_videos_sub">מהערוצים שנרשמת אליהם.</string>
+    <string name="alerts_channels">ערוצי nuTube</string>
+    <string name="alerts_channels_sub">יש לבחור על אילו ערוצים לעדכן. בלי בחירה, כולם נכללים.</string>
+    <string name="alerts_channels_sign_in">יש להתחבר ל-nuTube כדי לבחור ערוצים.</string>
+    <string name="alerts_reminders_sub">תוכניות שהגדרת להן תזכורת ומשחקים שעומדים להתחיל.</string>
+    <string name="alerts_scores_sub">שערים ותוצאות סופיות של הקבוצות שלך. הם עשויים לאחר בכמה דקות כש-Nuvio סגור. ענפי ספורט עם הרבה נקודות, כמו כדורסל, שולחים רק את התוצאה הסופית.</string>
+    <string name="alerts_scores_hidden">כבוי כל עוד \"הסתרת תוצאות\" פועל בהגדרות הספורט.</string>
+    <string name="alerts_recordings">הקלטות והורדות</string>
+    <string name="alerts_recordings_sub">כשאחת מהן מסתיימת או נכשלת.</string>
+    <string name="alerts_quiet">שעות שקטות</string>
+    <string name="alerts_quiet_sub">ההתראות ממשיכות להגיע, בלי צליל או רטט.</string>
+    <string name="alerts_quiet_from">התחלה</string>
+    <string name="alerts_quiet_to">סיום</string>
+    <string name="alerts_starts_at">מתחיל ב-%1$s</string>
+    <string name="alerts_new_episode">פרק חדש: %1$s</string>
+    <string name="alerts_scored">נקודות ל-%1$s</string>
+    <string name="alerts_final_score">תוצאה סופית</string>
+    <string name="alerts_recording_done">ההקלטה הסתיימה</string>
+    <string name="alerts_recording_failed">ההקלטה נכשלה</string>
+    <string name="alerts_download_done">ההורדה הסתיימה</string>
+</resources>

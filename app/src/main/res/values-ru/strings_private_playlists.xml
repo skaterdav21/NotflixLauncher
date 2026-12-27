@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Отмена"</string>
+    <string name="iptv_private_playlists_title">"Плейлисты этого профиля"</string>
+    <string name="iptv_private_playlists_shared_sub">"Общие с другими профилями. Выберите «Свои», чтобы плейлисты, логины и телегиды этого профиля были только у него."</string>
+    <string name="iptv_private_playlists_own_sub">"Только этот профиль видит свои плейлисты, логины и телегиды, а общие он не видит."</string>
+    <string name="iptv_private_playlists_shared">"Общие"</string>
+    <string name="iptv_private_playlists_own">"Свои"</string>
+    <string name="iptv_private_playlists_to_own_message">"Этот профиль будет видеть только плейлисты и телегиды, добавленные в нём, а другие профили их не увидят ни в Live TV, ни здесь в Настройках. Номера и названия каналов и привязки телегида остаются общими."</string>
+    <string name="iptv_private_playlists_copy">"Свои, начать с копии общих"</string>
+    <string name="iptv_private_playlists_empty">"Свои, начать с пустого списка"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Этот профиль снова увидит общие плейлисты. Добавленные им свои останутся, по-прежнему только для него."</string>
+    <string name="iptv_private_playlists_share">"Использовать общие плейлисты"</string>
+</resources>

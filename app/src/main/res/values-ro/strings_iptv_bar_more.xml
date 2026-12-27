@@ -14,10 +14,7 @@
     <string name="iptv_bar_quick_tab_hint">Fila de sub bară (▼ o deschide)</string>
     <string name="iptv_bar_bell">Clopoțel</string>
     <string name="iptv_bar_bell_hint">Urmărește emisiunea sau pune filmul în Calendar</string>
-    <string name="iptv_bar_tag_live">● ÎN DIRECT</string>
     <string name="iptv_bar_tag_catchup">RELUARE</string>
-    <string name="iptv_bar_tag_paused">LIVE ÎNTRERUPT</string>
-    <string name="iptv_bar_up_next_heading">URMEAZĂ</string>
     <string name="iptv_bar_mv_back_all">Înapoi: toate panourile</string>
     <string name="iptv_bar_mv_hold_full">Ține apăsat OK: tot ecranul</string>
     <string name="iptv_bar_mv_pick_game_again">OK: alege alt meci</string>
@@ -32,4 +29,6 @@
     <string name="iptv_bar_catchup">Reluare</string>
     <string name="iptv_bar_mv_exit">Ieși</string>
     <string name="iptv_bar_tied">la egalitate</string>
+    <string name="iptv_bar_mv_live_tv">"TV ÎN DIRECT"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
 </resources>

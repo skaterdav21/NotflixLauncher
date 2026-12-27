@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google உங்களை உள்நுழைத்தது, ஆனால் Drive அணுகல் அனுமதிக்கப்படவில்லை. மீண்டும் இணைத்து, அனுமதித் திரையில் Google Drive பெட்டியைக் குறிக்கவும்."</string>
+</resources>

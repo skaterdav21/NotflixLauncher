@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Serveris"</string>
+    <string name="music_mx_emby_username">"Naudotojo vardas"</string>
+    <string name="music_mx_emby_password">"Slaptažodis"</string>
+    <string name="music_mx_connecting">"Jungiamasi…"</string>
+    <string name="music_mx_connect">"Prisijungti"</string>
+    <string name="music_mx_cancel">"Atšaukti"</string>
+    <string name="music_mx_open">"Atidaryta"</string>
+    <string name="music_mx_setup">"Sąranka"</string>
+    <string name="music_mx_off">"Išjungta"</string>
+    <string name="music_mx_on">"Įjungta"</string>
+    <string name="music_mx_h_playback">"Atkūrimas"</string>
+    <string name="music_mx_h_downloads">"Atsisiuntimai"</string>
+    <string name="music_mx_h_home">"Pagrindinis"</string>
+    <string name="launcher_mx_save">"Išsaugoti"</string>
+    <string name="launcher_mx_close">"Uždaryti"</string>
+    <string name="music_mx_emby_couldnt_connect">"Nepavyko prisijungti."</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin muzika"</string>
+    <string name="music_mx_emby_intro">"Prisijungia prie jūsų serverio ir rodo jo muzikos albumus Bibliotekoje. Slaptažodis panaudojamas kartą ir neįrašomas; saugomas tik prieigos raktas."</string>
+    <string name="music_mx_emby_connected">"Prisijungta prie %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Jūsų muzika Emby arba Jellyfin serveryje. Šių serverių vaizdo įrašai yra skiltyje „Šaltiniai“; čia pridedama jų muzika."</string>
+    <string name="music_mx_gapless">"Be pauzių"</string>
+    <string name="music_mx_fade">"Perliejimas %1$ds"</string>
+    <string name="music_mx_eq_detail">"Septynių juostų glodintuvas · Muzikos profilis"</string>
+    <string name="music_mx_eq_hint">"Pasirinkite juostą ir reguliuokite mygtukais aukštyn / žemyn · OK atkuria tą juostą"</string>
+    <string name="music_mx_h_sound">"Garsas"</string>
+    <string name="music_mx_h_timer">"Laikmatis"</string>
+    <string name="music_mx_quality_detail">"%1$s · taikoma naujiems atsisiuntimams."</string>
+    <string name="music_mx_folder_title">"Įrašyti kopijas į aplanką"</string>
+    <string name="music_mx_folder_on">"Įjungta · nauji atsisiuntimai kopijuojami ir čia"</string>
+    <string name="music_mx_folder_off">"Išjungta · pasirinkite aplanką, kad atsisiuntimus pasiektumėte ne programoje"</string>
+    <string name="music_mx_folder_stop">"Nebeįrašyti kopijų į aplanką"</string>
+    <string name="music_mx_folder_stop_detail">"Atsisiuntimai lieka programoje. Jau nukopijuoti failai išsaugomi."</string>
+    <string name="launcher_mx_tab_order_hint">"Aukštyn ir žemyn renkasi skirtuką. Paspauskite OK, kad jį paimtumėte, perkelkite ir vėl spauskite OK, kad padėtumėte. Baigę spauskite Atgal."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Pervardyti šoniniame meniu"</string>
+    <string name="launcher_mx_menu_name_title">"Pavadinimas šoniniame meniu"</string>
+    <string name="launcher_mx_use_app_name">"Naudoti programos pavadinimą"</string>
+    <string name="music_mx_disconnect">"Atjungti"</string>
+    <string name="music_mx_timer_minutes">"%1$d min."</string>
+</resources>

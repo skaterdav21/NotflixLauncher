@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"VPN-க்கு வெளியே Live TV"</string>
+    <string name="vpn_iptv_outside_detail">"உங்கள் IPTV வழங்குநரின் சேனல்கள், வழிகாட்டி, கேட்ச்-அப், On Demand நேரடியாக இணையும்; VPN முகவரிகளைத் தடுக்கும் வழங்குநர்களுக்காக. மற்ற அனைத்தும் VPN வழியாகவே செல்லும்."</string>
+    <string name="vpn_iptv_outside_failed">"Live TV அமைப்பைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்."</string>
+</resources>

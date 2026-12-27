@@ -14,30 +14,47 @@ private val BACKUP_AUDIO = Regex("""(?<![\d.])[257]\.[01](?![\d.])""")
 private fun backupNoise(resolutions: String) =
     Regex("""\b(hd|fhd|uhd|sd|4k|8k|hevc|h\.?26[45]|$resolutions|\d{2}\s?fps|backup|bkp|bk|alt|alternate|raw|ᴴᴰ)\b""")
 private val BACKUP_NOISE = backupNoise("1080[pi]?|720p?|2160p?")
+private val BACKUP_QUALITY_4K = Regex("""\b(4k|uhd|2160p?)\b""")
+private val BACKUP_QUALITY_FHD = Regex("""\b(fhd|1080[pi]?)\b""")
+private val BACKUP_QUALITY_HD = Regex("""\b(hd|720p?)\b""")
+private val BACKUP_QUALITY_SD = Regex("""\bsd\b""")
 /** The quality written in a channel's name ("4K", "FHD", "HD", "SD"), or null. */
-internal fun backupQuality(name: String): String? {
+internal fun backupQuality(name: String, matchers: ChannelNameMatchers? = null): String? {
     val n = name.lowercase()
-    fun has(re: String) = Regex(re).containsMatchIn(n)
+    fun contains(pattern: Regex) = matchers?.forText(pattern, n)?.find() ?: pattern.containsMatchIn(n)
     return when {
-        has("""\b(4k|uhd|2160p?)\b""") -> "4K"
-        has("""\b(fhd|1080[pi]?)\b""") -> "FHD"
-        has("""\b(hd|720p?)\b""") || n.contains("ᴴᴰ") -> "HD"
-        has("""\bsd\b""") -> "SD"
+        contains(BACKUP_QUALITY_4K) -> "4K"
+        contains(BACKUP_QUALITY_FHD) -> "FHD"
+        contains(BACKUP_QUALITY_HD) || n.contains("ᴴᴰ") -> "HD"
+        contains(BACKUP_QUALITY_SD) -> "SD"
         else -> null
     }
 }
 
 // Spaces left out, so providers that write it "itv1" and "itv 1" still count as the same channel.
-internal fun backupName(name: String): String = normalizedChannelName(name, BACKUP_NOISE).replace(" ", "")
+internal fun backupName(name: String): String = normalizeBackupName(name) { pattern, value, replacement ->
+    pattern.replace(value, replacement)
+}
 
-private fun normalizedChannelName(name: String, noise: Regex): String {
+/** One set of matchers for a background index build. Matchers belong to this worker. */
+internal fun backupNameNormalizer(): (String) -> String {
+    val matchers = ChannelNameMatchers()
+    return { name ->
+        normalizeBackupName(name) { pattern, value, replacement ->
+            matchers.forText(pattern, value).replaceAll(replacement)
+        }
+    }
+}
+
+private inline fun normalizeBackupName(name: String, replace: (Regex, String, String) -> String): String {
     var s = name.lowercase()
-    s = s.replace(BACKUP_PREFIX, "")
-    s = s.replace(BACKUP_PREFIX_DASH, "")
-    s = s.replace(BACKUP_BRACKETS, " ")
-    s = s.replace(BACKUP_AUDIO, " ")
-    s = s.replace(noise, " ")
-    return s.filter { it.isLetterOrDigit() || it == ' ' }.split(' ').filter { it.isNotBlank() }.joinToString(" ")
+    if (plainStationLabel(s)) return s.replace(" ", "")
+    if (':' in s || '|' in s) s = replace(BACKUP_PREFIX, s, "")
+    if ('-' in s) s = replace(BACKUP_PREFIX_DASH, s, "")
+    if ('[' in s || '(' in s) s = replace(BACKUP_BRACKETS, s, " ")
+    if ('.' in s) s = replace(BACKUP_AUDIO, s, " ")
+    s = replace(BACKUP_NOISE, s, " ")
+    return s.filter { it.isLetterOrDigit() }
 }
 
 private val STATION_NOTE = Regex("""[\[(]([^\])]*)[\])]""")
@@ -46,4 +63,10 @@ private val STATION_NOTE = Regex("""[\[(]([^\])]*)[\])]""")
 internal fun stationNote(name: String): String? =
     STATION_NOTE.findAll(name.lowercase()).map { it.groupValues[1].trim() }
         .firstOrNull { it.isNotBlank() && backupName(it).isNotBlank() }
+
+/** A filtered catalog with zero matches is a real result. An initial empty emission is not. */
+internal fun retireGuideSnapshot(
+    fromCatalog: Boolean, hasSources: Boolean, loadedOnce: Boolean, hasCatalog: Boolean,
+    currentGroup: Boolean,
+) = !hasSources || (loadedOnce && !hasCatalog) || (fromCatalog && currentGroup)
 

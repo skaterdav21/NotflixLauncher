@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Перемещайте вверх и вниз, затем нажмите OK, чтобы поставить"</string>
+    <string name="sidebar_page_hide">"Скрыть из меню"</string>
+    <string name="sidebar_page_hide_default">"Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_discover">"Навигатор переедет в Поиск. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_calendar">"Вернётся сам, когда у ваших сериалов будут новые серии. Полностью выключить можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_live_tv">"Также выключает ряд Live TV на главной и каналы в Поиске. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_sports">"Также выключает напоминания о матчах и счёт. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_on_demand">"Фильмы и сериалы останутся в Поиске. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_recordings">"Записи останутся в Live TV. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hide_downloads">"Загрузки останутся в On Demand и Библиотеке. Вернуть можно в Настройки › Боковая панель"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s больше нет в меню. Вернуть можно в Настройки › Боковая панель."</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV be VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Jūsų IPTV teikėjo kanalai, gidas, pakartojimas ir On Demand jungiasi tiesiogiai, jei teikėjas blokuoja VPN adresus. Visa kita vis tiek eina per VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Nepavyko įrašyti Live TV nustatymo. Bandykite dar kartą."</string>
+</resources>

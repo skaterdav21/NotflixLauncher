@@ -102,6 +102,10 @@ internal fun buildSimklRatingBody(
     return buildJsonObject { put(bucket, JsonArray(listOf(item))) }.toString()
 }
 
+/** Whether anything of the title was watched, so a rating on it says something about taste. */
+internal fun SimklLibraryEntry.watchedSomething(): Boolean =
+    status == SimklListStatus.COMPLETED || watchedEpisodesCount > 0 || !lastWatchedAt.isNullOrBlank()
+
 internal fun simklNotFoundCount(body: String): Int {
     val payload = runCatching { Json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return 0
     val notFound = runCatching { payload["not_found"]?.jsonObject }.getOrNull() ?: return 0

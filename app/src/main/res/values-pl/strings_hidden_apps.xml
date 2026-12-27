@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Brak"</string>
+    <string name="hidden_apps_title">"Ukryte aplikacje"</string>
+    <string name="hidden_apps_desc">"Aplikacje ukryte w rzędzie na ekranie głównym, na stronie Aplikacje lub w szybkich ustawieniach. Wybierz jedną, aby ją znów pokazać."</string>
+    <string name="hidden_apps_dialog_sub">"Gdzie ukryta jest każda aplikacja"</string>
+    <string name="hidden_apps_place_home">"Rząd na ekranie głównym"</string>
+    <string name="hidden_apps_place_page">"Strona Aplikacje"</string>
+    <string name="hidden_apps_place_gear">"Szybkie ustawienia"</string>
+    <string name="hidden_apps_show_everywhere">"Pokazuj wszędzie"</string>
+    <string name="hidden_apps_show_home">"Pokazuj w rzędzie na ekranie głównym"</string>
+    <string name="hidden_apps_show_page">"Pokazuj na stronie Aplikacje"</string>
+    <string name="hidden_apps_show_gear">"Pokazuj w szybkich ustawieniach"</string>
+    <string name="app_action_hide_from_gear">"Ukryj w szybkich ustawieniach"</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"தட்டு: போட்டி விவரம்  ·  அழுத்திப் பிடி: பார்"</string>
+    <string name="sportsui_hint_touch_window">"தட்டு: போட்டி விவரம்  ·  அழுத்திப் பிடி: பிளேயரில் பார்"</string>
+    <string name="sportsui_hold_game_touch">"போட்டியை அழுத்திப் பிடிக்கவும், அல்லது திறந்து சேனலைத் தேர்ந்தெடுக்கவும்"</string>
+</resources>

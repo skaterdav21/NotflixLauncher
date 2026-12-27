@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Feliratok</string>
     <string name="iptv_pl_si_buffered">Pufferelve</string>
     <string name="iptv_pl_si_source">Forrás</string>
+    <string name="iptv_pl_no_channel">"Nincs %1$s csatorna"</string>
+    <string name="iptv_pl_no_sources">"Nincs forrás"</string>
+    <string name="iptv_pl_switching_source">"Forrás váltása…"</string>
+    <string name="iptv_pl_source_failed">"Ezt a forrást nem sikerült lejátszani"</string>
+    <string name="iptv_pl_si_shape_ignored">"(a stream képaránya figyelmen kívül: %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(a stream képaránya)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

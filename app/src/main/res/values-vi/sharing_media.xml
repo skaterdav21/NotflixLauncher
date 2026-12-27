@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Âm thanh và phát lại</string>
+    <string name="sharing_music_audio_quality">Chất lượng âm thanh</string>
+    <string name="sharing_music_autoplay">Tự động phát</string>
+    <string name="sharing_music_skip_silence">Bỏ qua khoảng lặng</string>
+    <string name="sharing_music_playback_speed">Tốc độ phát</string>
+    <string name="sharing_music_fade_seconds">Chuyển bài</string>
+    <string name="sharing_music_equalizer_preset">Bộ chỉnh âm</string>
+    <string name="sharing_music_prefer_addon_sources">Ưu tiên nguồn từ tiện ích</string>
+    <string name="sharing_media_downloads">Tải xuống</string>
+    <string name="sharing_music_download_quality">Chất lượng tải xuống</string>
+    <string name="sharing_music_wifi_only_downloads">Chỉ qua Wi-Fi</string>
+    <string name="sharing_media_video_playback">Phát video</string>
+    <string name="sharing_media_feed_and_layout">Bảng tin và bố cục</string>
+    <string name="sharing_media_tabs">Tab</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Trò chuyện trực tiếp</string>
+</resources>

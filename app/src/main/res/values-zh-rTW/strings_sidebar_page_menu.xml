@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"用上下鍵移動，然後按 OK 放下"</string>
+    <string name="sidebar_page_hide">"從選單隱藏"</string>
+    <string name="sidebar_page_hide_default">"可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_discover">"「探索」會移到「搜尋」中。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_calendar">"當你的影集有新集數即將播出時會自動恢復。可在設定 › 側邊欄中完全關閉"</string>
+    <string name="sidebar_page_hide_live_tv">"同時會關閉首頁上的 Live TV 列和搜尋中的頻道。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_sports">"同時會關閉比賽提醒和比分。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_on_demand">"電影和影集仍會顯示在搜尋中。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_recordings">"「錄影」仍保留在 Live TV 中。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hide_downloads">"「下載」仍保留在 On Demand 和媒體庫中。可在設定 › 側邊欄中恢復"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s 已從選單移除。可在設定 › 側邊欄中恢復。"</string>
+</resources>

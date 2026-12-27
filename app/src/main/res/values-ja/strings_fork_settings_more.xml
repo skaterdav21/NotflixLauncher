@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"サーバー"</string>
+    <string name="music_mx_emby_username">"ユーザー名"</string>
+    <string name="music_mx_emby_password">"パスワード"</string>
+    <string name="music_mx_connecting">"接続しています…"</string>
+    <string name="music_mx_connect">"接続"</string>
+    <string name="music_mx_cancel">"キャンセル"</string>
+    <string name="music_mx_disconnect">"切断"</string>
+    <string name="music_mx_open">"閉じる"</string>
+    <string name="music_mx_setup">"セットアップ"</string>
+    <string name="music_mx_off">"オフ"</string>
+    <string name="music_mx_on">"オン"</string>
+    <string name="music_mx_h_playback">"再生"</string>
+    <string name="music_mx_h_downloads">"ダウンロード"</string>
+    <string name="music_mx_h_home">"ホーム"</string>
+    <string name="launcher_mx_save">"保存"</string>
+    <string name="launcher_mx_close">"閉じる"</string>
+    <string name="music_mx_emby_couldnt_connect">"接続できませんでした。"</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfinの音楽"</string>
+    <string name="music_mx_emby_intro">"サーバーにログインし、音楽アルバムをライブラリに表示します。パスワードは一度使うだけで保存されません。アクセストークンのみ保持します。"</string>
+    <string name="music_mx_emby_connected">"%1$sに接続済み(%2$s)"</string>
+    <string name="music_mx_emby_card">"EmbyまたはJellyfinサーバーの音楽です。動画は「ソース」で追加し、音楽はここで追加します。"</string>
+    <string name="music_mx_gapless">"ギャップレス"</string>
+    <string name="music_mx_fade">"クロスフェード %1$d秒"</string>
+    <string name="music_mx_eq_detail">"7バンドEQ · 音楽プロファイル"</string>
+    <string name="music_mx_eq_hint">"バンドを選んで上/下で調整 · OKでそのバンドをリセット"</string>
+    <string name="music_mx_h_sound">"サウンド"</string>
+    <string name="music_mx_h_timer">"タイマー"</string>
+    <string name="music_mx_quality_detail">"%1$s · 新しいダウンロードに適用されます。"</string>
+    <string name="music_mx_folder_title">"コピーをフォルダに保存"</string>
+    <string name="music_mx_folder_on">"オン · 新しいダウンロードはここにもコピーされます"</string>
+    <string name="music_mx_folder_off">"オフ · フォルダを選ぶと、アプリの外からもダウンロードを使えます"</string>
+    <string name="music_mx_folder_stop">"フォルダへのコピー保存をやめる"</string>
+    <string name="music_mx_folder_stop_detail">"ダウンロードはアプリに残ります。コピー済みのファイルもそのままです。"</string>
+    <string name="launcher_mx_tab_order_hint">"上/下でタブを選びます。OKで持ち上げて移動し、もう一度OKで置きます。終わったら戻るを押します。"</string>
+    <string name="launcher_mx_menu_rename_a11y">"サイドメニューでの名前を変更"</string>
+    <string name="launcher_mx_menu_name_title">"サイドメニューでの名前"</string>
+    <string name="launcher_mx_use_app_name">"アプリの名前を使う"</string>
+    <string name="music_mx_timer_minutes">"%1$d分"</string>
+</resources>

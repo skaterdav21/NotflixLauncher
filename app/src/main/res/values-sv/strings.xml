@@ -225,7 +225,7 @@
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
     <string name="licenses_attributions_title">Licenser och erkännanden</string>
-    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Nuvio TV använder.</string>
+    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Nuvio Launcher använder.</string>
     <string name="licenses_attributions_section_app">APPENS LICENS</string>
     <string name="licenses_attributions_section_data">DATA OCH TJÄNSTER</string>
     <string name="licenses_attributions_section_playback">LICENSER FÖR UPPSPELNING PÅ ANDROID</string>
@@ -262,14 +262,12 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Innehåll och upptäckt</string>
+    <string name="settings_content_discovery">Innehåll &amp; Tillägg</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
-    <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
-    <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
     <string name="tracking_sources_subtitle">Välj varifrån Notflix hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
@@ -316,14 +314,12 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_debug">Felsökning</string>
-    <string name="settings_account_section_subtitle">Konto och synkroniseringsstatus</string>
     <string name="account_stat_addons">tillägg</string>
     <string name="account_stat_plugins">insticksmoduler</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">pågående</string>
     <string name="account_stat_watched">sedd</string>
     <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_integrations_section_subtitle">Hantera tillgängliga integrationer</string>
     <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_mdblist_subtitle">Externa betygskällor</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
@@ -432,7 +428,7 @@
     <string name="auto_skip_outro_sub">Hoppa automatiskt över avslutningar och slutsekvenser i anime.</string>
     <string name="auto_skip_movie_credits">Eftertexter</string>
     <string name="auto_skip_movie_credits_sub">Hoppa över filmens eftertexter automatiskt men behåll scener efter eftertexterna.</string>
-    <string name="skip_movie_credits">Hoppa över eftertexter</string>
+    <string name="skip_movie_credits">Hoppa över texten</string>
     <string name="skip_to_post_credits">Gå till scenen efter eftertexterna</string>
     <string name="playback_auto_frame_rate">Automatisk anpassning av bildfrekvens och upplösning</string>
     <string name="playback_player_internal">Intern</string>
@@ -554,7 +550,7 @@
     <string name="sub_font_serif">Antikva</string>
     <string name="sub_font_mono">Fast bredd</string>
     <string name="sub_font_import">Importera från telefon</string>
-    <string name="sub_font_import_desc">Lägg till ett typsnitt i .ttf- eller .otf-format på högst 10 MB. Importerade typsnitt sparas på den här TV:n.</string>
+    <string name="sub_font_import_desc">Lägg till ett typsnitt i .ttf- eller .otf-format på högst 10 MB. Importerade typsnitt sparas på den här enheten.</string>
     <string name="sub_font_import_qr">Skanna med telefonen för att lägga till ett typsnitt i .ttf- eller .otf-format</string>
     <string name="sub_font_missing">Typsnittet är inte tillgängligt på den här enheten. Standardtypsnittet används.</string>
     <string name="sub_font_remove">Ta bort %1$s</string>
@@ -657,8 +653,6 @@
     <string name="layout_hero_catalogs_sub">Välj en eller flera kataloger för karusellinnehåll.</string>
     <string name="layout_section_content">Innehåll på startsidan</string>
     <string name="layout_section_content_desc">Välj vad som visas på startsidan och i Sök.</string>
-    <string name="layout_section_sidebar">Sidopanel och navigering</string>
-    <string name="layout_section_sidebar_desc">Sidopanelens utseende och var Upptäck visas.</string>
     <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
     <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
     <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>
@@ -1113,20 +1107,11 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Aktivera BUFFER-loggning</string>
     <string name="debug_buffer_logs_subtitle">Skriv regelbundet diagnostik om spelarens buffert till logcat (av som standard).</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuell inloggning</string>
-    <string name="debug_manual_signin_subtitle">Logga in med e-post och lösenord (Supabase-autentisering)</string>
-    <string name="debug_email_placeholder">E-post</string>
-    <string name="debug_password_placeholder">Lösenord</string>
-    <string name="debug_signing_in">Loggar in\u2026</string>
-    <string name="debug_sign_in">Logga in</string>
     <string name="debug_error_dialog_title">Uppspelningsfel</string>
     <string name="debug_error_dialog_subtitle">Ett fel uppstod under uppspelning.\n\nFel: Testsimulerat fel – detta är inte ett riktigt fel. Källan returnerade HTTP 503 (Tjänst ej tillgänglig).</string>
     <string name="debug_dismiss">Avfärda</string>
 
     <!-- ProfileSettingsContent -->
-    <string name="profile_title">Profiler</string>
-    <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
     <string name="profile_manage_button">Hantera profiler</string>
     <string name="profile_manage_title">Hantera profiler</string>
     <string name="profile_manage_subtitle">Välj en profil för att redigera eller byta till den, eller skapa en ny profil</string>
@@ -1538,9 +1523,6 @@
     <string name="account_sign_out_confirm_subtitle">Du behöver logga in igen för att synkronisera biblioteket, uppspelningspositioner, tillägg och insticksmoduler på den här enheten.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logga in</string>
-    <string name="auth_signin_tv_disabled">Det går inte att ange e-postadress och lösenord på TV:n. Fortsätt genom att logga in med QR-kod.</string>
-    <string name="auth_signin_qr_btn">Fortsätt med QR-kod</string>
     <string name="auth_email_hint">Logga in direkt med kontot på din egen server.</string>
     <string name="auth_email_instruction">Ange din e-postadress och ditt lösenord för att fortsätta.</string>
     <string name="auth_email_placeholder">E-postadress</string>
@@ -1596,7 +1578,7 @@
     <string name="auth_qr_manual_instruction">Eller gå till %1$s och ange</string>
     <string name="auth_qr_refresh">Uppdatera QR-koden</string>
     <string name="auth_qr_continue_without_account">Fortsätt utan konto</string>
-    <string name="auth_qr_connected">Ditt konto är anslutet på denna TV.</string>
+    <string name="auth_qr_connected">Ditt konto är anslutet på den här enheten.</string>
     <string name="auth_qr_synced_data">Dina synkroniserade data</string>
     <string name="auth_qr_generating">Skapar QR-kod…</string>
     <string name="auth_qr_unavailable">QR-koden är inte tillgänglig. Uppdatera för att försöka igen.</string>
@@ -1607,23 +1589,8 @@
     <string name="auth_qr_terms_link">villkoren</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generera synkkod</string>
-    <string name="sync_generate_subtitle">Skapa en PIN-kod för att skydda din synkkod. Dela koden med dina andra enheter.</string>
-    <string name="sync_generate_code_label">Din synkkod</string>
-    <string name="sync_generate_instruction">Ange denna kod och din PIN-kod på din andra enhet för att länka dem.</string>
-    <string name="sync_generate_done">Klar</string>
-    <string name="sync_generate_pin_label">Välj en PIN-kod (4–8 tecken)</string>
-    <string name="sync_generate_pin_placeholder">Ange PIN-kod</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Länka enhet</string>
-    <string name="sync_claim_subtitle">Ange synkkoden och PIN-koden från din andra enhet för att länka denna enhet.</string>
-    <string name="sync_claim_success">Enheten har länkats. Dina tillägg och insticksmoduler synkroniseras nu.</string>
-    <string name="sync_claim_done">Klar</string>
-    <string name="sync_claim_code_label">Synkkod</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN-kod</string>
-    <string name="sync_claim_pin_placeholder">Ange PIN-kod</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Den här profilen använder huvudprofilens insticksmoduler. Ändra dem i huvudprofilen.</string>
@@ -1695,13 +1662,7 @@
     <string name="update_latest_version">Du använder den senaste versionen.</string>
     <string name="update_unknown_sources">Tillåt installation från okända källor för att fortsätta.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
     <string name="account_sign_in_description">Logga in för att synkronisera bibliotek, uppspelningspositioner, tillägg och insticksmoduler mellan enheter. När Trakt inte är anslutet synkroniseras biblioteket med Notflix Sync. Uppspelningspositionerna kan synkroniseras med antingen Trakt eller Notflix Sync.</string>
-    <string name="account_sync_code_title">Synkkod</string>
-    <string name="account_sync_code_description">Synkronisera mellan enheter utan att skapa ett konto.</string>
-    <string name="account_linked_devices">Länkade enheter (%1$d)</string>
-    <string name="account_no_linked_devices">Inga länkade enheter</string>
-    <string name="account_unlink">Avlänka</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laddar avsnittsbetyg...</string>
@@ -1710,18 +1671,7 @@
     <string name="ratings_season_summary">Säsong %1$d - %2$d avsnitt</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Utforska</string>
-    <string name="discover_load_more">Ladda fler</string>
     <string name="discover_loading">Laddar...</string>
-    <string name="discover_filter_type">Typ</string>
-    <string name="discover_filter_catalog">Katalog</string>
-    <string name="discover_filter_genre">Genre</string>
-    <string name="discover_select_catalog">Välj</string>
-    <string name="discover_genre_default">Standard</string>
-    <string name="discover_empty_no_catalog_title">Välj en katalog</string>
-    <string name="discover_empty_no_catalog_subtitle">Välj en katalog att utforska</string>
-    <string name="discover_empty_no_content_title">Inget innehåll hittades</string>
-    <string name="discover_empty_no_content_subtitle">Prova en annan genre eller katalog</string>
 
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Totalt antal tillägg: %1$d</string>
@@ -1749,7 +1699,6 @@
     <string name="nav_series">Serier</string>
     <string name="nav_settings">Inställningar</string>
     <string name="action_select">Välj</string>
-    <string name="settings_rounded_ui">Rundat gränssnitt</string>
 
     <string name="update_close">Stäng</string>
     <string name="update_open_settings">Öppna inställningar</string>
@@ -1998,25 +1947,10 @@
     <string name="usenet_fallback">Byt Usenet-källa automatiskt</string>
     <string name="usenet_fallback_description">Om en Usenet-ström inte fungerar provas andra Usenet-källor i tur och ordning upp till det valda antalet försök. Detta gäller bara Usenet.</string>
     <string name="random_episode_title">Slumpa avsnitt</string>
-    <string name="layout_random_episode_sub">Spela upp avsnitt från valfri serie i slumpmässig ordning. Slumpningen pausas om du stänger av funktionen.</string>
-    <string name="random_episode_unwatched">Osedda avsnitt</string>
-    <string name="random_episode_include_watched">Alla avsnitt</string>
-    <string name="random_episode_empty_subtitle">Det finns inga avsnitt att slumpa.</string>
-    <string name="random_episode_caught_up">Du har sett alla avsnitt. Välj Alla avsnitt för att se dem igen.</string>
-    <string name="random_episode_loading">Läser in avsnitt…</string>
-    <string name="shuffle_starting">Startar slumpningen…</string>
-    <string name="shuffle_choose_episodes">Välj vilka avsnitt som ska spelas upp i slumpmässig ordning.</string>
-    <string name="shuffle_preview_title">Ditt avsnitt</string>
-    <string name="shuffle_play_episode">Spela upp avsnittet</string>
-    <string name="shuffle_again">Slumpa igen</string>
-    <string name="shuffle_only_episode">Det här är det enda avsnittet i ditt urval.</string>
-    <string name="shuffle_artwork_hidden">Bilden är dold för att undvika att avslöja handlingen</string>
     <string name="shuffle_stop">Stoppa slumpningen</string>
     <string name="shuffle_enabled_all">Slumpning på · Alla avsnitt</string>
     <string name="shuffle_enabled_unwatched">Slumpning på · Osedda avsnitt</string>
     <string name="shuffle_disabled">Slumpning av</string>
-    <string name="shuffle_save_failed">Det gick inte att ändra inställningen för slumpning. Försök igen.</string>
-    <string name="shuffle_change_selection">Välj avsnitt</string>
     <string name="shuffle_badge">Slumpning av avsnitt är aktiverad</string>
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Synkronisera undertexter automatiskt</string>
@@ -2027,7 +1961,7 @@
     <string name="autosync_tolerance_value">%1$d ms</string>
     <string name="autosync_thorough_title">Grundlig sökning vid automatisk synkronisering</string>
     <string name="autosync_thorough_description">Jämför fler undertexter och inbäddade spår för att hitta en bättre träff före synkroniseringen. Om alternativet är av används den första säkra träffen. Bara tillförlitliga träffar används i båda fallen.</string>
-    <string name="autosync_label_synced">Automatiskt synkroniserad</string>
+    <string name="autosync_label_synced">Autosynkad</string>
     <string name="autosync_status_title">Status för automatisk synkronisering</string>
     <string name="autosync_status_synced">Synkroniserad</string>
     <string name="autosync_status_not_needed">Behövs inte</string>
@@ -2509,7 +2443,7 @@
     <string name="appearance_launcher_artwork">Appens ikon och banner</string>
     <string name="appearance_launcher_artwork_subtitle">Välj hur Notflix ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
-    <string name="ambient_mode_subtitle">Visa bilder från dina kataloger när TV:n inte används</string>
+    <string name="ambient_mode_subtitle">Visa bilder från dina kataloger eller egna foton när TV:n inte används</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
     <string name="ambient_mode_timeout">Starta efter</string>
     <string name="ambient_mode_timeout_subtitle">Välj hur länge TV:n ska vara inaktiv innan bilderna visas</string>
@@ -2721,24 +2655,12 @@
     <string name="library_empty_simkl_not_auth_subtitle">Anslut ditt Simkl-konto i inställningarna för att se ditt Simkl-bibliotek.</string>
 
     <!-- AccountScreen -->
-    <string name="account_signin_create_title">Logga in / Skapa konto</string>
-    <string name="account_signin_create_desc">Använd e-post och lösenord för att skapa eller logga in på ditt konto.</string>
-    <string name="account_generate_sync_desc">Skapa en kod på denna enhet så att andra enheter kan länka till den.</string>
-    <string name="account_enter_sync_desc">Länka denna enhet till en annan enhet med en synkkod.</string>
-    <string name="account_signed_in_as">Inloggad som</string>
-    <string name="account_generate_sync_signed_in_desc">Skapa en kod så att andra enheter kan synkronisera med detta konto.</string>
-    <string name="account_unknown_device">Okänd enhet</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Länkar…</string>
-    <string name="sync_generate_generating">Genererar…</string>
-    <string name="sync_generate_code_btn">Generera kod</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
     <string name="search_no_results_subtitle">Försök söka med andra nyckelord</string>
-    <string name="discover_disabled_title">Utforska är inaktiverat</string>
-    <string name="discover_disabled_subtitle">Aktivera Utforska i layoutinställningarna.</string>
 
     <!-- Library -->
     <string name="library_list_create_dialog_title">Skapa lista</string>
@@ -2899,7 +2821,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerkontroller</string>
     <string name="cd_seek_bar">Spolningsreglage</string>
-    <string name="cd_unlink">Avlänka</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt-logotyp</string>
     <string name="cd_trakt_qr">QR-kod för aktivering av Trakt</string>
@@ -2914,7 +2835,6 @@
     <string name="cd_nuvio">Notflix</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Inloggad</string>
     <string name="debug_generate_description">Debug-genererat %1$s objekt #%2$d</string>
     <string name="debug_generate_result_failed">Misslyckades: %1$s</string>
     <string name="debug_generate_library_result_added">Lade till %1$d objekt i biblioteket</string>
@@ -3242,7 +3162,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Utan CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Utan REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Använd NuvioTV:s inbyggda spelare</string>
+    <string name="playback_player_internal_desc">Använd Nuvio Launchers inbyggda spelare</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">Fullständiga källor: %1$d · Noder: %2$d</string>
     <string name="player_torrent_buffered_status">%1$s buffrat · %2$s · %3$s</string>
@@ -3553,10 +3473,10 @@
     <string name="library_server_title_unsupported">Titlar från medieservern kan inte läggas till i det här biblioteket. Aktivera Använd metadata från tillägg för servern om du vill spara dem här.</string>
     <string name="library_source_servers">Servrar</string>
     <string name="library_servers_empty_title">Inga bibliotek har valts</string>
-    <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll och upptäckt → Medieservrar.</string>
+    <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll &amp; Tillägg → Medieservrar.</string>
     <string name="library_server_load_failed">Det gick inte att läsa in %1$s</string>
     <string name="plex_add_description">Logga in med en kod på plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Länka den här tv:n till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
+    <string name="plex_sign_in_subtitle">Länka den här enheten till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
     <string name="servers_code_starting">Hämtar en kod…</string>
     <string name="plex_code_instructions">Öppna %1$s på telefonen eller datorn, logga in på Plex och ange den här koden.</string>
     <string name="plex_code_waiting">Väntar på att koden ska anges…</string>
@@ -3574,7 +3494,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Frånkopplad</string>
     <string name="plex_reach_relay_detail">Plex Relay begränsar videokvaliteten</string>
-    <string name="plex_reach_offline_detail">Kan inte nås från den här tv:n</string>
+    <string name="plex_reach_offline_detail">Kan inte nås från den här enheten</string>
     <string name="plex_users_title">Välj en Plex Home-användare</string>
     <string name="plex_users_subtitle">Vem tittar på %1$s?</string>
     <string name="plex_user_admin">Administratör</string>
@@ -3588,7 +3508,7 @@
     <string name="silo_address_subtitle">Ange adressen du använder för att öppna Silo i en webbläsare.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Söker efter Silo…</string>
-    <string name="silo_code_subtitle">Godkänn den här tv:n på %1$s från telefonen eller datorn.</string>
+    <string name="silo_code_subtitle">Godkänn den här enheten på %1$s från telefonen eller datorn.</string>
     <string name="silo_code_instructions">Skanna koden eller öppna adressen på en enhet där du är inloggad och ange koden.</string>
     <string name="silo_code_waiting">Väntar på godkännande…</string>
     <string name="silo_code_denied">Inloggningen nekades.</string>
@@ -4165,4 +4085,107 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Spela upp trailern i den utökade bakgrunden när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
     <string name="sub_on_rewind">Undertexter vid tillbakaspolning</string>
     <string name="sub_on_rewind_desc">När undertexter är avstängda visas de vid ett hopp bakåt på upp till en minut tills du är tillbaka där du var</string>
+    <string name="cd_in_library">"I biblioteket"</string>
+    <string name="library_added_to_status">"Tillagd i %1$s"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" följer ikonfärgen"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"På: ordet LAUNCHER i startanimationen får ikonens färger"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Av: ordet LAUNCHER i startanimationen är vitt"</string>
+    <string name="settings_content_discovery_addons_list_subtitle">"Installera, ta bort och ordna dina tillägg"</string>
+    <string name="settings_content_discovery_section_sources">"Källor"</string>
+    <string name="layout_hide_calendar">"Dölj kalendern"</string>
+    <string name="layout_hide_calendar_sub">"Ta bort Kalender från sidofältet."</string>
+    <string name="layout_show_premieres_in_cw">"Visa premiärer i Fortsätt titta"</string>
+    <string name="layout_show_premieres_in_cw_sub">"Visa första avsnittet av nya serier i ditt bibliotek i Fortsätt titta."</string>
+    <string name="layout_show_library_badge">"Visa märket \"I biblioteket\""</string>
+    <string name="layout_show_library_badge_sub">"Markera posters för titlar i ditt bibliotek med ett bokmärke."</string>
+    <string name="stream_info_dolby_vision">"Dolby Vision"</string>
+    <string name="search_placeholder_live">"Sök kanaler och program"</string>
+    <string name="search_placeholder_on_demand">"Sök i On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Sök kanaler, program och On Demand"</string>
+    <string name="search_start_subtitle_live">"Skriv ett kanalnamn, nummer eller program"</string>
+    <string name="search_start_subtitle_on_demand">"Skriv namnet på en film eller serie"</string>
+    <string name="search_no_results_live">"Inga kanaler eller program hittades"</string>
+    <string name="search_no_results_on_demand">"Inget hittades i On Demand"</string>
+    <string name="search_no_results_live_on_demand">"Inga kanaler, program eller On Demand hittades"</string>
+    <string name="autosync_status_partial">"Delvis synkad"</string>
+    <string name="autosync_status_disabled">"Avstängd"</string>
+    <string name="subtitle_sync_panel_title">"Undertextsynk"</string>
+    <string name="subtitle_sync_force_audio">"Synka mot ljudet"</string>
+    <string name="subtitle_sync_force_audio_desc">"Ignorera de inbäddade undertexterna och matcha den här undertexten mot dialogen"</string>
+    <string name="subtitle_sync_use_embedded">"Synka mot inbäddade undertexter"</string>
+    <string name="subtitle_sync_use_embedded_desc">"Gå tillbaka till tidsinställningen som matchats mot undertexterna i videon"</string>
+    <string name="subtitle_sync_disable">"Stäng av autosynk"</string>
+    <string name="subtitle_sync_disable_desc">"Visa undertexten med dess ursprungliga tidsinställning"</string>
+    <string name="subtitle_sync_enable">"Slå på autosynk"</string>
+    <string name="subtitle_sync_enable_desc">"Synka undertexten igen"</string>
+    <string name="subtitle_sync_stat_source">"Synkad mot"</string>
+    <string name="subtitle_sync_source_embedded">"Inbäddade undertexter"</string>
+    <string name="subtitle_sync_source_audio">"Ljud"</string>
+    <string name="subtitle_sync_stat_offset">"Aktuell förskjutning"</string>
+    <string name="subtitle_sync_stat_offset_kept">"Uppmätt förskjutning (ej tillämpad)"</string>
+    <string name="subtitle_sync_stat_speed">"Hastighetskorrigering"</string>
+    <string name="subtitle_sync_stat_segments">"Delar med olika förskjutning"</string>
+    <string name="subtitle_sync_stat_coverage">"Matchade rader"</string>
+    <string name="subtitle_sync_stat_user_delay">"Din fördröjning"</string>
+    <string name="player_subtitles_turned_on">"Undertexter på"</string>
+    <string name="player_subtitles_turned_off">"Undertexter av"</string>
+    <string name="music_downloads_channel_name">"Musiknedladdningar"</string>
+    <string name="music_party_channel_name">"Musikfest"</string>
+    <string name="music_settings_detail_hide_explicit">"Hoppa över låtar märkta som stötande i spellistor, blandning, radio och kön. Låtar som en källa inte märker spelas ändå."</string>
+    <string name="music_settings_hide_explicit">"Dölj stötande låtar"</string>
+    <string name="player_zoom_both">"Zooma"</string>
+    <string name="player_zoom_height">"Höjd"</string>
+    <string name="player_zoom_position_horizontal">"Horisontell position"</string>
+    <string name="player_zoom_position_vertical">"Vertikal position"</string>
+    <string name="player_zoom_remember">"Kom ihåg zoom för varje serie"</string>
+    <string name="player_zoom_remember_sub">"Nästa avsnitt öppnas med den zoom du valt. Filmer sparas också."</string>
+    <string name="player_zoom_reset">"Återställ zoom"</string>
+    <string name="player_zoom_title">"Manuell zoom"</string>
+    <string name="player_zoom_unavailable_tunneling">"Manuell zoom är inte tillgänglig när tunneling är på"</string>
+    <string name="player_zoom_width">"Bredd"</string>
+    <string name="vod_downloads_title">"Nedladdningar"</string>
+    <string name="youtube_continue_unavailable">"Det gick inte att öppna den här YouTube-videon just nu."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Fortsätt titta på startsidan"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Visa videor du påbörjat på YouTube-sidan i en egen rad på Nuvios startsida."</string>
+    <string name="ambient_mode_music_subtitle">"Låt skärmsläckaren starta medan musik spelas i bakgrunden"</string>
+    <string name="ambient_mode_music_title">"Skärmsläckare under musik"</string>
+    <string name="youtube_continue_watching">"Fortsätt titta - nuTube"</string>
+    <string name="youtube_continue_watching_video">"YouTube-video"</string>
+    <string name="player_mark_link_not_working">"Markera som död länk"</string>
+    <string name="player_mark_dead_title">"Markera som död länk?"</string>
+    <string name="player_mark_dead_message">"Länken markeras som död på den här enheten. Den försvinner från källistan och automatisk uppspelning med Bästa kvalitet hoppar över den framöver. Det går inte att ångra på den här enheten."</string>
+    <string name="player_mark_dead_confirm">"Markera som död"</string>
+    <string name="dead_link_title">"Länken fungerar inte"</string>
+    <string name="dead_link_body">"Videon är mycket kortare än titeln borde vara, så den verkar vara en platshållare. Den väljs inte igen."</string>
+    <string name="dead_link_play_next_best">"Spela nästa bästa träff"</string>
+    <string name="dead_link_keep_watching">"Fortsätt titta"</string>
+    <string name="stream_play_best">Bästa källan  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Valt för den här enheten: spelar %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet cirka %2$s Mbit/s</string>
+    <string name="stream_picked_up_to_1080p">upp till 1080p</string>
+    <string name="stream_picked_and">%1$s och %2$s</string>
+    <string name="detail_finding_best_source">Letar efter bästa källan…</string>
+    <string name="detail_ring_bell_long">Slå på klockan: nya avsnitt på startsidan och i din kalender</string>
+    <string name="poster_menu_ring_bell">Meddela om nya avsnitt</string>
+    <string name="hero_view_details">Visa detaljer</string>
+    <string name="cw_dialog_not_today">Inte idag</string>
+    <string name="cw_dialog_not_today_desc">Tillbaka på startsidan i morgon.</string>
+    <string name="search_still_searching">Söker fortfarande…</string>
+    <string name="search_looking_on_demand">Går igenom dina On Demand-filmer och -serier</string>
+    <string name="player_no_previous_video">Ingen tidigare video</string>
+    <string name="player_no_next_video">Ingen nästa video</string>
+    <string name="setup_adb_connect_intro">Använd parkopplingsadressen och koden under Utvecklaralternativ → Trådlös felsökning → Parkoppla enhet med parkopplingskod och anslut sedan med adressen på huvudskärmen för Trådlös felsökning (porten är en annan). Byt ut PORT nedan mot den anslutningsporten.</string>
+    <string name="setup_adb_wireless">Trådlös felsökning (Android 11 och senare)</string>
+    <string name="setup_adb_network">Nätverksfelsökning (äldre tv-apparater, många Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Kanaler skapade av raderna på startsidan, samlingsmappar och bibliotekslistor: de spelar en titel efter en annan, som direktsänd tv</string>
+    <string name="home_poster_dialog_subtitle">Åtgärder för titeln</string>
+    <string name="trakt_unaired_hidden">Dold</string>
+    <string name="profile_pin_unlock_action">Lås upp</string>
+    <string name="subtitle_on">På</string>
+    <string name="livetv_guide_filter_unknown_help">Slå på Ta med okända språk i kanalfiltren för att visa strömmar utan språkmärkning.</string>
+    <string name="settings_integrations_subtitle">Dina spårningskonton och tjänsterna som Nuvio fungerar med</string>
+    <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
+    <string name="profile_title">Profiler</string>
+    <string name="settings_account_section_subtitle">Konto och synkroniseringsstatus</string>
+    <string name="settings_integration">Integrationer</string>
 </resources>

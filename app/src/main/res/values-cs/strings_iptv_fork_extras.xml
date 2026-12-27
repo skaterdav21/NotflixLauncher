@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">Optimalizace nahrávek</string>
     <string name="main_settings_search_title">Hledat v nastavení</string>
     <string name="main_settings_search_hint">Zadejte název nastavení nebo klíčové slovo</string>
-    <string name="main_settings_search_submit">Hledat</string>
     <string name="main_settings_search_empty">Nebylo nalezeno žádné nastavení.</string>
 </resources>

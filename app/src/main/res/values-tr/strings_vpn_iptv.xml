@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Canlı TV VPN dışında"</string>
+    <string name="vpn_iptv_outside_detail">"IPTV sağlayıcının kanalları, rehberi, geriye dönük yayını ve İsteğe Bağlı içeriği, VPN adreslerini engelleyen sağlayıcılar için doğrudan bağlanır. Diğer her şey yine VPN\'den geçer."</string>
+    <string name="vpn_iptv_outside_failed">"Canlı TV ayarı kaydedilemedi. Yeniden dene."</string>
+</resources>

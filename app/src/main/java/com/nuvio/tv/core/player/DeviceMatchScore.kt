@@ -33,7 +33,7 @@ internal object DeviceMatchScore {
         // Instant: cached on a debrid service, or a direct link that plays straight away.
         val cached = stream.clientResolve?.isCached
         score += when {
-            cached == true -> 40.0
+            cached == true || EarlyAutoPlay.isReady(stream) -> 40.0
             cached == false -> 0.0
             // A plain link nobody checked can be a placeholder that plays but isn't the film (a debrid
             // "Not ready yet" video): below a link confirmed cached, above one that's unknown.

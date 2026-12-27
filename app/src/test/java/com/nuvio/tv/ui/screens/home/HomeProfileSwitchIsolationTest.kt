@@ -89,6 +89,25 @@ class HomeProfileSwitchIsolationTest {
     }
 
     @Test
+    fun `catalog reconciliation keeps a Details change after the observer took its snapshot`() =
+        runTest(mainDispatcherRule.dispatcher) {
+            withViewModel(newViewModel(profileManagerMock())) { vm ->
+                val holder = vm.watchedSeriesStateHolder
+                holder.loadFromDisk(1)
+                holder.update(setOf("tt_catalog", "tt_old"))
+                val snapshot = holder.fullyWatchedSeriesIds.value
+                vm.cwBadgeEpisodeCache["series:tt_catalog"] = setOf(1 to 1)
+                holder.updateIdsWithValidation(setOf("tt_old", "tt_details"), 1) { it - "tt_old" + "tt_details" }
+
+                val result = vm.reconcileFullyWatchedFromLocalItems(snapshot, emptyList(), listOf("tt_catalog"), 1)
+
+                assertEquals(setOf("tt_details"), result)
+                assertEquals(result, holder.fullyWatchedSeriesIds.value)
+                assertTrue(holder.isSeriesValidationFresh("tt_catalog"))
+            }
+        }
+
+    @Test
     fun `CW disk-snapshot restore publishes nothing once another profile is active, before Home's switch handler runs`() =
         runTest(mainDispatcherRule.dispatcher) {
             val activeProfileId = QueuedSwitchProfileFlow(1)
@@ -327,7 +346,7 @@ class HomeProfileSwitchIsolationTest {
     fun `episode shuffle resets on profile switch and pairs profile 2 settings with profile 2 watched map`() =
         runTest(mainDispatcherRule.dispatcher) {
             val activeProfileId = MutableStateFlow(1)
-            val profilesFlow = MutableStateFlow(EpisodeShuffleProfile(profileId = 1, available = false))
+            val profilesFlow = MutableStateFlow(EpisodeShuffleProfile(profileId = 1))
             val watchedItems = MutableStateFlow(listOf(WatchedItem("show1", "series", "Show 1", 1, 1, 100L)))
             val viewModel = newViewModel(
                 profileManagerMock(activeProfileId, MutableStateFlow(false)),
@@ -386,7 +405,7 @@ class HomeProfileSwitchIsolationTest {
     private suspend fun HomeViewModel.cancelScope() { viewModelScope.coroutineContext[Job]?.cancelAndJoin() }
 
     private fun shuffleProfile(profileId: Int) = EpisodeShuffleProfile(
-        profileId, available = true, shows = mapOf("show1" to EpisodeShuffleSettings(enabled = true, includeWatched = false))
+        profileId, shows = mapOf("show1" to EpisodeShuffleSettings(enabled = true, includeWatched = false))
     )
 
     private fun awaitRealTime(block: suspend () -> Unit) = runBlocking { withTimeout(5_000) { block() } }
@@ -434,7 +453,7 @@ class HomeProfileSwitchIsolationTest {
     private fun newViewModel(
         profileManager: ProfileManager,
         cwEnrichmentCache: ContinueWatchingEnrichmentCache = mockk(relaxed = true) { every { cacheCleared } returns MutableStateFlow(0) },
-        episodeShuffleStore: EpisodeShuffleStore = mockk(relaxed = true) { every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(1, false)) },
+        episodeShuffleStore: EpisodeShuffleStore = mockk(relaxed = true) { every { profiles } returns MutableStateFlow(EpisodeShuffleProfile(1)) },
         watchProgressRepository: WatchProgressRepository = defaultWatchProgressRepository(),
         dismissedNextUpKeys: Flow<Set<String>> = MutableStateFlow(emptySet()),
         watchProgressSource: MutableStateFlow<WatchProgressSource> = MutableStateFlow(WatchProgressSource.NUVIO_SYNC),
@@ -474,11 +493,14 @@ class HomeProfileSwitchIsolationTest {
             mockk<SimklSyncRepository>(relaxed = true) { every { state } returns MutableStateFlow(SimklSyncState()) },
             mockk(relaxed = true),
             mockk<ServerCatalog>(relaxed = true) { every { addons } returns MutableStateFlow(emptyList()) },
-            mockk<CalendarRepository>(relaxed = true) {
+            homeLiveRows = emptyHomeLiveRows(),
+            calendarRepository = mockk<CalendarRepository>(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())
             },
-            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true)
+            trailerPlayerPool = mockk(relaxed = true),
+            backgroundTrailerController = mockk(relaxed = true),
+            metaPreviewEnricher = mockk(relaxed = true)
         ).also {
             it.startupGracePeriodActive = false
             it.currentTmdbSettings = TmdbSettings(enabled = false)

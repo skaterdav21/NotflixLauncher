@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Visningsstatistik</string>
     <string name="watch_stats_entry_detail">Sete totaler og visningsaktivitet efter profil</string>
     <string name="watch_stats_track">Spor visningsaktivitet</string>
-    <string name="watch_stats_track_detail">Gem afspilningstal og visningstid på dette TV for alle profiler. Slået fra som standard.</string>
+    <string name="watch_stats_track_detail">Gem afspilningstal og visningstid på denne enhed for alle profiler. Slået fra som standard.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Tjekker profiladgang…</string>
     <string name="watch_stats_pin_required">PIN påkrævet</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Indlæser statistik…</string>
     <string name="watch_stats_read_failed">Kunne ikke indlæse statistik.</string>
     <string name="watch_stats_watched_totals">Samlet set i alt</string>
-    <string name="watch_stats_watched_detail">Fra denne profils sete historik på dette TV. Trakt- eller Simkl-historik kan være ufuldstændig her.</string>
+    <string name="watch_stats_watched_detail">Fra denne profils sete historik på denne enhed. Trakt- eller Simkl-historik kan være ufuldstændig her.</string>
     <string name="watch_stats_movies">Film set</string>
     <string name="watch_stats_episodes">Episoder set</string>
     <string name="watch_stats_shows">Serier set</string>
-    <string name="watch_stats_activity">Visningsaktivitet på dette TV</string>
+    <string name="watch_stats_activity">Visningsaktivitet på denne enhed</string>
     <string name="watch_stats_paused">Sporing er slået fra. Tidligere sporet aktivitet er stadig tilgængelig.</string>
     <string name="watch_stats_no_activity">Ingen visningsaktivitet registreret for denne periode.</string>
     <string name="watch_stats_live_time">Live TV-tid</string>

@@ -132,7 +132,9 @@ class FolderDetailViewModel @Inject constructor(
     // M68: the KIDS folder follows the same TMDB variant as the Home rows when a key is available.
     internal val integrationConfig: com.nuvio.tv.data.local.NotflixIntegrationConfig =
         com.nuvio.tv.data.local.NotflixIntegrationConfig { com.nuvio.tv.data.local.NotflixIntegrationCredentials() },
-    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
+    val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
+    private val discoverFolders: com.nuvio.tv.core.discover.DiscoverFolderSupport? = null
 ) : ViewModel() {
 
     /** M63: el botón Reproducir de la tarjeta respeta el mismo ajuste de autoarranque que Inicio. */
@@ -281,6 +283,19 @@ class FolderDetailViewModel @Inject constructor(
             hiddenTitlesRepository.show(undo.profileId, undo.key)
         }
     }
+
+    /** The Discover tile this page shows, if it is one. */
+    private val discoverSliceId: String? get() = discoverFolders?.sliceId(collectionId, folderId)
+    val discoverSliceSaved: kotlinx.coroutines.flow.Flow<Boolean>?
+        get() = discoverSliceId?.let { id -> discoverFolders?.isSaved(id) }
+
+    fun toggleDiscoverSlice() {
+        val id = discoverSliceId ?: return
+        viewModelScope.launch { discoverFolders?.toggleSaved(id) }
+    }
+
+    internal suspend fun discoverVisible(items: List<MetaPreview>): List<MetaPreview> =
+        if (discoverSliceId != null) discoverFolders?.withoutSeen(items) ?: items else items
 
     internal val hasAllTab: Boolean
         get() {

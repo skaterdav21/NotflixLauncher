@@ -7,7 +7,9 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.livetv.ui.RowGroupOption
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -24,7 +26,8 @@ class HomeRowsSetupViewModel @Inject constructor(
     private val layoutPrefs: LayoutPreferenceDataStore,
     private val syncService: HomeCatalogSettingsSyncService,
     choices: HomeRowChoices,
-    private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences
+    private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences,
+    private val profiles: com.nuvio.tv.core.profile.ProfileManager
 ) : ViewModel() {
 
     /** Rows from a playlist's group or category are named with the playlist (a switch in Reorder Home Catalogs). */
@@ -33,6 +36,24 @@ class HomeRowsSetupViewModel @Inject constructor(
 
     fun setPlaylistNames(on: Boolean) {
         viewModelScope.launch { prefs.updateSettings { it.copy(homeRowPlaylistNames = on) } }
+    }
+
+    /** The Live TV row built into Home (tucked above the top row): its settings, and whether this profile shows it. */
+    val liveSettings: StateFlow<LiveTvSettings> = prefs.settings
+        .stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
+    val liveRowShown: StateFlow<Boolean> = combine(prefs.settings, profiles.activeProfileId) { s, id -> id !in s.homeRowHiddenProfiles }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    /** Your own channel groups, as id and name. */
+    val customGroups: StateFlow<List<Pair<String, String>>> = prefs.userState.map { u -> u.customGroups.map { it.id to it.name } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    fun updateLive(change: (LiveTvSettings) -> LiveTvSettings) {
+        viewModelScope.launch { prefs.updateSettings(change) }
+    }
+
+    fun toggleLiveRow() {
+        val id = profiles.activeProfileId.value
+        updateLive { it.copy(homeRowHiddenProfiles = if (id in it.homeRowHiddenProfiles) it.homeRowHiddenProfiles - id else it.homeRowHiddenProfiles + id) }
     }
 
     val rows: StateFlow<List<HomeLiveRow>> = homeRows.rows

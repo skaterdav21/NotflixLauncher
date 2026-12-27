@@ -67,6 +67,7 @@ class UpdateViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(UpdateUiState())
     val uiState: StateFlow<UpdateUiState> = _uiState.asStateFlow()
     private var updateCheckJob: Job? = null
+    private var downloadJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -91,6 +92,8 @@ class UpdateViewModel @Inject constructor(
                 checkForUpdates(force = false, showNoUpdateFeedback = false)
             }
         }
+        // Fork: again on waking from standby, and an install at standby (UpdateOnWake).
+        viewModelScope.launch { UpdateOnWake.watch(context, updatePreferences, downloadStore) { checkForUpdates(force = false, showNoUpdateFeedback = false) } }
     }
 
     fun checkForUpdates(force: Boolean, showNoUpdateFeedback: Boolean) {
@@ -114,7 +117,7 @@ class UpdateViewModel @Inject constructor(
             // M54: with the Notflix presentation active the check reads the Notflix repository, and
             // an unpublished one returns null instead of falling back to NuvioTV.
             val notflixActive = appearanceSnapshot.isNotflixActive()
-            val result = updateRepository.getLatestUpdate(channel, notflixActive)
+            val result = updateRepository.getLatestUpdate(channel, notflixActive, manual = force)
             currentCoroutineContext().ensureActive()
             updatePreferences.setLastCheckAtMs(System.currentTimeMillis())
 
@@ -141,13 +144,14 @@ class UpdateViewModel @Inject constructor(
                         }
                         return@onSuccess
                     }
-                    val remoteNewer = VersionUtils.isRemoteNewer(update.tag, BuildConfig.VERSION_NAME)
+                    val remoteNewer = downloadStore.isNewer(update.tag) ||
+                        (force && channel == UpdateChannel.STABLE && update.returnsToStable)
                     val downloadedFile = if (remoteNewer) downloadStore.downloadedFileFor(update) else null
                     // The release just installed carries the notes the "updated" banner can show.
                     val installedUpdate = _uiState.value.installedUpdate?.let { installed ->
                         if (installed.tag == update.tag) update else installed
                     }
-                    if (remoteNewer && downloadedFile == null && update.tag != dismissedTag && !BuildConfig.IS_DEBUG_BUILD) {
+                    if (remoteNewer && !update.returnsToStable && downloadedFile == null && update.tag != dismissedTag && !BuildConfig.IS_DEBUG_BUILD) {
                         UpdateJobService.scheduleCheckNow(context, manual = force)
                     }
                     val shouldShow = UpdateBannerPolicy.shouldShow(
@@ -262,10 +266,12 @@ class UpdateViewModel @Inject constructor(
         if (state.updateChannel == channel) return
 
         updateCheckJob?.cancel()
+        downloadJob?.cancel()
         UpdateJobService.cancelIdleInstall(context)
         _uiState.update {
             it.copy(
                 updateChannel = channel,
+                showOptimizedInstallNotice = false,
                 isChecking = false,
                 update = null,
                 isUpdateAvailable = false,
@@ -279,8 +285,9 @@ class UpdateViewModel @Inject constructor(
             )
         }
         viewModelScope.launch {
-            downloadStore.clear()
             updatePreferences.setUpdateChannel(channel)
+            downloadStore.clear()
+            if (_uiState.value.updateChannel != channel) return@launch
             if (!BuildConfig.IS_DEBUG_BUILD) {
                 checkForUpdates(force = true, showNoUpdateFeedback = false)
             }
@@ -290,7 +297,8 @@ class UpdateViewModel @Inject constructor(
     fun downloadUpdate() {
         val update = _uiState.value.update ?: return
 
-        viewModelScope.launch {
+        downloadJob?.cancel()
+        downloadJob = viewModelScope.launch {
             _uiState.update {
                 it.copy(
                     isDownloading = true,
@@ -310,6 +318,8 @@ class UpdateViewModel @Inject constructor(
                 }
             }
 
+            currentCoroutineContext().ensureActive()
+            if (_uiState.value.update != update) return@launch
             result
                 .onSuccess { file ->
                     _uiState.update {

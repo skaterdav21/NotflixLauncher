@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">সেভ</string>
+    <string name="live_tv_list_channels_title">"তালিকা চ্যানেল"</string>
+    <string name="live_tv_list_channels_description">"তালিকা চ্যানেল আপনার বেছে নেওয়া তালিকার শিরোনামগুলো একের পর এক চালায়, লাইভ টিভির মতো। সিরিজের পরের পর্ব চলে।"</string>
+    <string name="live_tv_list_channel_new">"নতুন তালিকা চ্যানেল"</string>
+    <string name="live_tv_list_channel_edit">"তালিকা চ্যানেল সম্পাদনা করুন"</string>
+    <string name="live_tv_list_channel_name_hint">"চ্যানেলের নাম (ঐচ্ছিক)"</string>
+    <string name="live_tv_list_channel_lists_heading">"এই চ্যানেলের তালিকা"</string>
+    <string name="live_tv_list_channel_loading_lists">"আপনার তালিকা খোঁজা হচ্ছে…"</string>
+    <string name="live_tv_list_channel_no_lists">"কোনো তালিকা পাওয়া যায়নি। ক্যাটালগসহ একটি অ্যাডন ইনস্টল করুন বা একটি কালেকশন তৈরি করুন।"</string>
+    <string name="live_tv_list_channel_delete">"চ্যানেল মুছুন"</string>
+    <string name="live_tv_list_channel_none">"এখনও কোনো তালিকা চ্যানেল নেই"</string>
+    <string name="live_tv_list_channel_summary">"%1$dটি তালিকা"</string>
+    <string name="live_tv_list_finding">"%1$s-এর জন্য স্ট্রিম খোঁজা হচ্ছে…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox %1$s ডাউনলোড করছে…"</string>
+    <string name="live_tv_list_unavailable_reason">"এই চ্যানেল চালানো যায়নি: %1$s"</string>
 </resources>

@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">אופטימיזציה של הקלטות</string>
     <string name="main_settings_search_title">חיפוש הגדרות</string>
     <string name="main_settings_search_hint">הזנת שם הגדרה או מילת מפתח</string>
-    <string name="main_settings_search_submit">חיפוש</string>
     <string name="main_settings_search_empty">לא נמצאו הגדרות.</string>
 </resources>

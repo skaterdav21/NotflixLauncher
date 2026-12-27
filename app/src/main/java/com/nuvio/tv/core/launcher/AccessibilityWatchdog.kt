@@ -73,7 +73,7 @@ internal object AccessibilityWatchdog {
         val app = context.applicationContext
         // With this app as the Home app the override does nothing but cost frame time; leave it off
         // unless a mapped remote button needs it. Look again once the mappings are read instead of guessing.
-        if (LauncherSetup.isDefaultHome(app)) {
+        if (LauncherSetup.isDefaultHome(app) && !WakeHomeRecovery.enabled(app)) { // Wake-up Recovery needs the service
             when (HomeOverridePolicy.buttonsNeedService()) {
                 null -> { scheduleRetry(app, 2_000L); return false }
                 false -> return false

@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
@@ -11,6 +11,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.towardEnd
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
@@ -41,26 +43,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Icon
-import androidx.tv.material3.IconButton
-import androidx.tv.material3.IconButtonDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.roundToInt
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.NuvioStepButton
+import com.nuvio.tv.ui.components.skinShape
 
 /**
  * Manual zoom (adapted from TuvoraTV, GPL-3.0): width, height and position on top of the aspect mode, one D-pad row per
@@ -104,8 +107,11 @@ internal fun VideoZoomDialog(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(520.dp)
-                        .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinPanel(
+                            RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg),
+                            border = null,
+                            kind = SkinPanelKind.OVER_VIDEO
+                        )
                         .padding(NuvioTheme.spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 ) {
@@ -119,6 +125,7 @@ internal fun VideoZoomDialog(
                                 text = stringResource(R.string.player_zoom_title),
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = NuvioTheme.colors.TextPrimary,
+                                modifier = Modifier.spokenHeading(),
                             )
                             Text(
                                 text = VideoZoomPolicy.scaleLabel(zoom),
@@ -165,21 +172,13 @@ internal fun VideoZoomDialog(
                         onIncrease = { onAdjust(VideoZoomAxis.PanY, +1) },
                     )
                     Spacer(Modifier.size(NuvioTheme.spacing.xs))
-                    Card(
+                    NuvioPlayerCard(
                         onClick = onReset,
-                        modifier = Modifier.mobileTap(onClick = { onReset() }).fillMaxWidth(),
-                        colors = CardDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        ),
-                        border = CardDefaults.border(
-                            focusedBorder = androidx.tv.material3.Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.xl),
-                            ),
-                        ),
-                        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl)),
-                        scale = CardDefaults.scale(focusedScale = 1.01f),
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(NuvioTheme.radii.xl),
+                        fill = NuvioTheme.colors.BackgroundCard,
+                        focusFill = NuvioTheme.colors.FocusBackground,
+                        lift = 1.01f
                     ) {
                         Text(
                             text = stringResource(R.string.player_zoom_reset),
@@ -207,8 +206,7 @@ private fun ZoomRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -219,48 +217,30 @@ private fun ZoomRow(
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.weight(1f),
         )
-        ZoomStepButton(icon = Icons.Default.Remove, onClick = onDecrease, modifier = decreaseModifier)
+        ZoomStepButton(icon = Icons.Default.Remove, spokenLabel = "$label, ${stringResource(R.string.cd_decrease)}", onClick = onDecrease, modifier = decreaseModifier)
         Box(
             modifier = Modifier
                 .widthIn(min = 96.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(skinShape(NuvioTheme.skin.parts.overlayCorner))
                 .background(Color.White.copy(alpha = 0.12f))
                 .padding(horizontal = 10.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = value, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1)
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White,
+                maxLines = 1,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, // Said again after each step
+            )
         }
-        ZoomStepButton(icon = Icons.Default.Add, onClick = onIncrease)
+        ZoomStepButton(icon = Icons.Default.Add, spokenLabel = "$label, ${stringResource(R.string.cd_increase)}", onClick = onIncrease)
     }
 }
 
-/** D-pad focus must be unmistakable on TV: brighter fill AND a focus-ring border. */
 @Composable
-private fun ZoomStepButton(icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .size(NuvioTheme.spacing.xxl)
-            .onFocusChanged { focused = it.isFocused }
-            .then(
-                if (focused) {
-                    Modifier.border(2.dp, NuvioTheme.colors.FocusRing, RoundedCornerShape(10.dp))
-                } else {
-                    Modifier
-                },
-            ),
-        colors = IconButtonDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.16f),
-            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-            contentColor = Color.White,
-            focusedContentColor = Color.White,
-        ),
-        shape = IconButtonDefaults.shape(shape = RoundedCornerShape(10.dp)),
-    ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(NuvioTheme.spacing.lg))
-    }
-}
+private fun ZoomStepButton(icon: ImageVector, spokenLabel: String, onClick: () -> Unit, modifier: Modifier = Modifier) =
+    NuvioStepButton(icon, spokenLabel, onClick, modifier, focusFill = NuvioTheme.colors.FocusBackground)
 
 private fun percent(value: Float): String = "${(value * 100).roundToInt()}%"
 

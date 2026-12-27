@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Le fournisseur a refusé le flux (HTTP %1$s) : limite du compte atteinte, compte expiré ou bloqué</string>
+    <string name="iptv_player_err_not_found">Flux introuvable (HTTP 404). Essayez un autre format de flux dans les réglages de la playlist</string>
+    <string name="iptv_player_err_too_many">Trop de connexions sur ce compte (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Erreur du serveur du fournisseur (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Le fournisseur n\'envoie pas correctement cette chaîne pour le moment</string>
+    <string name="iptv_player_err_unreachable">Impossible de joindre le fournisseur pour le moment</string>
+    <string name="iptv_player_err_no_stream">Le fournisseur n\'a pas le flux de cette chaîne pour le moment</string>
+    <string name="iptv_player_err_protected">Cette chaîne est protégée et n\'a pas pu être déverrouillée</string>
+    <string name="iptv_player_err_cant_play">Cet appareil n\'a pas pu lire l\'image ou le son de cette chaîne</string>
+    <string name="iptv_player_err_not_playing">Cette chaîne ne fonctionne pas pour le moment</string>
+    <string name="iptv_player_err_ended">Flux terminé</string>
+    <string name="iptv_player_err_catchup_nothing">Le rattrapage n\'a pas démarré : le fournisseur n\'a rien envoyé pour cette émission</string>
+    <string name="iptv_player_err_catchup_stopped">Le fournisseur a cessé d\'envoyer cette émission. Réessayez ou passez à un autre moment</string>
+    <string name="iptv_player_err_recording_stopped">La lecture de cet enregistrement s\'est arrêtée</string>
+    <string name="iptv_player_err_addon_damaged">Les données de l\'add-on pour cette chaîne sont endommagées. Mettez à jour la playlist.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s n\'a pas de lien pour le moment. Réessayez plus tard ou choisissez une autre chaîne.</string>
+    <string name="iptv_player_err_addon_unreachable">Impossible de joindre l\'add-on de %1$s. Si c\'est une application sur cet appareil (comme CNCVerse Bridge), ouvrez-la et réessayez.</string>
+    <string name="iptv_player_err_addon_no_answer">L\'add-on de %1$s n\'a pas répondu. Si c\'est une application sur cet appareil (comme CNCVerse Bridge), vérifiez qu\'elle est lancée, puis réessayez.</string>
+    <string name="iptv_player_err_list_gone">La chaîne n\'existe plus</string>
+    <string name="iptv_player_err_list_empty">Aucun titre n\'a pu être chargé depuis ses listes</string>
+    <string name="iptv_player_err_list_no_stream">Aucun flux lisible trouvé pour %1$s</string>
+    <string name="iptv_player_err_list_idle">La chaîne ne diffuse rien</string>
+    <string name="iptv_player_err_source_not_ready">Cette source n\'est pas prête (pas en cache sur votre service debrid)</string>
+</resources>

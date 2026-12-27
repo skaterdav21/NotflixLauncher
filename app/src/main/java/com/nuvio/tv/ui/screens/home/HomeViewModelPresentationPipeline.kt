@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import android.util.Log
+import com.nuvio.tv.core.performance.unlessPerformanceMode
 import kotlinx.coroutines.CancellationException
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -109,7 +110,8 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
             layoutPreferenceDataStore.catalogAddonNameEnabled
         ) { layout, heroCatalogKeys, heroSectionEnabled, (posterLabelsEnabled, modernPosterLabelsEnabled), catalogAddonNameEnabled ->
             CoreLayoutPrefs(
-                layout = layout,
+                // Fork: a phone always shows Modern, whatever layout the TV uses (Classic and Grid are made for the remote).
+                layout = if (com.nuvio.tv.mobile.MobileMode.isPhoneDevice(appContext)) com.nuvio.tv.domain.model.HomeLayout.MODERN else layout,
                 heroCatalogKeys = heroCatalogKeys,
                 heroSectionEnabled = heroSectionEnabled,
                 posterLabelsEnabled = posterLabelsEnabled,
@@ -135,9 +137,9 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
     }
 
     val focusedBackdropPrefsFlow = combine(
-        layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled,
+        layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode(),
         layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds,
-        layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled,
+        layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode(),
         layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted,
         layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget
     ) { expandEnabled, expandDelaySeconds, trailerEnabled, trailerMuted, trailerPlaybackTarget ->
@@ -694,6 +696,7 @@ private suspend fun HomeViewModel.fetchExternalMetaOutcome(item: MetaPreview): E
     }
 
 private fun HomeViewModel.prefetchDetailMeta(item: MetaPreview) {
+    if (com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value) return
     if (!backgroundMetaPrefetchedIds.add(item.id)) return
     // Live TV fork: On Demand / saved cards ask with their matched title's id (none: no request).
     val lookupId = addonLookupId(item.id) ?: return

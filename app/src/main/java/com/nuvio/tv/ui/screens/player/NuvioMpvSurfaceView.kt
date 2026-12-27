@@ -42,11 +42,23 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             }
         }
         override fun eventProperty(property: String) = Unit
-        override fun eventProperty(property: String, value: Long) = Unit
+        override fun eventProperty(property: String, value: Long) {
+            // Fork: 4K green borders on the Google TV Streamer (MpvWideFrameDirectFix.kt).
+            if (property == MpvWideFrameDirectFix.PROPERTY) {
+                wideFrameFix.onVideoWidth(
+                    value,
+                    direct = hardwareDecodeMode == MpvHardwareDecodeMode.HARDWARE_DIRECT && !hi10pGnextSoftwareFallbackActive,
+                    directValue = hardwareDecodeMode.toMpvHwdecValue()
+                )
+            }
+        }
         override fun eventProperty(property: String, value: Boolean) = Unit
         override fun eventProperty(property: String, value: String) = Unit
         override fun eventProperty(property: String, value: Double) = Unit
         override fun eventProperty(property: String, value: MPVNode) = Unit
+    }
+    private val wideFrameFix = MpvWideFrameDirectFix { value ->
+        post { runCatching { mpv.setPropertyString("hwdec", value) } }
     }
 
     fun consumePlaybackFailure(): String? = playbackFailure.getAndSet(null)
@@ -423,6 +435,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
 
     fun applyHardwareDecodeMode(mode: MpvHardwareDecodeMode) {
         hardwareDecodeMode = mode
+        wideFrameFix.reset()
         if (!initialized || hi10pGnextSoftwareFallbackActive) return
         runCatching {
             mpv.setPropertyString("hwdec", mode.toMpvHwdecValue())
@@ -1143,6 +1156,9 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         mpv.observeProperty(MPV_SUB_TEXT_PROPERTY, MPV.mpvFormat.MPV_FORMAT_STRING)
         MPV_WATCH_STATS_PLAYBACK_PROPERTIES.forEach { property ->
             mpv.observeProperty(property, MPV.mpvFormat.MPV_FORMAT_FLAG)
+        }
+        if (MpvWideFrameDirectFix.AFFECTED) {
+            mpv.observeProperty(MpvWideFrameDirectFix.PROPERTY, MPV.mpvFormat.MPV_FORMAT_INT64)
         }
     }
 

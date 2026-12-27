@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="zero">"%1$d أغنية"</item>
+        <item quantity="one">"أغنية واحدة"</item>
+        <item quantity="two">"أغنيتان"</item>
+        <item quantity="few">"%1$d أغانٍ"</item>
+        <item quantity="many">"%1$d أغنية"</item>
+        <item quantity="other">"%1$d أغنية"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="zero">"%1$d مجلد"</item>
+        <item quantity="one">"مجلد واحد"</item>
+        <item quantity="two">"مجلدان"</item>
+        <item quantity="few">"%1$d مجلدات"</item>
+        <item quantity="many">"%1$d مجلدًا"</item>
+        <item quantity="other">"%1$d مجلد"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="zero">"%1$d مقطع · تابع من حيث توقفت"</item>
+        <item quantity="one">"مقطع واحد · تابع من حيث توقفت"</item>
+        <item quantity="two">"مقطعان · تابع من حيث توقفت"</item>
+        <item quantity="few">"%1$d مقاطع · تابع من حيث توقفت"</item>
+        <item quantity="many">"%1$d مقطعًا · تابع من حيث توقفت"</item>
+        <item quantity="other">"%1$d مقطع · تابع من حيث توقفت"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="zero">"%1$d مقطع · التي تعود إليها دائمًا"</item>
+        <item quantity="one">"مقطع واحد · الذي تعود إليه دائمًا"</item>
+        <item quantity="two">"مقطعان · اللذان تعود إليهما دائمًا"</item>
+        <item quantity="few">"%1$d مقاطع · التي تعود إليها دائمًا"</item>
+        <item quantity="many">"%1$d مقطعًا · التي تعود إليها دائمًا"</item>
+        <item quantity="other">"%1$d مقطع · التي تعود إليها دائمًا"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="zero">"%1$d قائمة تشغيل · على هذا الجهاز وYouTube Music"</item>
+        <item quantity="one">"قائمة تشغيل واحدة · على هذا الجهاز وYouTube Music"</item>
+        <item quantity="two">"قائمتا تشغيل · على هذا الجهاز وYouTube Music"</item>
+        <item quantity="few">"%1$d قوائم تشغيل · على هذا الجهاز وYouTube Music"</item>
+        <item quantity="many">"%1$d قائمة تشغيل · على هذا الجهاز وYouTube Music"</item>
+        <item quantity="other">"%1$d قائمة تشغيل · على هذا الجهاز وYouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="zero">"%1$d فنان · الذين تتابعهم على YouTube Music"</item>
+        <item quantity="one">"فنان واحد · الذي تتابعه على YouTube Music"</item>
+        <item quantity="two">"فنانان · اللذان تتابعهما على YouTube Music"</item>
+        <item quantity="few">"%1$d فنانين · الذين تتابعهم على YouTube Music"</item>
+        <item quantity="many">"%1$d فنانًا · الذين تتابعهم على YouTube Music"</item>
+        <item quantity="other">"%1$d فنان · الذين تتابعهم على YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="zero">"%1$d مقطع · %2$s · يعمل دون اتصال"</item>
+        <item quantity="one">"مقطع واحد · %2$s · يعمل دون اتصال"</item>
+        <item quantity="two">"مقطعان · %2$s · يعمل دون اتصال"</item>
+        <item quantity="few">"%1$d مقاطع · %2$s · تعمل دون اتصال"</item>
+        <item quantity="many">"%1$d مقطعًا · %2$s · تعمل دون اتصال"</item>
+        <item quantity="other">"%1$d مقطع · %2$s · تعمل دون اتصال"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s على هذا الجهاز"</string>
+    <string name="music_downloads_size_free">"%1$s متاحة"</string>
+    <string name="music_downloads_active_and_saved">"قيد التنزيل: %1$d · على هذا الجهاز: %2$d"</string>
+    <string name="music_emby_page_title">"موسيقى Emby"</string>
+    <string name="music_emby_reading_albums">"جارٍ قراءة ألبوماتك…"</string>
+    <string name="music_emby_reading_tracks">"جارٍ قراءة المقاطع…"</string>
+    <string name="music_emby_albums_error">"تعذرت قراءة الألبومات."</string>
+    <string name="music_emby_album_error">"تعذرت قراءة هذا الألبوم."</string>
+    <string name="music_emby_no_albums">"لا توجد ألبومات موسيقية على هذا الخادم. تأكد من مشاركة المكتبة مع مستخدمك."</string>
+    <string name="music_emby_no_tracks">"لا يحتوي هذا الألبوم على مقاطع."</string>
+    <string name="music_webdav_root">"مكتبة الموسيقى"</string>
+    <string name="music_webdav_folder">"مجلد"</string>
+    <string name="music_webdav_folder_error">"تعذرت قراءة هذا المجلد."</string>
+    <string name="music_gemini_suggestions_on">"الاقتراحات مفعّلة"</string>
+    <string name="music_gemini_suggestions_off">"الاقتراحات متوقفة"</string>
+    <string name="music_gemini_paste_first">"الصق مفتاح Gemini API أولًا."</string>
+    <string name="music_gemini_add_first">"أضف مفتاح Gemini API أولًا."</string>
+    <string name="music_gemini_key_saved">"تم حفظ مفتاح Gemini."</string>
+    <string name="music_gemini_key_removed">"تمت إزالة مفتاح Gemini."</string>
+    <string name="music_gemini_nothing_playable">"لم يُرجع Gemini أي شيء قابل للتشغيل هذه المرة."</string>
+    <string name="music_gemini_updated">"تم تحديث اقتراحات Gemini."</string>
+    <string name="music_gemini_failed">"تعذر الحصول على اقتراحات Gemini."</string>
+    <string name="music_gemini_cleared">"تم مسح الاقتراحات."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="zero">"%1$d اقتراح جاهز؛ وتعذر العثور على %2$d."</item>
+        <item quantity="one">"اقتراح واحد (%1$d) جاهز؛ وتعذر العثور على %2$d."</item>
+        <item quantity="two">"اقتراحان (%1$d) جاهزان؛ وتعذر العثور على %2$d."</item>
+        <item quantity="few">"%1$d اقتراحات جاهزة؛ وتعذر العثور على %2$d."</item>
+        <item quantity="many">"%1$d اقتراحًا جاهزًا؛ وتعذر العثور على %2$d."</item>
+        <item quantity="other">"%1$d اقتراح جاهز؛ وتعذر العثور على %2$d."</item>
+    </plurals>
+    <string name="music_local_needs_access">"يلزم الوصول إلى التخزين للبحث عن ملفات الموسيقى."</string>
+    <string name="music_local_scan_failed">"فشل فحص الموسيقى المحلية."</string>
+    <string name="music_source_download">"تنزيل"</string>
+    <string name="music_source_addon">"إضافة"</string>
+    <string name="music_lyrics_none">"لم يتم العثور على كلمات لهذا المقطع."</string>
+    <string name="music_quality_low">"منخفضة"</string>
+    <string name="music_quality_medium">"متوسطة"</string>
+    <string name="music_quality_high">"عالية"</string>
+    <string name="music_quality_low_detail">"~96 kbps · يوفر البيانات"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"أفضل المتاح"</string>
+    <string name="music_lossless_via">"مخرج يدعم الصوت بلا فقدان: %1$s"</string>
+    <string name="music_lossless_no">"المخرج الحالي لا يستطيع نقل الصوت بلا فقدان"</string>
+    <string name="music_output_usb">"صوت USB"</string>
+    <string name="music_output_wired">"مخرج سلكي"</string>
+    <string name="music_output_dock">"قاعدة التوصيل"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"جاهز للتشغيل"</string>
+</resources>

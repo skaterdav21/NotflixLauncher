@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import android.widget.Toast
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
@@ -35,6 +37,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.InstalledAppCard
+import com.nuvio.tv.ui.components.fittedCardWidth
+import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.underMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -51,9 +56,10 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
     // The Home Apps row's size and orientation (Settings → Launcher): as wide as a poster and, when portrait, as tall
-    // as one, so the tiles here match Home's rather than being small banners.
+    // as one, so the tiles here match Home's rather than being small banners. Home's Small stops at Compact here: every
+    // tile on this page has its name under it.
     val landscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
-    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * (if (landscape) 1.5f else 1f)
+    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.coerceAtLeast(com.nuvio.tv.core.apps.AppsRowSize.COMPACT.widthDp).dp * (if (landscape) 1.5f else 1f)
     val tileAspect = if (landscape) null else 2f / 3f
     val menuShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu = true)
     // Pills show every name in full: one height, and as wide as the longest name needs (fewer to a row).
@@ -108,19 +114,15 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     Column(
         Modifier
             .fillMaxSize()
+            .menuReturn()
             .padding(top = 28.dp, start = 48.dp, end = 48.dp)
     ) {
-        Text(
-            text = stringResource(R.string.apps_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.TextPrimary
-        )
         if (hiddenCount > 0) {
             Text(
                 text = androidx.compose.ui.res.pluralStringResource(R.plurals.apps_hidden_note, hiddenCount, hiddenCount),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.besideMenuPill(28.dp).padding(top = 4.dp)
             )
         }
         if (apps.isEmpty()) {
@@ -133,11 +135,14 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                 )
             }
         } else {
+            BoxWithConstraints {
+            // A pill stays as wide as the longest name needs.
+            val cellWidth = if (pills) pillWidth else fittedCardWidth(maxWidth, gridCellWidth, TILE_GAP)
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
-                columns = GridCells.FixedSize(gridCellWidth),
-                contentPadding = PaddingValues(top = 18.dp, bottom = 40.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                columns = GridCells.FixedSize(cellWidth),
+                contentPadding = PaddingValues(top = if (hiddenCount > 0) 18.dp else underMenuPill(46.dp) - 28.dp, bottom = 40.dp),
+                horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 state = gridState,
                 modifier = Modifier
@@ -159,18 +164,19 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                     InstalledAppCard(
                         app = app,
                         loadImage = viewModel::image,
-                        onClick = { viewModel.launch(app) },
+                        onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName })) viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         moving = move.carrying == app.packageName,
                         modifier = Modifier.focusRequester(requesterFor(app.packageName)),
                         // Hidden from the Home row: still here so it can be shown again.
                         dimmed = app.hidden,
-                        width = if (pills) pillWidth else tileWidth,
+                        width = if (pills) pillWidth else tileWidth * (cellWidth / gridCellWidth),
                         menu = true,
                         bannerAspect = tileAspect,
                         pillHeight = if (pills) PILL_HEIGHT else null
                     )
                 }
+            }
             }
         }
     }
@@ -179,10 +185,9 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
         if (index < 0) actionsFor = null else com.nuvio.tv.ui.components.InstalledAppActionsDialog(
             app = app,
             canMove = apps.size > 1,
-            onOpen = { viewModel.launch(app) },
             onMove = {
                 move.pickUp(app.packageName)
-                Toast.makeText(context, R.string.app_move_hint, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
             },
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },
@@ -198,3 +203,6 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
 
 /** The Apps page's pills: one height, with a small logo, whatever their width. */
 private val PILL_HEIGHT = 52.dp
+
+/** Between two tiles in a line. */
+private val TILE_GAP = 16.dp

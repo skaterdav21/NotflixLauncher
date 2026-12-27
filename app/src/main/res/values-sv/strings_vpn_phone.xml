@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Lägg till från din telefon"</string>
+    <string name="vpn_phone_send">"Skicka till TV"</string>
+    <string name="vpn_phone_add_detail">"Skanna en QR-kod och välj sedan WireGuard .conf, OpenVPN .ovpn eller ZIP med certifikat i telefonen"</string>
+    <string name="vpn_phone_dialog_title">"Lägg till en VPN-profil från telefonen"</string>
+    <string name="vpn_phone_steps">"1. Anslut telefonen till samma Wi‑Fi som TV:n.\n2. Skanna koden med telefonens kamera.\n3. Välj filen och tryck på Skicka till TV:n."</string>
+    <string name="vpn_phone_no_network">"Anslut TV:n till ditt Wi‑Fi eller nätverk hemma för att lägga till en VPN-profil från telefonen."</string>
+    <string name="vpn_phone_waiting">"Väntar på din telefon…"</string>
+    <string name="vpn_phone_received_tv">"Profilen är mottagen. Sparar…"</string>
+    <string name="vpn_phone_title">"Lägg till en VPN-profil"</string>
+    <string name="vpn_phone_heading">"Skicka en VPN-profil till TV:n"</string>
+    <string name="vpn_phone_instructions">"Välj en WireGuard .conf, en OpenVPN .ovpn eller en ZIP med certifikat från din VPN-leverantör. TV:n kontrollerar den och sparar den krypterad."</string>
+    <string name="vpn_phone_choose">"Välj en fil"</string>
+    <string name="vpn_phone_received">"Skickad. Titta på TV:n."</string>
+    <string name="vpn_phone_too_large">"Filen är för stor. VPN-profiler är mindre än 1 MB."</string>
+    <string name="vpn_phone_nothing">"Välj en fil först."</string>
+    <string name="vpn_phone_private_note">"Filen innehåller dina VPN-nycklar. Den går direkt till TV:n och sparas ingen annanstans."</string>
+</resources>

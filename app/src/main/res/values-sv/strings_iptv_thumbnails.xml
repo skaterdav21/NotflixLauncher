@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Miniatyrer vid spolning</string>
     <string name="playback_section_seek_thumbnails_desc">Förhandsvisningsbilder ovanför spolningslisten medan du spolar</string>
     <string name="iptv_thumbs_title">Miniatyrer vid spolning</string>
-    <string name="iptv_thumbs_subtitle">Visar en förhandsvisningsbild ovanför spolningslisten medan du spolar. Bilderna görs på den här TV:n från själva videon</string>
-    <string name="iptv_thumbs_works_on">\"Fungerar på: filmer och serier i huvudspelaren (inklusive strömmade HLS-länkar), dina inspelningar, sportrepriser och höjdpunkter, catch-up, och att spola tillbaka Live TV (pausbufferten).\\nCatch-up: bilderna kommer från delen som sparats med Snabbare hopp i catch-up, eller direkt från leverantören för strömmad (HLS) catch-up.\\nFungerar inte på: torrents, DASH-länkar eller skyddade strömmar.\"</string>
+    <string name="iptv_thumbs_subtitle">Visar en förhandsvisningsbild ovanför spolningslisten medan du spolar. Bilderna görs på den här enheten från själva videon</string>
+    <string name="iptv_thumbs_works_on">"Fungerar på: filmer och serier i huvudspelaren (inklusive strömmade HLS-länkar), dina inspelningar, sportrepriser och höjdpunkter, catch-up, och att spola tillbaka Live TV (pausbufferten).\nCatch-up: bilderna kommer från delen som sparats med Snabbare hopp i catch-up, eller direkt från leverantören för strömmad (HLS) catch-up.\nFungerar inte på: torrents, DASH-länkar eller skyddade strömmar."</string>
     <string name="iptv_thumbs_low_memory_note">Den här enheten har begränsat minne. Miniatyrer kan orsaka hack. Om de gör det pausas de av sig själva och spolningslisten säger det.</string>
     <string name="iptv_thumbs_include_4k">Inkludera 4K och HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Gör också miniatyrer för 4K- och HDR-videor. Startar på för enheter med gott om minne och av för enklare enheter, men du kan slå på den var som helst och prova. 4K-miniatyrer kan hacka eller inte fungera på enklare enheter, och använder mer data. Bilder av HDR-videor kan se urtvättade ut. Strömmade länkar använder sin minsta version, så det här spelar sällan någon roll för dem</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Den här videons format kan inte göra miniatyrer på den här enheten</string>
     <string name="iptv_thumbs_msg_open_failed">Den här videon kunde inte öppnas för miniatyrer</string>
     <string name="iptv_thumbs_msg_catchup_stream">Inga miniatyrer för den här catch-up-strömmen</string>
-    <string name="iptv_thumbs_msg_one_decoder">Inga miniatyrer: den här TV:n behöver sin enda videoavkodare för videon</string>
+    <string name="iptv_thumbs_msg_one_decoder">Inga miniatyrer: den här enheten behöver sin enda videoavkodare för videon</string>
+    <string name="iptv_thumbs_msg_4k_off">4K-miniatyrer av i inställningarna</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Sökminiatyrer pausade för att hålla uppspelningen smidig (lite minne)</string>
+    <string name="iptv_thumbs_msg_youtube">Inga miniatyrer för YouTube-videor</string>
+    <string name="iptv_thumbs_seekr_key">API-nyckel för Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Visar färdiga bilder från seekr.tv när de finns, även för torrents. Kräver din egen kostnadsfria nyckel från seekr.tv. Seekr ser vilka titlar du spelar</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr godtog inte nyckeln eller kunde inte nås</string>
 </resources>

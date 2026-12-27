@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Hozzáadás a telefonodról"</string>
+    <string name="vpn_phone_send">"Küldés a TV-re"</string>
+    <string name="vpn_phone_add_detail">"Olvass be egy QR-kódot, majd a telefonodon válaszd ki a WireGuard .conf, az OpenVPN .ovpn vagy a tanúsítvány ZIP fájlt"</string>
+    <string name="vpn_phone_dialog_title">"VPN-profil hozzáadása a telefonodról"</string>
+    <string name="vpn_phone_steps">"1. Csatlakoztasd a telefonod a TV-vel azonos Wi‑Fi-re.\n2. Olvasd be a kódot a telefon kamerájával.\n3. Válaszd ki a fájlt, és koppints a Küldés a TV-re gombra."</string>
+    <string name="vpn_phone_no_network">"Csatlakoztasd ezt a TV-t az otthoni Wi‑Fi-re vagy hálózatra, hogy VPN-profilt adhass hozzá a telefonodról."</string>
+    <string name="vpn_phone_waiting">"Várakozás a telefonodra…"</string>
+    <string name="vpn_phone_received_tv">"Profil megérkezett. Mentés…"</string>
+    <string name="vpn_phone_title">"VPN-profil hozzáadása"</string>
+    <string name="vpn_phone_heading">"VPN-profil küldése a TV-re"</string>
+    <string name="vpn_phone_instructions">"Válassz WireGuard .conf, OpenVPN .ovpn vagy tanúsítvány ZIP fájlt a VPN-szolgáltatódtól. A TV ellenőrzi, és titkosítva menti."</string>
+    <string name="vpn_phone_choose">"Fájl választása"</string>
+    <string name="vpn_phone_received">"Elküldve. Nézd meg a TV-n."</string>
+    <string name="vpn_phone_too_large">"Ez a fájl túl nagy. A VPN-profilok 1 MB-nál kisebbek."</string>
+    <string name="vpn_phone_nothing">"Előbb válassz fájlt."</string>
+    <string name="vpn_phone_private_note">"A fájlban a VPN-kulcsaid vannak. Egyenesen a TV-re kerül, és máshová nem mentjük."</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"Uključeno"</string>
+    <string name="profile_guard_off">"Isključeno"</string>
+    <string name="profile_guard_add_title">"Zaključaj Dodaj profil"</string>
+    <string name="profile_guard_add_description">"Za nove profile je potreban PIN profila %1$s"</string>
+    <string name="profile_guard_settings_title">"Zaključaj Postavke"</string>
+    <string name="profile_guard_settings_description">"Za Postavke na ovom profilu je potreban PIN profila %1$s"</string>
+    <string name="profile_guard_needs_pin">"Potreban je PIN"</string>
+    <string name="profile_guard_add_locked">"Dodaj profil je zaključano PIN-om profila %2$s."</string>
+    <string name="profile_guard_add_unlocked">"Sada svako može dodati profil."</string>
+    <string name="profile_guard_settings_locked">"Postavke profila %1$s su zaključane PIN-om profila %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s opet može otvoriti Postavke."</string>
+    <string name="profile_guard_pin_heading">"Unesi PIN profila %1$s"</string>
+    <string name="profile_guard_pin_add_support">"Za dodavanje profila je potreban PIN glavnog profila."</string>
+    <string name="profile_guard_pin_settings_support">"Postavke na ovom profilu su zaključane. Unesi PIN glavnog profila da ih otvoriš."</string>
+    <string name="profile_guard_pin_change_support">"Unesi PIN glavnog profila da isključiš ovo zaključavanje."</string>
+</resources>

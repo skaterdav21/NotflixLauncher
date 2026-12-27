@@ -986,7 +986,7 @@ class FrameRateUtilsHlsProbeTest {
         assertEquals(2160, enriched.videoHeight)
         assertEquals(23.976f, enriched.snapped, 0.001f)
 
-        // Existing valid dimensions from fMP4/NextLib must not be overwritten.
+        // Existing valid dimensions from fMP4/Ffmpeg must not be overwritten.
         val fmp4Detection = FrameRateUtils.FrameRateDetection(
             raw = 23.976f,
             snapped = 23.976f,

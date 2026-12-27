@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Ține apăsat pe un meci ca să-l vezi aici cât timp navighezi. O atingere deschide informațiile meciului."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Ține apăsat pe un meci ca să-l vezi aici cât timp navighezi."</string>
+    <string name="sportsui_on_channel_hold_touch">"Pe %1$s  ·  Ține apăsat ca să vezi aici"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Pe %1$d dintre canalele tale  ·  Ține apăsat ca să vezi aici"</string>
+    <string name="sportsui_finished_ok_results_touch">"Încheiat  ·  Atinge: rezultate, rezumate și reluări"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Negăsit încă pe canalele tale  ·  Atinge: pagina meciului"</string>
+    <string name="sportsui_team_card_touch">"Atinge o echipă ca să-i vezi cardul"</string>
+    <string name="sportsui_networks_hint_touch">"Atinge: vezi  ·  Ține apăsat: alte copii, alege un canal"</string>
+    <string name="sportsui_ok_stop_following_touch">"Atinge una ca să n-o mai urmărești"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Nimic programat. În ghid, ține apăsat pe o emisiune și alege Înregistrează."</string>
+    <string name="iptv_recui_empty_series_touch">"Niciun serial de înregistrat. În ghid, ține apăsat pe o emisiune și alege Înregistrează serialul."</string>
+    <string name="iptv_recordings_guide_hold_touch">"În ghidul Live TV, ține apăsat pe o emisiune și alege Înregistrează sau Înregistrează serialul. Folosește + Înregistrare nouă ca să programezi după oră sau cuvânt cheie."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Pentru a anula, ține apăsat pe această înregistrare"</string>
+    <string name="iptv_calendar_hold_more_touch">"Ține apăsat  Mai multe opțiuni"</string>
+    <string name="iptv_calendar_show_again_touch">"Atinge: afișează din nou în Calendar"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Atinge ca să vezi (sau să înregistrezi, dacă nu a început acolo) · Ține apăsat ca să înregistrezi"</string>
+    <string name="iptv_calendar_forget_touch">"Atinge: uită alegerea (Calendarul alege din nou singur canalul)"</string>
+    <string name="iptv_gx_empty_search_touch">"Atinge Grupuri deasupra canalelor, apoi Caută."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"De la pornirea aplicației."</string>
+    <string name="nutube_hold_like_touch">"Ține apăsat pe un comentariu ca să-l apreciezi."</string>
+    <string name="home_rows_option_hold_page_touch">"Ține apăsat pentru pagina meciului"</string>
+    <string name="home_rows_option_hold_play_touch">"Ține apăsat ca să redai meciul imediat"</string>
+    <string name="nutube_tab_order_hint_touch">"Apasă pe o filă ca s-o ridici, apoi pe locul unde vrei s-o muți."</string>
+    <string name="mobile_more">"Mai mult"</string>
+    <string name="mobile_switch_profile">"Schimbă profilul"</string>
+    <string name="mobile_move_hint_touch">Atingeți locul în care trebuie să ajungă.</string>
+    <string name="mobile_order_hint_touch">Atingeți unul ca să-l luați, apoi locul în care trebuie să ajungă.</string>
+    <string name="pip_size_sub_touch">Cât de mare este fereastra mică, pentru nuTube și TV în direct. Atingeți-o pentru butoane: pauză, ecran complet, mutare și închidere.</string>
+</resources>

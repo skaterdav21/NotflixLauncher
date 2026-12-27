@@ -14,4 +14,7 @@
     <string name="iptv_gp_your_group">"Grup Anda"</string>
     <string name="iptv_gp_group_not_found">"Grup tidak ditemukan"</string>
     <string name="iptv_gp_not_in_playlists">"Saat ini tidak ada di playlist Anda"</string>
+    <string name="iptv_gp_nutube_connected">"Akun nuTube Anda terhubung"</string>
+    <string name="iptv_gp_nutube_get_code">"Dapatkan kode untuk dimasukkan di youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Di ponsel atau komputer, buka %1$s lalu masukkan:"</string>
 </resources>

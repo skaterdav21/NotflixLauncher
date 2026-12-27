@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Προφίλ &amp; Συγχρονισμός</string>
+    <string name="settings_sharing_title">Λογαριασμός &amp; Προφίλ</string>
     <string name="sharing_subtitle">Επιλέξτε ποια προφίλ χρησιμοποιούν κάθε ρύθμιση και ποιες ρυθμίσεις μεταφέρονται στις άλλες συσκευές σας.</string>
     <string name="sharing_copy_subtitle">Αντιγράψτε τις επιλεγμένες ρυθμίσεις σε άλλα προφίλ μία φορά. Τις ελέγχετε πριν αλλάξει οτιδήποτε.</string>
     <string name="sharing_back">Πίσω</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Εφαρμογή αντιγραφής</string>
     <string name="sharing_managed_separately">Διαχειρίζεται ξεχωριστά</string>
     <string name="sharing_use_for">Χρήση αυτής της ρύθμισης για</string>
-    <string name="sharing_use_for_device_wide">Ήδη το ίδιο για κάθε προφίλ σε αυτή την TV.</string>
+    <string name="sharing_use_for_device_wide">Ήδη το ίδιο για κάθε προφίλ σε αυτή τη συσκευή.</string>
     <string name="sharing_use_for_note">Όλα τα προφίλ μοιράζονται μία τιμή. Ένα προφίλ ρυθμισμένο σε «Αυτό το προφίλ» κρατά τη δική του.</string>
     <string name="sharing_all_profiles">Όλα τα προφίλ</string>
     <string name="sharing_this_profile">Αυτό το προφίλ</string>
-    <string name="sharing_kept_on_device">Παραμένει σε αυτή την TV</string>
+    <string name="sharing_kept_on_device">Παραμένει σε αυτή τη συσκευή</string>
     <string name="sharing_sync_devices">Συγχρονισμός σε άλλες συσκευές</string>
     <string name="sharing_sync_performance_note">Απενεργοποιημένο εκτός αν το ενεργοποιήσετε: μπορεί να επηρεάσει την ταχύτητα, τη μνήμη, τον χώρο αποθήκευσης ή τι μπορεί να αναπαράγει αυτή η TV.</string>
     <string name="sharing_sync_note">Στείλτε αυτή τη ρύθμιση στο ίδιο προφίλ στις άλλες τηλεοράσεις και τα κινητά σας.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Βρείτε μια ρύθμιση με το όνομά της.</string>
     <string name="sharing_search_hint">Όνομα ρύθμισης</string>
     <string name="sharing_search_confirm">Αναζήτηση</string>
-    <string name="sharing_device_only">Μόνο αυτή η TV</string>
+    <string name="sharing_device_only">Μόνο αυτή η συσκευή</string>
     <string name="sharing_syncs">Συγχρονίζεται</string>
     <string name="sharing_no_sync">Δεν συγχρονίζεται</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Ρύθμιση</string>
     <string name="sharing_group_sync">Συγχρονισμός στις άλλες συσκευές σας</string>
     <string name="sharing_group_sync_off">Ο συγχρονισμός ρύθμισης είναι απενεργοποιημένος. Ενεργοποιήστε τον στις ρυθμίσεις Live TV για συγχρονισμό μεταξύ συσκευών.</string>
-    <string name="sharing_group_profiles">Προφίλ σε αυτή την TV</string>
+    <string name="sharing_group_profiles">Προφίλ σε αυτή τη συσκευή</string>
     <string name="sharing_group_settings">Όλες οι ρυθμίσεις</string>
     <string name="sharing_part_open">Επιλέξτε μεμονωμένες ρυθμίσεις</string>
     <string name="sharing_part_whole">Συγχρονισμός όλων αυτών</string>
     <string name="sharing_choose_what_syncs">Επιλέξτε τι συγχρονίζεται</string>
-    <string name="sharing_choose_what_syncs_summary">Ανοίγει τα Προφίλ &amp; Συγχρονισμός, όπου μπορείτε επίσης να επιλέξετε μεμονωμένες ρυθμίσεις.</string>
+    <string name="sharing_choose_what_syncs_summary">Ανοίγει τα Λογαριασμός &amp; Προφίλ, όπου μπορείτε επίσης να επιλέξετε μεμονωμένες ρυθμίσεις.</string>
     <string name="sharing_choose_settings">Επιλέξτε ρυθμίσεις…</string>
-    <string name="sharing_choose_settings_summary">Αντιγράψτε μόνο μερικές ρυθμίσεις, στις Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός.</string>
+    <string name="sharing_choose_settings_summary">Αντιγράψτε μόνο μερικές ρυθμίσεις, στις Ρυθμίσεις › Λογαριασμός &amp; Προφίλ.</string>
     <string name="sharing_err_main_profile_change">Ανοίξτε το κύριο προφίλ για να αλλάξετε άλλα προφίλ.</string>
     <string name="sharing_err_profile_removed">Αυτό το προφίλ αφαιρέθηκε.</string>
     <string name="sharing_err_not_saved">Οι ρυθμίσεις δεν μπόρεσαν να αποθηκευτούν.</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Ο λογαριασμός ή το προφίλ άλλαξε κατά την αντιγραφή.</string>
     <string name="sharing_err_busy">Οι ρυθμίσεις επαναφέρονται ή αντιγράφονται. Δοκιμάστε ξανά.</string>
     <string name="sharing_err_try_again">Οι επιλογές σας άλλαξαν εν τω μεταξύ. Δοκιμάστε ξανά.</string>
-    <string name="sharing_err_not_saved_device">Οι επιλογές σας δεν ήταν δυνατό να αποθηκευτούν σε αυτή την TV.</string>
+    <string name="sharing_err_not_saved_device">Οι επιλογές σας δεν ήταν δυνατό να αποθηκευτούν σε αυτή τη συσκευή.</string>
     <string name="sharing_selected_count">%1$d επιλεγμένα</string>
     <string name="sharing_parts_on">%1$d από %2$d ενεργά</string>
     <string name="sharing_cat_profiles">Προφίλ &amp; γονικοί έλεγχοι</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Φόντο hero σε πλήρη οθόνη (διάταξη Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">Επόμενο από το πιο προχωρημένο προβληθέν επεισόδιο</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Προτίμηση λεπτομερειών πρόσθετου έναντι ενσωματωμένων</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Κουμπί τυχαίου επεισοδίου</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">Ανακάλυψη στην Αναζήτηση</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Εμφάνιση μη προβληθέντων επεισοδίων στο «Επόμενο»</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">Επόμενο από το πιο μακρινό επεισόδιο (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Πηγή βαθμολογίας</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Κατάλογος ανακάλυψης</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Εμφάνιση σχολίων στις σελίδες λεπτομερειών</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Εμφάνιση μη προβληθέντων επεισοδίων στο Επόμενο (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Προτίμηση ID anime Simkl</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Πρόσθετα</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Προτιμώμενη υπηρεσία debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Κλειδί API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Κλειδί API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Κλειδί API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Αποθετήρια plugin</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Ρυθμίσεις scraper</string>
@@ -678,4 +677,42 @@
         <item quantity="one">%d ρύθμιση</item>
         <item quantity="other">%d ρυθμίσεις</item>
     </plurals>
+    <string name="sharing_page_subtitle">Τα προφίλ αυτής της συσκευής, ο συγχρονισμός με τις άλλες συσκευές σας και τα αντίγραφα ασφαλείας, όλα σε ένα σημείο.</string>
+    <string name="sharing_section_profiles">Προφίλ</string>
+    <string name="sharing_section_profiles_summary">Διαχειριστείτε προφίλ και αντιγράψτε ρυθμίσεις μεταξύ τους</string>
+    <string name="sharing_manage_profiles_summary">Προσθέστε, επεξεργαστείτε, διαγράψτε και κλειδώστε προφίλ.</string>
+    <string name="sharing_section_backups">Αντίγραφα ασφαλείας</string>
+    <string name="sharing_section_choices">Επιλογές για κάθε ρύθμιση</string>
+    <string name="sharing_section_choices_summary">Ποιες ρυθμίσεις μοιράζονται τα προφίλ και ποιες συγχρονίζονται</string>
+    <string name="sharing_more">Περισσότερα</string>
+    <string name="sharing_copy_choose_label">Ρυθμίσεις για αντιγραφή</string>
+    <string name="sharing_drive_disconnect">Διακοπή χρήσης του Google Drive</string>
+    <string name="live_sync_shortcut_title">Συγχρονισμός και αντίγραφα ασφαλείας</string>
+    <string name="live_sync_shortcut_on">Ο συγχρονισμός είναι ενεργός</string>
+    <string name="live_sync_shortcut_off">Ο συγχρονισμός είναι ανενεργός</string>
+    <string name="live_sync_shortcut_opens">Ανοίγει Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"Το LAUNCHER ακολουθεί το χρώμα του εικονιδίου"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Συμπερίληψη κρυφών ομάδων</string>
+    <string name="sharing_err_dest_removed">Ένα προφίλ προορισμού καταργήθηκε. Επιλέξτε ξανά τους προορισμούς.</string>
+    <string name="sharing_err_profile_changed_review">Κάποιο προφίλ άλλαξε. Ελέγξτε ξανά το αντίγραφο.</string>
+    <string name="sharing_err_dest_profile_removed">Ένα προφίλ προορισμού καταργήθηκε.</string>
+    <string name="sharing_err_playback_backup_restore">Δεν ήταν δυνατή η επαναφορά του αντιγράφου ασφαλείας των ρυθμίσεων αναπαραγωγής. Ελέγξτε τις ρυθμίσεις του.</string>
+    <string name="sharing_group_all">Όλες οι ρυθμίσεις αυτής της ομάδας</string>
+    <string name="sharing_group_all_note">Αλλάζει όλες τις ρυθμίσεις της ομάδας μαζί. Οι ρυθμίσεις που μένουν σε αυτή τη συσκευή δεν αλλάζουν.</string>
+    <string name="sharing_value_mixed">Μικτό</string>
+    <string name="sharing_sec_playlists">Λίστες αναπαραγωγής</string>
+    <string name="sharing_sec_backup_channels">Εφεδρικά κανάλια</string>
+    <string name="sharing_sec_channel_list_look">Εμφάνιση λίστας καναλιών</string>
+    <string name="sharing_sec_play_bar">Γραμμή αναπαραγωγής και Γρήγορα κανάλια</string>
+    <string name="sharing_sec_search">Αναζήτηση</string>
+    <string name="sharing_sec_start_up">Εκκίνηση και αλλαγή καναλιών</string>
+    <string name="sharing_sec_tv_home_screen">Αρχική οθόνη τηλεόρασης</string>
+    <string name="sharing_sec_audio_output">Έξοδος ήχου</string>
+    <string name="sharing_sec_video_hdr">Βίντεο και HDR</string>
+    <string name="sharing_sec_sources_autoplay">Πηγές, αυτόματη αναπαραγωγή και επόμενο επεισόδιο</string>
+    <string name="sharing_sec_subtitle_look">Εμφάνιση υποτίτλων</string>
+    <string name="sharing_f_live_search_start_guide">Καρτέλα αναζήτησης από τον οδηγό</string>
+    <string name="sharing_f_live_search_start_ondemand">Καρτέλα αναζήτησης από το Κατά Παραγγελία</string>
+    <string name="sharing_f_live_search_everything_catalog">Τα Όλα περιλαμβάνουν ταινίες και σειρές</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Γραμμή πάνω από το nuTube</string>
 </resources>

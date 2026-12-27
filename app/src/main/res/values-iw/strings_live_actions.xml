@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">ספורט</string>
+    <string name="remote_no_previous_channel">יש לצפות בערוץ אחר קודם.</string>
+    <string name="remote_button_stop">עצירה</string>
+    <string name="remote_action_next_channel">הערוץ הבא</string>
+    <string name="remote_action_previous_channel">הערוץ הקודם ברשימה</string>
+</resources>

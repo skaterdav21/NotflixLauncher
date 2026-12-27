@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d música"</item>
+        <item quantity="many">"%1$d músicas"</item>
+        <item quantity="other">"%1$d músicas"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d pasta"</item>
+        <item quantity="many">"%1$d pastas"</item>
+        <item quantity="other">"%1$d pastas"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d faixa · continue onde ficou"</item>
+        <item quantity="many">"%1$d faixas · continue onde ficou"</item>
+        <item quantity="other">"%1$d faixas · continue onde ficou"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d faixa · a que volta sempre"</item>
+        <item quantity="many">"%1$d faixas · as que volta sempre a ouvir"</item>
+        <item quantity="other">"%1$d faixas · as que volta sempre a ouvir"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d playlist · neste dispositivo e no YouTube Music"</item>
+        <item quantity="many">"%1$d playlists · neste dispositivo e no YouTube Music"</item>
+        <item quantity="other">"%1$d playlists · neste dispositivo e no YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d artista · o que segue no YouTube Music"</item>
+        <item quantity="many">"%1$d artistas · os que segue no YouTube Music"</item>
+        <item quantity="other">"%1$d artistas · os que segue no YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d faixa · %2$s · reproduz offline"</item>
+        <item quantity="many">"%1$d faixas · %2$s · reproduzem offline"</item>
+        <item quantity="other">"%1$d faixas · %2$s · reproduzem offline"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s neste dispositivo"</string>
+    <string name="music_downloads_size_free">"%1$s livres"</string>
+    <string name="music_downloads_active_and_saved">"%1$d a transferir · %2$d neste dispositivo"</string>
+    <string name="music_emby_page_title">"Música do Emby"</string>
+    <string name="music_emby_reading_albums">"A ler os seus álbuns…"</string>
+    <string name="music_emby_reading_tracks">"A ler as faixas…"</string>
+    <string name="music_emby_albums_error">"Não foi possível ler os álbuns."</string>
+    <string name="music_emby_album_error">"Não foi possível ler este álbum."</string>
+    <string name="music_emby_no_albums">"Não há álbuns de música neste servidor. Verifique se a biblioteca está partilhada com o seu utilizador."</string>
+    <string name="music_emby_no_tracks">"Este álbum não tem faixas."</string>
+    <string name="music_webdav_root">"Biblioteca de música"</string>
+    <string name="music_webdav_folder">"Pasta"</string>
+    <string name="music_webdav_folder_error">"Não foi possível ler essa pasta."</string>
+    <string name="music_gemini_suggestions_on">"Sugestões ativadas"</string>
+    <string name="music_gemini_suggestions_off">"Sugestões desativadas"</string>
+    <string name="music_gemini_paste_first">"Cole primeiro uma chave API do Gemini."</string>
+    <string name="music_gemini_add_first">"Adicione primeiro uma chave API do Gemini."</string>
+    <string name="music_gemini_key_saved">"Chave do Gemini guardada."</string>
+    <string name="music_gemini_key_removed">"Chave do Gemini removida."</string>
+    <string name="music_gemini_nothing_playable">"O Gemini não devolveu nada reproduzível desta vez."</string>
+    <string name="music_gemini_updated">"Sugestões do Gemini atualizadas."</string>
+    <string name="music_gemini_failed">"Não foi possível obter sugestões do Gemini."</string>
+    <string name="music_gemini_cleared">"Sugestões limpas."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d sugestão pronta; %2$d não foram encontradas."</item>
+        <item quantity="many">"%1$d sugestões prontas; %2$d não foram encontradas."</item>
+        <item quantity="other">"%1$d sugestões prontas; %2$d não foram encontradas."</item>
+    </plurals>
+    <string name="music_local_needs_access">"É necessário acesso ao armazenamento para procurar ficheiros de música."</string>
+    <string name="music_local_scan_failed">"A procura de música local falhou."</string>
+    <string name="music_source_download">"Download"</string>
+    <string name="music_source_addon">"Extensão"</string>
+    <string name="music_lyrics_none">"Não foi encontrada letra para esta faixa."</string>
+    <string name="music_quality_low">"Baixa"</string>
+    <string name="music_quality_medium">"Média"</string>
+    <string name="music_quality_high">"Alta"</string>
+    <string name="music_quality_low_detail">"~96 kbps · poupa dados"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"A melhor disponível"</string>
+    <string name="music_lossless_via">"Saída compatível com lossless: %1$s"</string>
+    <string name="music_lossless_no">"A saída atual não suporta áudio lossless"</string>
+    <string name="music_output_usb">"áudio USB"</string>
+    <string name="music_output_wired">"saída com fios"</string>
+    <string name="music_output_dock">"base"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Pronto a reproduzir"</string>
+</resources>

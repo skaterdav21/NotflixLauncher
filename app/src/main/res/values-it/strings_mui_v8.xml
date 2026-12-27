@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s alle %2$s</string>
+    <string name="mui8_min_left">Mancano %1$d min</string>
+    <string name="mui8_remind_at_start">Ti avviserò %1$s, quando inizia.</string>
+    <string name="mui8_remind_when">Ti avviserò %1$s, %2$d min prima che inizi.</string>
+    <string name="mui8_today_at">oggi alle %1$s</string>
+</resources>

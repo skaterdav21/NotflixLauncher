@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.ui.semantics.clearAndSetSemantics
 
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -56,9 +57,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.R
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -73,6 +71,7 @@ import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalFoundationApi::class)
@@ -271,7 +270,7 @@ fun CatalogRowSection(
     val catalogTitle = remember(catalogRow.catalogName, typeLabel, showCatalogTypeSuffix) {
         val formattedName = catalogRow.catalogName.replaceFirstChar { it.uppercase() }
         if (formattedName.isBlank()) ""
-        else if (showCatalogTypeSuffix && typeLabel.isNotEmpty()) "$formattedName - $typeLabel" else formattedName
+        else if (showCatalogTypeSuffix && typeLabel.isNotEmpty() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(catalogRow.addonId)) "$formattedName - $typeLabel" else formattedName
     }
 
     Column(modifier = modifier.fillMaxWidth().then(
@@ -298,7 +297,8 @@ fun CatalogRowSection(
                         ),
                         color = if (catalogTitle.isBlank()) Color.Transparent else NuvioTheme.colors.TextPrimary,
                         maxLines = 3,
-                        overflow = TextOverflow.Clip
+                        overflow = TextOverflow.Clip,
+                        modifier = Modifier.spokenHeading()
                     )
                     // "Live TV ▲" hint when this is the top row.
                     com.nuvio.tv.livetv.home.LiveTvHomeHint()
@@ -361,6 +361,7 @@ fun CatalogRowSection(
             state = listState,
             modifier = Modifier
                 .fillMaxWidth()
+                .rowEdgeFade(listState, NuvioTheme.spacing.xxxl)
                 .onFocusChanged { rowHasFocusRef.value = it.hasFocus }
                 .focusRequester(resolvedRowFocusRequester)
                 .focusRestorer {
@@ -479,18 +480,12 @@ fun CatalogRowSection(
                     val globalLandscape = LocalLandscapePosterMode.current
                     val loadingCardWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
                     val loadingCardHeight = if (globalLandscape) posterCardStyle.height / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
-                    Card(
-                        onClick = {},
+                    Box(
                         modifier = Modifier
                             .width(loadingCardWidth)
                             .height(loadingCardHeight)
-                              .clearAndSetSemantics {}
-                              .focusProperties { canFocus = false },
-                        shape = CardDefaults.shape(shape = seeAllCardShape),
-                        colors = CardDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-                        )
+                            .clearAndSetSemantics {}
+                            .background(NuvioTheme.colors.BackgroundCard, seeAllCardShape)
                     ) {
                         Box(
                             modifier = Modifier
@@ -514,24 +509,13 @@ fun CatalogRowSection(
                     val globalLandscape = LocalLandscapePosterMode.current
                     val seeAllCardWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
                     val seeAllCardHeight = if (globalLandscape) posterCardStyle.height / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
-                    Card(
+                    NuvioTile(
                         onClick = onSeeAll,
                         modifier = Modifier
                             .width(seeAllCardWidth)
                             .height(seeAllCardHeight)
                             .then(directionalFocusModifier),
-                        shape = CardDefaults.shape(shape = seeAllCardShape),
-                        colors = CardDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-                        ),
-                        border = CardDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                                shape = seeAllCardShape
-                            )
-                        ),
-                        scale = CardDefaults.scale(focusedScale = posterCardStyle.focusedScale)
+                        shape = seeAllCardShape
                     ) {
                         Box(
                             modifier = Modifier

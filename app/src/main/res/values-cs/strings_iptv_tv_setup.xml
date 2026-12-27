@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Nastavit pro tuto TV"</string>
-    <string name="tv_setup_desc">"Zkontroluje tento box, obrazovku a zvukový systém a navrhne nastavení."</string>
-    <string name="tv_setup_intro">"Zjistí, co tento box, obrazovka a zvukový systém podporují, a navrhne nastavení, každé s důvodem. Použijí se jen návrhy založené na tom, co se podařilo zjistit. Zpět vrátí vše."</string>
-    <string name="tv_setup_checking">"Kontrola této TV…"</string>
+    <string name="tv_setup_title">"Nastavit pro toto zařízení"</string>
+    <string name="tv_setup_desc">"Zkontroluje toto zařízení, obrazovku a zvukový systém a navrhne nastavení."</string>
+    <string name="tv_setup_intro">"Zjistí, co toto zařízení, obrazovka a zvukový systém podporují, a navrhne nastavení, každé s důvodem. Použijí se jen návrhy založené na tom, co se podařilo zjistit. Zpět vrátí vše."</string>
+    <string name="tv_setup_checking">"Kontrola tohoto zařízení…"</string>
     <string name="tv_setup_fact_memory">"Paměť: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Obrazovka: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Vaše volba"</string>
     <string name="tv_setup_check_yourself">"Zkontrolujte sami"</string>
     <string name="tv_setup_apply_title">"Použít všechny návrhy"</string>
-    <string name="tv_setup_apply_none">"Vše už této TV odpovídá."</string>
+    <string name="tv_setup_apply_none">"Vše už tohoto zařízení odpovídá."</string>
     <string name="tv_setup_undo_title">"Zpět"</string>
     <string name="tv_setup_undo_subtitle">"Vrátí nastavení, která změnilo poslední Použít vše."</string>
     <string name="tv_setup_recheck_title">"Zkontrolovat znovu"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Tato obrazovka nabízí jen %1$s Hz, takže přepínání nic nedělá, ale může obraz zatemnit."</string>
     <string name="tv_setup_live_afr_title">"Přizpůsobení snímkové frekvence (Live TV)"</string>
     <string name="tv_setup_res_title">"Přizpůsobení rozlišení"</string>
-    <string name="tv_setup_res_choice">"Rozhoduje, zda nižší rozlišení zvětšuje TV, nebo tento box. Co vypadá lépe, záleží na vaší TV, takže je to na vás."</string>
+    <string name="tv_setup_res_choice">"Rozhoduje, zda nižší rozlišení zvětšuje TV, nebo toto zařízení. Co vypadá lépe, záleží na vaší TV, takže je to na vás."</string>
     <string name="tv_setup_res_inert">"Tato obrazovka má jedno rozlišení, takže to nic nedělá."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision profil 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Tato obrazovka zobrazuje Dolby Vision: Auto převede profil 7, aby hrál jako Dolby Vision."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Zvuk jde přes %1$s, které přenáší původní formáty. Vynucení Dolby Digital jen sníží kvalitu."</string>
     <string name="tv_setup_ac3_unknown">"Zvuk nejde přes HDMI (nebo to nelze zjistit). Nechte zapnuté, jen pokud používáte optický kabel."</string>
     <string name="tv_setup_managed_title">"Nechat velikost vyrovnávací paměti na aplikaci"</string>
-    <string name="tv_setup_managed_reason">"Určeno podle %1$s GB paměti tohoto boxu, aby nikdy nedošla."</string>
+    <string name="tv_setup_managed_reason">"Určeno podle %1$s GB paměti tohoto zařízení, aby nikdy nedošla."</string>
     <string name="tv_setup_large_title">"Povolit velkou vyrovnávací paměť"</string>
-    <string name="tv_setup_large_small_box">"Tento box má %1$s GB paměti, příliš málo na velkou vyrovnávací paměť."</string>
-    <string name="tv_setup_large_ok">"Tento box má %1$s GB paměti, dost pro obojí."</string>
+    <string name="tv_setup_large_small_box">"Toto zařízení má %1$s GB paměti, příliš málo na velkou vyrovnávací paměť."</string>
+    <string name="tv_setup_large_ok">"Toto zařízení má %1$s GB paměti, dost pro obojí."</string>
     <string name="tv_setup_tunneling_title">"Tunelované přehrávání"</string>
     <string name="tv_setup_tunneling_reason">"Některé boxy s ním mají problémy s posouváním nebo synchronizací zvuku a to nelze předem zjistit. Pokud je zaznamenáte, vypněte jej."</string>
     <plurals name="tv_setup_apply_count">
@@ -74,4 +74,13 @@
         <item quantity="many">"%d změněno"</item>
         <item quantity="other">"%d změněno"</item>
     </plurals>
+    <string name="best_match_title">"Nejlepší shoda"</string>
+    <string name="best_match_sub">"Hledá zdroje hned po otevření stránky titulu a vybere nejlepší pro toto zařízení, takže je připravený, když stisknete Přehrát. Výběr se ukáže pod názvem a jako Přehrát nejlepší nahoře v seznamu zdrojů. Vypněte to, pokud některý doplněk při hledání přidává nebo stahuje obsah."</string>
+    <string name="load_before_play_title">Načíst před přehráním</string>
+    <string name="load_before_play_sub">Načte první sekundy vybraného videa, když je otevřená stránka titulu, takže po stisknutí Přehrát začne dřív. Spotřebuje trochu dat, i když ho nepřehrajete. Nikdy přes mobilní data.</string>
+    <string name="switch_sources_that_stop_title">"Měnit zdroje, které se zastavují"</string>
+    <string name="switch_sources_that_stop_sub">"Když se zdroj při sledování zasekne nebo se opakovaně zastavuje, Nuvio vyzkouší jiné a pokračuje rychlejším od stejného místa. U zdroje, který jste vybrali sami, se nejdřív zeptá."</string>
+    <string name="source_stops_title">"Tento zdroj se stále zastavuje"</string>
+    <string name="source_stops_body">"Nenačítá se dost rychle. Jiný zdroj může hrát plynuleji, od stejného místa."</string>
+    <string name="source_stopped_switched">"Předchozí zdroj se stále zastavoval. Přehrává se jiný."</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Pamje brenda pamjes</string>
+    <string name="pip_full_screen">Ekran i plotë</string>
+    <string name="pip_move">Lëviz dritaren</string>
+    <string name="pip_close">Mbyll</string>
+    <string name="pip_hold_back_hint">Mbaj &lt;b&gt;Kthehu&lt;/b&gt; për kontrollet</string>
+    <string name="pip_size_title">Madhësia e pamjes brenda pamjes</string>
+    <string name="pip_size_sub">Sa e madhe është dritarja e vogël, për nuTube dhe TV direkt. Kur është në ekran, mbaj Kthehu për butonat: pauzë, ekran i plotë, lëvizje dhe mbyllje.</string>
+    <string name="pip_size_small">E vogël</string>
+    <string name="pip_size_medium">Mesatare</string>
+    <string name="pip_size_large">E madhe</string>
+</resources>

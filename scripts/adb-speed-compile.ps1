@@ -5,13 +5,13 @@
 # the full `speed` compilation on a specific TV.
 #
 # Usage:
-#   .\scripts\adb-speed-compile.ps1 [-Package app.onetube.tv] [-Serial 192.168.1.50:5555]
+#   .\scripts\adb-speed-compile.ps1 [-Package com.nuvio.tv.launcher] [-Serial 192.168.1.50:5555]
 #
-# The package defaults to the release build. Use app.onetube.tv.test for a test
+# The package defaults to the release build. Use com.nuvio.tv.launcher.test for a test
 # build or com.nuvio.livetv for a debug build.
 
 param(
-    [string]$Package = "app.onetube.tv",
+    [string]$Package = "com.nuvio.tv.launcher",
     [string]$Serial = $env:ANDROID_SERIAL,
     [string]$Adb = $env:ADB
 )

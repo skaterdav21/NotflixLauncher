@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Instellen voor deze tv"</string>
-    <string name="tv_setup_desc">"Controleert dit kastje, het scherm en het geluidssysteem en stelt instellingen voor."</string>
-    <string name="tv_setup_intro">"Leest wat dit kastje, het scherm en het geluidssysteem ondersteunen en stelt instellingen voor, elk met de reden. Alleen voorstellen die gebaseerd zijn op wat gelezen kon worden, worden toegepast. Ongedaan maken zet alles terug."</string>
-    <string name="tv_setup_checking">"Deze tv wordt gecontroleerd…"</string>
+    <string name="tv_setup_title">"Instellen voor dit apparaat"</string>
+    <string name="tv_setup_desc">"Controleert dit apparaat, het scherm en het geluidssysteem en stelt instellingen voor."</string>
+    <string name="tv_setup_intro">"Leest wat dit apparaat, het scherm en het geluidssysteem ondersteunen en stelt instellingen voor, elk met de reden. Alleen voorstellen die gebaseerd zijn op wat gelezen kon worden, worden toegepast. Ongedaan maken zet alles terug."</string>
+    <string name="tv_setup_checking">"Dit apparaat wordt gecontroleerd…"</string>
     <string name="tv_setup_fact_memory">"Geheugen: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Scherm: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Jouw keuze"</string>
     <string name="tv_setup_check_yourself">"Controleer het zelf"</string>
     <string name="tv_setup_apply_title">"Alle voorstellen toepassen"</string>
-    <string name="tv_setup_apply_none">"Alles past al bij deze tv."</string>
+    <string name="tv_setup_apply_none">"Alles past al bij dit apparaat."</string>
     <string name="tv_setup_undo_title">"Ongedaan maken"</string>
     <string name="tv_setup_undo_subtitle">"Zet de instellingen terug die de laatste Alles toepassen veranderde."</string>
     <string name="tv_setup_recheck_title">"Opnieuw controleren"</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">"Dit scherm biedt alleen %1$s Hz, dus wisselen doet niets maar kan het beeld zwart maken."</string>
     <string name="tv_setup_live_afr_title">"Beeldfrequentie aanpassen (Live TV)"</string>
     <string name="tv_setup_res_title">"Resolutie aanpassen"</string>
-    <string name="tv_setup_res_choice">"Bepaalt of de tv of dit kastje lagere resoluties opschaalt. Wat er beter uitziet hangt af van je tv, dus jij kiest."</string>
+    <string name="tv_setup_res_choice">"Bepaalt of de tv of dit apparaat lagere resoluties opschaalt. Wat er beter uitziet hangt af van je tv, dus jij kiest."</string>
     <string name="tv_setup_res_inert">"Dit scherm heeft één resolutie, dus dit doet niets."</string>
     <string name="tv_setup_dv7_title">"Dolby Vision profiel 7"</string>
     <string name="tv_setup_dv7_dv_screen">"Dit scherm toont Dolby Vision: Auto zet profiel 7 om zodat het als Dolby Vision speelt."</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">"Geluid gaat via %1$s, dat de originele formaten doorgeeft. Dolby Digital afdwingen verlaagt alleen de kwaliteit."</string>
     <string name="tv_setup_ac3_unknown">"Geluid gaat niet via HDMI (of kan niet worden gelezen). Laat het alleen aan als je een optische kabel gebruikt."</string>
     <string name="tv_setup_managed_title">"App de buffer laten bepalen"</string>
-    <string name="tv_setup_managed_reason">"Afgestemd op de %1$s GB geheugen van dit kastje, zodat hij nooit opraakt."</string>
+    <string name="tv_setup_managed_reason">"Afgestemd op de %1$s GB geheugen van dit apparaat, zodat hij nooit opraakt."</string>
     <string name="tv_setup_large_title">"Grote buffer toestaan"</string>
-    <string name="tv_setup_large_small_box">"Dit kastje heeft %1$s GB geheugen, te weinig voor een grote buffer."</string>
-    <string name="tv_setup_large_ok">"Dit kastje heeft %1$s GB geheugen, genoeg voor allebei."</string>
+    <string name="tv_setup_large_small_box">"Dit apparaat heeft %1$s GB geheugen, te weinig voor een grote buffer."</string>
+    <string name="tv_setup_large_ok">"Dit apparaat heeft %1$s GB geheugen, genoeg voor allebei."</string>
     <string name="tv_setup_tunneling_title">"Getunneld afspelen"</string>
     <string name="tv_setup_tunneling_reason">"Sommige kastjes hebben hiermee problemen bij spoelen of geluidssynchronisatie, en dat valt niet vooraf te lezen. Zet het uit als je ze ziet."</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">"%d gewijzigd"</item>
         <item quantity="other">"%d gewijzigd"</item>
     </plurals>
+    <string name="best_match_title">"Beste keuze"</string>
+    <string name="best_match_sub">"Zoekt bronnen zodra de pagina van een titel opent en kiest de beste voor dit apparaat, zodat die klaarstaat als je op Afspelen drukt. De keuze staat onder de titel en als Beste afspelen bovenaan de bronnenlijst. Zet dit uit als een add-on tijdens het zoeken inhoud toevoegt of ophaalt."</string>
+    <string name="load_before_play_title">Laden vóór afspelen</string>
+    <string name="load_before_play_sub">Laadt de eerste seconden van de gekozen video terwijl de titelpagina open is, zodat hij sneller start als je op Afspelen drukt. Gebruikt wat data, ook als je hem niet afspeelt. Nooit via mobiele data.</string>
+    <string name="switch_sources_that_stop_title">"Bronnen die steeds stoppen wisselen"</string>
+    <string name="switch_sources_that_stop_sub">"Als een bron tijdens het kijken blijft hangen of steeds stopt, test Nuvio andere bronnen en gaat het verder met een snellere vanaf dezelfde plek. Heb je de bron zelf gekozen, dan vraagt het dat eerst."</string>
+    <string name="source_stops_title">"Deze bron stopt steeds"</string>
+    <string name="source_stops_body">"De bron laadt niet snel genoeg. Een andere bron speelt misschien vloeiender af, vanaf dezelfde plek."</string>
+    <string name="source_stopped_switched">"De vorige bron stopte steeds. Er wordt een andere afgespeeld."</string>
 </resources>

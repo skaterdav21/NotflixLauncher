@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">הלשונית מתחת לסרגל (▼ פותח אותה)</string>
     <string name="iptv_bar_bell">פעמון</string>
     <string name="iptv_bar_bell_hint">מעקב אחר התוכנית, או הוספת הסרט ליומן</string>
-    <string name="iptv_bar_tag_live">● בשידור חי</string>
     <string name="iptv_bar_tag_catchup">צפייה חוזרת</string>
-    <string name="iptv_bar_tag_paused">חי מושהה</string>
-    <string name="iptv_bar_up_next_heading">הבא</string>
     <string name="iptv_bar_mv_back_all">חזרה: כל החלוניות</string>
     <string name="iptv_bar_mv_hold_full">החזקת OK: מסך מלא</string>
     <string name="iptv_bar_mv_pick_game_again">OK: בחירת משחק אחר</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">צפייה בדיעבד</string>
     <string name="iptv_bar_mv_exit">לא, תודה</string>
     <string name="iptv_bar_tied">תיקו</string>
+    <string name="iptv_bar_mv_live_tv">"שידור חי"</string>
 </resources>

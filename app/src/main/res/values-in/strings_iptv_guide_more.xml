@@ -123,4 +123,17 @@
     <string name="iptv_gx_logo_phone_title">Logo untuk %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Tempel alamat web logo (tautan gambar yang berakhiran .png, .jpg, .svg…), lalu ketuk Kirim ke TV.</string>
     <string name="iptv_gx_logo_not_address">Itu bukan alamat web (seharusnya diawali http:// atau https://). Coba lagi dari ponselmu.</string>
+    <string name="iptv_gx_tag_live">"LIVE"</string>
+    <string name="iptv_gx_logo_src_library">"Pustaka %1$s"</string>
+    <string name="iptv_gx_playlist">"Playlist"</string>
+    <string name="iptv_gx_h_edit_channel">"Edit saluran"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="other">"%d favorit di grup ini"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="other">"Salin %d saluran ke…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="other">"%1$d saluran disalin ke %2$s"</item>
+    </plurals>
 </resources>

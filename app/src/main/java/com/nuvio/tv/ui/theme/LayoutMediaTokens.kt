@@ -10,7 +10,6 @@ data class NuvioLayoutTokens(
     val tvSafeVertical: Dp,
     val compactSafeHorizontal: Dp,
     val compactSafeVertical: Dp,
-    val sidebarContentOffset: Dp,
     val rowAnchor: Float,
     val detailsHeroWidthFraction: Float,
     val detailsHeroHeightFraction: Float
@@ -34,7 +33,6 @@ object NuvioLayout {
         tvSafeVertical = 24.dp,
         compactSafeHorizontal = 32.dp,
         compactSafeVertical = 16.dp,
-        sidebarContentOffset = 54.dp,
         rowAnchor = 0.42f,
         detailsHeroWidthFraction = 0.62f,
         detailsHeroHeightFraction = 0.72f

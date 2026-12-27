@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Nastaviť pre tento televízor</string>
+    <string name="tv_setup_title">Nastaviť pre toto zariadenie</string>
     <string name="tv_setup_desc">Skontroluje toto zariadenie, obrazovku a zvukový systém a navrhne nastavenia.</string>
     <string name="tv_setup_intro">Prečíta, čo toto zariadenie, obrazovka a zvukový systém podporujú, a navrhne nastavenia, každé s dôvodom. Použijú sa len návrhy založené na tom, čo sa podarilo prečítať. Vrátiť späť všetko vráti do pôvodného stavu.</string>
-    <string name="tv_setup_checking">Kontroluje sa tento televízor…</string>
+    <string name="tv_setup_checking">Kontroluje sa toto zariadenie…</string>
     <string name="tv_setup_fact_memory">Pamäť: %1$s GB</string>
     <string name="tv_setup_fact_screen">Obrazovka: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Vaša voľba</string>
     <string name="tv_setup_check_yourself">Skontrolujte si to sami</string>
     <string name="tv_setup_apply_title">Použiť všetky návrhy</string>
-    <string name="tv_setup_apply_none">Všetko už zodpovedá tomuto televízoru.</string>
+    <string name="tv_setup_apply_none">Všetko už zodpovedá tomuto zariadeniu.</string>
     <string name="tv_setup_undo_title">Vrátiť späť</string>
     <string name="tv_setup_undo_subtitle">Vráti nastavenia, ktoré zmenilo posledné Použiť všetky návrhy.</string>
     <string name="tv_setup_recheck_title">Skontrolovať znova</string>
@@ -74,4 +74,13 @@
         <item quantity="many">%d zmenených</item>
         <item quantity="other">%d zmenených</item>
     </plurals>
+    <string name="best_match_title">"Najlepšia zhoda"</string>
+    <string name="best_match_sub">"Hľadá zdroje hneď po otvorení stránky titulu a vyberie najlepší pre toto zariadenie, aby bol pripravený, keď stlačíte Prehrať. Výber je pod názvom a ako Prehrať najlepší hore v zozname zdrojov. Vypnite to, ak niektorý doplnok pri hľadaní pridáva alebo sťahuje obsah."</string>
+    <string name="load_before_play_title">Načítať pred prehraním</string>
+    <string name="load_before_play_sub">Načíta prvé sekundy vybraného videa, keď je otvorená stránka titulu, takže po stlačení Prehrať začne skôr. Spotrebuje trochu dát, aj keď ho neprehráte. Nikdy cez mobilné dáta.</string>
+    <string name="switch_sources_that_stop_title">"Meniť zdroje, ktoré sa zastavujú"</string>
+    <string name="switch_sources_that_stop_sub">"Keď sa zdroj pri sledovaní zasekne alebo sa opakovane zastavuje, Nuvio vyskúša iné a pokračuje rýchlejším od rovnakého miesta. Pri zdroji, ktorý ste vybrali sami, sa najprv opýta."</string>
+    <string name="source_stops_title">"Tento zdroj sa stále zastavuje"</string>
+    <string name="source_stops_body">"Nenačítava sa dosť rýchlo. Iný zdroj môže hrať plynulejšie, od rovnakého miesta."</string>
+    <string name="source_stopped_switched">"Predchádzajúci zdroj sa stále zastavoval. Prehráva sa iný."</string>
 </resources>

@@ -48,7 +48,13 @@ fun PosterOptionsDialog(
     onBell: () -> Unit = {},
     /** One more option (On Demand's "Fix Match"), when offered. */
     extraLabel: String? = null,
-    onExtra: () -> Unit = {}
+    onExtra: () -> Unit = {},
+    /** The title for Discover's rating row, the ids it may be rated under, and the item for Add to a Mix. */
+    discoverTitle: com.nuvio.tv.domain.model.DiscoverTitle? = null,
+    discoverAddonBaseUrl: String? = null,
+    discoverAliasId: String? = null,
+    mixItem: com.nuvio.tv.domain.model.MetaPreview? = null,
+    onMoreLike: (() -> Unit)? = null
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -71,6 +77,11 @@ fun PosterOptionsDialog(
             enabled = !isWatchedPending,
             onClick = onToggleWatched
         )
+        if (onMoreLike != null) NuvioMenuRow(stringResource(R.string.discover_pick_more_like), onClick = onMoreLike)
+        mixItem?.let { com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine(it, onDone = onDismiss) }
+        discoverTitle?.let {
+            com.nuvio.tv.ui.discover.DiscoverPosterRateLine(it, addonBaseUrl = discoverAddonBaseUrl, aliasId = discoverAliasId, onDone = onDismiss)
+        }
     }
 }
 
@@ -83,7 +94,9 @@ fun PosterOptionsHost(
     calendarBell: Boolean = false,
     /** One more option at the end (On Demand's "Fix Match"). */
     extraLabel: String? = null,
-    onExtra: () -> Unit = {}
+    onExtra: () -> Unit = {},
+    /** Discover's "more like this", on its own page. */
+    onMoreLike: ((com.nuvio.tv.domain.model.MetaPreview) -> Unit)? = null
 ) {
     val target = state.target
     if (target != null) {
@@ -115,7 +128,7 @@ fun PosterOptionsHost(
                 }
                 controller.dismiss()
             },
-            bellLabel = bell?.let { if (it.on) "Turn Off the Bell" else "Ring the Bell for New Episodes" },
+            bellLabel = bell?.let { if (it.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.poster_menu_ring_bell) },
             onBell = {
                 bell?.toggle?.invoke()
                 controller.dismiss()
@@ -124,7 +137,12 @@ fun PosterOptionsHost(
             onExtra = {
                 controller.dismiss()
                 onExtra()
-            }
+            },
+            discoverTitle = com.nuvio.tv.domain.model.DiscoverTitle(target.id, target.apiType, target.name, target.poster),
+            discoverAddonBaseUrl = state.addonBaseUrl.takeIf { it.isNotBlank() },
+            discoverAliasId = state.originalItemId,
+            mixItem = target,
+            onMoreLike = onMoreLike?.let { more -> { more(target); controller.dismiss() } }
         )
     }
 

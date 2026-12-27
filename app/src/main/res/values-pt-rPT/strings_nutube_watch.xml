@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nunca"</string>
+    <string name="nutube_sb_ask_all">"Sempre"</string>
+    <string name="nutube_sb_ask_some">"%1$d de %2$d"</string>
+    <string name="nutube_still_watching_never">"Desativado"</string>
+    <string name="nutube_channel_pinned">"Fixado"</string>
+    <string name="nutube_hidden_rows_none">"Nenhum"</string>
+    <string name="nutube_channel_pin">"Fixar"</string>
+    <string name="nutube_sb_sponsor">"Patrocinador"</string>
+    <string name="nutube_sb_selfpromo">"Autopromoção"</string>
+    <string name="nutube_sb_interaction">"Pedidos de gosto e subscrição"</string>
+    <string name="nutube_sb_intro">"Introduções"</string>
+    <string name="nutube_sb_outro">"Finais e ecrãs finais"</string>
+    <string name="nutube_sb_preview">"Antevisões e resumos"</string>
+    <string name="nutube_sb_music_offtopic">"Partes sem música"</string>
+    <string name="nutube_sb_filler">"Enchimento"</string>
+    <string name="nutube_sb_highlight">"Destaque"</string>
+    <string name="nutube_sb_segment">"Segmento"</string>
+    <string name="nutube_sb_skipped">"Saltado: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Ir para o destaque?"</string>
+    <string name="nutube_sb_ask_title">"Perguntar antes de saltar"</string>
+    <string name="nutube_sb_ask_sub">"Estes tipos mostram um cartão que salta quando prime OK. Os restantes são saltados automaticamente."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Escolha os tipos que perguntam primeiro"</string>
+    <string name="nutube_sb_highlight_title">"Oferecer ir para o destaque"</string>
+    <string name="nutube_sb_highlight_sub">"Quando os espectadores marcaram a melhor parte de um vídeo, os primeiros segundos mostram um cartão que vai para ela"</string>
+    <string name="nutube_still_watching_setting">"Perguntar se ainda está a ver"</string>
+    <string name="nutube_still_watching_setting_sub">"Antes de a reprodução automática iniciar outro vídeo, quando nenhum botão é premido durante este tempo"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s subscritores"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s subscritores"</string>
+    <string name="nutube_channel_play_newest">"Ver o mais recente"</string>
+    <string name="nutube_channel_subscribed">"Subscrito"</string>
+    <string name="nutube_channel_newest">"Mais recente: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fixado. Está na linha Fixados por baixo dos separadores."</string>
+    <string name="nutube_channel_unpinned_toast">"Retirado da linha Fixados"</string>
+    <string name="nutube_pinned_unpin">"Desafixar"</string>
+    <string name="nutube_hide_row">"Ocultar esta fila"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” deixa de aparecer no Início"</string>
+    <string name="nutube_hide_row_toast">"Fila oculta. Pode recuperá-la em Definições › nuTube › Filas do Início ocultas."</string>
+    <string name="nutube_hidden_rows_title">"Filas do Início ocultas"</string>
+    <string name="nutube_hidden_rows_sub">"Filas que ocultou no menu de um cartão. Escolha uma para a voltar a mostrar."</string>
+    <string name="nutube_hidden_rows_show">"Voltar a mostrar no Início"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Após %1$d hora"</item>
+        <item quantity="many">"Após %1$d horas"</item>
+        <item quantity="other">"Após %1$d horas"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Subscrever"</string>
+    <string name="nutube_upright_title">"Reproduzir vídeos na vertical"</string>
+    <string name="nutube_upright_sub">"No telemóvel, o vídeo é reproduzido no topo, com os detalhes e vídeos relacionados por baixo, como na app YouTube. Rode o telemóvel, ou toque no botão de ecrã inteiro, para ver em ecrã inteiro."</string>
+    <string name="nutube_full_screen">"Ecrã inteiro"</string>
+    <string name="nutube_full_screen_exit">"Sair do ecrã inteiro"</string>
+</resources>

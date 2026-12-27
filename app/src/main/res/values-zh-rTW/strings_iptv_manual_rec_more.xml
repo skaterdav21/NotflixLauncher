@@ -18,4 +18,5 @@
     <string name="iptv_mr_time_passed">該時間已經過去。請選擇更晚的日期或時間。</string>
     <string name="iptv_mr_bad_time">無法將“%1$s”識別為時間。請嘗試晚上 8:30 或 20:30。</string>
     <string name="iptv_mr_set">設定</string>
+    <string name="iptv_mr_repeat_note">"每週在這些日子錄製，直到你在「錄影」中停止。"</string>
 </resources>

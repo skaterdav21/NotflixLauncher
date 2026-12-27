@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Tar opp «%1$s» til %2$s</string>
     <string name="iptv_vm_storage_unavailable">lagring utilgjengelig</string>
     <string name="iptv_vm_rec_start_failed">Kunne ikke starte opptak av «%1$s»: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"du stopper den"</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mobile_live_on_now">Most megy</string>
+    <string name="mobile_live_timeline">Idővonal</string>
+    <string name="mobile_live_all_groups">Csatornacsoportok</string>
+</resources>

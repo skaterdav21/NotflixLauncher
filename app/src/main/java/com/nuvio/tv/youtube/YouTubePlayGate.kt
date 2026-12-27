@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * One OneTube video starts at a time, from Continue Watching on Home. While one is loading, the card shows a
+ * One nuTube video starts at a time, from Continue Watching on Home. While one is loading, the card shows a
  * spinner and further clicks are ignored, so a video can't queue up several times.
  */
 object YouTubePlayGate {

@@ -6,7 +6,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.AFTER_SEPARATOR
-import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.SEASON_TAIL
 
 /** The title picked with Fix match for this one, if any (it always wins). */
 internal suspend fun OnDemandViewModel.pinned(item: VodItem): LiveTvPosterResolver.Hit? =
@@ -33,6 +32,9 @@ fun OnDemandViewModel.pickMatch(item: VodItem, picked: com.nuvio.tv.livetv.data.
         homeDetailed.remove(item.uid)
         forgetHomeMatch(item)
         discardHomeCard(item.uid)
+        // The title's own page offers this copy from now on (or no longer does).
+        repository.forgetCopy(item)
+        if (hit != null) repository.rememberCopy(item, VodTitleIds.of(hit.meta.id, picked?.tmdbId?.toString()))
         if (hit != null) useMatch(item, hit, detailed = true)
         else {
             enrichOne(item, urgent = true)
@@ -59,12 +61,14 @@ internal fun OnDemandViewModel.matchTitle(item: VodItem) = OnDemandDatabase.disp
 internal fun OnDemandViewModel.matchTitles(item: VodItem): List<String> {
     val clean = matchTitle(item)
     val after = AFTER_SEPARATOR.find(clean)?.groupValues?.get(1)?.trim()
-    // A series listed by season ("Loki S02", "Dark Season 1"): the show's own name too.
-    val show = if (item.kind == VodKind.SERIES) clean.replace(SEASON_TAIL, "").trim().takeIf { it.length >= 2 && it != clean } else null
+    // Without the audio language, and a series listed by season ("Loki S02", "Dark Season 1") by the show's own name.
+    val plain = VodTitleKeys.plainName(clean, item.kind).takeIf { it.length >= 2 }
+    // "Game of Thrones - Juego de Tronos": the first part too, only when the year can tell it's right.
+    val before = VodTitleKeys.parts(plain ?: clean).takeIf { it.size > 1 && item.year != null }?.first()
     // A year at the end with just a space ("Troll 2 2025"): the name without it, after the full one.
     val noYear = OnDemandDatabase.withoutTrailingYear(clean)
     // Words in parentheses are searched with (they are part of the title), then without.
-    return listOfNotNull(clean, noYear, VodTitleMatch.withoutParens(clean), show, after?.takeIf { it.length >= 2 }).distinct()
+    return listOfNotNull(clean, noYear, plain, VodTitleMatch.withoutParens(clean), after?.takeIf { it.length >= 2 }, before?.takeIf { it.length >= 2 }).distinct()
 }
 /**
  * The title in your addons. With "Fix poster", the name you typed; otherwise the cleaned

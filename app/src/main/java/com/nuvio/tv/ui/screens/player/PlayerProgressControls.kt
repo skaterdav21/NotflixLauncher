@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
@@ -80,6 +82,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
@@ -88,6 +91,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.rememberSpokenPosition
+import com.nuvio.tv.ui.util.spokenMore
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -99,6 +104,9 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
 
 @Composable
@@ -259,6 +267,9 @@ internal fun ReportControlButton(
 /** True for a row above the seek bar: its buttons name themselves above the icon, not below it. */
 internal val LocalControlLabelAbove = androidx.compose.runtime.compositionLocalOf { false }
 
+/** An icon's share of its button's size: 28 of 48 dp. */
+private const val CONTROL_ICON = 28f / 48f
+
 @Composable
 internal fun ControlButton(
     icon: ImageVector,
@@ -276,12 +287,16 @@ internal fun ControlButton(
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
     contentColor: Color = Color.White,
+    /** What it stands on at rest (Music's Play on a phone); nothing for the others. */
+    containerColor: Color = Color.Transparent,
+    size: Dp = NuvioTheme.spacing.xxxl,
     /** A picture to show in place of the icon, drawn as a circle and not tinted. */
     avatarUrl: String? = null,
     buttonSize: androidx.compose.ui.unit.Dp? = null,
     iconSize: androidx.compose.ui.unit.Dp? = null
 ) {
     val chrome = LocalNotflixPlayerChrome.current
+    val effectiveSize = buttonSize ?: if (chrome) 28.dp else size
     var isFocused by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     var longPressJob by remember { mutableStateOf<Job?>(null) }
@@ -293,13 +308,14 @@ internal fun ControlButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
-            .size(buttonSize ?: if (chrome) 28.dp else NuvioTheme.spacing.xxxl)
+            .size(effectiveSize)
             .then(if (chrome) Modifier.graphicsLayer { scaleX = if (isFocused) 1.08f else 1f; scaleY = scaleX }
                 .drawWithContent {
                 drawContent()
-                if (isFocused) drawLine(Color.White, Offset(size.width * .25f, size.height - 1.dp.toPx()),
-                    Offset(size.width * .75f, size.height - 1.dp.toPx()), 2.dp.toPx())
+                if (isFocused) drawLine(Color.White, Offset(this.size.width * .25f, this.size.height - 1.dp.toPx()),
+                    Offset(this.size.width * .75f, this.size.height - 1.dp.toPx()), 2.dp.toPx())
             } else Modifier)            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // Fork: a finger tap in the mobile view
+            .spokenMore(onLongClick)
             .then(
                 if (focusRequester != null) Modifier.focusRequester(focusRequester)
                 else Modifier
@@ -386,12 +402,14 @@ internal fun ControlButton(
                 if (it.isFocused) onFocused?.invoke()
             },
         colors = IconButtonDefaults.colors(
-            containerColor = Color.Transparent,
+            containerColor = containerColor,
             // Focus reads as a lighter glass pill with a white icon, not a solid white disc.
-            focusedContainerColor = if (chrome) Color.Transparent else if (LocalNotflixControlColors.current) NuvioTheme.colors.Secondary else Color(0x40FFFFFF),
+            focusedContainerColor = if (chrome) Color.Transparent else if (LocalNotflixControlColors.current) NuvioTheme.colors.Secondary else skinNavFill(true, Color(0x40FFFFFF)),
             contentColor = contentColor,
-            focusedContentColor = if (chrome) Color.White else if (LocalNotflixControlColors.current) NuvioTheme.colors.OnSecondary else Color.White
+            focusedContentColor = if (chrome) Color.White else if (LocalNotflixControlColors.current) NuvioTheme.colors.OnSecondary else skinNavContent(true, Color.White)
         ),
+        // Phone: no growing under the highlight; the row scrolls there, and cut the bigger button off at its edge.
+        scale = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) IconButtonDefaults.scale(focusedScale = 1f) else IconButtonDefaults.scale(),
         shape = IconButtonDefaults.shape(shape = CircleShape)
     ) {
         if (avatarUrl != null) {
@@ -411,13 +429,13 @@ internal fun ControlButton(
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                modifier = Modifier.size(iconSize ?: if (chrome) 18.dp else 28.dp)
+                modifier = Modifier.size(iconSize ?: if (chrome) 18.dp else size * CONTROL_ICON)
             )
         }
     }
-    if (isFocused && contentDescription.isNotBlank()) {
+    if (isFocused && contentDescription.isNotBlank() && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // No room in the small upright video
         val labelGap = NuvioTheme.spacing.xs
-        val buttonHeight = NuvioTheme.spacing.xxxl
+        val buttonHeight = effectiveSize
         val labelAbove = LocalControlLabelAbove.current
         Text(
             contentDescription,
@@ -425,6 +443,7 @@ internal fun ControlButton(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 1,
             modifier = Modifier
+                .clearAndSetSemantics {} // The button itself says it
                 .layout { measurable, _ ->
                     val label = measurable.measure(androidx.compose.ui.unit.Constraints())
                     // Below the button, or above it for the row that sits above the seek bar.
@@ -458,6 +477,7 @@ private fun ProgressBar(
 ) {
     val seekBarLabel = stringResource(R.string.cd_seek_bar)
     val chrome = LocalNotflixPlayerChrome.current
+    val spokenPosition = stringResource(R.string.a11y_seek_position, formatTime(rememberSpokenPosition(currentPosition)), formatTime(duration))
     val accentBrush = if (chrome) Brush.linearGradient(listOf(NotflixVisualSpec.Accent, NotflixVisualSpec.Accent)) else NuvioTheme.palette.accentBrush()
     val progress = if (duration > 0) {
         (currentPosition.toFloat() / duration.toFloat()).coerceIn(0f, 1f)
@@ -510,7 +530,16 @@ private fun ProgressBar(
             .focusable()
             .semantics {
                 contentDescription = seekBarLabel
-                progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f)
+                // TalkBack moves it ten seconds at a time.
+                progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f, (duration / 10_000L - 1).coerceIn(0, 10_000).toInt())
+                if (duration > 0) {
+                    stateDescription = spokenPosition
+                    setProgress { target ->
+                        onSeekPreview((target.coerceIn(0f, 1f) * duration).toLong() - currentPosition)
+                        onSeekCommit()
+                        true
+                    }
+                }
             }
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {

@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d segundo"</item>
         <item quantity="other">"%1$d segundos"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"hace %1$d día"</item>
-        <item quantity="other">"hace %1$d días"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"hace %1$d semana"</item>
-        <item quantity="other">"hace %1$d semanas"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"hace %1$d mes"</item>
-        <item quantity="other">"hace %1$d meses"</item>
-    </plurals>
 </resources>

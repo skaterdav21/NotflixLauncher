@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Ništa"</string>
+    <string name="hidden_apps_title">"Skrivene aplikacije"</string>
+    <string name="hidden_apps_desc">"Aplikacije koje su skrivene iz reda na Početnoj, sa stranice Aplikacije ili iz brzih postavki. Odaberi neku da je ponovo prikažeš."</string>
+    <string name="hidden_apps_dialog_sub">"Gdje je koja aplikacija skrivena"</string>
+    <string name="hidden_apps_place_home">"Red na Početnoj"</string>
+    <string name="hidden_apps_place_page">"Stranica Aplikacije"</string>
+    <string name="hidden_apps_place_gear">"Brze postavke"</string>
+    <string name="hidden_apps_show_everywhere">"Prikaži svuda"</string>
+    <string name="hidden_apps_show_home">"Prikaži u redu na Početnoj"</string>
+    <string name="hidden_apps_show_page">"Prikaži na stranici Aplikacije"</string>
+    <string name="hidden_apps_show_gear">"Prikaži u brzim postavkama"</string>
+    <string name="app_action_hide_from_gear">"Sakrij iz brzih postavki"</string>
+</resources>

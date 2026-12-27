@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_remove">"Hiq"</string>
+    <string name="tracking_ratings_title">"Vlerësimet"</string>
+    <string name="rating_rate">"Vlerëso"</string>
+    <string name="rating_your_rating">"Vlerësimi yt"</string>
+    <string name="rating_rate_episode">"Vlerëso episodin"</string>
+    <string name="rating_rated">"Vlerësuar %1$s/10"</string>
+    <string name="rating_value">"%1$s nga 10"</string>
+    <string name="rating_syncs_to">"Sinkronizohet me %1$s"</string>
+    <string name="rating_saved">"Vlerësimi u ruajt"</string>
+    <string name="rating_removed">"Vlerësimi u hoq"</string>
+    <string name="rating_failed">"Vlerësimi yt në %1$s nuk u përditësua dot"</string>
+    <string name="tracking_ratings_subtitle">"Ku ruhen dhe nga shfaqen vlerësimet e tua"</string>
+    <string name="tracking_ratings_dialog_subtitle">"Vlerëso titujt nga faqja e detajeve. Vlerësimet ruhen dhe shfaqen nga shërbimi që zgjedh."</string>
+    <string name="tracking_ratings_off_description">"Fshih butonin e vlerësimit."</string>
+    <string name="tracking_ratings_simkl_description">"Vlerëso filma dhe emisione. Vlerësimi i një titulli që s\'është në listat e tua Simkl e shton atje."</string>
+    <string name="tracking_ratings_mdblist_description">"Vlerëso filma, emisione dhe episode."</string>
+    <string name="tracking_ratings_trakt_description">"Vlerëso filma, emisione dhe episode."</string>
+</resources>

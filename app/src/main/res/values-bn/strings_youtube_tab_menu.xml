@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"হাইড করুন"</string>
+    <string name="nutube_tab_hide_description">"সেটিংস › nuTube › দৃশ্যমান ট্যাব থেকে ফেরান"</string>
+    <string name="nutube_tab_move_hint">"বাম ও ডান দিয়ে সরান, তারপর রাখতে OK চাপুন"</string>
+</resources>

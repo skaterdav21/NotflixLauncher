@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Prek: info e ndeshjes  ·  Shtyp dhe mbaj: shikoje"</string>
+    <string name="sportsui_hint_touch_window">"Prek: info e ndeshjes  ·  Shtyp dhe mbaj: shikoje te luajtësi"</string>
+    <string name="sportsui_hold_game_touch">"Shtyp dhe mbaj një ndeshje, ose hape dhe zgjidh një kanal"</string>
+</resources>

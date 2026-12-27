@@ -16,6 +16,8 @@ internal enum class TvFamily { GOOGLE_TV, SHIELD, FIRE_TV, ANDROID_TV }
 internal object DebuggingStatus {
     /** Network debugging (Shield, Fire TV, older TVs) listens here: no pairing code, the TV asks "Allow?" instead. */
     const val NETWORK_DEBUGGING_PORT = 5555
+    /** Android's global setting for the Wireless debugging switch. */
+    const val WIRELESS_DEBUGGING = "adb_wifi_enabled"
 
     fun family(context: Context): TvFamily = when {
         Build.MANUFACTURER.equals("NVIDIA", ignoreCase = true) -> TvFamily.SHIELD
@@ -23,6 +25,14 @@ internal object DebuggingStatus {
         installed(context, DeviceCommands.GOOGLE_TV_LAUNCHER) -> TvFamily.GOOGLE_TV
         else -> TvFamily.ANDROID_TV
     }
+
+    /**
+     * The TV has (or had) a launcher of its own that keeps taking Home. A removed one no longer counts for [family],
+     * and its tools must stay in reach to bring it back.
+     */
+    fun ownLauncherTools(context: Context): Boolean =
+        family(context).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD } ||
+            DeviceCommands.SETUP_FALLBACKS.any { installed(context, it) } || LauncherSetup.stockTurnedOff(context)
 
     /**
      * The TV keeps sending Home to its own launcher whoever holds Android's Home role (Shield, Google TV), so asking for
@@ -39,7 +49,7 @@ internal object DebuggingStatus {
 
     /** Wireless debugging is on. Some Android versions don't let apps read this; then the network announcement tells. */
     fun wirelessDebuggingOn(context: Context): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && global(context, "adb_wifi_enabled") == 1
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && global(context, WIRELESS_DEBUGGING) == 1
 
     /** Network debugging is on: its port answers on this TV. Blocking (up to [timeoutMs]); call off the main thread. */
     fun networkDebuggingOpen(timeoutMs: Int = 300): Boolean = runCatching {

@@ -19,6 +19,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
@@ -54,7 +59,9 @@ internal fun LayoutSettingsContent(
     initialFocusRequester: FocusRequester? = null,
     essentialMode: Boolean = false,
     sectionOverride: LayoutSection? = null,
-    embeddedDetailRows: Boolean = false
+    embeddedDetailRows: Boolean = false,
+    onNavigateToCatalogOrder: (() -> Unit)? = null,
+    onNavigateToCollections: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
@@ -63,12 +70,33 @@ internal fun LayoutSettingsContent(
     val notflixAppearance = LocalNotflixPresentation.current.active
     val sections = sectionOverride?.let { listOf(it) } ?: visibleLayoutSections(
         essentialMode = essentialMode,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions(),
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice(), // Nothing is highlighted on a touch screen
         notflixAppearance = notflixAppearance
-    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // A phone has no sidebar
+    )
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
         mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
+    }
+    // The Home Content row that opened another screen: focus goes back to it, not to the first section.
+    var returnRow by rememberSaveable { mutableStateOf<String?>(null) }
+    var leaving by remember { mutableStateOf(false) } // Not kept, so it is false again on the way back
+    val returnFocus = returnRow?.takeIf { LayoutSection.HOME_CONTENT.name in expandedSections }?.let { initialFocusRequester }
+    val homeRows: @Composable () -> Unit = {
+        @Composable
+        fun HomeRow(key: String, title: Int, subtitle: Int, icon: ImageVector, open: () -> Unit) = SettingsActionRow(
+            title = stringResource(title),
+            subtitle = stringResource(subtitle),
+            onClick = { returnRow = key; leaving = true; open() },
+            leadingIcon = icon,
+            modifier = (if (returnFocus != null && returnRow == key) Modifier.focusRequester(returnFocus) else Modifier)
+                .onFocusChanged { if (it.isFocused && !leaving && returnRow == key) returnRow = null }
+        )
+        onNavigateToCatalogOrder?.let {
+            HomeRow("rows", R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle, Icons.Default.Reorder, it)
+        }
+        onNavigateToCollections?.let {
+            HomeRow("collections", R.string.collections_card_title, R.string.collections_card_subtitle, Icons.Default.FolderOpen, it)
+        }
     }
     val customPosterQrFocusRequester = remember { FocusRequester() }
     val streamBadgeQrFocusRequester = remember { FocusRequester() }
@@ -88,7 +116,8 @@ internal fun LayoutSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.layout_title),
+            // A phone shows one title: the name the page has in the list, beside the back arrow
+            title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
             subtitle = stringResource(
                 if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
             )
@@ -104,7 +133,7 @@ internal fun LayoutSettingsContent(
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
                         contentPadding = PaddingValues(bottom = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
@@ -112,6 +141,7 @@ internal fun LayoutSettingsContent(
                             val expanded = sectionOverride != null || section.name in expandedSections
                             if (sectionOverride != null) {
                                 Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                                    if (section == LayoutSection.HOME_CONTENT) homeRows()
                                     LayoutSectionContent(
                                         section = section,
                                         uiState = uiState,
@@ -134,9 +164,10 @@ internal fun LayoutSettingsContent(
                                             expandedSections + section.name
                                         }
                                     },
-                                    focusRequester = if (section == sections.first()) initialFocusRequester else null,
+                                    focusRequester = if (section == sections.first() && returnFocus == null) initialFocusRequester else null,
                                     modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
                                 ) {
+                                    if (section == LayoutSection.HOME_CONTENT) homeRows()
                                     LayoutSectionContent(
                                         section = section,
                                         uiState = uiState,
@@ -197,7 +228,6 @@ private fun LayoutSectionContent(
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
         LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
-        LayoutSection.SIDEBAR -> LayoutSidebarSection(uiState, onEvent)
         LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)
         LayoutSection.POSTER_CARD -> LayoutPosterCardSection(uiState, onEvent)

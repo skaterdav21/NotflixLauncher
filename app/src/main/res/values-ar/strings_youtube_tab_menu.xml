@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"إخفاء"</string>
+    <string name="nutube_tab_hide_description">"يمكنك استعادته من الإعدادات › nuTube › التبويبات الظاهرة"</string>
+    <string name="nutube_tab_move_hint">"استخدم اليسار واليمين لنقله ثم اضغط OK لوضعه"</string>
+</resources>

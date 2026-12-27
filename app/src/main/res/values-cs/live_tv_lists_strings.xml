@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Uložit</string>
+    <string name="live_tv_list_channels_title">"Kanály ze seznamů"</string>
+    <string name="live_tv_list_channels_description">"Kanál ze seznamů přehrává tituly z označených seznamů jeden za druhým jako živá televize. U seriálů se pustí další díl."</string>
+    <string name="live_tv_list_channel_new">"Nový kanál ze seznamů"</string>
+    <string name="live_tv_list_channel_edit">"Upravit kanál ze seznamů"</string>
+    <string name="live_tv_list_channel_name_hint">"Název kanálu (nepovinné)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Seznamy v tomto kanálu"</string>
+    <string name="live_tv_list_channel_loading_lists">"Hledání vašich seznamů…"</string>
+    <string name="live_tv_list_channel_no_lists">"Žádné seznamy nenalezeny. Nainstalujte doplněk s katalogy nebo vytvořte kolekci."</string>
+    <string name="live_tv_list_channel_delete">"Smazat kanál"</string>
+    <string name="live_tv_list_channel_none">"Zatím žádné kanály ze seznamů"</string>
+    <string name="live_tv_list_channel_summary">"Počet seznamů: %1$d"</string>
+    <string name="live_tv_list_finding">"Hledání streamu pro %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox stahuje %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Tento kanál nelze přehrát: %1$s"</string>
 </resources>

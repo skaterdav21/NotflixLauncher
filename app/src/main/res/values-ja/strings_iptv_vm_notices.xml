@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">「%1$s」を%2$sまで録画しています</string>
     <string name="iptv_vm_storage_unavailable">ストレージを利用できません</string>
     <string name="iptv_vm_rec_start_failed">「%1$s」の録画を開始できませんでした：%2$s</string>
+    <string name="iptv_vm_until_you_stop">"停止する"</string>
 </resources>

@@ -114,7 +114,7 @@ object YouTubeProgress {
 
         worker.execute {
             runCatching {
-                val service = YouTubeAccountScopes.engine(app, AccountScope.ONETUBE)
+                val service = YouTubeAccountScopes.engine(app, AccountScope.NUTUBE)
                 if (!service.signInService.isSigned) return@execute
                 service.mediaItemService.updateHistoryPosition(videoId, positionMs / 1000f)
                 Log.i(TAG, "reported $videoId at ${positionMs / 1000}s")
@@ -155,7 +155,7 @@ object YouTubeProgress {
     /**
      * Takes one video off Home's Continue Watching row (hold OK on its card).
      *
-     * Only the row changes: the saved place, the YouTube account's history and the OneTube
+     * Only the row changes: the saved place, the YouTube account's history and the nuTube
      * History tab are left alone. Watching the video again brings it back.
      */
     fun hideFromContinueWatching(context: Context, contentIdOrVideoId: String?) {
@@ -179,12 +179,18 @@ object YouTubeProgress {
         }.getOrDefault(emptySet())
 
     /** How much of the video you've watched, 0 to 100, from this device. */
-    fun localPercent(context: Context, videoId: String?): Int {
-        if (videoId == null) return 0
+    fun localPercent(context: Context, videoId: String?): Int = localPercentOrNull(context, videoId) ?: 0
+
+    /**
+     * Like [localPercent], or null when this device has no saved place for the video. A finished
+     * video counts as 100, so its bar goes away even when it stopped a few seconds short.
+     */
+    fun localPercentOrNull(context: Context, videoId: String?): Int? {
+        if (videoId == null) return null
         val entry = runCatching {
             parse(videoId, prefs(context).getString(videoId, null))
-        }.getOrNull() ?: return 0
-        return entry.percent
+        }.getOrNull() ?: return null
+        return if (entry.isFinished) 100 else entry.percent
     }
 
     /** Everything with a saved place, newest first. */
@@ -207,16 +213,16 @@ object YouTubeProgress {
      */
     fun accountHistory(context: Context, limit: Int = 40): List<YouTubeHistoryItem> {
         val group = runCatching {
-            YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+            YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
                 .contentService
                 .historyObserve
                 .blockingFirst()
         }.getOrNull() ?: return emptyList()
         val now = System.currentTimeMillis()
-        // The engine returns the history newest-first, and it is the same list the OneTube History
+        // The engine returns the history newest-first, and it is the same list the nuTube History
         // tab shows. Its order has to be kept, so each entry gets a descending timestamp: stamping
         // them all with `now` made them tie, and the caller's newest-first sort then reshuffled them
-        // into an order that didn't match OneTube's History at all.
+        // into an order that didn't match nuTube's History at all.
         return group.mediaItems.orEmpty().asSequence()
             .filter { !it.videoId.isNullOrBlank() }
             // Videos only: the History feed also carries channels and playlist rows.
@@ -257,7 +263,7 @@ object YouTubeProgress {
     ): List<YouTubeHistoryItem> {
         val local = history(context, limit = if (fillFromHistory) 200 else limit * 2)
         // This device's own list first (it is what was watched here, most recently), then the
-        // account history in the order OneTube's History tab shows it.
+        // account history in the order nuTube's History tab shows it.
         val merged = if (withAccountHistory) {
             val mine = local.mapTo(HashSet()) { it.videoId }
             local + accountHistory(context, limit = limit * 3).filter { it.videoId !in mine }
@@ -272,7 +278,7 @@ object YouTubeProgress {
         if (!fillFromHistory) return unfinished.take(limit)
         // Keep the order the entries arrived in. Sorting by lastWatched was wrong once the two
         // sources were mixed: the account entries carry synthetic timestamps, so the sort pulled
-        // them out of the order OneTube's own History shows.
+        // them out of the order nuTube's own History shows.
         return (unfinished + started.filter { it.isFinished })
             .distinctBy { it.videoId }
             .take(limit)
@@ -295,7 +301,7 @@ object YouTubeProgress {
         GlobalPreferences.instance(context.applicationContext)
         for (entry in missing) {
             val meta = runCatching {
-                YouTubeAccountScopes.engine(context, AccountScope.ONETUBE)
+                YouTubeAccountScopes.engine(context, AccountScope.NUTUBE)
                     .mediaItemService.getMetadata(entry.videoId)
             }.getOrNull() ?: continue
             store(

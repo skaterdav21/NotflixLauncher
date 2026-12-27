@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">Legendas</string>
     <string name="iptv_pl_si_buffered">Em buffer</string>
     <string name="iptv_pl_si_source">Fonte</string>
+    <string name="iptv_pl_no_channel">"Não há canal %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nenhuma fonte encontrada"</string>
+    <string name="iptv_pl_switching_source">"A mudar de fonte…"</string>
+    <string name="iptv_pl_source_failed">"Não foi possível reproduzir essa fonte"</string>
+    <string name="iptv_pl_si_shape_ignored">"(formato do stream ignorado: indica %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(formato do stream)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

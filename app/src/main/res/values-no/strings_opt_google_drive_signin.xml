@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google logget deg på, men tilgang til Disk ble ikke tillatt. Koble til igjen og kryss av for Google Drive på tillatelsesskjermen."</string>
+</resources>

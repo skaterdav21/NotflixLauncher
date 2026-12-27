@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Ρύθμιση για αυτή την τηλεόραση</string>
+    <string name="tv_setup_title">Ρύθμιση για αυτή τη συσκευή</string>
     <string name="tv_setup_desc">Ελέγχει αυτή τη συσκευή, την οθόνη και το ηχοσύστημα και προτείνει ρυθμίσεις.</string>
     <string name="tv_setup_intro">Διαβάζει τι υποστηρίζουν αυτή η συσκευή, η οθόνη και το ηχοσύστημα και προτείνει ρυθμίσεις, καθεμία με τον λόγο. Εφαρμόζονται μόνο προτάσεις που βασίζονται σε ό,τι μπόρεσε να διαβάσει. Η Αναίρεση επαναφέρει τα πάντα.</string>
-    <string name="tv_setup_checking">Έλεγχος αυτής της TV…</string>
+    <string name="tv_setup_checking">Έλεγχος αυτής της συσκευής…</string>
     <string name="tv_setup_fact_memory">Μνήμη: %1$s GB</string>
     <string name="tv_setup_fact_screen">Οθόνη: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Η επιλογή σας</string>
     <string name="tv_setup_check_yourself">Ελέγξτε το μόνοι σας</string>
     <string name="tv_setup_apply_title">Εφαρμογή όλων των προτάσεων</string>
-    <string name="tv_setup_apply_none">Όλα ταιριάζουν ήδη με αυτήν την TV.</string>
+    <string name="tv_setup_apply_none">Όλα ταιριάζουν ήδη με αυτήν τη συσκευή.</string>
     <string name="tv_setup_undo_title">Αναίρεση</string>
     <string name="tv_setup_undo_subtitle">Επαναφέρει τις ρυθμίσεις που άλλαξε η τελευταία Εφαρμογή όλων.</string>
     <string name="tv_setup_recheck_title">Έλεγχος ξανά</string>
@@ -70,4 +70,13 @@
         <item quantity="one">%d άλλαξε</item>
         <item quantity="other">%d άλλαξαν</item>
     </plurals>
+    <string name="best_match_title">"Καλύτερη αντιστοιχία"</string>
+    <string name="best_match_sub">"Αναζητά πηγές μόλις ανοίξει η σελίδα ενός τίτλου και επιλέγει την καλύτερη για αυτή τη συσκευή, ώστε να είναι έτοιμη όταν πατήσετε Αναπαραγωγή. Η επιλογή φαίνεται κάτω από τον τίτλο και ως Αναπαραγωγή καλύτερης στην κορυφή των πηγών. Απενεργοποιήστε το αν κάποιο πρόσθετο προσθέτει ή κατεβάζει περιεχόμενο κατά την αναζήτηση."</string>
+    <string name="load_before_play_title">Φόρτωση πριν την αναπαραγωγή</string>
+    <string name="load_before_play_sub">Φορτώνει τα πρώτα δευτερόλεπτα του επιλεγμένου βίντεο όσο είναι ανοιχτή η σελίδα του τίτλου, ώστε να ξεκινά πιο γρήγορα όταν πατάτε Αναπαραγωγή. Χρησιμοποιεί λίγα δεδομένα ακόμη κι αν δεν το δείτε. Ποτέ με δεδομένα κινητής.</string>
+    <string name="switch_sources_that_stop_title">"Αλλαγή πηγών που σταματούν συνεχώς"</string>
+    <string name="switch_sources_that_stop_sub">"Αν μια πηγή κολλήσει ή σταματά συνεχώς ενώ βλέπετε, το Nuvio δοκιμάζει άλλες και συνεχίζει με μια πιο γρήγορη από το ίδιο σημείο. Αν επιλέξατε την πηγή εσείς, ρωτά πρώτα."</string>
+    <string name="source_stops_title">"Αυτή η πηγή σταματά συνεχώς"</string>
+    <string name="source_stops_body">"Δεν φορτώνει αρκετά γρήγορα. Μια άλλη πηγή ίσως παίζει πιο ομαλά, από το ίδιο σημείο."</string>
+    <string name="source_stopped_switched">"Η προηγούμενη πηγή σταματούσε συνεχώς. Αναπαράγεται άλλη."</string>
 </resources>

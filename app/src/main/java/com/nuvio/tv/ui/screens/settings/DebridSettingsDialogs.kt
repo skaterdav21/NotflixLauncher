@@ -2,14 +2,13 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -31,13 +30,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextDirection
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridProvider
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun prepareCountLabel(limit: Int): String {
@@ -65,7 +65,6 @@ internal fun DebridPrepareCountDialog(
         selectedValue = selectedLimit,
         onOptionSelected = onLimitSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 280.dp
     )
 }
@@ -88,7 +87,6 @@ internal fun DebridResolverProviderDialog(
         selectedValue = selected,
         onOptionSelected = onSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 280.dp
     )
 }
@@ -109,7 +107,6 @@ internal fun DebridMaxResultsDialog(
         selectedValue = selectedValue,
         onOptionSelected = onSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 360.dp
     )
 }
@@ -166,7 +163,6 @@ internal fun DebridSizeRangeDialog(
         selectedValue = selectedValue,
         onOptionSelected = onSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -219,15 +215,12 @@ internal fun DebridTextListDialog(
         width = 560.dp,
         suppressFirstKeyUp = false
     ) {
-        Card(
+        NuvioRowCard(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }).fillMaxWidth(),
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = NuvioTheme.colors.BackgroundElevated
-            ),
-            shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-            scale = CardDefaults.scale(focusedScale = 1f)
+            modifier = Modifier.fillMaxWidth(),
+            shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+            fill = NuvioTheme.colors.BackgroundElevated,
+            focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated) // theme-check: ok: Classic gains the ring only
         ) {
             Box(modifier = Modifier.padding(14.dp)) {
                 BasicTextField(
@@ -247,7 +240,8 @@ internal fun DebridTextListDialog(
                             } else {
                                 false
                             }
-                        },
+                        }
+                        .textBoxKeys(),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
                     textStyle = MaterialTheme.typography.bodyMedium.copy(color = NuvioTheme.colors.TextPrimary,

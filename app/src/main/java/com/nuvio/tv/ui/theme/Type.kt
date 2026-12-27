@@ -3,7 +3,10 @@ package com.nuvio.tv.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -11,25 +14,43 @@ import androidx.tv.material3.Typography
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppFont
 
-val DMSansFamily = FontFamily(
-    Font(R.font.dm_sans_variable, FontWeight.Normal),
-    Font(R.font.dm_sans_variable, FontWeight.Medium),
-    Font(R.font.dm_sans_variable, FontWeight.SemiBold),
-    Font(R.font.dm_sans_variable, FontWeight.Bold)
+val DMSansFamily = variableFontFamily(R.font.dm_sans_variable)
+
+val InterFamily = variableFontFamily(R.font.inter_variable)
+
+val OpenSansFamily = variableFontFamily(R.font.opensans_variable)
+
+/**
+ * Headings of the Material theme: Roboto Flex at its normal width and the weight a heading asks for, but never
+ * lighter than medium: this cut is hairline thin below that. Latin letters only (131 KB); other scripts fall back to the
+ * system's font. OFL 1.1, from m3-home.
+ */
+internal val RobotoFlexFamily = variableFontFamily(R.font.roboto_flex_m3, lightest = FontWeight.Medium)
+
+/** These styles with [family] on the large titles and headings; running text keeps its own. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+internal fun Typography.withHeadings(family: FontFamily): Typography = copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family)
 )
 
-val InterFamily = FontFamily(
-    Font(R.font.inter_variable, FontWeight.Normal),
-    Font(R.font.inter_variable, FontWeight.Medium),
-    Font(R.font.inter_variable, FontWeight.SemiBold),
-    Font(R.font.inter_variable, FontWeight.Bold)
-)
-
-val OpenSansFamily = FontFamily(
-    Font(R.font.opensans_variable, FontWeight.Normal),
-    Font(R.font.opensans_variable, FontWeight.Medium),
-    Font(R.font.opensans_variable, FontWeight.SemiBold),
-    Font(R.font.opensans_variable, FontWeight.Bold)
+/**
+ * Fork: one variable font file at each weight Nuvio uses. Each weight is set on the font's weight axis: declared
+ * by weight alone, every weight drew as the file's default (regular), so no text in the app was ever bold.
+ */
+@OptIn(ExperimentalTextApi::class)
+private fun variableFontFamily(resId: Int, lightest: FontWeight = FontWeight.Light): FontFamily = FontFamily(
+    listOf(
+        FontWeight.Light, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold,
+        FontWeight.Bold, FontWeight.ExtraBold, FontWeight.Black
+    ).filter { it >= lightest }.map { w ->
+        Font(resId, w, variationSettings = FontVariation.Settings(FontVariation.weight(w.weight)))
+    }
 )
 
 fun getFontFamily(appFont: AppFont): FontFamily = when (appFont) {
@@ -71,6 +92,9 @@ fun buildNuvioTypography(fontFamily: FontFamily): Typography = Typography(
         lineHeight = 44.sp,
         letterSpacing = 0.sp
     ),
+    // Fork: left out, these two were drawn in the system's font. The TV library's size and weight are kept.
+    displaySmall = Typography().displaySmall.copy(fontFamily = fontFamily),
+    headlineSmall = Typography().headlineSmall.copy(fontFamily = fontFamily),
     headlineLarge = TextStyle(
         fontFamily = fontFamily,
         fontWeight = FontWeight.SemiBold,

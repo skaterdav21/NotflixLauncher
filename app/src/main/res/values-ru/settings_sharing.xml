@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профили и синхронизация</string>
+    <string name="settings_sharing_title">Аккаунт &amp; Профили</string>
     <string name="sharing_subtitle">Выберите, какие профили используют каждую настройку и какие настройки отправляются на ваши другие устройства.</string>
     <string name="sharing_copy_subtitle">Один раз скопируйте выбранные настройки в другие профили. Вы проверяете их, прежде чем что-то изменится.</string>
     <string name="sharing_back">Назад</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Применить копию</string>
     <string name="sharing_managed_separately">Настраивается отдельно</string>
     <string name="sharing_use_for">Использовать эту настройку для</string>
-    <string name="sharing_use_for_device_wide">Уже одинаковая для всех профилей на этом телевизоре.</string>
+    <string name="sharing_use_for_device_wide">Уже одинаковая для всех профилей на этом устройстве.</string>
     <string name="sharing_use_for_note">Все профили используют одно значение. Профиль с вариантом «Этот профиль» сохраняет своё.</string>
     <string name="sharing_all_profiles">Все профили</string>
     <string name="sharing_this_profile">Этот профиль</string>
-    <string name="sharing_kept_on_device">Остаётся на этом телевизоре</string>
+    <string name="sharing_kept_on_device">Остаётся на этом устройстве</string>
     <string name="sharing_sync_devices">Синхронизировать с другими устройствами</string>
     <string name="sharing_sync_performance_note">Выключено, пока вы не включите: может влиять на скорость, память, хранилище и на то, что этот телевизор может воспроизводить.</string>
     <string name="sharing_sync_note">Отправлять эту настройку в тот же профиль на ваших других телевизорах и телефонах.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Найти настройку по названию.</string>
     <string name="sharing_search_hint">Название настройки</string>
     <string name="sharing_search_confirm">Поиск</string>
-    <string name="sharing_device_only">Только этот телевизор</string>
+    <string name="sharing_device_only">Только это устройство</string>
     <string name="sharing_syncs">Синхронизируется</string>
     <string name="sharing_no_sync">Не синхронизируется</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">Настройка</string>
     <string name="sharing_group_sync">Синхронизировать с вашими другими устройствами</string>
     <string name="sharing_group_sync_off">Синхронизация настроек выключена. Включите её в настройках Live TV, чтобы синхронизировать между устройствами.</string>
-    <string name="sharing_group_profiles">Профили на этом телевизоре</string>
+    <string name="sharing_group_profiles">Профили на этом устройстве</string>
     <string name="sharing_group_settings">Все настройки</string>
     <string name="sharing_part_open">Выбрать отдельные настройки</string>
     <string name="sharing_part_whole">Синхронизировать всё это</string>
     <string name="sharing_choose_what_syncs">Выбрать, что синхронизируется</string>
-    <string name="sharing_choose_what_syncs_summary">Открывает «Профили и синхронизация», где можно выбрать и отдельные настройки.</string>
+    <string name="sharing_choose_what_syncs_summary">Открывает «Аккаунт &amp; Профили», где можно выбрать и отдельные настройки.</string>
     <string name="sharing_choose_settings">Выбрать настройки…</string>
-    <string name="sharing_choose_settings_summary">Копировать только некоторые настройки — в «Настройки › Профили и синхронизация».</string>
+    <string name="sharing_choose_settings_summary">Копировать только некоторые настройки — в «Настройки › Аккаунт &amp; Профили».</string>
     <string name="sharing_err_main_profile_change">Откройте основной профиль, чтобы изменить другие профили.</string>
     <string name="sharing_err_profile_removed">Этот профиль был удалён.</string>
     <string name="sharing_err_not_saved">Не удалось сохранить настройки.</string>
@@ -59,19 +59,19 @@
     <string name="sharing_err_changed_during_copy">Аккаунт или профиль изменился во время копирования.</string>
     <string name="sharing_err_busy">Настройки восстанавливаются или копируются. Попробуйте ещё раз.</string>
     <string name="sharing_err_try_again">Ваш выбор тем временем изменился. Попробуйте ещё раз.</string>
-    <string name="sharing_err_not_saved_device">Не удалось сохранить ваш выбор на этом телевизоре.</string>
+    <string name="sharing_err_not_saved_device">Не удалось сохранить ваш выбор на этом устройстве.</string>
     <string name="sharing_selected_count">Выбрано: %1$d</string>
     <string name="sharing_parts_on">Включено: %1$d из %2$d</string>
     <string name="sharing_cat_profiles">Профили и родительский контроль</string>
     <string name="sharing_cat_channels">Live TV и каналы</string>
     <string name="sharing_cat_guide">Телегид и архив передач</string>
     <string name="sharing_cat_sports">Спорт</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">Главный экран, меню и календарь</string>
     <string name="sharing_cat_playback">Воспроизведение</string>
     <string name="sharing_cat_appearance">Внешний вид и доступность</string>
     <string name="sharing_cat_recordings">Записи, загрузки и хранилище</string>
-    <string name="sharing_cat_services">Аккаунты, дополнения и интеграции</string>
+    <string name="sharing_cat_services">Аккаунты, аддоны и интеграции</string>
     <string name="sharing_cat_network">VPN и сеть</string>
     <string name="sharing_cat_remote">Пульт и ввод</string>
     <string name="sharing_cat_advanced">Обновления, конфиденциальность и расширенные</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">Главный экран и подборки</string>
     <string name="sharing_sec_home_menu_calendar">Главный экран, меню и календарь</string>
     <string name="sharing_sec_image_memory_rendering">Память изображений и отрисовка</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Воспроизведение Live TV</string>
     <string name="sharing_sec_memory">Память</string>
     <string name="sharing_sec_multiview">Мультипросмотр</string>
@@ -161,7 +161,7 @@
     <string name="sharing_f_shared_image_performance_rgb565_enabled">Использовать меньшие растровые изображения обложек</string>
     <string name="sharing_f_profile_stream_badge_settings_debrid_stream_badge_rules">Правила значков потоков Debrid</string>
     <string name="sharing_f_profile_stream_badge_settings_player_badge_source">Источник значков плеера</string>
-    <string name="sharing_f_profile_stream_badge_settings_show_addon_logo">Показывать логотип дополнения</string>
+    <string name="sharing_f_profile_stream_badge_settings_show_addon_logo">Показывать логотип аддона</string>
     <string name="sharing_f_profile_stream_badge_settings_show_badges_in_player">Показывать значки в плеере</string>
     <string name="sharing_f_profile_stream_badge_settings_show_file_size_badges">Показывать значки размера файла</string>
     <string name="sharing_f_profile_stream_badge_settings_stream_badge_placement">Расположение значков потоков</string>
@@ -277,7 +277,7 @@
     <string name="sharing_f_profile_layout_settings_always_show_landscape_clearlogo">Всегда показывать логотипы названий на горизонтальных карточках</string>
     <string name="sharing_f_profile_layout_settings_blur_continue_watching_next_up">Размывать «Далее» в «Продолжить просмотр»</string>
     <string name="sharing_f_profile_layout_settings_blur_unwatched_episodes">@string/layout_blur_unwatched</string>
-    <string name="sharing_f_profile_layout_settings_catalog_addon_name_enabled">Показывать название дополнения в каталогах</string>
+    <string name="sharing_f_profile_layout_settings_catalog_addon_name_enabled">Показывать название аддона в каталогах</string>
     <string name="sharing_f_profile_layout_settings_catalog_type_suffix_enabled">Показывать тип после названий каталогов</string>
     <string name="sharing_f_profile_layout_settings_classic_focus_gradient_enabled">Классический градиент подсветки</string>
     <string name="sharing_f_profile_layout_settings_compose_highlighter_enabled">@string/advanced_compose_highlighter</string>
@@ -291,7 +291,7 @@
     <string name="sharing_f_profile_layout_settings_discover_location">@string/layout_discover_location_action</string>
     <string name="sharing_f_profile_layout_settings_episode_options_overlay_style">Стиль параметров серии</string>
     <string name="sharing_f_profile_layout_settings_fast_horizontal_navigation_enabled">@string/advanced_fast_horizontal_navigation</string>
-    <string name="sharing_f_profile_layout_settings_follow_addons_order">Следовать порядку дополнений</string>
+    <string name="sharing_f_profile_layout_settings_follow_addons_order">Следовать порядку аддонов</string>
     <string name="sharing_f_profile_layout_settings_hero_catalog_key">Каталог hero-блока</string>
     <string name="sharing_f_profile_layout_settings_hero_catalog_keys">@string/layout_hero_catalogs</string>
     <string name="sharing_f_profile_layout_settings_hero_description_auto_scroll_enabled">Автоматически прокручивать описание hero-блока</string>
@@ -302,8 +302,7 @@
     <string name="sharing_f_profile_layout_settings_memory_only_vertical_scroll">Более лёгкая вертикальная прокрутка</string>
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">Полноэкранный фон hero-блока (макет Modern)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">«Далее» от самой дальней просмотренной серии</string>
-    <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Предпочитать сведения дополнений встроенным</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">Кнопка случайной серии</string>
+    <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">Предпочитать сведения аддонов встроенным</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">«Обзор» в поиске</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">Показывать ещё не вышедшие серии в «Далее»</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">«Далее» от самой дальней серии (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">Источник рейтингов</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">Каталог «Обзор»</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">Показывать комментарии на страницах сведений</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">Показывать ещё не вышедшие серии в «Далее» (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">Предпочтение ID аниме в Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Длина ряда Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">Ряд Live TV открывает телегид</string>
     <string name="sharing_f_live_home_row_playlist_names">Названия плейлистов в ряде Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"Показывать, что дальше\"</string>
+    <string name="sharing_f_live_home_row_show_next">"Показывать, что дальше"</string>
     <string name="sharing_f_live_home_row_sort">Порядок ряда Live TV</string>
     <string name="sharing_f_live_home_row_source">Источник ряда Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -369,7 +367,7 @@
     <string name="sharing_f_global_torrent_torrent_profile">@string/settings_p2p_profile_title</string>
     <string name="sharing_f_live_vpn_profiles_v1">@string/iptv_settings_sync_vpn</string>
     <string name="sharing_f_live_clean_vod_group_names">Очищать названия групп On Demand</string>
-    <string name="sharing_f_live_on_demand_addon_posters">Постеры из дополнений</string>
+    <string name="sharing_f_live_on_demand_addon_posters">Постеры из аддонов</string>
     <string name="sharing_f_live_on_demand_auto_play">Автоматически воспроизводить On Demand</string>
     <string name="sharing_f_live_on_demand_enabled">@string/iptv_settings_on_demand</string>
     <string name="sharing_f_live_on_demand_in_sidebar">On Demand в меню</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">Усиление громкости (дБ)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">Каналы аудиовыхода</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">Буфер перемотки назад (мс)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"Пусть приложение выберет буфер\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"Пусть приложение выберет буфер"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">Движок буфера</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">Буфер перед воспроизведением (мс)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">Буфер после зависания (мс)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">Группы потоков низкого качества</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">Правила качества потоков</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">Повторно использовать последнюю ссылку (часов)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"Убрать данные HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"Убрать данные HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">Целевой размер буфера в памяти</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">Заполнение туннельной поверхности</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">Туннелирование</string>
@@ -544,7 +542,7 @@
     <string name="sharing_f_profile_player_settings_stream_auto_play_prefer_bingegroup_next_episode">Автовоспроизведение следующей серии из того же релиза</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_regex">Текст фильтра автовоспроизведения</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_reuse_binge_group">Повторно использовать тот же релиз</string>
-    <string name="sharing_f_profile_player_settings_stream_auto_play_selected_addons">Дополнения автовоспроизведения</string>
+    <string name="sharing_f_profile_player_settings_stream_auto_play_selected_addons">Аддоны автовоспроизведения</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_selected_plugins">Плагины автовоспроизведения</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_source">Источник автовоспроизведения</string>
     <string name="sharing_f_profile_player_settings_stream_auto_play_timeout_seconds">Ожидание автовоспроизведения (секунд)</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Плагины</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Предпочтительный сервис Debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">API-ключ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">API-ключ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">API-ключ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Репозитории плагинов</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Настройки скрейперов</string>
@@ -680,4 +679,42 @@
         <item quantity="many">%d настроек</item>
         <item quantity="other">%d настройки</item>
     </plurals>
+    <string name="sharing_page_subtitle">Профили на этом устройстве, синхронизация с другими устройствами и резервные копии — всё в одном месте.</string>
+    <string name="sharing_section_profiles">Профили</string>
+    <string name="sharing_section_profiles_summary">Управляйте профилями и копируйте настройки между ними</string>
+    <string name="sharing_manage_profiles_summary">Добавляйте, изменяйте, удаляйте и блокируйте профили.</string>
+    <string name="sharing_section_backups">Резервные копии</string>
+    <string name="sharing_section_choices">Выбор для каждой настройки</string>
+    <string name="sharing_section_choices_summary">Какие настройки общие для профилей и какие синхронизируются</string>
+    <string name="sharing_more">Ещё</string>
+    <string name="sharing_copy_choose_label">Настройки для копирования</string>
+    <string name="sharing_drive_disconnect">Перестать использовать Google Диск</string>
+    <string name="live_sync_shortcut_title">Синхронизация и резервные копии</string>
+    <string name="live_sync_shortcut_on">Синхронизация включена</string>
+    <string name="live_sync_shortcut_off">Синхронизация выключена</string>
+    <string name="live_sync_shortcut_opens">Открывает Настройки › Профили и синхронизация</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER повторяет цвет значка"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">Включать скрытые группы</string>
+    <string name="sharing_err_dest_removed">Профиль назначения был удалён. Выберите назначения ещё раз.</string>
+    <string name="sharing_err_profile_changed_review">Профиль изменился. Проверьте копию ещё раз.</string>
+    <string name="sharing_err_dest_profile_removed">Профиль назначения был удалён.</string>
+    <string name="sharing_err_playback_backup_restore">Не удалось восстановить резервную копию настроек воспроизведения. Проверьте её настройки.</string>
+    <string name="sharing_group_all">Все настройки этой группы</string>
+    <string name="sharing_group_all_note">Меняет сразу все настройки этой группы. Настройки, которые остаются на этом устройстве, не меняются.</string>
+    <string name="sharing_value_mixed">По-разному</string>
+    <string name="sharing_sec_playlists">Плейлисты</string>
+    <string name="sharing_sec_backup_channels">Резервные каналы</string>
+    <string name="sharing_sec_channel_list_look">Вид списка каналов</string>
+    <string name="sharing_sec_play_bar">Панель воспроизведения и Быстрые каналы</string>
+    <string name="sharing_sec_search">Поиск</string>
+    <string name="sharing_sec_start_up">Запуск и переключение каналов</string>
+    <string name="sharing_sec_tv_home_screen">Главный экран телевизора</string>
+    <string name="sharing_sec_audio_output">Аудиовыход</string>
+    <string name="sharing_sec_video_hdr">Видео и HDR</string>
+    <string name="sharing_sec_sources_autoplay">Источники, автовоспроизведение и следующая серия</string>
+    <string name="sharing_sec_subtitle_look">Вид субтитров</string>
+    <string name="sharing_f_live_search_start_guide">Вкладка поиска из программы передач</string>
+    <string name="sharing_f_live_search_start_ondemand">Вкладка поиска из «По запросу»</string>
+    <string name="sharing_f_live_search_everything_catalog">«Всё» включает фильмы и сериалы</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Линия над nuTube</string>
 </resources>

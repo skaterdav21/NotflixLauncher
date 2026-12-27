@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Mozgasd fel és le, majd OK-val tedd le"</string>
+    <string name="sidebar_page_hide">"Elrejtés a menüből"</string>
+    <string name="sidebar_page_hide_default">"Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_discover">"A Felfedezés a Keresésbe kerül. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_calendar">"Magától visszajön, ha a sorozataidnak új részei jönnek. Teljesen itt kapcsolhatod ki: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_live_tv">"A Kezdőlap Live TV sorát és a csatornákat a Keresésben is kikapcsolja. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_sports">"A meccsemlékeztetőket és az eredményeket is kikapcsolja. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_on_demand">"A filmek és sorozatok továbbra is látszanak a Keresésben. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_recordings">"A Felvételek megmaradnak a Live TV-ben. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hide_downloads">"A Letöltések megmaradnak az On Demandban és a Könyvtárban. Itt hozhatod vissza: Beállítások › Oldalsáv"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s kikerült a menüből. Itt hozhatod vissza: Beállítások › Oldalsáv."</string>
+</resources>

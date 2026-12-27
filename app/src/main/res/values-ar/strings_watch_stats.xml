@@ -3,7 +3,7 @@
     <string name="watch_stats_title">إحصائيات المشاهدة</string>
     <string name="watch_stats_entry_detail">إجماليات المشاهدة ونشاط المشاهدة حسب الملف الشخصي</string>
     <string name="watch_stats_track">تسجيل المشاهدة</string>
-    <string name="watch_stats_track_detail">حفظ أعداد التشغيل ووقت المشاهدة على هذا التلفاز لكل الملفات الشخصية. متوقف افتراضيًا.</string>
+    <string name="watch_stats_track_detail">حفظ أعداد التشغيل ووقت المشاهدة على هذا الجهاز لكل الملفات الشخصية. متوقف افتراضيًا.</string>
     <string name="watch_stats_profile">الملف الشخصي</string>
     <string name="watch_stats_check_access">فحص الوصول إلى الملف الشخصي…</string>
     <string name="watch_stats_pin_required">رمز PIN مطلوب</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">تحميل الإحصائيات…</string>
     <string name="watch_stats_read_failed">تعذّر تحميل الإحصائيات.</string>
     <string name="watch_stats_watched_totals">إجماليات المشاهدة مدى الحياة</string>
-    <string name="watch_stats_watched_detail">من سجل مشاهدة هذا الملف الشخصي على هذا التلفاز. قد يكون سجل Trakt أو Simkl غير مكتمل هنا.</string>
+    <string name="watch_stats_watched_detail">من سجل مشاهدة هذا الملف الشخصي على هذا الجهاز. قد يكون سجل Trakt أو Simkl غير مكتمل هنا.</string>
     <string name="watch_stats_movies">أفلام شوهدت</string>
     <string name="watch_stats_episodes">حلقات شوهدت</string>
     <string name="watch_stats_shows">عروض شوهدت</string>
-    <string name="watch_stats_activity">نشاط المشاهدة على هذا التلفاز</string>
+    <string name="watch_stats_activity">نشاط المشاهدة على هذا الجهاز</string>
     <string name="watch_stats_paused">التتبّع متوقف. النشاط المتتبَّع سابقًا ما زال متاحًا.</string>
     <string name="watch_stats_no_activity">لا نشاط مشاهدة مسجلًا لهذه الفترة.</string>
     <string name="watch_stats_live_time">وقت البث المباشر</string>

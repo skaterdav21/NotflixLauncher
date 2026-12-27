@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"ביטול"</string>
+    <string name="iptv_private_playlists_title">"רשימות ההשמעה בפרופיל הזה"</string>
+    <string name="iptv_private_playlists_shared_sub">"משותפות עם שאר הפרופילים. בחרו \"משלו\" כדי שרשימות ההשמעה, ההתחברויות והמדריכים של הפרופיל יישארו רק אצלו."</string>
+    <string name="iptv_private_playlists_own_sub">"רק הפרופיל הזה רואה את רשימות ההשמעה, ההתחברויות והמדריכים שלו, והוא לא רואה את המשותפים."</string>
+    <string name="iptv_private_playlists_shared">"משותפות"</string>
+    <string name="iptv_private_playlists_own">"משלו"</string>
+    <string name="iptv_private_playlists_to_own_message">"הפרופיל הזה יראה רק רשימות השמעה ומדריכים שנוספו בזמן השימוש בו, ואף פרופיל אחר לא יראה אותם, ב-Live TV או כאן בהגדרות. מספרי הערוצים, השמות וההתאמות למדריך נשארים משותפים."</string>
+    <string name="iptv_private_playlists_copy">"משלו, עם עותק של המשותפות"</string>
+    <string name="iptv_private_playlists_empty">"משלו, התחלה מאפס"</string>
+    <string name="iptv_private_playlists_to_shared_message">"הפרופיל הזה יראה שוב את רשימות ההשמעה המשותפות. הרשימות שהוסיף לעצמו נשארות, עדיין רק עבורו."</string>
+    <string name="iptv_private_playlists_share">"שימוש ברשימות ההשמעה המשותפות"</string>
+</resources>

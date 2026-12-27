@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_status_google_drive_not_granted">"Google heeft je aangemeld, maar toegang tot Drive is niet toegestaan. Verbind opnieuw en vink Google Drive aan op het scherm met machtigingen."</string>
+</resources>

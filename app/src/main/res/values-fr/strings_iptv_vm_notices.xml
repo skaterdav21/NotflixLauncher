@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Enregistrement de « %1$s » jusqu\'à %2$s</string>
     <string name="iptv_vm_storage_unavailable">stockage indisponible</string>
     <string name="iptv_vm_rec_start_failed">Impossible de démarrer l\'enregistrement de « %1$s » : %2$s</string>
+    <string name="iptv_vm_until_you_stop">"que vous l\'arrêtiez"</string>
 </resources>

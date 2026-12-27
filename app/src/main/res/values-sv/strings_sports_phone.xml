@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Tryck: matchinfo  ·  Tryck och håll: titta"</string>
+    <string name="sportsui_hint_touch_window">"Tryck: matchinfo  ·  Tryck och håll: titta i spelaren"</string>
+    <string name="sportsui_hold_game_touch">"Tryck och håll på en match, eller öppna den och välj en kanal"</string>
+</resources>

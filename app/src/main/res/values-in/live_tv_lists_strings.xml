@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Simpan</string>
+    <string name="live_tv_list_channels_title">"Saluran daftar"</string>
+    <string name="live_tv_list_channels_description">"Saluran daftar memutar judul dari daftar yang Anda centang, satu demi satu, seperti TV langsung. Serial memutar episode berikutnya."</string>
+    <string name="live_tv_list_channel_new">"Saluran Daftar Baru"</string>
+    <string name="live_tv_list_channel_edit">"Edit saluran daftar"</string>
+    <string name="live_tv_list_channel_name_hint">"Nama saluran (opsional)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Daftar di saluran ini"</string>
+    <string name="live_tv_list_channel_loading_lists">"Mencari daftar Anda…"</string>
+    <string name="live_tv_list_channel_no_lists">"Tidak ada daftar. Pasang addon dengan katalog, atau buat koleksi."</string>
+    <string name="live_tv_list_channel_delete">"Hapus saluran"</string>
+    <string name="live_tv_list_channel_none">"Belum ada saluran daftar"</string>
+    <string name="live_tv_list_channel_summary">"%1$d daftar"</string>
+    <string name="live_tv_list_finding">"Mencari stream untuk %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox sedang mengunduh %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Tidak dapat memutar saluran ini: %1$s"</string>
 </resources>

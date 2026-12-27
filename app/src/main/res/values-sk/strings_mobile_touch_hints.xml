@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Podržte zápas a budete ho pozerať tu počas prehliadania. Ťuknutím otvoríte informácie o zápase."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Podržte zápas a budete ho pozerať tu počas prehliadania."</string>
+    <string name="sportsui_on_channel_hold_touch">"Na %1$s  ·  Podržaním pozerajte tu"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Na vašich kanáloch: %1$d  ·  Podržaním pozerajte tu"</string>
+    <string name="sportsui_finished_ok_results_touch">"Skončené  ·  Ťuknutie: výsledky, zostrihy a záznamy"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Na vašich kanáloch sa zatiaľ nenašlo  ·  Ťuknutie: stránka zápasu"</string>
+    <string name="sportsui_team_card_touch">"Ťuknite na tím a zobrazí sa jeho karta"</string>
+    <string name="sportsui_networks_hint_touch">"Ťuknutie: pozerať  ·  Podržanie: iné kópie, výber kanála"</string>
+    <string name="sportsui_ok_stop_following_touch">"Ťuknutím prestanete sledovať"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Nič nie je naplánované. V sprievodcovi podržte reláciu a vyberte Nahrávať."</string>
+    <string name="iptv_recui_empty_series_touch">"Žiadny seriál nie je nastavený na nahrávanie. V sprievodcovi podržte reláciu a vyberte Nahrávať seriál."</string>
+    <string name="iptv_recordings_guide_hold_touch">"V sprievodcovi Live TV podržte reláciu a vyberte Nahrávať alebo Nahrávať seriál. Cez + Nové nahrávanie plánujete podľa času alebo kľúčového slova."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Ak chcete zrušiť, podržte túto nahrávku"</string>
+    <string name="iptv_calendar_hold_more_touch">"Podržte  Ďalšie možnosti"</string>
+    <string name="iptv_calendar_show_again_touch">"Ťuknutie: znova zobraziť v Kalendári"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Ťuknutie prehrá (alebo nahrá, ak sa tam ešte nezačalo) · Podržaním nahráte"</string>
+    <string name="iptv_calendar_forget_touch">"Ťuknutie: zabudnúť (Kalendár znova vyberie kanál sám)"</string>
+    <string name="iptv_gx_empty_search_touch">"Ťuknite na Skupiny nad kanálmi a potom na Hľadať."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Od spustenia aplikácie."</string>
+    <string name="nutube_hold_like_touch">"Podržaním označíte komentár, že sa vám páči."</string>
+    <string name="home_rows_option_hold_page_touch">"Podržaním otvoríte stránku zápasu"</string>
+    <string name="home_rows_option_hold_play_touch">"Podržaním hneď prehráte zápas"</string>
+    <string name="nutube_tab_order_hint_touch">"Ťuknutím na kartu ju uchopíte, potom ťuknite na cieľové miesto."</string>
+    <string name="mobile_more">"Viac"</string>
+    <string name="mobile_switch_profile">"Prepnúť profil"</string>
+    <string name="mobile_move_hint_touch">Klepnite na miesto, kam má prísť.</string>
+    <string name="mobile_order_hint_touch">Klepnutím položku vezmite a potom klepnite na miesto, kam má prísť.</string>
+    <string name="pip_size_sub_touch">Aké veľké je malé okno pre nuTube a živú TV. Klepnutím zobrazíte jeho tlačidlá: pozastaviť, celá obrazovka, presunúť a zavrieť.</string>
+</resources>

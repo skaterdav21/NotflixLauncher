@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">פרופילים וסנכרון</string>
+    <string name="settings_sharing_title">חשבון &amp; פרופילים</string>
     <string name="sharing_subtitle">בחירת הפרופילים שישתמשו בכל הגדרה וההגדרות שיעברו למכשירים האחרים.</string>
     <string name="sharing_copy_subtitle">העתקה חד־פעמית של הגדרות נבחרות לפרופילים אחרים. בודקים אותן לפני שמשהו משתנה.</string>
     <string name="sharing_back">חזרה</string>
@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">החלת ההעתקה</string>
     <string name="sharing_managed_separately">מנוהל בנפרד</string>
     <string name="sharing_use_for">שימוש בהגדרה זו עבור</string>
-    <string name="sharing_use_for_device_wide">כבר זהה לכל הפרופילים בטלוויזיה זו.</string>
+    <string name="sharing_use_for_device_wide">כבר זהה לכל הפרופילים במכשיר הזה.</string>
     <string name="sharing_use_for_note">כל הפרופילים חולקים ערך אחד. פרופיל שמוגדר כ\"הפרופיל הזה\" שומר על הערך שלו.</string>
     <string name="sharing_all_profiles">כל הפרופילים</string>
     <string name="sharing_this_profile">הפרופיל הזה</string>
-    <string name="sharing_kept_on_device">נשמר בטלוויזיה זו</string>
+    <string name="sharing_kept_on_device">נשמר במכשיר הזה</string>
     <string name="sharing_sync_devices">סנכרון למכשירים אחרים</string>
     <string name="sharing_sync_performance_note">כבוי אלא אם מפעילים: עלול להשפיע על המהירות, הזיכרון, האחסון או על מה שהטלוויזיה יכולה לנגן.</string>
     <string name="sharing_sync_note">שליחת הגדרה זו לאותו פרופיל בטלוויזיות ובטלפונים האחרים.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">מציאת הגדרה לפי שם.</string>
     <string name="sharing_search_hint">שם ההגדרה</string>
     <string name="sharing_search_confirm">חיפוש</string>
-    <string name="sharing_device_only">בטלוויזיה זו בלבד</string>
+    <string name="sharing_device_only">במכשיר הזה בלבד</string>
     <string name="sharing_syncs">מסונכרן</string>
     <string name="sharing_no_sync">לא מסונכרן</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,14 +39,14 @@
     <string name="sharing_unknown_setting">הגדרה</string>
     <string name="sharing_group_sync">סנכרון למכשירים האחרים שלך</string>
     <string name="sharing_group_sync_off">סנכרון ההגדרות כבוי. יש להפעיל אותו בהגדרות Live TV כדי לסנכרן בין מכשירים.</string>
-    <string name="sharing_group_profiles">פרופילים בטלוויזיה זו</string>
+    <string name="sharing_group_profiles">פרופילים במכשיר הזה</string>
     <string name="sharing_group_settings">כל ההגדרות</string>
     <string name="sharing_part_open">בחירת הגדרות בודדות</string>
     <string name="sharing_part_whole">סנכרון כל אלה</string>
     <string name="sharing_choose_what_syncs">בחירת מה שמסונכרן</string>
-    <string name="sharing_choose_what_syncs_summary">פותח את פרופילים וסנכרון, שם אפשר גם לבחור הגדרות בודדות.</string>
+    <string name="sharing_choose_what_syncs_summary">פותח את חשבון &amp; פרופילים, שם אפשר גם לבחור הגדרות בודדות.</string>
     <string name="sharing_choose_settings">בחירת הגדרות…</string>
-    <string name="sharing_choose_settings_summary">העתקת חלק מההגדרות בלבד, בהגדרות › פרופילים וסנכרון.</string>
+    <string name="sharing_choose_settings_summary">העתקת חלק מההגדרות בלבד, בהגדרות › חשבון &amp; פרופילים.</string>
     <string name="sharing_err_main_profile_change">יש לפתוח את הפרופיל הראשי כדי לשנות פרופילים אחרים.</string>
     <string name="sharing_err_profile_removed">פרופיל זה הוסר.</string>
     <string name="sharing_err_not_saved">לא ניתן לשמור את ההגדרות.</string>
@@ -59,14 +59,14 @@
     <string name="sharing_err_changed_during_copy">החשבון או הפרופיל השתנה במהלך ההעתקה.</string>
     <string name="sharing_err_busy">ההגדרות משוחזרות או מועתקות כעת. יש לנסות שוב.</string>
     <string name="sharing_err_try_again">הבחירות השתנו בינתיים. יש לנסות שוב.</string>
-    <string name="sharing_err_not_saved_device">לא ניתן לשמור את הבחירות בטלוויזיה זו.</string>
+    <string name="sharing_err_not_saved_device">לא ניתן לשמור את הבחירות במכשיר הזה.</string>
     <string name="sharing_selected_count">%1$d נבחרו</string>
     <string name="sharing_parts_on">%1$d מתוך %2$d פעילים</string>
     <string name="sharing_cat_profiles">פרופילים ובקרת הורים</string>
     <string name="sharing_cat_channels">Live TV וערוצים</string>
     <string name="sharing_cat_guide">מדריך וצפייה חוזרת</string>
     <string name="sharing_cat_sports">ספורט</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">בית, תפריט ולוח שנה</string>
     <string name="sharing_cat_playback">הפעלה</string>
     <string name="sharing_cat_appearance">מראה ונגישות</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">בית וגילוי</string>
     <string name="sharing_sec_home_menu_calendar">בית, תפריט ולוח שנה</string>
     <string name="sharing_sec_image_memory_rendering">זיכרון תמונות ורינדור</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">ניגון Live TV</string>
     <string name="sharing_sec_memory">זיכרון</string>
     <string name="sharing_sec_multiview">Multiview</string>
@@ -303,7 +303,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">רקע ראשי במסך מלא (תצוגה מודרנית)</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">הפרק הבא מהפרק הרחוק ביותר שנצפה</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">העדפת פרטי התוסף על המובנים</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">לחצן פרק אקראי</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">גילוי בחיפוש</string>
     <string name="sharing_f_profile_layout_settings_show_full_release_date">@string/layout_show_full_release_date</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">הצגת פרקים שלא שודרו בפרק הבא</string>
@@ -319,7 +318,6 @@
     <string name="sharing_f_profile_trakt_settings_more_like_this_source">@string/trakt_more_like_this_source_title</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">הפרק הבא מהפרק הרחוק ביותר (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">מקור הדירוג</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">קטלוג גילוי</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">הצגת תגובות בדפי פרטים</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">הצגת פרקים שלא שודרו בפרק הבא (Trakt)</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">העדפת מזהה אנימה ב־Simkl</string>
@@ -352,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">אורך שורת Live TV</string>
     <string name="sharing_f_live_home_row_opens_guide">שורת Live TV פותחת את המדריך</string>
     <string name="sharing_f_live_home_row_playlist_names">שמות רשימות השמעה בשורת Live TV</string>
-    <string name="sharing_f_live_home_row_show_next">\"הצגת מה הבא\"</string>
+    <string name="sharing_f_live_home_row_show_next">"הצגת מה הבא"</string>
     <string name="sharing_f_live_home_row_sort">סדר שורת Live TV</string>
     <string name="sharing_f_live_home_row_source">מקור שורת Live TV</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -444,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">הגברת עוצמה (dB)</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">ערוצי פלט אודיו</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">מאגר הרצה אחורה (ms)</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"לתת לאפליקציה לקבוע את המאגר\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"לתת לאפליקציה לקבוע את המאגר"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">מנוע המאגר</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">טעינה לפני ניגון (ms)</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">טעינה לאחר תקיעה (ms)</string>
@@ -479,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">קבוצות זרמים באיכות נמוכה</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">כללי איכות זרמים</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">שימוש חוזר בקישור האחרון למשך (שעות)</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"הסרת נתוני HDR10+\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"הסרת נתוני HDR10+"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">זיכרון מאגר יעד</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">מילוי משטח במנהרה</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">מנהור</string>
@@ -598,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">פלאגינים</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">שירות Debrid מועדף</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">מפתח API של Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">מפתח API של AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">מפתח API של Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">מאגרי תוספים</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">הגדרות מגרדים</string>
@@ -679,4 +678,42 @@
         <item quantity="two">%d הגדרות</item>
         <item quantity="other">%d הגדרות</item>
     </plurals>
+    <string name="sharing_page_subtitle">הפרופילים במכשיר הזה, סנכרון למכשירים האחרים שלך וגיבויים, הכול במקום אחד.</string>
+    <string name="sharing_section_profiles">פרופילים</string>
+    <string name="sharing_section_profiles_summary">ניהול פרופילים והעתקת הגדרות ביניהם</string>
+    <string name="sharing_manage_profiles_summary">הוספה, עריכה, מחיקה ונעילה של פרופילים.</string>
+    <string name="sharing_section_backups">גיבויים</string>
+    <string name="sharing_section_choices">בחירות לכל הגדרה</string>
+    <string name="sharing_section_choices_summary">אילו הגדרות הפרופילים משתפים ואילו מסתנכרנות</string>
+    <string name="sharing_more">עוד</string>
+    <string name="sharing_copy_choose_label">הגדרות להעתקה</string>
+    <string name="sharing_drive_disconnect">הפסקת השימוש ב-Google Drive</string>
+    <string name="live_sync_shortcut_title">סנכרון וגיבויים</string>
+    <string name="live_sync_shortcut_on">הסנכרון פועל</string>
+    <string name="live_sync_shortcut_off">הסנכרון כבוי</string>
+    <string name="live_sync_shortcut_opens">פותח את הגדרות › פרופילים וסנכרון</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER לפי צבע הסמל"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">כלול קבוצות מוסתרות</string>
+    <string name="sharing_err_dest_removed">פרופיל יעד הוסר. בחרו שוב את היעדים.</string>
+    <string name="sharing_err_profile_changed_review">פרופיל השתנה. בדקו שוב את העותק.</string>
+    <string name="sharing_err_dest_profile_removed">פרופיל יעד הוסר.</string>
+    <string name="sharing_err_playback_backup_restore">לא ניתן היה לשחזר את גיבוי הגדרות ההפעלה. בדקו את ההגדרות.</string>
+    <string name="sharing_group_all">כל ההגדרות בקבוצה הזו</string>
+    <string name="sharing_group_all_note">משנה את כל ההגדרות בקבוצה בבת אחת. הגדרות שנשארות במכשיר הזה לא משתנות.</string>
+    <string name="sharing_value_mixed">מעורב</string>
+    <string name="sharing_sec_playlists">פלייליסטים</string>
+    <string name="sharing_sec_backup_channels">ערוצי גיבוי</string>
+    <string name="sharing_sec_channel_list_look">מראה רשימת הערוצים</string>
+    <string name="sharing_sec_play_bar">סרגל ההפעלה וערוצים מהירים</string>
+    <string name="sharing_sec_search">חיפוש</string>
+    <string name="sharing_sec_start_up">הפעלה והחלפת ערוצים</string>
+    <string name="sharing_sec_tv_home_screen">מסך הבית של הטלוויזיה</string>
+    <string name="sharing_sec_audio_output">יציאת שמע</string>
+    <string name="sharing_sec_video_hdr">וידאו ו-HDR</string>
+    <string name="sharing_sec_sources_autoplay">מקורות, הפעלה אוטומטית ופרק הבא</string>
+    <string name="sharing_sec_subtitle_look">מראה הכתוביות</string>
+    <string name="sharing_f_live_search_start_guide">לשונית חיפוש מהמדריך</string>
+    <string name="sharing_f_live_search_start_ondemand">לשונית חיפוש מלפי דרישה</string>
+    <string name="sharing_f_live_search_everything_catalog">הכול כולל סרטים וסדרות</string>
+    <string name="sharing_f_live_side_menu_nutube_line">קו מעל nuTube</string>
 </resources>

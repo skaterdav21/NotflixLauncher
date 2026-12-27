@@ -1,12 +1,15 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioTileLook
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -21,9 +24,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,19 +53,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
 
-/** How much the highlighted card grows. */
-private const val FOCUSED_CARD_SCALE = 1.06f
-
 /** Separators YouTube puts between the parts of a card's second line. */
-private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n")
+private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n|\\s+\\u00A0\\s+")
 
 /** Bidi and zero-width marks the engine wraps around these parts; they stop "@" checks matching. */
 private val YOUTUBE_INVISIBLE = Regex("[\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069\\u061C\\uFEFF]")
@@ -91,7 +91,22 @@ private fun looksLikeYouTubeTime(value: String): Boolean =
         Regex("\\b(19|20)\\d{2}\\b").containsMatchIn(value)
 
 @Composable
-internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modifier, requestInitialFocus: Boolean = false, upFocusRequester: FocusRequester? = null, externalFocusRequester: FocusRequester? = null, onInitialFocus: () -> Unit = {}, onFocused: () -> Unit, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+internal fun ItemCard(
+    item: YtItem,
+    viewModel: YouTubeViewModel,
+    modifier: Modifier,
+    requestInitialFocus: Boolean = false,
+    upFocusRequester: FocusRequester? = null,
+    externalFocusRequester: FocusRequester? = null,
+    onInitialFocus: () -> Unit = {},
+    /** The card at the end of its line: Right goes nowhere instead of up to the header's profile picture. */
+    stopRight: Boolean = false,
+    /** Upright, for a row of Shorts. */
+    tall: Boolean = false,
+    onFocused: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
+    onClick: () -> Unit
+) {
     var focused by remember(item.videoId) { mutableStateOf(false) }
     var opened by remember(item.videoId) { mutableStateOf(false) }
     // OK is held down on this poster (and whether that already counted as a long press).
@@ -102,7 +117,10 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
     // ourselves instead of waiting for a repeated key event.
     LaunchedEffect(held, longFired) {
         if (held && !longFired && longAction != null) {
-            delay(550)
+            // Held past a quick press: the menu's lookups start now, so it opens with its rows filled in.
+            delay(200)
+            if (held && !longFired) viewModel.warmMenu(item)
+            delay(350)
             if (held && !longFired) {
                 longFired = true
                 longAction?.invoke()
@@ -120,31 +138,18 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
         }
     }
     val context = androidx.compose.ui.platform.LocalContext.current
-    // What this device has played, or what your account says, whichever is further along.
-    val watched = remember(item.videoId) {
-        maxOf(item.percentWatched, YouTubeProgress.localPercent(context, item.videoId))
-    }
-    // Card style C (owner, Dec 17): YouTube's look at rest (thumbnail, text on the page); the highlighted card grows
-    // and lifts onto a Nuvio card with a white ring. Always padded, so nothing inside moves on focus.
-    val cardShape = RoundedCornerShape(NuvioTheme.radii.xl)
-    val scale by androidx.compose.animation.core.animateFloatAsState(
-        if (focused) FOCUSED_CARD_SCALE else 1f, androidx.compose.animation.core.tween(150), label = "cardScale" // theme-check: ok (animation label, not shown)
-    )
+    // YouTube's look (owner, Dec 20): only the thumbnail is highlighted, with Nuvio's ring and a lift as on Home's
+    // cards; the title and info stay on the page under it. Always padded, so nothing moves on focus.
+    val thumbShape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.lg)
     Column(
         modifier
             .zIndex(if (focused) 1f else 0f)
+            .mobileHold(onLongClick)
             .focusRequester(focusRequester)
-            .focusProperties { if (upFocusRequester != null) up = upFocusRequester }
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
+            .focusProperties {
+                if (upFocusRequester != null) up = upFocusRequester
+                if (stopRight) right = FocusRequester.Cancel
             }
-            .clip(cardShape)
-            .background(if (focused) NuvioTheme.colors.BackgroundCard else Color.Transparent)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                cardShape
-            )
             .onFocusChanged {
                 focused = it.isFocused
                 if (!it.isFocused) {
@@ -185,16 +190,23 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
                 }
                 true
             }
-            .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
+            .clickable(role = Role.Button, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
             .padding(CARD_PADDING)
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed
         // instead of making the whole row taller.
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(Color.Black)) {
+        // A channel is its round picture, as on YouTube, centred in the same space so its row lines up with the others.
+        val isChannel = item.kind == YtKind.CHANNEL
+        val shape = if (isChannel) CircleShape else thumbShape
+        Box(Modifier.fillMaxWidth().aspectRatio(if (tall) 9f / 16f else 16f / 9f), contentAlignment = Alignment.Center) {
+        Box(
+            (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
+                .nuvioTileLook(focused, shape).background(NuTubeColors.Shade)
+        ) {
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
-                contentScale = if (item.isShorts) ContentScale.Fit else ContentScale.Crop,
+                contentScale = if (item.isShorts && !tall) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             // Read once per focus, not on every recomposition of the highlighted card.
@@ -202,67 +214,124 @@ internal fun ItemCard(item: YtItem, viewModel: YouTubeViewModel, modifier: Modif
             if (focused && !opened && !sidebarExpanded && item.kind == YtKind.VIDEO && previews) {
                 YouTubeThumbnailPreview(item, viewModel)
             }
-            // Started and not finished: the bar along the bottom of the thumbnail shows how far you got.
-            if (watched in 1..94 && item.kind == YtKind.VIDEO && !item.isLive) {
-                Box(
-                    Modifier
-                        .align(Alignment.BottomStart)
-                        .fillMaxWidth()
-                        .height(4.dp)
-                        .background(Color(0x99000000))
-                ) {
-                    Box(Modifier.fillMaxWidth(watched / 100f).height(4.dp).background(YtRed))
-                }
-            }
-            val badge = when {
-                item.isLive -> "LIVE"
-                item.kind == YtKind.CHANNEL -> stringResource(R.string.onetube_channel_tag)
-                item.kind == YtKind.PLAYLIST -> stringResource(R.string.onetube_playlist_tag)
-                else -> item.badge
-            }
-            if (!badge.isNullOrBlank()) {
-                Text(
-                    badge,
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .background(if (item.isLive) YtRed else Color(0xCC000000), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                )
-            }
+            CardMarks(item)
         }
+        }
+        val textAlign = if (isChannel) androidx.compose.ui.text.style.TextAlign.Center else null
         Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp, top = 10.dp, bottom = 2.dp)) {
-            // Home's card text styles. Two lines kept for the title on every card, so the rows line up.
-            Text(
+            // Always three lines, so every card is as tall as the next: the title, the channel, then views and time.
+            // Only the title scrolls, while its card is highlighted.
+            CardLine(
                 item.title,
-                style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
-                color = NuvioTheme.colors.TextPrimary,
-                minLines = 2,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                androidx.tv.material3.MaterialTheme.typography.titleSmall,
+                NuvioTheme.colors.TextPrimary,
+                focused,
+                textAlign
             )
-            val (channelText, detailText) = remember(item) { cardInfoLines(item) }
-            val infoStyle = androidx.compose.material3.MaterialTheme.typography.labelMedium
-            // Both info lines keep their height when the feed leaves one out.
-            Text(channelText.orEmpty(), style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(detailText, style = infoStyle, color = NuvioTheme.extendedColors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val info = remember(item) { cardInfoLines(item).toList().filterNot { it.isNullOrBlank() } }
+            repeat(2) { line ->
+                CardLine(info.getOrNull(line).orEmpty(), androidx.tv.material3.MaterialTheme.typography.labelMedium, NuvioTheme.extendedColors.textSecondary, false, textAlign)
+            }
         }
     }
 }
 
+/** On a card's picture: how far you got, and its length (or LIVE, or that it's a playlist) in the corner. */
+@Composable
+internal fun BoxScope.CardMarks(item: YtItem) {
+    val context = LocalContext.current
+    // Where this device last left the video; the account's figure only when this device hasn't played it.
+    // Read again whenever a place is saved, so the bar moves after watching without reloading the page.
+    val progressChanges by YouTubeProgress.changes.collectAsState()
+    val watched = remember(item.videoId, item.percentWatched, progressChanges) {
+        YouTubeProgress.localPercentOrNull(context, item.videoId) ?: item.percentWatched
+    }
+    // Started and not finished: how far you got, the same bar as Home's Continue Watching tiles (theme
+    // colour, 3 dp, rounded, inset from the edges) instead of YouTube's red strip on the bottom edge.
+    if (watched in 1..94 && item.kind == YtKind.VIDEO && !item.isLive) {
+        Box(
+            Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 10.dp, vertical = NuvioTheme.spacing.xs)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(1.5.dp))
+                .height(3.dp)
+                .background(NuTubeColors.Shade.copy(alpha = 0.3f))
+        ) {
+            Box(
+                Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
+                    .background(NuvioTheme.colors.Secondary)
+            )
+        }
+    }
+    val badge = when {
+        item.isLive -> stringResource(R.string.nutube_live_badge)
+        item.kind == YtKind.CHANNEL -> null
+        item.kind == YtKind.PLAYLIST -> stringResource(R.string.nutube_playlist_tag)
+        else -> item.badge
+    }
+    if (!badge.isNullOrBlank()) {
+        Text(
+            badge,
+            color = NuTubeColors.OnImage,
+            style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(6.dp)
+                .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(NuvioTheme.radii.xs))
+                .padding(horizontal = 6.dp, vertical = 2.dp)
+        )
+    }
+}
+
+/** Between the parts of a card's info line. */
+private const val INFO_DOT = " · "
+
+/** One line of a card's text, always one line tall. Too long for the card, it scrolls while [scrolling]. */
+@Composable
+private fun CardLine(text: String, style: androidx.compose.ui.text.TextStyle, color: Color, scrolling: Boolean, align: androidx.compose.ui.text.style.TextAlign?) {
+    Text(
+        text,
+        style = style,
+        color = color,
+        textAlign = align,
+        maxLines = 1,
+        softWrap = false,
+        overflow = if (scrolling) TextOverflow.Clip else TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().then(if (scrolling) Modifier.basicMarquee(iterations = Int.MAX_VALUE) else Modifier)
+    )
+}
+
+/** "3 days ago" as "3d ago", so the whole info line fits. Only YouTube's English wording is shortened. */
+internal fun shortPostTime(text: String): String = POST_TIME.replace(text) { m ->
+    val unit = when (m.groupValues[2].lowercase()) {
+        "second" -> "s"
+        "minute" -> "m"
+        "hour" -> "h"
+        "day" -> "d"
+        "week" -> "w"
+        "month" -> "mo"
+        else -> "y"
+    }
+    m.groupValues[1] + unit + " ago"
+}
+
+/** All of a part is a post time ("1 day ago", "12d ago"): a channel's own page leaves its name out of the line. */
+private val AGO = Regex("\\d+\\s*\\p{L}+\\s+ago", RegexOption.IGNORE_CASE)
+
+private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
+
 /**
- * A card's two info lines: the channel, then views and post time. Some feeds put the whole
+ * What a card's info lines say: the channel, then views and post time. Some feeds put the whole
  * "channel . @handle . channel . views" string in one field and add invisible bidi marks around
  * the parts, so both fields are cleaned and split together.
  */
-private fun cardInfoLines(item: YtItem): Pair<String?, String> {
+internal fun cardInfoLines(item: YtItem): Pair<String?, String> {
     val infoSegments = buildList {
         item.author?.let { addAll(youtubeInfoSegments(it)) }
         item.meta?.let { addAll(youtubeInfoSegments(it)) }
     }
-    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) }
+    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) && !AGO.matches(it) }
     val channelKey = channel?.let(::youtubeInfoKey)
     val details = infoSegments
         .filter { !it.startsWith("@") }
@@ -277,6 +346,6 @@ private fun cardInfoLines(item: YtItem): Pair<String?, String> {
         .filter { channelKey == null || youtubeInfoKey(it) != channelKey }
     val detailText = (details + fallback)
         .distinctBy { youtubeInfoKey(it) }
-        .joinToString("  ·  ")
+        .joinToString(INFO_DOT, transform = ::shortPostTime)
     return channel to detailText
 }

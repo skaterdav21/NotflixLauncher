@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 /*
  * The launcher's icon pack picker in Settings → Appearance. It has its own ViewModel, so Nuvio One's
  * ThemeSettingsViewModel and its tests stay as they are; ThemeSettingsContent only calls
- * IconPackSettingsSection() (see LAUNCHER_RULES.md).
+ * IconPackSettingsSection() (see docs/LAUNCHER_RULES.md).
  */
 
 data class IconPackSettingsUiState(

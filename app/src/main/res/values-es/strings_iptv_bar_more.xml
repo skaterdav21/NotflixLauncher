@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">La pestaña bajo la barra (▼ la abre)</string>
     <string name="iptv_bar_bell">Campana</string>
     <string name="iptv_bar_bell_hint">Seguir el programa, o poner la película en tu calendario</string>
-    <string name="iptv_bar_tag_live">● EN VIVO</string>
     <string name="iptv_bar_tag_catchup">REPETICIÓN</string>
-    <string name="iptv_bar_tag_paused">DIRECTO EN PAUSA</string>
-    <string name="iptv_bar_up_next_heading">A CONTINUACIÓN</string>
     <string name="iptv_bar_mv_back_all">Atrás: todos los paneles</string>
     <string name="iptv_bar_mv_hold_full">Mantén OK: pantalla completa</string>
     <string name="iptv_bar_mv_pick_game_again">OK: elegir otro partido</string>
@@ -32,4 +29,6 @@
     <string name="iptv_bar_mv_full_screen">Pantalla completa</string>
     <string name="iptv_bar_mv_exit">Salir</string>
     <string name="iptv_bar_tied">empatados</string>
+    <string name="iptv_bar_mv_live_tv">"TV EN DIRECTO"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

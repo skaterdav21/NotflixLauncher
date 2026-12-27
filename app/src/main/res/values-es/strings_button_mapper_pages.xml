@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Páginas"</string>
+    <string name="button_mapper_page_discover">"Descubrir"</string>
+    <string name="button_mapper_page_music">"Música"</string>
+    <string name="button_mapper_page_calendar">"Calendario"</string>
+    <string name="button_mapper_page_sports">"Deportes"</string>
+    <string name="button_mapper_page_on_demand">"A la carta"</string>
+    <string name="button_mapper_page_recordings">"Grabaciones"</string>
+    <string name="button_mapper_page_downloads">"Descargas"</string>
+    <string name="button_mapper_page_collections">"Colecciones"</string>
+    <string name="button_mapper_open_page">"Abrir %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Página de apps"</string>
+    <string name="button_mapper_open_page_subtitle">"Abre la página %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Abrir los ajustes rápidos"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Abre los ajustes rápidos sobre lo que haya en pantalla</string>
+    <string name="button_mapper_open_google_home">"Abrir Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Abre el panel de Google Home de los ajustes rápidos (solo Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Ir a lo que suena ahora"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Abre lo que se está reproduciendo: Música, un vídeo de nuTube o la app que suena"</string>
+    <string name="button_mapper_background_audio_play_pause">"Reproducir/pausar el audio en segundo plano"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Pausa o reanuda lo que muestra la tarjeta Reproduciendo ahora de Inicio, incluso debajo de un vídeo"</string>
+    <string name="button_mapper_open_recent_apps">"Abrir apps recientes"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Abre la pantalla de apps recientes de Android (necesita el control del botón Inicio; no todas las TV la tienen)"</string>
+</resources>

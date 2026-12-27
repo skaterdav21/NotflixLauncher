@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s pukul %2$s</string>
+    <string name="mui8_min_left">Sisa %1$d mnt</string>
+    <string name="mui8_remind_at_start">Saya akan mengingatkan %1$s, saat dimulai.</string>
+    <string name="mui8_remind_when">Saya akan mengingatkan %1$s, %2$d mnt sebelum dimulai.</string>
+    <string name="mui8_today_at">hari ini pukul %1$s</string>
+</resources>

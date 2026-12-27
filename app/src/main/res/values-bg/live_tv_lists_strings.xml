@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Запазване</string>
+    <string name="live_tv_list_channels_title">"Канали от списъци"</string>
+    <string name="live_tv_list_channels_description">"Каналът от списък пуска заглавията от избраните списъци едно след друго, като телевизия на живо. Сериалите продължават със следващия епизод."</string>
+    <string name="live_tv_list_channel_new">"Нов канал от списък"</string>
+    <string name="live_tv_list_channel_edit">"Редактиране на канал от списък"</string>
+    <string name="live_tv_list_channel_name_hint">"Име на канала (по желание)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Списъци в този канал"</string>
+    <string name="live_tv_list_channel_loading_lists">"Търсене на вашите списъци…"</string>
+    <string name="live_tv_list_channel_no_lists">"Няма намерени списъци. Инсталирайте добавка с каталози или направете колекция."</string>
+    <string name="live_tv_list_channel_delete">"Изтриване на канала"</string>
+    <string name="live_tv_list_channel_none">"Все още няма канали от списъци"</string>
+    <string name="live_tv_list_channel_summary">"%1$d списъка"</string>
+    <string name="live_tv_list_finding">"Търсене на поток за %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox изтегля %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Този канал не можа да се пусне: %1$s"</string>
 </resources>

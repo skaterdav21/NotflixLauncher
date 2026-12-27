@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Eltávolítás a kedvenc kategóriák közül</string>
+    <string name="live_category_favorite">Hozzáadás a kedvenc kategóriákhoz</string>
+    <string name="live_leagues_top">Topligák</string>
+    <string name="live_leagues_international">Nemzetközi és kontinentális kupák</string>
+    <string name="live_leagues_club_cups">Klubkupák</string>
+    <string name="live_leagues_national">Válogatott tornák</string>
+    <string name="live_leagues_domestic">Topligák és kupák országonként</string>
+    <string name="live_leagues_womens_football">Női labdarúgás</string>
+    <string name="live_leagues_all_mens">Minden férfi verseny</string>
+    <string name="live_leagues_all_womens">Minden női verseny</string>
+    <string name="live_leagues_mens">Férfi versenyek</string>
+    <string name="live_leagues_womens">Női versenyek</string>
+    <string name="live_leagues_hide_all">Minden verseny elrejtése</string>
+    <string name="live_leagues_show_all">Minden verseny megjelenítése</string>
+    <string name="live_in_the_bar">A sávon</string>
+    <string name="live_not_in_the_bar">Nincs a sávon</string>
+    <string name="live_official_trailer">Hivatalos előzetes</string>
+    <string name="live_next_event">KÖVETKEZŐ ESEMÉNY · %1$s</string>
+    <string name="live_showing_it">KÖZVETÍTI</string>
+    <string name="live_maybe_showing">TALÁN</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Ezen az eszközön nincs rendszerszintű fájlválasztó. Próbáld az Ezen az eszközön lehetőséget.</string>
+</resources>

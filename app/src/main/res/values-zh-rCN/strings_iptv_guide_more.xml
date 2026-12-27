@@ -126,4 +126,14 @@
     <string name="iptv_gx_logo_phone_title">%1$s 的标志</string>
     <string name="iptv_gx_logo_phone_prompt">请粘贴标志的网址（以 .png、.jpg、.svg… 结尾的图片链接），然后点按“发送到电视”。</string>
     <string name="iptv_gx_logo_not_address">这不是网址（应以 http:// 或 https:// 开头）。请在手机上重试。</string>
+    <string name="iptv_gx_logo_src_library">"%1$s 媒体库"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="other">"此分组中有 %d 个收藏"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="other">"将 %d 个频道复制到…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="other">"已将 %1$d 个频道复制到 %2$s"</item>
+    </plurals>
 </resources>

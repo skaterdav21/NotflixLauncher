@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_seek_position">%2$s-இல் %1$s</string>
+    <string name="a11y_picture_number">%2$d படங்களில் %1$d-வது</string>
+    <string name="a11y_list_position">%1$s, %3$d-இல் %2$d</string>
+</resources>

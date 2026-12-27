@@ -5,8 +5,12 @@
     <string name="iptv_mx_view_cards">Kartu</string>
     <string name="iptv_mx_view_label">Tampilan: %1$s</string>
     <string name="iptv_mx_show_more">Tampilkan %1$d lagi</string>
-    <string name="iptv_mx_tag_playing">TAYANG</string>
     <string name="iptv_mx_watching">Sedang Ditonton</string>
     <string name="iptv_mx_channels">"Saluran"</string>
     <string name="iptv_mx_a11y_playing">Sedang Diputar</string>
+    <string name="iptv_mx_tag_upcoming">"AKAN DATANG"</string>
+    <string name="iptv_mx_ch_line">"SAL: %1$s"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="other">"%d saluran lain cocok"</item>
+    </plurals>
 </resources>

@@ -19,6 +19,12 @@ import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.DEFAULT_UA
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.GUIDE_AGENT_RETRY_CODES
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.PLAYER_UA
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.TAG
+import com.nuvio.stalker.streamUsableGuide
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 
 /**
  * Downloads a guide. With no user agent typed in for it (or its playlist): if the server
@@ -56,7 +62,7 @@ internal suspend fun LiveTvRepository.downloadGuide(target: EpgTarget, file: Fil
     val changed = try {
         download(target.url, file, second, progressLabel = label, full = true, reportAs = target.name)
     } catch (e: HttpStatusException) {
-        throw HttpStatusException(e.code, httpError(e.code) + ". If this guide's provider asks for a specific user agent, enter it in the guide's settings.")
+        throw HttpStatusException(e.code, httpError(e.code) + ". " + statusText(R.string.iptv_repository_guide_user_agent_hint))
     }
     LIVE_REPORT.add("Guide \"${target.name}\": loaded with ${nameOf(second)}" + if (target.sourceId != null) "; using it for this guide from now on" else "")
     target.sourceId?.let { id ->
@@ -205,8 +211,8 @@ internal fun LiveTvRepository.firstBytes(url: String, userAgent: String, max: In
 internal fun LiveTvRepository.getText(url: String, userAgent: String): String {
     val request = Request.Builder().url(url).header("User-Agent", userAgent.ifBlank { DEFAULT_UA }).build()
     http.newCall(request).execute().use { response ->
-        if (!response.isSuccessful) error(httpError(response.code))
-        return response.body?.string() ?: error("Empty response")
+        if (!response.isSuccessful) throw HttpStatusException(response.code, httpError(response.code))
+        return response.body?.string() ?: error(statusText(R.string.iptv_repository_empty_response))
     }
 }
 /** Plain-English reasons for the HTTP errors people actually hit. */

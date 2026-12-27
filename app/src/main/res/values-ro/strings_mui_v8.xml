@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s la %2$s</string>
+    <string name="mui8_min_left">Au mai rămas %1$d min</string>
+    <string name="mui8_remind_at_start">Îți voi aminti %1$s, când începe.</string>
+    <string name="mui8_remind_when">Îți voi aminti %1$s, cu %2$d min înainte.</string>
+    <string name="mui8_today_at">astăzi la %1$s</string>
+</resources>

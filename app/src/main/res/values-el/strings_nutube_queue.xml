@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Αναπαραγωγή ως επόμενο</string>
+    <string name="nutube_queue_add">Προσθήκη στην ουρά</string>
+    <string name="nutube_queue_remove">Κατάργηση από την ουρά</string>
+    <string name="nutube_queue_added">Προστέθηκε στην ουρά</string>
+    <string name="nutube_queue_play">Αναπαραγωγή ουράς</string>
+    <string name="nutube_share">Κοινοποίηση</string>
+</resources>

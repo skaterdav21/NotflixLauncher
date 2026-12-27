@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d Song"</item>
+        <item quantity="other">"%1$d Songs"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d Ordner"</item>
+        <item quantity="other">"%1$d Ordner"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d Titel · mach weiter, wo du aufgehört hast"</item>
+        <item quantity="other">"%1$d Titel · mach weiter, wo du aufgehört hast"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d Titel · die du immer wieder hörst"</item>
+        <item quantity="other">"%1$d Titel · die du immer wieder hörst"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d Playlist · auf diesem Gerät und in YouTube Music"</item>
+        <item quantity="other">"%1$d Playlists · auf diesem Gerät und in YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d Künstler · dem du in YouTube Music folgst"</item>
+        <item quantity="other">"%1$d Künstler · denen du in YouTube Music folgst"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d Titel · %2$s · offline abspielbar"</item>
+        <item quantity="other">"%1$d Titel · %2$s · offline abspielbar"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s auf diesem Gerät"</string>
+    <string name="music_downloads_size_free">"%1$s frei"</string>
+    <string name="music_downloads_active_and_saved">"%1$d laden · %2$d auf diesem Gerät"</string>
+    <string name="music_emby_page_title">"Emby-Musik"</string>
+    <string name="music_emby_reading_albums">"Deine Alben werden gelesen…"</string>
+    <string name="music_emby_reading_tracks">"Titel werden gelesen…"</string>
+    <string name="music_emby_albums_error">"Alben konnten nicht gelesen werden."</string>
+    <string name="music_emby_album_error">"Album konnte nicht gelesen werden."</string>
+    <string name="music_emby_no_albums">"Keine Musikalben auf diesem Server. Prüfe, ob die Bibliothek für deinen Nutzer freigegeben ist."</string>
+    <string name="music_emby_no_tracks">"Dieses Album hat keine Titel."</string>
+    <string name="music_webdav_root">"Musikbibliothek"</string>
+    <string name="music_webdav_folder">"Ordner"</string>
+    <string name="music_webdav_folder_error">"Ordner konnte nicht gelesen werden."</string>
+    <string name="music_gemini_suggestions_on">"Vorschläge an"</string>
+    <string name="music_gemini_suggestions_off">"Vorschläge aus"</string>
+    <string name="music_gemini_paste_first">"Füge zuerst einen Gemini-API-Schlüssel ein."</string>
+    <string name="music_gemini_add_first">"Füge zuerst einen Gemini-API-Schlüssel hinzu."</string>
+    <string name="music_gemini_key_saved">"Gemini-Schlüssel gespeichert."</string>
+    <string name="music_gemini_key_removed">"Gemini-Schlüssel entfernt."</string>
+    <string name="music_gemini_nothing_playable">"Gemini hat diesmal nichts Abspielbares geliefert."</string>
+    <string name="music_gemini_updated">"Gemini-Vorschläge aktualisiert."</string>
+    <string name="music_gemini_failed">"Gemini-Vorschläge konnten nicht geladen werden."</string>
+    <string name="music_gemini_cleared">"Vorschläge gelöscht."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d Vorschlag bereit; %2$d nicht gefunden."</item>
+        <item quantity="other">"%1$d Vorschläge bereit; %2$d nicht gefunden."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Zum Suchen von Musikdateien ist Speicherzugriff nötig."</string>
+    <string name="music_local_scan_failed">"Der Suchlauf nach lokaler Musik ist fehlgeschlagen."</string>
+    <string name="music_source_download">"Download"</string>
+    <string name="music_source_addon">"Addon"</string>
+    <string name="music_lyrics_none">"Kein Songtext für diesen Titel gefunden."</string>
+    <string name="music_quality_low">"Niedrig"</string>
+    <string name="music_quality_medium">"Mittel"</string>
+    <string name="music_quality_high">"Hoch"</string>
+    <string name="music_quality_low_detail">"~96 kbps · spart Daten"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Beste verfügbare"</string>
+    <string name="music_lossless_via">"Verlustfreie Ausgabe möglich: %1$s"</string>
+    <string name="music_lossless_no">"Diese Ausgabe kann kein verlustfreies Audio"</string>
+    <string name="music_output_usb">"USB-Audio"</string>
+    <string name="music_output_wired">"Kabelausgang"</string>
+    <string name="music_output_dock">"Dock"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Abspielbereit"</string>
+</resources>

@@ -35,6 +35,5 @@
     <string name="iptv_recording_optimization_heading">பதிவு உகப்பாக்கம்</string>
     <string name="main_settings_search_title">அமைப்புகளைத் தேடவும்</string>
     <string name="main_settings_search_hint">அமைப்பின் பெயர் அல்லது முக்கியச் சொல்லை உள்ளிடவும்</string>
-    <string name="main_settings_search_submit">தேடல்</string>
     <string name="main_settings_search_empty">அமைப்புகள் எதுவும் கிடைக்கவில்லை.</string>
 </resources>

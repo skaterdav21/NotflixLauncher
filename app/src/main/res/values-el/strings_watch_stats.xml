@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Στατιστικά προβολής</string>
     <string name="watch_stats_entry_detail">Σύνολα παρακολούθησης και δραστηριότητα προβολής ανά προφίλ</string>
     <string name="watch_stats_track">Καταγραφή προβολής</string>
-    <string name="watch_stats_track_detail">Αποθήκευση αριθμών αναπαραγωγής και χρόνου παρακολούθησης σε αυτή την TV για όλα τα προφίλ. Απενεργοποιημένο από προεπιλογή.</string>
+    <string name="watch_stats_track_detail">Αποθήκευση αριθμών αναπαραγωγής και χρόνου παρακολούθησης σε αυτή τη συσκευή για όλα τα προφίλ. Απενεργοποιημένο από προεπιλογή.</string>
     <string name="watch_stats_profile">Προφίλ</string>
     <string name="watch_stats_check_access">Έλεγχος πρόσβασης προφίλ…</string>
     <string name="watch_stats_pin_required">Απαιτείται PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Φόρτωση στατιστικών…</string>
     <string name="watch_stats_read_failed">Δεν ήταν δυνατή η φόρτωση στατιστικών.</string>
     <string name="watch_stats_watched_totals">Συνολικά παρακολουθηθέντα σε όλη τη διάρκεια</string>
-    <string name="watch_stats_watched_detail">Από το ιστορικό προβολών αυτού του προφίλ σε αυτή την τηλεόραση. Το ιστορικό Trakt ή Simkl μπορεί να είναι ελλιπές εδώ.</string>
+    <string name="watch_stats_watched_detail">Από το ιστορικό προβολών αυτού του προφίλ σε αυτή τη συσκευή. Το ιστορικό Trakt ή Simkl μπορεί να είναι ελλιπές εδώ.</string>
     <string name="watch_stats_movies">Ταινίες που παρακολουθήθηκαν</string>
     <string name="watch_stats_episodes">Επεισόδια που παρακολουθήθηκαν</string>
     <string name="watch_stats_shows">Σειρές που προβλήθηκαν</string>
-    <string name="watch_stats_activity">Δραστηριότητα παρακολούθησης σε αυτή την TV</string>
+    <string name="watch_stats_activity">Δραστηριότητα παρακολούθησης σε αυτή τη συσκευή</string>
     <string name="watch_stats_paused">Η παρακολούθηση είναι απενεργοποιημένη. Η δραστηριότητα που καταγράφηκε προηγουμένως είναι ακόμα διαθέσιμη.</string>
     <string name="watch_stats_no_activity">Δεν καταγράφηκε δραστηριότητα προβολής για αυτή την περίοδο.</string>
     <string name="watch_stats_live_time">Χρόνος ζωντανής TV</string>

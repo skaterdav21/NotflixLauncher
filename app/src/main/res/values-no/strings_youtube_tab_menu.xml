@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Skjul"</string>
+    <string name="nutube_tab_hide_description">"Få den tilbake i Innstillinger › nuTube › Synlige faner"</string>
+    <string name="nutube_tab_move_hint">"Flytt den med venstre og høyre, og trykk OK for å slippe den"</string>
+</resources>

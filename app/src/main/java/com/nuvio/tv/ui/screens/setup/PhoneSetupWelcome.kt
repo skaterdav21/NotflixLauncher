@@ -1,19 +1,5 @@
 package com.nuvio.tv.ui.screens.setup
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -21,49 +7,47 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.launcher.DebuggingStatus
+import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.PhoneSignInBridge
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
-import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.ui.util.tryRequestFocus
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * Launcher first run: the setup starts with the phone's QR code. The phone signs in to Nuvio first ([needsSignIn]:
- * SetupPhoneSignIn, so the account syncs while the rest runs), then walks through the switches while the TV runs the
- * rest; once it's done the TV moves on by itself ([onDone]). "Set Up on This TV Instead" is the step-by-step TV flow,
- * and "Not Now, Just Use the App" leaves the launcher features for later.
+ * SetupPhoneSignIn, so the account syncs while the rest runs), is offered the other [accounts] ([SetupPhoneAccounts]:
+ * Setup Sync, YouTube and Music), then walks through the switches while the TV runs the rest; once it's done the TV moves on by itself ([onDone]). The TV's own switches are only brought up when they stop
+ * the setup (PreflightChecklist). Everything for when it doesn't work, and the step-by-step TV flow, is behind the "?"
+ * ([SetupHelpDialog]); "Skip Launcher Setup" leaves the launcher features for later. Drawn by [PhoneSetupPage].
  */
 @Composable
 internal fun PhoneSetupWelcome(
     session: PhonePairingSession,
     needsSignIn: Boolean,
     onSignInFinished: () -> Unit,
+    accounts: () -> List<PhoneAccount>,
+    sync: LiveTvCloudSync?,
+    onSync: (Boolean) -> Unit,
     onTvInstead: () -> Unit,
     onSkip: () -> Unit,
-    onDone: () -> Unit
+    onDone: (incomplete: Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    // Kept running under the pre-flight checklist too.
+    // Kept running under the dialogs too.
     if (needsSignIn) SetupPhoneSignIn(onFinished = onSignInFinished)
+    var accountsPending by remember { mutableStateOf(true) }
+    if (accountsPending) SetupPhoneAccounts(ready = !needsSignIn, accounts, sync, onSync, onFinished = { accountsPending = false })
     val signInPending by PhoneSignInBridge.pending.collectAsStateWithLifecycle()
     // While the user is in the TV's Settings flipping switches, the TV can freeze Nuvio in the background.
     DisposableEffect(Unit) {
@@ -75,21 +59,36 @@ internal fun PhoneSetupWelcome(
         val done = state as? PhonePairingSession.State.Done
         if (done != null) {
             delay(1_500)
-            onDone()
+            onDone(done.incomplete)
         }
     }
-    var preflight by remember { mutableStateOf(false) }
-    if (preflight) {
-        PreflightChecklist(onClose = { preflight = false })
-        return
+    val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
+    var checkTv by remember { mutableStateOf(false) }
+    var help by remember { mutableStateOf(false) }
+    // The phone is here (done with the sign-ins, or skipped them) but can't get on, or a run failed: when that's because
+    // this TV's debugging is off, say so here with the way to switch it on. Once for each time it gets stuck.
+    LaunchedEffect(phoneSeen, signInPending, accountsPending, state) {
+        val stuck = state is PhonePairingSession.State.Idle || state is PhonePairingSession.State.Failed
+        if (!phoneSeen || signInPending || accountsPending || !stuck) return@LaunchedEffect
+        delay(SWITCH_CHECK_MS)
+        if (!withContext(Dispatchers.IO) { session.readSwitches() }.debugging) { help = false; checkTv = true }
     }
-    // A brand-new TV (Developer options still hidden) starts on the pre-flight checklist button.
-    val needsPreflight = remember { !DebuggingStatus.developerOptionsOn(context) }
-    val first = remember { FocusRequester() }
-    val preflightFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { delay(150); runCatching { (if (needsPreflight) preflightFocus else first).requestFocus() } }
+    // Back from the TV's Settings with the phone still waiting for the pairing code: the checklist shows what's left.
+    LifecycleResumeEffect(session) {
+        if (session.state.value is PhonePairingSession.State.NeedsCode) checkTv = true
+        onPauseOrDispose {}
+    }
+    // Long enough to have scanned the code: if no phone has asked for the page by then, point to the help.
+    var phoneLate by remember { mutableStateOf(false) }
+    LaunchedEffect(phoneSeen) {
+        phoneLate = false
+        if (!phoneSeen) { delay(PHONE_LATE_MS); phoneLate = true }
+    }
+    // The focus starts on the "?", which a stray press of OK can't skip the setup with.
+    val helpFocus = remember { FocusRequester() }
+    LaunchedEffect(checkTv, help) { if (!checkTv && !help) { delay(150); helpFocus.tryRequestFocus() } }
 
-    val progress = when (val s = state) {
+    val status = when (val s = state) {
         is PhonePairingSession.State.Working -> stringResource(
             when (s.step) {
                 SetupStep.TUNNEL -> R.string.self_setup_step_tunnel
@@ -103,90 +102,37 @@ internal fun PhoneSetupWelcome(
         PhonePairingSession.State.NeedsCode -> stringResource(R.string.self_setup_needs_code)
         is PhonePairingSession.State.Done -> stringResource(R.string.self_setup_done)
         is PhonePairingSession.State.Failed -> stringResource(R.string.self_setup_failed, s.message)
-        PhonePairingSession.State.Idle -> if (signInPending) stringResource(R.string.self_setup_step_signin) else null
+        PhonePairingSession.State.Idle -> stringResource(
+            when {
+                phoneLate -> R.string.setup_phone_late
+                signInPending && phoneSeen -> R.string.self_setup_step_signin
+                accountsPending && phoneSeen -> R.string.self_setup_step_accounts
+                else -> R.string.self_setup_waiting
+            }
+        )
     }
-
-    TwoPaneLayout(
-        left = {
-            // The Pre-Flight Checklist button as wide as the title, with its note under it.
-            Column(Modifier.width(IntrinsicSize.Max)) {
-                Text(
-                    stringResource(R.string.setup_flow_title),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = NuvioTheme.colors.TextPrimary
-                )
-                Spacer(Modifier.height(24.dp))
-                OutlinedButton(onClick = { preflight = true }, modifier = Modifier.fillMaxWidth().focusRequester(preflightFocus)) {
-                    Text(stringResource(R.string.preflight_button))
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(
-                stringResource(R.string.preflight_button_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextSecondary
-            )
+    val failed = state is PhonePairingSession.State.Failed
+    PhoneSetupPage(
+        phoneUrl = session.phoneUrl,
+        body = stringResource(if (failed) R.string.setup_failed_retry else R.string.setup_scan_body),
+        status = status,
+        tone = when {
+            failed -> PhoneSetupTone.FAILED
+            state is PhonePairingSession.State.Done -> PhoneSetupTone.DONE
+            else -> PhoneSetupTone.BUSY
         },
-        right = {
-            Text(
-                stringResource(R.string.setup_phone_first_heading),
-                style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(
-                stringResource(R.string.setup_phone_first_body),
-                style = MaterialTheme.typography.bodyLarge,
-                color = NuvioTheme.colors.TextSecondary
-            )
-            Spacer(Modifier.height(18.dp))
-            session.phoneUrl?.let { url ->
-                val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 480, margin = 1) }.getOrNull() }
-                Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    qr?.let {
-                        Image(
-                            bitmap = it.asImageBitmap(),
-                            contentDescription = stringResource(R.string.self_setup_scan_phone),
-                            modifier = Modifier.size(200.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp)
-                        )
-                    }
-                    // No camera to scan with: the same page opens from any browser on the Wi-Fi. The TV route sits here
-                    // too, beside the code, leaving the height to the code.
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(stringResource(R.string.self_setup_no_camera), color = Color.White.copy(alpha = 0.55f), fontSize = 13.sp, lineHeight = 17.sp)
-                        Text(url.removePrefix("http://"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.height(14.dp))
-                        OutlinedButton(onClick = onTvInstead, modifier = Modifier.fillMaxWidth().focusRequester(first)) {
-                            Text(stringResource(R.string.setup_phone_first_tv_instead))
-                        }
-                    }
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            // What the phone is doing, as one status line.
-            Row(
-                modifier = Modifier.fillMaxWidth().background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(14.dp))
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                val failed = state is PhonePairingSession.State.Failed
-                Box(
-                    Modifier.size(10.dp).background(
-                        when {
-                            failed -> Color(0xFFF44336)
-                            state is PhonePairingSession.State.Done -> Color(0xFF7DDC8F)
-                            else -> NuvioTheme.colors.FocusRing
-                        },
-                        RoundedCornerShape(50)
-                    )
-                )
-                Text(progress ?: stringResource(R.string.self_setup_waiting), color = if (failed) Color(0xFFFF8A80) else Color.White, fontSize = 15.sp)
-            }
-            Spacer(Modifier.height(16.dp))
-            OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.wizard_skip))
-            }
-        }
+        helpFocus = helpFocus,
+        onSkip = onSkip,
+        onHelp = { help = true }
     )
+    if (help) SetupHelpDialog(
+        phoneUrl = session.phoneUrl,
+        onCheckTv = { help = false; checkTv = true },
+        onTvInstead = onTvInstead,
+        onDismiss = { help = false }
+    )
+    if (checkTv) PreflightChecklist(session, onClose = { checkTv = false })
 }
+
+private const val PHONE_LATE_MS = 45_000L
+private const val SWITCH_CHECK_MS = 500L

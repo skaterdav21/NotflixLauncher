@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -13,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
@@ -39,7 +41,7 @@ import kotlinx.coroutines.withContext
 
 /** True while a VPN network is up (this app's tunnel or any other VPN on the device). */
 @Composable
-private fun rememberVpnActive(): Boolean {
+internal fun rememberVpnActive(): Boolean {
     val context = LocalContext.current
     var active by remember { mutableStateOf(false) }
     DisposableEffect(context) {
@@ -68,7 +70,7 @@ private fun rememberVpnActive(): Boolean {
  * Home, so this is what tells you the VPN is set to protect playback. Read from disk, so off the main thread.
  */
 @Composable
-private fun rememberVpnConfigured(): Boolean {
+internal fun rememberVpnConfigured(): Boolean {
     var configured by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
@@ -99,14 +101,20 @@ fun HomeVpnChip() {
     val connected = rememberVpnActive()
     val configured = rememberVpnConfigured()
     if (!connected && !configured) return
+    HomeVpnBadge(connected)
+}
+
+/** The chip itself, also shown in Settings' preview of the bar. */
+@Composable
+internal fun HomeVpnBadge(connected: Boolean) {
     val tint = if (connected) Color(0xFF4ADE80) else Color(0xFF60A5FA)
     val label = if (connected) "VPN" else "VPN · playback"
     Row(
         modifier = Modifier
-            .height(36.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color.Black.copy(alpha = 0.35f))
-            .border(1.dp, tint.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+            .height(NUVIO_OVERLAY_HEIGHT)
+            .clip(overlayShape())
+            .background(NuvioTheme.skin.overlayButton)
+            .border(1.dp, tint.copy(alpha = 0.6f), overlayShape())
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

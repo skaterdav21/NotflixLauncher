@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$dটি গান"</item>
+        <item quantity="other">"%1$dটি গান"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$dটি ফোল্ডার"</item>
+        <item quantity="other">"%1$dটি ফোল্ডার"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$dটি ট্র্যাক · যেখানে থেমেছিলেন সেখান থেকে"</item>
+        <item quantity="other">"%1$dটি ট্র্যাক · যেখানে থেমেছিলেন সেখান থেকে"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$dটি ট্র্যাক · যেগুলোতে বারবার ফেরেন"</item>
+        <item quantity="other">"%1$dটি ট্র্যাক · যেগুলোতে বারবার ফেরেন"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$dটি প্লেলিস্ট · এই ডিভাইস ও YouTube Music-এ"</item>
+        <item quantity="other">"%1$dটি প্লেলিস্ট · এই ডিভাইস ও YouTube Music-এ"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d জন শিল্পী · YouTube Music-এ যাদের ফলো করেন"</item>
+        <item quantity="other">"%1$d জন শিল্পী · YouTube Music-এ যাদের ফলো করেন"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$dটি ট্র্যাক · %2$s · অফলাইনে চলে"</item>
+        <item quantity="other">"%1$dটি ট্র্যাক · %2$s · অফলাইনে চলে"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"এই ডিভাইসে %1$s"</string>
+    <string name="music_downloads_size_free">"%1$s খালি"</string>
+    <string name="music_downloads_active_and_saved">"%1$dটি ডাউনলোড হচ্ছে · এই ডিভাইসে %2$dটি"</string>
+    <string name="music_emby_page_title">"Emby মিউজিক"</string>
+    <string name="music_emby_reading_albums">"আপনার অ্যালবাম পড়া হচ্ছে…"</string>
+    <string name="music_emby_reading_tracks">"ট্র্যাক পড়া হচ্ছে…"</string>
+    <string name="music_emby_albums_error">"অ্যালবামগুলো পড়া যায়নি।"</string>
+    <string name="music_emby_album_error">"অ্যালবামটি পড়া যায়নি।"</string>
+    <string name="music_emby_no_albums">"এই সার্ভারে কোনো মিউজিক অ্যালবাম নেই। লাইব্রেরিটি আপনার ইউজারের সাথে শেয়ার করা আছে কিনা দেখুন।"</string>
+    <string name="music_emby_no_tracks">"এই অ্যালবামে কোনো ট্র্যাক নেই।"</string>
+    <string name="music_webdav_root">"মিউজিক লাইব্রেরি"</string>
+    <string name="music_webdav_folder">"ফোল্ডার"</string>
+    <string name="music_webdav_folder_error">"ফোল্ডারটি পড়া যায়নি।"</string>
+    <string name="music_gemini_suggestions_on">"সাজেশন চালু"</string>
+    <string name="music_gemini_suggestions_off">"সাজেশন বন্ধ"</string>
+    <string name="music_gemini_paste_first">"আগে একটি Gemini API কী পেস্ট করুন।"</string>
+    <string name="music_gemini_add_first">"আগে একটি Gemini API কী যোগ করুন।"</string>
+    <string name="music_gemini_key_saved">"Gemini কী সেভ হয়েছে।"</string>
+    <string name="music_gemini_key_removed">"Gemini কী সরানো হয়েছে।"</string>
+    <string name="music_gemini_nothing_playable">"Gemini এবার চালানোর মতো কিছু দেয়নি।"</string>
+    <string name="music_gemini_updated">"Gemini সাজেশন আপডেট হয়েছে।"</string>
+    <string name="music_gemini_failed">"Gemini সাজেশন পাওয়া যায়নি।"</string>
+    <string name="music_gemini_cleared">"সাজেশন মুছে ফেলা হয়েছে।"</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$dটি সাজেশন প্রস্তুত; %2$dটি পাওয়া যায়নি।"</item>
+        <item quantity="other">"%1$dটি সাজেশন প্রস্তুত; %2$dটি পাওয়া যায়নি।"</item>
+    </plurals>
+    <string name="music_local_needs_access">"মিউজিক ফাইল স্ক্যান করতে স্টোরেজ অ্যাক্সেস দরকার।"</string>
+    <string name="music_local_scan_failed">"লোকাল মিউজিক স্ক্যান ব্যর্থ।"</string>
+    <string name="music_source_download">"ডাউনলোড"</string>
+    <string name="music_source_addon">"অ্যাডন"</string>
+    <string name="music_lyrics_none">"এই ট্র্যাকের কোনো লিরিক্স পাওয়া যায়নি।"</string>
+    <string name="music_quality_low">"কম"</string>
+    <string name="music_quality_medium">"মাঝারি"</string>
+    <string name="music_quality_high">"উচ্চ"</string>
+    <string name="music_quality_low_detail">"~96 kbps · ডেটা বাঁচায়"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"সবচেয়ে ভালো যা আছে"</string>
+    <string name="music_lossless_via">"লসলেস-সক্ষম আউটপুট: %1$s"</string>
+    <string name="music_lossless_no">"বর্তমান আউটপুটে লসলেস অডিও যায় না"</string>
+    <string name="music_output_usb">"USB অডিও"</string>
+    <string name="music_output_wired">"তারযুক্ত আউটপুট"</string>
+    <string name="music_output_dock">"ডক"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"চালানোর জন্য প্রস্তুত"</string>
+</resources>

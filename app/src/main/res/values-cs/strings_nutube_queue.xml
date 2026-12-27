@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Přehrát jako další</string>
+    <string name="nutube_queue_add">Přidat do fronty</string>
+    <string name="nutube_queue_remove">Odebrat z fronty</string>
+    <string name="nutube_queue_added">Přidáno do fronty</string>
+    <string name="nutube_queue_play">Přehrát frontu</string>
+    <string name="nutube_share">Sdílet</string>
+</resources>

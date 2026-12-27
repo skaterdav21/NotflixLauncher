@@ -198,8 +198,6 @@
 -keep class com.eclipsesource.v8.** { *; }
 -dontwarn com.eclipsesource.v8.**
 -keep class com.nuvio.tv.youtube.** { *; }
--dontwarn org.chromium.net.**
--dontwarn com.google.net.cronet.**
 -dontwarn com.jayway.jsonpath.**
 -dontwarn net.minidev.**
 -dontwarn sun.net.spi.nameservice.NameService

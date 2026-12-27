@@ -36,15 +36,19 @@
     <string name="sportsui_sx_check_preview_desc">Kiểm tra trong lúc video trực tiếp đang phát nếu tài khoản IPTV đó còn kết nối trống.</string>
     <string name="sportsui_sx_turn_on">"Bật"</string>
     <string name="sportsui_sx_follow_nothing">Chưa có gì. Theo dõi đội và giải đấu để xem chúng trên Thể thao của tôi.</string>
-    <string name="sportsui_sx_and_more">\" và thêm %1$d\"</string>
+    <string name="sportsui_sx_and_more">" và thêm %1$d"</string>
     <string name="sportsui_sx_region_sub">Mỗi trận chỉ liệt kê các kênh của khu vực (hoặc ngôn ngữ) này, các kênh khác chỉ cách một lần nhấn. Cũng có trên trang của từng trận</string>
     <string name="sportsui_sx_groups_sub">Các kênh trong các nhóm này sẽ lên đầu danh sách của mọi trận (ví dụ các kênh thể thao Anh của bạn). Nếu không chọn nhóm nào, các kênh từ khu vực của bạn sẽ lên trước</string>
     <string name="sportsui_sx_none">Không có</string>
     <string name="sportsui_sx_about">Tỉ số, lịch thi đấu, logo và màu sắc của đội đến từ nguồn công khai miễn phí của ESPN. Một số ngày diễn ra sự kiện đến từ sporting-events.org, còn lịch đấu vật và logo từ TheSportsDB. Phi tiêu, snooker, bóng bầu dục và các môn thể thao khác mà các nguồn này không có được tìm trong hướng dẫn TV của chính bạn.</string>
-    <string name="sportsui_sx_same_as_tv">Giống TV này (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Giống thiết bị này (%1$s)</string>
     <string name="sportsui_sx_forget_them">Quên chúng</string>
     <string name="sportsui_sx_cancel">Hủy</string>
     <string name="sportsui_sx_from_guide">Từ hướng dẫn của bạn</string>
     <string name="sportsui_sx_channel_gone">Kênh không còn trong danh sách phát của bạn</string>
     <string name="sportsui_sx_forget_all">Quên tất cả các sửa kênh</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Tỷ số bật lên khi đang xem"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="other">"Trước %d phút"</item>
+    </plurals>
 </resources>

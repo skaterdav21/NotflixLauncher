@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"הזיזו למעלה ולמטה ולחצו OK כדי להניח"</string>
+    <string name="sidebar_page_hide">"הסתרה מהתפריט"</string>
+    <string name="sidebar_page_hide_default">"אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_discover">"גילוי עובר לתוך החיפוש. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_calendar">"חוזר לבד כשיש פרקים קרובים לסדרות שלכם. לכיבוי מלא: הגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_live_tv">"מכבה גם את שורת Live TV במסך הבית ואת הערוצים בחיפוש. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_sports">"מכבה גם תזכורות למשחקים ותוצאות. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_on_demand">"סרטים וסדרות עדיין מופיעים בחיפוש. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_recordings">"ההקלטות נשארות ב-Live TV. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hide_downloads">"ההורדות נשארות ב-On Demand ובספרייה. אפשר להחזיר בהגדרות › סרגל צד"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s ירד מהתפריט. אפשר להחזיר בהגדרות › סרגל צד."</string>
+</resources>

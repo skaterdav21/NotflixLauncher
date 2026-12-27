@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Nunca"</string>
+    <string name="nutube_sb_ask_all">"Sempre"</string>
+    <string name="nutube_sb_ask_some">"%1$d de %2$d"</string>
+    <string name="nutube_still_watching_never">"Desativado"</string>
+    <string name="nutube_channel_subscribe">"Subscrever"</string>
+    <string name="nutube_channel_pinned">"Fixado"</string>
+    <string name="nutube_hidden_rows_none">"Nenhum"</string>
+    <string name="nutube_channel_pin">"Fixar"</string>
+    <string name="nutube_sb_sponsor">"Patrocínio"</string>
+    <string name="nutube_sb_selfpromo">"Autopromoção"</string>
+    <string name="nutube_sb_interaction">"Pedidos de curtir e se inscrever"</string>
+    <string name="nutube_sb_intro">"Introduções"</string>
+    <string name="nutube_sb_outro">"Encerramentos e telas finais"</string>
+    <string name="nutube_sb_preview">"Prévias e resumos"</string>
+    <string name="nutube_sb_music_offtopic">"Partes sem música"</string>
+    <string name="nutube_sb_filler">"Enrolação"</string>
+    <string name="nutube_sb_highlight">"Destaque"</string>
+    <string name="nutube_sb_segment">"Trecho"</string>
+    <string name="nutube_sb_skipped">"Pulado: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Ir para o destaque?"</string>
+    <string name="nutube_sb_ask_title">"Perguntar antes de pular"</string>
+    <string name="nutube_sb_ask_sub">"Estes tipos mostram um cartão que pula quando você pressiona OK. Os demais são pulados sozinhos."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Escolha os tipos que perguntam antes"</string>
+    <string name="nutube_sb_highlight_title">"Oferecer ir para o destaque"</string>
+    <string name="nutube_sb_highlight_sub">"Quando os espectadores marcaram a melhor parte de um vídeo, os primeiros segundos mostram um cartão que vai até ela"</string>
+    <string name="nutube_still_watching_setting">"Perguntar se você ainda está vendo"</string>
+    <string name="nutube_still_watching_setting_sub">"Antes de a reprodução automática iniciar outro vídeo, quando nenhum botão foi pressionado por este tempo"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s inscritos"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s inscritos"</string>
+    <string name="nutube_channel_play_newest">"Ver o mais novo"</string>
+    <string name="nutube_channel_subscribed">"Inscrito"</string>
+    <string name="nutube_channel_newest">"Mais novo: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fixado. Está na linha Fixados abaixo das abas."</string>
+    <string name="nutube_channel_unpinned_toast">"Removido da linha Fixados"</string>
+    <string name="nutube_pinned_unpin">"Desafixar"</string>
+    <string name="nutube_hide_row">"Ocultar esta fileira"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” deixa de aparecer no Início"</string>
+    <string name="nutube_hide_row_toast">"Fileira oculta. Você a recupera em Configurações › nuTube › Fileiras ocultas do Início."</string>
+    <string name="nutube_hidden_rows_title">"Fileiras ocultas do Início"</string>
+    <string name="nutube_hidden_rows_sub">"Fileiras que você ocultou pelo menu de um cartão. Escolha uma para mostrar de novo."</string>
+    <string name="nutube_hidden_rows_show">"Mostrar no Início de novo"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Após %1$d hora"</item>
+        <item quantity="many">"Após %1$d horas"</item>
+        <item quantity="other">"Após %1$d horas"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Reproduzir vídeos na vertical"</string>
+    <string name="nutube_upright_sub">"No telemóvel, o vídeo é reproduzido no topo, com os detalhes e vídeos relacionados por baixo, como na app YouTube. Rode o telemóvel, ou toque no botão de ecrã inteiro, para ver em ecrã inteiro."</string>
+    <string name="nutube_full_screen">"Ecrã inteiro"</string>
+    <string name="nutube_full_screen_exit">"Sair do ecrã inteiro"</string>
+</resources>

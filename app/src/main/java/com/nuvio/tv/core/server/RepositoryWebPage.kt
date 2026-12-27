@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -13,7 +14,7 @@ object RepositoryWebPage {
         val context = if (!tag.isNullOrEmpty()) {
             val config = Configuration(baseContext.resources.configuration)
             config.setLocale(Locale.forLanguageTag(tag))
-            baseContext.createConfigurationContext(config)
+            baseContext.localizedContext(config)
         } else baseContext
         return """
 <!DOCTYPE html>
@@ -53,8 +54,6 @@ object RepositoryWebPage {
     height: 40px;
     width: auto;
     margin-bottom: 0.5rem;
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
   }
   .header p {
     font-size: 0.875rem;
@@ -317,7 +316,7 @@ object RepositoryWebPage {
 <body>
 <div class="page">
   <div class="header">
-    <img src="/logo.png" alt="NuvioTV" class="header-logo">
+    <img src="/logo.png" alt="Nuvio Launcher" class="header-logo">
     <p>${context.getString(R.string.web_manage_repos_subtitle)}</p>
   </div>
 

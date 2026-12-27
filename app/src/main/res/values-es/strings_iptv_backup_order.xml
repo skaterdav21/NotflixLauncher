@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Orden de listas y complementos"</string>
     <string name="iptv_backup_order_sources_hint">"las flechas mueven uno; los nuevos van al final"</string>
     <string name="iptv_backup_order_qualities">"Orden de calidad"</string>
-    <string name="iptv_backup_order_qualities_hint">"pon FHD encima de 4K si el 4K va mal en este televisor"</string>
+    <string name="iptv_backup_order_qualities_hint">"pon FHD encima de 4K si el 4K va mal en este dispositivo"</string>
     <string name="iptv_backup_order_quality_unknown">"Calidad no indicada en el nombre"</string>
     <string name="iptv_backup_order_reset">"Volver al orden predeterminado"</string>
     <string name="iptv_backup_order_no_sources">"Aún no hay listas ni complementos"</string>

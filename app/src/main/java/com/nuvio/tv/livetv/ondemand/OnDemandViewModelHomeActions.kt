@@ -19,7 +19,7 @@ import com.nuvio.tv.livetv.ondemand.OnDemandViewModel.Companion.YEAR
  */
 internal suspend fun OnDemandViewModel.optionsForItem(item: VodItem): Pair<com.nuvio.tv.domain.model.MetaPreview, String?>? {
     val uid = item.uid
-    val t = targetFor(item) as? OnDemandTarget.Details ?: return null
+    val t = findTarget(item) as? OnDemandTarget.Details ?: return null
     val isSeries = item.kind == VodKind.SERIES
     val card = VodHomeIds.toMeta(item, homeMatched[uid], posters[item.uid], nameFor(item), posterPattern)
     val meta = card.copy(

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">Música</string>
+    <string name="media_music_hint">Navegue por músicas, álbuns e playlists, ou toque música de um USB e dos seus próprios servidores.</string>
+    <string name="media_keep_video_playing">Continuar vídeos ao voltar</string>
+    <string name="media_keep_video_playing_hint">Ao sair de um vídeo do YouTube, o som continua enquanto você navega. Desativado, o vídeo para, a menos que use o botão de segundo plano do player.</string>
+    <string name="media_one_credit">O NuTube e o Música foram adaptados dos recursos originais de vídeo e música para TV de zoga2o3-ops, samde e colaboradores do Nuvio One. O código original é licenciado sob a GPLv3. YouTube é uma marca da Google LLC. Este app é independente e não é endossado pelo Google.</string>
+    <string name="media_bitchord_credit">Biblioteca de músicas, letras, correspondência de faixas e design de reprodução do BitChord, de Kushagra Singh e colaboradores, adaptados via Nuvio One (GPLv3). As fontes de letras incluem LRCLIB, Better Lyrics, Bini Lyrics e YouTube Music.</string>
+    <string name="media_smarttube_credit">O mecanismo de mídia compartilhado vem do SmartTube, de Yurii Liskov e colaboradores, via Nuvio One. MediaServiceCore e SharedModules usam a licença MIT. O mecanismo inclui Apache Commons IO, EclipseSource J2V8 e o motor JavaScript V8.</string>
+    <string name="media_sponsorblock_credit">Dados de segmentos do SponsorBlock, de Ajay Ramachandran e colaboradores da comunidade (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">Títulos e miniaturas alternativos do DeArrow, de Ajay Ramachandran e colaboradores da comunidade (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">O Música usa Schibsted Grotesk, dos Schibsted-Grotesk Project Authors, sob a SIL Open Font License 1.1.</string>
+</resources>

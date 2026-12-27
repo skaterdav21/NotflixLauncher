@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Pagini"</string>
+    <string name="button_mapper_page_discover">"Descoperă"</string>
+    <string name="button_mapper_page_music">"Muzică"</string>
+    <string name="button_mapper_page_calendar">"Calendar"</string>
+    <string name="button_mapper_page_sports">"Sport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Înregistrări"</string>
+    <string name="button_mapper_page_downloads">"Descărcări"</string>
+    <string name="button_mapper_page_collections">"Colecții"</string>
+    <string name="button_mapper_open_page">"Deschide %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Pagina Aplicații"</string>
+    <string name="button_mapper_open_page_subtitle">"Deschide pagina %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Deschide setările rapide"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Deschide setările rapide peste ce este pe ecran</string>
+    <string name="button_mapper_open_google_home">"Deschide Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Deschide panoul Google Home din setările rapide (doar Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Mergi la ce se redă"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Deschide ce se redă: Muzică, un videoclip nuTube sau aplicația care redă"</string>
+    <string name="button_mapper_background_audio_play_pause">"Redă/oprește sunetul din fundal"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Întrerupe sau reia ce arată cardul Se redă acum din Acasă, chiar și sub un videoclip"</string>
+    <string name="button_mapper_open_recent_apps">"Deschide aplicațiile recente"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Deschide ecranul Android cu aplicații recente (necesită preluarea butonului Home; nu orice TV îl are)"</string>
+</resources>

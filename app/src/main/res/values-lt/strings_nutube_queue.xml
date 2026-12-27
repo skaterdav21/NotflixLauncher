@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Leisti kitą</string>
+    <string name="nutube_queue_add">Pridėti į eilę</string>
+    <string name="nutube_queue_remove">Pašalinti iš eilės</string>
+    <string name="nutube_queue_added">Pridėta į eilę</string>
+    <string name="nutube_queue_play">Leisti eilę</string>
+    <string name="nutube_share">Bendrinti</string>
+</resources>

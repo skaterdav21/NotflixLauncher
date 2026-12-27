@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Procházejte a přehrávejte soubory ve svém cloudu %1$s.</string>
+    <string name="cloud_library_sign_in_again">Vaše přihlášení ke službě %1$s vypršelo. Připojte ji znovu v části %2$s.</string>
+</resources>

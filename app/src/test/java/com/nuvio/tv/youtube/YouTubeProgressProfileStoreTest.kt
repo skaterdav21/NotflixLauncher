@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
-/** Issue #100: OneTube's Continue Watching mixed every profile's videos, from one shared store. */
+/** Issue #100: nuTube's Continue Watching mixed every profile's videos, from one shared store. */
 class YouTubeProgressProfileStoreTest {
 
     @Test

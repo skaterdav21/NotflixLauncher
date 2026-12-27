@@ -14,4 +14,7 @@
     <string name="iptv_gp_your_group">"مجموعتك"</string>
     <string name="iptv_gp_group_not_found">"المجموعة غير موجودة"</string>
     <string name="iptv_gp_not_in_playlists">"ليست في قوائم التشغيل حاليًا"</string>
+    <string name="iptv_gp_nutube_go_to">"على هاتفك أو حاسوبك، انتقل إلى %1$s وأدخل:"</string>
+    <string name="iptv_gp_nutube_connected">"حساب nuTube متصل"</string>
+    <string name="iptv_gp_nutube_get_code">"احصل على رمز لإدخاله في youtube.com/activate"</string>
 </resources>

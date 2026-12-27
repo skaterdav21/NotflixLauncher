@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Volgorde van playlists &amp; add-ons"</string>
     <string name="iptv_backup_order_sources_hint">"de pijlen verplaatsen er één; nieuwe komen onderaan"</string>
     <string name="iptv_backup_order_qualities">"Kwaliteitsvolgorde"</string>
-    <string name="iptv_backup_order_qualities_hint">"zet FHD boven 4K als 4K hapert op deze tv"</string>
+    <string name="iptv_backup_order_qualities_hint">"zet FHD boven 4K als 4K hapert op dit apparaat"</string>
     <string name="iptv_backup_order_quality_unknown">"Kwaliteit niet in de naam"</string>
     <string name="iptv_backup_order_reset">"Terug naar standaardvolgorde"</string>
     <string name="iptv_backup_order_no_sources">"Nog geen playlists of add-ons"</string>

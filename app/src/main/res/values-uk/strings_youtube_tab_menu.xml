@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide_description">"Повернути: Налаштування › nuTube › Видимі вкладки"</string>
+    <string name="nutube_tab_move_hint">"Переміщуйте кнопками вліво та вправо, потім натисніть OK, щоб відпустити"</string>
+    <string name="nutube_tab_hide">"Сховати"</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Prekliči"</string>
+    <string name="iptv_private_playlists_title">"Seznami predvajanja v tem profilu"</string>
+    <string name="iptv_private_playlists_shared_sub">"V skupni rabi z drugimi profili. Izberite Lastni, da seznami, prijave in sporedi ostanejo samo v tem profilu."</string>
+    <string name="iptv_private_playlists_own_sub">"Samo ta profil vidi svoje sezname, prijave in sporede, skupnih pa ne vidi."</string>
+    <string name="iptv_private_playlists_shared">"Skupni"</string>
+    <string name="iptv_private_playlists_own">"Lastni"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ta profil bo videl le sezname in sporede, dodane med njegovo uporabo, noben drug profil pa jih ne bo videl v Live TV ali tukaj v Nastavitvah. Številke in imena kanalov ter ujemanja sporeda ostanejo skupna."</string>
+    <string name="iptv_private_playlists_copy">"Lastni, začni s kopijo skupnih"</string>
+    <string name="iptv_private_playlists_empty">"Lastni, začni prazno"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ta profil bo spet videl skupne sezname. Tisti, ki jih je dodal kot lastne, ostanejo, še vedno samo zanj."</string>
+    <string name="iptv_private_playlists_share">"Uporabi skupne sezname predvajanja"</string>
+</resources>

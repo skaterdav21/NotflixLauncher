@@ -5,8 +5,10 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridProviderCapability
 import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.core.debrid.DebridServiceCredential
+import com.nuvio.tv.core.debrid.DebridSignInEndedException
 import com.nuvio.tv.core.debrid.supports
 import com.nuvio.tv.data.local.DebridSettingsDataStore
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -17,9 +19,11 @@ class CloudLibraryRepository @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dataStore: DebridSettingsDataStore,
     torboxApi: TorboxCloudLibraryProviderApi,
-    premiumizeApi: PremiumizeCloudLibraryProviderApi
+    premiumizeApi: PremiumizeCloudLibraryProviderApi,
+    realDebridApi: RealDebridCloudLibraryProviderApi,
+    allDebridApi: AllDebridCloudLibraryProviderApi
 ) {
-    private val providerApis: List<CloudLibraryProviderApi> = listOf(torboxApi, premiumizeApi)
+    private val providerApis: List<CloudLibraryProviderApi> = listOf(torboxApi, premiumizeApi, realDebridApi, allDebridApi)
 
     suspend fun refresh(): CloudLibraryUiState {
         val settings = dataStore.settings.first()
@@ -53,7 +57,7 @@ class CloudLibraryRepository @Inject constructor(
                     onFailure = { error ->
                         CloudLibraryProviderState(
                             provider = credential.provider,
-                            errorMessage = error.message
+                            errorMessage = errorText(credential.provider.displayName, error)
                         )
                     }
                 )
@@ -66,6 +70,23 @@ class CloudLibraryRepository @Inject constructor(
             providers = providerStates
         )
     }
+
+    /** [item] with its files, or a sentence saying what went wrong. */
+    suspend fun loadFiles(item: CloudLibraryItem, onError: (String) -> Unit): CloudLibraryItem? {
+        val key = DebridProviders.configuredServices(dataStore.settings.first()).firstOrNull { it.provider.id == item.providerId }?.apiKey
+        val api = providerApis.firstOrNull { it.provider.id == item.providerId }
+        if (key == null || api == null) {
+            onError(context.getString(R.string.cloud_library_connect_message))
+            return null
+        }
+        return api.loadFiles(key, item).onFailure { onError(errorText(item.providerName, it)) }.getOrNull()
+    }
+
+    fun signInEndedText(providerName: String): String = context.getString(R.string.cloud_library_sign_in_again, providerName, context.getString(R.string.debrid_title))
+
+    private fun errorText(providerName: String, error: Throwable): String =
+        if (error is DebridSignInEndedException) signInEndedText(providerName)
+        else plainError(context, error, context.getString(R.string.iptv_calendar_ui_check_your_connection_and_try_again))
 
     suspend fun resolvePlayback(
         item: CloudLibraryItem,

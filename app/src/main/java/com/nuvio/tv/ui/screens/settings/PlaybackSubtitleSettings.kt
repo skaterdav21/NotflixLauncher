@@ -110,6 +110,8 @@ internal fun PlaybackSubtitlesSection(
         enabled = enabled
     )
 
+    SecondSubtitleSettingsItems(settings, enabled, onUpdate) // Dual subtitles (Nuvio One)
+
     SettingsSectionLabel(text = stringResource(R.string.sub_style_label))
     SettingsActionRow(
         title = stringResource(R.string.sub_appearance),

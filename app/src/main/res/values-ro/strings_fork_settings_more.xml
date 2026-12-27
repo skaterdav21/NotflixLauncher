@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Server"</string>
+    <string name="music_mx_emby_username">"Nume utilizator"</string>
+    <string name="music_mx_emby_password">"Parolă"</string>
+    <string name="music_mx_connecting">"Se conectează…"</string>
+    <string name="music_mx_connect">"Conectează-te"</string>
+    <string name="music_mx_cancel">"Anulează"</string>
+    <string name="music_mx_disconnect">"Deconectează"</string>
+    <string name="music_mx_open">"Deschis"</string>
+    <string name="music_mx_setup">"Configurare"</string>
+    <string name="music_mx_off">"Oprit"</string>
+    <string name="music_mx_on">"Pornit"</string>
+    <string name="music_mx_h_playback">"Redare"</string>
+    <string name="music_mx_h_downloads">"Descărcări"</string>
+    <string name="music_mx_h_home">"Acasă"</string>
+    <string name="launcher_mx_save">"Salvează"</string>
+    <string name="launcher_mx_close">"Închide"</string>
+    <string name="music_mx_emby_couldnt_connect">"Conectarea nu a reușit."</string>
+    <string name="music_mx_emby_title">"Muzică Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Se conectează la serverul tău și arată albumele lui în Bibliotecă. Parola este folosită o singură dată și nu se salvează; se păstrează doar tokenul de acces."</string>
+    <string name="music_mx_emby_connected">"Conectat la %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Muzica ta de pe un server Emby sau Jellyfin. Partea video a acestor servere este în Surse; aici adaugi muzica."</string>
+    <string name="music_mx_gapless">"Fără pauze"</string>
+    <string name="music_mx_fade">"Tranziție %1$d s"</string>
+    <string name="music_mx_eq_detail">"Egalizator cu șapte benzi · Profil muzică"</string>
+    <string name="music_mx_eq_hint">"Selectează o bandă și apasă Sus/Jos ca s-o reglezi · OK resetează banda"</string>
+    <string name="music_mx_h_sound">"Sunet"</string>
+    <string name="music_mx_h_timer">"Temporizator"</string>
+    <string name="music_mx_quality_detail">"%1$s · se aplică descărcărilor noi."</string>
+    <string name="music_mx_folder_title">"Salvează copii într-un dosar"</string>
+    <string name="music_mx_folder_on">"Pornit · descărcările noi se copiază și aici"</string>
+    <string name="music_mx_folder_off">"Oprit · alege un dosar ca să ajungi la descărcări din afara aplicației"</string>
+    <string name="music_mx_folder_stop">"Nu mai salva copii în dosar"</string>
+    <string name="music_mx_folder_stop_detail">"Descărcările rămân în aplicație. Fișierele deja copiate se păstrează."</string>
+    <string name="launcher_mx_tab_order_hint">"Sus și Jos aleg o filă. Apasă OK ca s-o ridici, mut-o, apoi OK ca s-o lași. Înapoi când ai terminat."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Redenumește în meniul lateral"</string>
+    <string name="launcher_mx_menu_name_title">"Numele din meniul lateral"</string>
+    <string name="launcher_mx_use_app_name">"Folosește numele aplicației"</string>
+    <string name="music_mx_timer_minutes">"%1$d m"</string>
+</resources>

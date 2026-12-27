@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"TV en direct hors du VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Les chaînes, le guide, le rattrapage et la vidéo à la demande de votre fournisseur IPTV se connectent directement, pour les fournisseurs qui bloquent les adresses VPN. Tout le reste passe toujours par le VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Impossible d\'enregistrer le réglage TV en direct. Réessayez."</string>
+</resources>

@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Įrašoma „%1$s“ iki %2$s</string>
     <string name="iptv_vm_storage_unavailable">saugykla nepasiekiama</string>
     <string name="iptv_vm_rec_start_failed">Nepavyko pradėti įrašyti „%1$s“: %2$s</string>
+    <string name="iptv_vm_until_you_stop">"sustabdysite"</string>
 </resources>

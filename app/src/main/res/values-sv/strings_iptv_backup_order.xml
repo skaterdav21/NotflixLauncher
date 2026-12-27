@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Ordning för spellistor &amp; tillägg"</string>
     <string name="iptv_backup_order_sources_hint">"pilarna flyttar en; nya hamnar längst ner"</string>
     <string name="iptv_backup_order_qualities">"Kvalitetsordning"</string>
-    <string name="iptv_backup_order_qualities_hint">"sätt FHD över 4K om 4K hackar på den här TV:n"</string>
+    <string name="iptv_backup_order_qualities_hint">"sätt FHD över 4K om 4K hackar på den här enheten"</string>
     <string name="iptv_backup_order_quality_unknown">"Kvalitet saknas i namnet"</string>
     <string name="iptv_backup_order_reset">"Tillbaka till standardordning"</string>
     <string name="iptv_backup_order_no_sources">"Inga spellistor eller tillägg än"</string>

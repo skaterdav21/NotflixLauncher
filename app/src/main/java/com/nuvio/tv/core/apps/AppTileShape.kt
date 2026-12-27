@@ -90,9 +90,10 @@ object AppTileShapeStore {
 
 /**
  * How wide the Home Apps row's tiles are: the same six widths, and names, as Layout's poster card widths
- * (LayoutPosterCardSection).
+ * (LayoutPosterCardSection), and Small, half of Compact, for a row of little icons.
  */
 enum class AppsRowSize(val key: String, val widthDp: Int) {
+    SMALL("small", 52),
     COMPACT("compact", 104),
     DENSE("dense", 112),
     STANDARD("standard", 120),
@@ -110,11 +111,7 @@ enum class AppsRowSize(val key: String, val widthDp: Int) {
         fun ensureLoaded(context: Context) {
             if (loaded) return
             val saved = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            // The earlier three sizes: Small (64dp), Medium (128dp) and Large (160dp).
-            _size.value = values().firstOrNull { it.key == saved } ?: when (saved) {
-                "small" -> COMPACT
-                else -> BALANCED
-            }
+            _size.value = values().firstOrNull { it.key == saved } ?: BALANCED
             loaded = true
         }
 

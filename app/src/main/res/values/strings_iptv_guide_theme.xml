@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Live TV guide and player: words that were written into the screens. -->
+
+    <!-- Under a long description: how to read the rest of it with the remote. -->
+    <string name="iptv_gt_read_down">▼  Down to read more</string>
+    <string name="iptv_gt_read_up">▲  Up to go back</string>
+    <string name="iptv_gt_read_both">▲ ▼  Up / Down to read</string>
+
+    <!-- Fix Match: what kind of title a result is. -->
+    <string name="iptv_gt_kind_show">Show</string>
+
+    <!-- The player's gear panel. -->
+    <string name="iptv_gt_recording">Recording</string>
+    <!-- Sleep timer: a length that isn't whole hours ("1.5 hours"). -->
+    <string name="iptv_gt_hours_part">%1$s hours</string>
+    <!-- How many lists Quick Channels shows. -->
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">%1$d list</item>
+        <item quantity="other">%1$d lists</item>
+    </plurals>
+
+    <!-- The corner note while picking channels: picked, of how many. -->
+    <string name="iptv_gt_picked_of">%1$d of %2$d picked</string>
+
+    <!-- Change Logo: sending an address from a phone. -->
+    <string name="iptv_gt_logo_phone_steps">"1. Put your phone on the same Wi-Fi as this TV.\n2. Scan the code with your phone's camera.\n3. Paste the logo's web address and tap Send to TV."</string>
+
+    <!-- The small "working on it" pill. -->
+    <string name="iptv_gt_updating">Updating Live TV…</string>
+
+    <!-- The play bar's timeline: where a rewind window starts (a time), its live end (a time), how far behind (a length). -->
+    <string name="iptv_gt_from_time">From %1$s</string>
+    <string name="iptv_gt_live_time">Live %1$s</string>
+    <string name="iptv_gt_behind_live">%1$s behind live</string>
+
+    <!-- The play bar's row of channels or games: how many, and what the remote's buttons do. -->
+    <string name="iptv_gt_key_back">BACK</string>
+    <string name="iptv_gt_key_switch_list">switch list</string>
+    <string name="iptv_gt_key_pick_list">pick a list</string>
+    <string name="iptv_gt_key_next_list">next list</string>
+    <string name="iptv_gt_key_games">games</string>
+    <string name="iptv_gt_key_channels">channels</string>
+    <string name="iptv_gt_key_game_info">game info or pick a channel</string>
+    <string name="iptv_gt_key_watch">watch</string>
+    <string name="iptv_gt_key_close_row">close row</string>
+
+    <!-- Full screen messages. -->
+    <string name="iptv_gt_now_watching">"●  Now watching: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s can't be played right now"</string>
+    <!-- Stands in for a channel's name when it isn't known any more. -->
+    <string name="iptv_gt_last_channel">the last channel</string>
+    <!-- A playlist (its name) whose server doesn't give its time zone. -->
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" didn't say its time zone, so replays may start at the wrong time. Pick it under Catch-up time zone in the playlist's menu in Settings"</string>
+
+    <!-- Stream info: how many sound channels. -->
+    <string name="iptv_gt_mono">mono</string>
+    <string name="iptv_gt_stereo">stereo</string>
+    <string name="iptv_gt_sound_channels">%1$d ch</string>
+</resources>

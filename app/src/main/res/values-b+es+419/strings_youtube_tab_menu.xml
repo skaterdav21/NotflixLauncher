@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Ocultar"</string>
+    <string name="nutube_tab_hide_description">"Recupérala en Configuración › nuTube › Pestañas visibles"</string>
+    <string name="nutube_tab_move_hint">"Usa izquierda y derecha para moverla y presiona OK para soltarla"</string>
+</resources>

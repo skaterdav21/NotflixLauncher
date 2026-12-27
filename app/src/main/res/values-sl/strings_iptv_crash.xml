@@ -4,6 +4,7 @@
     <string name="iptv_crash_freeze_recovered">Zamrznitev ob zagonu filma odpravljena</string>
     <string name="iptv_crash_slow_start">Počasen zagon filma</string>
     <string name="iptv_crash_stopped">Notflix Launcher se je ustavil</string>
-    <string name="iptv_crash_restart">Znova zaženi aplikacijo</string>
+    <string name="iptv_crash_restart">Znova zaženi</string>
     <string name="iptv_crash_close">Zapri</string>
+    <string name="iptv_crash_how_to_send">"Za pošiljanje poročila: telefon povežite z istim omrežjem Wi-Fi kot televizor, s kamero telefona skenirajte kodo, tapnite Kopiraj kratko poročilo in ga prilepite v sporočilo. Nimate Wi-Fi? Fotografirajte ta zaslon. Pomikajte se z gor/dol."</string>
 </resources>

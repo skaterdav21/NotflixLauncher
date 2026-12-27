@@ -16,7 +16,7 @@ object FrameRateUtils {
     internal const val MIN_VALID_VIDEO_FPS = 10f
     internal const val MAX_VALID_VIDEO_FPS = 120f
     internal const val TIMESTAMP_REORDER_MARGIN = 16
-    internal val NEXTLIB_HTTP_SCHEMES = setOf("http", "https")
+    internal val FFMPEG_HTTP_SCHEMES = setOf("http", "https")
     internal val LIVE_STREAM_EXTENSIONS = listOf(".mpd", ".ism/manifest")
     internal const val MKV_EXTENSION = ".mkv"
     internal const val SWITCH_POLL_INTERVAL_MS = 60L

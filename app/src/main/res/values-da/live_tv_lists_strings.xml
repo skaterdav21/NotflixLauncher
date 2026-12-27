@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Gem</string>
+    <string name="live_tv_list_channels_title">"Listekanaler"</string>
+    <string name="live_tv_list_channels_description">"En listekanal afspiller titlerne fra de lister, du vælger, én efter én, ligesom live-tv. Serier afspiller deres næste afsnit."</string>
+    <string name="live_tv_list_channel_new">"Ny listekanal"</string>
+    <string name="live_tv_list_channel_edit">"Rediger listekanal"</string>
+    <string name="live_tv_list_channel_name_hint">"Kanalnavn (valgfrit)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Lister i denne kanal"</string>
+    <string name="live_tv_list_channel_loading_lists">"Finder dine lister…"</string>
+    <string name="live_tv_list_channel_no_lists">"Ingen lister fundet. Installer en tilføjelse med kataloger, eller lav en samling."</string>
+    <string name="live_tv_list_channel_delete">"Slet kanal"</string>
+    <string name="live_tv_list_channel_none">"Ingen listekanaler endnu"</string>
+    <string name="live_tv_list_channel_summary">"%1$d lister"</string>
+    <string name="live_tv_list_finding">"Finder en stream til %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox downloader %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Kunne ikke afspille denne kanal: %1$s"</string>
 </resources>

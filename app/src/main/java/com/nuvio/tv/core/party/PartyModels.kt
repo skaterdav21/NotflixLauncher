@@ -202,6 +202,10 @@ data class ActiveParty(
     val canControl: Boolean
         get() = !hostOnly || isHost
 
+    /** This device has the party's title in its player already (paused in the background counts). */
+    val isWatchingHere: Boolean
+        get() = presence[memberId]?.mediaKey == media.key
+
     fun member(id: String?): PartyMember? = members.firstOrNull { it.id == id }
 }
 

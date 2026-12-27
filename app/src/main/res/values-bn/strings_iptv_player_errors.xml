@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">প্রোভাইডার স্ট্রিম প্রত্যাখ্যান করেছে (HTTP %1$s): অ্যাকাউন্টের সীমা শেষ, মেয়াদ শেষ বা ব্লক করা</string>
+    <string name="iptv_player_err_not_found">স্ট্রিম পাওয়া যায়নি (HTTP 404)। প্লেলিস্টের সেটিংসে অন্য স্ট্রিম ফরম্যাট চেষ্টা করুন</string>
+    <string name="iptv_player_err_too_many">এই অ্যাকাউন্টে অনেক বেশি সংযোগ (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">প্রোভাইডারের সার্ভারে ত্রুটি (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">প্রোভাইডার এখন এই চ্যানেল ঠিকমতো পাঠাচ্ছে না</string>
+    <string name="iptv_player_err_unreachable">এখন প্রোভাইডারের সাথে যোগাযোগ করা যাচ্ছে না</string>
+    <string name="iptv_player_err_no_stream">প্রোভাইডারের কাছে এখন এই চ্যানেলের স্ট্রিম নেই</string>
+    <string name="iptv_player_err_protected">এই চ্যানেল সুরক্ষিত, আনলক করা যায়নি</string>
+    <string name="iptv_player_err_cant_play">এই ডিভাইস চ্যানেলটির ছবি বা শব্দ চালাতে পারেনি</string>
+    <string name="iptv_player_err_not_playing">এই চ্যানেল এখন চলছে না</string>
+    <string name="iptv_player_err_ended">স্ট্রিম শেষ হয়েছে</string>
+    <string name="iptv_player_err_catchup_nothing">ক্যাচ আপ শুরু হয়নি: প্রোভাইডার এই শোয়ের জন্য কিছু পাঠায়নি</string>
+    <string name="iptv_player_err_catchup_stopped">প্রোভাইডার এই শো পাঠানো বন্ধ করেছে। আবার চেষ্টা করুন, বা অন্য জায়গায় যান</string>
+    <string name="iptv_player_err_recording_stopped">এই রেকর্ডিং চলা বন্ধ হয়ে গেছে</string>
+    <string name="iptv_player_err_addon_damaged">এই চ্যানেলের অ্যাড-অনের তথ্য নষ্ট হয়ে গেছে। প্লেলিস্ট আপডেট করুন।</string>
+    <string name="iptv_player_err_addon_no_link">%1$s-এর এখন কোনো লিংক নেই। পরে আবার চেষ্টা করুন বা অন্য চ্যানেল বাছুন।</string>
+    <string name="iptv_player_err_addon_unreachable">%1$s-এর অ্যাড-অনে যোগাযোগ করা যায়নি। এটি এই ডিভাইসের কোনো অ্যাপ হলে (যেমন CNCVerse Bridge), সেটি খুলে আবার চেষ্টা করুন।</string>
+    <string name="iptv_player_err_addon_no_answer">%1$s-এর অ্যাড-অন সাড়া দেয়নি। এটি এই ডিভাইসের কোনো অ্যাপ হলে (যেমন CNCVerse Bridge), সেটি চালু আছে কি না দেখে আবার চেষ্টা করুন।</string>
+    <string name="iptv_player_err_list_gone">চ্যানেলটি আর নেই</string>
+    <string name="iptv_player_err_list_empty">এর তালিকা থেকে কোনো শিরোনাম লোড করা যায়নি</string>
+    <string name="iptv_player_err_list_no_stream">%1$s-এর জন্য চালানোর মতো কোনো স্ট্রিম পাওয়া যায়নি</string>
+    <string name="iptv_player_err_list_idle">চ্যানেলটিতে কিছু চলছে না</string>
+    <string name="iptv_player_err_source_not_ready">ওই উৎস প্রস্তুত নয় (আপনার debrid সার্ভিসে ক্যাশ করা নেই)</string>
+</resources>

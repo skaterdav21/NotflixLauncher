@@ -2,13 +2,20 @@
 
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,23 +23,35 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
+import com.nuvio.tv.ui.screens.settings.SettingsDialogActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
+/**
+ * Settings to start a new profile with: start fresh or copy from a profile, drawn like the app's
+ * other settings dialogs (choice rows with a check, switches, Nuvio dialog buttons).
+ */
 @Composable
 internal fun ProfileSettingsSourceDialog(
     profiles: List<UserProfile>,
@@ -60,17 +79,13 @@ internal fun ProfileSettingsSourceDialog(
         onDismiss = onDismiss,
         title = stringResource(R.string.profile_copy_settings_setup_title),
         subtitle = stringResource(R.string.profile_copy_settings_setup_subtitle),
-        width = 520.dp
+        width = 600.dp
     ) {
         ScrollingDialogBody {
-            SourceProfileButton(
+            CopyChoiceRow(
                 text = stringResource(R.string.profile_copy_settings_start_fresh),
                 selected = pendingSourceProfileId == null,
-                modifier = if (selectedSourceProfileId == null) {
-                    Modifier.focusRequester(focusRequester)
-                } else {
-                    Modifier
-                },
+                modifier = if (selectedSourceProfileId == null) Modifier.focusRequester(focusRequester) else Modifier,
                 onClick = {
                     pendingSourceProfileId = null
                     pendingCopyProviderCredentials = false
@@ -78,67 +93,38 @@ internal fun ProfileSettingsSourceDialog(
                 }
             )
             profiles.forEach { profile ->
-                SourceProfileButton(
-                    text = if (pendingKeepMatched) {
-                        stringResource(R.string.profile_keep_matched_on)
-                    } else {
-                        stringResource(R.string.profile_keep_matched_off)
-                    },
-                    selected = pendingKeepMatched,
-                    onClick = { pendingKeepMatched = !pendingKeepMatched }
+                CopyChoiceRow(
+                    text = profile.copySourceLabel(),
+                    selected = profile.id == pendingSourceProfileId,
+                    modifier = if (profile.id == selectedSourceProfileId) Modifier.focusRequester(focusRequester) else Modifier,
+                    onClick = { pendingSourceProfileId = profile.id }
                 )
             }
             if (pendingSourceProfileId != null) {
-                SourceProfileButton(
-                    text = if (pendingCopyProviderCredentials) {
-                        stringResource(R.string.profile_copy_settings_credentials_on)
-                    } else {
-                        stringResource(R.string.profile_copy_settings_credentials_off)
-                    },
-                    selected = pendingCopyProviderCredentials,
-                    onClick = {
-                        pendingCopyProviderCredentials = !pendingCopyProviderCredentials
-                    }
+                SettingsToggleRow(
+                    title = stringResource(R.string.profile_copy_api_keys_title),
+                    subtitle = stringResource(R.string.profile_copy_api_keys_subtitle),
+                    checked = pendingCopyProviderCredentials,
+                    onToggle = { pendingCopyProviderCredentials = !pendingCopyProviderCredentials }
                 )
-                SourceProfileButton(
-                    text = if (pendingKeepMatched) {
-                        stringResource(R.string.profile_keep_matched_on)
-                    } else {
-                        stringResource(R.string.profile_keep_matched_off)
-                    },
-                    selected = pendingKeepMatched,
-                    onClick = { pendingKeepMatched = !pendingKeepMatched }
+                SettingsToggleRow(
+                    title = stringResource(R.string.profile_keep_matched_title),
+                    subtitle = stringResource(R.string.profile_keep_matched_details),
+                expandSubtitleOnFocus = true,
+                    checked = pendingKeepMatched,
+                    onToggle = { pendingKeepMatched = !pendingKeepMatched }
                 )
-                if (pendingKeepMatched) {
-                    Text(
-                        text = stringResource(R.string.profile_keep_matched_details),
-                        color = NuvioTheme.colors.TextTertiary,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
             }
-            Text(
-                text = stringResource(R.string.profile_copy_settings_exclusions),
-                color = NuvioTheme.colors.TextTertiary,
-                style = MaterialTheme.typography.bodySmall
-            )
+            Note(stringResource(R.string.profile_copy_settings_exclusions))
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(
-                NuvioTheme.components.dialog.actionSpacing
-            )
-        ) {
-            SourceProfileButton(
+        SettingsDialogActionRow {
+            SettingsDialogActionButton(
                 text = stringResource(R.string.profile_cancel),
-                selected = false,
-                modifier = Modifier.weight(1f),
                 onClick = onDismiss
             )
-            SourceProfileButton(
+            SettingsDialogActionButton(
                 text = stringResource(R.string.profile_copy_settings_apply),
-                selected = true,
-                modifier = Modifier.weight(1f),
+                primary = true,
                 onClick = {
                     onConfirm(
                         pendingSourceProfileId,
@@ -151,6 +137,7 @@ internal fun ProfileSettingsSourceDialog(
     }
 }
 
+/** Copy Settings (profile options): a source profile, what to copy, then Copy Settings. */
 @Composable
 internal fun CopyProfileSettingsDialog(
     profiles: List<UserProfile>,
@@ -159,7 +146,7 @@ internal fun CopyProfileSettingsDialog(
     errorMessage: String?,
     onDismiss: () -> Unit,
     onCopy: (sourceProfileId: Int, copyProviderCredentials: Boolean, copyLiveTv: Boolean, keepMatched: Boolean) -> Unit,
-    /** Opens Settings › Profiles & Sync to copy only some settings to this profile. */
+    /** Opens Settings › Account & Profiles to copy only some settings to this profile. */
     onChooseSettings: (() -> Unit)? = null
 ) {
     val sourceProfiles = remember(profiles, targetProfile.id) {
@@ -185,131 +172,84 @@ internal fun CopyProfileSettingsDialog(
         onDismiss = { if (!isCopying) onDismiss() },
         title = stringResource(R.string.profile_copy_settings_title, targetProfile.name),
         subtitle = stringResource(R.string.profile_copy_settings_subtitle),
-        width = 560.dp
+        width = 640.dp
     ) {
         ScrollingDialogBody {
             Text(
                 text = stringResource(R.string.profile_copy_settings_from),
                 color = NuvioTheme.colors.TextSecondary,
-                fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.labelLarge
             )
             sourceProfiles.forEach { profile ->
-                SourceProfileButton(
+                CopyChoiceRow(
                     text = profile.copySourceLabel(),
                     selected = profile.id == selectedSourceId,
                     enabled = !isCopying,
-                    modifier = if (profile.id == defaultSourceId) {
-                        Modifier.focusRequester(focusRequester)
-                    } else {
-                        Modifier
-                    },
+                    modifier = if (profile.id == defaultSourceId) Modifier.focusRequester(focusRequester) else Modifier,
                     onClick = { selectedSourceId = profile.id }
                 )
             }
-            SourceProfileButton(
-                text = if (copyProviderCredentials) {
-                    stringResource(R.string.profile_copy_settings_credentials_on)
-                } else {
-                    stringResource(R.string.profile_copy_settings_credentials_off)
-                },
-                selected = copyProviderCredentials,
+            SettingsToggleRow(
+                title = stringResource(R.string.profile_copy_api_keys_title),
+                subtitle = stringResource(R.string.profile_copy_api_keys_subtitle),
+                checked = copyProviderCredentials,
                 enabled = !isCopying,
-                onClick = { copyProviderCredentials = !copyProviderCredentials }
+                onToggle = { copyProviderCredentials = !copyProviderCredentials }
             )
-            SourceProfileButton(
-                text = if (copyLiveTv || keepMatched) {
-                    stringResource(R.string.profile_copy_settings_live_tv_on)
-                } else {
-                    stringResource(R.string.profile_copy_settings_live_tv_off)
-                },
-                selected = copyLiveTv || keepMatched,
+            SettingsToggleRow(
+                title = stringResource(R.string.profile_copy_live_tv_title),
+                subtitle = stringResource(R.string.profile_copy_settings_live_tv_details),
+                expandSubtitleOnFocus = true,
+                checked = copyLiveTv || keepMatched,
                 // Matched profiles always share Live TV.
                 enabled = !isCopying && !keepMatched,
-                onClick = { copyLiveTv = !copyLiveTv }
+                onToggle = { copyLiveTv = !copyLiveTv }
             )
-            SourceProfileButton(
-                text = if (keepMatched) {
-                    stringResource(R.string.profile_keep_matched_on)
-                } else {
-                    stringResource(R.string.profile_keep_matched_off)
-                },
-                selected = keepMatched,
+            SettingsToggleRow(
+                title = stringResource(R.string.profile_keep_matched_title),
+                subtitle = stringResource(R.string.profile_keep_matched_details),
+                expandSubtitleOnFocus = true,
+                checked = keepMatched,
                 enabled = !isCopying,
-                onClick = { keepMatched = !keepMatched }
-            )
-            if (keepMatched) {
-                Text(
-                    text = stringResource(R.string.profile_keep_matched_details),
-                    color = NuvioTheme.colors.TextTertiary,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            Text(
-                text = stringResource(R.string.profile_copy_settings_live_tv_details),
-                color = NuvioTheme.colors.TextTertiary,
-                style = MaterialTheme.typography.bodySmall
-            )
-            Text(
-                text = stringResource(R.string.profile_copy_settings_details),
-                color = NuvioTheme.colors.TextTertiary,
-                style = MaterialTheme.typography.bodySmall
+                onToggle = { keepMatched = !keepMatched }
             )
             if (onChooseSettings != null) {
-                SourceProfileButton(
-                    text = stringResource(R.string.sharing_choose_settings),
-                    onClick = onChooseSettings,
+                SettingsActionRow(
+                    title = stringResource(R.string.sharing_choose_settings),
+                    subtitle = stringResource(R.string.sharing_choose_settings_summary),
                     enabled = !isCopying,
-                    selected = false
-                )
-                Text(
-                    text = stringResource(R.string.sharing_choose_settings_summary),
-                    color = NuvioTheme.colors.TextSecondary,
-                    style = MaterialTheme.typography.bodySmall
+                    onClick = onChooseSettings
                 )
             }
+            Note(stringResource(R.string.profile_copy_settings_details))
         }
         // Next to the buttons so it's on screen however far the list above is scrolled.
         if (errorMessage != null) {
             Text(
-                text = stringResource(R.string.profile_copy_settings_details),
-                color = NuvioTheme.colors.TextTertiary,
+                text = errorMessage,
+                color = NuvioTheme.colors.Error,
                 style = MaterialTheme.typography.bodySmall
             )
-            if (errorMessage != null) {
-                Text(
-                    text = errorMessage,
-                    color = NuvioTheme.colors.Error,
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(
-                NuvioTheme.components.dialog.actionSpacing
-            )
-        ) {
-            SourceProfileButton(
+        SettingsDialogActionRow {
+            SettingsDialogActionButton(
                 text = stringResource(R.string.profile_cancel),
                 onClick = onDismiss,
-                enabled = !isCopying,
-                modifier = Modifier.weight(1f),
-                selected = false
+                enabled = !isCopying
             )
-            SourceProfileButton(
+            SettingsDialogActionButton(
                 text = if (isCopying) {
                     stringResource(R.string.profile_copy_settings_copying)
                 } else {
                     stringResource(R.string.profile_copy_settings_action)
                 },
+                primary = true,
+                enabled = selectedSourceId != null && !isCopying,
                 onClick = {
                     selectedSourceId?.let { sourceProfileId ->
                         onCopy(sourceProfileId, copyProviderCredentials, copyLiveTv || keepMatched, keepMatched)
                     }
-                },
-                enabled = selectedSourceId != null && !isCopying,
-                modifier = Modifier.weight(1f),
-                selected = true
+                }
             )
         }
     }
@@ -332,45 +272,56 @@ private fun ColumnScope.ScrollingDialogBody(content: @Composable ColumnScope.() 
 }
 
 @Composable
-private fun SourceProfileButton(
+private fun Note(text: String) {
+    Text(
+        text = text,
+        color = NuvioTheme.colors.TextTertiary,
+        style = MaterialTheme.typography.bodySmall
+    )
+}
+
+/** One choice in a list, drawn like the rows of the settings choice dialogs: a check on the chosen one. */
+@Composable
+private fun CopyChoiceRow(
     text: String,
     selected: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier.fillMaxWidth(),
-        colors = ButtonDefaults.colors(
-            containerColor = if (selected) {
-                NuvioTheme.colors.Secondary
-            } else {
-                NuvioTheme.colors.BackgroundCard
+    NuvioRowCard(
+        onClick = { if (enabled) onClick() },
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.4f)
+            .semantics {
+                role = Role.RadioButton
+                this.selected = selected
             },
-            contentColor = if (selected) {
-                NuvioTheme.colors.OnSecondary
-            } else {
-                NuvioTheme.colors.TextPrimary
-            },
-            focusedContainerColor = if (selected) {
-                NuvioTheme.colors.SecondaryVariant
-            } else {
-                NuvioTheme.colors.FocusBackground
-            },
-            focusedContentColor = if (selected) {
-                NuvioTheme.colors.OnSecondaryVariant
-            } else {
-                NuvioTheme.colors.FocusContent
-            }
-        )
+        fill = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
     ) {
-        Text(
-            text = text,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = text,
+                color = NuvioTheme.colors.TextPrimary,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            if (selected) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.Primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
     }
 }
 

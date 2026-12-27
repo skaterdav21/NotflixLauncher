@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"चालू"</string>
+    <string name="profile_guard_off">"ऑफ"</string>
+    <string name="profile_guard_add_title">"\"प्रोफ़ाइल जोड़ें\" लॉक करें"</string>
+    <string name="profile_guard_add_description">"नई प्रोफ़ाइल के लिए %1$s का PIN चाहिए"</string>
+    <string name="profile_guard_settings_title">"सेटिंग्स लॉक करें"</string>
+    <string name="profile_guard_settings_description">"इस प्रोफ़ाइल की सेटिंग्स के लिए %1$s का PIN चाहिए"</string>
+    <string name="profile_guard_needs_pin">"PIN चाहिए"</string>
+    <string name="profile_guard_add_locked">"\"प्रोफ़ाइल जोड़ें\" %2$s के PIN से लॉक है।"</string>
+    <string name="profile_guard_add_unlocked">"अब कोई भी प्रोफ़ाइल जोड़ सकता है।"</string>
+    <string name="profile_guard_settings_locked">"%1$s की सेटिंग्स %2$s के PIN से लॉक हैं।"</string>
+    <string name="profile_guard_settings_unlocked">"%1$s फिर से सेटिंग्स खोल सकता है।"</string>
+    <string name="profile_guard_pin_heading">"%1$s का PIN डालें"</string>
+    <string name="profile_guard_pin_add_support">"प्रोफ़ाइल जोड़ने के लिए मुख्य प्रोफ़ाइल का PIN चाहिए।"</string>
+    <string name="profile_guard_pin_settings_support">"इस प्रोफ़ाइल की सेटिंग्स लॉक हैं। खोलने के लिए मुख्य प्रोफ़ाइल का PIN डालें।"</string>
+    <string name="profile_guard_pin_change_support">"यह लॉक बंद करने के लिए मुख्य प्रोफ़ाइल का PIN डालें।"</string>
+</resources>

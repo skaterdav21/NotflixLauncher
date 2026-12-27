@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hold OK on a page in the side menu -->
+    <string name="sidebar_page_move_hint">Use up and down to move it, then press OK to drop it</string>
+    <string name="sidebar_page_hide">Hide From Menu</string>
+    <string name="sidebar_page_hide_default">Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_discover">Discover moves inside Search. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_calendar">Comes back by itself when your shows have episodes coming. Turn it off fully in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_live_tv">Also turns off the Live TV row on Home and channels in Search. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_sports">Also turns off game reminders and scores. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_on_demand">Movies and series still show in Search. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_recordings">Recordings stays in Live TV. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hide_downloads">Downloads stays in On Demand and Library. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_page_hidden_notice">%1$s is off the menu. Bring it back in Settings › Sidebar.</string>
+</resources>

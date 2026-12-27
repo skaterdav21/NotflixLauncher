@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Statistika gledanja</string>
     <string name="watch_stats_entry_detail">Ukupno odgledano i aktivnost gledanja po profilu</string>
     <string name="watch_stats_track">Pratite aktivnost gledanja</string>
-    <string name="watch_stats_track_detail">Čuvajte broj reprodukcija i vreme gledanja na ovom TV-u za sve profile. Podrazumevano je isključeno.</string>
+    <string name="watch_stats_track_detail">Čuvajte broj reprodukcija i vreme gledanja na ovom uređaju za sve profile. Podrazumevano je isključeno.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Provera pristupa profilu…</string>
     <string name="watch_stats_pin_required">Potreban je PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Učitavanje statistike…</string>
     <string name="watch_stats_read_failed">Statistika nije mogla da se učita.</string>
     <string name="watch_stats_watched_totals">Ukupno odgledano</string>
-    <string name="watch_stats_watched_detail">Iz istorije gledanja ovog profila na ovom TV-u. Istorija sa servisa Trakt ili Simkl ovde može da bude nepotpuna.</string>
+    <string name="watch_stats_watched_detail">Iz istorije gledanja ovog profila na ovom uređaju. Istorija sa servisa Trakt ili Simkl ovde može da bude nepotpuna.</string>
     <string name="watch_stats_movies">Odgledani filmovi</string>
     <string name="watch_stats_episodes">Odgledane epizode</string>
     <string name="watch_stats_shows">Odgledane serije</string>
-    <string name="watch_stats_activity">Aktivnost gledanja na ovom TV-u</string>
+    <string name="watch_stats_activity">Aktivnost gledanja na ovom uređaju</string>
     <string name="watch_stats_paused">Praćenje je isključeno. Ranije praćena aktivnost je i dalje dostupna.</string>
     <string name="watch_stats_no_activity">Za ovaj period nije zabeležena aktivnost gledanja.</string>
     <string name="watch_stats_live_time">Vreme uz Live TV</string>

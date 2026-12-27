@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Dainos</string>
+    <string name="music_lib_albums">Albumai</string>
+    <string name="music_lib_artists">Atlikėjai</string>
+    <string name="music_lib_playlist">Grojaraštis</string>
+    <string name="music_lib_recent">Naujausia veikla</string>
+    <string name="music_lib_az">A–Ž</string>
+    <string name="music_lib_most">Daugiausia klausytos</string>
+    <string name="music_lib_show_list">Rodyti sąrašu</string>
+    <string name="music_lib_show_grid">Rodyti tinkleliu</string>
+    <string name="music_lib_liked_where">YouTube Music + šis televizorius</string>
+    <string name="music_lib_offline">groja be interneto</string>
+    <string name="music_lib_history">Istorija</string>
+    <string name="music_lib_history_sub">Viskas, ką neseniai klausėte</string>
+    <string name="music_lib_empty">Čia dar nieko nėra. Pamėkite dainas, kurkite grojaraščius ar leiskite muziką, ir jos atsiras čia.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Visos</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">Šis televizorius</string>
+    <string name="music_lib_download_all">Atsisiųsti visas</string>
+    <string name="music_lib_search">Ieškoti sąraše</string>
+    <string name="music_lib_sort">Rikiuoti</string>
+    <string name="music_lib_sort_added">Neseniai pridėtos</string>
+    <string name="music_lib_sort_title">Pavadinimas A–Ž</string>
+    <string name="music_lib_sort_artist">Atlikėjas A–Ž</string>
+    <string name="music_lib_sorted_by">Surikiuota pagal %s</string>
+    <string name="music_lib_no_match">Atitinkančių dainų nėra</string>
+    <string name="music_lib_open">Atidaryti</string>
+    <string name="music_lib_finding">Ieškoma dainų…</string>
+    <string name="music_lib_downloading_n">Atsisiunčiama dainų: %d</string>
+    <string name="music_lib_none_found">Dainų nerasta</string>
+    <string name="music_stat_plays">"Paleistos dainos"</string>
+    <string name="music_stat_artists">"Klausyti atlikėjai"</string>
+    <string name="music_stat_top_artist">"Klausomiausias atlikėjas"</string>
+    <string name="music_stat_top_song">"Klausomiausia daina"</string>
+</resources>

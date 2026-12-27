@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Semua</string>
+    <string name="nutube_search_videos">Video</string>
+    <string name="nutube_subs_all">Semua</string>
+    <string name="nutube_subs_az">A–Z</string>
+    <string name="nutube_subs_latest">Terbaru</string>
+    <string name="nutube_subs_latest_videos">Video terbaru</string>
+    <string name="nutube_subs_most_relevant">Paling relevan</string>
+    <string name="nutube_like">Suka</string>
+    <string name="nutube_video_actions">Tindakan video, komentar &amp; playlist</string>
+    <string name="media_music_open_failed">Tidak bisa membuka Musik. Coba lagi.</string>
+    <string name="nutube_comment_likes">Suka</string>
+    <string name="nutube_comment_liked">Anda menyukai ini</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="other">%1$s balasan</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"非表示"</string>
+    <string name="nutube_tab_hide_description">"設定 › nuTube › 表示するタブで戻せます"</string>
+    <string name="nutube_tab_move_hint">"左/右で移動し、OKで置きます"</string>
+</resources>

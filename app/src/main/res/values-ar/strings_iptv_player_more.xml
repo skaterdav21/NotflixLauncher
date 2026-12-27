@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">الترجمة</string>
     <string name="iptv_pl_si_buffered">مخزّن مؤقتًا</string>
     <string name="iptv_pl_si_source">المصدر</string>
+    <string name="iptv_pl_no_channel">"لا توجد قناة %1$s"</string>
+    <string name="iptv_pl_no_sources">"لم يتم العثور على مصادر"</string>
+    <string name="iptv_pl_switching_source">"جارٍ تبديل المصدر…"</string>
+    <string name="iptv_pl_source_failed">"تعذّر تشغيل هذا المصدر"</string>
+    <string name="iptv_pl_si_shape_ignored">"(تم تجاهل أبعاد البث: يذكر %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(أبعاد البث)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
 </resources>

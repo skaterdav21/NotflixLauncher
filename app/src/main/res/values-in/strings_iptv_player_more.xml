@@ -29,4 +29,14 @@
     <string name="iptv_pl_si_captions">Teks</string>
     <string name="iptv_pl_si_buffered">Tersangga</string>
     <string name="iptv_pl_si_source">Sumber</string>
+    <string name="iptv_pl_no_channel">"Tidak ada saluran %1$s"</string>
+    <string name="iptv_pl_no_sources">"Tidak ada sumber"</string>
+    <string name="iptv_pl_switching_source">"Mengganti sumber…"</string>
+    <string name="iptv_pl_source_failed">"Tidak dapat memutar sumber itu"</string>
+    <string name="iptv_pl_si_shape_ignored">"(rasio stream diabaikan: tertulis %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(rasio stream)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_frame_rate">"Laju bingkai"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
 </resources>

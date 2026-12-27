@@ -21,15 +21,15 @@ internal const val FL_GUESS = 2
 internal const val DUP_KEY = "CASE WHEN tmdb IS NOT NULL AND tmdb != '' THEN 't' || tmdb ELSE 'n' || norm || '|' || IFNULL(year, '') END"
 
 /** How On Demand lists are sorted (the bar above the posters). */
-enum class VodSort(val label: String) {
-    DEFAULT("Provider's Order"),
-    NAME_AZ("A–Z"),
-    NAME_ZA("Z–A"),
-    NEWEST("Newest Release"),
-    OLDEST("Oldest Release"),
-    RECENTLY_ADDED("Recently Added"),
-    RATING("Highest Rated"),
-    SHUFFLE("Shuffle");
+enum class VodSort {
+    DEFAULT,
+    NAME_AZ,
+    NAME_ZA,
+    NEWEST,
+    OLDEST,
+    RECENTLY_ADDED,
+    RATING,
+    SHUFFLE;
 
     /**
      * The SQL order. Titles with no year (or no rating) go at the end, so they don't fill the
@@ -136,9 +136,12 @@ data class VodCategory(
  */
 @Singleton
 class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appContext: Context) :
-    SQLiteOpenHelper(appContext, "livetv_on_demand.db", null, 14) {
+    SQLiteOpenHelper(appContext, "livetv_on_demand.db", null, 16) {
 
     internal val browseCache = VodBrowseCache()
+
+    /** The providers' learned title tags are in memory (see [ensurePrefixes]). */
+    @Volatile internal var prefixesLoaded = false
 
     init {
         // Browsing On Demand doesn't wait while an import or genre lookup is writing.
@@ -152,7 +155,7 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
                 name TEXT NOT NULL, norm TEXT NOT NULL, icon TEXT, cat TEXT NOT NULL,
                 ext TEXT, tmdb TEXT, year INTEGER, rating TEXT, added INTEGER NOT NULL DEFAULT 0,
                 genre TEXT, h INTEGER, stalker_ref TEXT, stalker_variant TEXT, provider_plot TEXT, provider_duration INTEGER,
-                fl INTEGER, tg INTEGER, tr INTEGER, ad INTEGER,
+                fl INTEGER, tg INTEGER, tr INTEGER, ad INTEGER, core TEXT, alt TEXT, alt2 TEXT,
                 PRIMARY KEY (pl, kind, id))"""
         )
         createTidyGenreTable(db)
@@ -160,6 +163,8 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
         db.execSQL("CREATE INDEX items_norm ON items(kind, norm)")
         db.execSQL("CREATE INDEX items_tmdb ON items(kind, tmdb)")
         db.execSQL("CREATE INDEX items_added ON items(kind, added)")
+        createTitleKeyIndexes(db)
+        createLinkTable(db)
         createPosterTable(db)
         createPrefixTable(db)
         createPosterFixTable(db)
@@ -245,6 +250,16 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
         // Version 14: adult titles marked (ad = 1) so Tidy View keeps them in its Adult folder only.
         // Existing titles are marked by [tagAdultTitles] before Tidy View is next shown.
         if (oldVersion < 14) runCatching { db.execSQL("ALTER TABLE items ADD COLUMN ad INTEGER") }
+        // Version 15: each title's keys ([VodTitleKeys]), worked out in the background by
+        // [fillTitleKeys] (until then titles are found without them), and which copy a title was
+        // opened or played from. Only new columns and a new table: everything is kept.
+        if (oldVersion < 15) {
+            for (column in listOf("core", "alt", "alt2")) runCatching { db.execSQL("ALTER TABLE items ADD COLUMN $column TEXT") }
+            createTitleKeyIndexes(db)
+            createLinkTable(db)
+        }
+        // Version 16: Arabic names compare better, so the keys are worked out again.
+        if (oldVersion == 15) db.execSQL("UPDATE items SET core = NULL, alt = NULL, alt2 = NULL WHERE core IS NOT NULL")
     }
 
     /**
@@ -433,7 +448,6 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
         private val YEAR_IN_BRACKETS_TRAIL = Regex("""\s*\((19|20)\d{2}\)""")
         private val YEAR_AT_END = Regex("""\s*[-|]\s*(19|20)\d{2}\s*$""")
         private val QUALITY_AT_END = Regex("""(?i)\s*[\[(]?\b(4k|uhd|fhd|hd|sd|1080p|720p|2160p|hdr|multi|multi-?sub|vostfr|dub|sub)\b[\])]?\s*$""")
-        private val YEAR_WORD = Regex("""(19|20)\d{2}""")
         private val YEAR_ANYWHERE = Regex("""\b(19|20)\d{2}\b""")
         private val YEAR_IN_BRACKETS = Regex("""\((19|20)\d{2}\)""")
         private val NON_WORD = Regex("""[^\p{L}\p{N}]+""")
@@ -466,6 +480,8 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
             val t = segment.trim()
             if (t.length !in 2..12 || t.any { it.isWhitespace() }) return false
             if (t.all { it.isDigit() }) return false // "2001 - A Space Odyssey"
+            // Scripts without capitals (Arabic, Hebrew, Chinese…) can't look like one: "حدوتة - Hadoota".
+            if (t.any { it.isLetter() && !it.isUpperCase() && !it.isLowerCase() }) return false
             val upper = t.count { it.isUpperCase() }
             val lower = t.count { it.isLowerCase() }
             return upper >= lower && t.any { it.isLetterOrDigit() }
@@ -523,7 +539,8 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
             // Quality tags at the end, several deep: "Elf 4K [4K]" (a provider writes both) is "Elf".
             repeat(3) { t = t.replace(QUALITY_AT_END, "").trim() }
             // A name in another script after the English one ("Honeymoonish شهر زي العسل"): the English one.
-            if (t.any { it in 'A'..'Z' || it in 'a'..'z' }) t = t.replace(TRAILING_OTHER_SCRIPT, "").trim().ifBlank { t }
+            // Capitals alone are a tag, not a name ("4K حدوتة").
+            if (t.any { it in 'a'..'z' }) t = t.replace(TRAILING_OTHER_SCRIPT, "").trim().ifBlank { t }
             // More of the decorations other IPTV apps take off (OwnTV's title cleaner): flags,
             // tags in brackets ("[MULTI-SUB]", "(VOSTFR)"), release words anywhere ("WEB-DL",
             // "x265", "5.1"), and a capital language tag at the very end ("Movie FR").
@@ -555,22 +572,6 @@ class OnDemandDatabase @Inject constructor(@ApplicationContext internal val appC
         )
         private val TRAILING_LANG_TAG = Regex("""\s+(?:FR|EN|DE|ES|PT|NL|PL|TR|AR|RU|LAT|SUB|DUB|MULTI)$""")
         private val MULTI_SPACE = Regex("""\s{2,}""")
-
-        private val TRAILING_EXTRA = setOf("uk", "us", "usa", "au", "aus", "ca", "nz", "ie", "gb", "de", "fr", "es", "it", "nl")
-
-        /**
-         * The core of a title for loose matching: cleaned of provider tags, with a trailing year
-         * or country tag dropped. "EN - Big Brother UK 2023" and "Big Brother (2023)" both
-         * become "bigbrother" (the year is then compared separately).
-         */
-        fun coreKey(name: String): String {
-            val words = normalizeWords(displayTitle(name)).toMutableList()
-            while (words.size > 1) {
-                val last = words.last()
-                if (last in TRAILING_EXTRA || YEAR_WORD.matches(last)) words.removeAt(words.lastIndex) else break
-            }
-            return words.joinToString("")
-        }
 
         /** A year in a provider title ("Big Brother UK 2023"), if any. */
         fun yearInTitle(name: String): Int? = YEAR_ANYWHERE.findAll(name).lastOrNull()?.value?.toIntOrNull()

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"Thêm từ điện thoại"</string>
+    <string name="vpn_phone_send">"Gửi tới TV"</string>
+    <string name="vpn_phone_add_detail">"Quét mã QR rồi chọn tệp WireGuard .conf, OpenVPN .ovpn hoặc ZIP chứng chỉ trên điện thoại"</string>
+    <string name="vpn_phone_dialog_title">"Thêm hồ sơ VPN từ điện thoại"</string>
+    <string name="vpn_phone_steps">"1. Kết nối điện thoại vào cùng Wi‑Fi với TV này.\n2. Quét mã bằng camera của điện thoại.\n3. Chọn tệp rồi chạm Gửi đến TV."</string>
+    <string name="vpn_phone_no_network">"Kết nối TV này với Wi‑Fi hoặc mạng gia đình để thêm hồ sơ VPN từ điện thoại."</string>
+    <string name="vpn_phone_waiting">"Đang chờ điện thoại của bạn…"</string>
+    <string name="vpn_phone_received_tv">"Đã nhận hồ sơ. Đang lưu…"</string>
+    <string name="vpn_phone_title">"Thêm hồ sơ VPN"</string>
+    <string name="vpn_phone_heading">"Gửi hồ sơ VPN đến TV"</string>
+    <string name="vpn_phone_instructions">"Chọn tệp WireGuard .conf, OpenVPN .ovpn hoặc ZIP chứng chỉ từ nhà cung cấp VPN. TV sẽ kiểm tra và lưu dưới dạng mã hóa."</string>
+    <string name="vpn_phone_choose">"Chọn tệp"</string>
+    <string name="vpn_phone_received">"Đã gửi. Hãy xem TV."</string>
+    <string name="vpn_phone_too_large">"Tệp đó quá lớn. Hồ sơ VPN nhỏ hơn 1 MB."</string>
+    <string name="vpn_phone_nothing">"Hãy chọn tệp trước."</string>
+    <string name="vpn_phone_private_note">"Tệp chứa khóa VPN của bạn. Tệp được gửi thẳng đến TV và không lưu ở nơi nào khác."</string>
+</resources>

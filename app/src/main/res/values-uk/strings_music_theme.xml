@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d пісня"</item>
+        <item quantity="few">"%1$d пісні"</item>
+        <item quantity="many">"%1$d пісень"</item>
+        <item quantity="other">"%1$d пісні"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d папка"</item>
+        <item quantity="few">"%1$d папки"</item>
+        <item quantity="many">"%1$d папок"</item>
+        <item quantity="other">"%1$d папки"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d трек · продовжте з того ж місця"</item>
+        <item quantity="few">"%1$d треки · продовжте з того ж місця"</item>
+        <item quantity="many">"%1$d треків · продовжте з того ж місця"</item>
+        <item quantity="other">"%1$d трека · продовжте з того ж місця"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d трек · до якого ви повертаєтеся"</item>
+        <item quantity="few">"%1$d треки · до яких ви повертаєтеся"</item>
+        <item quantity="many">"%1$d треків · до яких ви повертаєтеся"</item>
+        <item quantity="other">"%1$d трека · до яких ви повертаєтеся"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d плейлист · на пристрої та в YouTube Music"</item>
+        <item quantity="few">"%1$d плейлисти · на пристрої та в YouTube Music"</item>
+        <item quantity="many">"%1$d плейлистів · на пристрої та в YouTube Music"</item>
+        <item quantity="other">"%1$d плейлиста · на пристрої та в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d виконавець · стежите в YouTube Music"</item>
+        <item quantity="few">"%1$d виконавці · стежите в YouTube Music"</item>
+        <item quantity="many">"%1$d виконавців · стежите в YouTube Music"</item>
+        <item quantity="other">"%1$d виконавця · стежите в YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d трек · %2$s · грає офлайн"</item>
+        <item quantity="few">"%1$d треки · %2$s · грають офлайн"</item>
+        <item quantity="many">"%1$d треків · %2$s · грають офлайн"</item>
+        <item quantity="other">"%1$d трека · %2$s · грає офлайн"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s на пристрої"</string>
+    <string name="music_downloads_size_free">"%1$s вільно"</string>
+    <string name="music_downloads_active_and_saved">"Завантажується: %1$d · на пристрої: %2$d"</string>
+    <string name="music_emby_page_title">"Музика Emby"</string>
+    <string name="music_emby_reading_albums">"Читання альбомів…"</string>
+    <string name="music_emby_reading_tracks">"Читання треків…"</string>
+    <string name="music_emby_albums_error">"Не вдалося прочитати альбоми."</string>
+    <string name="music_emby_album_error">"Не вдалося прочитати альбом."</string>
+    <string name="music_emby_no_albums">"На сервері немає музичних альбомів. Перевірте, чи відкрито бібліотеку для вашого користувача."</string>
+    <string name="music_emby_no_tracks">"У цьому альбомі немає треків."</string>
+    <string name="music_webdav_root">"Музична бібліотека"</string>
+    <string name="music_webdav_folder">"Папка"</string>
+    <string name="music_webdav_folder_error">"Не вдалося прочитати папку."</string>
+    <string name="music_gemini_suggestions_on">"Пропозиції увімкнено"</string>
+    <string name="music_gemini_suggestions_off">"Пропозиції вимкнено"</string>
+    <string name="music_gemini_paste_first">"Спершу вставте ключ API Gemini."</string>
+    <string name="music_gemini_add_first">"Спершу додайте ключ API Gemini."</string>
+    <string name="music_gemini_key_saved">"Ключ Gemini збережено."</string>
+    <string name="music_gemini_key_removed">"Ключ Gemini видалено."</string>
+    <string name="music_gemini_nothing_playable">"Gemini цього разу не повернув нічого придатного."</string>
+    <string name="music_gemini_updated">"Пропозиції Gemini оновлено."</string>
+    <string name="music_gemini_failed">"Не вдалося отримати пропозиції Gemini."</string>
+    <string name="music_gemini_cleared">"Пропозиції очищено."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d пропозиція готова; %2$d не знайдено."</item>
+        <item quantity="few">"%1$d пропозиції готові; %2$d не знайдено."</item>
+        <item quantity="many">"%1$d пропозицій готові; %2$d не знайдено."</item>
+        <item quantity="other">"%1$d пропозиції готові; %2$d не знайдено."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Щоб шукати музичні файли, потрібен доступ до сховища."</string>
+    <string name="music_local_scan_failed">"Не вдалося просканувати локальну музику."</string>
+    <string name="music_source_download">"Завантажити"</string>
+    <string name="music_source_addon">"Адон"</string>
+    <string name="music_lyrics_none">"Тексту для цього треку не знайдено."</string>
+    <string name="music_quality_low">"Низька"</string>
+    <string name="music_quality_medium">"Середня"</string>
+    <string name="music_quality_high">"Висока"</string>
+    <string name="music_quality_low_detail">"~96 кбіт/с · економить дані"</string>
+    <string name="music_quality_medium_detail">"~192 кбіт/с"</string>
+    <string name="music_quality_high_detail">"Найкраща доступна"</string>
+    <string name="music_lossless_via">"Вихід із підтримкою lossless: %1$s"</string>
+    <string name="music_lossless_no">"Поточний вихід не передає lossless"</string>
+    <string name="music_output_usb">"USB-аудіо"</string>
+    <string name="music_output_wired">"дротовий вихід"</string>
+    <string name="music_output_dock">"док-станція"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Готово до відтворення"</string>
+</resources>

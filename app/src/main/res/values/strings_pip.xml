@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The picture-in-picture window (nuTube and Live TV). -->
+    <string name="pip_title">Picture-in-Picture</string>
+    <string name="pip_full_screen">Full Screen</string>
+    <string name="pip_move">Move Window</string>
+    <string name="pip_close">Close</string>
+    <!-- Shown on the window for its first seconds. -->
+    <string name="pip_hold_back_hint">Hold &lt;b&gt;Back&lt;/b&gt; for Controls</string>
+    <string name="pip_size_title">Picture-in-Picture Size</string>
+    <string name="pip_size_sub">How big the small window is, for nuTube and Live TV. Hold Back while it\'s on screen for its buttons: pause, full screen, move and close.</string>
+    <string name="pip_size_small">Small</string>
+    <string name="pip_size_medium">Medium</string>
+    <string name="pip_size_large">Large</string>
+</resources>

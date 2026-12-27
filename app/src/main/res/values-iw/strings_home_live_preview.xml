@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">טלוויזיה חיה במסך הבית המודרני</string>
+    <string name="home_live_keep">המשך שידור חי במסך הבית</string>
+    <string name="home_live_keep_hint">תצוגת המדריך נשארת בצד ימין בזמן העיון בסרטים ובסדרות.</string>
+    <string name="home_live_rows">תצוגה מקדימה של ערוצים במסך הבית</string>
+    <string name="home_live_rows_hint">לחצו OK על ערוץ לתצוגה מקדימה. OK שוב למסך מלא. ״חזרה״ מחזירה למדריך.</string>
+    <string name="home_live_mute">השתקת התצוגה המקדימה בבית</string>
+    <string name="home_live_mute_hint">הצליל חוזר כשחוזרים לטלוויזיה החיה.</string>
+    <string name="home_live_timeout">מגבלת זמן לתצוגה מקדימה</string>
+    <string name="home_live_timeout_hint">עצירת השידור החי לאחר הזמן הזה במסך הבית.</string>
+    <string name="home_live_never">אף פעם</string>
+    <string name="home_live_error">הערוץ אינו זמין. בחרו בו שוב.</string>
+</resources>

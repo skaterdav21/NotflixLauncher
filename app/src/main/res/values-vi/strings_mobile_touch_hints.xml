@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Nhấn giữ một trận để xem tại đây trong khi duyệt. Chạm để mở thông tin trận đấu."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Nhấn giữ một trận để xem tại đây trong khi duyệt."</string>
+    <string name="sportsui_on_channel_hold_touch">"Trên %1$s  ·  Nhấn giữ để xem tại đây"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Trên %1$d kênh của bạn  ·  Nhấn giữ để xem tại đây"</string>
+    <string name="sportsui_finished_ok_results_touch">"Đã kết thúc  ·  Chạm: kết quả, điểm nhấn và phát lại"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Chưa tìm thấy trên các kênh của bạn  ·  Chạm: trang trận đấu"</string>
+    <string name="sportsui_team_card_touch">"Chạm vào một đội để xem thẻ của đội"</string>
+    <string name="sportsui_networks_hint_touch">"Chạm: xem  ·  Nhấn giữ: bản khác, chọn kênh"</string>
+    <string name="sportsui_ok_stop_following_touch">"Chạm vào một mục để ngừng theo dõi"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Chưa có lịch ghi. Trong lịch phát sóng, nhấn giữ một chương trình và chọn Ghi."</string>
+    <string name="iptv_recui_empty_series_touch">"Chưa đặt ghi series nào. Trong lịch phát sóng, nhấn giữ một chương trình và chọn Ghi cả series."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Trong lịch phát sóng Live TV, nhấn giữ một chương trình và chọn Ghi hoặc Ghi cả series. Dùng + Bản ghi mới để hẹn theo giờ hoặc từ khóa."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Để hủy, nhấn giữ bản ghi này"</string>
+    <string name="iptv_calendar_hold_more_touch">"Nhấn giữ  Thêm tùy chọn"</string>
+    <string name="iptv_calendar_show_again_touch">"Chạm: hiện lại trong Lịch"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Chạm để xem (hoặc ghi, nếu chưa bắt đầu) · Nhấn giữ để ghi"</string>
+    <string name="iptv_calendar_forget_touch">"Chạm: quên lựa chọn (Lịch sẽ tự chọn kênh lại)"</string>
+    <string name="iptv_gx_empty_search_touch">"Chạm Nhóm phía trên các kênh, rồi Tìm kiếm."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Kể từ khi mở ứng dụng."</string>
+    <string name="nutube_hold_like_touch">"Nhấn giữ một bình luận để thích."</string>
+    <string name="home_rows_option_hold_page_touch">"Nhấn giữ để mở trang trận đấu"</string>
+    <string name="home_rows_option_hold_play_touch">"Nhấn giữ để phát trận đấu ngay"</string>
+    <string name="nutube_tab_order_hint_touch">"Nhấn vào một thẻ để nhấc lên, rồi nhấn vào vị trí muốn đặt."</string>
+    <string name="mobile_more">"Thêm"</string>
+    <string name="mobile_switch_profile">"Đổi hồ sơ"</string>
+    <string name="mobile_move_hint_touch">Chạm vào vị trí muốn đặt.</string>
+    <string name="mobile_order_hint_touch">Chạm vào một mục để nhấc lên, rồi chạm vào vị trí muốn đặt.</string>
+    <string name="pip_size_sub_touch">Kích thước cửa sổ nhỏ cho nuTube và TV trực tiếp. Chạm vào để hiện các nút: tạm dừng, toàn màn hình, di chuyển và đóng.</string>
+</resources>

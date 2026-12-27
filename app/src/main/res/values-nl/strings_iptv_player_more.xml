@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_captions">Ondertiteling</string>
     <string name="iptv_pl_si_buffered">Gebufferd</string>
     <string name="iptv_pl_si_source">Bron</string>
+    <string name="iptv_pl_no_channel">"Geen zender %1$s"</string>
+    <string name="iptv_pl_no_sources">"Geen bronnen gevonden"</string>
+    <string name="iptv_pl_switching_source">"Van bron wisselen…"</string>
+    <string name="iptv_pl_source_failed">"Kan die bron niet afspelen"</string>
+    <string name="iptv_pl_si_shape_ignored">"(vorm van de stream genegeerd: die zegt %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(vorm van de stream)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
 </resources>

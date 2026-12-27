@@ -126,7 +126,7 @@ private fun OnDemandSearchCard(
     com.nuvio.tv.livetv.ui.SearchResultCard(
         title = OnDemandDatabase.displayTitle(item.name),
         lines = listOf(
-            listOfNotNull(if (item.kind == VodKind.SERIES) stringResource(R.string.iptv_on_demand_kind_series) else stringResource(R.string.iptv_on_demand_kind_movie), item.year?.toString()).joinToString(" · ")
+            listOfNotNull(stringResource(if (item.kind == VodKind.SERIES) R.string.iptv_od_series else R.string.iptv_od_movie), item.year?.toString()).joinToString(" · ")
         ),
         poster = poster,
         logo = null,

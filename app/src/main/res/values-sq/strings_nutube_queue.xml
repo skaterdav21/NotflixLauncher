@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Luaj më pas</string>
+    <string name="nutube_queue_add">Shto në radhë</string>
+    <string name="nutube_queue_remove">Hiq nga radha</string>
+    <string name="nutube_queue_added">U shtua në radhë</string>
+    <string name="nutube_queue_play">Luaj radhën</string>
+    <string name="nutube_share">Ndaj</string>
+</resources>

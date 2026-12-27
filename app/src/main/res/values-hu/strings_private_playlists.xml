@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Mégse"</string>
+    <string name="iptv_private_playlists_title">"A profil lejátszási listái"</string>
+    <string name="iptv_private_playlists_shared_sub">"Közös a többi profillal. Válaszd a Saját lehetőséget, hogy a profil listái, bejelentkezései és műsorújságai csak az övéi legyenek."</string>
+    <string name="iptv_private_playlists_own_sub">"Csak ez a profil látja a saját listáit, bejelentkezéseit és műsorújságait, a közöseket pedig nem látja."</string>
+    <string name="iptv_private_playlists_shared">"Közös"</string>
+    <string name="iptv_private_playlists_own">"Saját"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ez a profil csak a használata közben hozzáadott listákat és műsorújságokat látja, és más profil nem látja őket, sem a Live TV-ben, sem itt a Beállításokban. A csatornaszámok, nevek és műsorújság-párosítások közösek maradnak."</string>
+    <string name="iptv_private_playlists_copy">"Saját, a közösek másolatával kezdve"</string>
+    <string name="iptv_private_playlists_empty">"Saját, üresen kezdve"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ez a profil újra a közös listákat látja. A sajátként hozzáadott listák megmaradnak, továbbra is csak neki."</string>
+    <string name="iptv_private_playlists_share">"A közös listák használata"</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Audio dan pemutaran</string>
+    <string name="sharing_music_audio_quality">Kualitas audio</string>
+    <string name="sharing_music_autoplay">Putar otomatis</string>
+    <string name="sharing_music_skip_silence">Lewati hening</string>
+    <string name="sharing_music_playback_speed">Kecepatan pemutaran</string>
+    <string name="sharing_music_fade_seconds">Transisi antarlagu</string>
+    <string name="sharing_music_equalizer_preset">Ekualiser</string>
+    <string name="sharing_music_prefer_addon_sources">Utamakan sumber add-on</string>
+    <string name="sharing_media_downloads">Unduhan</string>
+    <string name="sharing_music_download_quality">Kualitas unduhan</string>
+    <string name="sharing_music_wifi_only_downloads">Hanya Wi-Fi</string>
+    <string name="sharing_media_video_playback">Pemutaran video</string>
+    <string name="sharing_media_feed_and_layout">Feed dan tata letak</string>
+    <string name="sharing_media_tabs">Tab</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Live chat</string>
+</resources>

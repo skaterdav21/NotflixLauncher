@@ -17,6 +17,9 @@ enum class NuTubeRepeat {
     /** The mode after this one on the button. */
     fun next(): NuTubeRepeat = entries[(ordinal + 1) % entries.size]
 
+    /** How many presses of the button turn Autoplay on, or off when it is on: a phone's switch for it. */
+    fun pressesToAutoplay(): Int = if (this == STOP) 1 else 2
+
     companion object {
         /** The mode a new video starts in: Play Next or Stop After, from the Autoplay setting. */
         fun initial(context: Context): NuTubeRepeat = if (YouTubeSettings.autoplayNext(context)) NEXT else STOP

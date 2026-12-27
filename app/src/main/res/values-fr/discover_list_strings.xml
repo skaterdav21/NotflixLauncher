@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_region_south_asia">Asie du Sud</string>
+    <string name="discover_award_criterion">Criterion Collection</string>
+    <string name="discover_award_aacta">Prix AACTA</string>
+    <string name="discover_award_cesar">César</string>
+    <string name="discover_award_goya">Prix Goya</string>
+    <string name="discover_award_david">David di Donatello</string>
+    <string name="discover_award_german">Prix du cinéma allemand</string>
+    <string name="discover_award_japan_academy">Prix de l\'Académie du Japon</string>
+    <string name="discover_award_korea">Prix du cinéma coréen</string>
+    <string name="discover_award_golden_horse">Golden Horse</string>
+    <string name="discover_award_india">Prix du cinéma indien</string>
+    <string name="discover_award_ariel">Prix Ariel</string>
+    <string name="discover_award_guldbagge">Guldbagge</string>
+    <string name="discover_award_denmark">Prix du cinéma danois</string>
+    <string name="discover_award_amanda">Prix Amanda</string>
+    <string name="discover_award_jussi">Prix Jussi</string>
+    <string name="discover_award_bafta_nominees">BAFTA : nommés</string>
+    <string name="discover_award_globes_nominees">Golden Globes : nommés</string>
+    <string name="discover_award_emmy_nominees">Emmys : nommés</string>
+    <string name="discover_award_tab_picture">Meilleur film</string>
+    <string name="discover_award_tab_best_film">Meilleur film</string>
+    <string name="discover_award_tab_director">Réalisation</string>
+    <string name="discover_award_tab_actor">Acteur</string>
+    <string name="discover_award_tab_actress">Actrice</string>
+    <string name="discover_award_tab_international">International</string>
+    <string name="discover_award_tab_limited">Mini-série</string>
+    <string name="discover_award_festivals">Lauréats des festivals</string>
+    <string name="discover_award_european">Prix du cinéma européen</string>
+    <string name="discover_award_spirit">Independent Spirit Awards</string>
+    <string name="discover_award_canada">Prix Écrans canadiens</string>
+    <string name="discover_award_hong_kong">Hong Kong Film Awards</string>
+    <string name="discover_award_golden_rooster">Coq d\'or</string>
+    <string name="discover_award_silver_condor">Condor d\'argent</string>
+    <string name="discover_award_grande_otelo">Prix Grande Otelo</string>
+    <string name="discover_award_tab_berlin">Berlin</string>
+    <string name="discover_award_tab_locarno">Locarno</string>
+    <string name="discover_award_tab_san_sebastian">Saint-Sébastien</string>
+    <string name="discover_award_tab_karlovy_vary">Karlovy Vary</string>
+    <string name="discover_award_tab_tokyo">Tokyo</string>
+    <string name="discover_award_tab_toronto">Toronto</string>
+    <string name="discover_award_tab_sundance">Sundance</string>
+    <string name="discover_slice_lunar_new_year">Films du Nouvel An lunaire</string>
+</resources>

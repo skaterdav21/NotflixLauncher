@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">"Náhledy při posouvání"</string>
     <string name="playback_section_seek_thumbnails_desc">"Náhledové obrázky nad posuvníkem při posouvání"</string>
     <string name="iptv_thumbs_title">"Náhledy při posouvání"</string>
-    <string name="iptv_thumbs_subtitle">"Při posouvání ukazuje náhledový obrázek nad posuvníkem. Obrázky se vytvářejí v této TV ze samotného videa"</string>
+    <string name="iptv_thumbs_subtitle">"Při posouvání ukazuje náhledový obrázek nad posuvníkem. Obrázky se vytvářejí v tomto zařízení ze samotného videa"</string>
     <string name="iptv_thumbs_works_on">"Funguje u: filmů a pořadů v hlavním přehrávači (včetně streamovaných odkazů HLS), vašich nahrávek, sportovních záznamů a sestřihů, zpětného sledování a přetáčení Live TV (vyrovnávací paměť pozastavení).\nZpětné sledování: obrázky pocházejí z části uložené funkcí Rychlejší přeskakování ve zpětném sledování, nebo přímo od poskytovatele u streamovaného (HLS) zpětného sledování.\nNefunguje u: torrentů, odkazů DASH ani chráněných streamů."</string>
     <string name="iptv_thumbs_low_memory_note">"Toto zařízení má omezenou paměť. Náhledy mohou způsobit trhání. Pokud ano, samy se pozastaví a posuvník to oznámí."</string>
     <string name="iptv_thumbs_include_4k">"Zahrnout 4K a HDR"</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">"Z formátu tohoto videa nelze na tomto zařízení vytvořit náhledy"</string>
     <string name="iptv_thumbs_msg_open_failed">"Toto video se nepodařilo otevřít pro náhledy"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"Žádné náhledy pro tento stream zpětného sledování"</string>
-    <string name="iptv_thumbs_msg_one_decoder">"Žádné náhledy: tato TV potřebuje svůj jediný dekodér videa pro samotné video"</string>
+    <string name="iptv_thumbs_msg_one_decoder">"Žádné náhledy: toto zařízení potřebuje svůj jediný dekodér videa pro samotné video"</string>
+    <string name="iptv_thumbs_msg_4k_off">4K náhledy vypnuty v nastavení</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Náhledy pro posun pozastaveny pro plynulé přehrávání (málo paměti)</string>
+    <string name="iptv_thumbs_msg_youtube">Žádné náhledy pro videa YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API klíč</string>
+    <string name="iptv_thumbs_seekr_key_desc">Zobrazuje hotové náhledy ze seekr.tv, pokud je má, i pro torrenty. Potřebujete vlastní bezplatný klíč ze seekr.tv. Seekr vidí, které tituly přehráváte</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr tento klíč nepřijal nebo není dostupný</string>
 </resources>

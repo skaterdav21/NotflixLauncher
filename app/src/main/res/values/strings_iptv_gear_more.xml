@@ -15,7 +15,7 @@
     <string name="iptv_gp_your_group">Your group</string>
     <string name="iptv_gp_group_not_found">Group not found</string>
     <string name="iptv_gp_not_in_playlists">Not in your playlists right now</string>
-    <string name="iptv_gp_onetube_go_to">On your phone or computer, go to %1$s and enter:</string>
-    <string name="iptv_gp_onetube_connected">Your nuTube account is connected</string>
-    <string name="iptv_gp_onetube_get_code">Get a code to enter at youtube.com/activate</string>
+    <string name="iptv_gp_nutube_go_to">On your phone or computer, go to %1$s and enter:</string>
+    <string name="iptv_gp_nutube_connected">Your nuTube account is connected</string>
+    <string name="iptv_gp_nutube_get_code">Get a code to enter at youtube.com/activate</string>
 </resources>

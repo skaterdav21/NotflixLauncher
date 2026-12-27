@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Music: text that was written into its screens before the theme pass (docs/THEME.md). -->
+<resources>
+    <!-- Counts under a playlist's or a folder's name -->
+    <plurals name="music_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+
+    <!-- Library: the line under the big heading, one per filter -->
+    <plurals name="music_library_recents_count">
+        <item quantity="one">%1$d track · pick up where you left off</item>
+        <item quantity="other">%1$d tracks · pick up where you left off</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">%1$d track · the ones you keep coming back to</item>
+        <item quantity="other">%1$d tracks · the ones you keep coming back to</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">%1$d playlist · on this device and YouTube Music</item>
+        <item quantity="other">%1$d playlists · on this device and YouTube Music</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">%1$d artist · the ones you follow on YouTube Music</item>
+        <item quantity="other">%1$d artists · the ones you follow on YouTube Music</item>
+    </plurals>
+    <!-- %2$s is a size, such as 120.5 MB -->
+    <plurals name="music_library_offline_count">
+        <item quantity="one">%1$d track · %2$s · plays offline</item>
+        <item quantity="other">%1$d tracks · %2$s · plays offline</item>
+    </plurals>
+
+    <!-- Downloads: sizes, such as 120.5 MB -->
+    <string name="music_downloads_size_on_device">%1$s on this device</string>
+    <string name="music_downloads_size_free">%1$s free</string>
+    <string name="music_downloads_active_and_saved">%1$d downloading · %2$d on this device</string>
+
+    <!-- Emby and Jellyfin music -->
+    <string name="music_emby_name" translatable="false">Emby / Jellyfin</string>
+    <string name="music_emby_page_title">Emby music</string>
+    <string name="music_emby_reading_albums">Reading your albums…</string>
+    <string name="music_emby_reading_tracks">Reading the tracks…</string>
+    <string name="music_emby_albums_error">Couldn\'t read the albums.</string>
+    <string name="music_emby_album_error">Couldn\'t read this album.</string>
+    <string name="music_emby_no_albums">No music albums on this server. Check that the library is shared with your user.</string>
+    <string name="music_emby_no_tracks">This album has no tracks.</string>
+
+    <!-- WebDAV's file list -->
+    <string name="music_webdav_root">Music library</string>
+    <string name="music_webdav_folder">Folder</string>
+    <string name="music_webdav_folder_error">Couldn\'t read that folder.</string>
+
+    <!-- Example addresses shown in empty fields -->
+    <string name="music_example_spotify_playlist" translatable="false">https://open.spotify.com/playlist/…</string>
+    <string name="music_example_navidrome" translatable="false">https://music.example.com</string>
+    <string name="music_example_addon" translatable="false">https://example.com/addon/</string>
+    <string name="music_example_webdav" translatable="false">https://example.com/music/</string>
+
+    <!-- Gemini suggestions switch -->
+    <string name="music_gemini_suggestions_on">Suggestions on</string>
+    <string name="music_gemini_suggestions_off">Suggestions off</string>
+
+    <!-- Gemini suggestions: messages under the card -->
+    <string name="music_gemini_paste_first">Paste a Gemini API key first.</string>
+    <string name="music_gemini_add_first">Add a Gemini API key first.</string>
+    <string name="music_gemini_key_saved">Gemini key saved.</string>
+    <string name="music_gemini_key_removed">Gemini key removed.</string>
+    <string name="music_gemini_nothing_playable">Gemini didn\'t return anything playable this time.</string>
+    <string name="music_gemini_updated">Gemini suggestions updated.</string>
+    <string name="music_gemini_failed">Couldn\'t get Gemini suggestions.</string>
+    <string name="music_gemini_cleared">Suggestions cleared.</string>
+    <!-- %2$d is how many could not be found -->
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">%1$d suggestion ready; %2$d couldn\'t be found.</item>
+        <item quantity="other">%1$d suggestions ready; %2$d couldn\'t be found.</item>
+    </plurals>
+
+    <!-- Local music -->
+    <string name="music_local_needs_access">Storage access is needed to scan for music files.</string>
+    <string name="music_local_scan_failed">The local music scan failed.</string>
+
+    <!-- Now Playing: where a track plays from, after "PLAYING FROM" -->
+    <string name="music_source_download">Download</string>
+    <string name="music_source_addon">Addon</string>
+
+    <!-- Lyrics tab -->
+    <string name="music_lyrics_none">No lyrics found for this track.</string>
+
+    <!-- Settings: audio quality -->
+    <string name="music_quality_low">Low</string>
+    <string name="music_quality_medium">Medium</string>
+    <string name="music_quality_high">High</string>
+    <string name="music_quality_low_detail">~96 kbps · saves data</string>
+    <string name="music_quality_medium_detail">~192 kbps</string>
+    <string name="music_quality_high_detail">Best available</string>
+
+    <!-- Music sources: whether what's plugged in can play lossless -->
+    <string name="music_lossless_via">Lossless-capable output: %1$s</string>
+    <string name="music_lossless_no">Current output can\'t carry lossless audio</string>
+    <string name="music_output_hdmi" translatable="false">HDMI</string>
+    <string name="music_output_usb">USB audio</string>
+    <string name="music_output_wired">wired output</string>
+    <string name="music_output_dock">dock</string>
+    <string name="music_output_bluetooth" translatable="false">Bluetooth</string>
+
+    <!-- The playing notification -->
+    <string name="music_notification_title">Nuvio Music</string>
+    <string name="music_notification_ready">Ready to play</string>
+</resources>

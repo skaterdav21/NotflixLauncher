@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD-groepen beheren</string>
     <string name="iptv_od_fix_scope">De poster, afbeeldingen en details, en wat het opent</string>
     <string name="iptv_od_all_playlists">Alle playlists</string>
-    <string name="iptv_od_show_from">ON DEMAND TONEN VAN</string>
+    <string name="iptv_od_show_from">On Demand tonen van</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Verborgen voor dit profiel</string>
     <string name="iptv_od_pl_both">Films en series</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Details laden…</string>
     <string name="iptv_od_choose_version">Kies een versie</string>
     <string name="iptv_od_play">Afspelen</string>
-    <string name="iptv_od_play_version">Afspelen · %1$s</string>
     <string name="iptv_od_season">Seizoen %1$d</string>
     <string name="iptv_od_no_episodes">De aanbieder heeft geen afleveringen vermeld.</string>
     <string name="iptv_od_download">Downloaden</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Opslaan in %1$s</string>
     <string name="iptv_od_saving_to_free">Opslaan in %1$s · %2$s vrij</string>
     <string name="iptv_od_choose_dl_folder">Downloadmap kiezen</string>
-    <string name="iptv_od_change_folder">Map wijzigen</string>
     <string name="iptv_od_no_downloads">Nog geen downloads</string>
     <string name="iptv_od_no_downloads_folder">Kies een downloadmap en download dan films en afleveringen uit On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Films en afleveringen die je uit On Demand downloadt, verschijnen hier.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Wachtrij</string>
     <string name="iptv_od_no_movies">Nog geen films opgeslagen.</string>
     <string name="iptv_od_no_episodes_saved">Nog geen afleveringen gedownload.</string>
-    <string name="iptv_od_queue_empty">Niets in de wachtrij. Downloads die wachten of niet klaar zijn, verschijnen hier.</string>
     <string name="iptv_od_remove_all_of">Alles van %1$s verwijderen?</string>
     <string name="iptv_od_episode_count">Afleveringen: %1$d</string>
     <string name="iptv_od_episodes_with_files">Afleveringen: %1$d, met hun opgeslagen bestanden</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Opgeslagen · %1$s</string>
     <string name="iptv_od_download_failed">Download mislukt</string>
     <string name="iptv_od_progress">%1$s van %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Aflevering</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK om opnieuw te proberen</string>
     <string name="iptv_od_waiting">Wacht</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">Downloadmap</string>
     <string name="iptv_od_dl_folder_hint">Kies waar nieuwe films en afleveringen worden opgeslagen.</string>
     <string name="iptv_od_choose_folder">Map kiezen</string>
-    <string name="iptv_od_use_browse">Gebruik \'Schijven doorzoeken\' op deze tv.</string>
-    <string name="iptv_od_no_picker">Deze tv biedt geen mappenkiezer.</string>
+    <string name="iptv_od_use_browse">Gebruik \'Schijven doorzoeken\' op dit apparaat.</string>
+    <string name="iptv_od_no_picker">Dit apparaat biedt geen mappenkiezer.</string>
     <string name="iptv_od_browse_drives">Schijven doorzoeken</string>
     <string name="iptv_od_browse_drives_hint">Interne opslag, SD-kaart of USB-schijf</string>
-    <string name="iptv_od_no_file_settings">Deze tv opende de instellingen voor bestandstoegang niet.</string>
+    <string name="iptv_od_no_file_settings">Dit apparaat opende de instellingen voor bestandstoegang niet.</string>
     <string name="iptv_od_err_choose_episode">Kies een aflevering om te downloaden.</string>
     <string name="iptv_od_err_episode_playlist">Kies een aflevering uit deze playlist.</string>
     <string name="iptv_od_err_choose_folder">Kies eerst een downloadmap.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Niet verbonden · sluit %1$s aan</string>
     <string name="iptv_on_demand_choose_version">Kies een versie</string>
     <string name="iptv_on_demand_choose_version_hint">Je provider heeft deze titel meer dan één keer.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serie</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">De downloadmap kon niet worden geopend.</string>
+    <string name="iptv_od_adding_genres">"Genres toevoegen… nog %1$s te gaan"</string>
+    <string name="iptv_od_find_in">Zoeken in On Demand</string>
+    <string name="iptv_od_find_none">Niets gevonden. Probeer een kortere naam of de naam die je aanbieder gebruikt.</string>
+    <string name="iptv_ondemand_adding_genres">Genres toevoegen… nog %1$,d te gaan</string>
+    <string name="iptv_ondemand_other_category">Overig</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standaard</string>
+    <string name="iptv_ondemand_episode_number">Aflevering %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Je provider heeft deze titel meer dan één keer.</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">De downloadmap kon niet worden geopend.</string>
+    <string name="iptv_od_err_link">De bron gaf HTTP %1$d terug. Kies de bron opnieuw voor een nieuwe link.</string>
+    <string name="iptv_od_err_transfer">De verbinding werd onderbroken. Probeer de download opnieuw of kies een andere bron.</string>
+    <string name="iptv_od_err_write">Kan de download niet opslaan. Controleer de vrije ruimte en sluit de schijf of netwerkmap opnieuw aan.</string>
 </resources>

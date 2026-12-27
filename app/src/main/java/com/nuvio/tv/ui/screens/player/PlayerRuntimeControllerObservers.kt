@@ -352,6 +352,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                 state.copy(
                     subtitleStyle = settings.subtitleStyle,
                     notflixPlayerButtons = settings.notflixPlayerButtons,
+                    secondSubtitleStyle = settings.secondSubtitleStyle,
                     assSubtitleStyle = settings.assSubtitleStyle,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
@@ -429,6 +430,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             currentInternalPlayerEngine = resolvedInternalPlayerEngine
             streamAutoPlayModeSetting = settings.streamAutoPlayMode
             streamAutoPlayFallbackActive = settings.streamAutoPlayFallbackActive
+            switchSourcesThatStop = settings.switchSourcesThatStop
             streamAutoPlayFallbackMaxSources = settings.streamAutoPlayFallbackMaxSources
             streamAutoPlayFallbackStartupTimeoutSeconds = settings.streamAutoPlayFallbackStartupTimeoutSeconds
             streamAutoPlayNextEpisodeEnabledSetting = settings.streamAutoPlayNextEpisodeEnabled
@@ -538,9 +540,11 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
     }
 }
 
-/** Where a recording was left off, as a saved-progress entry the player resumes from. */
+/** Where a recording was left off (a music video: where its song was; one from the small window: where that is), as a saved-progress entry the player resumes from. */
 private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
-    val (pos, dur) = com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) ?: return null
+    val nuTubeId = contentId?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
+    val songAt = com.nuvio.tv.music.MusicVideoSession.startOf(nuTubeId) ?: com.nuvio.tv.youtube.NuTubeHandoff.startOf(nuTubeId)
+    val (pos, dur) = songAt?.let { it to 0L } ?: com.nuvio.tv.livetv.record.RecordingResume.load(context, contentId) ?: return null
     return WatchProgress(
         contentId = contentId ?: return null,
         contentType = com.nuvio.tv.livetv.record.RecordingResume.CONTENT_TYPE,

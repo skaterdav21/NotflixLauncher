@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">பட்டையின் கீழ் உள்ள தாவல் (▼ அதைத் திறக்கும்)</string>
     <string name="iptv_bar_bell">மணி</string>
     <string name="iptv_bar_bell_hint">நிகழ்ச்சியைப் பின்தொடரவும், அல்லது திரைப்படத்தை உங்கள் நாட்காட்டியில் வைக்கவும்</string>
-    <string name="iptv_bar_tag_live">● நேரலை</string>
     <string name="iptv_bar_tag_catchup">கேட்ச்-அப்</string>
-    <string name="iptv_bar_tag_paused">இடைநிறுத்தப்பட்ட நேரலை</string>
-    <string name="iptv_bar_up_next_heading">அடுத்தது</string>
     <string name="iptv_bar_mv_back_all">Back: எல்லா பலகைகளும்</string>
     <string name="iptv_bar_mv_hold_full">OK-ஐ அழுத்திப் பிடிக்கவும்: முழுத்திரை</string>
     <string name="iptv_bar_mv_pick_game_again">OK: வேறு விளையாட்டைத் தேர்ந்தெடுக்கவும்</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">கேட்ச்-அப்</string>
     <string name="iptv_bar_mv_exit">வெளியேறு</string>
     <string name="iptv_bar_tied">சமன்</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

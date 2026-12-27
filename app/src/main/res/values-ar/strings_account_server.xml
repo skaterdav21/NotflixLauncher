@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"الخادم"</string>
+    <string name="account_server_subtitle">"يتم استخدام %1$s. اتصل بخادم Nuvio خاص بك أو عُد إلى السابق."</string>
+    <string name="account_server_official">"خادم Nuvio الرسمي"</string>
+</resources>

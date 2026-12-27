@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Enregistrer</string>
+    <string name="live_tv_list_channels_title">"Chaînes de listes"</string>
+    <string name="live_tv_list_channels_description">"Une chaîne de liste lit les titres des listes que vous cochez, l\'un après l\'autre, comme la TV en direct. Les séries passent à leur épisode suivant."</string>
+    <string name="live_tv_list_channel_new">"Nouvelle chaîne de liste"</string>
+    <string name="live_tv_list_channel_edit">"Modifier la chaîne de liste"</string>
+    <string name="live_tv_list_channel_name_hint">"Nom de la chaîne (facultatif)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Listes de cette chaîne"</string>
+    <string name="live_tv_list_channel_loading_lists">"Recherche de vos listes…"</string>
+    <string name="live_tv_list_channel_no_lists">"Aucune liste trouvée. Installez une extension avec des catalogues ou créez une collection."</string>
+    <string name="live_tv_list_channel_delete">"Supprimer la chaîne"</string>
+    <string name="live_tv_list_channel_none">"Aucune chaîne de liste pour l\'instant"</string>
+    <string name="live_tv_list_channel_summary">"%1$d listes"</string>
+    <string name="live_tv_list_finding">"Recherche d\'un flux pour %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox télécharge %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Impossible de lire cette chaîne : %1$s"</string>
 </resources>

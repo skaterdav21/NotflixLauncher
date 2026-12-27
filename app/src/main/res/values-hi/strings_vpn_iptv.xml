@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV, VPN के बाहर"</string>
+    <string name="vpn_iptv_outside_detail">"आपके IPTV प्रोवाइडर के चैनल, गाइड, कैच-अप और On Demand सीधे कनेक्ट होते हैं, उन प्रोवाइडर के लिए जो VPN पते रोकते हैं। बाकी सब VPN से ही जाता है।"</string>
+    <string name="vpn_iptv_outside_failed">"Live TV सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।"</string>
+</resources>

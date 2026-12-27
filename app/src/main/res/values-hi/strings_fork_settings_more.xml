@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_username">"यूज़रनेम"</string>
+    <string name="music_mx_emby_password">"पासवर्ड"</string>
+    <string name="music_mx_cancel">"रद्द करें"</string>
+    <string name="music_mx_open">"खुला"</string>
+    <string name="music_mx_setup">"सेटअप"</string>
+    <string name="music_mx_off">"ऑफ"</string>
+    <string name="music_mx_on">"चालू"</string>
+    <string name="music_mx_h_playback">"प्लेबैक"</string>
+    <string name="music_mx_h_downloads">"डाउनलोड"</string>
+    <string name="music_mx_h_home">"होम"</string>
+    <string name="launcher_mx_save">"सेव"</string>
+    <string name="launcher_mx_close">"बंद करें"</string>
+    <string name="music_mx_emby_couldnt_connect">"कनेक्ट नहीं हो सका।"</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin म्यूज़िक"</string>
+    <string name="music_mx_emby_intro">"आपके सर्वर में साइन इन करके उसके म्यूज़िक एल्बम लाइब्रेरी में दिखाता है। पासवर्ड एक बार इस्तेमाल होता है और सहेजा नहीं जाता; सिर्फ़ ऐक्सेस टोकन रखा जाता है।"</string>
+    <string name="music_mx_emby_connected">"%1$s से कनेक्ट है (%2$s)"</string>
+    <string name="music_mx_emby_card">"Emby या Jellyfin सर्वर पर आपका म्यूज़िक। इन सर्वर का वीडियो वाला हिस्सा सोर्स में है; यहाँ उनका म्यूज़िक जुड़ता है।"</string>
+    <string name="music_mx_gapless">"बिना अंतराल"</string>
+    <string name="music_mx_fade">"फ़ेड %1$ds"</string>
+    <string name="music_mx_eq_detail">"सात-बैंड EQ · म्यूज़िक प्रोफ़ाइल"</string>
+    <string name="music_mx_eq_hint">"किसी बैंड पर जाएँ और बदलने के लिए ऊपर/नीचे दबाएँ · OK उस बैंड को रीसेट करता है"</string>
+    <string name="music_mx_h_sound">"ध्वनि"</string>
+    <string name="music_mx_h_timer">"टाइमर"</string>
+    <string name="music_mx_quality_detail">"%1$s · नए डाउनलोड पर लागू।"</string>
+    <string name="music_mx_folder_title">"फ़ोल्डर में कॉपी सहेजें"</string>
+    <string name="music_mx_folder_on">"चालू · नए डाउनलोड यहाँ भी कॉपी होते हैं"</string>
+    <string name="music_mx_folder_off">"बंद · ऐप के बाहर से डाउनलोड पाने के लिए फ़ोल्डर चुनें"</string>
+    <string name="music_mx_folder_stop">"फ़ोल्डर में कॉपी सहेजना बंद करें"</string>
+    <string name="music_mx_folder_stop_detail">"डाउनलोड ऐप में रहते हैं। पहले से कॉपी की गई फ़ाइलें बनी रहती हैं।"</string>
+    <string name="launcher_mx_tab_order_hint">"ऊपर और नीचे से टैब चुनें। उठाने के लिए OK दबाएँ, उसे खिसकाएँ, फिर रखने के लिए OK दबाएँ। काम पूरा होने पर वापस दबाएँ।"</string>
+    <string name="launcher_mx_menu_rename_a11y">"साइड मेनू में नाम बदलें"</string>
+    <string name="launcher_mx_menu_name_title">"साइड मेनू में नाम"</string>
+    <string name="launcher_mx_use_app_name">"ऐप का नाम इस्तेमाल करें"</string>
+    <string name="music_mx_disconnect">"डिस्कनेक्ट करें"</string>
+    <string name="music_mx_emby_server">"सर्वर"</string>
+    <string name="music_mx_connecting">"जुड़ रहा है…"</string>
+    <string name="music_mx_connect">"जोड़ें"</string>
+    <string name="music_mx_timer_minutes">"%1$d मि"</string>
+</resources>

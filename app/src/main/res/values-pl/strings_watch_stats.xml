@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Statystyki oglądania</string>
     <string name="watch_stats_entry_detail">Łączne obejrzenia i aktywność oglądania według profilu</string>
     <string name="watch_stats_track">Zapisuj oglądanie</string>
-    <string name="watch_stats_track_detail">Zapisuj liczby odtworzeń i czas oglądania na tym telewizorze dla wszystkich profili. Domyślnie wyłączone.</string>
+    <string name="watch_stats_track_detail">Zapisuj liczby odtworzeń i czas oglądania na tym urządzeniu dla wszystkich profili. Domyślnie wyłączone.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Sprawdzanie dostępu do profilu…</string>
     <string name="watch_stats_pin_required">Wymagany PIN</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Ładowanie statystyk…</string>
     <string name="watch_stats_read_failed">Nie udało się załadować statystyk.</string>
     <string name="watch_stats_watched_totals">Łączne obejrzenia w historii</string>
-    <string name="watch_stats_watched_detail">Z historii obejrzeń tego profilu na tym telewizorze. Historia Trakt lub Simkl może być tu niepełna.</string>
+    <string name="watch_stats_watched_detail">Z historii obejrzeń tego profilu na tym urządzeniu. Historia Trakt lub Simkl może być tu niepełna.</string>
     <string name="watch_stats_movies">Obejrzane filmy</string>
     <string name="watch_stats_episodes">Obejrzane odcinki</string>
     <string name="watch_stats_shows">Obejrzane seriale</string>
-    <string name="watch_stats_activity">Aktywność oglądania na tym telewizorze</string>
+    <string name="watch_stats_activity">Aktywność oglądania na tym urządzeniu</string>
     <string name="watch_stats_paused">Śledzenie jest wyłączone. Wcześniej śledzona aktywność jest nadal dostępna.</string>
     <string name="watch_stats_no_activity">Brak zapisanej aktywności oglądania w tym okresie.</string>
     <string name="watch_stats_live_time">Czas telewizji na żywo</string>

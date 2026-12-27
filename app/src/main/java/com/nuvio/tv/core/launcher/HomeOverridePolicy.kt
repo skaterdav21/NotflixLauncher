@@ -26,7 +26,8 @@ interface HomeOverrideEntryPoint {
  * When the Home-button override (the accessibility service) is pure overhead.
  *
  * With this launcher as the system's Home app, Android sends Home (and the Apps button) to it directly and the
- * service ignores both; its only other job is remote buttons mapped to work outside the app. Merely being enabled
+ * service ignores both; its other jobs are holding Home (the gear panel, which Android gives no app a way to see)
+ * and remote buttons mapped to work outside the app. Merely being enabled
  * costs a lot: Compose keeps an accessibility tree up to date for any running service, measured at about 38% of
  * main-thread time while scrolling Home (PERFORMANCE_PLAN.md). So on such a TV the service switches itself off,
  * and the watchdog stops switching it back on. Both only act once the button mappings have been read.
@@ -66,7 +67,8 @@ internal object HomeOverridePolicy {
     fun buttonsNeedService(): Boolean? = mappedButtonsNeed
 
     /** True when the override does nothing on this TV. */
-    fun unneeded(context: Context): Boolean = mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context)
+    fun unneeded(context: Context): Boolean =
+        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !WakeHomeRecovery.enabled(context) // Wake-up Recovery needs it
 
     /**
      * Called when the service connects. Only switches off where the app can switch it back on by itself
@@ -83,13 +85,15 @@ internal object HomeOverridePolicy {
         }
     }
 
-    private fun needsService(state: ButtonMapperPersistedState): Boolean {
-        if (!state.masterEnabled) return false
+    internal fun needsService(state: ButtonMapperPersistedState): Boolean {
+        // Home as it comes out of the box, holding it included.
+        if (!state.masterEnabled || !state.homeCustomizationEnabled) return true
         return state.mappings.any { m ->
-            m.enabled && m.scope.allowsGlobal() && if (m.keyCode == KeyEvent.KEYCODE_HOME) {
-                state.homeCustomizationEnabled && !m.matchesFactoryHomeDefaults()
+            if (!m.enabled) false
+            else if (m.keyCode == KeyEvent.KEYCODE_HOME) {
+                m.longAction != ButtonAction.None || (m.scope.allowsGlobal() && !m.hasFactoryHomeTaps())
             } else {
-                m.hasAnyAssignedAction()
+                m.scope.allowsGlobal() && m.hasAnyAssignedAction()
             }
         }
     }

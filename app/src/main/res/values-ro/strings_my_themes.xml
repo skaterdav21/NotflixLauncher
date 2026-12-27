@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Temele tale</string>
+    <string name="my_themes_about">Teme făcute de tine sau de altcineva, păstrate cu acest profil</string>
+    <string name="my_themes_add">Adaugă sau creează o temă</string>
+    <string name="my_themes_yours">Tema ta</string>
+    <string name="my_themes_by">De %1$s</string>
+    <string name="my_themes_scan">Scanează cu telefonul sau deschide această adresă pe un computer din aceeași rețea</string>
+    <string name="my_themes_added">%1$s a fost adăugată și este folosită</string>
+    <string name="my_themes_full">Un profil nu poate avea mai multe teme. Elimină mai întâi una.</string>
+    <string name="my_themes_remove_about">Dacă este folosită, Classic îi ia locul.</string>
+    <string name="my_themes_web_file">Adaugă un fișier de temă</string>
+    <string name="my_themes_web_choose">Alege un fișier</string>
+    <string name="my_themes_web_wrong">Acesta nu este un fișier de temă.</string>
+    <string name="my_themes_web_make">Creează propria temă</string>
+    <string name="my_themes_web_make_about">Televizorul se schimbă când apeși Adaugă. Apasă din nou cu același nume ca să o mai schimbi.</string>
+    <string name="my_themes_web_start">Pornește de la</string>
+    <string name="my_themes_web_name">Numele temei</string>
+    <string name="my_themes_web_maker">Creată de</string>
+    <string name="my_themes_web_colors">Culori</string>
+    <string name="my_themes_web_page">Pagină</string>
+    <string name="my_themes_web_panel">Meniuri și ferestre</string>
+    <string name="my_themes_web_card">Carduri</string>
+    <string name="my_themes_web_accent">Culoare de accent</string>
+    <string name="my_themes_web_ring">Chenarul selecției</string>
+    <string name="my_themes_web_menu">Rând de meniu selectat</string>
+    <string name="my_themes_web_quiet">Text secundar</string>
+    <string name="my_themes_web_corners">Colțuri</string>
+    <string name="my_themes_web_buttons">Butoane</string>
+    <string name="my_themes_web_rows">Rânduri</string>
+    <string name="my_themes_web_windows">Ferestre</string>
+    <string name="my_themes_web_glow">Strălucire în jurul selecției</string>
+    <string name="my_themes_web_add">Adaugă în Nuvio</string>
+    <string name="my_themes_web_save">Salvează pentru partajare</string>
+</resources>

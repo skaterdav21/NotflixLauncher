@@ -3,8 +3,8 @@
     <string name="playback_section_seek_thumbnails">Sličice za premotavanje</string>
     <string name="playback_section_seek_thumbnails_desc">Slike pregleda iznad trake za premotavanje dok premotavate</string>
     <string name="iptv_thumbs_title">Sličice za premotavanje</string>
-    <string name="iptv_thumbs_subtitle">Prikazuje sliku pregleda iznad trake za premotavanje dok premotavate. Slike se prave na ovom TV iz samog videa</string>
-    <string name="iptv_thumbs_works_on">\"Radi na: filmovima i emisijama u glavnom plejeru (uključujući strimovane HLS veze), Vašim snimcima, sportskim reprizama i hajlajtima, naknadnom gledanju i premotavanju Live TV unazad (bafer za pauzu).\\nNaknadno gledanje: slike dolaze iz dela sačuvanog uz Faster Catch-Up Skipping, ili direktno od provajdera za strimovano (HLS) naknadno gledanje.\\nNe radi na: torentima, DASH vezama ili zaštićenim strimovima.\"</string>
+    <string name="iptv_thumbs_subtitle">Prikazuje sliku pregleda iznad trake za premotavanje dok premotavate. Slike se prave na ovom uređaju iz samog videa</string>
+    <string name="iptv_thumbs_works_on">"Radi na: filmovima i emisijama u glavnom plejeru (uključujući strimovane HLS veze), Vašim snimcima, sportskim reprizama i hajlajtima, naknadnom gledanju i premotavanju Live TV unazad (bafer za pauzu).\nNaknadno gledanje: slike dolaze iz dela sačuvanog uz Faster Catch-Up Skipping, ili direktno od provajdera za strimovano (HLS) naknadno gledanje.\nNe radi na: torentima, DASH vezama ili zaštićenim strimovima."</string>
     <string name="iptv_thumbs_low_memory_note">Ovaj uređaj ima ograničenu memoriju. Sličice mogu izazvati seckanje. Ako se to desi, same se pauziraju i traka za premotavanje to kaže.</string>
     <string name="iptv_thumbs_include_4k">Uključi 4K i HDR</string>
     <string name="iptv_thumbs_include_4k_desc">Pravi i sličice za 4K i HDR videe. Počinje uključeno na uređajima sa mnogo memorije i isključeno na slabijim, ali možete ga uključiti bilo gde i isprobati. 4K sličice mogu seckati ili ne raditi na slabijim uređajima, i troše više podataka. Slike HDR videa mogu izgledati isprano. Strimovane veze koriste svoju najmanju verziju, pa je ovo za njih retko važno</string>
@@ -37,5 +37,11 @@
     <string name="iptv_thumbs_msg_format">Format ovog videa ne može da pravi sličice na ovom uređaju</string>
     <string name="iptv_thumbs_msg_open_failed">Ovaj video nije mogao da se otvori za sličice</string>
     <string name="iptv_thumbs_msg_catchup_stream">Nema sličica za ovaj strim naknadnog gledanja</string>
-    <string name="iptv_thumbs_msg_one_decoder">Nema sličica: ovom TV treba njegov jedini video dekoder za video</string>
+    <string name="iptv_thumbs_msg_one_decoder">Nema sličica: ovom uređaju treba njegov jedini video dekoder za video</string>
+    <string name="iptv_thumbs_msg_4k_off">4K sličice isključene u podešavanjima</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Sličice za premotavanje pauzirane da bi reprodukcija bila glatka (malo memorije)</string>
+    <string name="iptv_thumbs_msg_youtube">Nema sličica za YouTube videe</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Ključ</string>
+    <string name="iptv_thumbs_seekr_key_desc">Prikazuje gotove sličice sa seekr.tv kad ih ima, i za torente. Potreban je vaš besplatni ključ sa seekr.tv. Seekr vidi koje naslove puštate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nije prihvatio ovaj ključ ili nije dostupan</string>
 </resources>

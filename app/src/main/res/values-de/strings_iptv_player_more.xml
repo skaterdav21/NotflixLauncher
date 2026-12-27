@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Untertitel</string>
     <string name="iptv_pl_si_buffered">Gepuffert</string>
     <string name="iptv_pl_si_source">Quelle</string>
+    <string name="iptv_pl_no_channel">"Kein Sender %1$s"</string>
+    <string name="iptv_pl_no_sources">"Keine Quellen gefunden"</string>
+    <string name="iptv_pl_switching_source">"Quelle wird gewechselt…"</string>
+    <string name="iptv_pl_source_failed">"Diese Quelle konnte nicht abgespielt werden"</string>
+    <string name="iptv_pl_si_shape_ignored">"(Format des Streams ignoriert: angegeben ist %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(Format des Streams)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

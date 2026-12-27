@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">Skirtukas po juosta (▼ atidaro)</string>
     <string name="iptv_bar_bell">Varpelis</string>
     <string name="iptv_bar_bell_hint">Stebėti laidą arba įtraukti filmą į kalendorių</string>
-    <string name="iptv_bar_tag_live">● TIESIOGIAI</string>
     <string name="iptv_bar_tag_catchup">PAKARTOJIMAS</string>
-    <string name="iptv_bar_tag_paused">PRISTABDYTA TIESIOGINĖ TRANSLIACIJA</string>
-    <string name="iptv_bar_up_next_heading">TOLIAU</string>
     <string name="iptv_bar_mv_back_all">Atgal: visi langai</string>
     <string name="iptv_bar_mv_hold_full">Laikykite OK: visas ekranas</string>
     <string name="iptv_bar_mv_pick_game_again">OK: pasirinkti kitas rungtynes</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">Pakartojimas</string>
     <string name="iptv_bar_mv_exit">Išeiti</string>
     <string name="iptv_bar_tied">lygiosios</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

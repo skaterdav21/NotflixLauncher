@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Pomakni gore i dolje, pa pritisni OK da spustiš"</string>
+    <string name="sidebar_page_hide">"Sakrij iz izbornika"</string>
+    <string name="sidebar_page_hide_default">"Vrati u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_discover">"Otkrij se seli u Pretraživanje. Vrati ga u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_calendar">"Vraća se samo kad se bliže nove epizode tvojih serija. Potpuno isključi u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_live_tv">"Isključuje i redak Live TV na Početnoj te kanale u Pretraživanju. Vrati u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_sports">"Isključuje i podsjetnike za utakmice i rezultate. Vrati u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_on_demand">"Filmovi i serije i dalje su u Pretraživanju. Vrati u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_recordings">"Snimke ostaju u Live TV-u. Vrati ih u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hide_downloads">"Preuzimanja ostaju u On Demandu i Biblioteci. Vrati ih u Postavke › Bočna traka"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s više nije u izborniku. Vrati u Postavke › Bočna traka."</string>
+</resources>

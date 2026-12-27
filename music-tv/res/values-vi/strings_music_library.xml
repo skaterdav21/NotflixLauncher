@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Bài hát</string>
+    <string name="music_lib_albums">Album</string>
+    <string name="music_lib_artists">Nghệ sĩ</string>
+    <string name="music_lib_playlist">Danh sách phát</string>
+    <string name="music_lib_recent">Hoạt động gần đây</string>
+    <string name="music_lib_az">A–Z</string>
+    <string name="music_lib_most">Phát nhiều nhất</string>
+    <string name="music_lib_show_list">Hiện dạng danh sách</string>
+    <string name="music_lib_show_grid">Hiện dạng lưới</string>
+    <string name="music_lib_liked_where">YouTube Music + TV này</string>
+    <string name="music_lib_offline">phát không cần internet</string>
+    <string name="music_lib_history">Lịch sử</string>
+    <string name="music_lib_history_sub">Mọi thứ bạn phát gần đây</string>
+    <string name="music_lib_empty">Chưa có gì. Thích bài hát, tạo danh sách phát hoặc phát nhạc thì chúng sẽ hiện ở đây.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Tất cả</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">TV này</string>
+    <string name="music_lib_download_all">Tải tất cả</string>
+    <string name="music_lib_search">Tìm trong danh sách này</string>
+    <string name="music_lib_sort">Sắp xếp</string>
+    <string name="music_lib_sort_added">Mới thêm</string>
+    <string name="music_lib_sort_title">Tên bài A–Z</string>
+    <string name="music_lib_sort_artist">Nghệ sĩ A–Z</string>
+    <string name="music_lib_sorted_by">Sắp xếp theo %s</string>
+    <string name="music_lib_no_match">Không có bài hát phù hợp</string>
+    <string name="music_lib_open">Mở</string>
+    <string name="music_lib_finding">Đang tìm bài hát…</string>
+    <string name="music_lib_downloading_n">Đang tải %d bài hát</string>
+    <string name="music_lib_none_found">Không tìm thấy bài hát</string>
+    <string name="music_stat_plays">"Bài hát đã phát"</string>
+    <string name="music_stat_artists">"Nghệ sĩ đã nghe"</string>
+    <string name="music_stat_top_artist">"Nghệ sĩ hàng đầu"</string>
+    <string name="music_stat_top_song">"Bài hát hàng đầu"</string>
+</resources>

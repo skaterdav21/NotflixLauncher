@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Hang és lejátszás</string>
+    <string name="sharing_music_audio_quality">Hangminőség</string>
+    <string name="sharing_music_autoplay">Automatikus lejátszás</string>
+    <string name="sharing_music_skip_silence">Csend átugrása</string>
+    <string name="sharing_music_playback_speed">Lejátszási sebesség</string>
+    <string name="sharing_music_fade_seconds">Átmenet a dalok között</string>
+    <string name="sharing_music_equalizer_preset">Hangszínszabályzó</string>
+    <string name="sharing_music_prefer_addon_sources">Bővítményforrások előnyben</string>
+    <string name="sharing_media_downloads">Letöltések</string>
+    <string name="sharing_music_download_quality">Letöltési minőség</string>
+    <string name="sharing_music_wifi_only_downloads">Csak Wi-Fi-n</string>
+    <string name="sharing_media_video_playback">Videólejátszás</string>
+    <string name="sharing_media_feed_and_layout">Hírfolyam és elrendezés</string>
+    <string name="sharing_media_tabs">Lapok</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Élő csevegés</string>
+</resources>

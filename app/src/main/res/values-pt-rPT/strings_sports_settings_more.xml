@@ -34,17 +34,23 @@
     <string name="sportsui_sx_check_preview">Automático com pré-visualização</string>
     <string name="sportsui_sx_check_preview_short">Com pré-visualização</string>
     <string name="sportsui_sx_check_preview_desc">Verificar enquanto há vídeo em direto, se esse login de IPTV tiver uma ligação livre.</string>
-    <string name="sportsui_sx_turn_on">\"Ligar\"</string>
+    <string name="sportsui_sx_turn_on">"Ligar"</string>
     <string name="sportsui_sx_follow_nothing">Ainda nada. Siga equipas e ligas para as ver em O meu desporto.</string>
-    <string name="sportsui_sx_and_more">\" e mais %1$d\"</string>
+    <string name="sportsui_sx_and_more">" e mais %1$d"</string>
     <string name="sportsui_sx_region_sub">Cada jogo lista só os canais desta região (ou língua), com os outros a um clique. Também na página de cada jogo</string>
     <string name="sportsui_sx_groups_sub">Os canais destes grupos vão para o topo da lista de cada jogo (por exemplo, os seus canais de desporto do Reino Unido). Sem nenhum, os canais da sua região aparecem primeiro</string>
     <string name="sportsui_sx_none">Nenhum</string>
     <string name="sportsui_sx_about">Os resultados, os horários, os logótipos e as cores das equipas vêm do feed público gratuito da ESPN. Algumas datas de eventos vêm de sporting-events.org, e o calendário de wrestling e os logótipos vêm de TheSportsDB. Dardos, snooker, râguebi e outros desportos que não cobrem encontram-se no seu próprio guia de TV.</string>
-    <string name="sportsui_sx_same_as_tv">Igual a esta TV (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Igual a este dispositivo (%1$s)</string>
     <string name="sportsui_sx_forget_them">Esquecê-las</string>
     <string name="sportsui_sx_cancel">Cancelar</string>
     <string name="sportsui_sx_from_guide">Do seu guia</string>
     <string name="sportsui_sx_channel_gone">O canal já não está nas suas listas de reprodução</string>
     <string name="sportsui_sx_forget_all">Esquecer todas as correções de canais</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Avisos de resultado enquanto vê"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minuto antes"</item>
+        <item quantity="many">"%d minutos antes"</item>
+        <item quantity="other">"%d minutos antes"</item>
+    </plurals>
 </resources>

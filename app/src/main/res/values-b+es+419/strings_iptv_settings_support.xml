@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_support_poster_test_failed">La prueba falló: %1$s</string>
+    <string name="iptv_settings_support_poster_searching">"Buscando…"</string>
+    <string name="iptv_settings_support_playlist_fallback">"Playlist"</string>
+    <string name="iptv_settings_support_remote_title">"Probador de botones del control"</string>
+    <string name="iptv_settings_support_remote_instructions">"Presiona cualquier botón. Lo más nuevo arriba; las líneas en color son un botón distinto a menos de 250 ms del anterior (por ejemplo, OK enviado con Arriba/Abajo). Presiona Atrás 3 veces seguidas para cerrar."</string>
+    <string name="iptv_settings_support_remote_waiting">"Esperando un botón…"</string>
+    <string name="iptv_settings_support_remote_action_down">"ABAJO"</string>
+    <string name="iptv_settings_support_remote_action_up">"ARRIBA"</string>
+    <string name="iptv_settings_support_remote_action_multiple">"MULTI"</string>
+    <string name="iptv_settings_support_remote_repeat">"repetición %1$d"</string>
+    <string name="iptv_settings_support_remote_long_press">"pulsación larga"</string>
+    <string name="iptv_settings_support_remote_canceled">"cancelado"</string>
+    <string name="iptv_settings_support_remote_held">"presionado %1$d ms"</string>
+    <string name="iptv_settings_support_remote_event">"%1$-5s %2$-16s code %3$-4d  +%4$5d ms  %5$s"</string>
+    <string name="iptv_settings_support_report_title">"Informe de inicio de Live TV"</string>
+    <string name="iptv_settings_support_report_subtitle">"Desde que se inició la app. ▲ ▼ para desplazarte."</string>
+    <string name="iptv_settings_support_report_empty">"Aún no hay nada: primero abre Live TV."</string>
+    <string name="iptv_settings_support_capture_start">"Capturar el rendimiento de pantalla durante 5 minutos"</string>
+    <string name="iptv_settings_support_capture_stop">"Detener captura de rendimiento"</string>
+    <string name="iptv_settings_support_capture_hint">"Cierra este informe y usa la Guía, Deportes o Multivista. Vuelve a abrirlo para ver las mediciones de cuadros y bloqueos. La captura se detiene con la app en segundo plano."</string>
+    <string name="iptv_settings_support_report_send">"Enviar el informe completo"</string>
+    <string name="iptv_settings_support_report_no_network">"Conecta este televisor a Wi-Fi para enviar el informe desde tu teléfono."</string>
+    <string name="iptv_settings_support_report_phone_instructions">"1. Conecta tu teléfono a la misma red Wi-Fi que este televisor.\n2. Escanea este código con la cámara del teléfono o escribe la dirección de abajo.\n3. Toca Copiar informe corto (cabe en un mensaje de Discord) y pégalo en tu mensaje."</string>
 </resources>

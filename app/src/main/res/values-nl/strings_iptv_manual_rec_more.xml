@@ -17,4 +17,6 @@
     <string name="iptv_mr_time_passed">Die tijd is al voorbij. Kies een latere dag of tijd.</string>
     <string name="iptv_mr_bad_time">\"%1$s\" kon niet als tijd worden gelezen. Probeer 20:30 of 8:30 PM.</string>
     <string name="iptv_mr_set">Instellen</string>
+    <string name="iptv_mr_repeat_note">"Neemt elke week op deze dagen op tot je het stopt in Opnames."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
 </resources>

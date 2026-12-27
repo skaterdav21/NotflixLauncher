@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Τα θέματά σας</string>
+    <string name="my_themes_about">Θέματα που φτιάξατε εσείς ή κάποιος άλλος, αποθηκευμένα με αυτό το προφίλ</string>
+    <string name="my_themes_add">Προσθήκη ή δημιουργία θέματος</string>
+    <string name="my_themes_yours">Το δικό σας θέμα</string>
+    <string name="my_themes_by">Από %1$s</string>
+    <string name="my_themes_scan">Σαρώστε με το κινητό σας ή ανοίξτε αυτή τη διεύθυνση σε υπολογιστή στο ίδιο δίκτυο</string>
+    <string name="my_themes_added">Το %1$s προστέθηκε και χρησιμοποιείται</string>
+    <string name="my_themes_full">Ένα προφίλ δεν μπορεί να έχει περισσότερα θέματα. Αφαιρέστε πρώτα ένα.</string>
+    <string name="my_themes_remove_about">Αν χρησιμοποιείται, τη θέση του παίρνει το Classic.</string>
+    <string name="my_themes_web_file">Προσθήκη αρχείου θέματος</string>
+    <string name="my_themes_web_choose">Επιλογή αρχείου</string>
+    <string name="my_themes_web_wrong">Αυτό δεν είναι αρχείο θέματος.</string>
+    <string name="my_themes_web_make">Φτιάξτε το δικό σας</string>
+    <string name="my_themes_web_make_about">Η τηλεόρασή σας αλλάζει όταν πατάτε Προσθήκη. Πατήστε ξανά με το ίδιο όνομα για να το αλλάξετε κι άλλο.</string>
+    <string name="my_themes_web_start">Ξεκινήστε από</string>
+    <string name="my_themes_web_name">Όνομα θέματος</string>
+    <string name="my_themes_web_maker">Δημιουργός</string>
+    <string name="my_themes_web_colors">Χρώματα</string>
+    <string name="my_themes_web_page">Σελίδα</string>
+    <string name="my_themes_web_panel">Μενού και παράθυρα</string>
+    <string name="my_themes_web_card">Κάρτες</string>
+    <string name="my_themes_web_accent">Χρώμα έμφασης</string>
+    <string name="my_themes_web_ring">Πλαίσιο επιλογής</string>
+    <string name="my_themes_web_menu">Επιλεγμένη γραμμή μενού</string>
+    <string name="my_themes_web_quiet">Δευτερεύον κείμενο</string>
+    <string name="my_themes_web_corners">Γωνίες</string>
+    <string name="my_themes_web_buttons">Κουμπιά</string>
+    <string name="my_themes_web_rows">Γραμμές</string>
+    <string name="my_themes_web_windows">Παράθυρα</string>
+    <string name="my_themes_web_glow">Λάμψη γύρω από την επιλογή</string>
+    <string name="my_themes_web_add">Προσθήκη στο Nuvio</string>
+    <string name="my_themes_web_save">Αποθήκευση για κοινή χρήση</string>
+</resources>

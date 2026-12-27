@@ -1,4 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_repository_status_generic_error">Algo salió mal.</string>
+    <string name="iptv_repository_status_updating_playlist">"Actualizando playlist \"%1$s\"…"</string>
+    <string name="iptv_repository_status_reading_channels">"Leyendo canales…"</string>
+    <string name="iptv_repository_status_downloading_guide">"Descargando guía \"%1$s\"…"</string>
+    <string name="iptv_repository_status_downloading_guide_label">"Descargando guía \"%1$s\""</string>
+    <string name="iptv_repository_status_matching_data">"Emparejando datos de la guía…"</string>
+    <string name="iptv_repository_status_updating_guide">"Actualizando guía…"</string>
+    <string name="iptv_repository_status_adding_playlist">"Agregando canales de \"%1$s\"…"</string>
+    <string name="iptv_repository_status_reading_channels_from">"Leyendo canales de \"%1$s\"…"</string>
+    <string name="iptv_repository_status_reading_channels_from_numbered">"Leyendo canales de \"%1$s\" (%2$d de %3$d)…"</string>
+    <string name="iptv_repository_status_guide_memory_skipped">"No hay memoria suficiente para la guía \"%1$s\"; se omitió"</string>
+    <string name="iptv_repository_status_reading_guide">"Leyendo guía \"%1$s\"…"</string>
+    <string name="iptv_repository_status_reading_guide_numbered">"Leyendo guía \"%1$s\" (%2$d de %3$d)…"</string>
+    <string name="iptv_repository_status_reading_guide_progress">"Leyendo guía \"%1$s\"… %2$d%%"</string>
+    <string name="iptv_repository_status_reading_guide_progress_numbered">"Leyendo guía \"%1$s\" (%2$d de %3$d)… %4$d%%"</string>
+    <string name="iptv_repository_status_matching_guide">"Emparejando guía \"%1$s\"…"</string>
+    <string name="iptv_repository_status_matching_guide_numbered">"Emparejando guía \"%1$s\" (%2$d de %3$d)…"</string>
+    <string name="iptv_repository_status_downloading_playlist_label">"Descargando playlist \"%1$s\""</string>
+    <string name="iptv_repository_status_download_progress">"%1$s… %2$s"</string>
+    <string name="iptv_repository_status_download_progress_total">"%1$s… %2$s de %3$s"</string>
+    <string name="iptv_repository_status_loading_channels">"Cargando canales de %1$s… %2$,d"</string>
+    <string name="iptv_repository_status_size_gb">"%1$.1f GB"</string>
+    <string name="iptv_repository_status_size_mb">"%1$.1f MB"</string>
+    <string name="iptv_repository_status_size_kb">"%1$d KB"</string>
+    <string name="iptv_repository_status_unknown_host_short">"No se encontró el servidor del proveedor."</string>
+    <string name="iptv_repository_status_timeout_short">"El proveedor tardó demasiado en responder."</string>
+    <string name="iptv_repository_status_unknown_host_address">"No se encontró el servidor del proveedor (%1$s). Revisa la dirección o tu internet, o inténtalo más tarde."</string>
+    <string name="iptv_repository_status_provider_timeout">"El proveedor tardó demasiado en responder (tiempo agotado). Quizá esté ocupado; inténtalo más tarde."</string>
+    <string name="iptv_repository_status_address">"dirección"</string>
+    <string name="iptv_repository_status_playlist_update_failed">"No se pudo actualizar la playlist \"%1$s\". %2$s"</string>
+    <string name="iptv_repository_status_guide_update_failed">"No se pudo actualizar la guía \"%1$s\". %2$s"</string>
+    <string name="iptv_repository_status_expired">"\"%1$s\" venció"</string>
+    <string name="iptv_repository_status_expires_today">"\"%1$s\" vence hoy"</string>
+    <string name="iptv_repository_status_expires_tomorrow">"\"%1$s\" vence mañana"</string>
+    <plurals name="iptv_repository_status_adding_playlists">
+        <item quantity="one">"Agregando canales de %1$d playlist nueva…"</item>
+        <item quantity="many">"Agregando canales de %1$d playlists nuevas…"</item>
+        <item quantity="other">"Agregando canales de %1$d playlists nuevas…"</item>
+    </plurals>
+    <plurals name="iptv_repository_status_expires_days">
+        <item quantity="one">"\"%1$s\" vence en %2$d día"</item>
+        <item quantity="many">"\"%1$s\" vence en %2$d días"</item>
+        <item quantity="other">"\"%1$s\" vence en %2$d días"</item>
+    </plurals>
+    <string name="iptv_repository_status_storage_full_short">"No hay suficiente espacio en este dispositivo. Se conserva la guía anterior."</string>
 </resources>

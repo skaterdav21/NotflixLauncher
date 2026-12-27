@@ -15,6 +15,7 @@ import com.nuvio.tv.domain.model.skipStep
 import com.nuvio.tv.domain.model.supportsExtra
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
+import com.nuvio.tv.ui.screens.home.extractYear
 import com.nuvio.tv.ui.screens.home.shouldShowOnHome
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -30,7 +31,6 @@ import javax.inject.Singleton
 private const val ITEMS_PER_CATALOG = 10
 private const val MAX_SLIDES = 30
 private const val MAX_GENRES = 3
-private val AMBIENT_YEAR = Regex("""\d{4}""")
 
 @Singleton
 class AmbientSlideLoader @Inject constructor(
@@ -54,7 +54,9 @@ class AmbientSlideLoader @Inject constructor(
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()
 
         val rows = chosen.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
-        var items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+        var items = rows.interleave().distinctBy { it.slideKey() }.take(MAX_SLIDES)
+        val catalogNames = HashMap<String, String>()
+        rows.forEachIndexed { i, row -> row.forEach { catalogNames.putIfAbsent(it.slideKey(), chosen[i].catalog.name) } }
         if (items.isEmpty()) {
             val chosenKeys = chosen.mapTo(mutableSetOf()) { it.key }
             val fallbackCatalogs = catalogs
@@ -62,7 +64,8 @@ class AmbientSlideLoader @Inject constructor(
                 .take(AmbientModeSettings.MAX_CATALOGS)
             if (fallbackCatalogs.isNotEmpty()) {
                 val fallbackRows = fallbackCatalogs.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
-                items = fallbackRows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+                fallbackRows.forEachIndexed { i, row -> row.forEach { catalogNames.putIfAbsent(it.slideKey(), fallbackCatalogs[i].catalog.name) } }
+                items = fallbackRows.interleave().distinctBy { it.slideKey() }.take(MAX_SLIDES)
             }
         }
 
@@ -71,8 +74,8 @@ class AmbientSlideLoader @Inject constructor(
             (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
         val enriched = if (useTmdb) metaPreviewEnricher.enrich(items, tmdbSettings) else items
 
-        val backdropSlides = enriched.mapNotNull { it.toSlide(allowPosterFallback = false) }
-        val slides = backdropSlides.ifEmpty { enriched.mapNotNull { it.toSlide(allowPosterFallback = true) } }
+        val backdropSlides = enriched.mapNotNull { it.toSlide(catalogNames[it.slideKey()], allowPosterFallback = false) }
+        val slides = backdropSlides.ifEmpty { enriched.mapNotNull { it.toSlide(catalogNames[it.slideKey()], allowPosterFallback = true) } }
         slides.shuffled()
     }
 
@@ -98,13 +101,15 @@ class AmbientSlideLoader @Inject constructor(
         return (0 until longest).flatMap { index -> mapNotNull { it.getOrNull(index) } }
     }
 
-    private fun MetaPreview.toSlide(allowPosterFallback: Boolean = false): AmbientSlide? {
+    private fun MetaPreview.slideKey() = "$apiType:$id"
+
+    private fun MetaPreview.toSlide(catalogName: String?, allowPosterFallback: Boolean = false): AmbientSlide? {
         val backdrop = background?.takeIf { it.isNotBlank() }
             ?: landscapePoster?.takeIf { it.isNotBlank() }
             ?: (if (allowPosterFallback) poster?.takeIf { it.isNotBlank() } else null)
             ?: return null
         return AmbientSlide(
-            id = "$apiType:$id",
+            id = slideKey(),
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
@@ -112,13 +117,15 @@ class AmbientSlideLoader @Inject constructor(
             itemId = id,
             apiType = apiType,
             rating = imdbRating?.let { String.format("%.1f", it) },
-            // M51: tipo y año vienen del mismo MetaPreview que ya se pedía; no hay petición nueva.
+            // M51: el tipo viene del mismo MetaPreview que ya se pedía; no hay petición nueva.
             kind = when (type) {
                 ContentType.MOVIE -> AmbientKind.MOVIE
                 ContentType.SERIES -> AmbientKind.SERIES
                 else -> null
             },
-            year = AMBIENT_YEAR.find(releaseInfo.orEmpty())?.value?.toIntOrNull()
+            year = extractYear(releaseInfo),
+            catalogName = catalogName?.takeIf { it.isNotBlank() },
+            item = this
         )
     }
 }

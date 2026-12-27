@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Bläddra bland och spela upp filerna i ditt %1$s-moln.</string>
+    <string name="cloud_library_sign_in_again">Din inloggning på %1$s har gått ut. Anslut kontot igen under %2$s.</string>
+</resources>

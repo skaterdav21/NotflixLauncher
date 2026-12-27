@@ -139,6 +139,7 @@ private fun GameScoreColumn(
     modifier: Modifier,
     compact: Boolean = false,
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val showScore = ev.hasScore && !hideScores && ev.state != GameState.PRE
     val live = ev.state == GameState.LIVE
     BoxWithConstraints(modifier, propagateMinConstraints = true) {
@@ -167,7 +168,7 @@ private fun GameScoreColumn(
                     LiveText(ev.title, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.ExtraBold, maxLines = 3)
                 }
                 LiveText(
-                    (if (live) "● " else "") + cornerStatus(ev, use24h, hideScores),
+                    (if (live) "● " else "") + cornerStatus(context, ev, use24h, hideScores),
                     color = if (live) SportsLook.Live else SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Black, maxLines = 2
                 )
                 if (live) GameProgress(progressOf(ev, now))
@@ -200,7 +201,7 @@ private fun GameScoreColumn(
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LiveText(
-                    (if (live) "● " else "") + cornerStatus(ev, use24h, hideScores).uppercase(),
+                    (if (live) "● " else "") + cornerStatus(context, ev, use24h, hideScores).uppercase(),
                     color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.Black, maxLines = 1,
                     modifier = Modifier.clip(RoundedCornerShape(5.dp))
                         .background(if (live) SportsLook.Live else NuvioPrimitives.black.copy(alpha = 0.42f))
@@ -245,12 +246,13 @@ internal fun periodsAddUp(sides: List<Side>): Boolean = sides.all { s ->
     parts.isEmpty() || kotlin.math.abs(parts.sum() - total) < 0.01
 }
 
-internal fun periodHeading(sport: Sport): String = when (sport) {
-    Sport.BASEBALL -> sportsText(R.string.sportsui_by_inning)
-    Sport.HOCKEY -> sportsText(R.string.sportsui_by_period)
-    Sport.FOOTBALL, Sport.RUGBY, Sport.HANDBALL -> sportsText(R.string.sportsui_by_half)
-    Sport.AMERICAN_FOOTBALL -> sportsText(R.string.sportsui_by_quarter)
-    else -> sportsText(R.string.sportsui_by_period)
+@androidx.annotation.StringRes
+internal fun periodHeading(sport: Sport): Int = when (sport) {
+    Sport.BASEBALL -> R.string.iptv_sports_by_inning
+    Sport.HOCKEY -> R.string.iptv_sports_by_period
+    Sport.FOOTBALL, Sport.RUGBY, Sport.HANDBALL -> R.string.iptv_sports_by_half
+    Sport.AMERICAN_FOOTBALL -> R.string.iptv_sports_by_quarter
+    else -> R.string.iptv_sports_by_period
 }
 
 @Composable

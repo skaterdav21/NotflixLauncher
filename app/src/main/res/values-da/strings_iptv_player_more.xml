@@ -31,4 +31,12 @@
     <string name="iptv_pl_si_captions">Undertekster</string>
     <string name="iptv_pl_si_buffered">Bufferet</string>
     <string name="iptv_pl_si_source">Kilde</string>
+    <string name="iptv_pl_no_channel">"Ingen kanal %1$s"</string>
+    <string name="iptv_pl_no_sources">"Ingen kilder fundet"</string>
+    <string name="iptv_pl_switching_source">"Skifter kilde…"</string>
+    <string name="iptv_pl_source_failed">"Kunne ikke afspille den kilde"</string>
+    <string name="iptv_pl_si_shape_ignored">"(streamens format ignoreret: den angiver %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(streamens format)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
 </resources>

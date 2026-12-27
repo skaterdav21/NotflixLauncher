@@ -6,7 +6,7 @@
     <string name="audio_sync_model_description">Opcional. Reconhece a fala em inglês e associa-a a legendas externas em inglês, para uma sincronização mais rápida e precisa. Consome mais CPU e memória.</string>
     <string name="audio_sync_model_downloading">A transferir… %1$d%%</string>
     <string name="audio_sync_model_ready">Transferido. Se a reprodução apresentar falhas, elimina-o para sincronizar apenas com deteção de voz.</string>
-    <string name="audio_sync_model_failed">A transferência falhou. Seleciona para tentar novamente. A deteção de voz continua a funcionar.</string>
+    <string name="audio_sync_model_failed">A transferência falhou. Selecione para tentar novamente. A deteção de voz continua a funcionar.</string>
     <string name="audio_sync_model_download">Transferir</string>
     <string name="audio_sync_model_delete">Eliminar</string>
     <string name="audio_sync_sampling_title">Amostragem de áudio</string>

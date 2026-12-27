@@ -44,6 +44,12 @@ class ProfileDataStore internal constructor(
     private val activeProfileIdKey = intPreferencesKey("active_profile_id")
     private val hasEverSelectedProfileKey = booleanPreferencesKey("profile_has_ever_selected")
     private val rememberLastProfileEnabledKey = booleanPreferencesKey("remember_last_profile_enabled")
+    /**
+     * A phone is mostly one person's and a TV everyone's, so a phone keeps its own Remember Last Profile, which isn't
+     * synced (TvPreferenceSettingsSync names what is). Until it's set there, the phone goes by the synced one.
+     */
+    private val phoneRememberLastProfileKey = booleanPreferencesKey("phone_remember_last_profile")
+    private val ownRememberLast by lazy { com.nuvio.tv.mobile.isPhoneStore(context) }
     private val confirmExitEnabledKey = booleanPreferencesKey("confirm_exit_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
 
@@ -67,7 +73,7 @@ class ProfileDataStore internal constructor(
     }
 
     val rememberLastProfileEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
-        prefs[rememberLastProfileEnabledKey] ?: false
+        (if (ownRememberLast) prefs[phoneRememberLastProfileKey] else null) ?: prefs[rememberLastProfileEnabledKey] ?: false
     }
 
     val confirmExitEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
@@ -87,7 +93,7 @@ class ProfileDataStore internal constructor(
 
     suspend fun setRememberLastProfileEnabled(enabled: Boolean) {
         dataStore.edit { prefs ->
-            prefs[rememberLastProfileEnabledKey] = enabled
+            prefs[if (ownRememberLast) phoneRememberLastProfileKey else rememberLastProfileEnabledKey] = enabled
         }
     }
 

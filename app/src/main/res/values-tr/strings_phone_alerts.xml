@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">Nuvio kapalıyken bu cihazın sana haber verdikleri.</string>
+    <string name="alerts_allow">Bildirimlere İzin Ver</string>
+    <string name="alerts_allow_sub">Nuvio birkaç saatte bir yenilikleri arar. Bu seçimler bu cihazda kalır.</string>
+    <string name="alerts_blocked">Android, Nuvio bildirimlerini engelliyor</string>
+    <string name="alerts_blocked_sub">Android ayarlarını aç ve oradan izin ver.</string>
+    <string name="alerts_about">Neler haber verilsin</string>
+    <string name="alerts_episodes_sub">Takvim bölümünde zilini açtığın bir dizinin yeni bölümü çıktığında.</string>
+    <string name="alerts_videos">Yeni nuTube Videoları</string>
+    <string name="alerts_videos_sub">Abone olduğun kanallardan.</string>
+    <string name="alerts_channels">nuTube Kanalları</string>
+    <string name="alerts_channels_sub">Hangi kanallardan haber almak istediğini seç. Hiçbirini seçmezsen hepsi geçerlidir.</string>
+    <string name="alerts_channels_sign_in">Kanal seçmek için nuTube\'da oturum aç.</string>
+    <string name="alerts_reminders_sub">Hatırlatıcı kurduğun programlar ve başlamak üzere olan maçlar.</string>
+    <string name="alerts_scores_sub">Takımlarının golleri ve maç sonuçları. Nuvio kapalıyken birkaç dakika geç gelebilir. Basketbol gibi sürekli sayı olan sporlar yalnızca maç sonucunu gönderir.</string>
+    <string name="alerts_scores_hidden">Spor ayarlarında Skorları Gizle açıkken kapalıdır.</string>
+    <string name="alerts_recordings">Kayıtlar ve İndirmeler</string>
+    <string name="alerts_recordings_sub">Biri tamamlandığında veya başarısız olduğunda.</string>
+    <string name="alerts_quiet">Sessiz Saatler</string>
+    <string name="alerts_quiet_sub">Bildirimler ses ve titreşim olmadan gelmeye devam eder.</string>
+    <string name="alerts_quiet_from">Başlangıç</string>
+    <string name="alerts_quiet_to">Bitiş</string>
+    <string name="alerts_starts_at">Başlangıç: %1$s</string>
+    <string name="alerts_new_episode">Yeni bölüm: %1$s</string>
+    <string name="alerts_scored">%1$s sayı yaptı</string>
+    <string name="alerts_final_score">Maç sonucu</string>
+    <string name="alerts_recording_done">Kayıt tamamlandı</string>
+    <string name="alerts_recording_failed">Kayıt başarısız oldu</string>
+    <string name="alerts_download_done">İndirme tamamlandı</string>
+</resources>

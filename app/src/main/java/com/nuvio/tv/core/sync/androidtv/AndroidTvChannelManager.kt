@@ -5,9 +5,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
+import androidx.core.graphics.drawable.toBitmap
 import androidx.tvprovider.media.tv.Channel
 import androidx.tvprovider.media.tv.PreviewProgram
 import androidx.tvprovider.media.tv.TvContractCompat
@@ -25,6 +25,7 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.abs
 
 private const val TAG = "TvChannelSync"
+private const val CHANNEL_LOGO_PX = 192
 
 @Singleton
 class AndroidTvChannelManager @Inject constructor(
@@ -355,7 +356,7 @@ class AndroidTvChannelManager @Inject constructor(
 
     private fun writeChannelLogo(channelId: Long) {
         runCatching {
-            val bitmap = BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher)
+            val bitmap = context.getDrawable(R.mipmap.ic_launcher)?.toBitmap(CHANNEL_LOGO_PX, CHANNEL_LOGO_PX)
                 ?: return
             context.contentResolver.openOutputStream(
                 TvContractCompat.buildChannelLogoUri(channelId)

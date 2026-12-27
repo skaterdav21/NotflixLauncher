@@ -17,4 +17,5 @@
     <string name="iptv_vm_rec_until">Đang ghi \"%1$s\" tới %2$s</string>
     <string name="iptv_vm_storage_unavailable">bộ nhớ không khả dụng</string>
     <string name="iptv_vm_rec_start_failed">Không thể bắt đầu ghi \"%1$s\": %2$s</string>
+    <string name="iptv_vm_until_you_stop">"khi bạn dừng"</string>
 </resources>

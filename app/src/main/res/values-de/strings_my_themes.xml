@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Deine Designs</string>
+    <string name="my_themes_about">Designs von dir oder anderen, gespeichert mit diesem Profil</string>
+    <string name="my_themes_add">Design hinzufügen oder erstellen</string>
+    <string name="my_themes_yours">Dein eigenes Design</string>
+    <string name="my_themes_by">Von %1$s</string>
+    <string name="my_themes_scan">Mit dem Handy scannen oder diese Adresse an einem Computer im selben Netzwerk öffnen</string>
+    <string name="my_themes_added">%1$s ist hinzugefügt und aktiv</string>
+    <string name="my_themes_full">Mehr Designs kann ein Profil nicht haben. Entferne zuerst eines.</string>
+    <string name="my_themes_remove_about">Falls es aktiv ist, tritt Classic an seine Stelle.</string>
+    <string name="my_themes_web_file">Designdatei hinzufügen</string>
+    <string name="my_themes_web_choose">Datei auswählen</string>
+    <string name="my_themes_web_wrong">Das ist keine Designdatei.</string>
+    <string name="my_themes_web_make">Eigenes erstellen</string>
+    <string name="my_themes_web_make_about">Dein Fernseher ändert sich, sobald du auf „Zu Nuvio hinzufügen“ drückst. Drücke mit demselben Namen erneut, um es weiter zu ändern.</string>
+    <string name="my_themes_web_start">Ausgehen von</string>
+    <string name="my_themes_web_name">Name des Designs</string>
+    <string name="my_themes_web_maker">Erstellt von</string>
+    <string name="my_themes_web_colors">Farben</string>
+    <string name="my_themes_web_page">Seite</string>
+    <string name="my_themes_web_panel">Menüs und Fenster</string>
+    <string name="my_themes_web_card">Karten</string>
+    <string name="my_themes_web_accent">Akzentfarbe</string>
+    <string name="my_themes_web_ring">Auswahlrahmen</string>
+    <string name="my_themes_web_menu">Ausgewählte Menüzeile</string>
+    <string name="my_themes_web_quiet">Gedämpfter Text</string>
+    <string name="my_themes_web_corners">Ecken</string>
+    <string name="my_themes_web_buttons">Tasten</string>
+    <string name="my_themes_web_rows">Zeilen</string>
+    <string name="my_themes_web_windows">Fenster</string>
+    <string name="my_themes_web_glow">Leuchten um die Auswahl</string>
+    <string name="my_themes_web_add">Zu Nuvio hinzufügen</string>
+    <string name="my_themes_web_save">Zum Teilen speichern</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Utilisez haut et bas pour la déplacer, puis OK pour la poser"</string>
+    <string name="sidebar_page_hide">"Masquer du menu"</string>
+    <string name="sidebar_page_hide_default">"À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_discover">"Découvrir passe dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_calendar">"Revient tout seul quand vos séries ont des épisodes à venir. Désactivez-le complètement dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_live_tv">"Désactive aussi la rangée TV en direct de l\'accueil et les chaînes dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_sports">"Désactive aussi les rappels de matchs et les scores. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_on_demand">"Les films et séries restent dans Recherche. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_recordings">"Enregistrements reste dans TV en direct. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hide_downloads">"Téléchargements reste dans À la demande et Bibliothèque. À rétablir dans Paramètres › Barre latérale"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s n\'est plus dans le menu. À rétablir dans Paramètres › Barre latérale."</string>
+</resources>

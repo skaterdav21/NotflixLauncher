@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Hủy"</string>
+    <string name="iptv_private_playlists_title">"Danh sách phát trên hồ sơ này"</string>
+    <string name="iptv_private_playlists_shared_sub">"Dùng chung với các hồ sơ khác. Chọn Riêng để danh sách phát, đăng nhập và lịch phát sóng của hồ sơ này chỉ thuộc về nó."</string>
+    <string name="iptv_private_playlists_own_sub">"Chỉ hồ sơ này thấy danh sách phát, đăng nhập và lịch phát sóng của nó, và nó không thấy phần dùng chung."</string>
+    <string name="iptv_private_playlists_shared">"Dùng chung"</string>
+    <string name="iptv_private_playlists_own">"Riêng"</string>
+    <string name="iptv_private_playlists_to_own_message">"Hồ sơ này sẽ chỉ thấy danh sách phát và lịch phát sóng được thêm khi đang dùng nó, và không hồ sơ nào khác thấy chúng, trong Live TV hay trong Cài đặt này. Số kênh, tên kênh và phần khớp lịch vẫn dùng chung."</string>
+    <string name="iptv_private_playlists_copy">"Riêng, bắt đầu bằng bản sao của phần dùng chung"</string>
+    <string name="iptv_private_playlists_empty">"Riêng, bắt đầu từ trống"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Hồ sơ này sẽ lại thấy các danh sách phát dùng chung. Những danh sách riêng nó đã thêm vẫn còn, và vẫn chỉ dành cho nó."</string>
+    <string name="iptv_private_playlists_share">"Dùng danh sách phát chung"</string>
+</resources>

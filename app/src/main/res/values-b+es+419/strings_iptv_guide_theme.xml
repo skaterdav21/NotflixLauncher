@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Abajo para leer más"</string>
+    <string name="iptv_gt_read_up">"▲  Arriba para volver"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Arriba / Abajo para leer"</string>
+    <string name="iptv_gt_kind_show">"Programa"</string>
+    <string name="iptv_gt_recording">"Grabando"</string>
+    <string name="iptv_gt_hours_part">"%1$s horas"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d lista"</item>
+        <item quantity="many">"%1$d listas"</item>
+        <item quantity="other">"%1$d listas"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d de %2$d elegidos"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Conecta el celular a la misma red Wi-Fi que este televisor.\n2. Escanea el código con la cámara del celular.\n3. Pega la dirección web del logo y toca Enviar a la TV."</string>
+    <string name="iptv_gt_updating">"Actualizando Live TV…"</string>
+    <string name="iptv_gt_from_time">"Desde %1$s"</string>
+    <string name="iptv_gt_live_time">"En vivo %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s de retraso respecto al vivo"</string>
+    <string name="iptv_gt_key_back">"ATRÁS"</string>
+    <string name="iptv_gt_key_switch_list">"cambiar lista"</string>
+    <string name="iptv_gt_key_pick_list">"elegir lista"</string>
+    <string name="iptv_gt_key_next_list">"lista siguiente"</string>
+    <string name="iptv_gt_key_games">"partidos"</string>
+    <string name="iptv_gt_key_channels">"canales"</string>
+    <string name="iptv_gt_key_game_info">"info del partido o elegir canal"</string>
+    <string name="iptv_gt_key_watch">"ver"</string>
+    <string name="iptv_gt_key_close_row">"cerrar fila"</string>
+    <string name="iptv_gt_now_watching">"●  Viendo ahora: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s no se puede reproducir ahora mismo"</string>
+    <string name="iptv_gt_last_channel">"el último canal"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" no indicó su zona horaria, así que las repeticiones pueden empezar a destiempo. Elígela en \"Zona horaria del catch-up\", en el menú de la playlist, en Ajustes"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"estéreo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d can."</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_music_enabled">இசை</string>
+    <string name="media_music_hint">பாடல்கள், ஆல்பங்கள், பிளேலிஸ்ட்களை உலாவுங்கள், அல்லது USB மற்றும் உங்கள் சொந்த சர்வர்களில் இருந்து இசையை இயக்குங்கள்.</string>
+    <string name="media_keep_video_playing">பின் அழுத்தினாலும் வீடியோவைத் தொடரவும்</string>
+    <string name="media_keep_video_playing_hint">YouTube வீடியோவிலிருந்து வெளியேறினாலும் நீங்கள் உலாவும்போது ஒலி தொடர்ந்து இயங்கும். முடக்கினால், பிளேயரின் பின்னணி பொத்தானைப் பயன்படுத்தாவிட்டால் வீடியோ நிற்கும்.</string>
+    <string name="media_one_credit">NuTube மற்றும் இசை, zoga2o3-ops, samde, Nuvio One பங்களிப்பாளர்களின் அசல் டிவி வீடியோ, இசை அம்சங்களிலிருந்து உருவாக்கப்பட்டவை. அவர்களின் அசல் குறியீடு GPLv3 உரிமம் பெற்றது. YouTube என்பது Google LLC-இன் வர்த்தகமுத்திரை. இந்தச் செயலி சுயாதீனமானது; Google ஆல் அங்கீகரிக்கப்படவில்லை.</string>
+    <string name="media_bitchord_credit">இசை நூலகம், பாடல் வரிகள், டிராக் பொருத்தம், பிளேபேக் வடிவமைப்பு ஆகியவை Kushagra Singh மற்றும் பங்களிப்பாளர்களின் BitChord இலிருந்து Nuvio One மூலம் தழுவப்பட்டவை (GPLv3). பாடல் வரி மூலங்களில் LRCLIB, Better Lyrics, Bini Lyrics, YouTube Music அடங்கும்.</string>
+    <string name="media_smarttube_credit">பகிரப்பட்ட மீடியா எஞ்சின் Nuvio One வழியாக Yurii Liskov மற்றும் பங்களிப்பாளர்களின் SmartTube இலிருந்து வருகிறது. MediaServiceCore, SharedModules ஆகியவை MIT உரிமத்தைப் பயன்படுத்துகின்றன. எஞ்சினில் Apache Commons IO, EclipseSource J2V8, V8 JavaScript எஞ்சின் உள்ளன.</string>
+    <string name="media_sponsorblock_credit">பகுதித் தரவு Ajay Ramachandran மற்றும் சமூகப் பங்களிப்பாளர்களின் SponsorBlock இலிருந்து (CC BY-NC-SA 4.0).</string>
+    <string name="media_dearrow_credit">மாற்றுத் தலைப்புகளும் சிறுபடங்களும் Ajay Ramachandran மற்றும் சமூகப் பங்களிப்பாளர்களின் DeArrow இலிருந்து (CC BY-NC-SA 4.0).</string>
+    <string name="media_music_font_credit">இசை, SIL Open Font License 1.1 இன் கீழ் Schibsted-Grotesk Project Authors இன் Schibsted Grotesk எழுத்துருவைப் பயன்படுத்துகிறது.</string>
+</resources>

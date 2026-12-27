@@ -39,3 +39,20 @@ fun Modifier.brandGradientBackground(): Modifier = drawWithCache {
     )
     onDrawBehind { drawRect(brush = brush) }
 }
+
+/** The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right. */
+fun Modifier.promoGlowBackground(): Modifier = drawWithCache {
+    val purple = Brush.radialGradient(
+        listOf(Color(0xFF4B2490), Color(0x804B2490), Color.Transparent), // theme-check: ok: the promo art's colours
+        center = Offset(size.width * 0.12f, 0f), radius = size.width * 0.62f
+    )
+    val teal = Brush.radialGradient(
+        listOf(Color(0xFF10303F), Color.Transparent), // theme-check: ok: the promo art's colours
+        center = Offset(size.width, size.height), radius = size.width * 0.38f
+    )
+    onDrawBehind {
+        drawRect(Color(0xFF0C0719)) // theme-check: ok: the promo art's colours
+        drawRect(purple)
+        drawRect(teal)
+    }
+}

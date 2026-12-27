@@ -38,7 +38,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -102,7 +101,7 @@ internal fun SimpleLiveTvPanel(
                         stringResource(R.string.iptv_simple_live_tv_guide),
                         modifier = Modifier.weight(1f),
                         color = color,
-                        size = 28.sp,
+                        size = LiveType.Big,
                         weight = FontWeight.Bold,
                         maxLines = 2
                     )
@@ -113,7 +112,7 @@ internal fun SimpleLiveTvPanel(
                 LiveText(
                     stringResource(R.string.iptv_simple_live_tv_recent_channels),
                     modifier = Modifier.padding(start = 14.dp, top = 8.dp).semantics { heading() },
-                    size = 24.sp,
+                    size = LiveType.Headline,
                     weight = FontWeight.Bold,
                     maxLines = 2
                 )
@@ -125,7 +124,7 @@ internal fun SimpleLiveTvPanel(
                         stringResource(R.string.iptv_simple_live_tv_no_recent_channels),
                         modifier = Modifier.padding(horizontal = 14.dp),
                         color = NuvioTheme.colors.TextSecondary,
-                        size = 20.sp,
+                        size = LiveType.Large,
                         maxLines = 2
                     )
                 }
@@ -141,12 +140,12 @@ internal fun SimpleLiveTvPanel(
                         LiveText(
                             channel.name,
                             color = focusedTextColor(focused),
-                            size = 22.sp,
+                            size = LiveType.Headline,
                             weight = FontWeight.SemiBold,
                             maxLines = 2
                         )
                         currentProgrammeTitles[channel.key]?.takeIf { it.isNotBlank() }?.let { title ->
-                            LiveText(title, color = focusedSecondaryTextColor(focused), size = 18.sp, marquee = focused)
+                            LiveText(title, color = focusedSecondaryTextColor(focused), size = LiveType.Large, marquee = focused)
                         }
                     }
                 }

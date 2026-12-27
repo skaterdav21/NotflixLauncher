@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hold_ok_browse_touch">"Tekan dan tahan pertandingan untuk menontonnya di sini sambil menjelajah. Ketuk untuk membuka info pertandingan."</string>
+    <string name="sportsui_hold_ok_watch_here_touch">"Tekan dan tahan pertandingan untuk menontonnya di sini sambil menjelajah."</string>
+    <string name="sportsui_on_channel_hold_touch">"Di %1$s  ·  Tekan dan tahan untuk menonton di sini"</string>
+    <string name="sportsui_on_n_channels_hold_touch">"Di %1$d saluran Anda  ·  Tekan dan tahan untuk menonton di sini"</string>
+    <string name="sportsui_finished_ok_results_touch">"Selesai  ·  Ketuk: hasil, cuplikan, dan tayangan ulang"</string>
+    <string name="sportsui_not_found_ok_page_touch">"Belum ditemukan di saluran Anda  ·  Ketuk: halaman pertandingan"</string>
+    <string name="sportsui_team_card_touch">"Ketuk tim untuk melihat kartunya"</string>
+    <string name="sportsui_networks_hint_touch">"Ketuk: tonton  ·  Tekan dan tahan: salinan lain, pilih saluran"</string>
+    <string name="sportsui_ok_stop_following_touch">"Ketuk salah satu untuk berhenti mengikutinya"</string>
+    <string name="iptv_recui_empty_scheduled_touch">"Tidak ada jadwal. Di panduan, tekan dan tahan acara lalu pilih Rekam."</string>
+    <string name="iptv_recui_empty_series_touch">"Tidak ada serial yang direkam. Di panduan, tekan dan tahan acara lalu pilih Rekam serial."</string>
+    <string name="iptv_recordings_guide_hold_touch">"Di panduan Live TV, tekan dan tahan acara lalu pilih Rekam atau Rekam serial. Gunakan + Rekaman Baru untuk menjadwalkan menurut waktu atau kata kunci."</string>
+    <string name="iptv_recordings_cancel_hold_touch">"Untuk membatalkan, tekan dan tahan rekaman ini"</string>
+    <string name="iptv_calendar_hold_more_touch">"Tekan dan tahan  Opsi lain"</string>
+    <string name="iptv_calendar_show_again_touch">"Ketuk: tampilkan lagi di Kalender"</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">"Ketuk untuk menontonnya (atau merekamnya, jika belum dimulai) · Tekan dan tahan untuk merekam"</string>
+    <string name="iptv_calendar_forget_touch">"Ketuk: lupakan (Kalender kembali memilih salurannya sendiri)"</string>
+    <string name="iptv_gx_empty_search_touch">"Ketuk Grup di atas saluran, lalu Pencarian."</string>
+    <string name="iptv_settings_support_report_subtitle_touch">"Sejak aplikasi dibuka."</string>
+    <string name="nutube_hold_like_touch">"Tekan dan tahan komentar untuk menyukainya."</string>
+    <string name="home_rows_option_hold_page_touch">"Tekan dan tahan untuk halaman pertandingan"</string>
+    <string name="home_rows_option_hold_play_touch">"Tekan dan tahan untuk langsung memutar pertandingan"</string>
+    <string name="nutube_tab_order_hint_touch">"Ketuk tab untuk mengambilnya, lalu ketuk tempat tujuannya."</string>
+    <string name="mobile_more">"Lainnya"</string>
+    <string name="mobile_switch_profile">"Ganti Profil"</string>
+    <string name="mobile_move_hint_touch">Ketuk tempat tujuannya.</string>
+    <string name="mobile_order_hint_touch">Ketuk satu untuk mengambilnya, lalu ketuk tempat tujuannya.</string>
+    <string name="pip_size_sub_touch">Seberapa besar jendela kecil, untuk nuTube dan TV Langsung. Ketuk untuk melihat tombolnya: jeda, layar penuh, pindahkan, dan tutup.</string>
+</resources>

@@ -30,4 +30,13 @@
     <string name="iptv_pl_si_captions">Titrat</string>
     <string name="iptv_pl_si_buffered">E ngarkuar paraprakisht</string>
     <string name="iptv_pl_si_source">Burimi</string>
+    <string name="iptv_pl_no_channel">"Nuk ka kanal %1$s"</string>
+    <string name="iptv_pl_no_sources">"Nuk u gjet asnjë burim"</string>
+    <string name="iptv_pl_switching_source">"Po ndërrohet burimi…"</string>
+    <string name="iptv_pl_source_failed">"Ai burim nuk u luajt dot"</string>
+    <string name="iptv_pl_si_shape_ignored">"(raporti i figurës i transmetimit u shpërfill: thotë %1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(raporti i figurës i transmetimit)"</string>
+    <string name="iptv_pl_si_full_hd">"Full HD"</string>
+    <string name="iptv_pl_si_video">"Video"</string>
+    <string name="iptv_pl_si_audio">"Audio"</string>
 </resources>

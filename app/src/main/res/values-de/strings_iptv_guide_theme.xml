@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Runter: mehr lesen"</string>
+    <string name="iptv_gt_read_up">"▲  Hoch: zurück"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Hoch / runter zum Lesen"</string>
+    <string name="iptv_gt_kind_show">"Sendung"</string>
+    <string name="iptv_gt_recording">"Aufnahme"</string>
+    <string name="iptv_gt_hours_part">"%1$s Stunden"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d Liste"</item>
+        <item quantity="other">"%1$d Listen"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d von %2$d gewählt"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Verbinde dein Handy mit demselben WLAN wie den Fernseher.\n2. Scanne den Code mit der Handykamera.\n3. Füge die Webadresse des Logos ein und tippe auf „An TV senden“."</string>
+    <string name="iptv_gt_updating">"Live TV wird aktualisiert…"</string>
+    <string name="iptv_gt_from_time">"Ab %1$s"</string>
+    <string name="iptv_gt_live_time">"Live %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s hinter live"</string>
+    <string name="iptv_gt_key_back">"ZURÜCK"</string>
+    <string name="iptv_gt_key_switch_list">"Liste wechseln"</string>
+    <string name="iptv_gt_key_pick_list">"Liste wählen"</string>
+    <string name="iptv_gt_key_next_list">"nächste Liste"</string>
+    <string name="iptv_gt_key_games">"Spiele"</string>
+    <string name="iptv_gt_key_channels">"Sender"</string>
+    <string name="iptv_gt_key_game_info">"Spielinfo oder Sender wählen"</string>
+    <string name="iptv_gt_key_watch">"ansehen"</string>
+    <string name="iptv_gt_key_close_row">"Reihe schließen"</string>
+    <string name="iptv_gt_now_watching">"●  Läuft jetzt: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"%1$s kann gerade nicht abgespielt werden"</string>
+    <string name="iptv_gt_last_channel">"der letzte Sender"</string>
+    <string name="iptv_gt_no_time_zone">"„%1$s“ nennt keine Zeitzone, daher starten Wiederholungen evtl. zur falschen Zeit. Wähle sie unter „Catch-up-Zeitzone“ im Playlist-Menü in den Optionen"</string>
+    <string name="iptv_gt_mono">"Mono"</string>
+    <string name="iptv_gt_stereo">"Stereo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d Kan."</string>
+</resources>

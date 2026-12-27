@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Nustatyti šiam TV</string>
-    <string name="tv_setup_desc">Tikrina šį priedėlį, ekraną ir garso sistemą ir siūlo nustatymus.</string>
-    <string name="tv_setup_intro">Nuskaito, ką palaiko šis priedėlis, ekranas ir garso sistema, ir siūlo nustatymus, kiekvieną su priežastimi. Taikomi tik pasiūlymai, pagrįsti tuo, ką pavyko nuskaityti. Anuliavimas viską grąžina.</string>
-    <string name="tv_setup_checking">Tikrinamas šis TV…</string>
+    <string name="tv_setup_title">Nustatyti šiame įrenginyje</string>
+    <string name="tv_setup_desc">Tikrina šį įrenginį, ekraną ir garso sistemą ir siūlo nustatymus.</string>
+    <string name="tv_setup_intro">Nuskaito, ką palaiko šis įrenginys, ekranas ir garso sistema, ir siūlo nustatymus, kiekvieną su priežastimi. Taikomi tik pasiūlymai, pagrįsti tuo, ką pavyko nuskaityti. Anuliavimas viską grąžina.</string>
+    <string name="tv_setup_checking">Tikrinamas šis įrenginys…</string>
     <string name="tv_setup_fact_memory">Atmintis: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekranas: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Jūsų pasirinkimas</string>
     <string name="tv_setup_check_yourself">Patikrinkite patys</string>
     <string name="tv_setup_apply_title">Taikyti visus pasiūlymus</string>
-    <string name="tv_setup_apply_none">Viskas jau atitinka šį TV.</string>
+    <string name="tv_setup_apply_none">Viskas jau atitinka šį įrenginį.</string>
     <string name="tv_setup_undo_title">Anuliuoti</string>
     <string name="tv_setup_undo_subtitle">Grąžina nustatymus, kuriuos pakeitė paskutinis Taikyti visus.</string>
     <string name="tv_setup_recheck_title">Tikrinti vėl</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Šis ekranas siūlo tik %1$s Hz, todėl perjungimas nieko neduoda, bet gali išjungti vaizdą.</string>
     <string name="tv_setup_live_afr_title">Kadrų dažnio derinimas (Live TV)</string>
     <string name="tv_setup_res_title">Skiriamosios gebos derinimas</string>
-    <string name="tv_setup_res_choice">Nusprendžia, ar TV, ar šis priedėlis didina mažesnę raišką. Kas atrodo geriau, priklauso nuo Jūsų TV, todėl pasirinkimas Jūsų.</string>
+    <string name="tv_setup_res_choice">Nusprendžia, ar TV, ar šis įrenginys didina mažesnę raišką. Kas atrodo geriau, priklauso nuo Jūsų TV, todėl pasirinkimas Jūsų.</string>
     <string name="tv_setup_res_inert">Šis ekranas turi vieną raišką, todėl tai nieko neduoda.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Šis ekranas rodo Dolby Vision: Automatinis režimas konvertuoja Profile 7, kad jis būtų leidžiamas kaip Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">Garsas perduodamas per %1$s, kuris perneša originalius formatus. Priverstinis Dolby Digital tik sumažina kokybę.</string>
     <string name="tv_setup_ac3_unknown">Garsas neperduodamas per HDMI (arba negalima nuskaityti). Palikite įjungta tik jei naudojate optinį kabelį.</string>
     <string name="tv_setup_managed_title">Leisti programėlei nustatyti buferio dydį</string>
-    <string name="tv_setup_managed_reason">Dydis parinktas pagal šio priedėlio %1$s GB atmintį, kad jos niekada nepritrūktų.</string>
+    <string name="tv_setup_managed_reason">Dydis parinktas pagal šio įrenginio %1$s GB atmintį, kad jos niekada nepritrūktų.</string>
     <string name="tv_setup_large_title">Leisti didelį buferį</string>
-    <string name="tv_setup_large_small_box">Šis priedėlis turi %1$s GB atminties – per mažai dideliam buferiui.</string>
-    <string name="tv_setup_large_ok">Šis priedėlis turi %1$s GB atminties – pakanka bet kuriuo atveju.</string>
+    <string name="tv_setup_large_small_box">Šis įrenginys turi %1$s GB atminties – per mažai dideliam buferiui.</string>
+    <string name="tv_setup_large_ok">Šis įrenginys turi %1$s GB atminties – pakanka bet kuriuo atveju.</string>
     <string name="tv_setup_tunneling_title">Tunelinis atkūrimas</string>
     <string name="tv_setup_tunneling_reason">Kai kurie priedėliai su juo turi slinkties arba garso sinchronizavimo problemų, o to iš anksto nuskaityti negalima. Išjunkite, jei jų pastebite.</string>
     <plurals name="tv_setup_apply_count">
@@ -74,4 +74,13 @@
         <item quantity="many">%d pakeista</item>
         <item quantity="other">%d pakeista</item>
     </plurals>
+    <string name="best_match_title">"Geriausias atitikmuo"</string>
+    <string name="best_match_sub">"Ieško šaltinių vos atidarius kūrinio puslapį ir parenka geriausią šiame įrenginyje, kad būtų paruoštas, kai paspausite Leisti. Pasirinkimas rodomas po pavadinimu ir kaip „Leisti geriausią“ šaltinių sąrašo viršuje. Išjunkite, jei koks nors priedas ieškant prideda ar siunčia turinį."</string>
+    <string name="load_before_play_title">Įkelti prieš paleidžiant</string>
+    <string name="load_before_play_sub">Įkelia pirmąsias parinkto vaizdo įrašo sekundes, kol atidarytas kūrinio puslapis, kad paspaudus Leisti jis prasidėtų greičiau. Naudoja šiek tiek duomenų, net jei nepaleidžiate. Niekada per mobiliuosius duomenis.</string>
+    <string name="switch_sources_that_stop_title">"Keisti vis stringančius šaltinius"</string>
+    <string name="switch_sources_that_stop_sub">"Jei žiūrint šaltinis sustoja ar vis stringa, „Nuvio“ išbando kitus ir tęsia greitesniu nuo tos pačios vietos. Jei šaltinį pasirinkote patys, pirmiausia paklausia."</string>
+    <string name="source_stops_title">"Šis šaltinis vis stringa"</string>
+    <string name="source_stops_body">"Jis kraunasi per lėtai. Kitas šaltinis gali veikti sklandžiau, nuo tos pačios vietos."</string>
+    <string name="source_stopped_switched">"Ankstesnis šaltinis vis strigo. Leidžiamas kitas."</string>
 </resources>

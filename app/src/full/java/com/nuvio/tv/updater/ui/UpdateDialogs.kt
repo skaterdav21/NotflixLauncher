@@ -2,8 +2,8 @@
 
 package com.nuvio.tv.updater.ui
 
+import com.nuvio.tv.ui.components.skinCard
 import android.os.Build
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +24,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -88,8 +87,7 @@ internal fun UpdateReleaseNotesDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 380.dp)
-                    .clip(shape)
-                    .background(NuvioTheme.colors.BackgroundCard)
+                    .skinCard(shape, NuvioTheme.colors.BackgroundCard)
                     .drawWithContent {
                         drawContent()
                         val maxScroll = scrollState.maxValue.toFloat()

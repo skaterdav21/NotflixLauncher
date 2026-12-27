@@ -24,7 +24,8 @@ internal fun YouTubeViewModel.toRows(groups: List<MediaGroup>?): List<YtRow> =
  */
 internal fun YouTubeViewModel.orderedHomeRows(rows: List<YtRow>): List<YtRow> {
     val priority = listOf("recommended", "recently uploaded", "continue watching", "trending", "live", "music")
-    return rows.filterNot { row -> row.items.all { it.kind == YtKind.PLAYLIST } }.sortedBy { row ->
+    val hidden = NuTubeHiddenRows.matcher(context) // Fork: rows hidden from a card's menu (NuTubePins.kt)
+    return rows.filterNot { row -> row.items.all { it.kind == YtKind.PLAYLIST } || hidden(row.title) }.sortedBy { row ->
         val title = row.title.lowercase()
         priority.indexOfFirst { title.contains(it) }.let { if (it < 0) priority.size else it }
     }
@@ -34,6 +35,7 @@ internal fun YouTubeViewModel.orderedHomeRows(rows: List<YtRow>): List<YtRow> {
  * there are none left; so the first batch shows straight away, and the rest are added underneath as they come.
  */
 internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex.Observable<List<MediaGroup>>) {
+    reloadPage = { loadRows(label, source) }
     refreshHidden()
     loadJob?.cancel()
     currentGroup = null
@@ -60,7 +62,8 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                                     loading = false,
                                     grid = emptyList(),
                                     canLoadMore = false,
-                                    rows = if (label == YtTab.HOME.title) orderedHomeRows(rows) else rows
+                                    rows = if (label == YtTab.HOME.title) orderedHomeRows(rows)
+                                        else s.channel?.let { channelRows(rows, it.id) } ?: rows
                                 )
                             }
                             if (firstEver) {
@@ -73,7 +76,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                     } catch (e: Throwable) {
                         lastError = e
                         if (got) break // what's already shown stays
-                        if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+                        if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
                         if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
                     }
                 }
@@ -92,14 +95,22 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
         fetchDeArrow()
     }
 }
+/** Try again on a page that failed or came back empty: that page, not the tab under it (a search, a channel, a playlist). */
+internal fun YouTubeViewModel.retryPage() {
+    val again = reloadPage
+    val page = _state.value
+    if (page.subTitle == null || again == null) {
+        selectTab(page.tab)
+        return
+    }
+    _state.update { it.copy(loading = true, error = null) }
+    again()
+}
 /** The message for a feed that failed. The engine's "fromNullable" wording means it got nothing back, not a fault the viewer can act on. */
 internal fun YouTubeViewModel.friendlyLoadError(e: Throwable): String {
-    val message = e.message
-    return if (message != null && message.contains("fromNullable")) {
-        text(R.string.onetube_error_unavailable)
-    } else {
-        message ?: text(R.string.onetube_load_failed)
-    }
+    if (e.message?.contains("fromNullable") == true) return text(R.string.nutube_error_unavailable)
+    // The page says "check your connection" under this itself; exception text means nothing to the viewer.
+    return text(R.string.nutube_load_failed)
 }
 internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
     var last: Throwable? = null
@@ -108,7 +119,7 @@ internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
             return block()
         } catch (e: Throwable) {
             last = e
-            if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+            if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
             if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
         }
     }
@@ -118,6 +129,7 @@ internal fun YouTubeViewModel.rows(groups: List<MediaGroup>?): Feed =
     Feed.Rows(groups.orEmpty().map { YtRow(it.title.orEmpty(), toItems(it), it, it.nextPageKey != null) }.filter { it.items.isNotEmpty() })
 internal fun YouTubeViewModel.grid(group: MediaGroup?): Feed = if (group == null) Feed.Nothing else Feed.Grid(group)
 internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
+    reloadPage = { load(label, fetch) }
     refreshHidden()
     loadJob?.cancel()
     currentGroup = null
@@ -129,7 +141,10 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                 when (feed) {
                     Feed.Nothing -> _state.update { it.copy(loading = false) }
                     is Feed.Rows -> {
-                        _state.update { it.copy(loading = false, rows = feed.rows, grid = emptyList(), canLoadMore = false) }
+                        _state.update {
+                            val rows = it.channel?.let { c -> channelRows(feed.rows, c.id) } ?: feed.rows // Fork
+                            it.copy(loading = false, rows = rows, grid = emptyList(), canLoadMore = false)
+                        }
                         // The first lookup after the app starts is slow (YouTube's player scripts
                         // load then), so do it now, while you're still choosing.
                         feed.rows.firstOrNull()?.items?.firstOrNull { it.kind == YtKind.VIDEO }?.let { lookup(it) }
@@ -140,8 +155,9 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                             it.copy(
                                 loading = false,
                                 rows = emptyList(),
-                                grid = toItems(feed.group),
-                                canLoadMore = feed.group.nextPageKey != null
+                                grid = toItems(feed.group, it.shortsOnly),
+                                canLoadMore = feed.group.nextPageKey != null,
+                                subs = feed.subs
                             )
                         }
                     }
@@ -174,7 +190,7 @@ internal fun YouTubeViewModel.deArrowCached(item: YtItem): YtItem {
 internal fun YouTubeViewModel.fetchDeArrow() {
     if (!YouTubeSettings.deArrowTitles(context) && !YouTubeSettings.deArrowThumbnails(context)) return
     val s = _state.value
-    val ids = (s.rows.flatMap { it.items } + s.grid).mapNotNull { it.videoId }.filter { deArrowAsked.add(it) }.take(60)
+    val ids = (s.rows.flatMap { it.items } + s.subs?.relevant.orEmpty() + s.grid).mapNotNull { it.videoId }.filter { deArrowAsked.add(it) }.take(60)
     if (ids.isEmpty()) return
     viewModelScope.launch(Dispatchers.IO) {
         runCatching {
@@ -184,7 +200,8 @@ internal fun YouTubeViewModel.fetchDeArrow() {
                 _state.update { st ->
                     st.copy(
                         rows = st.rows.map { r -> r.copy(items = r.items.map { if (it.videoId == id) deArrowCached(it) else it }) },
-                        grid = st.grid.map { if (it.videoId == id) deArrowCached(it) else it }
+                        grid = st.grid.map { if (it.videoId == id) deArrowCached(it) else it },
+                        subs = st.subs?.let { p -> p.copy(relevant = p.relevant.map { if (it.videoId == id) deArrowCached(it) else it }) }
                     )
                 }
             }

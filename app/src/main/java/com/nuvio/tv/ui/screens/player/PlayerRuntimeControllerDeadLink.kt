@@ -21,11 +21,11 @@ private const val DEAD_LINK_TAG = "DeadLinkNextBest"
 
 /** The link that is playing stopped like a placeholder: offer the next best source instead of playing it on. */
 internal fun PlayerRuntimeController.showDeadLinkCard() {
-    _uiState.update { it.copy(deadLinkCardVisible = true) }
+    _uiState.update { it.copy(deadLinkCardVisible = true, deadLinkCardStops = false) }
 }
 
 internal fun PlayerRuntimeController.dismissDeadLinkCard() {
-    _uiState.update { it.copy(deadLinkCardVisible = false) }
+    _uiState.update { it.copy(deadLinkCardVisible = false, deadLinkCardStops = false) }
 }
 
 /**
@@ -34,6 +34,7 @@ internal fun PlayerRuntimeController.dismissDeadLinkCard() {
  * order. When none of the first few plays, the sources panel opens so the user can choose.
  */
 internal fun PlayerRuntimeController.playNextBestMatchAfterDeadLink() {
+    if (_uiState.value.deadLinkCardStops) return switchFromStoppingCard()
     dismissDeadLinkCard()
     val failedUrl = currentStreamUrl
     val failedAddonName = currentAddonName

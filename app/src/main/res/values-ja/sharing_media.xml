@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">音声と再生</string>
+    <string name="sharing_music_audio_quality">音質</string>
+    <string name="sharing_music_autoplay">自動再生</string>
+    <string name="sharing_music_skip_silence">無音をスキップ</string>
+    <string name="sharing_music_playback_speed">再生速度</string>
+    <string name="sharing_music_fade_seconds">曲の切り替え</string>
+    <string name="sharing_music_equalizer_preset">イコライザー</string>
+    <string name="sharing_music_prefer_addon_sources">アドオンのソースを優先</string>
+    <string name="sharing_media_downloads">ダウンロード</string>
+    <string name="sharing_music_download_quality">ダウンロード品質</string>
+    <string name="sharing_music_wifi_only_downloads">Wi-Fiのみ</string>
+    <string name="sharing_media_video_playback">動画の再生</string>
+    <string name="sharing_media_feed_and_layout">フィードとレイアウト</string>
+    <string name="sharing_media_tabs">タブ</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">ライブチャット</string>
+</resources>

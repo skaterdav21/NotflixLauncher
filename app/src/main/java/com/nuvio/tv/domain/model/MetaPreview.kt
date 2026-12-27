@@ -40,7 +40,11 @@ data class MetaPreview(
     val mdbListRatingOrder: List<String> = MDBListSettings.DEFAULT_RATING_ORDER,
     /** M57: origin of [imdbRating] for the label; old data and addon catalogs read as IMDB. */
     val ratingSource: RatingSource = RatingSource.IMDB,
-    val originalTitle: String? = null
+    val originalTitle: String? = null,
+    /** Why Discover picked this title, shown above its description. */
+    val discoverReason: String? = null,
+    val originalLanguage: String? = null,
+    val tmdbGenreIds: List<Int>? = null
 ) {
     val apiType: String
         get() = type.toApiString(rawType)

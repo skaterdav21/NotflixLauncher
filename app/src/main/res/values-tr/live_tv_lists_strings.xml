@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Kaydet</string>
+    <string name="live_tv_list_channels_title">"Liste kanalları"</string>
+    <string name="live_tv_list_channels_description">"Liste kanalı, işaretlediğin listelerdeki yapımları canlı TV gibi art arda oynatır. Diziler sonraki bölümden devam eder."</string>
+    <string name="live_tv_list_channel_new">"Yeni Liste Kanalı"</string>
+    <string name="live_tv_list_channel_edit">"Liste kanalını düzenle"</string>
+    <string name="live_tv_list_channel_name_hint">"Kanal adı (isteğe bağlı)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Bu kanaldaki listeler"</string>
+    <string name="live_tv_list_channel_loading_lists">"Listelerin aranıyor…"</string>
+    <string name="live_tv_list_channel_no_lists">"Liste bulunamadı. Kataloglu bir eklenti yükle veya bir koleksiyon oluştur."</string>
+    <string name="live_tv_list_channel_delete">"Kanalı sil"</string>
+    <string name="live_tv_list_channel_none">"Henüz liste kanalı yok"</string>
+    <string name="live_tv_list_channel_summary">"%1$d liste"</string>
+    <string name="live_tv_list_finding">"%1$s için yayın aranıyor…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox indiriyor: %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Bu kanal oynatılamadı: %1$s"</string>
 </resources>

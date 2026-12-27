@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Strani"</string>
+    <string name="button_mapper_page_discover">"Odkrij"</string>
+    <string name="button_mapper_page_calendar">"Koledar"</string>
+    <string name="button_mapper_page_sports">"Šport"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Posnetki"</string>
+    <string name="button_mapper_page_downloads">"Prenosi"</string>
+    <string name="button_mapper_page_collections">"Zbirke"</string>
+    <string name="button_mapper_open_page">"Odpri %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Stran Aplikacije"</string>
+    <string name="button_mapper_open_page_subtitle">"Odpri stran %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Odpri hitre nastavitve"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Odpre hitre nastavitve čez to, kar je na zaslonu</string>
+    <string name="button_mapper_open_google_home">"Odpri Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Odpre ploščo Google Home v hitrih nastavitvah (samo Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Skoči na Zdaj se predvaja"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Odpre, kar se predvaja: Glasbo, video nuTube ali aplikacijo, ki predvaja"</string>
+    <string name="button_mapper_background_audio_play_pause">"Predvajaj/ustavi zvok v ozadju"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Začasno ustavi ali nadaljuje, kar prikazuje kartica Zdaj se predvaja na strani Domov, tudi pod videom"</string>
+    <string name="button_mapper_open_recent_apps">"Odpri nedavne aplikacije"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Odpre Androidov zaslon nedavnih aplikacij (potreben je prevzem gumba Domov; nima ga vsak televizor)"</string>
+    <string name="button_mapper_page_music">"Glasba"</string>
+</resources>

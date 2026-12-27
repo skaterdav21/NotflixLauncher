@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"キャンセル"</string>
+    <string name="iptv_private_playlists_title">"このプロフィールのプレイリスト"</string>
+    <string name="iptv_private_playlists_shared_sub">"他のプロフィールと共有しています。「専用」を選ぶと、プレイリスト、ログイン情報、番組表がこのプロフィールだけのものになります。"</string>
+    <string name="iptv_private_playlists_own_sub">"プレイリスト、ログイン情報、番組表はこのプロフィールだけに表示され、共有のものは表示されません。"</string>
+    <string name="iptv_private_playlists_shared">"共有"</string>
+    <string name="iptv_private_playlists_own">"専用"</string>
+    <string name="iptv_private_playlists_to_own_message">"このプロフィールには、使用中に追加したプレイリストと番組表だけが表示されます。Live TVでもこの設定でも、他のプロフィールには表示されません。チャンネル番号、名前、番組表の対応付けは引き続き共有されます。"</string>
+    <string name="iptv_private_playlists_copy">"専用、共有のコピーから始める"</string>
+    <string name="iptv_private_playlists_empty">"専用、空の状態から始める"</string>
+    <string name="iptv_private_playlists_to_shared_message">"このプロフィールに再び共有プレイリストが表示されます。専用として追加したものは、引き続きこのプロフィールだけに残ります。"</string>
+    <string name="iptv_private_playlists_share">"共有プレイリストを使う"</string>
+</resources>

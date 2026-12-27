@@ -2,7 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -19,15 +19,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -39,18 +38,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
 import com.nuvio.tv.R
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.account.InputField
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
 
 @Composable
 fun DebugSettingsContent(
@@ -59,11 +57,19 @@ fun DebugSettingsContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showErrorDialog by remember { mutableStateOf(false) }
 
+    val debugListState = rememberLazyListState()
+    var samples by rememberSaveable { mutableStateOf(false) }
+    if (samples) {
+        ThemeSamplePage(onBack = { samples = false })
+        return
+    }
+
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
             text = stringResource(R.string.debug_title),
             style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.Secondary
+            color = NuvioTheme.colors.Secondary,
+            modifier = Modifier.spokenHeading()
         )
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -76,11 +82,10 @@ fun DebugSettingsContent(
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-        val debugListState = rememberLazyListState()
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = debugListState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(debugListState),
             contentPadding = PaddingValues(top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
@@ -99,6 +104,14 @@ fun DebugSettingsContent(
                     title = stringResource(R.string.debug_playback_error_title),
                     subtitle = stringResource(R.string.debug_playback_error_subtitle),
                     onClick = { showErrorDialog = true }
+                )
+            }
+
+            item(key = "debug_theme_samples") {
+                DebugActionCard(
+                    title = "Theme samples", // theme-check: ok: test builds only
+                    subtitle = "Every shared part in every theme", // theme-check: ok: test builds only
+                    onClick = { samples = true }
                 )
             }
 
@@ -190,27 +203,6 @@ fun DebugSettingsContent(
                     }
                 )
             }
-
-            // ── Manual Sign In ──
-            item(key = "debug_account_header") {
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-                Text(
-                    text = stringResource(R.string.debug_section_account),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(bottom = NuvioTheme.spacing.xs)
-                )
-            }
-
-            item(key = "debug_sign_in_card") {
-                DebugSignInCard(
-                    isLoading = uiState.signInLoading,
-                    result = uiState.signInResult,
-                    onSignIn = { email, password ->
-                        viewModel.onEvent(DebugSettingsEvent.SignIn(email, password))
-                    }
-                )
-            }
         }
         SettingsVerticalScrollIndicators(state = debugListState)
         }
@@ -232,22 +224,7 @@ fun DebugSettingsContent(
 
 @Composable
 private fun DebugProgressIndicatorCard() {
-    Card(
-        onClick = { },
-        modifier = Modifier.mobileTap(onClick = { }).fillMaxWidth(),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
-    ) {
+    NuvioRowCard(onClick = { }, modifier = Modifier.fillMaxWidth(), lift = true) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -302,26 +279,15 @@ private fun DebugToggleCard(
     checked: Boolean,
     onToggle: (Boolean) -> Unit
 ) {
-    Card(
+    NuvioRowCard(
         onClick = { onToggle(!checked) },
-        modifier = Modifier.notflixSettingsRowFocus("debug.toggle.$title", true) { onToggle(!checked) }.mobileTap(onClick = { onToggle(!checked) }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.notflixSettingsRowFocus("debug.toggle.$title", true) { onToggle(!checked) }
             .fillMaxWidth()
             .semantics {
                 role = Role.Switch
                 toggleableState = if (checked) ToggleableState.On else ToggleableState.Off
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -346,16 +312,7 @@ private fun DebugToggleCard(
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
 
-            Switch(
-                checked = checked,
-                onCheckedChange = null,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                    uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                    uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                )
-            )
+            NuvioSwitch(checked)
         }
     }
 }
@@ -366,25 +323,10 @@ private fun DebugActionCard(
     subtitle: String,
     onClick: () -> Unit
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = Modifier.notflixSettingsRowFocus("debug.action.$title", true, onClick).mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
-            .fillMaxWidth()
-            .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
+        modifier = Modifier.notflixSettingsRowFocus("debug.action.$title", true, onClick).fillMaxWidth(),
+        lift = true
     ) {
         Column(
             modifier = Modifier
@@ -411,30 +353,7 @@ private fun DebugDialogButton(
     text: String,
     onClick: () -> Unit
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-
-    Card(
-        onClick = onClick,
-        modifier = Modifier.notflixSettingsRowFocus("debug.button.$text", true, onClick).mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
-            .fillMaxWidth()
-            .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
-        scale = CardDefaults.scale(focusedScale = 1.0f)
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = NuvioTheme.spacing.md, horizontal = NuvioTheme.spacing.lg),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-    }
+    NuvioActionButton(text = text, onClick = onClick, modifier = Modifier.notflixSettingsRowFocus("debug.button.$text", true, onClick).fillMaxWidth())
 }
 
 @Composable
@@ -483,65 +402,6 @@ private fun DebugGenerateLibraryCard(
                 val count = countText.replace(Regex("[^0-9]"), "").toIntOrNull()
                 if (!isLoading && count != null && count > 0) {
                     onGenerate(count)
-                }
-            }
-        )
-    }
-}
-
-@Composable
-private fun DebugSignInCard(
-    isLoading: Boolean,
-    result: String?,
-    onSignIn: (email: String, password: String) -> Unit
-) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(NuvioTheme.spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.debug_manual_signin_title),
-            style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary
-        )
-        Text(
-            text = stringResource(R.string.debug_manual_signin_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextSecondary
-        )
-
-        InputField(
-            value = email,
-            onValueChange = { email = it },
-            placeholder = stringResource(R.string.debug_email_placeholder),
-            keyboardType = KeyboardType.Email
-        )
-
-        InputField(
-            value = password,
-            onValueChange = { password = it },
-            placeholder = stringResource(R.string.debug_password_placeholder),
-            isPassword = true
-        )
-
-        if (result != null) {
-            Text(
-                text = result,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (result.startsWith("Failed")) NuvioTheme.colors.Error else NuvioTheme.colors.Secondary
-            )
-        }
-
-        DebugDialogButton(
-            text = if (isLoading) stringResource(R.string.debug_signing_in) else stringResource(R.string.debug_sign_in),
-            onClick = {
-                if (!isLoading && email.isNotBlank() && password.isNotBlank()) {
-                    onSignIn(email.trim(), password)
                 }
             }
         )

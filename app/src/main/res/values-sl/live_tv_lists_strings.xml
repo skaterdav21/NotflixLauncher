@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Shrani</string>
+    <string name="live_tv_list_channels_title">"Kanali s seznamov"</string>
+    <string name="live_tv_list_channels_description">"Kanal s seznama predvaja naslove z izbranih seznamov enega za drugim, kot televizija v živo. Pri serijah se predvaja naslednja epizoda."</string>
+    <string name="live_tv_list_channel_new">"Nov kanal s seznama"</string>
+    <string name="live_tv_list_channel_edit">"Uredi kanal s seznama"</string>
+    <string name="live_tv_list_channel_name_hint">"Ime kanala (neobvezno)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Seznami na tem kanalu"</string>
+    <string name="live_tv_list_channel_loading_lists">"Iskanje vaših seznamov…"</string>
+    <string name="live_tv_list_channel_no_lists">"Ni najdenih seznamov. Namestite dodatek s katalogi ali ustvarite zbirko."</string>
+    <string name="live_tv_list_channel_delete">"Izbriši kanal"</string>
+    <string name="live_tv_list_channel_none">"Kanalov s seznamov še ni"</string>
+    <string name="live_tv_list_channel_summary">"Št. seznamov: %1$d"</string>
+    <string name="live_tv_list_finding">"Iskanje pretoka za %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox prenaša %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Tega kanala ni bilo mogoče predvajati: %1$s"</string>
 </resources>

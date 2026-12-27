@@ -23,4 +23,9 @@
     <string name="iptv_recordings_watched">Visto</string>
     <string name="iptv_recordings_new">NOVO</string>
     <string name="iptv_recordings_breadcrumb">Gravações  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"E mais %d a gravar agora"</item>
+        <item quantity="many">"E mais %d a gravar agora"</item>
+        <item quantity="other">"E mais %d a gravar agora"</item>
+    </plurals>
 </resources>

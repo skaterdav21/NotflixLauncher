@@ -90,6 +90,21 @@ class PlaybackSettingsBackupTest {
         assertEquals(saved.toString(), roundtrip.toString())
     }
 
+    @Test fun `legacy aggressive mode is accepted on restore but not exported again`() {
+        val legacy = JSONObject()
+            .put(PlaybackSettingsBackup.AGGRESSIVE, entry("b", true))
+            .put(PlaybackSettingsBackup.TOLERANCE, entry("i", 500))
+
+        backup.validate(legacy)
+        backup.restoreFrom(legacy)
+
+        assertEquals(500, tolerance.value)
+        val saved = JSONObject()
+        backup.exportInto(saved, includeDefaults = true)
+        assertFalse(saved.has(PlaybackSettingsBackup.AGGRESSIVE))
+        assertEquals(500, saved.getJSONObject(PlaybackSettingsBackup.TOLERANCE).getInt("v"))
+    }
+
     @Test fun `malformed subtitle family changes none of the valid preceding settings`() {
         val malformed = JSONObject()
             .put(PlaybackSettingsBackup.ENABLED, entry("b", false))

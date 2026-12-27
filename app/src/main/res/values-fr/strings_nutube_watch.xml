@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Jamais"</string>
+    <string name="nutube_sb_ask_all">"Toujours"</string>
+    <string name="nutube_sb_ask_some">"%1$d sur %2$d"</string>
+    <string name="nutube_still_watching_never">"Désactivé"</string>
+    <string name="nutube_channel_subscribe">"S\'abonner"</string>
+    <string name="nutube_channel_pinned">"Épinglé"</string>
+    <string name="nutube_hidden_rows_none">"Aucun"</string>
+    <string name="nutube_channel_pin">"Épingler"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Autopromotion"</string>
+    <string name="nutube_sb_interaction">"Rappels de j\'aime et d\'abonnement"</string>
+    <string name="nutube_sb_intro">"Introductions"</string>
+    <string name="nutube_sb_outro">"Conclusions et écrans de fin"</string>
+    <string name="nutube_sb_preview">"Aperçus et récapitulatifs"</string>
+    <string name="nutube_sb_music_offtopic">"Parties sans musique"</string>
+    <string name="nutube_sb_filler">"Remplissage"</string>
+    <string name="nutube_sb_highlight">"Moment fort"</string>
+    <string name="nutube_sb_segment">"Segment"</string>
+    <string name="nutube_sb_skipped">"Passé : %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Aller au moment fort ?"</string>
+    <string name="nutube_sb_ask_title">"Demander avant de passer"</string>
+    <string name="nutube_sb_ask_sub">"Ces types affichent une carte qui passe quand vous appuyez sur OK. Les autres passent tout seuls."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Choisissez les types qui demandent d\'abord"</string>
+    <string name="nutube_sb_highlight_title">"Proposer d\'aller au moment fort"</string>
+    <string name="nutube_sb_highlight_sub">"Quand des spectateurs ont marqué le meilleur moment d\'une vidéo, les premières secondes affichent une carte qui y mène"</string>
+    <string name="nutube_still_watching_setting">"Demander si vous regardez toujours"</string>
+    <string name="nutube_still_watching_setting_sub">"Avant que la lecture automatique lance une autre vidéo, si aucun bouton n\'a été pressé pendant ce temps"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abonnés"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abonnés"</string>
+    <string name="nutube_channel_play_newest">"Lire la plus récente"</string>
+    <string name="nutube_channel_subscribed">"Abonné"</string>
+    <string name="nutube_channel_newest">"Dernière : %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Épinglée. Elle est dans la ligne Épinglées sous les onglets."</string>
+    <string name="nutube_channel_unpinned_toast">"Retirée de la ligne Épinglées"</string>
+    <string name="nutube_pinned_unpin">"Détacher"</string>
+    <string name="nutube_hide_row">"Masquer cette rangée"</string>
+    <string name="nutube_hide_row_desc">"« %1$s » ne s\'affichera plus sur l\'accueil"</string>
+    <string name="nutube_hide_row_toast">"Rangée masquée. Elle se rétablit dans Paramètres › nuTube › Rangées d\'accueil masquées."</string>
+    <string name="nutube_hidden_rows_title">"Rangées d\'accueil masquées"</string>
+    <string name="nutube_hidden_rows_sub">"Rangées masquées depuis le menu d\'une carte. Choisissez-en une pour l\'afficher de nouveau."</string>
+    <string name="nutube_hidden_rows_show">"Afficher de nouveau sur l\'accueil"</string>
+    <string name="nutube_upright_title">"Lire les vidéos à la verticale"</string>
+    <string name="nutube_upright_sub">"Sur un téléphone, la vidéo se lit en haut avec son titre en dessous, comme dans l\'appli YouTube. Tournez le téléphone pour le plein écran."</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Après %1$d heure"</item>
+        <item quantity="many">"Après %1$d heures"</item>
+        <item quantity="other">"Après %1$d heures"</item>
+    </plurals>
+    <string name="nutube_full_screen">"Plein écran"</string>
+    <string name="nutube_full_screen_exit">"Quitter le plein écran"</string>
+</resources>

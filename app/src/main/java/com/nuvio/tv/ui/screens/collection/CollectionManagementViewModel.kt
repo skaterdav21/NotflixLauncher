@@ -8,6 +8,7 @@ import com.nuvio.tv.core.sync.CollectionSyncService
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.ValidationResult
 import com.nuvio.tv.domain.model.Collection
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -326,7 +327,7 @@ class CollectionManagementViewModel @Inject constructor(
                         isLoadingImport = false,
                         importError = context.getString(
                             R.string.collections_import_failed_fetch_url,
-                            e.message ?: context.getString(R.string.error_unknown)
+                            plainError(context, e, context.getString(R.string.error_unknown))
                         )
                     )
                 }
@@ -396,7 +397,7 @@ class CollectionManagementViewModel @Inject constructor(
                         isLoadingImport = false,
                         importError = context.getString(
                             R.string.collections_import_failed_read_file,
-                            e.message ?: context.getString(R.string.error_unknown)
+                            plainError(context, e, context.getString(R.string.error_unknown))
                         )
                     )
                 }

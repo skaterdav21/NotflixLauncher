@@ -18,7 +18,9 @@ enum class AppsBackdropMode(val key: String) {
     /** The app's own artwork, blurred. */
     ARTWORK("artwork"),
     /** A picture of the user's own ([AppsRowBackdropStore.wallpaper]); the glow until one is chosen. */
-    CUSTOM("custom")
+    CUSTOM("custom"),
+    /** Nothing: Home's plain background. */
+    NONE("none")
 }
 
 /**

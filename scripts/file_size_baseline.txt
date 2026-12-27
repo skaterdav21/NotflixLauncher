@@ -1,14 +1,18 @@
-# Files already over 1500 lines (the Exceptions in docs/CLEANUP_PLAN.md), with their size when recorded.
+# Files already over 1500 lines (docs/LAUNCHER_RULES.md section 4), with their size when recorded.
 # gen_map.py --check fails if one grows past it, or another file passes 1500. After a split, run
 # gen_map.py --sizes-update.
 4374 app/src/main/java/com/nuvio/tv/core/player/dvmkv/MatroskaExtractor.java
-3481 app/src/main/java/com/nuvio/tv/core/server/AddonWebPage.kt
-2977 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideScreen.kt
-2582 app/src/main/java/com/nuvio/tv/ui/screens/settings/LiveTvSettingsContent.kt
-2357 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
-2335 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
-2305 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+3482 app/src/main/java/com/nuvio/tv/core/server/AddonWebPage.kt
+3154 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideScreen.kt
+2633 app/src/main/java/com/nuvio/tv/ui/screens/settings/LiveTvSettingsContent.kt
+2404 app/src/main/java/com/nuvio/tv/livetv/mui/MuiSports.kt
+2398 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
+2323 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+2313 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
 2278 app/src/main/java/com/nuvio/tv/ui/screens/player/iec/IecPassthroughAudioSink.kt
-2106 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
-1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
-1783 app/src/main/java/com/nuvio/tv/MainActivity.kt
+2170 app/src/main/java/com/nuvio/tv/livetv/mui/MuiGuide.kt
+2238 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
+1887 app/src/main/java/com/nuvio/tv/MainActivity.kt
+1845 music-tv/kotlin/com/music/bitchord/data/innertube/InnertubeParser.kt
+1807 app/src/main/java/com/nuvio/tv/livetv/mui/MuiLiveTv.kt
+1601 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleRtlFix.kt

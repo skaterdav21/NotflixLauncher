@@ -40,6 +40,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal val SettingsRowContentInset = 18.dp
 
@@ -134,7 +135,8 @@ internal fun SettingsSectionLabel(
             text = text.uppercase(),
             style = MaterialTheme.typography.labelMedium,
             letterSpacing = 1.2.sp,
-            color = NuvioTheme.colors.TextTertiary
+            color = NuvioTheme.colors.TextTertiary,
+            modifier = Modifier.spokenHeading()
         )
         if (!description.isNullOrBlank()) {
             Text(
@@ -201,22 +203,22 @@ internal fun SettingsResetButton(
     modifier: Modifier = Modifier,
     onFocused: () -> Unit = {}
 ) {
-    val flat = isFlatSettingsStyle()
+    val flat = settingsRowsAreSoft()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
-    Button(
+    Button( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = onClick,
         modifier = modifier.mobileTap(onClick = { onClick() }).onFocusChanged { if (it.isFocused) onFocused() },
         shape = ButtonDefaults.shape(shape = shape),
         colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.Background,
-            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Background
+            containerColor = NuvioTheme.colors.Inset,
+            focusedContainerColor = if (flat) settingsFocusFillColor() else NuvioTheme.colors.Inset
         ),
         border = if (flat) {
-            ButtonDefaults.border(border = Border.None, focusedBorder = Border.None)
+            ButtonDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(shape))
         } else {
             ButtonDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), // theme-check: ok: a Settings row, drawn in the chosen Settings style
                     shape = shape
                 )
             )

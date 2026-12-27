@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">அமைப்புகள்</string>
+    <string name="music_settings_applied">இசை பிளேயருக்குப் பயன்படுத்தப்பட்டது.</string>
+    <string name="music_latest_release">"சமீபத்திய வெளியீடு"</string>
+    <string name="music_about_artist">"கலைஞர் பற்றி"</string>
+    <string name="music_more_from">"%1$s வழங்கும் மேலும்"</string>
+</resources>

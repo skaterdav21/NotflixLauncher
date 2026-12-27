@@ -213,8 +213,8 @@
     <string name="detail_removed_from_library">Eltávolítva a könyvtárból</string>
     <string name="detail_episode_marked_watched">Epizód megjelölve megtekintettként</string>
     <string name="detail_episode_marked_unwatched">Epizód megjelölve nem megtekintettként</string>
-    <string name="detail_episode_marked_rewatched">Epizód megjelölve újranézettként</string>
-    <string name="detail_episode_marked_not_rewatched">Epizód megjelölve nem újranézettként</string>
+    <string name="detail_episode_marked_rewatched">Az epizód megjelölve újranézettként</string>
+    <string name="detail_episode_marked_not_rewatched">Az epizód újranézett jelölése eltávolítva</string>
     <string name="detail_rewatch_too_soon">A Simkl nem rögzítette ezt az újranézést: az epizódot kevesebb mint 48 órája nézted meg.</string>
     <string name="detail_rewatch_not_recorded">A Simkl nem rögzítette ezt az újranézést.</string>
     <string name="detail_lists_updated">Listák frissítve</string>
@@ -378,7 +378,7 @@
     <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
     <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Notflix a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
-    <string name="ambient_mode_subtitle">Borítóképek megjelenítése a katalógusaidból, amíg a TV tétlen</string>
+    <string name="ambient_mode_subtitle">Borítóképek a katalógusaidból vagy saját fotók, amíg a tévé tétlen</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
     <string name="ambient_mode_timeout">Indítás ennyi idő után</string>
     <string name="ambient_mode_timeout_subtitle">Mennyi idő elteltével induljon el az Ambient mód</string>
@@ -477,17 +477,14 @@
     <string name="settings_account">Fiók</string>
     <string name="settings_profiles">Profilok</string>
     <string name="settings_layout">Elrendezés</string>
-    <string name="settings_content_discovery">Tartalom és felfedezés</string>
+    <string name="settings_content_discovery">Tartalom &amp; Kiegészítők</string>
     <string name="settings_content_discovery_subtitle">Kiegészítők, bővítmények, katalógusok és felfedezési források</string>
     <string name="settings_content_discovery_addons_list_subtitle">Kiegészítők telepítése, eltávolítása és sorrendjük beállítása</string>
     <string name="settings_content_discovery_section_sources">Források</string>
-    <string name="settings_content_discovery_section_home">Kezdőlap</string>
     <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
-    <string name="tracking_accounts_title">Fiókok</string>
     <string name="tracking_accounts_subtitle">Követési szolgáltatások csatlakoztatása és kezelése</string>
     <string name="tracking_sources_title">Források</string>
     <string name="tracking_sources_subtitle">Válaszd ki, honnan töltse be a Notflix a könyvtáradat és a megtekintési állapotot. A lejátszási adatokat minden csatlakoztatott szolgáltatásnak elküldi.</string>
@@ -501,25 +498,25 @@
     <string name="tracking_simkl_anime_id_mal">MyAnimeList előnyben részesítése</string>
     <string name="tracking_simkl_anime_id_kitsu">Kitsu előnyben részesítése</string>
     <string name="tracking_simkl_anime_id_tvdb">TVDB előnyben részesítése</string>
-    <string name="settings_tracking_completion_title">Megtekintési küszöbérték</string>
-    <string name="settings_tracking_completion_subtitle">A lejátszás hány százalékánál kerüljön a cím megtekintettként megjelölésre. Ha elérhető, a stáblista jelölése az irányadó.</string>
+    <string name="settings_tracking_completion_title">Megtekintettnek jelölés határa</string>
+    <string name="settings_tracking_completion_subtitle">Ennyi százaléknyi lejátszás után számít megtekintettnek egy cím. Ha ismert a záró stáblista kezdete, az elsőbbséget élvez.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
     <string name="settings_tracking_rewatch_title">Újranézések követése</string>
-    <string name="settings_tracking_rewatch_subtitle">A több mint 2 napja befejezett címek ismételt megtekintését külön Simkl-újranézésként rögzíti, a folyamatban lévő újranézéseket pedig a Nézés folytatása sorban követi.</string>
+    <string name="settings_tracking_rewatch_subtitle">A több mint 2 napja befejezett címek ismételt megtekintéseit külön Simkl-újranézésként naplózza, a folyamatban lévőket pedig a Nézés folytatása sorban követi.</string>
     <string name="settings_tracking_rewatch_dialog_title">Újranézések követése</string>
-    <string name="settings_tracking_rewatch_dialog_subtitle">Az újranézésekhez Simkl PRO vagy VIP előfizetés kell, és csak a már befejezett címeknél jönnek létre.</string>
+    <string name="settings_tracking_rewatch_dialog_subtitle">Az újranézésekhez Simkl PRO vagy VIP előfizetés kell, és csak a már befejezett címekhez jönnek létre.</string>
     <string name="settings_tracking_rewatch_off">Ki</string>
-    <string name="settings_tracking_rewatch_off_subtitle">Az ismételt megtekintések nem kerülnek a Simklre, és a folyamatban lévő újranézések sem jelennek meg a Nézés folytatása sorban.</string>
+    <string name="settings_tracking_rewatch_off_subtitle">Nem naplózza az ismételt megtekintéseket a Simklben, és nem jeleníti meg az aktív újranézéseket a Nézés folytatása sorban.</string>
     <string name="settings_tracking_rewatch_semi">Félautomatikus</string>
-    <string name="settings_tracking_rewatch_semi_subtitle">Új újranézés indítása előtt egyszer rákérdez. Utána a további epizódok automatikusan rögzítődnek.</string>
+    <string name="settings_tracking_rewatch_semi_subtitle">Az újranézés indítása előtt egyszer rákérdez. Utána a hátralévő epizódokat automatikusan naplózza.</string>
     <string name="settings_tracking_rewatch_automatic">Automatikus</string>
-    <string name="settings_tracking_rewatch_automatic_subtitle">Automatikusan új újranézést indít, és rögzíti az ismételt megtekintést, valahányszor újra lejátszol egy befejezett címet.</string>
-    <string name="settings_tracking_rewatch_pro_title">Az újranézések követéséhez Simkl PRO vagy VIP előfizetés szükséges.</string>
-    <string name="settings_tracking_rewatch_pro_description">A Simkl csak Pro vagy VIP fiókoknál rögzíti az újranézéseket. A Simkl-fiókodon már meglévő újranézések akkor is megmaradnak, ha változik az előfizetésed.</string>
+    <string name="settings_tracking_rewatch_automatic_subtitle">Ha egy befejezett címet újra lejátszol, automatikusan elindítja az újranézést, és naplózza az ismételt megtekintéseket.</string>
+    <string name="settings_tracking_rewatch_pro_title">Az újranézések követéséhez Simkl PRO vagy VIP előfizetés kell.</string>
+    <string name="settings_tracking_rewatch_pro_description">A Simkl csak PRO vagy VIP fiókoknál rögzíti az újranézéseket. A Simkl-fiókodon már meglévő újranézések akkor is megmaradnak, ha előfizetést váltasz.</string>
     <string name="settings_tracking_rewatch_pro_upgrade">Előfizetés</string>
     <string name="settings_tracking_rewatch_pro_not_now">Most nem</string>
-    <string name="rewatch_prompt_title">Ezt a címet már befejezted.</string>
-    <string name="rewatch_prompt_subtitle">Elindítasz egy újranézést a Simklen?</string>
+    <string name="rewatch_prompt_title">Ezt a címet már végignézted.</string>
+    <string name="rewatch_prompt_subtitle">Elindítod az újranézést a Simklben?</string>
     <string name="rewatch_prompt_confirm">Igen</string>
     <string name="rewatch_prompt_dismiss">Nem</string>
     <string name="tracking_status_connected">Csatlakozva</string>
@@ -655,14 +652,12 @@
     <string name="advanced_remember_last_profile_subtitle">Indításkor a legutóbb kiválasztott profil nyílik meg</string>
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
-    <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
     <string name="account_stat_addons">kiegészítő</string>
     <string name="account_stat_plugins">bővítmény</string>
     <string name="account_stat_library">könyvtár</string>
     <string name="account_stat_progress">folyamatban</string>
     <string name="account_stat_watched">megtekintett</string>
     <string name="settings_integrations_section">Integrációk</string>
-    <string name="settings_integrations_section_subtitle">Elérhető integrációk kezelése</string>
     <string name="settings_tmdb_subtitle">Metaadat-bővítés beállításai</string>
     <string name="settings_mdblist_subtitle">Külső értékelési szolgáltatók</string>
     <string name="settings_animeskip_subtitle">Anime intró/outró átugrási időbélyegek</string>
@@ -957,7 +952,7 @@
     <string name="sub_font_serif">Talpas (serif)</string>
     <string name="sub_font_mono">Fix szélességű (monospace)</string>
     <string name="sub_font_import">Importálás telefonról</string>
-    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen a tévén maradnak.</string>
+    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen az eszközön maradnak.</string>
     <string name="sub_font_import_qr">Olvasd be a telefonoddal .ttf vagy .otf betűtípus hozzáadásához</string>
     <string name="sub_font_missing">A betűtípus nem érhető el ezen az eszközön. Helyette az alapértelmezett betűtípus látható.</string>
     <string name="sub_font_remove">%1$s eltávolítása</string>
@@ -1057,8 +1052,6 @@
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
     <string name="layout_section_content">Kezdőlap tartalma</string>
     <string name="layout_section_content_desc">A kezdőlapon és a keresőben megjelenő tartalmak vezérlése.</string>
-    <string name="layout_section_sidebar">Oldalsáv és navigáció</string>
-    <string name="layout_section_sidebar_desc">Az oldalsáv stílusa és a Felfedezés helye.</string>
     <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
     <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
     <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>
@@ -1239,7 +1232,7 @@
     <string name="layout_preset_pill">Kapszula</string>
     <string name="layout_card_width">Szélesség</string>
     <string name="layout_card_radius">Sarokkerekítés</string>
-    <string name="layout_reset_default">Visszaállítás alapértelmezettre</string>
+    <string name="layout_reset_default">Alaphelyzet</string>
     <string name="layout_custom">Egyéni</string>
     <string name="layout_custom_poster_title">Egyéni poszterforrás</string>
     <string name="layout_custom_poster_description">Adj meg egy külső szolgáltatásból származó poszter-URL-mintát. Ha egy helyőrzőnek nincs értéke egy adott címhez, a Notflix az eredeti posztert használja.</string>
@@ -1415,8 +1408,8 @@
     <string name="debrid_formatter_configure">Webes szerkesztő megnyitása</string>
     <string name="debrid_formatter_reset_title">Formázás visszaállítása</string>
     <string name="debrid_formatter_reset_subtitle">Alapértelmezett forrásformázás visszaállítása.</string>
-    <string name="debrid_format_server_results">Használat médiakiszolgálóknál</string>
-    <string name="debrid_format_server_results_description">A médiakiszolgálók találatait ezekkel a sablonokkal jeleníti meg a szokásos adatok helyett.</string>
+    <string name="debrid_format_server_results">Használat a médiakiszolgálóknál</string>
+    <string name="debrid_format_server_results_description">A médiakiszolgálók találatai a szokásos részletek helyett ezekkel a sablonokkal jelennek meg.</string>
     <string name="debrid_formatter_qr_instruction">Olvasd be ezt a QR-kódot a telefonodon a Debrid forrás beállításainak konfigurálásához.</string>
     <string name="settings_stream_badges_section">Fusion stílus</string>
     <string name="settings_stream_size_badges_title">Méretjelvények</string>
@@ -1576,13 +1569,6 @@
     <string name="debug_member_tier_two">Támogató+</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos lejátszó puffer diagnosztika küldése a logcat-be (alapértelmezés szerint kikapcsolva)</string>
-    <string name="debug_section_account">Fiók</string>
-    <string name="debug_manual_signin_title">Kézi bejelentkezés</string>
-    <string name="debug_manual_signin_subtitle">Bejelentkezés e-maillel és jelszóval (Supabase hitelesítés)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Jelszó</string>
-    <string name="debug_signing_in">Bejelentkezés...</string>
-    <string name="debug_sign_in">Bejelentkezés</string>
     <string name="debug_error_dialog_title">Lejátszási hiba</string>
     <string name="debug_error_dialog_subtitle">Hiba történt a lejátszás során.\n\nHiba: Szimulált teszthiba – ez nem valódi összeomlás. A forrás HTTP 503 (Service Unavailable) kódot küldött.</string>
     <string name="debug_dismiss">Bezárás</string>
@@ -1593,8 +1579,6 @@
     <string name="debug_generate_library_button">Generálás</string>
     <string name="debug_generating_library">Generálás...</string>
 
-    <string name="profile_title">Profilok</string>
-    <string name="profile_subtitle">Fiókhoz tartozó felhasználói profilok kezelése</string>
     <string name="profile_manage_button">Profilok kezelése</string>
     <string name="profile_manage_title">Profilok kezelése</string>
     <string name="profile_manage_subtitle">Válassz ki egy profilt szerkesztéshez, váltáshoz vagy új létrehozásához</string>
@@ -2173,17 +2157,7 @@
     <string name="account_sign_out_confirm_title">Kijelentkezel?</string>
     <string name="account_sign_out_confirm_subtitle">Újra be kell majd jelentkezned, hogy a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények szinkronizálódjanak ezen az eszközön.</string>
     <string name="account_error_signin_required">Előbb jelentkezz be egy fiókkal.</string>
-    <string name="account_signin_create_title">Bejelentkezés / Fiók létrehozása</string>
-    <string name="account_signin_create_desc">Használd az e-mail címed és jelszavad a bejelentkezéshez vagy új fiók létrehozásához.</string>
-    <string name="account_generate_sync_desc">Hozz létre egy kódot ezen az eszközön, hogy más eszközök csatlakozhassanak hozzá.</string>
-    <string name="account_enter_sync_desc">Kapcsold össze ezt az eszközt egy másikkal szinkronizációs kód segítségével.</string>
-    <string name="account_signed_in_as">Bejelentkezve mint</string>
-    <string name="account_generate_sync_signed_in_desc">Hozz létre egy kódot, hogy más eszközök is szinkronizálhassanak ezzel a fiókkal.</string>
-    <string name="account_unknown_device">Ismeretlen eszköz</string>
 
-    <string name="auth_signin_title">Bejelentkezés</string>
-    <string name="auth_signin_tv_disabled">Az e-mail és jelszó megadása TV-n le van tiltva. Folytasd a bejelentkezést QR-kóddal.</string>
-    <string name="auth_signin_qr_btn">Folytatás QR-kóddal</string>
     <string name="auth_email_hint">Jelentkezz be közvetlenül a saját üzemeltetésű szervereden lévő fiókkal.</string>
     <string name="auth_email_instruction">A folytatáshoz add meg az e-mail címed és a jelszavad.</string>
     <string name="auth_email_placeholder">E-mail cím</string>
@@ -2238,7 +2212,7 @@
     <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
     <string name="auth_qr_refresh">QR-kód frissítése</string>
     <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
-    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen a TV-n.</string>
+    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen az eszközön.</string>
     <string name="auth_qr_synced_data">Szinkronizált adataid</string>
     <string name="auth_qr_generating">QR-kód generálása...</string>
     <string name="auth_qr_unavailable">A QR-kód nem elérhető. Próbáld újra a frissítéssel.</string>
@@ -2248,25 +2222,7 @@
     <string name="auth_qr_terms_prefix">A regisztrációval / bejelentkezéssel elfogadom a</string>
     <string name="auth_qr_terms_link">Felhasználási feltételeket</string>
 
-    <string name="sync_generate_title">Szinkronizációs kód generálása</string>
-    <string name="sync_generate_subtitle">Hozz létre egy PIN-kódot a szinkronizációs kód védelméhez. Oszd meg a kódot más eszközökkel.</string>
-    <string name="sync_generate_code_label">A te szinkronizációs kódod</string>
-    <string name="sync_generate_instruction">Add meg ezt a kódot és a PIN-t a másik eszközön az összekapcsoláshoz.</string>
-    <string name="sync_generate_done">Kész</string>
-    <string name="sync_generate_pin_label">Válassz PIN-kódot (4-8 karakter)</string>
-    <string name="sync_generate_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_generate_generating">Generálás...</string>
-    <string name="sync_generate_code_btn">Kód generálása</string>
 
-    <string name="sync_claim_title">Eszköz összekapcsolása</string>
-    <string name="sync_claim_subtitle">Add meg a másik eszközről származó szinkronizációs kódot és PIN-t az összekapcsoláshoz.</string>
-    <string name="sync_claim_success">Eszköz összekapcsolva! A kiegészítők és bővítmények mostantól szinkronizálva lesznek.</string>
-    <string name="sync_claim_done">Kész</string>
-    <string name="sync_claim_code_label">Szinkronizációs kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_claim_linking">Összekapcsolás...</string>
 
     <string name="plugin_readonly_notice">Az elsődleges profil bővítményeit használod – ezek nem módosíthatók</string>
     <string name="plugin_repositories_section">Tárolók (%1$d)</string>
@@ -2349,13 +2305,7 @@
     <string name="update_latest_version">A legfrissebb verziót használod.</string>
     <string name="update_unknown_sources">A folytatáshoz engedélyezd a telepítést ismeretlen forrásokból.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Fiók</string>
     <string name="account_sign_in_description">Jelentkezz be a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények eszközök közötti szinkronizálásához. Ha a Trakt nincs csatlakoztatva, a könyvtár a Notflix Synccel szinkronizálódik, a megtekintési előrehaladáshoz pedig a Trakt és a Notflix Sync is használható.</string>
-    <string name="account_sync_code_title">Szinkronizációs kód</string>
-    <string name="account_sync_code_description">Szinkronizálás az eszközök között fiók létrehozása nélkül.</string>
-    <string name="account_linked_devices">Összekapcsolt eszközök (%1$d)</string>
-    <string name="account_no_linked_devices">Nincsenek összekapcsolt eszközök</string>
-    <string name="account_unlink">Leválasztás</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Epizódértékelések betöltése...</string>
@@ -2364,18 +2314,7 @@
     <string name="ratings_season_summary">%1$d. évad – %2$d rész</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Felfedezés</string>
-    <string name="discover_load_more">Továbbiak betöltése</string>
     <string name="discover_loading">Betöltés...</string>
-    <string name="discover_filter_type">Típus</string>
-    <string name="discover_filter_catalog">Katalógus</string>
-    <string name="discover_filter_genre">Műfaj</string>
-    <string name="discover_select_catalog">Választás</string>
-    <string name="discover_genre_default">Alapértelmezett</string>
-    <string name="discover_empty_no_catalog_title">Válassz katalógust</string>
-    <string name="discover_empty_no_catalog_subtitle">Válassz egy katalógust a böngészéshez</string>
-    <string name="discover_empty_no_content_title">Nincs tartalom</string>
-    <string name="discover_empty_no_content_subtitle">Próbálkozz másik műfajjal vagy katalógussal</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2397,7 +2336,6 @@
     <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
-    <string name="settings_rounded_ui">Lekerekített felület</string>
 
     <string name="update_waiting_for_stable">Amint megjelenik a következő stabil kiadás, megkapod</string>
     <string name="update_download_complete">A letöltés befejeződött. Telepítésre kész.</string>
@@ -2431,8 +2369,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">A Felfedezés ki van kapcsolva</string>
-    <string name="discover_disabled_subtitle">Engedélyezd a Felfedezést az Elrendezés beállításaiban</string>
 
     <!-- Library -->
 
@@ -2531,7 +2467,6 @@
     <string name="cd_emoji_option">Hangulatjel: %1$s</string>
     <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
-    <string name="cd_unlink">Leválasztás</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt logó</string>
     <string name="cd_trakt_qr">Trakt aktivációs QR-kód</string>
@@ -2545,7 +2480,6 @@
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
     <string name="cd_nuvio">Notflix</string>
 
-    <string name="debug_signin_success">Sikeres bejelentkezés</string>
     <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
     <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d elem hozzáadva a könyvtárhoz</string>
@@ -3216,7 +3150,7 @@
     <string name="playback_cache_info_free_disk">Szabad lemezterület: %1$s.</string>
     <string name="playback_cache_info_restart">Az új gyorsítótár korlát az alkalmazás újraindítása után lép érvénybe, ha módok/méretek között váltasz.</string>
     <string name="playback_cache_write_warning">A beépített tárhellyel rendelkező eszközökön az írás folyamatos, ami idővel növelheti a kopást.</string>
-    <string name="playback_reset_to_default">Visszaállítás alapértelmezettre</string>
+    <string name="playback_reset_to_default">Alaphelyzet</string>
     <string name="playback_net_custom">Egyéni hálózat</string>
     <string name="playback_net_custom_sub">Több párhuzamos kapcsolat használata a progresszív streamek letöltéséhez. Ha ki van kapcsolva, egyetlen kapcsolatot használ.</string>
     <string name="playback_net_parallel">Párhuzamos kapcsolatok</string>
@@ -3307,25 +3241,10 @@
     <string name="usenet_fallback">Automatikus Usenet-tartalék</string>
     <string name="usenet_fallback_description">Ha egy Usenet-stream hibát ad, a következő Usenet-források kipróbálása a beállított próbálkozási korlátig. A torrent- és egyéb streamek soha nem váltanak automatikusan.</string>
     <string name="random_episode_title">Véletlen lejátszás</string>
-    <string name="layout_random_episode_sub">Véletlen epizódok bármelyik sorozatból. Kikapcsolásával a véletlen lejátszás szünetel.</string>
-    <string name="random_episode_unwatched">Még nem látott epizódok</string>
-    <string name="random_episode_include_watched">Összes epizód</string>
-    <string name="random_episode_empty_subtitle">Nincsenek elérhető epizódok a véletlen lejátszáshoz.</string>
-    <string name="random_episode_caught_up">Minden epizódot megnéztél már. Válaszd az Összes epizód lehetőséget az újranézéshez.</string>
-    <string name="random_episode_loading">Epizódok betöltése...</string>
-    <string name="shuffle_starting">Véletlen lejátszás indítása...</string>
-    <string name="shuffle_choose_episodes">Válaszd ki, mely epizódok kerüljenek a véletlen lejátszásba.</string>
-    <string name="shuffle_preview_title">A kisorsolt epizód</string>
-    <string name="shuffle_play_episode">Epizód lejátszása</string>
-    <string name="shuffle_again">Másik epizód</string>
-    <string name="shuffle_only_episode">Ez az egyetlen epizód a kiválasztásodban.</string>
-    <string name="shuffle_artwork_hidden">A kép elrejtve, hogy ne árulja el az epizód tartalmát</string>
-    <string name="shuffle_stop">Véletlen lejátszás leállítása</string>
+    <string name="shuffle_stop">Keverés leállítása</string>
     <string name="shuffle_enabled_all">Véletlen lejátszás: be · Összes epizód</string>
     <string name="shuffle_enabled_unwatched">Véletlen lejátszás: be · Még nem látott epizódok</string>
     <string name="shuffle_disabled">Véletlen lejátszás: ki</string>
-    <string name="shuffle_save_failed">Nem sikerült frissíteni a véletlen lejátszást. Próbáld újra.</string>
-    <string name="shuffle_change_selection">Epizódok kiválasztása</string>
     <string name="shuffle_badge">Epizódok véletlen lejátszása bekapcsolva</string>
     <string name="autosync_setting_title">Feliratok automatikus időzítése</string>
     <string name="autosync_setting_description">A kiegészítőből kiválasztott feliratot a videó beágyazott feliratához időzíti.</string>
@@ -3335,7 +3254,7 @@
     <string name="autosync_tolerance_value">%1$d ms</string>
     <string name="autosync_thorough_title">Alaposabb feliratszinkronizálás</string>
     <string name="autosync_thorough_description">A pontosabb egyezésért további feliratokat és beágyazott sávokat is összehasonlít. Kikapcsolva hamarabb alkalmazza az első megbízható egyezést. Csak biztos egyezés esetén módosítja az időzítést.</string>
-    <string name="autosync_label_synced">Automatikusan szinkronizálva</string>
+    <string name="autosync_label_synced">Auto-szinkron</string>
     <string name="autosync_status_title">Automatikus szinkronizálás állapota</string>
     <string name="autosync_status_synced">Szinkronizálva</string>
     <string name="autosync_status_partial">Részben szinkronizálva</string>
@@ -3458,4 +3377,78 @@
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Felirat visszatekeréskor</string>
     <string name="sub_on_rewind_desc">Kikapcsolt feliratnál a legfeljebb egyperces visszaugrás megjeleníti őket, amíg vissza nem érsz oda, ahol voltál</string>
+    <string name="library_added_to_status">Hozzáadva: %1$s</string>
+    <string name="appearance_app_icon_launcher_colour">"A „LAUNCHER” követi az ikon színét"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Be: az indítóanimációban a LAUNCHER szó az ikon színeit veszi fel"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Ki: az indítóanimációban a LAUNCHER szó fehér"</string>
+    <string name="search_placeholder_live">"Csatornák és műsorok keresése"</string>
+    <string name="search_placeholder_on_demand">"Keresés az On Demand között"</string>
+    <string name="search_placeholder_live_on_demand">"Csatornák, műsorok és On Demand keresése"</string>
+    <string name="search_start_subtitle_live">"Írj be csatornanevet, számot vagy műsort"</string>
+    <string name="search_start_subtitle_on_demand">"Írd be egy film vagy sorozat címét"</string>
+    <string name="search_no_results_live">"Nincs ilyen csatorna vagy műsor"</string>
+    <string name="search_no_results_on_demand">"Nincs találat az On Demand között"</string>
+    <string name="search_no_results_live_on_demand">"Nincs ilyen csatorna, műsor vagy On Demand tartalom"</string>
+    <string name="music_downloads_channel_name">"Zeneletöltések"</string>
+    <string name="music_party_channel_name">"Zenés buli"</string>
+    <string name="music_settings_detail_hide_explicit">"A korhatáros jelölésű számok átugrása lejátszási listákban, véletlen lejátszásnál, rádióban és a sorban. Amit a forrás nem jelöl, az továbbra is szól."</string>
+    <string name="music_settings_hide_explicit">"Korhatáros számok elrejtése"</string>
+    <string name="player_zoom_both">"Zoom"</string>
+    <string name="player_zoom_height">"Magasság"</string>
+    <string name="player_zoom_position_horizontal">"Vízszintes pozíció"</string>
+    <string name="player_zoom_position_vertical">"Függőleges pozíció"</string>
+    <string name="player_zoom_remember">"Zoom megjegyzése műsoronként"</string>
+    <string name="player_zoom_remember_sub">"A következő epizód a beállított zoommal nyílik meg. A filmeknél is megjegyzi."</string>
+    <string name="player_zoom_reset">"Zoom visszaállítása"</string>
+    <string name="player_zoom_title">"Kézi zoom"</string>
+    <string name="player_zoom_unavailable_tunneling">"A kézi zoom nem érhető el, amíg a tunneling be van kapcsolva"</string>
+    <string name="player_zoom_width">"Szélesség"</string>
+    <string name="vod_downloads_title">"Letöltések"</string>
+    <string name="youtube_continue_unavailable">"Ez a YouTube-videó most nem nyitható meg."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Nézés folytatása a Kezdőlapon"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"A YouTube oldalon elkezdett videók külön sorban jelennek meg a Nuvio Kezdőlapján."</string>
+    <string name="ambient_mode_music_subtitle">"A képernyővédő elindulhat, miközben a háttérben zene szól"</string>
+    <string name="ambient_mode_music_title">"Képernyővédő zene közben"</string>
+    <string name="youtube_continue_watching">"Nézés folytatása - nuTube"</string>
+    <string name="youtube_continue_watching_video">"YouTube-videó"</string>
+    <string name="sub_libass_mode">"Libass renderelési mód"</string>
+    <string name="debrid_dialog_title">"Torbox API-kulcs"</string>
+    <string name="debrid_stream_min_quality_title">"Minimális minőség"</string>
+    <string name="player_mark_link_not_working">"Megjelölés halott linkként"</string>
+    <string name="player_mark_dead_title">"Megjelölöd halott linkként?"</string>
+    <string name="player_mark_dead_message">"Ez a link halottként lesz megjelölve ezen az eszközön. Kikerül a forráslistából, és a Legjobb minőség automatikus lejátszás ezentúl kihagyja. Ezen az eszközön nem vonható vissza."</string>
+    <string name="player_mark_dead_confirm">"Megjelölés"</string>
+    <string name="dead_link_title">"Ez a link nem működik"</string>
+    <string name="dead_link_body">"Ez a videó jóval rövidebb a vártnál, ezért helykitöltőnek tűnik. Többé nem lesz kiválasztva."</string>
+    <string name="dead_link_play_next_best">"Következő legjobb lejátszása"</string>
+    <string name="dead_link_keep_watching">"Tovább nézem"</string>
+    <string name="stream_play_best">Legjobb forrás  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Ehhez az eszközhöz választva: %1$s lejátszása</string>
+    <string name="stream_picked_speed">%1$s · internet kb. %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">legfeljebb 1080p</string>
+    <string name="stream_picked_and">%1$s és %2$s</string>
+    <string name="detail_finding_best_source">A legjobb forrás keresése…</string>
+    <string name="detail_ring_bell_long">Csengő bekapcsolása: új részek a kezdőlapon és a naptáradban</string>
+    <string name="poster_menu_ring_bell">Értesítés az új részekről</string>
+    <string name="hero_view_details">Részletek megtekintése</string>
+    <string name="cw_dialog_not_today">Ma nem</string>
+    <string name="cw_dialog_not_today_desc">Holnap visszakerül a kezdőlapra.</string>
+    <string name="search_still_searching">Még keresés folyik…</string>
+    <string name="search_looking_on_demand">On Demand filmjeid és sorozataid átnézése</string>
+    <string name="player_no_previous_video">Nincs előző videó</string>
+    <string name="player_no_next_video">Nincs következő videó</string>
+    <string name="setup_adb_connect_intro">Használd a párosítási címet és kódot a Fejlesztői beállítások → Vezeték nélküli hibakeresés → Eszköz párosítása párosítási kóddal menüből, majd csatlakozz a Vezeték nélküli hibakeresés főképernyőjén látható címmel (annak portja más). Lent a PORT helyére ezt a csatlakozási portot írd.</string>
+    <string name="setup_adb_wireless">Vezeték nélküli hibakeresés (Android 11 és újabb)</string>
+    <string name="setup_adb_network">Hálózati hibakeresés (régebbi tévék, sok Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Csatornák a kezdőlap soraiból, a gyűjteménymappákból és a könyvtárlistákból: egymás után játsszák le a címeket, mint az élő tévé</string>
+    <string name="home_poster_dialog_subtitle">Műveletek a címmel</string>
+    <string name="trakt_unaired_hidden">Elrejtve</string>
+    <string name="profile_pin_unlock_action">Feloldás</string>
+    <string name="subtitle_on">Be</string>
+    <string name="livetv_guide_filter_unknown_help">Kapcsold be a csatornaszűrőkben az Ismeretlen nyelvek is beállítást a nyelvjelölés nélküli adások megjelenítéséhez.</string>
+    <string name="settings_integrations_subtitle">A követőfiókjaid és a Nuvióval együttműködő szolgáltatások</string>
+    <string name="profile_subtitle">Fiókhoz tartozó felhasználói profilok kezelése</string>
+    <string name="profile_title">Profilok</string>
+    <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
+    <string name="settings_integration">Integrációk</string>
 </resources>

@@ -282,4 +282,17 @@
     <string name="usenet_sort_ties">Sortiraj preostale nerešene</string>
     <string name="usenet_sort_oldest">Najstarije prvo</string>
     <string name="usenet_filter_category">Kategorija</string>
+    <string name="usenet_user_agent_use_global">"Koristi globalno podešavanje"</string>
+    <string name="usenet_indexer_advanced_description">"Poklapanje naslova, kategorije, vremensko ograničenje i User-Agent vrednosti"</string>
+    <string name="usenet_user_agent_global">"Globalna postavka (%1$s)"</string>
+    <string name="usenet_indexer_search_user_agent_description">"Šalje se ovom indekseru za pretrage, provere mogućnosti i testove. Ostavite globalnu postavku osim ako indekser traži drugu."</string>
+    <string name="usenet_indexer_download_user_agent_description">"Šalje se pri preuzimanju NZB datoteka sa ovog indeksera. Ostavite globalnu postavku osim ako indekser traži drugu."</string>
+    <string name="usenet_indexer_movie_categories">"Kategorije filmova"</string>
+    <string name="usenet_indexer_tv_categories">"TV kategorije"</string>
+    <string name="usenet_indexer_categories_hint">"Brojevi Newznab kategorija, odvojeni zarezima. Ostavite prazno da se za filmove pretražuje %1$s, a za TV %2$s. Dodajte sopstvene kategorije indeksera ako neka izdanja svrstava van ovih."</string>
+    <string name="usenet_indexer_categories_invalid">"Unesite brojeve kategorija odvojene zarezima, na primer 2000,2100."</string>
+    <string name="usenet_indexer_timeout">"Vremensko ograničenje zahteva"</string>
+    <string name="usenet_indexer_timeout_description">"Koliko svaki zahtev ovom indekseru može da traje pre nego što se smatra neuspelim."</string>
+    <string name="usenet_indexer_timeout_default">"Podrazumevano (%1$d s)"</string>
+    <string name="usenet_seconds">"%1$d s"</string>
 </resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  למטה להמשך קריאה"</string>
+    <string name="iptv_gt_read_up">"▲  למעלה לחזרה"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  למעלה / למטה לקריאה"</string>
+    <string name="iptv_gt_kind_show">"תוכנית"</string>
+    <string name="iptv_gt_recording">"מקליט"</string>
+    <string name="iptv_gt_hours_part">"%1$s שעות"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"רשימה %1$d"</item>
+        <item quantity="two">"%1$d רשימות"</item>
+        <item quantity="many">"%1$d רשימות"</item>
+        <item quantity="other">"%1$d רשימות"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"נבחרו %1$d מתוך %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. חברו את הטלפון לאותה רשת Wi-Fi של הטלוויזיה.\n2. סרקו את הקוד עם מצלמת הטלפון.\n3. הדביקו את כתובת האינטרנט של הלוגו והקישו על שליחה לטלוויזיה."</string>
+    <string name="iptv_gt_updating">"מעדכן את השידור החי…"</string>
+    <string name="iptv_gt_from_time">"מ-%1$s"</string>
+    <string name="iptv_gt_live_time">"שידור חי %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s מאחורי השידור החי"</string>
+    <string name="iptv_gt_key_back">"חזרה"</string>
+    <string name="iptv_gt_key_switch_list">"החלפת רשימה"</string>
+    <string name="iptv_gt_key_pick_list">"בחירת רשימה"</string>
+    <string name="iptv_gt_key_next_list">"הרשימה הבאה"</string>
+    <string name="iptv_gt_key_games">"משחקים"</string>
+    <string name="iptv_gt_key_channels">"ערוצים"</string>
+    <string name="iptv_gt_key_game_info">"פרטי משחק או בחירת ערוץ"</string>
+    <string name="iptv_gt_key_watch">"צפייה"</string>
+    <string name="iptv_gt_key_close_row">"סגירת שורה"</string>
+    <string name="iptv_gt_now_watching">"●  צופים עכשיו: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"לא ניתן לנגן כעת את %1$s"</string>
+    <string name="iptv_gt_last_channel">"הערוץ האחרון"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" לא ציין את אזור הזמן שלו, ולכן שידורים חוזרים עלולים להתחיל בזמן שגוי. אפשר לבחור אותו תחת אזור זמן ל-Catch-up בתפריט רשימת ההשמעה בהגדרות"</string>
+    <string name="iptv_gt_mono">"מונו"</string>
+    <string name="iptv_gt_stereo">"סטריאו"</string>
+    <string name="iptv_gt_sound_channels">"%1$d ערוצים"</string>
+</resources>

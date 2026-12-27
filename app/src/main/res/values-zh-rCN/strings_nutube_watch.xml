@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"从不"</string>
+    <string name="nutube_sb_ask_all">"始终"</string>
+    <string name="nutube_sb_ask_some">"%1$d / %2$d"</string>
+    <string name="nutube_still_watching_never">"关闭"</string>
+    <string name="nutube_channel_pinned">"已固定"</string>
+    <string name="nutube_hidden_rows_none">"无"</string>
+    <string name="nutube_channel_pin">"固定"</string>
+    <string name="nutube_sb_sponsor">"赞助商"</string>
+    <string name="nutube_sb_selfpromo">"自我推广"</string>
+    <string name="nutube_sb_interaction">"点赞和订阅提醒"</string>
+    <string name="nutube_sb_intro">"片头"</string>
+    <string name="nutube_sb_outro">"片尾和结束画面"</string>
+    <string name="nutube_sb_preview">"预告和回顾"</string>
+    <string name="nutube_sb_music_offtopic">"非音乐部分"</string>
+    <string name="nutube_sb_filler">"填充内容"</string>
+    <string name="nutube_sb_highlight">"精彩片段"</string>
+    <string name="nutube_sb_segment">"片段"</string>
+    <string name="nutube_sb_skipped">"已跳过：%1$s"</string>
+    <string name="nutube_sb_jump_prompt">"跳到精彩片段？"</string>
+    <string name="nutube_sb_ask_title">"跳过前询问"</string>
+    <string name="nutube_sb_ask_sub">"这些类型会显示一张卡片，按 OK 时跳过。其余会自动跳过。"</string>
+    <string name="nutube_sb_ask_dialog_sub">"选择需要先询问的类型"</string>
+    <string name="nutube_sb_highlight_title">"提供跳到精彩片段"</string>
+    <string name="nutube_sb_highlight_sub">"当观众标记了视频的最佳部分时，开头几秒会显示一张可跳转到该处的卡片"</string>
+    <string name="nutube_still_watching_setting">"询问你是否仍在观看"</string>
+    <string name="nutube_still_watching_setting_sub">"在自动播放开始下一个视频之前，如果这么长时间没有按过任何按键"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s 位订阅者"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s 位订阅者"</string>
+    <string name="nutube_channel_play_newest">"播放最新"</string>
+    <string name="nutube_channel_subscribed">"已订阅"</string>
+    <string name="nutube_channel_newest">"最新：%1$s"</string>
+    <string name="nutube_channel_pinned_toast">"已固定。它在标签下方的“已固定”一栏中。"</string>
+    <string name="nutube_channel_unpinned_toast">"已从“已固定”一栏移除"</string>
+    <string name="nutube_pinned_unpin">"取消固定"</string>
+    <string name="nutube_hide_row">"隐藏此行"</string>
+    <string name="nutube_hide_row_desc">"“%1$s”不再显示在首页"</string>
+    <string name="nutube_hide_row_toast">"已隐藏该行。可从设置 › nuTube › 隐藏的首页行中恢复。"</string>
+    <string name="nutube_hidden_rows_title">"隐藏的首页行"</string>
+    <string name="nutube_hidden_rows_sub">"你从卡片菜单中隐藏的行。选择一个即可重新显示。"</string>
+    <string name="nutube_hidden_rows_show">"重新在首页显示"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="other">"%1$d 小时后"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"订阅"</string>
+    <string name="nutube_upright_title">"竖屏播放视频"</string>
+    <string name="nutube_upright_sub">"在手机上，视频在顶部播放，下方显示详情和相关视频，类似 YouTube 应用。横置手机或点按全屏按钮即可全屏。"</string>
+    <string name="nutube_full_screen">"全屏"</string>
+    <string name="nutube_full_screen_exit">"退出全屏"</string>
+</resources>

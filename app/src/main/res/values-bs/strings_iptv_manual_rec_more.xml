@@ -15,4 +15,8 @@
     <string name="iptv_mr_time_passed">To vrijeme je već prošlo. Odaberite kasniji dan ili vrijeme.</string>
     <string name="iptv_mr_bad_time">Nije se moglo pročitati \"%1$s\" kao vrijeme. Probajte 8:30 PM ili 20:30.</string>
     <string name="iptv_mr_set">Podesi</string>
+    <string name="iptv_mr_repeat_note">"Snima svake sedmice u ove dane dok to ne zaustaviš u Snimcima."</string>
+    <string name="iptv_mr_len_min">"%1$d min"</string>
+    <string name="iptv_mr_len_h">"%1$d h"</string>
+    <string name="iptv_mr_len_h_min">"%1$d h %2$d min"</string>
 </resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_player_err_refused">Leverantören nekade strömmen (HTTP %1$s): kontogränsen är nådd, kontot har gått ut eller är spärrat</string>
+    <string name="iptv_player_err_not_found">Strömmen hittades inte (HTTP 404). Prova ett annat strömformat i spellistans inställningar</string>
+    <string name="iptv_player_err_too_many">För många anslutningar på det här kontot (HTTP %1$s)</string>
+    <string name="iptv_player_err_server_error">Fel på leverantörens server (HTTP %1$s)</string>
+    <string name="iptv_player_err_not_sending">Leverantören skickar inte kanalen korrekt just nu</string>
+    <string name="iptv_player_err_unreachable">Det går inte att nå leverantören just nu</string>
+    <string name="iptv_player_err_no_stream">Leverantören har inte kanalens ström just nu</string>
+    <string name="iptv_player_err_protected">Kanalen är skyddad och kunde inte låsas upp</string>
+    <string name="iptv_player_err_cant_play">Den här enheten kunde inte spela kanalens bild eller ljud</string>
+    <string name="iptv_player_err_not_playing">Kanalen fungerar inte just nu</string>
+    <string name="iptv_player_err_ended">Strömmen avslutades</string>
+    <string name="iptv_player_err_catchup_nothing">Catch-up startade inte: leverantören skickade inget för det här programmet</string>
+    <string name="iptv_player_err_catchup_stopped">Leverantören slutade skicka programmet. Försök igen eller hoppa till ett annat ställe</string>
+    <string name="iptv_player_err_recording_stopped">Inspelningen slutade spelas</string>
+    <string name="iptv_player_err_addon_damaged">Tilläggets uppgifter om kanalen är skadade. Uppdatera spellistan.</string>
+    <string name="iptv_player_err_addon_no_link">%1$s har ingen länk just nu. Försök igen senare eller välj en annan kanal.</string>
+    <string name="iptv_player_err_addon_unreachable">Det gick inte att nå tillägget för %1$s. Om det är en app på den här enheten (som CNCVerse Bridge), öppna den och försök igen.</string>
+    <string name="iptv_player_err_addon_no_answer">Tillägget för %1$s svarade inte. Om det är en app på den här enheten (som CNCVerse Bridge), kontrollera att den är igång och försök igen.</string>
+    <string name="iptv_player_err_list_gone">Kanalen finns inte längre</string>
+    <string name="iptv_player_err_list_empty">Inga titlar kunde läsas in från dess listor</string>
+    <string name="iptv_player_err_list_no_stream">Ingen spelbar ström hittades för %1$s</string>
+    <string name="iptv_player_err_list_idle">Kanalen spelar inget</string>
+    <string name="iptv_player_err_source_not_ready">Källan är inte redo (inte cachad hos din debrid-tjänst)</string>
+</resources>

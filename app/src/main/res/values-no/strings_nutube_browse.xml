@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Alle</string>
+    <string name="nutube_search_videos">Videoer</string>
+    <string name="nutube_subs_all">Alle</string>
+    <string name="nutube_subs_az">A–Å</string>
+    <string name="nutube_subs_latest">Nyeste</string>
+    <string name="nutube_subs_latest_videos">Nyeste videoer</string>
+    <string name="nutube_subs_most_relevant">Mest relevante</string>
+    <string name="nutube_like">Lik</string>
+    <string name="nutube_video_actions">Videohandlinger, kommentarer og spillelister</string>
+    <string name="media_music_open_failed">Kunne ikke åpne Musikk. Prøv igjen.</string>
+    <string name="nutube_comment_likes">Likerklikk</string>
+    <string name="nutube_comment_liked">Du likte dette</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s svar</item>
+        <item quantity="other">%1$s svar</item>
+    </plurals>
+</resources>

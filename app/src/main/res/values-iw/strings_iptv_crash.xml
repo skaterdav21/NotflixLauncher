@@ -4,6 +4,7 @@
     <string name="iptv_crash_freeze_recovered">קפיאת הפעלת סרט שוחזרה</string>
     <string name="iptv_crash_slow_start">הפעלת סרט איטית</string>
     <string name="iptv_crash_stopped">Notflix Launcher נעצר</string>
-    <string name="iptv_crash_restart">הפעלה מחדש של האפליקציה</string>
+    <string name="iptv_crash_restart">הפעלה מחדש</string>
     <string name="iptv_crash_close">סגירה</string>
+    <string name="iptv_crash_how_to_send">"כדי לשלוח את הדוח: חברו את הטלפון לאותה רשת Wi-Fi כמו הטלוויזיה, סרקו את הקוד במצלמה, הקישו על העתקת דוח קצר והדביקו אותו בהודעה. אין Wi-Fi? צלמו את המסך הזה. גוללים בלמעלה/למטה."</string>
 </resources>

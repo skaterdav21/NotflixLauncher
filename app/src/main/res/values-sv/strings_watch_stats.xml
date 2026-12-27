@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Tittstatistik</string>
     <string name="watch_stats_entry_detail">Totaler för sedda och tittaktivitet per profil</string>
     <string name="watch_stats_track">Spåra tittaktivitet</string>
-    <string name="watch_stats_track_detail">Spara antal uppspelningar och tittid på den här TV:n för alla profiler. Av som standard.</string>
+    <string name="watch_stats_track_detail">Spara antal uppspelningar och tittid på den här enheten för alla profiler. Av som standard.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Kontrollerar profilåtkomst…</string>
     <string name="watch_stats_pin_required">PIN krävs</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Laddar statistik…</string>
     <string name="watch_stats_read_failed">Kunde inte ladda statistik.</string>
     <string name="watch_stats_watched_totals">Totalt sedda genom tiderna</string>
-    <string name="watch_stats_watched_detail">Från den här profilens sedda historik på den här TV:n. Historik från Trakt eller Simkl kan vara ofullständig här.</string>
+    <string name="watch_stats_watched_detail">Från den här profilens sedda historik på den här enheten. Historik från Trakt eller Simkl kan vara ofullständig här.</string>
     <string name="watch_stats_movies">Sedda filmer</string>
     <string name="watch_stats_episodes">Sedda avsnitt</string>
     <string name="watch_stats_shows">Sedda serier</string>
-    <string name="watch_stats_activity">Tittaktivitet på den här TV:n</string>
+    <string name="watch_stats_activity">Tittaktivitet på den här enheten</string>
     <string name="watch_stats_paused">Spårning är av. Tidigare spårad aktivitet finns fortfarande tillgänglig.</string>
     <string name="watch_stats_no_activity">Ingen tittaktivitet registrerad för den här perioden.</string>
     <string name="watch_stats_live_time">Live TV-tid</string>

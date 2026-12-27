@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">Ruaj</string>
+    <string name="live_tv_list_channels_title">"Kanale nga listat"</string>
+    <string name="live_tv_list_channels_description">"Një kanal nga listat luan titujt e listave që shënon, njërin pas tjetrit, si televizion i drejtpërdrejtë. Serialet luajnë episodin e radhës."</string>
+    <string name="live_tv_list_channel_new">"Kanal i ri nga listat"</string>
+    <string name="live_tv_list_channel_edit">"Ndrysho kanalin nga listat"</string>
+    <string name="live_tv_list_channel_name_hint">"Emri i kanalit (opsional)"</string>
+    <string name="live_tv_list_channel_lists_heading">"Listat në këtë kanal"</string>
+    <string name="live_tv_list_channel_loading_lists">"Po kërkohen listat e tua…"</string>
+    <string name="live_tv_list_channel_no_lists">"Nuk u gjet asnjë listë. Instalo një shtesë me katalogë ose krijo një koleksion."</string>
+    <string name="live_tv_list_channel_delete">"Fshi kanalin"</string>
+    <string name="live_tv_list_channel_none">"Ende nuk ka kanale nga listat"</string>
+    <string name="live_tv_list_channel_summary">"%1$d lista"</string>
+    <string name="live_tv_list_finding">"Po kërkohet një transmetim për %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox po shkarkon %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"Ky kanal nuk mund të luhej: %1$s"</string>
 </resources>

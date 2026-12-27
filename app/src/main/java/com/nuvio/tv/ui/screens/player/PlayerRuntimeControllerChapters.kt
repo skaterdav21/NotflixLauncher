@@ -110,7 +110,7 @@ internal fun PlayerRuntimeController.loadExoChapters() {
         val settings = playerSettingsDataStore.playerSettings.first()
         // Episodes always read them: a "Credits" chapter times the next-episode card (promoter, 28-11).
         val isEpisode = currentSeason != null && currentEpisode != null
-        if (!settings.exoChaptersEnabled && !skipIntroEnabled && !isEpisode) return@launch
+        if (!settings.exoChaptersEnabled && !skipIntroEnabled && !isEpisode && !needsWebhookChapters()) return@launch
         // Only probe for chapters if the container is Matroska/WebM.
         // This avoids the extra HTTP request for MP4, HLS, and other formats.
         val containerMime = _exoPlayer?.videoFormat?.containerMimeType

@@ -28,6 +28,7 @@ internal fun MatchFrameRate(
     pause: () -> Boolean = { false },
     resume: (Boolean) -> Unit = {}
 ) {
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) return // PhonePicture.kt
     val context = androidx.compose.ui.platform.LocalContext.current
     val activity = remember(context) {
         var c: android.content.Context? = context

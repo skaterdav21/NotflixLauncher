@@ -17,9 +17,6 @@
     <string name="iptv_player_watching">Tittar på</string>
     <string name="iptv_player_stops_playback_after">Stoppar uppspelningen efter</string>
     <string name="iptv_player_tv_guide">TV-guide</string>
-    <string name="iptv_player_no_channels_here_yet">Inga kanaler här än</string>
-    <string name="iptv_player_watching_caps">TITTAR</string>
-    <string name="iptv_player_clear">Rensa</string>
     <string name="iptv_player_close">Stäng</string>
     <string name="iptv_player_no_program_information">Ingen programinformation</string>
     <string name="iptv_player_no_program_information_for_this_channel">Ingen programinformation för den här kanalen</string>
@@ -27,12 +24,9 @@
     <string name="iptv_player_notice_pause_failed">Den här kanalen kunde inte spelas in för att pausa den, så den är tillbaka på live</string>
     <string name="iptv_player_notice_switched_same_game">%1$s fungerar inte just nu. Växlade till %2$s, som visar samma match.</string>
     <string name="iptv_player_notice_thumbs_paused">Sökminiatyrer pausade för att hålla uppspelningen smidig (lite minne)</string>
-    <string name="iptv_player_a11y_play">Spela upp</string>
-    <string name="iptv_player_a11y_pause">Pausa</string>
-    <string name="iptv_player_game">Match</string>
     <string name="iptv_player_a11y_sources">Källor</string>
-    <string name="iptv_player_a11y_pinned">Fäst</string>
-    <string name="iptv_player_a11y_bell">Ring i klockan</string>
-    <string name="iptv_player_a11y_bell_on">Klockan på</string>
     <string name="iptv_player_a11y_back">Tillbaka</string>
+    <string name="iptv_player_notice_torrent_only">"Titeln finns bara som peer-to-peer-torrent, vilket listkanaler inte kan spela än"</string>
+    <string name="iptv_player_live">"DIREKT"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

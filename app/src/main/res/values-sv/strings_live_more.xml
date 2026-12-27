@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">Ta bort från favoritkategorier</string>
+    <string name="live_category_favorite">Lägg till i favoritkategorier</string>
+    <string name="live_leagues_top">Toppligor</string>
+    <string name="live_leagues_international">Internationella och kontinentala cuper</string>
+    <string name="live_leagues_club_cups">Klubbcuper</string>
+    <string name="live_leagues_national">Landslagsturneringar</string>
+    <string name="live_leagues_domestic">Toppligor och inhemska cuper</string>
+    <string name="live_leagues_womens_football">Damfotboll</string>
+    <string name="live_leagues_all_mens">Alla herrtävlingar</string>
+    <string name="live_leagues_all_womens">Alla damtävlingar</string>
+    <string name="live_leagues_mens">Herrtävlingar</string>
+    <string name="live_leagues_womens">Damtävlingar</string>
+    <string name="live_leagues_hide_all">Dölj alla tävlingar</string>
+    <string name="live_leagues_show_all">Visa alla tävlingar</string>
+    <string name="live_in_the_bar">I fältet</string>
+    <string name="live_not_in_the_bar">Inte i fältet</string>
+    <string name="live_official_trailer">Officiell trailer</string>
+    <string name="live_next_event">NÄSTA EVENEMANG · %1$s</string>
+    <string name="live_showing_it">VISAR DET</string>
+    <string name="live_maybe_showing">KANSKE</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">Den här enheten saknar filväljare. Prova På den här enheten.</string>
+</resources>

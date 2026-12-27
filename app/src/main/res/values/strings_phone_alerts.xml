@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">What this device tells you about while Nuvio is closed.</string>
+    <string name="alerts_allow">Allow Notifications</string>
+    <string name="alerts_allow_sub">Nuvio looks for news every few hours. These choices stay on this device.</string>
+    <string name="alerts_blocked">Android is blocking Nuvio\'s notifications</string>
+    <string name="alerts_blocked_sub">Open Android\'s settings and allow them there.</string>
+    <string name="alerts_about">What to tell you about</string>
+    <string name="alerts_episodes_sub">When a new episode is out of a show whose bell you rang in Calendar.</string>
+    <string name="alerts_videos">New nuTube Videos</string>
+    <string name="alerts_videos_sub">From the channels you subscribe to.</string>
+    <string name="alerts_channels">nuTube Channels</string>
+    <string name="alerts_channels_sub">Pick the channels to hear about. None picked means all of them.</string>
+    <string name="alerts_channels_sign_in">Sign in to nuTube to pick channels.</string>
+    <string name="alerts_reminders_sub">Shows you set a reminder for, and games about to start.</string>
+    <string name="alerts_scores_sub">Goals and final scores of your teams. They can be a few minutes late while Nuvio is closed. Sports that score all the time, like basketball, send only the final score.</string>
+    <string name="alerts_scores_hidden">Off while Hide Scores is on in Sports settings.</string>
+    <string name="alerts_recordings">Recordings and Downloads</string>
+    <string name="alerts_recordings_sub">When one is finished or has failed.</string>
+    <string name="alerts_quiet">Quiet Hours</string>
+    <string name="alerts_quiet_sub">Notifications still arrive, without sound or vibration.</string>
+    <string name="alerts_quiet_from">Start</string>
+    <string name="alerts_quiet_to">End</string>
+    <string name="alerts_starts_at">Starts at %1$s</string>
+    <string name="alerts_new_episode">New episode: %1$s</string>
+    <string name="alerts_scored">%1$s scored</string>
+    <string name="alerts_final_score">Final score</string>
+    <string name="alerts_recording_done">Recording finished</string>
+    <string name="alerts_recording_failed">Recording failed</string>
+    <string name="alerts_download_done">Download finished</string>
+</resources>

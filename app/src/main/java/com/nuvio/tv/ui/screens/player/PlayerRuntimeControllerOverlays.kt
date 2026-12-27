@@ -115,7 +115,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
     pauseOverlayJob?.cancel()
 
     // nuTube videos have nothing for the pause screen to show but their title, so it stays off for them.
-    if (!_uiState.value.pauseOverlayEnabled || !hasRenderedFirstFrame || !userPausedManually || oneTubeVideoId() != null) {
+    if (!_uiState.value.pauseOverlayEnabled || !hasRenderedFirstFrame || !userPausedManually || nuTubeVideoId() != null) {
         _uiState.update { it.copy(showPauseOverlay = false) }
         return
     }

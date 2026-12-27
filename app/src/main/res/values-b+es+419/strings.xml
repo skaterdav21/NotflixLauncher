@@ -369,7 +369,7 @@
     <string name="appearance_launcher_artwork">Ilustración del launcher</string>
     <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Notflix en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras la TV está inactiva</string>
+    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos o tus propias fotos mientras la TV está inactiva</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con imágenes de fondo después de un período sin usar el control remoto</string>
     <string name="ambient_mode_timeout">Iniciar después de</string>
     <string name="ambient_mode_timeout_subtitle">Cuánto tiempo esperar antes de iniciar el modo ambiente</string>
@@ -468,14 +468,12 @@
     <string name="settings_account">Cuenta</string>
     <string name="settings_profiles">Perfiles</string>
     <string name="settings_layout">Diseño</string>
-    <string name="settings_content_discovery">Contenido y descubrimiento</string>
+    <string name="settings_content_discovery">Contenido &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catálogos y fuentes de descubrimiento</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrar repositorios y proveedores de streaming</string>
-    <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Notflix para tu Biblioteca y Continuar viendo.</string>
-    <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra los servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
     <string name="tracking_sources_subtitle">Elige de dónde obtiene Notflix tu biblioteca y el progreso de visualización. El scrobbling de reproducción se envía a todos los servicios conectados.</string>
@@ -643,14 +641,12 @@
     <string name="advanced_remember_last_profile_subtitle">Recordar el último perfil seleccionado al iniciar</string>
     <string name="confirm_exit_toast">Presiona Atrás nuevamente para salir</string>
     <string name="settings_debug">Depuración</string>
-    <string name="settings_account_section_subtitle">Estado de cuenta y sincronización</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">biblioteca</string>
     <string name="account_stat_progress">progreso</string>
     <string name="account_stat_watched">visto</string>
     <string name="settings_integrations_section">Integraciones</string>
-    <string name="settings_integrations_section_subtitle">Administrar integraciones disponibles</string>
     <string name="settings_tmdb_subtitle">Controles de enriquecimiento de metadatos</string>
     <string name="settings_mdblist_subtitle">Proveedores externos de calificaciones</string>
     <string name="settings_animeskip_subtitle">Marcas de tiempo para omitir intros/outros de anime</string>
@@ -943,7 +939,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monoespaciada</string>
     <string name="sub_font_import">Importar desde el teléfono</string>
-    <string name="sub_font_import_desc">Agrega una fuente .ttf o .otf de hasta 10 MB. Las fuentes importadas se guardan en este televisor.</string>
+    <string name="sub_font_import_desc">Agrega una fuente .ttf o .otf de hasta 10 MB. Las fuentes importadas se guardan en este dispositivo.</string>
     <string name="sub_font_import_qr">Escanea el código con tu teléfono para agregar una fuente .ttf o .otf.</string>
     <string name="sub_font_missing">La fuente no está disponible en este dispositivo. Se usará la fuente predeterminada.</string>
     <string name="sub_font_remove">Quitar %1$s</string>
@@ -1044,8 +1040,6 @@
     <string name="layout_hero_catalogs_sub">Selecciona uno o más catálogos para el contenido destacado.</string>
     <string name="layout_section_content">Contenido de Inicio</string>
     <string name="layout_section_content_desc">Controla lo que aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
-    <string name="layout_section_sidebar_desc">Estilo de la barra lateral y dónde aparece Descubrir.</string>
     <string name="layout_section_card_depth_desc">Iluminación de los bordes y brillo en las tarjetas de imágenes.</string>
     <string name="layout_section_custom_poster_desc">Usar imágenes de un servicio externo de pósters.</string>
     <string name="layout_collapse_sidebar">Contraer Barra Lateral</string>
@@ -1216,7 +1210,7 @@
     <string name="layout_preset_pill">Píldora</string>
     <string name="layout_card_width">Ancho</string>
     <string name="layout_card_radius">Radio de las Esquinas</string>
-    <string name="layout_reset_default">Restablecer a Predeterminado</string>
+    <string name="layout_reset_default">Restablecer</string>
     <string name="layout_custom">Personalizado</string>
 
 <!-- Custom Poster URL -->
@@ -1555,13 +1549,6 @@
     <string name="debug_member_tier_two">Colaborador+</string>
     <string name="debug_buffer_logs_title">Activar registros BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Genera diagnósticos periódicos del búfer del reproductor en logcat (desactivado de forma predeterminada)</string>
-    <string name="debug_section_account">Cuenta</string>
-    <string name="debug_manual_signin_title">Inicio de Sesión Manual</string>
-    <string name="debug_manual_signin_subtitle">Iniciar sesión con correo y contraseña (autenticación Supabase)</string>
-    <string name="debug_email_placeholder">Correo electrónico</string>
-    <string name="debug_password_placeholder">Contraseña</string>
-    <string name="debug_signing_in">Iniciando sesión\u2026</string>
-    <string name="debug_sign_in">Iniciar Sesión</string>
     <string name="debug_error_dialog_title">Error de Reproducción</string>
     <string name="debug_error_dialog_subtitle">Ocurrió un error durante la reproducción.\n\nError: Error simulado de prueba - esto no es un fallo real. La fuente devolvió HTTP 503 (Servicio no disponible).</string>
     <string name="debug_dismiss">Cerrar</string>
@@ -1572,8 +1559,6 @@
     <string name="debug_generate_library_button">Generar</string>
     <string name="debug_generating_library">Generando\u2026</string>
 
-    <string name="profile_title">Perfiles</string>
-    <string name="profile_subtitle">Administra los perfiles de usuario para esta cuenta</string>
     <string name="profile_manage_button">Administrar perfiles</string>
     <string name="profile_manage_title">Administrar perfiles</string>
     <string name="profile_manage_subtitle">Selecciona un perfil para editarlo, cambiarlo o crear uno nuevo</string>
@@ -2125,17 +2110,7 @@
     <string name="account_sign_out_confirm_title">¿Cerrar sesión?</string>
     <string name="account_sign_out_confirm_subtitle">Tendrás que iniciar sesión nuevamente para sincronizar la biblioteca, el progreso de visualización, addons y plugins en este dispositivo.</string>
     <string name="account_error_signin_required">Primero debes iniciar sesión con una cuenta.</string>
-    <string name="account_signin_create_title">Iniciar sesión / Crear cuenta</string>
-    <string name="account_signin_create_desc">Usa tu correo electrónico y contraseña para crear o iniciar sesión en tu cuenta.</string>
-    <string name="account_generate_sync_desc">Crea un código en este dispositivo para que otros dispositivos puedan vincularse a él.</string>
-    <string name="account_enter_sync_desc">Vincula este dispositivo a otro dispositivo usando un código de sincronización.</string>
-    <string name="account_signed_in_as">Sesión iniciada como</string>
-    <string name="account_generate_sync_signed_in_desc">Crea un código para que otros dispositivos puedan sincronizarse con esta cuenta.</string>
-    <string name="account_unknown_device">Dispositivo desconocido</string>
 
-    <string name="auth_signin_title">Iniciar sesión</string>
-    <string name="auth_signin_tv_disabled">La entrada de correo electrónico y contraseña en TV está deshabilitada. Continúa con el inicio de sesión mediante QR.</string>
-    <string name="auth_signin_qr_btn">Continuar con código QR</string>
     <string name="auth_email_hint">Inicia sesión directamente con la cuenta de tu servidor autoalojado.</string>
     <string name="auth_email_instruction">Ingresa tu correo electrónico y contraseña para continuar.</string>
     <string name="auth_email_placeholder">Correo electrónico</string>
@@ -2189,7 +2164,7 @@
     <string name="auth_qr_manual_instruction">O ve a %1$s e ingresa</string>
     <string name="auth_qr_refresh">Refrescar QR</string>
     <string name="auth_qr_continue_without_account">Continuar sin cuenta</string>
-    <string name="auth_qr_connected">Tu cuenta está conectada en este TV.</string>
+    <string name="auth_qr_connected">Tu cuenta está conectada en este dispositivo.</string>
     <string name="auth_qr_synced_data">Tus datos sincronizados</string>
     <string name="auth_qr_generating">Generando QR…</string>
     <string name="auth_qr_unavailable">QR no disponible. Refresca para reintentar.</string>
@@ -2199,25 +2174,7 @@
     <string name="auth_qr_terms_prefix">Al registrarme o iniciar sesión, acepto los</string>
     <string name="auth_qr_terms_link">Términos</string>
 
-    <string name="sync_generate_title">Generar Código de Sincronización</string>
-    <string name="sync_generate_subtitle">Crea un PIN para proteger tu código de sincronización. Comparte el código con tus otros dispositivos.</string>
-    <string name="sync_generate_code_label">Tu Código de Sincronización</string>
-    <string name="sync_generate_instruction">Ingresa este código y tu PIN en tu otro dispositivo para vincularlos.</string>
-    <string name="sync_generate_done">Listo</string>
-    <string name="sync_generate_pin_label">Elige un PIN (4-8 caracteres)</string>
-    <string name="sync_generate_pin_placeholder">Ingresar PIN</string>
-    <string name="sync_generate_generating">Generando…</string>
-    <string name="sync_generate_code_btn">Generar código</string>
 
-    <string name="sync_claim_title">Vincular Dispositivo</string>
-    <string name="sync_claim_subtitle">Ingresa el código de sincronización y el PIN de tu otro dispositivo para vincular este dispositivo.</string>
-    <string name="sync_claim_success">¡Dispositivo vinculado con éxito! Tus addons y plugins ahora se sincronizarán.</string>
-    <string name="sync_claim_done">Listo</string>
-    <string name="sync_claim_code_label">Código de Sincronización</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Ingresar PIN</string>
-    <string name="sync_claim_linking">Vinculando…</string>
 
     <string name="plugin_readonly_notice">Usando los plugins del perfil principal y no se pueden cambiar</string>
     <string name="plugin_repositories_section">Repositorios (%1$d)</string>
@@ -2300,13 +2257,6 @@
     <string name="update_latest_version">Estás usando la versión más reciente.</string>
     <string name="update_unknown_sources">Permite la instalación desde fuentes desconocidas para continuar.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Cuenta</string>
-    <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso, addons y plugins en todos tus dispositivos. La biblioteca y el progreso solo se sincronizan cuando Trakt no está conectado.</string>
-    <string name="account_sync_code_title">Código de Sincronización</string>
-    <string name="account_sync_code_description">Sincroniza en varios dispositivos sin crear una cuenta.</string>
-    <string name="account_linked_devices">Dispositivos Vinculados (%1$d)</string>
-    <string name="account_no_linked_devices">No hay dispositivos vinculados</string>
-    <string name="account_unlink">Desvincular</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Cargando calificaciones del episodio...</string>
@@ -2315,18 +2265,7 @@
     <string name="ratings_season_summary">Temporada %1$d - %2$d episodios</string>
 
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Descubrir</string>
-    <string name="discover_load_more">Cargar más</string>
     <string name="discover_loading">Cargando...</string>
-    <string name="discover_filter_type">Tipo</string>
-    <string name="discover_filter_catalog">Catálogo</string>
-    <string name="discover_filter_genre">Género</string>
-    <string name="discover_select_catalog">Seleccionar</string>
-    <string name="discover_genre_default">Predeterminado</string>
-    <string name="discover_empty_no_catalog_title">Selecciona un catálogo</string>
-    <string name="discover_empty_no_catalog_subtitle">Elige un catálogo para explorar</string>
-    <string name="discover_empty_no_content_title">No se encontró contenido</string>
-    <string name="discover_empty_no_content_subtitle">Prueba con un género o catálogo diferente</string>
 
     <!-- AddonManagerScreen -->
 
@@ -2344,7 +2283,6 @@
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Configuración</string>
     <string name="action_select">Seleccionar</string>
-    <string name="settings_rounded_ui">Interfaz redondeada</string>
 
     <string name="update_waiting_for_stable">Recibirás la próxima versión estable cuando esté disponible</string>
     <string name="update_download_complete">Descarga completa. Listo para instalar.</string>
@@ -2373,8 +2311,6 @@
     <!-- Sync screens -->
 
     <!-- Search -->
-    <string name="discover_disabled_title">Discover está desactivado</string>
-    <string name="discover_disabled_subtitle">Activa Discover en la configuración de búsqueda</string>
 
     <!-- Library -->
 
@@ -2473,7 +2409,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controles del tráiler</string>
     <string name="cd_seek_bar">Barra de búsqueda</string>
-    <string name="cd_unlink">Desvincular</string>
     <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Logo de Trakt</string>
     <string name="cd_trakt_qr">QR de activación de Trakt</string>
@@ -2487,7 +2422,6 @@
     <string name="cd_qr_login">Código QR de inicio de sesión</string>
     <string name="cd_nuvio">Notflix</string>
 
-    <string name="debug_signin_success">Inicio de sesión exitoso</string>
     <string name="debug_generate_description">Elemento generado para depuración %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Error: %1$s</string>
     <string name="debug_generate_library_result_added">Se agregaron %1$d elementos a la biblioteca</string>
@@ -3164,7 +3098,7 @@
     <string name="playback_cache_info_free_disk">Espacio libre disponible: %1$s.</string>
     <string name="playback_cache_info_restart">El nuevo límite de caché se aplicará tras reiniciar la aplicación al cambiar entre modos o tamaños.</string>
     <string name="playback_cache_write_warning">En dispositivos con almacenamiento interno, la actividad de escritura es constante y puede aumentar el desgaste con el tiempo.</string>
-    <string name="playback_reset_to_default">Restablecer valores predeterminados</string>
+    <string name="playback_reset_to_default">Restablecer</string>
     <string name="playback_net_custom">Red personalizada</string>
     <string name="playback_net_custom_sub">Usa múltiples conexiones paralelas para obtener transmisiones progresivas. Cuando está desactivado, se usa una sola conexión.</string>
     <string name="playback_net_parallel">Conexiones paralelas</string>
@@ -3266,25 +3200,10 @@
     <string name="usenet_fallback">Cambio automático a Usenet</string>
     <string name="usenet_fallback_description">Si falla una fuente de Usenet, prueba las siguientes fuentes de Usenet hasta alcanzar el límite de intentos configurado. Las fuentes Torrent y de otros tipos no cambian automáticamente.</string>
     <string name="random_episode_title">Aleatorio</string>
-    <string name="layout_random_episode_sub">Reproduce aleatoriamente episodios de cualquier serie. Desactivar esta opción pausa la reproducción aleatoria.</string>
-    <string name="random_episode_unwatched">Episodios no vistos</string>
-    <string name="random_episode_include_watched">Todos los episodios</string>
-    <string name="random_episode_empty_subtitle">No hay episodios disponibles para reproducir aleatoriamente.</string>
-    <string name="random_episode_caught_up">Has visto todos los episodios. Elige Todos los episodios para volver a verlos.</string>
-    <string name="random_episode_loading">Cargando episodios…</string>
-    <string name="shuffle_starting">Iniciando reproducción aleatoria…</string>
-    <string name="shuffle_choose_episodes">Elige qué episodios reproducir aleatoriamente.</string>
-    <string name="shuffle_preview_title">Tu episodio</string>
-    <string name="shuffle_play_episode">Reproducir episodio</string>
-    <string name="shuffle_again">Reproducir otro aleatoriamente</string>
-    <string name="shuffle_only_episode">Este es el único episodio de tu selección.</string>
-    <string name="shuffle_artwork_hidden">Imágenes ocultas para evitar spoilers</string>
-    <string name="shuffle_stop">Detener reproducción aleatoria</string>
+    <string name="shuffle_stop">Quitar aleatorio</string>
     <string name="shuffle_enabled_all">Aleatorio activado · Todos los episodios</string>
     <string name="shuffle_enabled_unwatched">Aleatorio activado · Episodios no vistos</string>
     <string name="shuffle_disabled">Aleatorio desactivado</string>
-    <string name="shuffle_save_failed">No se pudo actualizar la reproducción aleatoria. Inténtalo de nuevo.</string>
-    <string name="shuffle_change_selection">Elegir episodios</string>
     <string name="shuffle_badge">Reproducción aleatoria de episodios activada</string>
 
         <!-- Subtitle AutoSync -->
@@ -3296,7 +3215,7 @@
     <string name="autosync_tolerance_value">%1$d ms</string>
     <string name="autosync_thorough_title">Búsqueda exhaustiva de sincronización automática</string>
     <string name="autosync_thorough_description">Continúa comparando otros subtítulos y pistas integradas para encontrar una coincidencia más precisa antes de sincronizar. Cuando está desactivada, se utiliza antes la primera coincidencia sólida. Solo se aplican coincidencias confiables.</string>
-    <string name="autosync_label_synced">Sincronizado automáticamente</string>
+    <string name="autosync_label_synced">Autosincronizado</string>
     <string name="autosync_status_title">Estado de sincronización automática</string>
     <string name="autosync_status_synced">Sincronizado</string>
     <string name="autosync_status_not_needed">No es necesario</string>
@@ -3495,4 +3414,145 @@
     <string name="audio_autoplay_trailers_sub_direct_only">Reproduce los tráilers automáticamente en la ficha y al terminar. Requiere un complemento de metadatos que dé tráilers con enlace directo: esta versión no admite los de YouTube.</string>
     <string name="layout_autoplay_trailer_sub_direct_only">Reproduce un avance del título seleccionado cuando esté disponible. Requiere un complemento de metadatos que dé tráilers con enlace directo: esta versión no admite los de YouTube.</string>
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Reproduce el tráiler dentro del fondo ampliado cuando esté disponible. Requiere un complemento de metadatos que dé tráilers con enlace directo: esta versión no admite los de YouTube.</string>
+    <string name="cd_in_library">En tu biblioteca</string>
+    <string name="library_added_to_status">Agregado a %1$s</string>
+    <string name="settings_content_discovery_addons_list_subtitle">Instala, elimina y ordena tus addons</string>
+    <string name="settings_content_discovery_section_sources">Fuentes</string>
+    <string name="layout_hide_calendar">Ocultar calendario</string>
+    <string name="layout_hide_calendar_sub">Quita Calendario de la barra lateral.</string>
+    <string name="layout_show_premieres_in_cw">Mostrar estrenos en Seguir viendo</string>
+    <string name="layout_show_premieres_in_cw_sub">Muestra en Seguir viendo el primer episodio de las series nuevas de tu biblioteca.</string>
+    <string name="layout_show_library_badge">Mostrar la insignia «En tu biblioteca»</string>
+    <string name="layout_show_library_badge_sub">Marca los pósteres de los títulos de tu biblioteca con una insignia.</string>
+    <string name="stream_info_dolby_vision">Dolby Vision</string>
+    <string name="autosync_status_partial">Sincronización parcial</string>
+    <string name="autosync_status_disabled">Desactivada</string>
+    <string name="subtitle_sync_panel_title">Sincronización de subtítulos</string>
+    <string name="subtitle_sync_force_audio">Sincronizar con el audio</string>
+    <string name="subtitle_sync_force_audio_desc">Ignora los subtítulos integrados y sincroniza estos subtítulos con el diálogo.</string>
+    <string name="subtitle_sync_use_embedded">Sincronizar con los subtítulos integrados</string>
+    <string name="subtitle_sync_use_embedded_desc">Restablece la sincronización con los subtítulos del video.</string>
+    <string name="subtitle_sync_disable">Desactivar sincronización automática</string>
+    <string name="subtitle_sync_disable_desc">Mostrar estos subtítulos con su sincronización original</string>
+    <string name="subtitle_sync_enable">Activar sincronización automática</string>
+    <string name="subtitle_sync_enable_desc">Volver a sincronizar estos subtítulos</string>
+    <string name="subtitle_sync_stat_source">Sincronizado con</string>
+    <string name="subtitle_sync_source_embedded">Subtítulos integrados</string>
+    <string name="subtitle_sync_source_audio">Audio</string>
+    <string name="subtitle_sync_stat_offset">Desfase actual</string>
+    <string name="subtitle_sync_stat_offset_kept">Desfase medido (sin aplicar)</string>
+    <string name="subtitle_sync_stat_speed">Corrección de velocidad</string>
+    <string name="subtitle_sync_stat_segments">Segmentos con desfases distintos</string>
+    <string name="subtitle_sync_stat_coverage">Líneas coincidentes</string>
+    <string name="subtitle_sync_stat_user_delay">Tu desfase</string>
+    <string name="player_subtitles_turned_on">Subtítulos activados</string>
+    <string name="player_subtitles_turned_off">Subtítulos desactivados</string>
+    <string name="iptv_rec_rename_title">"Renombrar grabación"</string>
+    <string name="iptv_rec_rename">"Renombrar"</string>
+    <string name="iptv_rec_rename_hint">"Nombre de la grabación"</string>
+    <string name="iptv_rec_rename_saving">"Guardando…"</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" sigue el color del ícono"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Activado: la palabra LAUNCHER de la animación de inicio toma los colores del ícono"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Desactivado: la palabra LAUNCHER de la animación de inicio es blanca"</string>
+    <string name="search_placeholder_live">"Buscar canales y programas"</string>
+    <string name="search_placeholder_on_demand">"Buscar en On Demand"</string>
+    <string name="search_placeholder_live_on_demand">"Buscar canales, programas y On Demand"</string>
+    <string name="search_start_subtitle_live">"Escribe el nombre o número de un canal, o un programa"</string>
+    <string name="search_start_subtitle_on_demand">"Escribe el nombre de una película o serie"</string>
+    <string name="search_no_results_live">"No se encontraron canales ni programas"</string>
+    <string name="search_no_results_on_demand">"Sin resultados en On Demand"</string>
+    <string name="search_no_results_live_on_demand">"No se encontraron canales, programas ni contenido On Demand"</string>
+    <string name="nav_addons">"Addons"</string>
+    <string name="nav_movies">"Películas"</string>
+    <string name="nav_series">"Series"</string>
+    <string name="update_ignore">"Ignorar"</string>
+    <string name="playback_buffer_adaptive">"Límite de búfer adaptativo (experimental)"</string>
+    <string name="livetv_guide_filters">"Filtros de canales"</string>
+    <string name="livetv_guide_filtered">"Filtrado"</string>
+    <string name="livetv_guide_filter_language">"Idioma"</string>
+    <string name="livetv_guide_filter_listings">"Programación del proveedor"</string>
+    <string name="livetv_guide_filter_all">"Todo"</string>
+    <string name="livetv_guide_filter_unknown">"Idioma desconocido"</string>
+    <string name="livetv_guide_filter_include_unknown">"Incluir idiomas desconocidos"</string>
+    <string name="livetv_guide_filter_on">"Activado"</string>
+    <string name="livetv_guide_filter_off">"Apagado"</string>
+    <string name="livetv_guide_filter_has_listings">"Con programación"</string>
+    <string name="livetv_guide_filter_no_listings">"Sin programación"</string>
+    <string name="livetv_guide_filter_placeholder">"Solo nombre del canal o marcador"</string>
+    <string name="livetv_guide_filter_clear">"Borrar filtros"</string>
+    <string name="livetv_guide_dedicated_event">"Evento en vivo"</string>
+    <string name="livetv_guide_filter_checking">"Comprobando programación del proveedor…"</string>
+    <string name="livetv_guide_filter_unavailable">"La programación del proveedor no está disponible"</string>
+    <string name="livetv_guide_filter_empty">"Ningún canal coincide con estos filtros"</string>
+    <string name="livetv_guide_channel_name_schedule">"Del nombre del canal"</string>
+    <string name="livetv_guide_channel_name_estimated">"Del nombre del canal · fin estimado"</string>
+    <string name="iptv_recording_optimization">"Optimización de grabaciones"</string>
+    <string name="iptv_recording_optimization_off">"Apagado"</string>
+    <string name="iptv_recording_optimization_cancel">"Cancelar conversión HEVC"</string>
+    <string name="iptv_recording_optimization_heading">"Optimización de grabaciones"</string>
+    <string name="main_settings_search_title">"Buscar ajustes"</string>
+    <string name="main_settings_search_hint">"Escribe un nombre de ajuste o palabra clave"</string>
+    <string name="main_settings_search_empty">"No se encontraron configuraciones."</string>
+    <string name="music_downloads_channel_name">"Descargas de música"</string>
+    <string name="music_party_channel_name">"Fiesta musical"</string>
+    <string name="music_settings_detail_hide_explicit">"Omite las canciones marcadas como explícitas en playlists, modo aleatorio, radio y cola. Las que una fuente no marque se siguen reproduciendo."</string>
+    <string name="music_settings_hide_explicit">"Ocultar canciones explícitas"</string>
+    <string name="player_zoom_both">"Zoom"</string>
+    <string name="player_zoom_height">"Altura"</string>
+    <string name="player_zoom_position_horizontal">"Posición horizontal"</string>
+    <string name="player_zoom_position_vertical">"Posición vertical"</string>
+    <string name="player_zoom_remember">"Recordar el zoom de cada serie"</string>
+    <string name="player_zoom_remember_sub">"El siguiente episodio se abre con el zoom que ajustes. Las películas también se recuerdan."</string>
+    <string name="player_zoom_reset">"Restablecer zoom"</string>
+    <string name="player_zoom_title">"Zoom manual"</string>
+    <string name="player_zoom_unavailable_tunneling">"El zoom manual no está disponible con el tunneling activado"</string>
+    <string name="player_zoom_width">"Ancho"</string>
+    <string name="vod_downloads_title">"Descargas"</string>
+    <string name="youtube_continue_unavailable">"No se puede abrir este video de YouTube ahora mismo."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Seguir viendo en Inicio"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Muestra los videos que empezaste en la página de YouTube en su propia fila de la pantalla de inicio de Nuvio."</string>
+    <string name="ambient_mode_music_subtitle">"Permite que se active el protector de pantalla mientras suena música de fondo"</string>
+    <string name="ambient_mode_music_title">"Protector de pantalla con música"</string>
+    <string name="youtube_continue_watching">"Seguir viendo - nuTube"</string>
+    <string name="youtube_continue_watching_video">"Video de YouTube"</string>
+    <string name="sub_libass_mode">"Modo de renderizado libass"</string>
+    <string name="debrid_dialog_title">"Clave API de Torbox"</string>
+    <string name="debrid_stream_min_quality_title">"Calidad mínima"</string>
+    <string name="player_mark_link_not_working">"Marcar como enlace caído"</string>
+    <string name="player_mark_dead_title">"¿Marcar como enlace caído?"</string>
+    <string name="player_mark_dead_message">"Este enlace se marcará como caído en este dispositivo. Saldrá de la lista de fuentes y la reproducción automática en la mejor calidad lo omitirá a partir de ahora. No se puede deshacer en este dispositivo."</string>
+    <string name="player_mark_dead_confirm">"Marcar como caído"</string>
+    <string name="dead_link_title">"Este enlace no funciona"</string>
+    <string name="dead_link_body">"Este video es mucho más corto de lo que debería ser el título, así que parece un relleno. No se volverá a elegir."</string>
+    <string name="dead_link_play_next_best">"Reproducir la siguiente mejor"</string>
+    <string name="dead_link_keep_watching">"Seguir viendo"</string>
+    <string name="playback_buffer_adaptive_sub">"Reduce cuánto descarga ExoPlayer por adelantado en películas y episodios cuando hay poca memoria. Se aplica la próxima vez que abras la reproducción."</string>
+    <string name="livetv_guide_filter_language_help">"Usa las etiquetas de idioma de la playlist. La guía en inglés muestra un título de evento en inglés cuando está disponible y oculta los eventos dedicados con títulos claramente en otro idioma. Las demás señales sin etiqueta siguen la opción Incluir idiomas desconocidos."</string>
+    <string name="livetv_guide_filter_listings_help">"Revisa la guía de tu proveedor para las próximas 24 horas."</string>
+    <string name="livetv_guide_filter_empty_help">"Cambia o borra los Filtros de canales en el menú ⚙ de la guía para mostrar más canales."</string>
+    <string name="iptv_recording_optimization_note">"Comprime a HEVC las grabaciones nuevas terminadas en este dispositivo o USB. Esta opción se queda en este dispositivo. Puede perderse algo de detalle. Se ejecuta con la app abierta y la reproducción detenida. La pantalla permanece encendida durante la conversión. Requiere un codificador por hardware compatible y espacio libre temporal. Se conserva el original si la conversión no es compatible o no ahorra espacio. Las grabaciones en carpetas compartidas conservan su formato original."</string>
+    <string name="stream_play_best">Mejor fuente  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Elegida para este dispositivo: reproduce %1$s</string>
+    <string name="stream_picked_speed">%1$s · internet a unos %2$s Mbps</string>
+    <string name="stream_picked_up_to_1080p">hasta 1080p</string>
+    <string name="stream_picked_and">%1$s y %2$s</string>
+    <string name="detail_finding_best_source">Buscando la mejor fuente…</string>
+    <string name="detail_ring_bell_long">Activar la campana: nuevos episodios en Inicio y en tu calendario</string>
+    <string name="poster_menu_ring_bell">Avisar de nuevos episodios</string>
+    <string name="hero_view_details">Ver detalles</string>
+    <string name="cw_dialog_not_today">Hoy no</string>
+    <string name="cw_dialog_not_today_desc">Vuelve a Inicio mañana.</string>
+    <string name="search_still_searching">Seguimos buscando…</string>
+    <string name="search_looking_on_demand">Revisando tus películas y series de On Demand</string>
+    <string name="player_no_previous_video">No hay video anterior</string>
+    <string name="player_no_next_video">No hay video siguiente</string>
+    <string name="setup_adb_connect_intro">Usa la dirección y el código de vinculación de Opciones para desarrolladores → Depuración inalámbrica → Vincular dispositivo con código de vinculación y luego conéctate con la dirección de la pantalla principal de Depuración inalámbrica (su puerto es distinto). Reemplaza PORT abajo por ese puerto de conexión.</string>
+    <string name="setup_adb_wireless">Depuración inalámbrica (Android 11 y posteriores)</string>
+    <string name="setup_adb_network">Depuración por red (televisores antiguos, muchos Fire TV)</string>
+    <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en vivo</string>
+    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
+    <string name="profile_subtitle">Administra los perfiles de usuario para esta cuenta</string>
+    <string name="profile_title">Perfiles</string>
+    <string name="settings_account_section_subtitle">Estado de cuenta y sincronización</string>
+    <string name="settings_integration">Integraciones</string>
 </resources>

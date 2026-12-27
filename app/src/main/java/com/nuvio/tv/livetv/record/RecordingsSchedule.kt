@@ -2,17 +2,25 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.util.spokenHeading
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxSize
+import com.nuvio.tv.livetv.mui.muiGlowRoom
+import com.nuvio.tv.livetv.mui.muiGlowPadding
+import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.MuiLogo
+import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.pageCardShape
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -22,9 +30,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -32,18 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.flow.map
-import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -86,18 +89,16 @@ internal fun ScheduledByDay(
         }
     }
     LazyColumn(
+        Modifier.fillMaxSize().muiGlowRoom(),
         state = listState,
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp)
+        contentPadding = muiGlowPadding(bottom = 40.dp)
     ) {
         days.forEachIndexed { d, (dayStart, list) ->
             item(key = "day:$dayStart") {
-                LiveText(
-                    dayHeading(androidx.compose.ui.platform.LocalContext.current, dayStart),
-                    size = 15.sp,
-                    weight = FontWeight.Bold,
-                    color = NuvioTheme.colors.TextSecondary,
-                    modifier = Modifier.padding(top = if (d == 0) 0.dp else 14.dp, bottom = 2.dp)
+                MuiText(
+                    dayHeading(androidx.compose.ui.platform.LocalContext.current, dayStart), size = 16, strong = true,
+                    modifier = Modifier.spokenHeading().padding(start = 2.dp, top = if (d == 0) 0.dp else 10.dp, bottom = 2.dp),
                 )
             }
             items(list, key = { it.id }) { s ->
@@ -116,7 +117,8 @@ internal fun ScheduledByDay(
                             if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                             when (e.key) {
                                 Key.DirectionRight -> { jumpTo(d + 1); true }
-                                Key.DirectionLeft -> { jumpTo(d - 1); true }
+                                // On the first day Left leaves the list: that opens the side menu.
+                                Key.DirectionLeft -> if (d > 0) { jumpTo(d - 1); true } else false
                                 else -> false
                             }
                         },
@@ -139,42 +141,29 @@ private fun ScheduleRow(
     modifier: Modifier,
     onClick: () -> Unit
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(liveCorner())
-    val (bg, ring) = cardColors(focused)
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { e ->
-                if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onClick(); true } else false
+    val shape = pageCardShape(14.dp)
+    MuiFocusBox(
+        modifier.fillMaxWidth().onPreviewKeyEvent { e ->
+            if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onClick(); true } else false
+        },
+        shape = shape, row = true, onLong = onClick, onClick = onClick,
+    ) { focused ->
+        Row(
+            Modifier.fillMaxWidth().skinCard(shape, if (focused) Color.Transparent else Mui.Card).padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Box(Modifier.width(48.dp).height(72.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).background(Mui.LogoBg), contentAlignment = Alignment.Center) {
+                if (poster != null) AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                else MuiLogo(s.channel.logo, height = 28.dp, name = s.channel.name)
             }
-            .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-                onLongClick = onClick
-            )
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        PosterThumb(poster, s.channel.logo, "", Modifier.width(44.dp).aspectRatio(2f / 3f))
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LiveText(s.title + (s.episode?.let { "  ·  $it" } ?: ""), size = 16.sp, weight = FontWeight.SemiBold, marquee = focused)
-            LiveText("$times · $channel", size = 13.sp, color = colors.TextSecondary)
-            note?.let { LiveText(it, size = 12.sp, color = colors.TextTertiary) }
-        }
-        if (ruleBadge != null) {
-            Spacer(Modifier.width(12.dp))
-            Box(
-                Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary.copy(alpha = 0.16f))
-                    .padding(horizontal = 10.dp, vertical = 3.dp)
-            ) { LiveText(ruleBadge, size = 12.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary) }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                MuiText(listOfNotNull(s.title, s.episode).joinToString(" · "), size = 16, strong = true, marquee = focused)
+                MuiText("$times · $channel", size = 13, color = Mui.Text.copy(alpha = 0.9f))
+                note?.let { MuiText(it, size = 12, color = Mui.Dim) }
+            }
+            if (ruleBadge != null) Box(Modifier.skinCard(RoundedCornerShape(NuvioTheme.radii.xs), Mui.Raised).padding(horizontal = 7.dp, vertical = 3.dp)) {
+                MuiText(ruleBadge, size = 11, strong = true)
+            }
         }
     }
 }
@@ -189,10 +178,10 @@ private fun dayStartOf(ms: Long): Long = java.util.Calendar.getInstance().apply 
 /** "Today · Sat 21 Nov", "Tomorrow · Sun 22 Nov", else "Friday 27 Nov". */
 private fun dayHeading(c: android.content.Context, dayStart: Long): String {
     val noon = dayStart + 12 * 3_600_000L
-    val date = SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(noon))
+    val date = SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(noon))
     return when (dayOffset(noon)) {
         0L -> c.getString(R.string.iptv_recui_today_date, date)
         1L -> c.getString(R.string.iptv_recui_tomorrow_date, date)
-        else -> SimpleDateFormat("EEEE d MMM", Locale.getDefault()).format(Date(noon))
+        else -> SimpleDateFormat(datePattern("EEEEdMMM"), Locale.getDefault()).format(Date(noon))
     }
 }

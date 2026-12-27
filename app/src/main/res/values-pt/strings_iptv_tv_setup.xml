@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Configurar para esta TV"</string>
+    <string name="tv_setup_title">"Configurar para este dispositivo"</string>
     <string name="tv_setup_desc">"Verifica este aparelho, a tela e o sistema de som e sugere configurações."</string>
     <string name="tv_setup_intro">"Lê o que este aparelho, a tela e o sistema de som suportam e sugere configurações, cada uma com o motivo. Só as sugestões baseadas no que foi possível ler são aplicadas. Desfazer volta tudo como estava."</string>
-    <string name="tv_setup_checking">"Verificando esta TV…"</string>
+    <string name="tv_setup_checking">"Verificando este dispositivo…"</string>
     <string name="tv_setup_fact_memory">"Memória: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Tela: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Você decide"</string>
     <string name="tv_setup_check_yourself">"Verifique você"</string>
     <string name="tv_setup_apply_title">"Aplicar todas as sugestões"</string>
-    <string name="tv_setup_apply_none">"Tudo já combina com esta TV."</string>
+    <string name="tv_setup_apply_none">"Tudo já combina com este dispositivo."</string>
     <string name="tv_setup_undo_title">"Desfazer"</string>
     <string name="tv_setup_undo_subtitle">"Volta as configurações que o último Aplicar tudo mudou."</string>
     <string name="tv_setup_recheck_title">"Verificar de novo"</string>
@@ -72,4 +72,13 @@
         <item quantity="many">"%d alteradas"</item>
         <item quantity="other">"%d alteradas"</item>
     </plurals>
+    <string name="best_match_title">"Melhor resultado"</string>
+    <string name="best_match_sub">"Busca fontes assim que a página de um título abre e escolhe a melhor para este dispositivo, pronta quando você apertar Reproduzir. A escolha aparece sob o título e como Reproduzir a melhor no topo da lista de fontes. Desative se um addon adicionar ou baixar conteúdo quando é pesquisado."</string>
+    <string name="load_before_play_title">Carregar antes de reproduzir</string>
+    <string name="load_before_play_sub">Carrega os primeiros segundos do vídeo escolhido enquanto a página do título está aberta, para começar mais depressa quando prime Reproduzir. Usa alguns dados mesmo que não o reproduza. Nunca com dados móveis.</string>
+    <string name="switch_sources_that_stop_title">"Mudar as fontes que param constantemente"</string>
+    <string name="switch_sources_that_stop_sub">"Se uma fonte ficar parada ou parar constantemente enquanto vê, o Nuvio testa outras e continua com uma mais rápida a partir do mesmo ponto. Se escolheu a fonte, pergunta primeiro."</string>
+    <string name="source_stops_title">"Esta fonte para constantemente"</string>
+    <string name="source_stops_body">"Não carrega com rapidez suficiente. Outra fonte pode reproduzir melhor, a partir do mesmo ponto."</string>
+    <string name="source_stopped_switched">"A fonte anterior parava constantemente. A reproduzir outra."</string>
 </resources>

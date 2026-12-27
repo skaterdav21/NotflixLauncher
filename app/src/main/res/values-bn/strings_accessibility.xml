@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_seek_position">%2$s-এর মধ্যে %1$s</string>
+    <string name="a11y_picture_number">%2$dটির মধ্যে %1$d নম্বর ছবি</string>
+    <string name="a11y_list_position">%1$s, %3$dটির মধ্যে %2$d নম্বর</string>
+</resources>

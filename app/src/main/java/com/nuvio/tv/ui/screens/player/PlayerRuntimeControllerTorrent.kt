@@ -4,7 +4,9 @@ import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.core.torrent.TorrentState
 import com.nuvio.tv.core.torrent.torrentInitialLoadingProgress
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
@@ -67,7 +69,7 @@ internal fun PlayerRuntimeController.observeTorrentState() {
                     Log.e(TAG, "Torrent error: ${torrentState.message}")
                     _uiState.update {
                         it.copy(
-                            error = context.getString(R.string.player_error_torrent, torrentState.message),
+                            error = context.getString(R.string.player_error_torrent, plainMessage(context, torrentState.message, context.getString(R.string.error_unknown))),
                             showLoadingOverlay = false,
                             torrentBufferingMessage = null
                         )
@@ -216,7 +218,7 @@ internal fun PlayerRuntimeController.launchTorrentSourceStream(
                 it.copy(
                     error = context.getString(
                         R.string.player_error_failed_start_torrent,
-                        e.message ?: context.getString(R.string.error_unknown)
+                        plainError(context, e, context.getString(R.string.error_unknown))
                     ),
                     showLoadingOverlay = false,
                     loadingProgress = null

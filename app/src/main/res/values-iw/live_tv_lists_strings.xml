@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_tv_list_channel_save">שמירה</string>
+    <string name="live_tv_list_channels_title">"ערוצי רשימות"</string>
+    <string name="live_tv_list_channels_description">"ערוץ רשימה מנגן את הכותרים מהרשימות שסימנתם בזה אחר זה, כמו שידור חי. סדרות ממשיכות לפרק הבא."</string>
+    <string name="live_tv_list_channel_new">"ערוץ רשימה חדש"</string>
+    <string name="live_tv_list_channel_edit">"עריכת ערוץ רשימה"</string>
+    <string name="live_tv_list_channel_name_hint">"שם הערוץ (לא חובה)"</string>
+    <string name="live_tv_list_channel_lists_heading">"הרשימות בערוץ הזה"</string>
+    <string name="live_tv_list_channel_loading_lists">"מחפשים את הרשימות שלכם…"</string>
+    <string name="live_tv_list_channel_no_lists">"לא נמצאו רשימות. התקינו תוסף עם קטלוגים או צרו אוסף."</string>
+    <string name="live_tv_list_channel_delete">"מחיקת הערוץ"</string>
+    <string name="live_tv_list_channel_none">"אין עדיין ערוצי רשימות"</string>
+    <string name="live_tv_list_channel_summary">"%1$d רשימות"</string>
+    <string name="live_tv_list_finding">"מחפשים סטרים עבור %1$s…"</string>
+    <string name="live_tv_list_torbox_wait">"Torbox מוריד את %1$s…"</string>
+    <string name="live_tv_list_unavailable_reason">"לא ניתן לנגן את הערוץ הזה: %1$s"</string>
 </resources>

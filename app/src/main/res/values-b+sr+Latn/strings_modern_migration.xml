@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui_move_to_top">Premesti na vrh</string>
+    <string name="mui_move_to_bottom">Premesti na dno</string>
+    <string name="mui_checklist_keys">Levo: ništa · Desno: sve · Nazad: sačuvaj</string>
+    <string name="mui_cups">Kupovi</string>
+    <string name="mui_highlights_recaps">Najbolji trenuci i rezimei</string>
+    <string name="mui_league_hold_ok">Držite OK na ligi za njene opcije</string>
+    <string name="mui_where_to_watch">Gde gledati</string>
+    <string name="mui_trailers_highlights">Najave i najbolji trenuci</string>
+    <string name="mui_no_ufc_events">Još nema UFC događaja.</string>
+    <string name="mui_no_video_event">Još nema videa za ovaj događaj</string>
+    <string name="mui_none_of_channels">Nijedan vaš kanal još ne prikazuje ovo</string>
+    <string name="mui_top_bar">Gornja traka</string>
+    <string name="mui_top_bar_hint">OK dodaje dugme na traku ili ga uklanja. Držite OK na sportu u traci da ga pomerite.</string>
+    <string name="mui_remove_sport">Ukloni sport</string>
+    <string name="sports_row_remove_hint" formatted="true">Uklanja ga iz reda. Da ga vratite, pritisnite i držite „%1$s“.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s u gostima kod %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Nema tabele za %1$s</string>
+    <string name="sports_pick_day">Izaberi dan</string>
+    <string name="side_menu_apps_sub">Sve aplikacije na ovom uređaju</string>
+    <string name="side_menu_nutube_sub">YouTube: početna, pretplate, plejliste i pretraga</string>
+    <string name="side_menu_music_sub">YouTube Music: pesme, tekstovi, preuzimanja i vaša biblioteka</string>
+    <string name="side_menu_pinned_sub">Zakačena aplikacija. Olovka joj menja ime u meniju.</string>
+    <string name="touch_thumbs_sub">Dodirnite naslov da promenite ili obrišete ocenu</string>
+    <string name="touch_spoiler">Dodirnite da prikažete spojler.</string>
+    <string name="touch_ambient_sub">Ispuni ekran pozadinama kada ga neko vreme niko ne dodirne</string>
+    <string name="touch_profile_idle_sub">Vraća na izbor profila kada se Nuvio neko vreme ne koristi.</string>
+    <string name="mui_remove_from_top_bar">Ukloni iz gornje trake</string>
+    <string name="mui_unpin_league">Otkači %1$s</string>
+    <string name="mui_stop_following_league">Prestani da pratiš %1$s</string>
+    <string name="mui_pin_league">Zakači %1$s</string>
+    <string name="mui_league_off_hint">Uklanja ga iz Mojih sportova i Tabela</string>
+    <string name="mui_league_on_hint">Prikazuje ga u Mojim sportovima i Tabelama</string>
+    <string name="mui_league_from_team">%1$s dolazi od tima koji pratite</string>
+    <string name="mui_unfollow_team_hint">Prestanite da pratite tim da biste ga uklonili</string>
+    <string name="mui_no_league_matches">Nema utakmica: %1$s</string>
+    <string name="mui_league_unpinned">%1$s je otkačen</string>
+    <string name="mui_league_pinned">%1$s je zakačen</string>
+    <string name="mui_league_removed">%1$s je uklonjen</string>
+</resources>

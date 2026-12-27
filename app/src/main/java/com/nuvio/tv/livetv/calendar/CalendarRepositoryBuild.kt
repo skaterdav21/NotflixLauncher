@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.CancellationException
@@ -17,8 +19,8 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.CalendarBuildDeferred
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Candidate
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_MOVIES
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_SHOWS
-import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.readableColor
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
+import androidx.annotation.StringRes
 
 /** Shows looked up recently are left alone unless [force]. */
 internal suspend fun CalendarRepository.build(fetch: Boolean, force: Boolean = false): Unit = mutex.withLock {
@@ -32,7 +34,7 @@ internal suspend fun CalendarRepository.build(fetch: Boolean, force: Boolean = f
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (error: Exception) {
-        _state.value = _state.value.copy(loading = false, progress = null, problem = error.message)
+        _state.value = _state.value.copy(loading = false, progress = null, problem = error.message ?: error.javaClass.simpleName)
     }
 }
 internal suspend fun CalendarRepository.buildCheckpoint(force: Boolean) {
@@ -46,11 +48,26 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         autoShows.value = emptyList()
         baseEntries = emptyList()
         _state.value = CalendarState()
-        CalendarHomeFeed.publish(emptyList(), emptyList())
+        CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
         return
     }
-    val all = candidates()
+    var all = candidates()
     buildCheckpoint(force)
+    // Shows known only by their TMDB id: ask TMDB for the IMDb id (once, kept), then gather
+    // again so they join their IMDb copy.
+    if (fetch) {
+        val due = all.filter { it.type == "series" && it.imdb == null && it.tmdb != null && sources.imdbForTmdbDue(it.tmdb) }
+            .mapNotNull { it.tmdb }.distinct().take(40)
+        if (due.isNotEmpty()) {
+            var found = false
+            for (id in due) {
+                buildCheckpoint(force)
+                try { if (sources.imdbForTmdb(id) != null) found = true } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { }
+            }
+            sources.saveImdbForTmdb()
+            if (found) all = candidates()
+        }
+    }
     // Bells first, then what you're watching, then your Library (newest first). A Library of
     // hundreds of titles doesn't mean hundreds of look-ups every time.
     val shows = all.filter { it.type == "series" }
@@ -95,7 +112,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         if (data == null) continue
         covered += c.id
         c.imdb?.let { covered += it }
-        entries += episodesOf(c, data, seen[c.id] ?: c.imdb?.let { seen[it] }, s, from, to)
+        entries += episodesOf(c, data, seenOf(c, seen), s, from, to)
     }
     // Shows TVmaze doesn't know (anime, many shows from outside the US, add-on-only ids): the
     // episode dates Nuvio's Calendar got from your add-ons (synced with your Nuvio account).
@@ -106,7 +123,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         for (c in uncovered) {
             val series = nuvioSeries[c.id] ?: c.imdb?.let { nuvioSeries[it] }
             if (series == null) { asked += c.id; continue }
-            entries += nuvioEpisodesOf(c, series, seen[c.id] ?: c.imdb?.let { seen[it] }, s, from, to)
+            entries += nuvioEpisodesOf(c, series, seenOf(c, seen), s, from, to)
         }
         // Nuvio looks those up itself (only ones due again; it keeps its own schedule).
         if (fetch && asked.isNotEmpty()) nuvioCalendar.refresh(asked)
@@ -134,7 +151,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { null }
         done++
         if (dates == null) continue
-        entries += moviesOf(m, dates, seen[m.id] ?: m.imdb?.let { seen[it] }, from, to)
+        entries += moviesOf(m, dates, seenOf(m, seen), from, to)
     }
     buildCheckpoint(force)
     sources.saveMovies()
@@ -172,7 +189,13 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         loading = false,
         progress = null,
         updatedAt = if (fetch) System.currentTimeMillis() else _state.value.updatedAt.takeIf { it > 0 } ?: System.currentTimeMillis(),
-        showCount = shows.size + movies.size
+        showCount = shows.size + movies.size,
+        // Nothing found because TVmaze couldn't be reached: the page says that (with Retry), not "nothing coming up".
+        problem = when {
+            sorted.isNotEmpty() -> null
+            fetch -> if (shows.isNotEmpty() && sources.unreachable) "unreachable" else null
+            else -> _state.value.problem
+        }
     )
     if (fetch) LiveTvLoadReport.add("Calendar: ${shows.size} shows and ${movies.size} movies, $looked looked up again, ${sorted.size} dates")
     publishHome()
@@ -249,9 +272,9 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
         } else ev.title
         val score = when (ev.state) {
             com.nuvio.tv.livetv.sports.GameState.POST ->
-                if (ss.hideScores || !ev.hasScore) "Final" else "Final · " + sides.joinToString("–") { it.score.orEmpty() }
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_final) else text(R.string.iptv_calendar_score_final_with, sides.joinToString("–") { it.score.orEmpty() })
             com.nuvio.tv.livetv.sports.GameState.LIVE ->
-                if (ss.hideScores || !ev.hasScore) "Live" else "Live · " + sides.joinToString("–") { it.score.orEmpty() } + (ev.status?.let { " · $it" } ?: "")
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live_with, sides.joinToString("–") { it.score.orEmpty() }) + (com.nuvio.tv.livetv.sports.displayStatus(context.withAppLocale(), ev)?.let { " · $it" } ?: "")
             else -> null
         }
         val end = com.nuvio.tv.livetv.sports.endEstimate(ev)
@@ -282,8 +305,8 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                     eventId = ev.id,
                     league = league?.name,
                     score = when {
-                        on -> "Live"
-                        s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> "Final"
+                        on -> text(R.string.iptv_calendar_score_live)
+                        s.race && ev.state == com.nuvio.tv.livetv.sports.GameState.POST -> text(R.string.iptv_calendar_score_final)
                         else -> null
                     },
                     live = on
@@ -304,7 +327,7 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                 background = null,
                 airMs = ev.startMs.takeIf { ev.hasTime },
                 day = d,
-                note = if (multi) "Day ${days.indexOf(d) + 1} of ${days.size}" else null,
+                note = if (multi) text(R.string.iptv_calendar_day_of, days.indexOf(d) + 1, days.size) else null,
                 network = ev.broadcasts.firstOrNull() ?: league?.short,
                 reasons = setOf(CalendarReason.TEAM),
                 runtimeMin = ((end - ev.startMs) / 60_000L).toInt().takeIf { it > 0 },
@@ -313,15 +336,8 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                 league = league?.name,
                 score = score.takeIf { now },
                 live = now && ev.state == com.nuvio.tv.livetv.sports.GameState.LIVE,
-                teams = if (sides.size == 2) sides.map { sd ->
-                    CalendarTeam(
-                        name = sd.team.name,
-                        abbr = sd.team.abbr.ifBlank { null },
-                        logo = sd.team.logo,
-                        color = readableColor(sd.team.color, sd.team.altColor),
-                        score = sd.score.takeIf { !ss.hideScores && ev.hasScore && ev.state != com.nuvio.tv.livetv.sports.GameState.PRE }
-                    )
-                } else emptyList()
+                leagueId = ev.leagueId,
+                teams = if (sides.size == 2) sides.map { it.team } else emptyList()
             )
         }
     }

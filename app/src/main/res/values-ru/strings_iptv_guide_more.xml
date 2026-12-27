@@ -126,4 +126,23 @@
     <string name="iptv_gx_logo_phone_title">Логотип для %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Вставьте веб-адрес логотипа (ссылку на картинку, заканчивающуюся на .png, .jpg, .svg…), затем нажмите «Отправить на ТВ».</string>
     <string name="iptv_gx_logo_not_address">Это не веб-адрес (он должен начинаться с http:// или https://). Попробуйте ещё раз с телефона.</string>
+    <string name="iptv_gx_logo_src_library">"Библиотека %1$s"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d избранный в этой группе"</item>
+        <item quantity="few">"%d избранных в этой группе"</item>
+        <item quantity="many">"%d избранных в этой группе"</item>
+        <item quantity="other">"%d избранных в этой группе"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Копировать %d канал в…"</item>
+        <item quantity="few">"Копировать %d канала в…"</item>
+        <item quantity="many">"Копировать %d каналов в…"</item>
+        <item quantity="other">"Копировать %d канала в…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"Скопирован %1$d канал в %2$s"</item>
+        <item quantity="few">"Скопировано %1$d канала в %2$s"</item>
+        <item quantity="many">"Скопировано %1$d каналов в %2$s"</item>
+        <item quantity="other">"Скопировано %1$d канала в %2$s"</item>
+    </plurals>
 </resources>

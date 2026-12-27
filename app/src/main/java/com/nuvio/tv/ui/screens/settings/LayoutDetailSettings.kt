@@ -34,13 +34,6 @@ internal fun LayoutDetailPageSection(
         onClick = { showOverlayStyleDialog = true }
     )
     SettingsToggleRow(
-        settingId = "LayoutDetailSettings.random_episode_title",
-        title = stringResource(R.string.random_episode_title),
-        subtitle = stringResource(R.string.layout_random_episode_sub),
-        checked = uiState.randomEpisodeEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetRandomEpisodeEnabled(!uiState.randomEpisodeEnabled)) }
-    )
-    SettingsToggleRow(
         settingId = "LayoutDetailSettings.layout_season_posters",
         title = stringResource(R.string.layout_season_posters),
         subtitle = stringResource(R.string.layout_season_posters_sub),
@@ -354,7 +347,6 @@ private fun StreamBadgePositionDialog(
         selectedValue = currentPlacement,
         onOptionSelected = onPlacementSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 260.dp
     )
 }
@@ -387,7 +379,6 @@ private fun EpisodeRatingsDialog(
         selectedValue = currentVisibility,
         onOptionSelected = onVisibilitySelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 340.dp
     )
 }

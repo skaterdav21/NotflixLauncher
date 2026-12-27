@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import android.content.Intent
 import android.net.Uri
@@ -83,6 +85,7 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 
@@ -507,24 +510,8 @@ internal fun TrackingDeviceAuthContent(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // On a phone, a link to tap instead of a QR code to scan
-            val linkContext = androidx.compose.ui.platform.LocalContext.current
-            if (phoneLink) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    SettingsDialogActionButton(
-                        text = "Open ${displayUrl?.takeIf { it.isNotBlank() } ?: providerName}",
-                        onClick = {
-                            runCatching {
-                                linkContext.startActivity(
-                                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(qrUrl))
-                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                                )
-                            }
-                        },
-                        primary = true
-                    )
-                }
-            } else if (qrBitmap != null) {
+            // A phone can't scan its own screen: only the button there.
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice() && qrBitmap != null) {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
@@ -536,6 +523,9 @@ internal fun TrackingDeviceAuthContent(
                         contentScale = ContentScale.Fit
                     )
                 }
+            }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                OpenLinkButton(qrUrl, page = displayUrl?.takeIf { it.isNotBlank() } ?: providerName, copy = userCode)
             }
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -791,7 +781,8 @@ private fun SimklSyncInfoContent(
         text = stringResource(R.string.simkl_sync_info_title),
         style = MaterialTheme.typography.titleLarge,
         color = Color.White,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Text(
         text = stringResource(
@@ -881,7 +872,7 @@ private fun TrackingBrandPrimaryButton(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
-    Button(
+    Button( // theme-check: ok: the service's own look
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
@@ -934,13 +925,13 @@ private fun TrackingBrandFooterButton(
     enabled: Boolean = true,
     fillContentWidth: Boolean = false
 ) {
-    Button(
+    Button( // theme-check: ok: the service's own look
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }),
         colors = ButtonDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = Color.White.copy(alpha = 0.18f),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.18f)), // theme-check: ok: as above
             contentColor = Color.White.copy(alpha = 0.84f),
             focusedContentColor = Color.White,
             disabledContainerColor = Color.Transparent,
@@ -971,7 +962,7 @@ private fun TrackingBrandMessage(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.sm))
             .background(
                 if (isError) {
                     TrackingBrandError.copy(alpha = 0.14f)
@@ -1063,7 +1054,7 @@ private fun TraktConnectedStatsStrip(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.sm))
             .background(Color.White.copy(alpha = 0.08f))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

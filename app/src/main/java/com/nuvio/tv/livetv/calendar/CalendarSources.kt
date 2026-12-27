@@ -74,6 +74,9 @@ internal class CalendarSources(context: Context) {
 
     private val tvmLock = Mutex()
     @Volatile private var lastTvmCall = 0L
+    /** The last request to TVmaze got no answer at all (no connection). */
+    @Volatile var unreachable = false
+        private set
 
     /** One TVmaze request, at most about two a second (TVmaze allows 20 every 10 seconds). */
     private suspend fun tvm(path: String): String? = tvmLock.withLock {
@@ -86,7 +89,9 @@ internal class CalendarSources(context: Context) {
                     http.newCall(Request.Builder().url("https://api.tvmaze.com$path").header("User-Agent", "NuvioTV").build())
                         .execute().use { r -> r.code to (if (r.isSuccessful) r.body?.string() else null) }
                 }.getOrNull()
-            } ?: return@withLock null
+            }
+            unreachable = result == null
+            if (result == null) return@withLock null
             when {
                 result.first == 429 && attempt == 0 -> delay(10_000)
                 else -> return@withLock result.second
@@ -120,7 +125,9 @@ internal class CalendarSources(context: Context) {
                             r.code to (fromLocation ?: fromBody?.takeIf { it > 0 })
                         }
                 }.getOrNull()
-            } ?: return@withLock null
+            }
+            unreachable = result == null
+            if (result == null) return@withLock null
             when {
                 result.first == 429 && attempt == 0 -> delay(10_000)
                 else -> return@withLock result.second
@@ -153,6 +160,8 @@ internal class CalendarSources(context: Context) {
             val tvdb = tmdbTvdbId(imdb, tmdbId)
             if (tvdb != null) found = tvmLookup("thetvdb=$tvdb")
         }
+        // No connection isn't "TVmaze doesn't know it" (that is remembered for a week).
+        if ((found ?: 0) <= 0 && unreachable) return null
         synchronized(ids) { ids.put(key, JSONObject().put("id", found ?: 0).put("at", System.currentTimeMillis())) }
         saveIds()
         return found?.takeIf { it > 0 }
@@ -385,6 +394,33 @@ internal class CalendarSources(context: Context) {
         backdropsDirty = false
         synchronized(backdrops) { runCatching { backdropFile.writeText(backdrops.toString()) } }
     }
+
+    // A show's IMDb id from its TMDB id, so a show that came in by its TMDB id only (watch history,
+    // list sync) is recognised as the same show as its IMDb copy. Kept on the TV: "" means TMDB had
+    // none (asked again after a week).
+    private val tmdbImdbFile = File(dir, "tmdb_imdb.json")
+    private val tmdbImdb: JSONObject by lazy { runCatching { JSONObject(tmdbImdbFile.readText()) }.getOrDefault(JSONObject()) }
+
+    /** The IMDb id already looked up for TMDB show [tmdbId] (no network). */
+    fun knownImdbForTmdb(tmdbId: Int): String? =
+        synchronized(tmdbImdb) { tmdbImdb.optJSONObject(tmdbId.toString())?.optString("imdb")?.takeIf { it.startsWith("tt") } }
+
+    /** Whether TMDB show [tmdbId] needs looking up (never asked, or asked over a week ago with no answer). */
+    fun imdbForTmdbDue(tmdbId: Int): Boolean = synchronized(tmdbImdb) {
+        val o = tmdbImdb.optJSONObject(tmdbId.toString()) ?: return@synchronized true
+        !o.optString("imdb").startsWith("tt") && System.currentTimeMillis() - o.optLong("at") > 7 * DAY
+    }
+
+    /** Looks up TMDB show [tmdbId]'s IMDb id and keeps it ([saveImdbForTmdb] writes the file). */
+    suspend fun imdbForTmdb(tmdbId: Int): String? {
+        knownImdbForTmdb(tmdbId)?.let { return it }
+        val ext = tmdb("/tv/$tmdbId/external_ids") ?: return null
+        val imdb = ext.optString("imdb_id").takeIf { it.startsWith("tt") }
+        synchronized(tmdbImdb) { tmdbImdb.put(tmdbId.toString(), JSONObject().put("imdb", imdb ?: "").put("at", System.currentTimeMillis())) }
+        return imdb
+    }
+
+    fun saveImdbForTmdb() = synchronized(tmdbImdb) { runCatching { tmdbImdbFile.writeText(tmdbImdb.toString()) } }
 
     /** TheTVDB's id for a show, from TMDB (TVmaze knows shows by it too). */
     private suspend fun tmdbTvdbId(imdb: String?, tmdbId: Int?): Int? {

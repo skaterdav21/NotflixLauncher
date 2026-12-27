@@ -126,6 +126,8 @@ class PlayerViewModel @Inject constructor(
             if (enabled) androidx.media3.common.Player.REPEAT_MODE_ONE else androidx.media3.common.Player.REPEAT_MODE_OFF
     }
 
+    val discoverContentId: String? get() = controller.contentId
+
     internal val controller = PlayerRuntimeController(
         context = context,
         watchProgressRepository = watchProgressRepository,
@@ -240,7 +242,7 @@ class PlayerViewModel @Inject constructor(
     fun getCurrentStreamUrl(): String = controller.getCurrentStreamUrl()
     fun isYouTubePlayback(): Boolean = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(controller.contentId)
 
-    /** The YouTube video id behind this playback, if it is a OneTube video. */
+    /** The YouTube video id behind this playback, if it is a nuTube video. */
     fun youtubeVideoId(): String? = controller.contentId
         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
         ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
@@ -254,6 +256,9 @@ class PlayerViewModel @Inject constructor(
 
     internal fun getPlaybackMemorySnapshot(): PlaybackMemorySnapshot =
         controller.capturePlaybackMemorySnapshot()
+
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    internal fun getConnectionMeter(): ParallelConnectionMeter? = controller.mediaSourceFactory.connectionMeter
 
     fun stopAndRelease() {
         postPlayRecommendationController.stop()
@@ -313,6 +318,10 @@ class PlayerViewModel @Inject constructor(
 
     fun releaseForBackground() {
         controller.releaseForBackground()
+    }
+
+    fun stopScrobbleForBackground() {
+        controller.emitBackgroundStopScrobble()
     }
 
     fun resumeForLifecycle() {
@@ -379,7 +388,7 @@ class PlayerViewModel @Inject constructor(
         val url = controller.getCurrentStreamUrl()
         if (com.nuvio.tv.core.player.isStalkerPlaybackAddress(url)) {
             android.widget.Toast.makeText(activityContext,
-                com.nuvio.tv.core.player.STALKER_EXTERNAL_PLAYBACK_UNAVAILABLE,
+                activityContext.getString(com.nuvio.tv.R.string.iptv_stalker_external_unavailable),
                 android.widget.Toast.LENGTH_LONG).show()
             onResult(false)
             return

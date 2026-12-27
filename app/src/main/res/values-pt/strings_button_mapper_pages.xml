@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Páginas"</string>
+    <string name="button_mapper_page_discover">"Descobrir"</string>
+    <string name="button_mapper_page_music">"Música"</string>
+    <string name="button_mapper_page_calendar">"Calendário"</string>
+    <string name="button_mapper_page_sports">"Esportes"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Gravações"</string>
+    <string name="button_mapper_page_downloads">"Transferências"</string>
+    <string name="button_mapper_open_page">"Abrir %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Página de apps"</string>
+    <string name="button_mapper_open_page_subtitle">"Abrir a página %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Abrir configurações rápidas"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Abrir as configurações rápidas sobre o que estiver na tela</string>
+    <string name="button_mapper_open_google_home">"Abrir Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Abrir o painel do Google Home nas configurações rápidas (só Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Ir para o que está tocando"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Abrir o que está tocando: Música, um vídeo do nuTube ou o app em reprodução"</string>
+    <string name="button_mapper_background_audio_play_pause">"Reproduzir/pausar áudio em segundo plano"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Pausar ou retomar o que o cartão Tocando agora do Início mostra, mesmo por baixo de um vídeo"</string>
+    <string name="button_mapper_open_recent_apps">"Abrir apps recentes"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Abrir a tela de apps recentes do Android (precisa da substituição do botão Home; nem toda TV tem)"</string>
+    <string name="button_mapper_page_collections">"Coleções"</string>
+</resources>

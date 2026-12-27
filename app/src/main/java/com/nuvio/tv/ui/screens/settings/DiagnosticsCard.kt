@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,9 +38,12 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.DolbyVisionMetadataFormatter
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinShape
 
 /**
  * Emits the diagnostics content as 3 dense read-only sections.
@@ -235,12 +237,12 @@ internal fun DiagnosticsSectionCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
 
     // Read-only: it carries no action, so it is a plain Surface rather than a clickable Card,
     // which would be announced as a button. It still takes focus, because the D-pad can only
     // scroll the list by moving focus and nothing else sits below the cache section.
-    Surface(
+    Surface( // theme-check: ok: only read, never pressed
         modifier = Modifier
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused }
@@ -248,7 +250,7 @@ internal fun DiagnosticsSectionCard(
             .then(
                 if (isFocused) {
                     Modifier.border(
-                        NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs, alpha = 0.5f),
+                        skinControlRing(NuvioTheme.spacing.xxs, alpha = 0.5f), // theme-check: ok: a faint ring, as there is nothing to press
                         shape
                     )
                 } else {
@@ -277,7 +279,8 @@ private fun SectionHeader(label: String, subtitle: String? = null) {
     Text(
         text = label.uppercase(),
         style = MaterialTheme.typography.labelSmall,
-        color = NuvioTheme.colors.Primary
+        color = NuvioTheme.colors.Primary,
+        modifier = Modifier.spokenHeading()
     )
     if (subtitle != null) {
         Text(

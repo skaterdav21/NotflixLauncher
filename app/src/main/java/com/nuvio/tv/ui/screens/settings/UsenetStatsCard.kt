@@ -38,6 +38,7 @@ import com.nuvio.tv.core.usenet.UsenetIndexer
 import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.DateFormat
 import java.util.Date
 import kotlin.math.roundToInt
@@ -133,7 +134,7 @@ private fun StatsResetRow(onReset: () -> Unit) {
 @Composable
 private fun StatsHeader(title: String) {
     Text(title.uppercase(), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.Primary,
-        maxLines = 1, overflow = TextOverflow.Ellipsis)
+        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(NuvioTheme.spacing.xs))
 }
 
@@ -209,7 +210,7 @@ private fun StatsBarsCard(title: Int, bars: List<StatsBar>) = DiagnosticsSection
             Text(bar.name, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(170.dp))
             Spacer(Modifier.width(10.dp))
-            Box(Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(track)) {
+            Box(Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(NuvioTheme.radii.full)).background(track)) {
                 if (bar.fraction > 0f) Box(Modifier.fillMaxHeight().fillMaxWidth(bar.fraction).background(fill))
             }
             Spacer(Modifier.width(10.dp))

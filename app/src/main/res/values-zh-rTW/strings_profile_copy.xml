@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_copy_api_keys_title">"複製 API 金鑰"</string>
+    <string name="profile_copy_api_keys_subtitle">"填入此個人檔案缺少的金鑰。已有的金鑰會保留。"</string>
+    <string name="profile_copy_live_tv_title">"複製 Live TV"</string>
+    <string name="profile_keep_matched_title">"保持一致"</string>
+</resources>

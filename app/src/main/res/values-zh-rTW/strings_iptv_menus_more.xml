@@ -6,8 +6,11 @@
     <string name="iptv_mx_view_label">檢視：%1$s</string>
     <string name="iptv_mx_show_more">再顯示 %1$d 個</string>
     <string name="iptv_mx_ch_line">頻道：%1$s</string>
-    <string name="iptv_mx_tag_playing">播放中</string>
     <string name="iptv_mx_watching">觀看中</string>
     <string name="iptv_mx_channels">"頻道"</string>
     <string name="iptv_mx_a11y_playing">播放中</string>
+    <string name="iptv_mx_tag_upcoming">"即將開始"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="other">"還有 %d 個頻道相符"</item>
+    </plurals>
 </resources>

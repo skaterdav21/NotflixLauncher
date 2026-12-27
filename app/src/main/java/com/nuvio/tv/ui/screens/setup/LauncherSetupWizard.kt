@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -51,16 +52,20 @@ import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.DeviceCommands
+import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
 import com.nuvio.tv.core.launcher.LauncherSetupCommands
+import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
+import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -118,26 +123,27 @@ object LauncherSetupWizardPrefs {
             context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
                 .putBoolean(KEY_DONE, false).putBoolean(KEY_STARTED, true).apply()
         }
+        openRequests.value++
     }
 }
 
 private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
-/** Where first run is: the first screen, Nuvio sign-in (TV route), the TV's steps, then the playback suggestions. */
-private enum class Stage { WELCOME, SIGN_IN, STEPS, SUGGESTIONS, FINISH }
+/** Where first run is: the first screen, Nuvio sign-in (TV route), Setup Sync, the TV's steps, then the playback suggestions. */
+private enum class Stage { WELCOME, SIGN_IN, SYNC, STEPS, SUGGESTIONS, FINISH }
 
 private val PaneBackground = Color.White.copy(alpha = 0.022f)
 private val PaneBorder = Color.White.copy(alpha = 0.07f)
 
 /**
  * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
- * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both,
- * on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
+ * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both
+ * and offers Setup Sync, YouTube and Music ([SetupPhoneAccounts]); on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
  * always right after a restart or a trip to Settings. Everything is optional and can be done later from Settings →
- * Launcher; "Not Now, Just Use the App" leaves it all for later.
+ * Launcher; "Skip Launcher Setup" leaves it all for later.
  */
 @Composable
-fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
+fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
     val context = LocalContext.current
     // After a restart (or coming back from Settings) skip the first screen when setup is already under way:
     // either it was started before, or some of the system state is already in place.
@@ -153,6 +159,28 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     }
     // Back from the suggestions (or the finish screen) goes to the screen before them (the phone's QR code, or the TV's steps).
     var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
+    // Setup Sync starts with the setup, not with Home after it: signing in here brings the saved setup over right away.
+    val sync = rememberCloudSync()
+    LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
+    var syncShown by remember { mutableStateOf(fromSettings) }
+    // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
+    fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
+        it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
+    }
+    // Said yes to Setup Sync on the phone: its page only shows when there's something to ask or tell. With our own server
+    // there always is, the recovery code.
+    var syncOnPhone by remember { mutableStateOf(false) }
+    fun syncSettled() = syncOnPhone && sync?.vault == null && sync?.state?.value?.let { it.enabled && !it.busy && it.prompt == null } == true
+    var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
+    var afterSync by remember { mutableStateOf<() -> Unit>({}) }
+    /** Shows Setup Sync's page once, then goes on. Nothing about it without a Nuvio account ([isSignedIn]). */
+    fun throughSync(then: () -> Unit) {
+        if (syncShown || !isSignedIn() || sync?.canSetUp() != true || syncSettled()) return then()
+        syncShown = true
+        beforeSync = if (stage == Stage.SIGN_IN) Stage.WELCOME else stage
+        afterSync = then
+        stage = Stage.SYNC
+    }
     fun begin() {
         LauncherSetupWizardPrefs.markStarted(context)
         stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
@@ -162,7 +190,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
         if (canOptimizeNow(context)) stage = Stage.FINISH else onFinished()
     }
     fun finishSteps() {
-        beforeSuggestions = stage
+        beforeSuggestions = if (stage == Stage.SYNC) beforeSync else stage
         if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
     }
     BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
@@ -184,9 +212,15 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
                         session = phone,
                         needsSignIn = needsSignIn,
                         onSignInFinished = onSignInFinished,
+                        accounts = ::phoneAccounts,
+                        sync = sync,
+                        onSync = { on -> if (on) syncOnPhone = true else { sync?.markAsked(); syncShown = true } },
                         onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
                         onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
-                        onDone = { LauncherSetupWizardPrefs.markStarted(context); finishSteps() }
+                        onDone = { incomplete ->
+                            LauncherSetupWizardPrefs.markStarted(context)
+                            throughSync { if (incomplete) stage = Stage.STEPS else finishSteps() }
+                        }
                     )
                 } else {
                     WelcomeScreen(onStart = { begin() }, onSkip = onFinished)
@@ -194,9 +228,10 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
             }
             Stage.SIGN_IN -> com.nuvio.tv.ui.screens.account.AuthQrSignInScreen(
                 onBackPress = { stage = Stage.WELCOME },
-                onContinue = { onSignInFinished(); stage = Stage.STEPS }
+                onContinue = { onSignInFinished(); throughSync { stage = Stage.STEPS } }
             )
-            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { finishSteps() })
+            Stage.SYNC -> sync?.let { SetupSyncPage(it, onBack = { stage = beforeSync }, onDone = { afterSync() }) }
+            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { throughSync { finishSteps() } })
             Stage.SUGGESTIONS -> SetupSuggestions(
                 onBack = { stage = beforeSuggestions },
                 onDone = {
@@ -259,7 +294,8 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_title),
                 style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(20.dp))
             Text(
@@ -272,7 +308,8 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_welcome_heading),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(12.dp))
             Text(
@@ -286,7 +323,7 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.wizard_skip))
+                Text(stringResource(R.string.setup_skip_launcher))
             }
         }
     )
@@ -340,8 +377,8 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
         LauncherSetup.restrictedSettingsBlocked(context) == true || LauncherSetup.overrideAttemptFailed(context)
     }
     // An update can switch the override off without telling anyone: say so.
-    val overrideLost = remember(revision) { LauncherSetup.overrideLostNotice(context) }
-    LaunchedEffect(overrideOn) { if (overrideOn) LauncherSetup.clearOverrideLostNotice(context) }
+    val problem by HomeKeeper.problem.collectAsState()
+    val overrideLost = problem == HomeKeeper.Problem.LOST_AFTER_UPDATE
 
     var skipped by remember { mutableStateOf(setOf<SetupStepId>()) }
     val isDone = mapOf(
@@ -406,7 +443,8 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_title),
                 style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(24.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -510,7 +548,7 @@ private fun StepHeader(number: Int, title: String, body: String) {
         color = NuvioTheme.colors.TextSecondary
     )
     Spacer(Modifier.height(8.dp))
-    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(12.dp))
     Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
     Spacer(Modifier.height(24.dp))

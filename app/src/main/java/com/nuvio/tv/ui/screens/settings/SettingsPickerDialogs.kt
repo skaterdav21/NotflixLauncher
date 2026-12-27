@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -49,7 +50,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -68,6 +68,9 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinFocusFill
 
 @Composable
 internal fun LanguageSelectionDialog(
@@ -106,7 +109,6 @@ internal fun LanguageSelectionDialog(
         selectedValue = selectedLanguage,
         onOptionSelected = onLanguageSelected,
         onDismiss = onDismiss,
-        width = 400.dp,
         maxHeight = 320.dp
     )
 }
@@ -197,24 +199,16 @@ internal fun ColorSelectionDialog(
                     color = NuvioTheme.colors.TextSecondary,
                     modifier = Modifier.width(70.dp)
                 )
-                Card(
+                NuvioRowCard(
                     onClick = { alphaPercent = (alphaPercent - 10).coerceAtLeast(0) },
-                    // The glyph is not a name, so the Card itself is the named button node.
-                    modifier = Modifier.mobileTap(onClick = { alphaPercent = (alphaPercent - 10).coerceAtLeast(0) }).clearAndSetSemantics {
+                    modifier = Modifier.clearAndSetSemantics {
                         contentDescription = decreaseLabel
                         role = Role.Button
                     },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundElevated,
-                        focusedContainerColor = NuvioTheme.colors.Primary
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.sm)
-                        )
-                    ),
-                    shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+                    shape = RoundedCornerShape(NuvioTheme.radii.sm),
+                    fill = NuvioTheme.colors.BackgroundElevated,
+                    focusFill = skinFocusFill(NuvioTheme.colors.Primary), // theme-check: ok: Classic keeps its grey highlight
+                    lift = true
                 ) {
                     Text(
                         text = "−",
@@ -227,8 +221,7 @@ internal fun ColorSelectionDialog(
                     modifier = Modifier
                         .weight(1f)
                         .height(NuvioTheme.spacing.sm)
-                        .clip(RoundedCornerShape(NuvioTheme.radii.xs))
-                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .skinCard(RoundedCornerShape(NuvioTheme.radii.xs), NuvioTheme.colors.BackgroundElevated)
                 ) {
                     Box(
                         modifier = Modifier
@@ -243,24 +236,16 @@ internal fun ColorSelectionDialog(
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
-                Card(
+                NuvioRowCard(
                     onClick = { alphaPercent = (alphaPercent + 10).coerceAtMost(100) },
-                    // The glyph is not a name, so the Card itself is the named button node.
-                    modifier = Modifier.mobileTap(onClick = { alphaPercent = (alphaPercent + 10).coerceAtMost(100) }).clearAndSetSemantics {
+                    modifier = Modifier.clearAndSetSemantics {
                         contentDescription = increaseLabel
                         role = Role.Button
                     },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundElevated,
-                        focusedContainerColor = NuvioTheme.colors.Primary
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.sm)
-                        )
-                    ),
-                    shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+                    shape = RoundedCornerShape(NuvioTheme.radii.sm),
+                    fill = NuvioTheme.colors.BackgroundElevated,
+                    focusFill = skinFocusFill(NuvioTheme.colors.Primary), // theme-check: ok: Classic keeps its grey highlight
+                    lift = true
                 ) {
                     Text(
                         text = "+",
@@ -277,56 +262,13 @@ internal fun ColorSelectionDialog(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Card(
-                    onClick = onDismiss,
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundElevated,
-                        focusedContainerColor = NuvioTheme.colors.Primary
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.sm)
-                        )
-                    ),
-                    shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_cancel),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier
-                            .padding(NuvioTheme.spacing.md)
-                            .fillMaxWidth(),
-                        textAlign = TextAlign.Center
-                    )
-                }
-                Card(
+                NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss, modifier = Modifier.weight(1f))
+                NuvioActionButton(
+                    text = stringResource(R.string.action_apply),
                     onClick = { onColorSelected(currentChipColor.copy(alpha = alphaPercent / 100f)) },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundElevated,
-                        focusedContainerColor = NuvioTheme.colors.Primary
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.sm)
-                        )
-                    ),
-                    shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_apply),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier
-                            .padding(NuvioTheme.spacing.md)
-                            .fillMaxWidth(),
-                        textAlign = TextAlign.Center
-                    )
-                }
+                    modifier = Modifier.weight(1f),
+                    selected = true
+                )
             }
         }
     }
@@ -355,7 +297,7 @@ internal fun ColorOption(
     }
     val swatchDescription = stringResource(R.string.cd_color_swatch, swatchColorLabel)
 
-    Card(
+    Card( // theme-check: ok: a see-through ring round a colour, larger than NuvioColorDot
         onClick = onClick,
         modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
@@ -371,7 +313,7 @@ internal fun ColorOption(
         ),
         border = CardDefaults.border(
             focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(3.dp),
+                border = NuvioTheme.focusRing.border(3.dp), // theme-check: ok: as above
                 shape = CircleShape
             ),
             border = if (isSelected) Border(

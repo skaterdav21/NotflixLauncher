@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_leave_out_languages">استبعاد لغات</string>
+    <string name="discover_leave_out_languages_sub">لغات لا تريد رؤيتها أبدًا</string>
+    <string name="discover_language_indian">اللغات الهندية</string>
+</resources>

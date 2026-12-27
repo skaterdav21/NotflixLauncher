@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Gestisci gruppi VOD</string>
     <string name="iptv_od_fix_scope">La sua locandina, le immagini e i dettagli, e cosa apre</string>
     <string name="iptv_od_all_playlists">Tutte le playlist</string>
-    <string name="iptv_od_show_from">MOSTRA ON DEMAND DA</string>
+    <string name="iptv_od_show_from">Mostra On Demand da</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Nascosta per questo profilo</string>
     <string name="iptv_od_pl_both">Film e serie</string>
@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Caricamento dettagli…</string>
     <string name="iptv_od_choose_version">Scegli una versione</string>
     <string name="iptv_od_play">Riproduci</string>
-    <string name="iptv_od_play_version">Riproduci · %1$s</string>
     <string name="iptv_od_season">Stagione %1$d</string>
     <string name="iptv_od_no_episodes">Il provider non ha elencato alcun episodio.</string>
     <string name="iptv_od_download">Scarica</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Salvataggio in %1$s</string>
     <string name="iptv_od_saving_to_free">Salvataggio in %1$s · %2$s liberi</string>
     <string name="iptv_od_choose_dl_folder">Scegli cartella download</string>
-    <string name="iptv_od_change_folder">Cambia cartella</string>
     <string name="iptv_od_no_downloads">Ancora nessun download</string>
     <string name="iptv_od_no_downloads_folder">Scegli una cartella di download, poi scarica film ed episodi da On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Film ed episodi scaricati da On Demand appaiono qui.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Coda</string>
     <string name="iptv_od_no_movies">Ancora nessun film salvato.</string>
     <string name="iptv_od_no_episodes_saved">Ancora nessun episodio scaricato.</string>
-    <string name="iptv_od_queue_empty">Niente in attesa. I download in attesa o non completati appaiono qui.</string>
     <string name="iptv_od_remove_all_of">Rimuovere tutto di %1$s?</string>
     <string name="iptv_od_episode_count">Episodi: %1$d</string>
     <string name="iptv_od_episodes_with_files">Episodi: %1$d, con i file salvati</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Salvato · %1$s</string>
     <string name="iptv_od_download_failed">Download non riuscito</string>
     <string name="iptv_od_progress">%1$s di %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Episodio</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK per riprovare</string>
     <string name="iptv_od_waiting">In attesa</string>
@@ -107,11 +103,11 @@
     <string name="iptv_od_dl_folder">Cartella download</string>
     <string name="iptv_od_dl_folder_hint">Scegli dove salvare i nuovi film ed episodi.</string>
     <string name="iptv_od_choose_folder">Scegli cartella</string>
-    <string name="iptv_od_use_browse">Usa «Sfoglia unità» su questa TV.</string>
-    <string name="iptv_od_no_picker">Questa TV non offre un selettore di cartelle.</string>
+    <string name="iptv_od_use_browse">Usa «Sfoglia unità» su questo dispositivo.</string>
+    <string name="iptv_od_no_picker">Questo dispositivo non offre un selettore di cartelle.</string>
     <string name="iptv_od_browse_drives">Sfoglia unità</string>
     <string name="iptv_od_browse_drives_hint">Memoria interna, scheda SD o unità USB</string>
-    <string name="iptv_od_no_file_settings">Questa TV non ha aperto le impostazioni di accesso ai file.</string>
+    <string name="iptv_od_no_file_settings">Questo dispositivo non ha aperto le impostazioni di accesso ai file.</string>
     <string name="iptv_od_err_choose_episode">Scegli un episodio da scaricare.</string>
     <string name="iptv_od_err_episode_playlist">Scegli un episodio da questa playlist.</string>
     <string name="iptv_od_err_choose_folder">Scegli prima una cartella di download.</string>
@@ -199,8 +195,25 @@
     <string name="iptv_od_not_connected">Non connesso · collega %1$s</string>
     <string name="iptv_on_demand_choose_version">Scegli una versione</string>
     <string name="iptv_on_demand_choose_version_hint">Il tuo fornitore ha questo titolo più di una volta.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Serie"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Non è stato possibile aprire la cartella dei download.</string>
+    <string name="iptv_od_adding_genres">"Aggiunta dei generi… ne mancano %1$s"</string>
+    <string name="iptv_od_find_in">Trova in On Demand</string>
+    <string name="iptv_od_find_none">Nessun risultato. Prova un nome più breve o quello usato dal tuo provider.</string>
+    <string name="iptv_ondemand_adding_genres">Aggiungo generi… ne mancano %1$,d</string>
+    <string name="iptv_ondemand_other_category">Altro</string>
+    <string name="iptv_ondemand_http_error">HTTP %1$d</string>
+    <string name="iptv_ondemand_quality_standard">Standard</string>
+    <string name="iptv_ondemand_episode_number">Episodio %1$d</string>
+    <string name="iptv_ondemand_duration_minutes">%1$d min</string>
+    <string name="iptv_od_provider_more_than_once">Il tuo fornitore ha questo titolo più di una volta.</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
+    <string name="iptv_od_header_playlist">On Demand - %1$s</string>
+    <string name="iptv_od_dl_cant_open_folder">Non è stato possibile aprire la cartella dei download.</string>
+    <string name="iptv_od_err_link">La fonte ha restituito HTTP %1$d. Scegli di nuovo la fonte per ottenere un nuovo link.</string>
+    <string name="iptv_od_err_transfer">La connessione è stata interrotta. Riprova il download o scegli un\'altra fonte.</string>
+    <string name="iptv_od_err_write">Impossibile salvare il download. Controlla lo spazio libero e ricollega l\'unità o la cartella di rete.</string>
 </resources>

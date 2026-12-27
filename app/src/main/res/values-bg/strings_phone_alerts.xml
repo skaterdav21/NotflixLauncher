@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_page_sub">За какво ви известява това устройство, докато Nuvio е затворен.</string>
+    <string name="alerts_allow">Разрешаване на известия</string>
+    <string name="alerts_allow_sub">Nuvio търси новини на всеки няколко часа. Тези настройки остават на това устройство.</string>
+    <string name="alerts_blocked">Android блокира известията на Nuvio</string>
+    <string name="alerts_blocked_sub">Отворете настройките на Android и ги разрешете там.</string>
+    <string name="alerts_about">За какво да ви известява</string>
+    <string name="alerts_episodes_sub">Когато излезе нов епизод на сериал, чиято камбанка сте включили в Календар.</string>
+    <string name="alerts_videos">Нови видеа в nuTube</string>
+    <string name="alerts_videos_sub">От каналите, за които сте абонирани.</string>
+    <string name="alerts_channels">Канали в nuTube</string>
+    <string name="alerts_channels_sub">Изберете за кои канали да получавате известия. Ако не изберете, важат всички.</string>
+    <string name="alerts_channels_sign_in">Влезте в nuTube, за да изберете канали.</string>
+    <string name="alerts_reminders_sub">Предавания със зададено напомняне и мачове, които скоро започват.</string>
+    <string name="alerts_scores_sub">Голове и крайни резултати на вашите отбори. Може да закъснеят с няколко минути, докато Nuvio е затворен. Спортове с много точки, като баскетбола, изпращат само крайния резултат.</string>
+    <string name="alerts_scores_hidden">Изключено, докато „Скриване на резултатите“ е включено в настройките за спорт.</string>
+    <string name="alerts_recordings">Записи и изтегляния</string>
+    <string name="alerts_recordings_sub">Когато някой завърши или се провали.</string>
+    <string name="alerts_quiet">Тихи часове</string>
+    <string name="alerts_quiet_sub">Известията продължават да идват, без звук и вибрация.</string>
+    <string name="alerts_quiet_from">Начало</string>
+    <string name="alerts_quiet_to">Край</string>
+    <string name="alerts_starts_at">Започва в %1$s</string>
+    <string name="alerts_new_episode">Нов епизод: %1$s</string>
+    <string name="alerts_scored">Гол или точки за %1$s</string>
+    <string name="alerts_final_score">Краен резултат</string>
+    <string name="alerts_recording_done">Записът завърши</string>
+    <string name="alerts_recording_failed">Записът се провали</string>
+    <string name="alerts_download_done">Изтеглянето завърши</string>
+</resources>

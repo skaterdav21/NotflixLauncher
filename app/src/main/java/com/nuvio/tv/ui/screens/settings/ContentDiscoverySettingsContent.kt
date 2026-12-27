@@ -13,9 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Power
-import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,11 +33,7 @@ import com.nuvio.tv.R
 internal fun ContentDiscoverySettingsContent(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
-    onNavigateToCatalogOrder: () -> Unit,
-    onNavigateToCollections: () -> Unit,
     showPlugins: Boolean,
-    showCatalogOrder: Boolean,
-    showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
     startAtServers: Boolean = false
 ) {
@@ -75,25 +69,10 @@ internal fun ContentDiscoverySettingsContent(
                 returnFocusRow = PLUGINS_ROW
                 onNavigateToPlugins()
             },
-            onNavigateToCatalogOrder = {
-                returnFocusRow = CATALOG_ORDER_ROW
-                onNavigateToCatalogOrder()
-            },
-            onNavigateToCollections = {
-                returnFocusRow = COLLECTIONS_ROW
-                onNavigateToCollections()
-            },
             onNavigateToServers = { serverPage = SERVERS_PAGE },
             showPlugins = showPlugins,
-            showCatalogOrder = showCatalogOrder,
-            showCollections = showCollections,
             initialFocusRequester = initialFocusRequester,
-            returnFocusRow = when (returnFocusRow) {
-                PLUGINS_ROW -> returnFocusRow.takeIf { showPlugins }
-                CATALOG_ORDER_ROW -> returnFocusRow.takeIf { showCatalogOrder }
-                COLLECTIONS_ROW -> returnFocusRow.takeIf { showCollections }
-                else -> null
-            } ?: ADDONS_ROW,
+            returnFocusRow = if (returnFocusRow == PLUGINS_ROW && showPlugins) PLUGINS_ROW else ADDONS_ROW,
             serversFocusRequester = hubServersRequester
         )
         SERVERS_PAGE -> MediaServersSettingsContent(
@@ -113,12 +92,8 @@ internal fun ContentDiscoverySettingsContent(
 private fun ContentDiscoveryHub(
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
-    onNavigateToCatalogOrder: () -> Unit,
-    onNavigateToCollections: () -> Unit,
     onNavigateToServers: () -> Unit,
     showPlugins: Boolean,
-    showCatalogOrder: Boolean,
-    showCollections: Boolean,
     initialFocusRequester: FocusRequester?,
     returnFocusRow: String,
     serversFocusRequester: FocusRequester
@@ -135,6 +110,7 @@ private fun ContentDiscoveryHub(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .settingsArrowRoom(hubScrollState)
                 .verticalScroll(hubScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -170,31 +146,6 @@ private fun ContentDiscoveryHub(
                     )
                 }
             }
-            if (showCatalogOrder || showCollections) {
-                SettingsGroupCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    title = stringResource(R.string.settings_content_discovery_section_home)
-                ) {
-                    if (showCatalogOrder) {
-                        SettingsActionRow(
-                            title = stringResource(R.string.settings_home_screen_rows),
-                            subtitle = stringResource(R.string.settings_home_screen_rows_subtitle),
-                            onClick = onNavigateToCatalogOrder,
-                            leadingIcon = Icons.Default.Reorder,
-                            modifier = rowModifier(CATALOG_ORDER_ROW)
-                        )
-                    }
-                    if (showCollections) {
-                        SettingsActionRow(
-                            title = stringResource(R.string.collections_card_title),
-                            subtitle = stringResource(R.string.collections_card_subtitle),
-                            onClick = onNavigateToCollections,
-                            leadingIcon = Icons.Default.FolderOpen,
-                            modifier = rowModifier(COLLECTIONS_ROW)
-                        )
-                    }
-                }
-            }
         }
         SettingsVerticalScrollIndicators(state = hubScrollState)
     }
@@ -203,5 +154,3 @@ private fun ContentDiscoveryHub(
 private const val SERVERS_PAGE = "servers"
 private const val ADDONS_ROW = "addons"
 private const val PLUGINS_ROW = "plugins"
-private const val CATALOG_ORDER_ROW = "catalog_order"
-private const val COLLECTIONS_ROW = "collections"

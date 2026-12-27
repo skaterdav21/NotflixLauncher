@@ -1,0 +1,12 @@
+{
+  "name": "nuvio-launcher-sports",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["23 * * * *"] },
+  // TheSportsDB stays off until this is "true" and its paid key is set: npx wrangler@4 secret put TSDB_KEY
+  "vars": { "TSDB_ON": "false" },
+  "kv_namespaces": [{ "binding": "COPIES" }]
+}

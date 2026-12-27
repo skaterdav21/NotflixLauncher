@@ -6,8 +6,12 @@
     <string name="iptv_mx_view_label">ভিউ: %1$s</string>
     <string name="iptv_mx_show_more">আরও %1$dটি দেখান</string>
     <string name="iptv_mx_ch_line">চ্যানেল: %1$s</string>
-    <string name="iptv_mx_tag_playing">চলছে</string>
     <string name="iptv_mx_watching">দেখছি</string>
     <string name="iptv_mx_channels">চ্যানেলগুলি</string>
     <string name="iptv_mx_a11y_playing">চলছে</string>
+    <string name="iptv_mx_tag_upcoming">"আসছে"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"আরও %dটি চ্যানেল মিলেছে"</item>
+        <item quantity="other">"আরও %dটি চ্যানেল মিলেছে"</item>
+    </plurals>
 </resources>

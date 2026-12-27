@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.mobile.mobileTap
@@ -43,8 +45,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
@@ -87,23 +87,25 @@ internal fun ServerOptionsMenuHost(
     }
 
     if (trigger != null) trigger { expanded = true } else Box(modifier = modifier) {
-        IconButton(
-            onClick = { expanded = true },
-            modifier = Modifier.mobileTap(onClick = { expanded = true }).size(48.dp),
-            colors = IconButtonDefaults.colors(
-                containerColor = Color.Transparent,
-                focusedContainerColor = Color.Transparent,
-                contentColor = NuvioTheme.colors.TextSecondary,
-                focusedContentColor = NuvioTheme.colors.FocusRing
-            ),
-            scale = IconButtonDefaults.scale(focusedScale = 1.12f),
-            shape = IconButtonDefaults.shape(shape = CircleShape)
-        ) {
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = stringResource(R.string.server_options_content_description),
-                modifier = Modifier.size(24.dp)
-            )
+        MenuButton({ expanded = true }) { place, open ->
+            IconButton(
+                onClick = open,
+                modifier = place.mobileTap(onClick = open).size(48.dp),
+                colors = IconButtonDefaults.colors(
+                    containerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    contentColor = NuvioTheme.colors.TextSecondary,
+                    focusedContentColor = NuvioTheme.colors.FocusRing
+                ),
+                scale = IconButtonDefaults.scale(focusedScale = 1.12f),
+                shape = IconButtonDefaults.shape(shape = CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = stringResource(R.string.server_options_content_description),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
 
     }
@@ -224,33 +226,17 @@ private fun ServerConnectionDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.action_cancel),
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+                modifier = Modifier.weight(1f)
+            )
+            NuvioActionButton(
+                text = stringResource(if (uiState.isDiscovering) R.string.custom_server_checking else R.string.custom_server_check),
                 onClick = { onDiscover(serverUrl) },
                 enabled = canDiscover,
-                modifier = Modifier.mobileTap(onClick = { if (canDiscover) onDiscover(serverUrl) }).weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    if (uiState.isDiscovering) {
-                        stringResource(R.string.custom_server_checking)
-                    } else {
-                        stringResource(R.string.custom_server_check)
-                    }
-                )
-            }
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -300,36 +286,20 @@ private fun ServerTrustConfirmationDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.action_cancel),
                 onClick = onDismiss,
                 enabled = !isSwitching,
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(cancelFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+                    .focusRequester(cancelFocusRequester)
+            )
+            NuvioActionButton(
+                text = stringResource(if (isSwitching) R.string.custom_server_switching else R.string.custom_server_trust_action),
                 onClick = onConnect,
                 enabled = !isSwitching,
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    if (isSwitching) {
-                        stringResource(R.string.custom_server_switching)
-                    } else {
-                        stringResource(R.string.custom_server_trust_action)
-                    }
-                )
-            }
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
@@ -399,36 +369,20 @@ private fun OfficialServerConfirmationDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.action_cancel),
                 onClick = onDismiss,
                 enabled = !isSwitching,
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(cancelFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+                    .focusRequester(cancelFocusRequester)
+            )
+            NuvioActionButton(
+                text = stringResource(if (isSwitching) R.string.custom_server_switching else R.string.official_server_action),
                 onClick = onConfirm,
                 enabled = !isSwitching,
-                modifier = Modifier.weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    if (isSwitching) {
-                        stringResource(R.string.custom_server_switching)
-                    } else {
-                        stringResource(R.string.official_server_action)
-                    }
-                )
-            }
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }

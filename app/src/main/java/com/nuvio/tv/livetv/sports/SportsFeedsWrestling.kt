@@ -68,6 +68,7 @@ internal fun SportsFeeds.Companion.parseWrestling(raw: String, now: Long = Syste
             source = EventSource.FIXTURES,
             endMs = end,
             note = if (!hasTime && now < start + DATE_ONLY_OVER_MS) sportsText(R.string.sportsui_time_tbc) else listOfNotNull(e.str("venue"), e.str("city")).joinToString(" · ").ifBlank { null },
+            noteCode = if (!hasTime && now < start + DATE_ONLY_OVER_MS) "tbc" else null,
             about = e.str("about")
         )
     }

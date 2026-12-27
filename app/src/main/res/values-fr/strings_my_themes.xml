@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="my_themes">Vos thèmes</string>
+    <string name="my_themes_about">Thèmes créés par vous ou par d\'autres, enregistrés avec ce profil</string>
+    <string name="my_themes_add">Ajouter ou créer un thème</string>
+    <string name="my_themes_yours">Votre propre thème</string>
+    <string name="my_themes_by">Par %1$s</string>
+    <string name="my_themes_scan">Scannez avec votre téléphone ou ouvrez cette adresse sur un ordinateur du même réseau</string>
+    <string name="my_themes_added">%1$s est ajouté et utilisé</string>
+    <string name="my_themes_full">Un profil ne peut pas avoir plus de thèmes. Supprimez-en un d\'abord.</string>
+    <string name="my_themes_remove_about">S\'il est utilisé, Classic prend sa place.</string>
+    <string name="my_themes_web_file">Ajouter un fichier de thème</string>
+    <string name="my_themes_web_choose">Choisir un fichier</string>
+    <string name="my_themes_web_wrong">Ce n\'est pas un fichier de thème.</string>
+    <string name="my_themes_web_make">Créez le vôtre</string>
+    <string name="my_themes_web_make_about">Votre TV change quand vous appuyez sur Ajouter. Appuyez à nouveau avec le même nom pour le modifier encore.</string>
+    <string name="my_themes_web_start">Partir de</string>
+    <string name="my_themes_web_name">Nom du thème</string>
+    <string name="my_themes_web_maker">Créé par</string>
+    <string name="my_themes_web_colors">Couleurs</string>
+    <string name="my_themes_web_page">Page</string>
+    <string name="my_themes_web_panel">Menus et fenêtres</string>
+    <string name="my_themes_web_card">Cartes</string>
+    <string name="my_themes_web_accent">Couleur d\'accent</string>
+    <string name="my_themes_web_ring">Contour de sélection</string>
+    <string name="my_themes_web_menu">Ligne de menu sélectionnée</string>
+    <string name="my_themes_web_quiet">Texte secondaire</string>
+    <string name="my_themes_web_corners">Coins</string>
+    <string name="my_themes_web_buttons">Boutons</string>
+    <string name="my_themes_web_rows">Lignes</string>
+    <string name="my_themes_web_windows">Fenêtres</string>
+    <string name="my_themes_web_glow">Lueur autour de la sélection</string>
+    <string name="my_themes_web_add">Ajouter à Nuvio</string>
+    <string name="my_themes_web_save">Enregistrer pour partager</string>
+</resources>

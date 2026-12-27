@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">অডিও ও প্লেব্যাক</string>
+    <string name="sharing_music_audio_quality">অডিওর মান</string>
+    <string name="sharing_music_autoplay">অটোপ্লে</string>
+    <string name="sharing_music_skip_silence">নীরবতা বাদ দিন</string>
+    <string name="sharing_music_playback_speed">প্লেব্যাকের গতি</string>
+    <string name="sharing_music_fade_seconds">ট্র্যাক বদল</string>
+    <string name="sharing_music_equalizer_preset">ইকুয়ালাইজার</string>
+    <string name="sharing_music_prefer_addon_sources">অ্যাড-অন উৎসকে অগ্রাধিকার</string>
+    <string name="sharing_media_downloads">ডাউনলোড</string>
+    <string name="sharing_music_download_quality">ডাউনলোডের মান</string>
+    <string name="sharing_music_wifi_only_downloads">শুধু Wi-Fi</string>
+    <string name="sharing_media_video_playback">ভিডিও প্লেব্যাক</string>
+    <string name="sharing_media_feed_and_layout">ফিড ও বিন্যাস</string>
+    <string name="sharing_media_tabs">ট্যাব</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">লাইভ চ্যাট</string>
+</resources>

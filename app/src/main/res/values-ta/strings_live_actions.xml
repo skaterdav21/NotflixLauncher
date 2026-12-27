@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_screen_sports">விளையாட்டு</string>
+    <string name="remote_no_previous_channel">முதலில் மற்றொரு சேனலைப் பார்க்கவும்.</string>
+    <string name="remote_button_stop">நிறுத்து</string>
+    <string name="remote_action_next_channel">அடுத்த சேனல்</string>
+    <string name="remote_action_previous_channel">பட்டியலில் முந்தைய சேனல்</string>
+</resources>

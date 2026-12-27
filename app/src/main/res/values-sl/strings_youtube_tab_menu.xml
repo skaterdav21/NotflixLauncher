@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_tab_hide">"Skrij"</string>
+    <string name="nutube_tab_hide_description">"Vrnete ga v Nastavitve › nuTube › Vidni zavihki"</string>
+    <string name="nutube_tab_move_hint">"Premaknite z levo in desno, nato pritisnite OK, da spustite"</string>
+</resources>

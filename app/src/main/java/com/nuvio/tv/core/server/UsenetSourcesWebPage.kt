@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -20,7 +21,7 @@ object UsenetSourcesWebPage {
         if (tag.isNullOrEmpty()) return base
         val config = Configuration(base.resources.configuration)
         config.setLocale(Locale.forLanguageTag(tag))
-        return base.createConfigurationContext(config)
+        return base.localizedContext(config)
     }
 
     fun html(context: Context): String {
@@ -66,7 +67,7 @@ object UsenetSourcesWebPage {
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #000; color: #fff; line-height: 1.5; }
   .page { max-width: 600px; margin: 0 auto; padding: 0 1.25rem 5rem; }
   .header { text-align: center; padding: 2.5rem 0 2rem; border-bottom: 1px solid rgba(255,255,255,0.05); margin-bottom: 2rem; }
-  .header img { height: 36px; margin-bottom: 0.5rem; filter: brightness(0) invert(1); opacity: 0.9; }
+  .header img { height: 36px; margin-bottom: 0.5rem; }
   .header p { font-size: 0.875rem; font-weight: 300; color: rgba(255,255,255,0.4); }
   .intro { color: rgba(255,255,255,0.5); font-size: 0.875rem; font-weight: 300; margin-bottom: 2rem; }
   .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }

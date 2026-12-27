@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Said by TalkBack only (ui/util/AccessibilitySemantics.kt); nothing here is shown. -->
+    <string name="a11y_seek_position">%1$s of %2$s</string>
+    <string name="a11y_picture_number">Picture %1$d of %2$d</string>
+    <string name="a11y_list_position">%1$s, %2$d of %3$d</string>
+</resources>

@@ -19,7 +19,7 @@ internal fun PlayerRuntimeController.startNuTubePlayback(videoId: String) {
             val reason = result?.exceptionOrNull()?.message
             Log.w(PlayerRuntimeController.TAG, "nuTube $videoId: no stream ($reason)")
             _uiState.update {
-                it.copy(error = reason ?: context.getString(R.string.onetube_play_failed), showLoadingOverlay = false)
+                it.copy(error = reason ?: context.getString(R.string.nutube_play_failed), showLoadingOverlay = false)
             }
             return@launch
         }

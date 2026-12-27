@@ -4,8 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -32,7 +30,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,13 +51,11 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PARTY_CODE_LENGTH
-import com.nuvio.tv.core.party.PartyError
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.core.party.PartyPreview
 import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.core.party.isValidPartyCode
 import com.nuvio.tv.core.party.normalizePartyCode
-import com.nuvio.tv.core.party.partyErrorOf
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
@@ -69,13 +64,13 @@ import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
 import com.nuvio.tv.ui.screens.settings.SettingsStandaloneScaffold
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.screens.settings.settingsHeaderInset
 import com.nuvio.tv.ui.screens.stream.StreamBackdrop
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.Job
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 private enum class PartyScreenMode {
     Join,
@@ -195,98 +190,9 @@ private fun JoinContent(
     onJoined: (ActiveParty) -> Unit,
 ) {
     val state by repository.state.collectAsStateWithLifecycle()
-    val available by repository.available.collectAsStateWithLifecycle()
-    val canUse by repository.canUse.collectAsStateWithLifecycle()
     val profile by repository.profile.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
-    val firstKeyFocusRequester = remember { FocusRequester() }
-    val submitFocusRequester = remember { FocusRequester() }
-    val shake = remember { Animatable(0f) }
-    val prefilled = remember { isValidPartyCode(initialCode) }
-    var code by remember {
-        mutableStateOf(if (prefilled) "" else normalizePartyCode(initialCode).take(PARTY_CODE_LENGTH))
-    }
-    var error by remember { mutableStateOf<PartyError?>(null) }
-    var preview by remember { mutableStateOf<PartyPreview?>(null) }
-    var previewing by remember { mutableStateOf(false) }
-    var previewJob by remember { mutableStateOf<Job?>(null) }
-    val blockedError = when {
-        !available -> PartyError.Unavailable
-        !canUse -> PartyError.SignInRequired
-        else -> null
-    }
-    val shownError = blockedError ?: error
-
-    suspend fun reject(result: PartyError) {
-        error = result
-        shake.animateTo(
-            targetValue = 0f,
-            animationSpec = keyframes {
-                durationMillis = 420
-                -14f at 60
-                12f at 120
-                -8f at 180
-                6f at 240
-                -3f at 300
-            },
-        )
-    }
-
-    fun submit() {
-        if (!isValidPartyCode(code) || state.busy || blockedError != null) return
-        scope.launch {
-            error = null
-            val result = repository.join(code)
-            val joinedParty = repository.state.value.party
-            if (result == null && joinedParty != null) {
-                onJoined(joinedParty)
-            } else {
-                reject(result ?: PartyError.Network)
-            }
-        }
-    }
-
-    fun lookUp(target: String) {
-        previewJob?.cancel()
-        previewing = true
-        previewJob = scope.launch {
-            val result = repository.preview(target)
-            previewing = false
-            val failure = partyErrorOf(result.error)
-            when {
-                failure == null && result.media != null -> {
-                    preview = result
-                    if (result.isFull) error = PartyError.Full
-                    submitFocusRequester.requestFocusAfterFrames()
-                }
-                failure != null && failure != PartyError.Network -> reject(failure)
-            }
-        }
-    }
-
-    fun changeCode(value: String) {
-        if (state.busy || value == code) return
-        code = value
-        error = null
-        preview = null
-        previewJob?.cancel()
-        previewing = false
-        if (isValidPartyCode(value)) lookUp(value)
-    }
-
-    LaunchedEffect(Unit) {
-        if (blockedError != null) return@LaunchedEffect
-        if (prefilled) {
-            val target = normalizePartyCode(initialCode).take(PARTY_CODE_LENGTH)
-            delay(250)
-            target.indices.forEach { index ->
-                delay(60)
-                code = target.take(index + 1)
-            }
-            lookUp(target)
-        }
-        firstKeyFocusRequester.requestFocusAfterFrames()
-    }
+    val join = rememberPartyJoinState(repository, initialCode, onJoined)
+    val preview = join.preview
 
     LaunchedEffect(preview) { onPreview(preview?.media) }
 
@@ -346,6 +252,7 @@ private fun JoinContent(
                             },
                             fontWeight = if (notflix) FontWeight.Normal else FontWeight.SemiBold,
                             color = if (notflix) Spec.Text else NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         Text(
                             text = stringResource(R.string.party_join_description),
@@ -364,16 +271,16 @@ private fun JoinContent(
                 }
             }
             CodeSlots(
-                code = code,
-                activeIndex = if (blockedError == null && !state.busy) code.length.coerceAtMost(PARTY_CODE_LENGTH - 1) else null,
+                code = join.code,
+                activeIndex = if (join.blockedError == null && !state.busy) join.code.length.coerceAtMost(PARTY_CODE_LENGTH - 1) else null,
                 textStyle = MaterialTheme.typography.headlineLarge,
                 slotHeight = 64.dp,
                 modifier = Modifier
                     .padding(top = NuvioTheme.spacing.xs)
-                    .graphicsLayer { translationX = shake.value.dp.toPx() },
+                    .graphicsLayer { translationX = join.shake.value.dp.toPx() },
             )
             AnimatedContent(
-                targetState = shownError,
+                targetState = join.blockedError ?: join.error,
                 transitionSpec = {
                     if (notflix && reducedMotion) {
                         fadeIn(tween(120)) togetherWith fadeOut(tween(120))
@@ -419,18 +326,7 @@ private fun JoinContent(
                 )
             }
         }
-        CodeKeypad(
-            enabled = blockedError == null,
-            canSubmit = isValidPartyCode(code) &&
-                error !in setOf(PartyError.NotFound, PartyError.Removed, PartyError.RateLimited),
-            busy = state.busy || previewing,
-            onKey = { character -> if (code.length < PARTY_CODE_LENGTH) changeCode(code + character) },
-            onDelete = { changeCode(code.dropLast(1)) },
-            onSubmit = ::submit,
-            firstKeyFocusRequester = firstKeyFocusRequester,
-            submitFocusRequester = submitFocusRequester,
-            modifier = Modifier.weight(1f),
-        )
+        PartyJoinKeypad(join, busy = state.busy, modifier = Modifier.weight(1f))
     }
 }
 
@@ -534,7 +430,7 @@ private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
 }
 
 @Composable
-private fun JoinedContent(party: ActiveParty) {
+internal fun JoinedContent(party: ActiveParty) {
     val notflix = LocalNotflixPresentation.current.active
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -560,6 +456,7 @@ private fun JoinedContent(party: ActiveParty) {
             },
             fontWeight = if (notflix) FontWeight.Normal else FontWeight.SemiBold,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading(),
         )
         MediaTitle(
             media = party.media,
@@ -602,7 +499,7 @@ private fun PartyContent(
         ) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             ) {

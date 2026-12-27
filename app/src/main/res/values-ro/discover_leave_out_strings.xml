@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_leave_out_languages">Exclude limbi</string>
+    <string name="discover_leave_out_languages_sub">Limbi pe care nu vrei să le vezi niciodată</string>
+    <string name="discover_language_indian">Limbi indiene</string>
+</resources>

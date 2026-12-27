@@ -35,6 +35,7 @@ fun BoxScope.LauncherHomeOverlays(
     onHeaderDown: (() -> Unit)? = null,
     /** Notflix Launcher: the bar fades away while browsing the rows, like Netflix keeps the rows clear. */
     headerVisible: Boolean = true,
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {},
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -74,12 +75,15 @@ fun BoxScope.LauncherHomeOverlays(
         )
     }
     if (!showHomeLoader) HomeMusicPill(onOpenMusic)
+    if (!showHomeLoader && !showSettingsDrawer) WarmGearPins()
     if (showSettingsDrawer) {
         HomeSettingsDrawer(
             onDismiss = { showSettingsDrawer = false; settingsDrawerInApps = false },
             startInApps = settingsDrawerInApps,
             onOpenNuvioSettings = onNavigateToSettings,
-            onOpenLibrary = onOpenLibrary
+            onOpenLibrary = onOpenLibrary,
+            onOpenWatchParty = onOpenWatchParty,
+            onHome = true
         )
     }
     if (showNotificationsDrawer) {

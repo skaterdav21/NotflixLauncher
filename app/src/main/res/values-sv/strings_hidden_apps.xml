@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Ingen"</string>
+    <string name="hidden_apps_title">"Dolda appar"</string>
+    <string name="hidden_apps_desc">"Appar du har dolt från Hem-raden, appsidan eller snabbinställningarna. Välj en för att visa den igen."</string>
+    <string name="hidden_apps_dialog_sub">"Var varje app är dold"</string>
+    <string name="hidden_apps_place_home">"Hem-raden"</string>
+    <string name="hidden_apps_place_page">"Appsidan"</string>
+    <string name="hidden_apps_place_gear">"Snabbinställningar"</string>
+    <string name="hidden_apps_show_everywhere">"Visa överallt"</string>
+    <string name="hidden_apps_show_home">"Visa på Hem-raden"</string>
+    <string name="hidden_apps_show_page">"Visa på appsidan"</string>
+    <string name="hidden_apps_show_gear">"Visa i snabbinställningarna"</string>
+    <string name="app_action_hide_from_gear">"Dölj från snabbinställningarna"</string>
+</resources>

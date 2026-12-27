@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"服务器"</string>
+    <string name="music_mx_emby_username">"用户名"</string>
+    <string name="music_mx_emby_password">"密码"</string>
+    <string name="music_mx_cancel">"取消"</string>
+    <string name="music_mx_disconnect">"断开连接"</string>
+    <string name="music_mx_open">"开启"</string>
+    <string name="music_mx_setup">"设置"</string>
+    <string name="music_mx_off">"关闭"</string>
+    <string name="music_mx_on">"开启"</string>
+    <string name="music_mx_h_playback">"播放"</string>
+    <string name="music_mx_h_downloads">"下载"</string>
+    <string name="music_mx_h_home">"首页"</string>
+    <string name="launcher_mx_save">"保存"</string>
+    <string name="launcher_mx_close">"关闭"</string>
+    <string name="music_mx_emby_couldnt_connect">"无法连接。"</string>
+    <string name="music_mx_emby_title">"Emby / Jellyfin 音乐"</string>
+    <string name="music_mx_emby_intro">"登录你的服务器，并在媒体库中列出其音乐专辑。密码只使用一次，不会保存；仅保留访问令牌。"</string>
+    <string name="music_mx_emby_connected">"已连接到 %1$s（%2$s）"</string>
+    <string name="music_mx_emby_card">"你在 Emby 或 Jellyfin 服务器上的音乐。这些服务器的视频在“来源”中；这里添加的是音乐。"</string>
+    <string name="music_mx_gapless">"无缝播放"</string>
+    <string name="music_mx_fade">"淡入淡出 %1$ds"</string>
+    <string name="music_mx_eq_detail">"七段均衡器 · 音乐配置"</string>
+    <string name="music_mx_eq_hint">"选中一个频段，按上/下调整 · 按 OK 重置该频段"</string>
+    <string name="music_mx_h_sound">"声音"</string>
+    <string name="music_mx_h_timer">"定时器"</string>
+    <string name="music_mx_quality_detail">"%1$s · 适用于新的下载。"</string>
+    <string name="music_mx_folder_title">"将副本保存到文件夹"</string>
+    <string name="music_mx_folder_on">"开 · 新的下载也会复制到这里"</string>
+    <string name="music_mx_folder_off">"关 · 选择一个文件夹，以便在应用外访问下载内容"</string>
+    <string name="music_mx_folder_stop">"停止将副本保存到文件夹"</string>
+    <string name="music_mx_folder_stop_detail">"下载内容保留在应用中。已复制的文件会保留。"</string>
+    <string name="launcher_mx_tab_order_hint">"用上下键选择标签。按 OK 拿起，移动后再按 OK 放下。完成后按返回。"</string>
+    <string name="launcher_mx_menu_rename_a11y">"在侧边菜单中重命名"</string>
+    <string name="launcher_mx_menu_name_title">"侧边菜单中的名称"</string>
+    <string name="launcher_mx_use_app_name">"使用应用的名称"</string>
+    <string name="music_mx_connecting">"正在连接…"</string>
+    <string name="music_mx_connect">"连接"</string>
+    <string name="music_mx_timer_minutes">"%1$d 分"</string>
+</resources>

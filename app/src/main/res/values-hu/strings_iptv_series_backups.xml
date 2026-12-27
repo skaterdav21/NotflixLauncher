@@ -23,4 +23,8 @@
     <string name="iptv_recordings_watched">Megtekintett</string>
     <string name="iptv_recordings_new">ÚJ</string>
     <string name="iptv_recordings_breadcrumb">Felvételek  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"És még %d felvétel fut most"</item>
+        <item quantity="other">"És még %d felvétel fut most"</item>
+    </plurals>
 </resources>

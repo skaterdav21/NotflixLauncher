@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"פעיל"</string>
+    <string name="profile_guard_off">"כבוי"</string>
+    <string name="profile_guard_add_title">"נעילת הוספת פרופיל"</string>
+    <string name="profile_guard_add_description">"פרופילים חדשים דורשים את ה-PIN של %1$s"</string>
+    <string name="profile_guard_settings_title">"נעילת ההגדרות"</string>
+    <string name="profile_guard_settings_description">"ההגדרות בפרופיל הזה דורשות את ה-PIN של %1$s"</string>
+    <string name="profile_guard_needs_pin">"נדרש PIN"</string>
+    <string name="profile_guard_add_locked">"הוספת פרופיל נעולה עם ה-PIN של %2$s."</string>
+    <string name="profile_guard_add_unlocked">"עכשיו כל אחד יכול להוסיף פרופיל."</string>
+    <string name="profile_guard_settings_locked">"ההגדרות של %1$s נעולות עם ה-PIN של %2$s."</string>
+    <string name="profile_guard_settings_unlocked">"%1$s יכול שוב לפתוח את ההגדרות."</string>
+    <string name="profile_guard_pin_heading">"הזינו את ה-PIN של %1$s"</string>
+    <string name="profile_guard_pin_add_support">"הוספת פרופיל דורשת את ה-PIN של הפרופיל הראשי."</string>
+    <string name="profile_guard_pin_settings_support">"ההגדרות בפרופיל הזה נעולות. הזינו את ה-PIN של הפרופיל הראשי כדי לפתוח אותן."</string>
+    <string name="profile_guard_pin_change_support">"הזינו את ה-PIN של הפרופיל הראשי כדי לבטל את הנעילה."</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">עיון בקבצים שבענן %1$s שלך והפעלתם.</string>
+    <string name="cloud_library_sign_in_again">ההתחברות שלך ל-%1$s הסתיימה. יש לחבר אותה שוב ב-%2$s.</string>
+</resources>

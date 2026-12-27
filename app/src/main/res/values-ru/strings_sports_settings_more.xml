@@ -36,15 +36,22 @@
     <string name="sportsui_sx_check_preview_desc">Проверять во время прямого эфира, если у этого входа IPTV есть свободное подключение.</string>
     <string name="sportsui_sx_turn_on">"Включить"</string>
     <string name="sportsui_sx_follow_nothing">Пока пусто. Отслеживайте команды и лиги, чтобы видеть их в «Моём спорте».</string>
-    <string name="sportsui_sx_and_more">\" и ещё %1$d\"</string>
+    <string name="sportsui_sx_and_more">" и ещё %1$d"</string>
     <string name="sportsui_sx_region_sub">У каждой игры показываются только каналы этого региона (или языка), остальные — в один клик. Также на странице каждой игры</string>
     <string name="sportsui_sx_groups_sub">Каналы из этих групп идут наверх в списке каждой игры (например, ваши спортивные каналы Великобритании). Если групп нет, первыми идут каналы вашего региона</string>
     <string name="sportsui_sx_none">Нет</string>
     <string name="sportsui_sx_about">Счёт, расписание, логотипы и цвета команд — из бесплатного открытого источника ESPN. Некоторые даты событий — с sporting-events.org, а расписание и логотипы рестлинга — из TheSportsDB. Дартс, снукер, регби и другие виды спорта, которые они не освещают, ищутся в вашем собственном ТВ-гиде.</string>
-    <string name="sportsui_sx_same_as_tv">Как на этом ТВ (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Как на этом устройстве (%1$s)</string>
     <string name="sportsui_sx_forget_them">Забыть</string>
     <string name="sportsui_sx_cancel">Отмена</string>
     <string name="sportsui_sx_from_guide">Из вашего гида</string>
     <string name="sportsui_sx_channel_gone">Канала больше нет в ваших плейлистах</string>
     <string name="sportsui_sx_forget_all">Забыть все исправления каналов</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Счёт поверх видео"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"За %d минуту"</item>
+        <item quantity="few">"За %d минуты"</item>
+        <item quantity="many">"За %d минут"</item>
+        <item quantity="other">"За %d минуты"</item>
+    </plurals>
 </resources>

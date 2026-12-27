@@ -15,7 +15,7 @@
     <string name="iptv_backup_order_sources">"Rekkefølge for spillelister og tillegg"</string>
     <string name="iptv_backup_order_sources_hint">"pilene flytter én; nye havner nederst"</string>
     <string name="iptv_backup_order_qualities">"Kvalitetsrekkefølge"</string>
-    <string name="iptv_backup_order_qualities_hint">"sett FHD over 4K hvis 4K hakker på denne TV-en"</string>
+    <string name="iptv_backup_order_qualities_hint">"sett FHD over 4K hvis 4K hakker på denne enheten"</string>
     <string name="iptv_backup_order_quality_unknown">"Kvalitet står ikke i navnet"</string>
     <string name="iptv_backup_order_reset">"Tilbake til standard rekkefølge"</string>
     <string name="iptv_backup_order_no_sources">"Ingen spillelister eller tillegg ennå"</string>

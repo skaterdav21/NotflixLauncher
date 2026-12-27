@@ -6,8 +6,12 @@
     <string name="iptv_mx_view_label">காட்சி: %1$s</string>
     <string name="iptv_mx_show_more">மேலும் %1$d காட்டவும்</string>
     <string name="iptv_mx_ch_line">சே: %1$s</string>
-    <string name="iptv_mx_tag_playing">இயங்குகிறது</string>
     <string name="iptv_mx_watching">பார்த்துக்கொண்டிருக்கிறது</string>
     <string name="iptv_mx_channels">சேனல்கள்</string>
     <string name="iptv_mx_a11y_playing">இயங்குகிறது</string>
+    <string name="iptv_mx_tag_upcoming">"வரவிருப்பவை"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"இன்னும் %d சேனல் பொருந்துகிறது"</item>
+        <item quantity="other">"இன்னும் %d சேனல்கள் பொருந்துகின்றன"</item>
+    </plurals>
 </resources>

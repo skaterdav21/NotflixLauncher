@@ -114,6 +114,11 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
     }
     private val parallelStartupPrefetchUnlocked = AtomicBoolean(true)
 
+    /** The current stream's parallel connections; null when it uses only one. */
+    @Volatile
+    var connectionMeter: ParallelConnectionMeter? = null
+        private set
+
     fun unlockStartupPrefetch() {
         parallelStartupPrefetchUnlocked.set(true)
     }
@@ -279,9 +284,12 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         val useChunkSessionSource = stalkerMediaPolicy == null && !nativeUsenet && useParallelConnections && !isHls && !isDash &&
             (url.startsWith("http://", ignoreCase = true) || url.startsWith("https://", ignoreCase = true))
         parallelStartupPrefetchUnlocked.set(!useChunkSessionSource)
+        val meter = if (useChunkSessionSource) ParallelConnectionMeter(parallelConnectionCount) else null
+        connectionMeter = meter
         val networkProgressiveFactory: DataSource.Factory = if (useChunkSessionSource) {
             val sessionConnections = parallelConnectionCount
             val okHttpFactory = OkHttpDataSource.Factory(com.nuvio.vpn.android.VpnHttpClient.wrap(playbackHttpClient)).apply {
+                setTransferListener(meter)
                 setDefaultRequestProperties(sanitizedHeaders)
                 if (sanitizedHeaders.none { it.key.equals("User-Agent", ignoreCase = true) }) {
                     setUserAgent(DEFAULT_USER_AGENT)
@@ -307,7 +315,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         } else if (stalkerMediaPolicy == null && directLoopback) {
             PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, useLongReadTimeout = true)
         } else if (!isHls && !isDash && RedirectPinningDataSource.isHttpUrl(url)) {
-            RedirectPinningDataSource.Factory(
+            com.nuvio.tv.core.player.EarlyVideo.networkFor(url, sanitizedHeaders) ?: RedirectPinningDataSource.Factory(
                 upstream = httpDataSourceFactory,
                 requestedUrl = url,
                 requestHeaders = sanitizedHeaders
@@ -317,7 +325,9 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
         val progressiveUpstreamFactory: DataSource.Factory =
             RedirectReportingDataSource.Factory(
-                networkProgressiveFactory, url,
+                // Fork: the first seconds the title page read already (EarlyVideo.kt).
+                if (isHls || isDash || stalkerMediaPolicy != null) networkProgressiveFactory
+                else com.nuvio.tv.core.player.EarlyVideo.inFrontOf(networkProgressiveFactory, url, sanitizedHeaders), url,
                 startupTrace = if (isHls || isDash) null else startupTrace
             ) { resolvedUrl ->
                 onStreamRedirected?.invoke(url, resolvedUrl)

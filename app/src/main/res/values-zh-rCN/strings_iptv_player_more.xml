@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">字幕</string>
     <string name="iptv_pl_si_buffered">已缓冲</string>
     <string name="iptv_pl_si_source">来源</string>
+    <string name="iptv_pl_no_channel">"没有频道 %1$s"</string>
+    <string name="iptv_pl_no_sources">"未找到来源"</string>
+    <string name="iptv_pl_switching_source">"正在切换来源…"</string>
+    <string name="iptv_pl_source_failed">"无法播放该来源"</string>
+    <string name="iptv_pl_si_shape_ignored">"（已忽略流的画面比例：其标示为 %1$s）"</string>
+    <string name="iptv_pl_si_shape_stream">"（流的画面比例）"</string>
+    <string name="iptv_pl_si_full_hd">"全高清"</string>
 </resources>

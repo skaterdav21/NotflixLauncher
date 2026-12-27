@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"ஒவ்வொரு பக்கத்திற்கும் தனி அட்டைகள் இருக்கலாம். பக்கத்தைத் தேர்ந்து, பின் அளவையும் மூலைகளையும் தேர்வுசெய்க."</string>
+    <string name="page_cards_page">"பக்கம்"</string>
+    <string name="page_cards_same">"முகப்பைப் போல"</string>
+</resources>

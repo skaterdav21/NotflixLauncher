@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Звук і відтворення</string>
+    <string name="sharing_music_audio_quality">Якість звуку</string>
+    <string name="sharing_music_autoplay">Автовідтворення</string>
+    <string name="sharing_music_skip_silence">Пропускати тишу</string>
+    <string name="sharing_music_playback_speed">Швидкість відтворення</string>
+    <string name="sharing_music_fade_seconds">Перехід між треками</string>
+    <string name="sharing_music_equalizer_preset">Еквалайзер</string>
+    <string name="sharing_music_prefer_addon_sources">Віддавати перевагу джерелам доповнень</string>
+    <string name="sharing_media_downloads">Завантаження</string>
+    <string name="sharing_music_download_quality">Якість завантаження</string>
+    <string name="sharing_music_wifi_only_downloads">Лише через Wi-Fi</string>
+    <string name="sharing_media_video_playback">Відтворення відео</string>
+    <string name="sharing_media_feed_and_layout">Стрічка та вигляд</string>
+    <string name="sharing_media_tabs">Вкладки</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Чат трансляції</string>
+</resources>

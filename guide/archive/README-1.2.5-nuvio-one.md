@@ -4,7 +4,7 @@
 
 # Nuvio TV Launcher
 
-**A real Android TV home screen built on [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One): your apps, your Live TV guide, Sports, Calendar, recordings, YouTube (OneTube) and Music, all in one launcher for Google TV, Android TV and Fire TV. Sign in with your Nuvio account and your setup follows you.**
+**A real Android TV home screen built on [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One): your apps, your Live TV guide, Sports, Calendar, recordings, YouTube (nuTube) and Music, all in one launcher for Google TV, Android TV and Fire TV. Sign in with your Nuvio account and your setup follows you.**
 
 [![Latest release](https://img.shields.io/github/v/release/Br0ck25/NuvioTVLauncher?label=latest%20release&style=for-the-badge)](https://github.com/Br0ck25/NuvioTVLauncher/releases/latest)
 [![Latest beta](https://img.shields.io/github/v/release/Br0ck25/NuvioTVLauncher?include_prereleases&label=latest%20beta&style=for-the-badge&color=orange)](https://github.com/Br0ck25/NuvioTVLauncher/releases)
@@ -13,7 +13,7 @@
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/nuviotvlauncher)
 [![Based on Nuvio One](https://img.shields.io/badge/based%20on-Nuvio%20One-8A2BE2?style=for-the-badge)](https://github.com/zoga2o3-ops/Nuvio-One)
 
-[Download](#installation) · [Setup](#getting-started) · [Home screen](#use-it-as-your-home-screen) · [Live TV](#live-tv-features) · [Sports](#sports-hub) · [Calendar](#calendar) · [OneTube](#onetube-youtube-built-in) · [Music](#music) · [Sync](#your-setup-everywhere) · [Remote controls](../../CONTROLS.md) · [FAQ](#faq) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
+[Download](#installation) · [Setup](#getting-started) · [Home screen](#use-it-as-your-home-screen) · [Live TV](#live-tv-features) · [Sports](#sports-hub) · [Calendar](#calendar) · [nuTube](#nutube-youtube-built-in) · [Music](#music) · [Sync](#your-setup-everywhere) · [Remote controls](../controls.md) · [FAQ](#faq) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 ## Built on Nuvio One
 
-Nuvio TV Launcher is a fork of **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV) and [NuvioPlusIPTV](https://github.com/homelessbrian/NuvioPlusIPTV). From Nuvio One this app gets **OneTube** (YouTube built in), **Music**, the Live TV guide, Sports hub, recordings and On Demand, and Nuvio One's sync and sports data services. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
+Nuvio TV Launcher is a fork of **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV) and [NuvioPlusIPTV](https://github.com/homelessbrian/NuvioPlusIPTV). From Nuvio One this app gets **nuTube** (YouTube built in), **Music**, the Live TV guide, Sports hub, recordings and On Demand, and Nuvio One's sync and sports data services. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
 
 ---
 
@@ -185,7 +185,7 @@ Some Fire TV and vendor firmware blocks replacement Home apps. A successful inst
 
 ---
 
-## OneTube: YouTube, built in
+## nuTube: YouTube, built in
 
 YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nuvio's Home or in Continue Watching.** Your YouTube watching stays on the YouTube page.
 
@@ -199,7 +199,7 @@ YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nu
 ### Accounts
 - **Sign in with a QR code:** scan it with your phone and approve. No typing on the TV.
 - **Several accounts and channel profiles:** the account button at the top of the page switches between them.
-- **Separate from Music:** OneTube and Music each keep their own YouTube sign-in and profile, so changing one never changes the other.
+- **Separate from Music:** nuTube and Music each keep their own YouTube sign-in and profile, so changing one never changes the other.
 - **Watch progress goes back to YouTube,** so History and the "resume" bar match what you see on other devices.
 
 ### Playing
@@ -229,7 +229,7 @@ Open the YouTube button in the player for:
 - **Hidden words and channels:** anything matching a word or phrase, or coming from a channel you hide, is removed from the feeds.
 
 ### How it works
-YouTube is handled by **MediaServiceCore**, the engine behind SmartTube, vendored in `mediaservicecore/`. The app plays through a small loopback server so Nuvio's ExoPlayer gets a proper DASH manifest. The OneTube code lives in `app/src/main/java/com/nuvio/tv/youtube/`.
+YouTube is handled by **MediaServiceCore**, the engine behind SmartTube, vendored in `mediaservicecore/`. The app plays through a small loopback server so Nuvio's ExoPlayer gets a proper DASH manifest. The nuTube code lives in `app/src/main/java/com/nuvio/tv/youtube/`.
 
 ---
 
@@ -246,7 +246,7 @@ Music has its own page in the side menu, with top tabs, an Up Next list and plai
 - **Synced lyrics and music videos:** follow the lyrics, then jump between the song and its video.
 - **Playlists, queue, radio and shuffle,** plus **Explore** for moods and genres and a search for any track.
 - **Last.fm scrobbling** and **Party mode** for listening together.
-- **Its own YouTube sign-in,** separate from OneTube.
+- **Its own YouTube sign-in,** separate from nuTube.
 
 ---
 
@@ -474,7 +474,7 @@ The launcher follows Nuvio One here, so profiles work the same way as in Nuvio O
 - Watch history, Continue Watching, library and reminders
 - Nuvio's own settings: theme, layout, player and the Apps row
 - Live TV favorites, recent channels, hidden channels and groups, and group order
-- OneTube and Music use the settings and sign-ins of the whole app
+- nuTube and Music use the settings and sign-ins of the whole app
 
 **Shared by every profile:**
 - Live TV playlists, guides, Live TV settings, channel renames and numbers, guide (EPG) choices and parental locks
@@ -485,7 +485,7 @@ The launcher follows Nuvio One here, so profiles work the same way as in Nuvio O
 
 ## Remote controls
 
-Every button for the guide, full screen, Sports, the Calendar, On Demand and Recordings: see **[CONTROLS.md](../../CONTROLS.md)**.
+Every button for the guide, full screen, Sports, the Calendar, On Demand and Recordings: see **[controls.md](../controls.md)**.
 
 ---
 
@@ -635,7 +635,7 @@ Your Live TV setup, in a private app folder in your own Google Drive that only t
 
 ## Credits
 
-- **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3: the app this launcher is a fork of. OneTube, Music, the Live TV guide, Sports hub, recordings and On Demand integration, and the sync and sports data services this app uses all come from Nuvio One. A big thank you: without it there is no launcher.
+- **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3: the app this launcher is a fork of. nuTube, Music, the Live TV guide, Sports hub, recordings and On Demand integration, and the sync and sports data services this app uses all come from Nuvio One. A big thank you: without it there is no launcher.
 - **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team, which Nuvio One and this app are built on.
 - **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by [homelessbrian](https://github.com/homelessbrian): the Live TV guide, Sports hub, Calendar, recordings, On Demand and sync that Nuvio One is built on.
 - **[ghbarker](https://github.com/ghbarker)**: made the original [phone port](https://github.com/ghbarker/NuvioMobile-IPTV) that the phone app is built on, and the built-in VPN in Nuvio + IPTV.

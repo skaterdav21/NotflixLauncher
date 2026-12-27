@@ -10,7 +10,6 @@
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout">"Layout"</string>
     <string name="iptv_multiview_ok_apply_back_close">"OK: apply · Back: close"</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">"Playback paused. Select a pane to retry sound."</string>
     <string name="iptv_multiview_reconnecting">"Reconnecting…"</string>
     <string name="iptv_multiview_sound">"SOUND"</string>
@@ -35,7 +34,6 @@
     <string name="iptv_multiview_no_matching_channels">"No matching channels."</string>
     <string name="iptv_multiview_folded">"Folded"</string>
     <string name="iptv_multiview_open">"Open"</string>
-    <string name="iptv_multiview_no_program_info">"No program information"</string>
     <string name="iptv_multiview_playing_here">"Playing here"</string>
     <string name="iptv_multiview_pane">"Pane %1$d"</string>
     <string name="iptv_multiview_current">"CURRENT"</string>
@@ -51,4 +49,31 @@
     <string name="iptv_multiview_layout_three_big_left_hint">"1 big on the left, 2 right"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_layout_four_wide_top_hint">"1 wide on top, 3 below"</string>
+    <string name="iptv_multiview_stream_unavailable">"Stream unavailable"</string>
+    <string name="iptv_multiview_loading">"Loading…"</string>
+    <string name="iptv_multiview_add_a_channel">"Add a channel"</string>
+    <string name="iptv_multiview_replace_or_retry">"OK to replace or retry this pane"</string>
+    <string name="iptv_multiview_channel">"Channel"</string>
+    <string name="iptv_multiview_pane_short">"P%1$d"</string>
+    <string name="iptv_multiview_hint_search">"OK: play in P%1$d · Back: close search"</string>
+    <string name="iptv_multiview_hint_game">"OK: choose · Back: games"</string>
+    <string name="iptv_multiview_hint_stream">"OK: play this stream in P%1$d · Back: games"</string>
+    <string name="iptv_multiview_hint_sports">"OK: play in P%1$d · Hold OK: more options · Back: close"</string>
+    <string name="iptv_multiview_hint_channels">"OK: open or play in P%1$d · Left: fold · Back: close"</string>
+    <string name="iptv_multiview_paused">"Paused"</string>
+    <string name="iptv_multiview_sound_pane">"Sound: P%1$d"</string>
+    <string name="iptv_multiview_error_refused">"The provider refused this stream. Check the account or try another channel."</string>
+    <string name="iptv_multiview_error_limit">"The provider\'s connection limit was reached. Remove a pane or try again."</string>
+    <string name="iptv_multiview_error_gone">"This stream is unavailable. Try another channel."</string>
+    <string name="iptv_multiview_error_provider_trouble">"The provider is having trouble. Try again later."</string>
+    <string name="iptv_multiview_error_provider_failed">"The provider couldn\'t open this stream. Try again."</string>
+    <string name="iptv_multiview_error_decode">"This device can\'t decode this stream alongside the others. Remove a pane or choose another channel."</string>
+    <string name="iptv_multiview_error_drm">"This protected channel couldn\'t be unlocked. Try another channel."</string>
+    <string name="iptv_multiview_error_unreachable">"Can\'t reach this stream. Check the connection or try again."</string>
+    <string name="iptv_multiview_error_failed">"This stream couldn\'t play. Retry or choose another channel."</string>
+    <string name="iptv_multiview_error_lost">"Lost the connection to this stream. Retry or choose another channel."</string>
+    <string name="iptv_multiview_error_start">"This device couldn\'t start this stream. Try another channel."</string>
+    <string name="iptv_multiview_queue_full">"Multiview already has %1$d channels. Open Multiview to change them."</string>
+    <string name="iptv_multiview_queue_already">"Already in Multiview (%1$d of %2$d)."</string>
+    <string name="iptv_multiview_queue_added">"Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row."</string>
 </resources>

@@ -6,6 +6,12 @@ import com.nuvio.tv.livetv.model.CustomGroup
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Keys
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Companion.EPG_SEP
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.GuideChannelFilters
+import com.nuvio.tv.livetv.model.GuideListings
+import kotlinx.coroutines.flow.onEach
 
 suspend fun LiveTvPreferences.setChannelName(key: String, name: String?) {
     store.edit { p ->
@@ -58,6 +64,15 @@ suspend fun LiveTvPreferences.setChannelNumber(key: String, number: Int?) {
         p[Keys.channelNumbers] = encodeStringMap(m)
     }
 }
+
+/** Several channel numbers in one write (a channel moved one place swaps numbers with the one it passes). */
+internal suspend fun LiveTvPreferences.setChannelNumbers(numbers: Map<String, Int?>) {
+    store.edit { p ->
+        val m = decodeStringMap(p[Keys.channelNumbers]).toMutableMap()
+        for ((key, n) in numbers) if (n == null) m.remove(key) else m[key] = n.toString()
+        p[Keys.channelNumbers] = encodeStringMap(m)
+    }
+}
 suspend fun LiveTvPreferences.setGroupName(groupId: String, name: String?) {
     if (groupId.startsWith(com.nuvio.tv.livetv.model.ChannelGroup.CUSTOM_PREFIX)) {
         updateCustomGroups { list -> list.map { if (it.id == groupId && !name.isNullOrBlank()) it.copy(name = name.trim()) else it } }
@@ -80,7 +95,7 @@ suspend fun LiveTvPreferences.moveGroup(groupId: String, delta: Int, currentOrde
 }
 suspend fun LiveTvPreferences.createCustomGroup(name: String): String {
     val id = com.nuvio.tv.livetv.model.ChannelGroup.CUSTOM_PREFIX + java.util.UUID.randomUUID().toString().take(8)
-    updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank { "My group" }) }
+    updateCustomGroups { it + CustomGroup(id, name.trim().ifBlank { context.withAppLocale().getString(R.string.iptv_guide_my_group) }) }
     return id
 }
 suspend fun LiveTvPreferences.deleteCustomGroup(groupId: String) = updateCustomGroups { list -> list.filterNot { it.id == groupId } }

@@ -14,4 +14,4 @@ Came with NuvioPlusIPTV (from NuvioTV). Files and declarations: `docs/MAP.md`.
 - Settings it reads: `data/local/PlayerSettingsDataStore.kt` (keys, flows, `migrateProfile`; its setters in
   `PlayerSettingsDataStore<Topic>.kt`: Audio, Playback, AutoPlay, Languages, Decoder, Subtitles, Buffer; the
   settings types and enums in `PlayerSettingsTypes.kt`).
-- Live TV has its own player in `livetv/player/` and `livetv/ui/LiveTvPlayerScreen.kt`; OneTube in `youtube/`.
+- Live TV has its own player in `livetv/player/` and `livetv/ui/LiveTvPlayerScreen.kt`; nuTube in `youtube/`.

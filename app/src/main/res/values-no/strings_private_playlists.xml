@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Avbryt"</string>
+    <string name="iptv_private_playlists_title">"Spillelister i denne profilen"</string>
+    <string name="iptv_private_playlists_shared_sub">"Delt med de andre profilene. Velg Egne for å holde profilens spillelister, pålogginger og guider for seg selv."</string>
+    <string name="iptv_private_playlists_own_sub">"Bare denne profilen ser spillelistene, påloggingene og guidene sine, og den ser ikke de delte."</string>
+    <string name="iptv_private_playlists_shared">"Delt"</string>
+    <string name="iptv_private_playlists_own">"Egne"</string>
+    <string name="iptv_private_playlists_to_own_message">"Denne profilen ser bare spillelister og guider som legges til mens den er i bruk, og ingen andre profiler ser dem i Live TV eller her i Innstillinger. Kanalnumre, navn og guidetreff forblir delte."</string>
+    <string name="iptv_private_playlists_copy">"Egne, start med en kopi av de delte"</string>
+    <string name="iptv_private_playlists_empty">"Egne, start tomt"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Denne profilen ser de delte spillelistene igjen. Spillelistene den la til selv, blir værende, fortsatt bare for den."</string>
+    <string name="iptv_private_playlists_share">"Bruk de delte spillelistene"</string>
+</resources>

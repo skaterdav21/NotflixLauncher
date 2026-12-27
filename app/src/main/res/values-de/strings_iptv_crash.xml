@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher beendet</string>
     <string name="iptv_crash_restart">App neu starten</string>
     <string name="iptv_crash_close">Schließen</string>
+    <string name="iptv_crash_how_to_send">"So sendest du diesen Bericht: Verbinde dein Handy mit demselben WLAN wie diesen Fernseher, scanne den Code mit der Handykamera, tippe auf Kurzbericht kopieren und füge ihn in deine Nachricht ein. Kein WLAN? Mach stattdessen ein Foto von diesem Bildschirm. Mit Hoch/Runter scrollst du."</string>
 </resources>

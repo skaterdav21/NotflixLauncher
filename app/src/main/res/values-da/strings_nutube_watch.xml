@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Aldrig"</string>
+    <string name="nutube_sb_ask_all">"Altid"</string>
+    <string name="nutube_sb_ask_some">"%1$d af %2$d"</string>
+    <string name="nutube_still_watching_never">"Fra"</string>
+    <string name="nutube_channel_pinned">"Fastgjort"</string>
+    <string name="nutube_hidden_rows_none">"Ingen"</string>
+    <string name="nutube_channel_pin">"Fastgør"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Egenreklame"</string>
+    <string name="nutube_sb_interaction">"Opfordringer til at synes om og abonnere"</string>
+    <string name="nutube_sb_intro">"Introer"</string>
+    <string name="nutube_sb_outro">"Outroer og slutkort"</string>
+    <string name="nutube_sb_preview">"Forsmag og resuméer"</string>
+    <string name="nutube_sb_music_offtopic">"Dele uden musik"</string>
+    <string name="nutube_sb_filler">"Fyld"</string>
+    <string name="nutube_sb_highlight">"Højdepunkt"</string>
+    <string name="nutube_sb_segment">"Segment"</string>
+    <string name="nutube_sb_skipped">"Sprunget over: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Gå til højdepunktet?"</string>
+    <string name="nutube_sb_ask_title">"Spørg før der springes over"</string>
+    <string name="nutube_sb_ask_sub">"Disse typer viser et kort, der springer over, når du trykker på OK. Resten springes over automatisk."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Vælg de typer, der spørger først"</string>
+    <string name="nutube_sb_highlight_title">"Tilbyd at gå til højdepunktet"</string>
+    <string name="nutube_sb_highlight_sub">"Når seere har markeret den bedste del af en video, viser de første sekunder et kort, der går til den"</string>
+    <string name="nutube_still_watching_setting">"Spørg, om du stadig ser med"</string>
+    <string name="nutube_still_watching_setting_sub">"Før autoafspilning starter en ny video, når der ikke er trykket på nogen knap så længe"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s abonnenter"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s abonnenter"</string>
+    <string name="nutube_channel_play_newest">"Afspil nyeste"</string>
+    <string name="nutube_channel_subscribed">"Abonnerer"</string>
+    <string name="nutube_channel_newest">"Nyeste: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fastgjort. Den er på linjen Fastgjort under fanerne."</string>
+    <string name="nutube_channel_unpinned_toast">"Fjernet fra linjen Fastgjort"</string>
+    <string name="nutube_pinned_unpin">"Frigør"</string>
+    <string name="nutube_hide_row">"Skjul denne række"</string>
+    <string name="nutube_hide_row_desc">"\"%1$s\" vises ikke længere på Hjem"</string>
+    <string name="nutube_hide_row_toast">"Rækken er skjult. Få den tilbage under Indstillinger › nuTube › Skjulte rækker på Hjem."</string>
+    <string name="nutube_hidden_rows_title">"Skjulte rækker på Hjem"</string>
+    <string name="nutube_hidden_rows_sub">"Rækker, du har skjult fra et korts menu. Vælg en for at vise den igen."</string>
+    <string name="nutube_hidden_rows_show">"Vis på Hjem igen"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Efter %1$d time"</item>
+        <item quantity="other">"Efter %1$d timer"</item>
+    </plurals>
+    <string name="nutube_channel_subscribe">"Abonner"</string>
+    <string name="nutube_upright_title">"Afspil videoer i stående format"</string>
+    <string name="nutube_upright_sub">"På en telefon afspilles videoen øverst med detaljer og relaterede videoer under, som i YouTube-appen. Drej telefonen på siden, eller tryk på fuldskærmsknappen, for fuld skærm."</string>
+    <string name="nutube_full_screen">"Fuld skærm"</string>
+    <string name="nutube_full_screen_exit">"Afslut fuld skærm"</string>
+</resources>

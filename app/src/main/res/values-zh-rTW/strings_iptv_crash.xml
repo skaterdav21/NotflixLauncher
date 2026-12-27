@@ -6,4 +6,5 @@
     <string name="iptv_crash_stopped">Notflix Launcher 已停止</string>
     <string name="iptv_crash_restart">重啟應用程式</string>
     <string name="iptv_crash_close">關閉</string>
+    <string name="iptv_crash_how_to_send">"要傳送此報告：將手機連到與此電視相同的 Wi-Fi，用手機相機掃描代碼，點按「複製簡短報告」，然後貼到你的訊息中。沒有 Wi-Fi？直接拍下這個畫面。用上/下鍵捲動。"</string>
 </resources>

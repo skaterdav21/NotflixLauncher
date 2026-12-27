@@ -10,12 +10,15 @@ import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.ui.navigation.Screen
 
 /** The menu pages that have no Back handling of their own, so Back used to fall through to Home. */
-private val MENU_ON_BACK = setOf(Screen.Search.route, Screen.Library.route, Screen.Discover.route, Screen.Apps.route)
+private val MENU_ON_BACK = setOf(
+    Screen.Search.route, Screen.Library.route, Screen.Discover.route, Screen.Apps.route
+)
 
 /**
  * Back on Search, Library, Discover and Apps opens the side menu, as it already does on Live TV, On Demand, Sports,
- * OneTube and Music. The page's own Back steps (Search moving back to its field, say) still come first. Search
- * opened from the guide or On Demand keeps going back there. Called by Nuvio One's root page wrapper for menu pages.
+ * nuTube and Music. The page's own Back steps (Search moving back to its field, say) still come first. Search
+ * opened from the guide or On Demand keeps going back there, and Discover opened from another page while it is off the
+ * menu goes back to that (DiscoverNavGraph). Called by Nuvio One's root page wrapper for menu pages.
  */
 @Composable
 fun LauncherSectionBack(route: String) {

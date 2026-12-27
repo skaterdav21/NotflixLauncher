@@ -47,6 +47,13 @@ class LibraryServersViewModel @Inject constructor(
         focusedIndexes[shelfKey] = index
     }
 
+    /** A library that couldn't be loaded: ask the servers again. */
+    fun retry() {
+        loadedRevision = null
+        _shelves.value = null
+        load()
+    }
+
     fun load() {
         val revision = servers.value.revision
         if (loadedRevision == revision && _shelves.value != null) return

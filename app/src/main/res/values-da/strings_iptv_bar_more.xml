@@ -15,8 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Fanen under linjen (▼ åbner den)</string>
     <string name="iptv_bar_bell">Klokke</string>
     <string name="iptv_bar_bell_hint">Følg programmet, eller sæt filmen på din Kalender</string>
-    <string name="iptv_bar_tag_paused">LIVE PÅ PAUSE</string>
-    <string name="iptv_bar_up_next_heading">NÆSTE</string>
     <string name="iptv_bar_mv_back_all">Tilbage: alle ruder</string>
     <string name="iptv_bar_mv_hold_full">Hold OK nede: fuld skærm</string>
     <string name="iptv_bar_mv_pick_game_again">OK: vælg en anden kamp</string>
@@ -29,4 +27,8 @@
     <string name="iptv_bar_mv_full_screen">Fuld skærm</string>
     <string name="iptv_bar_mv_exit">Afslut</string>
     <string name="iptv_bar_tied">uafgjort</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_tag_catchup">"CATCH-UP"</string>
+    <string name="iptv_bar_mv_streams">"Streams"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

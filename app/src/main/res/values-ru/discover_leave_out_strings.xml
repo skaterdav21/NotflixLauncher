@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discover_leave_out_languages">Исключить языки</string>
+    <string name="discover_leave_out_languages_sub">Языки, которые вы не хотите видеть</string>
+    <string name="discover_language_indian">Индийские языки</string>
+</resources>

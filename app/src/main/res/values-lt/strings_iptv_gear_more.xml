@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ keisti laiką</string>
     <string name="iptv_gp_more_captions">Daugiau subtitrų takelių</string>
     <string name="iptv_gp_until_i_stop">Kol sustabdysiu</string>
-    <string name="iptv_gp_my_groups">\"Mano grupės\"</string>
+    <string name="iptv_gp_my_groups">"Mano grupės"</string>
     <string name="iptv_gp_first_list">Pirmas sąrašas</string>
     <string name="iptv_gp_last_used">Paskutinis naudotas</string>
     <string name="iptv_gp_playlist_group">%1$s · grojaraščio grupė</string>
     <string name="iptv_gp_your_group">Jūsų grupė</string>
     <string name="iptv_gp_group_not_found">Grupės nerasta</string>
     <string name="iptv_gp_not_in_playlists">Šiuo metu nėra jūsų grojaraščiuose</string>
+    <string name="iptv_gp_nutube_connected">"Jūsų nuTube paskyra prijungta"</string>
+    <string name="iptv_gp_nutube_get_code">"Gaukite kodą, kurį įvesite youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Telefone ar kompiuteryje eikite į %1$s ir įveskite:"</string>
 </resources>

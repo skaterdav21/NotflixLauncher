@@ -375,6 +375,11 @@ class WatchProgressRepositoryImpl(
             provider?.watchedItems ?: watchedItemsPreferences.allItems
         }.distinctUntilChanged()
 
+    override val tasteHistory: Flow<List<WatchedItem>>
+        get() = activeProgressProviderFlow().flatMapLatest { provider ->
+            provider?.tasteHistory ?: watchedItemsPreferences.allItems
+        }.distinctUntilChanged().flowOn(Dispatchers.Default)
+
     override fun getProgress(contentId: String): Flow<WatchProgress?> {
         return profileManager.activeProfileId.flatMapLatest { profileId ->
             getProgress(contentId, profileId)

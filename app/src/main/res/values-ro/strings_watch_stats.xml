@@ -3,7 +3,7 @@
     <string name="watch_stats_title">Statistici de vizionare</string>
     <string name="watch_stats_entry_detail">Totaluri vizionate și activitate de vizionare pe profil</string>
     <string name="watch_stats_track">Înregistrează vizionarea</string>
-    <string name="watch_stats_track_detail">Salvează numărul de redări și timpul de vizionare pe acest TV pentru toate profilurile. Dezactivat implicit.</string>
+    <string name="watch_stats_track_detail">Salvează numărul de redări și timpul de vizionare pe acest dispozitiv pentru toate profilurile. Dezactivat implicit.</string>
     <string name="watch_stats_profile">Profil</string>
     <string name="watch_stats_check_access">Se verifică accesul la profil…</string>
     <string name="watch_stats_pin_required">PIN necesar</string>
@@ -12,11 +12,11 @@
     <string name="watch_stats_loading">Se încarcă statisticile…</string>
     <string name="watch_stats_read_failed">Nu s-au putut încărca statisticile.</string>
     <string name="watch_stats_watched_totals">Totaluri vizionate de-a lungul timpului</string>
-    <string name="watch_stats_watched_detail">Din istoricul de vizionare al acestui profil pe acest TV. Istoricul Trakt sau Simkl poate fi incomplet aici.</string>
+    <string name="watch_stats_watched_detail">Din istoricul de vizionare al acestui profil pe acest dispozitiv. Istoricul Trakt sau Simkl poate fi incomplet aici.</string>
     <string name="watch_stats_movies">Filme vizionate</string>
     <string name="watch_stats_episodes">Episoade vizionate</string>
     <string name="watch_stats_shows">Seriale vizionate</string>
-    <string name="watch_stats_activity">Activitate de vizionare pe acest TV</string>
+    <string name="watch_stats_activity">Activitate de vizionare pe acest dispozitiv</string>
     <string name="watch_stats_paused">Urmărirea este dezactivată. Activitatea urmărită anterior este încă disponibilă.</string>
     <string name="watch_stats_no_activity">Nicio activitate de vizionare înregistrată pentru această perioadă.</string>
     <string name="watch_stats_live_time">Timp TV live</string>

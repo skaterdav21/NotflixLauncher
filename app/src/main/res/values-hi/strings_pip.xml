@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">पिक्चर-इन-पिक्चर</string>
+    <string name="pip_full_screen">पूरी स्क्रीन</string>
+    <string name="pip_move">विंडो खिसकाएँ</string>
+    <string name="pip_close">बंद करें</string>
+    <string name="pip_hold_back_hint">नियंत्रणों के लिए &lt;b&gt;वापस&lt;/b&gt; दबाए रखें</string>
+    <string name="pip_size_title">पिक्चर-इन-पिक्चर आकार</string>
+    <string name="pip_size_sub">nuTube और लाइव टीवी की छोटी विंडो कितनी बड़ी हो। स्क्रीन पर रहते हुए वापस दबाए रखें: रोकें, पूरी स्क्रीन, खिसकाएँ और बंद करें।</string>
+    <string name="pip_size_small">छोटा</string>
+    <string name="pip_size_medium">मध्यम</string>
+    <string name="pip_size_large">बड़ा</string>
+</resources>

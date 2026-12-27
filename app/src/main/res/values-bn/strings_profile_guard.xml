@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_guard_on">"চালু"</string>
+    <string name="profile_guard_off">"বন্ধ"</string>
+    <string name="profile_guard_add_title">"প্রোফাইল যোগ করা লক করুন"</string>
+    <string name="profile_guard_add_description">"নতুন প্রোফাইলের জন্য %1$s-এর PIN লাগবে"</string>
+    <string name="profile_guard_settings_title">"সেটিংস লক করুন"</string>
+    <string name="profile_guard_settings_description">"এই প্রোফাইলের সেটিংসে %1$s-এর PIN লাগবে"</string>
+    <string name="profile_guard_needs_pin">"PIN লাগবে"</string>
+    <string name="profile_guard_add_locked">"প্রোফাইল যোগ করা %2$s-এর PIN দিয়ে লক করা।"</string>
+    <string name="profile_guard_add_unlocked">"এখন যে কেউ প্রোফাইল যোগ করতে পারে।"</string>
+    <string name="profile_guard_settings_locked">"%1$s-এর সেটিংস %2$s-এর PIN দিয়ে লক করা।"</string>
+    <string name="profile_guard_settings_unlocked">"%1$s আবার সেটিংস খুলতে পারে।"</string>
+    <string name="profile_guard_pin_heading">"%1$s-এর PIN দিন"</string>
+    <string name="profile_guard_pin_add_support">"প্রোফাইল যোগ করতে প্রধান প্রোফাইলের PIN লাগবে।"</string>
+    <string name="profile_guard_pin_settings_support">"এই প্রোফাইলের সেটিংস লক করা। খুলতে প্রধান প্রোফাইলের PIN দিন।"</string>
+    <string name="profile_guard_pin_change_support">"এই লক বন্ধ করতে প্রধান প্রোফাইলের PIN দিন।"</string>
+</resources>

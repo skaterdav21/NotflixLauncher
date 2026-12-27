@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Сторінки"</string>
+    <string name="button_mapper_page_discover">"Навігатор"</string>
+    <string name="button_mapper_page_music">"Музика"</string>
+    <string name="button_mapper_page_calendar">"Календар"</string>
+    <string name="button_mapper_page_sports">"Спорт"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Записи"</string>
+    <string name="button_mapper_page_downloads">"Завантаження"</string>
+    <string name="button_mapper_page_collections">"Колекції"</string>
+    <string name="button_mapper_open_page">"Відкрити %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Сторінка застосунків"</string>
+    <string name="button_mapper_open_page_subtitle">"Відкрити сторінку %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Відкрити швидкі налаштування"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Відкрити швидкі налаштування поверх того, що на екрані</string>
+    <string name="button_mapper_open_google_home">"Відкрити Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Відкрити панель Google Home у швидких налаштуваннях (лише Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Перейти до відтворюваного"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Відкрити те, що зараз грає: Музику, відео nuTube або застосунок, що відтворює"</string>
+    <string name="button_mapper_background_audio_play_pause">"Відтворити/призупинити фоновий звук"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Призупинити або продовжити те, що показує картка «Зараз відтворюється» на Головній, навіть під відео"</string>
+    <string name="button_mapper_open_recent_apps">"Відкрити останні застосунки"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Відкрити екран останніх застосунків Android (потрібне перехоплення кнопки «Додому»; є не на кожному телевізорі)"</string>
+</resources>

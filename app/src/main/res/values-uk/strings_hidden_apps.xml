@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Немає"</string>
+    <string name="hidden_apps_title">"Приховані застосунки"</string>
+    <string name="hidden_apps_desc">"Застосунки, які ви приховали з рядка на Головній, сторінки застосунків або швидких налаштувань. Виберіть, щоб знову показати."</string>
+    <string name="hidden_apps_dialog_sub">"Де приховано кожен застосунок"</string>
+    <string name="hidden_apps_place_home">"Рядок на Головній"</string>
+    <string name="hidden_apps_place_page">"Сторінка застосунків"</string>
+    <string name="hidden_apps_place_gear">"Швидкі налаштування"</string>
+    <string name="hidden_apps_show_everywhere">"Показувати всюди"</string>
+    <string name="hidden_apps_show_home">"Показувати в рядку на Головній"</string>
+    <string name="hidden_apps_show_page">"Показувати на сторінці застосунків"</string>
+    <string name="hidden_apps_show_gear">"Показувати у швидких налаштуваннях"</string>
+    <string name="app_action_hide_from_gear">"Приховати зі швидких налаштувань"</string>
+</resources>

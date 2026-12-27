@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">Skladby</string>
+    <string name="music_lib_albums">Alba</string>
+    <string name="music_lib_artists">Interpreti</string>
+    <string name="music_lib_playlist">Playlist</string>
+    <string name="music_lib_recent">Nedávná aktivita</string>
+    <string name="music_lib_az">A–Z</string>
+    <string name="music_lib_most">Nejhranější</string>
+    <string name="music_lib_show_list">Zobrazit jako seznam</string>
+    <string name="music_lib_show_grid">Zobrazit jako mřížku</string>
+    <string name="music_lib_liked_where">YouTube Music + tato TV</string>
+    <string name="music_lib_offline">hraje bez internetu</string>
+    <string name="music_lib_history">Historie</string>
+    <string name="music_lib_history_sub">Vše, co jste nedávno přehráli</string>
+    <string name="music_lib_empty">Zatím nic. Označujte skladby, tvořte playlisty nebo něco přehrajte a objeví se tu.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">Vše</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">Tato TV</string>
+    <string name="music_lib_download_all">Stáhnout vše</string>
+    <string name="music_lib_search">Hledat v seznamu</string>
+    <string name="music_lib_sort">Řadit</string>
+    <string name="music_lib_sort_added">Nedávno přidané</string>
+    <string name="music_lib_sort_title">Název A–Z</string>
+    <string name="music_lib_sort_artist">Interpret A–Z</string>
+    <string name="music_lib_sorted_by">Řazeno podle: %s</string>
+    <string name="music_lib_no_match">Žádné odpovídající skladby</string>
+    <string name="music_lib_open">Otevřít</string>
+    <string name="music_lib_finding">Vyhledávání skladeb…</string>
+    <string name="music_lib_downloading_n">Stahování skladeb: %d</string>
+    <string name="music_lib_none_found">Žádné skladby nenalezeny</string>
+    <string name="music_stat_plays">"Přehrané skladby"</string>
+    <string name="music_stat_artists">"Poslouchaní interpreti"</string>
+    <string name="music_stat_top_artist">"Nejposlouchanější interpret"</string>
+    <string name="music_stat_top_song">"Nejposlouchanější skladba"</string>
+</resources>

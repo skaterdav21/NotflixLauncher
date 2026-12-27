@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_hint_touch">"Ťuknutie: informácie o zápase  ·  Podržanie: pozerať"</string>
+    <string name="sportsui_hint_touch_window">"Ťuknutie: informácie o zápase  ·  Podržanie: pozerať v prehrávači"</string>
+    <string name="sportsui_hold_game_touch">"Podržte zápas alebo ho otvorte a vyberte kanál"</string>
+</resources>

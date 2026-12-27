@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">"Skonfiguruj dla tego telewizora"</string>
+    <string name="tv_setup_title">"Skonfiguruj dla tego urządzenia"</string>
     <string name="tv_setup_desc">"Sprawdza to urządzenie, ekran i system dźwięku i proponuje ustawienia."</string>
     <string name="tv_setup_intro">"Odczytuje, co obsługuje to urządzenie, ekran i system dźwięku, i proponuje ustawienia, każde z powodem. Stosowane są tylko propozycje oparte na tym, co udało się odczytać. Cofnij przywraca wszystko."</string>
-    <string name="tv_setup_checking">"Sprawdzanie telewizora…"</string>
+    <string name="tv_setup_checking">"Sprawdzanie urządzenia…"</string>
     <string name="tv_setup_fact_memory">"Pamięć: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Ekran: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">"Twój wybór"</string>
     <string name="tv_setup_check_yourself">"Sprawdź sam"</string>
     <string name="tv_setup_apply_title">"Zastosuj wszystkie propozycje"</string>
-    <string name="tv_setup_apply_none">"Wszystko już pasuje do tego telewizora."</string>
+    <string name="tv_setup_apply_none">"Wszystko już pasuje do tego urządzenia."</string>
     <string name="tv_setup_undo_title">"Cofnij"</string>
     <string name="tv_setup_undo_subtitle">"Przywraca ustawienia zmienione przez ostatnie Zastosuj wszystko."</string>
     <string name="tv_setup_recheck_title">"Sprawdź ponownie"</string>
@@ -74,4 +74,13 @@
         <item quantity="many">"%d zmienionych"</item>
         <item quantity="other">"%d zmienione"</item>
     </plurals>
+    <string name="best_match_title">"Najlepszy wybór"</string>
+    <string name="best_match_sub">"Szuka źródeł od razu po otwarciu strony tytułu i wybiera najlepsze dla tego urządzenia, by było gotowe, gdy naciśniesz Odtwórz. Wybór widać pod tytułem i jako Odtwórz najlepsze na górze listy źródeł. Wyłącz, jeśli dodatek przy wyszukiwaniu dodaje lub pobiera treści."</string>
+    <string name="load_before_play_title">Wczytaj przed odtworzeniem</string>
+    <string name="load_before_play_sub">Wczytuje pierwsze sekundy wybranego filmu, gdy strona tytułu jest otwarta, aby szybciej ruszył po naciśnięciu Odtwórz. Zużywa trochę danych, nawet jeśli go nie odtworzysz. Nigdy przez dane komórkowe.</string>
+    <string name="switch_sources_that_stop_title">"Zmieniaj źródła, które ciągle się zatrzymują"</string>
+    <string name="switch_sources_that_stop_sub">"Jeśli podczas oglądania źródło stanie lub ciągle się zacina, Nuvio sprawdza inne i kontynuuje z szybszego od tego samego miejsca. Jeśli źródło zostało wybrane przez Ciebie, najpierw pyta."</string>
+    <string name="source_stops_title">"To źródło ciągle się zatrzymuje"</string>
+    <string name="source_stops_body">"Nie ładuje się wystarczająco szybko. Inne źródło może działać płynniej, od tego samego miejsca."</string>
+    <string name="source_stopped_switched">"Poprzednie źródło ciągle się zatrzymywało. Odtwarzane jest inne."</string>
 </resources>

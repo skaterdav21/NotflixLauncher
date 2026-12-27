@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="debrid_provider_cloud_description">Sfoglia e riproduci i file nel tuo cloud %1$s.</string>
+    <string name="cloud_library_sign_in_again">L\'accesso a %1$s è scaduto. Ricollegalo in %2$s.</string>
+</resources>

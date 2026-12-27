@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TV utanför VPN"</string>
+    <string name="vpn_iptv_outside_detail">"IPTV-leverantörens kanaler, guide, catch-up och On Demand ansluter direkt, för leverantörer som blockerar VPN-adresser. Allt annat går fortfarande via VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Kunde inte spara inställningen för Live TV. Försök igen."</string>
+</resources>

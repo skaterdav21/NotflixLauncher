@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="music_song_count">
+        <item quantity="one">"%1$d τραγούδι"</item>
+        <item quantity="other">"%1$d τραγούδια"</item>
+    </plurals>
+    <plurals name="music_folder_count">
+        <item quantity="one">"%1$d φάκελος"</item>
+        <item quantity="other">"%1$d φάκελοι"</item>
+    </plurals>
+    <plurals name="music_library_recents_count">
+        <item quantity="one">"%1$d κομμάτι · συνεχίστε από εκεί που μείνατε"</item>
+        <item quantity="other">"%1$d κομμάτια · συνεχίστε από εκεί που μείνατε"</item>
+    </plurals>
+    <plurals name="music_library_liked_count">
+        <item quantity="one">"%1$d κομμάτι · αυτό που ακούτε ξανά και ξανά"</item>
+        <item quantity="other">"%1$d κομμάτια · αυτά που ακούτε ξανά και ξανά"</item>
+    </plurals>
+    <plurals name="music_library_playlists_count">
+        <item quantity="one">"%1$d λίστα · στη συσκευή και στο YouTube Music"</item>
+        <item quantity="other">"%1$d λίστες · στη συσκευή και στο YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_artists_count">
+        <item quantity="one">"%1$d καλλιτέχνης · όσους ακολουθείτε στο YouTube Music"</item>
+        <item quantity="other">"%1$d καλλιτέχνες · όσους ακολουθείτε στο YouTube Music"</item>
+    </plurals>
+    <plurals name="music_library_offline_count">
+        <item quantity="one">"%1$d κομμάτι · %2$s · παίζει εκτός σύνδεσης"</item>
+        <item quantity="other">"%1$d κομμάτια · %2$s · παίζουν εκτός σύνδεσης"</item>
+    </plurals>
+    <string name="music_downloads_size_on_device">"%1$s σε αυτή τη συσκευή"</string>
+    <string name="music_downloads_size_free">"%1$s ελεύθερα"</string>
+    <string name="music_downloads_active_and_saved">"%1$d σε λήψη · %2$d στη συσκευή"</string>
+    <string name="music_emby_page_title">"Μουσική Emby"</string>
+    <string name="music_emby_reading_albums">"Ανάγνωση των άλμπουμ σας…"</string>
+    <string name="music_emby_reading_tracks">"Ανάγνωση των κομματιών…"</string>
+    <string name="music_emby_albums_error">"Δεν ήταν δυνατή η ανάγνωση των άλμπουμ."</string>
+    <string name="music_emby_album_error">"Δεν ήταν δυνατή η ανάγνωση του άλμπουμ."</string>
+    <string name="music_emby_no_albums">"Δεν υπάρχουν μουσικά άλμπουμ σε αυτόν τον διακομιστή. Ελέγξτε ότι η βιβλιοθήκη είναι κοινόχρηστη με τον χρήστη σας."</string>
+    <string name="music_emby_no_tracks">"Αυτό το άλμπουμ δεν έχει κομμάτια."</string>
+    <string name="music_webdav_root">"Μουσική βιβλιοθήκη"</string>
+    <string name="music_webdav_folder">"Φάκελος"</string>
+    <string name="music_webdav_folder_error">"Δεν ήταν δυνατή η ανάγνωση του φακέλου."</string>
+    <string name="music_gemini_suggestions_on">"Προτάσεις ενεργές"</string>
+    <string name="music_gemini_suggestions_off">"Προτάσεις ανενεργές"</string>
+    <string name="music_gemini_paste_first">"Επικολλήστε πρώτα ένα κλειδί API Gemini."</string>
+    <string name="music_gemini_add_first">"Προσθέστε πρώτα ένα κλειδί API Gemini."</string>
+    <string name="music_gemini_key_saved">"Το κλειδί Gemini αποθηκεύτηκε."</string>
+    <string name="music_gemini_key_removed">"Το κλειδί Gemini αφαιρέθηκε."</string>
+    <string name="music_gemini_nothing_playable">"Το Gemini δεν έστειλε κάτι που να παίζει αυτή τη φορά."</string>
+    <string name="music_gemini_updated">"Οι προτάσεις Gemini ενημερώθηκαν."</string>
+    <string name="music_gemini_failed">"Δεν ήταν δυνατή η λήψη προτάσεων Gemini."</string>
+    <string name="music_gemini_cleared">"Οι προτάσεις διαγράφηκαν."</string>
+    <plurals name="music_gemini_ready_unmatched">
+        <item quantity="one">"%1$d πρόταση έτοιμη· %2$d δεν βρέθηκαν."</item>
+        <item quantity="other">"%1$d προτάσεις έτοιμες· %2$d δεν βρέθηκαν."</item>
+    </plurals>
+    <string name="music_local_needs_access">"Χρειάζεται πρόσβαση στον χώρο αποθήκευσης για σάρωση αρχείων μουσικής."</string>
+    <string name="music_local_scan_failed">"Η σάρωση τοπικής μουσικής απέτυχε."</string>
+    <string name="music_source_download">"Λήψη"</string>
+    <string name="music_source_addon">"Πρόσθετο"</string>
+    <string name="music_lyrics_none">"Δεν βρέθηκαν στίχοι για αυτό το κομμάτι."</string>
+    <string name="music_quality_low">"Χαμηλή"</string>
+    <string name="music_quality_medium">"Μέτρια"</string>
+    <string name="music_quality_high">"Υψηλή"</string>
+    <string name="music_quality_low_detail">"~96 kbps · οικονομία δεδομένων"</string>
+    <string name="music_quality_medium_detail">"~192 kbps"</string>
+    <string name="music_quality_high_detail">"Η καλύτερη διαθέσιμη"</string>
+    <string name="music_lossless_via">"Έξοδος με υποστήριξη lossless: %1$s"</string>
+    <string name="music_lossless_no">"Η τρέχουσα έξοδος δεν μεταφέρει ήχο lossless"</string>
+    <string name="music_output_usb">"Ήχος USB"</string>
+    <string name="music_output_wired">"ενσύρματη έξοδος"</string>
+    <string name="music_output_dock">"βάση"</string>
+    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_ready">"Έτοιμο για αναπαραγωγή"</string>
+</resources>

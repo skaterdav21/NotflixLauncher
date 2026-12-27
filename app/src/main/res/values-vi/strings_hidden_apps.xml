@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Không có"</string>
+    <string name="hidden_apps_title">"Ứng dụng đã ẩn"</string>
+    <string name="hidden_apps_desc">"Các ứng dụng bạn đã ẩn khỏi hàng Trang chủ, trang ứng dụng hoặc Cài đặt nhanh. Chọn một ứng dụng để hiện lại."</string>
+    <string name="hidden_apps_dialog_sub">"Nơi mỗi ứng dụng đang bị ẩn"</string>
+    <string name="hidden_apps_place_home">"Hàng Trang chủ"</string>
+    <string name="hidden_apps_place_page">"Trang ứng dụng"</string>
+    <string name="hidden_apps_place_gear">"Cài đặt nhanh"</string>
+    <string name="hidden_apps_show_everywhere">"Hiện ở mọi nơi"</string>
+    <string name="hidden_apps_show_home">"Hiện trên hàng Trang chủ"</string>
+    <string name="hidden_apps_show_page">"Hiện trên trang ứng dụng"</string>
+    <string name="hidden_apps_show_gear">"Hiện trong Cài đặt nhanh"</string>
+    <string name="app_action_hide_from_gear">"Ẩn khỏi Cài đặt nhanh"</string>
+</resources>

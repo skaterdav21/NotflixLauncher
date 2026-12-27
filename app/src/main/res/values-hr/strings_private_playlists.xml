@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Odustani"</string>
+    <string name="iptv_private_playlists_title">"Popisi za reprodukciju na ovom profilu"</string>
+    <string name="iptv_private_playlists_shared_sub">"Dijele se s ostalim profilima. Odaberi Vlastiti da popisi, prijave i vodiči ovog profila ostanu samo njegovi."</string>
+    <string name="iptv_private_playlists_own_sub">"Samo ovaj profil vidi svoje popise, prijave i vodiče, a zajedničke ne vidi."</string>
+    <string name="iptv_private_playlists_shared">"Zajednički"</string>
+    <string name="iptv_private_playlists_own">"Vlastiti"</string>
+    <string name="iptv_private_playlists_to_own_message">"Ovaj će profil vidjeti samo popise i vodiče dodane dok se koristi, a nijedan ih drugi profil neće vidjeti, ni u Live TV-u ni ovdje u Postavkama. Brojevi kanala, nazivi i povezivanja s vodičem ostaju zajednički."</string>
+    <string name="iptv_private_playlists_copy">"Vlastiti, uz kopiju zajedničkih"</string>
+    <string name="iptv_private_playlists_empty">"Vlastiti, ispočetka prazno"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Ovaj će profil opet vidjeti zajedničke popise. Popisi koje je dodao kao vlastite ostaju, i dalje samo za njega."</string>
+    <string name="iptv_private_playlists_share">"Koristi zajedničke popise"</string>
+</resources>

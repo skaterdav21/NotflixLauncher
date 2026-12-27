@@ -6,8 +6,16 @@
     <string name="iptv_mx_view_label">العرض: %1$s</string>
     <string name="iptv_mx_show_more">عرض %1$d إضافية</string>
     <string name="iptv_mx_ch_line">قناة: %1$s</string>
-    <string name="iptv_mx_tag_playing">يُشغَّل</string>
     <string name="iptv_mx_watching">أشاهده الآن</string>
     <string name="iptv_mx_channels">"القنوات"</string>
     <string name="iptv_mx_a11y_playing">قيد التشغيل</string>
+    <string name="iptv_mx_tag_upcoming">"القادمة"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="zero">"%d قناة أخرى مطابقة"</item>
+        <item quantity="one">"قناة أخرى واحدة مطابقة"</item>
+        <item quantity="two">"قناتان أخريان مطابقتان"</item>
+        <item quantity="few">"%d قنوات أخرى مطابقة"</item>
+        <item quantity="many">"%d قناة أخرى مطابقة"</item>
+        <item quantity="other">"%d قناة أخرى مطابقة"</item>
+    </plurals>
 </resources>

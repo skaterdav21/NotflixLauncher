@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"從手機新增"</string>
+    <string name="vpn_phone_send">"傳送到電視"</string>
+    <string name="vpn_phone_add_detail">"掃描 QR 碼，然後在手機上選擇 WireGuard .conf、OpenVPN .ovpn 或憑證 ZIP"</string>
+    <string name="vpn_phone_dialog_title">"從手機新增 VPN 設定檔"</string>
+    <string name="vpn_phone_steps">"1. 將手機連到與此電視相同的 Wi‑Fi。\n2. 用手機相機掃描代碼。\n3. 選擇檔案，然後點按「傳送到電視」。"</string>
+    <string name="vpn_phone_no_network">"將此電視連到家中的 Wi‑Fi 或網路，即可從手機新增 VPN 設定檔。"</string>
+    <string name="vpn_phone_waiting">"正在等待你的手機…"</string>
+    <string name="vpn_phone_received_tv">"已收到設定檔。正在儲存…"</string>
+    <string name="vpn_phone_title">"新增 VPN 設定檔"</string>
+    <string name="vpn_phone_heading">"將 VPN 設定檔傳送到電視"</string>
+    <string name="vpn_phone_instructions">"選擇你的 VPN 供應商提供的 WireGuard .conf、OpenVPN .ovpn 或憑證 ZIP。電視會檢查並加密儲存。"</string>
+    <string name="vpn_phone_choose">"選擇檔案"</string>
+    <string name="vpn_phone_received">"已傳送。請查看電視。"</string>
+    <string name="vpn_phone_too_large">"該檔案太大。VPN 設定檔應小於 1 MB。"</string>
+    <string name="vpn_phone_nothing">"請先選擇檔案。"</string>
+    <string name="vpn_phone_private_note">"該檔案包含你的 VPN 金鑰。它會直接傳送到你的電視，不會儲存在其他任何地方。"</string>
+</resources>

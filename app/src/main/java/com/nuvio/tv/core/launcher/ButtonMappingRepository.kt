@@ -62,7 +62,7 @@ class ButtonMappingRepository(
      *
      * Special rule for Home (`KEYCODE_HOME`):
      * - When `homeCustomizationEnabled` is `false`, returns the factory default Home mapping
-     *   (`Single = GoToTopOfHome`, `Double = OpenProfileSwitcher`, `Long = None`) so disabling
+     *   (`Single = GoToTopOfHome`, `Double = OpenProfileSwitcher`, `Long = OpenQuickSettings`) so disabling
      *   Home customization cleanly restores standard Nuvio Home behavior.
      * - When `homeCustomizationEnabled` is `true`, returns the user's configured Home mapping
      *   (or `null` if the user explicitly disabled or deleted the Home mapping).

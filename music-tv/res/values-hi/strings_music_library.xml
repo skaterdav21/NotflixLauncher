@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">गाने</string>
+    <string name="music_lib_albums">एल्बम</string>
+    <string name="music_lib_artists">कलाकार</string>
+    <string name="music_lib_playlist">प्लेलिस्ट</string>
+    <string name="music_lib_recent">हाल की गतिविधि</string>
+    <string name="music_lib_az">A–Z</string>
+    <string name="music_lib_most">सबसे ज़्यादा चलाए गए</string>
+    <string name="music_lib_show_list">सूची में दिखाएँ</string>
+    <string name="music_lib_show_grid">ग्रिड में दिखाएँ</string>
+    <string name="music_lib_liked_where">YouTube Music + यह टीवी</string>
+    <string name="music_lib_offline">बिना इंटरनेट चलता है</string>
+    <string name="music_lib_history">इतिहास</string>
+    <string name="music_lib_history_sub">आपने हाल में जो भी चलाया</string>
+    <string name="music_lib_empty">यहाँ अभी कुछ नहीं। गाने पसंद करें, प्लेलिस्ट बनाएँ या संगीत चलाएँ, वे यहाँ दिखेंगे।</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">सभी</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">यह टीवी</string>
+    <string name="music_lib_download_all">सब डाउनलोड करें</string>
+    <string name="music_lib_search">इस सूची में खोजें</string>
+    <string name="music_lib_sort">क्रमित करें</string>
+    <string name="music_lib_sort_added">हाल में जोड़े गए</string>
+    <string name="music_lib_sort_title">शीर्षक A–Z</string>
+    <string name="music_lib_sort_artist">कलाकार A–Z</string>
+    <string name="music_lib_sorted_by">%s के अनुसार क्रमित</string>
+    <string name="music_lib_no_match">कोई गाना मेल नहीं खाता</string>
+    <string name="music_lib_open">खोलें</string>
+    <string name="music_lib_finding">गाने खोजे जा रहे हैं…</string>
+    <string name="music_lib_downloading_n">%d गाने डाउनलोड हो रहे हैं</string>
+    <string name="music_lib_none_found">कोई गाना नहीं मिला</string>
+    <string name="music_stat_plays">"चलाए गए गाने"</string>
+    <string name="music_stat_artists">"सुने गए कलाकार"</string>
+    <string name="music_stat_top_artist">"टॉप कलाकार"</string>
+    <string name="music_stat_top_song">"टॉप गाना"</string>
+</resources>

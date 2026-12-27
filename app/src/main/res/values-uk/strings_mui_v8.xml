@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mui8_day_at">%1$s о %2$s</string>
+    <string name="mui8_min_left">Залишилося %1$d хв</string>
+    <string name="mui8_remind_at_start">Нагадаю %1$s, коли почнеться.</string>
+    <string name="mui8_remind_when">Нагадаю %1$s, за %2$d хв до початку.</string>
+    <string name="mui8_today_at">сьогодні о %1$s</string>
+</resources>

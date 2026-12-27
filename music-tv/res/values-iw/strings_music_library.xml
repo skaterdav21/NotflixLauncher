@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lib_songs">שירים</string>
+    <string name="music_lib_albums">אלבומים</string>
+    <string name="music_lib_artists">אמנים</string>
+    <string name="music_lib_playlist">רשימת השמעה</string>
+    <string name="music_lib_recent">פעילות אחרונה</string>
+    <string name="music_lib_az">א–ת</string>
+    <string name="music_lib_most">המושמעים ביותר</string>
+    <string name="music_lib_show_list">הצגה כרשימה</string>
+    <string name="music_lib_show_grid">הצגה כרשת</string>
+    <string name="music_lib_liked_where">YouTube Music + הטלוויזיה הזו</string>
+    <string name="music_lib_offline">מתנגן בלי אינטרנט</string>
+    <string name="music_lib_history">היסטוריה</string>
+    <string name="music_lib_history_sub">כל מה שניגנתם לאחרונה</string>
+    <string name="music_lib_empty">עדיין אין כאן כלום. אהבו שירים, צרו רשימות השמעה או נגנו מוזיקה והם יופיעו כאן.</string>
+    <string name="music_lib_badge_yt">YT</string>
+    <string name="music_lib_badge_tv">TV</string>
+    <string name="music_lib_all">הכול</string>
+    <string name="music_lib_youtube">YouTube Music</string>
+    <string name="music_lib_this_tv">הטלוויזיה הזו</string>
+    <string name="music_lib_download_all">הורדת הכול</string>
+    <string name="music_lib_search">חיפוש ברשימה</string>
+    <string name="music_lib_sort">מיון</string>
+    <string name="music_lib_sort_added">נוספו לאחרונה</string>
+    <string name="music_lib_sort_title">שם א–ת</string>
+    <string name="music_lib_sort_artist">אמן א–ת</string>
+    <string name="music_lib_sorted_by">ממוין לפי %s</string>
+    <string name="music_lib_no_match">אין שירים תואמים</string>
+    <string name="music_lib_open">פתיחה</string>
+    <string name="music_lib_finding">מחפש שירים…</string>
+    <string name="music_lib_downloading_n">מוריד %d שירים</string>
+    <string name="music_lib_none_found">לא נמצאו שירים</string>
+    <string name="music_stat_plays">"שירים שהושמעו"</string>
+    <string name="music_stat_artists">"אמנים שהושמעו"</string>
+    <string name="music_stat_top_artist">"האמן המוביל"</string>
+    <string name="music_stat_top_song">"השיר המוביל"</string>
+</resources>

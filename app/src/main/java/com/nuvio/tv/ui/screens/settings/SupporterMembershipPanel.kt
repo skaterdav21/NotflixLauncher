@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.mobile.mobileTap
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
@@ -55,9 +56,13 @@ import com.nuvio.tv.ui.components.badgeStyle
 import com.nuvio.tv.ui.components.rememberMemberBadgeGradientBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
+import com.nuvio.tv.ui.util.spokenHeading
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.skinControlShape
 
 internal const val PatreonMembershipUrl = "https://www.patreon.com/settings/memberships"
 
@@ -102,9 +107,9 @@ internal fun SupporterMembershipPanel(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.panel))
             .background(MembershipCardColor)
-            .border(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.1f), RoundedCornerShape(28.dp))
+            .border(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.1f), RoundedCornerShape(NuvioTheme.radii.panel))
             .padding(horizontal = 28.dp, vertical = NuvioTheme.spacing.xxl)
     ) {
         MembershipPanelFront(
@@ -125,6 +130,7 @@ internal fun SupporterMembershipPanel(
 
         MembershipPanelBack(
             qrBitmap = qrBitmap,
+            link = actionUrl,
             manageMembership = manageMembership,
             backFocusRequester = backFocusRequester,
             isVisible = showQr,
@@ -231,7 +237,8 @@ private fun MembershipLoadErrorContent() {
         text = stringResource(R.string.supporter_membership_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -247,7 +254,8 @@ private fun NonMemberContent() {
         text = stringResource(R.string.supporter_membership_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -263,7 +271,8 @@ private fun ConnectedMembershipContent() {
         text = stringResource(R.string.supporter_membership_connected_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -363,9 +372,8 @@ private fun MembershipRefreshButton(
     isVisible: Boolean,
     onRefresh: () -> Unit
 ) {
-    Button(
+    NuvioRowButton(
         onClick = onRefresh,
-        enabled = !isRefreshing,
         modifier = Modifier
             .fillMaxWidth()
             .then(
@@ -379,13 +387,11 @@ private fun MembershipRefreshButton(
                 canFocus = isVisible
                 if (downFocusRequester != null) down = downFocusRequester
             },
-        colors = ButtonDefaults.colors(
-            containerColor = Color.Transparent,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-            contentColor = MembershipSecondaryText,
-            focusedContentColor = NuvioTheme.colors.Primary
-        ),
-        shape = ButtonDefaults.shape(RoundedCornerShape(50))
+        enabled = !isRefreshing,
+        fill = Color.Transparent,
+        ink = MembershipSecondaryText,
+        classicRing = false,
+        shape = skinControlShape()
     ) {
         Text(
             text = stringResource(
@@ -408,7 +414,7 @@ private fun MembershipPrimaryButton(
     isVisible: Boolean,
     onClick: () -> Unit
 ) {
-    Button(
+    Button( // theme-check: ok: the membership card's own colours
         onClick = onClick,
         modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .focusRequester(focusRequester)
@@ -433,6 +439,7 @@ private fun MembershipPrimaryButton(
 @Composable
 private fun MembershipPanelBack(
     qrBitmap: Bitmap?,
+    link: String,
     manageMembership: Boolean,
     backFocusRequester: FocusRequester,
     isVisible: Boolean,
@@ -455,7 +462,8 @@ private fun MembershipPanelBack(
             style = MaterialTheme.typography.headlineSmall,
             color = MembershipPrimaryText,
             fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(modifier = Modifier.height(10.dp))
         Text(
@@ -481,19 +489,17 @@ private fun MembershipPanelBack(
             )
         }
         Spacer(modifier = Modifier.height(18.dp))
-        Button(
+        OpenLinkButton(link, Modifier.focusProperties { canFocus = isVisible }, page = link)
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        NuvioRowButton(
             onClick = onHideQr,
-            modifier = Modifier.mobileTap(onClick = { onHideQr() }) // A finger tap in the mobile view
+            modifier = Modifier
                 .focusRequester(backFocusRequester)
                 .focusProperties { canFocus = isVisible }
                 .fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                contentColor = NuvioTheme.colors.TextPrimary,
-                focusedContentColor = NuvioTheme.colors.Primary
-            ),
-            shape = ButtonDefaults.shape(RoundedCornerShape(50))
+            ink = NuvioTheme.colors.TextPrimary,
+            classicRing = false,
+            shape = skinControlShape()
         ) {
             Text(
                 text = stringResource(R.string.supporters_contributors_back_button),
@@ -506,5 +512,5 @@ private fun MembershipPanelBack(
 
 private fun formatMembershipDate(rawDate: String): String = runCatching {
     val date = LocalDate.parse(rawDate.substringBefore('T'))
-    date.format(DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.getDefault()))
+    date.format(DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault()))
 }.getOrDefault(rawDate)

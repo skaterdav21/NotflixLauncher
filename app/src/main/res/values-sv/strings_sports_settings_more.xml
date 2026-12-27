@@ -34,17 +34,22 @@
     <string name="sportsui_sx_check_preview">Auto med förhandsvisning</string>
     <string name="sportsui_sx_check_preview_short">Med förhandsvisning</string>
     <string name="sportsui_sx_check_preview_desc">Kontrollera medan livevideo spelas om den IPTV-inloggningen har en ledig anslutning.</string>
-    <string name="sportsui_sx_turn_on">\"Slå på\"</string>
+    <string name="sportsui_sx_turn_on">"Slå på"</string>
     <string name="sportsui_sx_follow_nothing">Inget än. Följ lag och ligor för att se dem på Min sport.</string>
-    <string name="sportsui_sx_and_more">\" och %1$d till\"</string>
+    <string name="sportsui_sx_and_more">" och %1$d till"</string>
     <string name="sportsui_sx_region_sub">Varje match listar bara den här regionens (eller språkets) kanaler, med de andra ett klick bort. Gäller även varje matchs sida</string>
     <string name="sportsui_sx_groups_sub">Kanaler i dessa grupper hamnar överst i varje matchs lista (till exempel dina brittiska sportkanaler). Utan några kommer kanaler från din region först</string>
     <string name="sportsui_sx_none">Ingen</string>
     <string name="sportsui_sx_about">Resultat, scheman, laglogotyper och färger kommer från ESPNs kostnadsfria offentliga flöde. Vissa evenemangsdatum kommer från sporting-events.org, och brottningsschemat och logotyperna från TheSportsDB. Dart, snooker, rugby och andra sporter de inte täcker hittas i din egen TV-guide.</string>
-    <string name="sportsui_sx_same_as_tv">Samma som den här TV:n (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Samma som den här enheten (%1$s)</string>
     <string name="sportsui_sx_forget_them">Glöm dem</string>
     <string name="sportsui_sx_cancel">Avbryt</string>
     <string name="sportsui_sx_from_guide">Från din guide</string>
     <string name="sportsui_sx_channel_gone">Kanalen finns inte längre i dina spellistor</string>
     <string name="sportsui_sx_forget_all">Glöm alla kanalåtgärder</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Resultat som dyker upp när du tittar"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d minut före"</item>
+        <item quantity="other">"%d minuter före"</item>
+    </plurals>
 </resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_sb_ask_none">"Mai"</string>
+    <string name="nutube_sb_ask_all">"Sempre"</string>
+    <string name="nutube_sb_ask_some">"%1$d di %2$d"</string>
+    <string name="nutube_channel_subscribe">"Iscriviti"</string>
+    <string name="nutube_channel_pinned">"Fissata"</string>
+    <string name="nutube_hidden_rows_none">"Nessuno"</string>
+    <string name="nutube_channel_pin">"Fissa"</string>
+    <string name="nutube_sb_sponsor">"Sponsor"</string>
+    <string name="nutube_sb_selfpromo">"Autopromozione"</string>
+    <string name="nutube_sb_interaction">"Inviti a mettere Mi piace e iscriversi"</string>
+    <string name="nutube_sb_intro">"Introduzioni"</string>
+    <string name="nutube_sb_outro">"Finali e schermate conclusive"</string>
+    <string name="nutube_sb_preview">"Anteprime e riepiloghi"</string>
+    <string name="nutube_sb_music_offtopic">"Parti senza musica"</string>
+    <string name="nutube_sb_filler">"Riempitivo"</string>
+    <string name="nutube_sb_highlight">"Momento clou"</string>
+    <string name="nutube_sb_segment">"Segmento"</string>
+    <string name="nutube_sb_skipped">"Saltato: %1$s"</string>
+    <string name="nutube_sb_jump_prompt">"Andare al momento clou?"</string>
+    <string name="nutube_sb_ask_title">"Chiedi prima di saltare"</string>
+    <string name="nutube_sb_ask_sub">"Questi tipi mostrano una scheda che salta quando premi OK. Gli altri si saltano da soli."</string>
+    <string name="nutube_sb_ask_dialog_sub">"Scegli i tipi che chiedono prima"</string>
+    <string name="nutube_sb_highlight_title">"Proponi di andare al momento clou"</string>
+    <string name="nutube_sb_highlight_sub">"Quando gli spettatori hanno segnato la parte migliore di un video, nei primi secondi appare una scheda che ci porta"</string>
+    <string name="nutube_still_watching_setting">"Chiedi se stai ancora guardando"</string>
+    <string name="nutube_still_watching_setting_sub">"Prima che la riproduzione automatica avvii un altro video, se non è stato premuto alcun tasto per questo tempo"</string>
+    <string name="nutube_channel_subscribers">"%1$s · %2$s iscritti"</string>
+    <string name="nutube_channel_subscriber_count">"%1$s iscritti"</string>
+    <string name="nutube_channel_play_newest">"Guarda il più nuovo"</string>
+    <string name="nutube_channel_subscribed">"Iscritto"</string>
+    <string name="nutube_channel_newest">"Più recente: %1$s"</string>
+    <string name="nutube_channel_pinned_toast">"Fissato. È nella riga Fissati sotto le schede."</string>
+    <string name="nutube_channel_unpinned_toast">"Tolto dalla riga Fissati"</string>
+    <string name="nutube_pinned_unpin">"Non fissare più"</string>
+    <string name="nutube_hide_row">"Nascondi questa riga"</string>
+    <string name="nutube_hide_row_desc">"“%1$s” non apparirà più nella Home"</string>
+    <string name="nutube_hide_row_toast">"Riga nascosta. Si ripristina da Impostazioni › nuTube › Righe Home nascoste."</string>
+    <string name="nutube_hidden_rows_title">"Righe Home nascoste"</string>
+    <string name="nutube_hidden_rows_sub">"Righe nascoste dal menu di una scheda. Scegline una per mostrarla di nuovo."</string>
+    <string name="nutube_hidden_rows_show">"Mostra di nuovo nella Home"</string>
+    <string name="nutube_still_watching_never">"Off"</string>
+    <plurals name="nutube_still_watching_after">
+        <item quantity="one">"Dopo %1$d ora"</item>
+        <item quantity="many">"Dopo %1$d ore"</item>
+        <item quantity="other">"Dopo %1$d ore"</item>
+    </plurals>
+    <string name="nutube_upright_title">"Riproduci video in verticale"</string>
+    <string name="nutube_upright_sub">"Su un telefono il video è in alto, con dettagli e video correlati sotto, come nell’app YouTube. Ruota il telefono o tocca il pulsante schermo intero per vederlo a tutto schermo."</string>
+    <string name="nutube_full_screen">"Schermo intero"</string>
+    <string name="nutube_full_screen_exit">"Esci da schermo intero"</string>
+</resources>

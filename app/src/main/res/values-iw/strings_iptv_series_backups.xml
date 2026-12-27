@@ -23,4 +23,10 @@
     <string name="iptv_recordings_watched">נצפה</string>
     <string name="iptv_recordings_new">חדש</string>
     <string name="iptv_recordings_breadcrumb">הקלטות  ›  %1$s</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"ועוד הקלטה %d פעילה כעת"</item>
+        <item quantity="two">"ועוד %d הקלטות פעילות כעת"</item>
+        <item quantity="many">"ועוד %d הקלטות פעילות כעת"</item>
+        <item quantity="other">"ועוד %d הקלטות פעילות כעת"</item>
+    </plurals>
 </resources>

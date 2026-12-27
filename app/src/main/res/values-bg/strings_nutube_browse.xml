@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_search_all">Всички</string>
+    <string name="nutube_search_videos">Видеа</string>
+    <string name="nutube_subs_all">Всички</string>
+    <string name="nutube_subs_az">А–Я</string>
+    <string name="nutube_subs_latest">Най-нови</string>
+    <string name="nutube_subs_latest_videos">Най-нови видеа</string>
+    <string name="nutube_subs_most_relevant">Най-подходящи</string>
+    <string name="nutube_like">Харесване</string>
+    <string name="nutube_video_actions">Действия за видеото, коментари и плейлисти</string>
+    <string name="media_music_open_failed">Музика не може да се отвори. Опитайте пак.</string>
+    <string name="nutube_comment_likes">Харесвания</string>
+    <string name="nutube_comment_liked">Харесахте това</string>
+    <plurals name="nutube_comment_replies">
+        <item quantity="one">%1$s отговор</item>
+        <item quantity="other">%1$s отговора</item>
+    </plurals>
+</resources>

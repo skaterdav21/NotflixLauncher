@@ -32,4 +32,11 @@
     <string name="iptv_pl_si_captions">字幕</string>
     <string name="iptv_pl_si_buffered">バッファー済み</string>
     <string name="iptv_pl_si_source">ソース</string>
+    <string name="iptv_pl_no_channel">"チャンネル%1$sはありません"</string>
+    <string name="iptv_pl_no_sources">"ソースが見つかりません"</string>
+    <string name="iptv_pl_switching_source">"ソースを切り替え中…"</string>
+    <string name="iptv_pl_source_failed">"そのソースを再生できませんでした"</string>
+    <string name="iptv_pl_si_shape_ignored">"(ストリームの縦横比を無視：指定は%1$s)"</string>
+    <string name="iptv_pl_si_shape_stream">"(ストリームの縦横比)"</string>
+    <string name="iptv_pl_si_full_hd">"フルHD"</string>
 </resources>

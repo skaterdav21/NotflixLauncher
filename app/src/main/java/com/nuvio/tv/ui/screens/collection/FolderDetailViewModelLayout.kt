@@ -31,7 +31,10 @@ internal fun FolderDetailViewModel.rebuildAllTab() {
         tab.catalogRow?.takeIf { !it.isLoading }
     }
 
-    if (loadedRows.isEmpty()) return
+    if (loadedRows.isEmpty()) {
+        if (!anyLoading) failAllTab()
+        return
+    }
 
     val currentAllRow = state.tabs.getOrNull(0)?.catalogRow
 
@@ -181,7 +184,7 @@ internal fun FolderDetailViewModel.rebuildFollowLayoutState() {
                     catalogRows = allRows,
                     continueWatchingItems = emptyList(),
                     upcomingItems = emptyList(),
-                    useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Vertical posters on a phone
+                    useLandscapePosters = state.modernLandscapePostersEnabled,
                     showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                     showFullReleaseDate = state.showFullReleaseDate,
                     showImdbRatings = state.homeImdbRatingsVisibility.showRatings,

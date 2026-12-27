@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Picture-in-Picture</string>
+    <string name="pip_full_screen">Tela cheia</string>
+    <string name="pip_move">Mover janela</string>
+    <string name="pip_close">Fechar</string>
+    <string name="pip_hold_back_hint">Segure &lt;b&gt;Voltar&lt;/b&gt; para os controles</string>
+    <string name="pip_size_title">Tamanho do Picture-in-Picture</string>
+    <string name="pip_size_sub">O tamanho da janela pequena, para nuTube e TV ao vivo. Segure Voltar enquanto ela estiver na tela para os botões: pausar, tela cheia, mover e fechar.</string>
+    <string name="pip_size_small">Pequeno</string>
+    <string name="pip_size_medium">Médio</string>
+    <string name="pip_size_large">Grande</string>
+</resources>

@@ -24,10 +24,16 @@ import javax.inject.Inject
 private const val PRELOAD_DELAY_MS = 20_000L
 private const val REFRESH_INTERVAL_MS = 30L * 60_000L
 
+/** What the slides are made from: new slides are needed when it changes. */
+private data class AmbientSource(val catalogKeys: List<String>, val usePhotos: Boolean, val photoAlbumId: String?)
+
+private fun AmbientModeSettings.source() = AmbientSource(catalogKeys, usePhotos, photoAlbumId)
+
 @HiltViewModel
 class AmbientModeViewModel @Inject constructor(
     dataStore: AmbientModeDataStore,
-    private val loader: AmbientSlideLoader
+    private val loader: AmbientSlideLoader,
+    private val photos: AmbientPhotos
 ) : ViewModel() {
 
     val settings: StateFlow<AmbientModeSettings> = dataStore.settings
@@ -37,50 +43,57 @@ class AmbientModeViewModel @Inject constructor(
     val slides: StateFlow<List<AmbientSlide>> = _slides.asStateFlow()
 
     private var loadJob: Job? = null
-    private var loadingKeys: List<String>? = null
-    private var loadedKeys: List<String>? = null
+    private var loadingSource: AmbientSource? = null
+    private var loadedSource: AmbientSource? = null
     private var loadedAt = 0L
 
     init {
         viewModelScope.launch {
             settings
                 .filter { it.enabled }
-                .map { it.catalogKeys }
+                .map { it.source() }
                 .distinctUntilChanged()
-                .collectLatest { keys ->
+                .collectLatest { source ->
                     delay(PRELOAD_DELAY_MS)
-                    refresh(keys)
+                    refresh(source)
                 }
         }
     }
 
     fun onShown() {
-        val keys = settings.value.catalogKeys
+        val source = settings.value.source()
         val stale = SystemClock.elapsedRealtime() - loadedAt > REFRESH_INTERVAL_MS
-        if (keys != loadedKeys || stale || _slides.value.isEmpty()) {
-            refresh(keys)
+        // Photos are re-read every time: it is quick, and a USB drive may have come or gone.
+        if (source != loadedSource || source.usePhotos || stale || _slides.value.isEmpty()) {
+            refresh(source)
         } else {
             _slides.value = _slides.value.shuffled()
         }
     }
 
-    private fun refresh(keys: List<String>) {
-        if (loadJob?.isActive == true && loadingKeys == keys) return
+    private fun refresh(source: AmbientSource) {
+        if (loadJob?.isActive == true && loadingSource == source) return
         loadJob?.cancel()
-        loadingKeys = keys
+        loadingSource = source
         loadJob = viewModelScope.launch {
             val slides = try {
-                loader.load(keys)
+                load(source)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 emptyList()
             }
-            if (slides.isNotEmpty() || keys != loadedKeys) {
+            if (slides.isNotEmpty() || source != loadedSource) {
                 _slides.value = slides
             }
-            loadedKeys = keys
+            loadedSource = source
             loadedAt = SystemClock.elapsedRealtime()
         }
+    }
+
+    /** Without any photos to show (none found, drive unplugged, permission taken away) the catalogs fill in. */
+    private suspend fun load(source: AmbientSource): List<AmbientSlide> {
+        val photoSlides = if (source.usePhotos) photos.slides(source.photoAlbumId) else emptyList()
+        return photoSlides.ifEmpty { loader.load(source.catalogKeys) }
     }
 }

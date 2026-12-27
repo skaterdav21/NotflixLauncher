@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhook_title">Webhooks de reproducción</string>
+    <string name="webhook_summary">Envía eventos de reproducción a Home Assistant u otro servicio de automatización.</string>
+    <string name="webhook_local">Solo en este dispositivo. Se aplica a todos los perfiles. Usa un destino de confianza.</string>
+    <string name="webhook_enable">Enviar eventos de reproducción</string>
+    <string name="webhook_privacy">Comparte títulos, tiempos de reproducción y datos de capítulos seleccionados. Borra la URL para desconectar.</string>
+    <string name="webhook_url">URL del webhook</string>
+    <string name="webhook_prompt">Introduce la URL privada de tu webhook</string>
+    <string name="webhook_configured">Guardada en este dispositivo. Selecciona para sustituirla o borrarla.</string>
+    <string name="webhook_invalid">Usa HTTPS o una dirección HTTP local como http://homeassistant.local:8123/api/webhook/…</string>
+    <string name="webhook_movies">Películas</string>
+    <string name="webhook_episodes">Episodios de series</string>
+    <string name="webhook_live">TV en directo</string>
+    <string name="webhook_live_detail">Incluye el nombre del canal. Se excluyen las vistas previas de la guía y Multiview.</string>
+    <string name="webhook_chapters">Cambios de capítulo</string>
+    <string name="webhook_credits">Inicio de los créditos</string>
+    <string name="webhook_credits_detail">Requiere un marcador de créditos reconocido. Nunca se usa solo el tiempo de reproducción.</string>
+    <string name="webhook_continuous">Mantener juntos los episodios</string>
+    <string name="webhook_continuous_detail">Envía un cambio de episodio en lugar de parar y empezar durante la reproducción automática.</string>
+    <string name="webhook_test">Probar webhook</string>
+    <string name="webhook_test_detail">Envía un evento de prueba sin datos de visionado, aunque los eventos estén desactivados.</string>
+    <string name="webhook_sending">Enviando prueba…</string>
+    <string name="webhook_sent">Prueba entregada</string>
+    <string name="webhook_failed">La prueba ha fallado. Revisa la URL, la red y el acceso por VPN a los dispositivos locales.</string>
+</resources>

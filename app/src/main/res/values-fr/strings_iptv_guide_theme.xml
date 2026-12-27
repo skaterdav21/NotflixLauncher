@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  Bas pour lire la suite"</string>
+    <string name="iptv_gt_read_up">"▲  Haut pour revenir"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  Haut / Bas pour lire"</string>
+    <string name="iptv_gt_kind_show">"Émission"</string>
+    <string name="iptv_gt_recording">"Enregistrement"</string>
+    <string name="iptv_gt_hours_part">"%1$s heures"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="one">"%1$d liste"</item>
+        <item quantity="many">"%1$d listes"</item>
+        <item quantity="other">"%1$d listes"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"%1$d sur %2$d sélectionnés"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. Connectez votre téléphone au même Wi-Fi que ce téléviseur.\n2. Scannez le code avec l’appareil photo du téléphone.\n3. Collez l’adresse web du logo et appuyez sur Envoyer au téléviseur."</string>
+    <string name="iptv_gt_updating">"Mise à jour de Live TV…"</string>
+    <string name="iptv_gt_from_time">"Dès %1$s"</string>
+    <string name="iptv_gt_live_time">"Direct %1$s"</string>
+    <string name="iptv_gt_behind_live">"%1$s de retard sur le direct"</string>
+    <string name="iptv_gt_key_back">"RETOUR"</string>
+    <string name="iptv_gt_key_switch_list">"changer de liste"</string>
+    <string name="iptv_gt_key_pick_list">"choisir une liste"</string>
+    <string name="iptv_gt_key_next_list">"liste suivante"</string>
+    <string name="iptv_gt_key_games">"matchs"</string>
+    <string name="iptv_gt_key_channels">"chaînes"</string>
+    <string name="iptv_gt_key_game_info">"infos du match ou choisir une chaîne"</string>
+    <string name="iptv_gt_key_watch">"regarder"</string>
+    <string name="iptv_gt_key_close_row">"fermer la rangée"</string>
+    <string name="iptv_gt_now_watching">"●  En cours : %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"Impossible de lire %1$s pour le moment"</string>
+    <string name="iptv_gt_last_channel">"la dernière chaîne"</string>
+    <string name="iptv_gt_no_time_zone">"\"%1$s\" n’a pas indiqué son fuseau horaire, les replays peuvent donc démarrer au mauvais moment. Choisissez-le sous \"Fuseau horaire du replay\" dans le menu de la playlist, dans les Paramètres"</string>
+    <string name="iptv_gt_mono">"mono"</string>
+    <string name="iptv_gt_stereo">"stéréo"</string>
+    <string name="iptv_gt_sound_channels">"%1$d can."</string>
+</resources>

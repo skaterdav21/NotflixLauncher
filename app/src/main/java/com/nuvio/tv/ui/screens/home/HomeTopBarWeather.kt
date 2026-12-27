@@ -162,35 +162,36 @@ internal fun HomeWeatherRefresher() {
     }
 }
 
-/** The weather beside the clock: an icon and the temperature in medium weight, a touch greyer than the clock so the two read apart, shadowed like the clock so it reads on bright art. */
+/** The weather beside the clock: an icon and the temperature in the clock's colour and shadow, and heavier because it is smaller, so it reads on bright art. */
 @Composable
 internal fun HomeTopBarWeather() {
     val now by HomeWeather.now.collectAsState()
-    val weather = now ?: return
+    now?.let { HomeTopBarWeather(it.icon, "${it.degrees}°") }
+}
+
+/** The reading itself, also shown in Settings' preview of the bar. */
+@Composable
+internal fun HomeTopBarWeather(icon: ImageVector, degrees: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Box {
             // A soft dark copy just behind the icon, the icon's version of the text shadow.
-            Icon(weather.icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.85f), modifier = Modifier.size(16.dp).offset(0.dp, 1.dp))
-            Icon(weather.icon, contentDescription = null, tint = WeatherGrey, modifier = Modifier.size(16.dp))
+            Icon(icon, contentDescription = null, tint = Color.Black.copy(alpha = 0.85f), modifier = Modifier.size(16.dp).offset(0.dp, 1.dp))
+            Icon(icon, contentDescription = null, tint = com.nuvio.tv.ui.theme.NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
         }
         Text(
-            text = "${weather.degrees}°",
-            style = topBarTextStyle().copy(fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
-            color = WeatherGrey,
+            text = degrees,
+            style = topBarTextStyle().copy(fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold),
+            color = com.nuvio.tv.ui.theme.NuvioTheme.skin.overlayInk,
             maxLines = 1
         )
     }
 }
 
-// A light silver, a step down from the white clock (a see-through white still read as white; a mid
-// grey, 0xFF9A9DA3, was lost on many backdrops).
-private val WeatherGrey = Color(0xFFD3D6DB)
-
-/** The same reading in the gear panel, beside the date and in its style. Shows nothing until Home has fetched it. */
+/** The same reading in the gear panel, beside the time. Shows nothing until Home has fetched it. */
 @Composable
 internal fun HomeWeatherInline() {
     val weather = HomeWeather.now.collectAsState().value ?: return
-    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary // white like the time, apart from the grey date
+    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(weather.icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
         Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = color, maxLines = 1)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Každá stránka môže mať vlastné karty. Vyberte stránku a potom veľkosť a rohy."</string>
+    <string name="page_cards_page">"Stránka"</string>
+    <string name="page_cards_same">"Ako domov"</string>
+</resources>

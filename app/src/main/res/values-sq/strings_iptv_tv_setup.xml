@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tv_setup_title">Konfiguro për këtë televizor</string>
-    <string name="tv_setup_desc">Kontrollon këtë kuti, ekranin dhe sistemin e zërit dhe sugjeron cilësime.</string>
-    <string name="tv_setup_intro">Lexon çfarë mbështesin kjo kuti, ekrani dhe sistemi i zërit dhe sugjeron cilësime, secilën me arsyen. Zbatohen vetëm sugjerimet bazuar në atë që mundi të lexonte. Zhbëj i kthen të gjitha mbrapsht.</string>
-    <string name="tv_setup_checking">Po kontrollohet ky televizor…</string>
+    <string name="tv_setup_title">Konfiguro për këtë pajisje</string>
+    <string name="tv_setup_desc">Kontrollon këtë pajisje, ekranin dhe sistemin e zërit dhe sugjeron cilësime.</string>
+    <string name="tv_setup_intro">Lexon çfarë mbështesin kjo pajisje, ekrani dhe sistemi i zërit dhe sugjeron cilësime, secilën me arsyen. Zbatohen vetëm sugjerimet bazuar në atë që mundi të lexonte. Zhbëj i kthen të gjitha mbrapsht.</string>
+    <string name="tv_setup_checking">Po kontrollohet kjo pajisje…</string>
     <string name="tv_setup_fact_memory">Memoria: %1$s GB</string>
     <string name="tv_setup_fact_screen">Ekrani: %1$s, %2$s Hz</string>
     <string name="tv_setup_fact_hdr">HDR: %1$s</string>
@@ -22,7 +22,7 @@
     <string name="tv_setup_your_call">Zgjedhja jote</string>
     <string name="tv_setup_check_yourself">Kontrolloje vetë</string>
     <string name="tv_setup_apply_title">Zbato të gjitha sugjerimet</string>
-    <string name="tv_setup_apply_none">Gjithçka përputhet tashmë me këtë televizor.</string>
+    <string name="tv_setup_apply_none">Gjithçka përputhet tashmë me këtë pajisje.</string>
     <string name="tv_setup_undo_title">Zhbëj</string>
     <string name="tv_setup_undo_subtitle">Kthen cilësimet që ndryshoi Zbato të gjitha i fundit.</string>
     <string name="tv_setup_recheck_title">Kontrollo përsëri</string>
@@ -39,7 +39,7 @@
     <string name="tv_setup_afr_single">Ky ekran ofron vetëm %1$s Hz, ndaj ndërrimi nuk bën asgjë, por mund ta zbehë foton.</string>
     <string name="tv_setup_live_afr_title">Përputhja e ritmit të kuadrove (Live TV)</string>
     <string name="tv_setup_res_title">Përputhja e rezolucionit</string>
-    <string name="tv_setup_res_choice">Vendos nëse televizori apo kjo kuti i rrit rezolucionet më të ulëta. Cila duket më mirë varet nga televizori yt, ndaj është zgjedhja jote.</string>
+    <string name="tv_setup_res_choice">Vendos nëse televizori apo kjo pajisje i rrit rezolucionet më të ulëta. Cila duket më mirë varet nga televizori yt, ndaj është zgjedhja jote.</string>
     <string name="tv_setup_res_inert">Ky ekran ka një rezolucion, ndaj kjo nuk bën asgjë.</string>
     <string name="tv_setup_dv7_title">Dolby Vision Profile 7</string>
     <string name="tv_setup_dv7_dv_screen">Ky ekran shfaq Dolby Vision: Automatik e konverton Profile 7 që të luhet si Dolby Vision.</string>
@@ -56,10 +56,10 @@
     <string name="tv_setup_ac3_hdmi">Tingulli kalon nëpër %1$s, që mbart formatet origjinale. Detyrimi i Dolby Digital vetëm e ul cilësinë.</string>
     <string name="tv_setup_ac3_unknown">Tingulli nuk kalon nëpër HDMI (ose nuk lexohet dot). Mbaje aktiv vetëm nëse përdor kabllo optike.</string>
     <string name="tv_setup_managed_title">Lëre aplikacionin të përcaktojë madhësinë e buferit</string>
-    <string name="tv_setup_managed_reason">Madhësia nga %1$s GB memorie e kësaj kutie, ndaj nuk mbaron kurrë.</string>
+    <string name="tv_setup_managed_reason">Madhësia nga %1$s GB memorie e kësaj pajisjeje, ndaj nuk mbaron kurrë.</string>
     <string name="tv_setup_large_title">Lejo bufer të madh</string>
-    <string name="tv_setup_large_small_box">Kjo kuti ka %1$s GB memorie, shumë pak për bufer të madh.</string>
-    <string name="tv_setup_large_ok">Kjo kuti ka %1$s GB memorie, mjaftueshëm në çdo rast.</string>
+    <string name="tv_setup_large_small_box">Kjo pajisje ka %1$s GB memorie, shumë pak për bufer të madh.</string>
+    <string name="tv_setup_large_ok">Kjo pajisje ka %1$s GB memorie, mjaftueshëm në çdo rast.</string>
     <string name="tv_setup_tunneling_title">Luajtja tunneled</string>
     <string name="tv_setup_tunneling_reason">Disa kuti kanë probleme kërkimi ose sinkronizimi të tingullit me të, dhe kjo nuk lexohet dot paraprakisht. Çaktivizoje nëse i sheh.</string>
     <plurals name="tv_setup_apply_count">
@@ -70,4 +70,13 @@
         <item quantity="one">%d u ndryshua</item>
         <item quantity="other">%d u ndryshuan</item>
     </plurals>
+    <string name="best_match_title">"Përputhja më e mirë"</string>
+    <string name="best_match_sub">"Kërkon burime sapo hapet faqja e një titulli dhe zgjedh më të mirin për këtë pajisje, që të jetë gati kur shtyp Luaj. Zgjedhja shfaqet nën titull dhe si Luaj më të mirin në krye të listës së burimeve. Çaktivizoje nëse një shtesë shton ose shkarkon përmbajtje kur kërkohet."</string>
+    <string name="load_before_play_title">Ngarko para luajtjes</string>
+    <string name="load_before_play_sub">Ngarkon sekondat e para të videos së zgjedhur ndërsa faqja e titullit është e hapur, që të nisë më shpejt kur shtypni Luaj. Përdor pak të dhëna edhe nëse nuk e luani. Kurrë me të dhëna celulare.</string>
+    <string name="switch_sources_that_stop_title">"Ndërro burimet që ndalojnë vazhdimisht"</string>
+    <string name="switch_sources_that_stop_sub">"Nëse një burim ngec ose ndalon vazhdimisht ndërsa shikon, Nuvio provon të tjera dhe vazhdon me një më të shpejtë nga i njëjti vend. Nëse burimin e ke zgjedhur vetë, pyet më parë."</string>
+    <string name="source_stops_title">"Ky burim ndalon vazhdimisht"</string>
+    <string name="source_stops_body">"Nuk ngarkohet mjaft shpejt. Një burim tjetër mund të luajë më rrjedhshëm, nga i njëjti vend."</string>
+    <string name="source_stopped_switched">"Burimi i mëparshëm ndalonte vazhdimisht. Po luhet një tjetër."</string>
 </resources>

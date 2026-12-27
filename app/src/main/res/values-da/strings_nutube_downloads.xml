@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_download">Download</string>
+    <string name="nutube_downloaded">Downloadet</string>
+    <string name="nutube_dl_where_shown">Gemt i Downloads › Videoer</string>
+    <string name="nutube_dl_saved">Gemt i Downloads</string>
+    <string name="nutube_dl_in_progress">Downloader…</string>
+    <string name="nutube_dl_finding">Finder kvaliteter…</string>
+    <string name="nutube_dl_save_to">Gem i</string>
+    <string name="nutube_dl_save_videos_to">Gem nuTube-videoer i</string>
+    <string name="nutube_dl_save_videos_hint">Her havner nuTube-downloads. Vælger du ikke en egen mappe, lægges de sammen med dine andre downloads.</string>
+    <string name="nutube_dl_same_as_downloads">Samme som Film og tv</string>
+    <string name="nutube_dl_own_folder">En egen mappe</string>
+    <string name="nutube_dl_videos">Videoer</string>
+    <string name="nutube_dl_none_saved">Ingen videoer downloadet endnu. Brug Download i nuTube-afspilleren.</string>
+    <string name="nutube_dl_watched">Set %1$d %%</string>
+    <string name="nutube_dl_resume">Genoptag</string>
+    <string name="nutube_dl_play_from_start">Afspil fra start</string>
+    <string name="nutube_dl_open_channel">Åbn kanal</string>
+    <string name="nutube_dl_err_expired">Videoens downloadlink er udløbet. Åbn den i nuTube, og vælg Download igen.</string>
+    <string name="nutube_dl_err_sound">Videoen har ingen lydfil at gemme.</string>
+    <string name="nutube_dl_err_live">Livestreams kan ikke downloades.</string>
+    <string name="nutube_dl_err_none">Denne video kan ikke downloades.</string>
+</resources>

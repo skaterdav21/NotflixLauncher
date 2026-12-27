@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sidebar_page_move_hint">"Переміщуйте кнопками вгору та вниз, потім натисніть OK, щоб відпустити"</string>
+    <string name="sidebar_page_hide">"Приховати з меню"</string>
+    <string name="sidebar_page_hide_default">"Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_discover">"Навігатор переходить у Пошук. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_calendar">"Повернеться само, коли у ваших серіалів будуть нові серії. Повністю вимкнути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_live_tv">"Також вимикає рядок Live TV на Головній і канали в Пошуку. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_sports">"Також вимикає нагадування про матчі та рахунки. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_on_demand">"Фільми й серіали й далі видно в Пошуку. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_recordings">"Записи залишаються в Live TV. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hide_downloads">"Завантаження залишаються в On Demand і Бібліотеці. Повернути: Налаштування › Бічна панель"</string>
+    <string name="sidebar_page_hidden_notice">"%1$s вилучено з меню. Повернути: Налаштування › Бічна панель."</string>
+</resources>

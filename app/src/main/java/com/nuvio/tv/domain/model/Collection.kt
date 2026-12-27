@@ -28,7 +28,9 @@ data class TmdbCollectionSource(
     val tmdbId: Int? = null,
     val mediaType: TmdbCollectionMediaType = TmdbCollectionMediaType.MOVIE,
     val sortBy: String = TmdbCollectionSort.POPULAR_DESC.value,
-    val filters: TmdbCollectionFilters = TmdbCollectionFilters()
+    val filters: TmdbCollectionFilters = TmdbCollectionFilters(),
+    /** A fixed list of TMDB ids; when set, the source shows exactly these titles. */
+    val ids: List<Int> = emptyList()
 ) : CollectionSource
 
 @Immutable
@@ -114,12 +116,17 @@ data class TmdbCollectionFilters(
     val watchRegion: String? = null,
     val withWatchProviders: String? = null,
     val withoutWatchProviders: String? = null,
+    val voteCountLte: Int? = null,
+    val withRuntimeLte: Int? = null,
+    val withRuntimeGte: Int? = null,
+    val withStatus: String? = null,
     // M68: Discover can filter movies by age certificate on TMDB's side (KIDS rows).
     val certificationCountry: String? = null,
     val certification: String? = null,
     val certificationLte: String? = null,
     val runtimeLte: Int? = null,
-    val runtimeGte: Int? = null
+    val runtimeGte: Int? = null,
+    val withType: String? = null
 )
 
 @Immutable
@@ -144,7 +151,9 @@ data class CollectionFolder(
     val heroDescription: String? = null,
     val heroTypeText: String? = null,
     val heroYearText: String? = null,
-    val heroPlaceText: String? = null
+    val heroPlaceText: String? = null,
+    /** A Discover Mix tile: its picture and the shows it names. */
+    val discoverMix: DiscoverMixTile? = null
 ) {
     val catalogSources: List<CollectionCatalogSource>
         get() = sources.mapNotNull { source ->

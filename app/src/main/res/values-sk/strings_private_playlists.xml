@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_private_playlists_cancel">"Zrušiť"</string>
+    <string name="iptv_private_playlists_title">"Playlisty v tomto profile"</string>
+    <string name="iptv_private_playlists_shared_sub">"Spoločné s ostatnými profilmi. Vyberte Vlastné, aby playlisty, prihlásenia a sprievodcovia tohto profilu patrili len jemu."</string>
+    <string name="iptv_private_playlists_own_sub">"Playlisty, prihlásenia a sprievodcov tohto profilu vidí len on a tie spoločné nevidí."</string>
+    <string name="iptv_private_playlists_shared">"Spoločné"</string>
+    <string name="iptv_private_playlists_own">"Vlastné"</string>
+    <string name="iptv_private_playlists_to_own_message">"Tento profil uvidí len playlisty a sprievodcov pridaných počas jeho používania a žiadny iný profil ich neuvidí v Live TV ani tu v Nastaveniach. Čísla a názvy kanálov a priradenia sprievodcu ostanú spoločné."</string>
+    <string name="iptv_private_playlists_copy">"Vlastné, začať s kópiou spoločných"</string>
+    <string name="iptv_private_playlists_empty">"Vlastné, začať naprázdno"</string>
+    <string name="iptv_private_playlists_to_shared_message">"Tento profil znova uvidí spoločné playlisty. Vlastné, ktoré si pridal, ostanú, stále len preňho."</string>
+    <string name="iptv_private_playlists_share">"Použiť spoločné playlisty"</string>
+</resources>

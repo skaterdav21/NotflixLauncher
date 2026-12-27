@@ -49,7 +49,7 @@ class NotflixSearchStartTest {
         }
         val model = SearchViewModel(
             addonRepository = mockk { every { getInstalledAddons() } returns addons }, catalogRepository = catalog,
-            metaRepository = mockk(relaxed = true), discoverSelectionDataStore = mockk(relaxed = true),
+            metaRepository = mockk(relaxed = true),
             layoutPreferenceDataStore = layout,
             searchHistoryDataStore = mockk { every { recentSearches } returns flowOf(emptyList()) },
             watchProgressRepository = mockk { every { observeWatchedMovieIds() } returns flowOf(emptySet()) },

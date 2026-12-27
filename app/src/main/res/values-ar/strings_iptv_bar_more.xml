@@ -15,10 +15,7 @@
     <string name="iptv_bar_quick_tab_hint">التبويب أسفل الشريط (▼ يفتحه)</string>
     <string name="iptv_bar_bell">الجرس</string>
     <string name="iptv_bar_bell_hint">تابع العرض، أو ضع الفيلم في تقويمك</string>
-    <string name="iptv_bar_tag_live">● مباشر</string>
     <string name="iptv_bar_tag_catchup">إعادة المشاهدة</string>
-    <string name="iptv_bar_tag_paused">مباشر متوقف مؤقتًا</string>
-    <string name="iptv_bar_up_next_heading">التالي</string>
     <string name="iptv_bar_mv_back_all">رجوع: كل الأجزاء</string>
     <string name="iptv_bar_mv_hold_full">اضغط مطولًا على OK: ملء الشاشة</string>
     <string name="iptv_bar_mv_pick_game_again">OK: اختيار مباراة أخرى</string>
@@ -33,4 +30,5 @@
     <string name="iptv_bar_catchup">المشاهدة اللاحقة</string>
     <string name="iptv_bar_mv_exit">خروج</string>
     <string name="iptv_bar_tied">متعادل</string>
+    <string name="iptv_bar_mv_live_tv">"بث مباشر"</string>
 </resources>

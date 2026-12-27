@@ -247,7 +247,6 @@ internal fun PlayerPreferenceDialog(
         selectedValue = currentPreference,
         onOptionSelected = onPreferenceSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -282,7 +281,6 @@ internal fun InternalPlayerEngineDialog(
         selectedValue = currentEngine,
         onOptionSelected = onEngineSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }

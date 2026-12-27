@@ -63,7 +63,7 @@
     <string name="plex_code_waiting">بانتظار إدخال الرمز…</string>
     <string name="plex_reach_local">الشبكة المنزلية</string>
     <string name="plex_reach_offline">غير متصل</string>
-    <string name="plex_reach_offline_detail">لا يمكن الوصول إليه من هذا التلفاز</string>
+    <string name="plex_reach_offline_detail">لا يمكن الوصول إليه من هذا الجهاز</string>
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_relay_detail">Plex Relay يحدّ من جودة الفيديو</string>
     <string name="plex_reach_remote">الإنترنت</string>
@@ -74,7 +74,7 @@
     <string name="plex_servers_none">لا يتوفر Plex Media Server لهذا الحساب.</string>
     <string name="plex_servers_subtitle">تم تسجيل الدخول إلى Plex باسم %1$s.</string>
     <string name="plex_servers_title">اختر خادمًا</string>
-    <string name="plex_sign_in_subtitle">اربط هذا التلفاز بحساب Plex. لا تُدخل كلمة مرور Plex هنا أبدًا.</string>
+    <string name="plex_sign_in_subtitle">اربط هذا الجهاز بحساب Plex. لا تُدخل كلمة مرور Plex هنا أبدًا.</string>
     <string name="plex_user_admin">مسؤول</string>
     <string name="plex_user_managed">مستخدم مُدار</string>
     <string name="plex_users_subtitle">من يشاهد على %1$s؟</string>
@@ -92,7 +92,7 @@
     <string name="silo_address_subtitle">أدخل عنوان Silo الذي تفتحه في المتصفح.</string>
     <string name="silo_code_denied">تم رفض تسجيل الدخول هذا.</string>
     <string name="silo_code_instructions">امسح الرمز، أو افتح هذا العنوان على جهاز سجّلت الدخول فيه وأدخل الرمز.</string>
-    <string name="silo_code_subtitle">اعتمد هذا التلفاز عبر %1$s من هاتفك أو حاسوبك.</string>
+    <string name="silo_code_subtitle">اعتمد هذا الجهاز عبر %1$s من هاتفك أو حاسوبك.</string>
     <string name="silo_code_unavailable">هذا الخادم لا يوفّر تسجيل الدخول برمز.</string>
     <string name="silo_code_waiting">بانتظار الموافقة…</string>
     <string name="silo_error_not_silo">لم يردّ أي خادم Silo على هذا العنوان.</string>

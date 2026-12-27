@@ -1,5 +1,11 @@
 package com.nuvio.tv.livetv.sports
 
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import android.util.Log
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.Dispatchers
@@ -32,35 +38,16 @@ import com.nuvio.tv.livetv.sports.SportsRepository.Companion.RAW_SEP
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SEASON_KEY
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.SEASON_MONTHS
 import com.nuvio.tv.livetv.sports.SportsRepository.Companion.TAG
+import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 internal suspend fun SportsRepository.updateLoop() {
     var lastKick = -1
     var lastFixtures = 0L
     var lastTv = 0L
     var lastColors = 0L
-    var extrasJob: kotlinx.coroutines.Job? = null
-    while (true) {
-        val active = foreground.value && (settings.value.showInSidebar || viewers.value > 0)
-        if (active) indexMaxAge = if (sportsCatching { scoresWatched(System.currentTimeMillis()) }.getOrDefault(true)) MINUTE else 5 * MINUTE
-        // While video plays (Multiview, Live TV full screen, a movie) the scores are read on
-        // the low-priority threads, so the players get to the processor first. With four
-        // Multiview panes, score rounds at full priority every 10 s made every pane skip frames.
-        val ctx = if (watching()) com.nuvio.tv.livetv.data.BackgroundWork.quiet else Dispatchers.IO
-        if (active) withContext(ctx) { sportsCatching { updateOnce(System.currentTimeMillis()) } }.onFailure { Log.w(TAG, "Sports update failed", it) }
-        if (active) withContext(ctx) { sportsCatching { updateRugbyLive(System.currentTimeMillis()) } }.onFailure { Log.w(TAG, "Live rugby update failed", it) }
-        // Requested scoreboards and notifications keep their feeds. The catalogue that
-        // only helps future browsing waits until the movie or episode closes.
-        if (active && com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && requiredDuringPlayback().isNotEmpty()) {
-            sportsCatching { updateTsdb(System.currentTimeMillis(), false, requiredOnly = true) }
-                .onFailure { Log.w(TAG, "Required sports update failed", it) }
-            sportsCatching { updateFixtures(requiredOnly = true) }
-                .onFailure { Log.w(TAG, "Required sports fixtures update failed", it) }
-        }
-        // Week, past, and non-league requests can take minutes. Keep the live-score
-        // round on its own clock even while those requests are still in progress.
-        if (active && !com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && extrasJob?.isActive != true) extrasJob = scope.launch {
-            val force = forceExtras.also { forceExtras = false }
-            com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
+    suspend fun runExtras(force: Boolean) {
             // Followed schedules and league rows come first in their lanes; the rest runs side by side,
             // rather than eight jobs one after another with yours in the middle.
             suspend fun lane(name: String, block: suspend () -> Unit) {
@@ -85,18 +72,18 @@ internal suspend fun SportsRepository.updateLoop() {
             val extras: suspend () -> Unit = {
                 if (System.currentTimeMillis() - lastTv > 4 * HOUR) {
                     com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
+                lane("TV listings") { updateTv() }
                     lastTv = System.currentTimeMillis()
-                    lane("TV listings") { updateTv() }
                 }
                 if (System.currentTimeMillis() - lastColors > 12 * HOUR) {
                     com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
+                lane("team colours") { updateTeamColors() }
                     lastColors = System.currentTimeMillis()
-                    lane("team colours") { updateTeamColors() }
                 }
                 if (System.currentTimeMillis() - lastFixtures > 12 * HOUR) {
                     com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
+                lane("fixtures") { updateFixtures() }
                     lastFixtures = System.currentTimeMillis()
-                    lane("fixtures") { updateFixtures() }
                 }
             }
             if (smallMemory) { mine(); windows(); extras() }
@@ -104,6 +91,44 @@ internal suspend fun SportsRepository.updateLoop() {
                 launch { mine() }
                 launch { windows() }
                 launch { extras() }
+        }
+    }
+    var extrasJob: kotlinx.coroutines.Job? = null
+    while (true) {
+        BackgroundWork.awaitRemoteStill(urgent = { viewers.value > 0 || followedGameOn() })
+        val active = foreground.value && (settings.value.showInSidebar || viewers.value > 0)
+        if (active) indexMaxAge = if (sportsCatching { scoresWatched(System.currentTimeMillis()) }.getOrDefault(true)) MINUTE else 5 * MINUTE
+        // While video plays (Multiview, Live TV full screen, a movie) the scores are read on
+        // the low-priority threads, so the players get to the processor first. With four
+        // Multiview panes, score rounds at full priority every 10 s made every pane skip frames.
+        val ctx = if (watching()) com.nuvio.tv.livetv.data.BackgroundWork.quiet else Dispatchers.IO
+        if (active) withContext(ctx) { sportsCatching { updateOnce(System.currentTimeMillis()) } }.onFailure { Log.w(TAG, "Sports update failed", it) }
+        if (active) withContext(ctx) { sportsCatching { updateRugbyLive(System.currentTimeMillis()) } }.onFailure { Log.w(TAG, "Live rugby update failed", it) }
+        // Requested scoreboards and notifications keep their feeds. The catalogue that
+        // only helps future browsing waits until the movie or episode closes.
+        if (active && com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && requiredDuringPlayback().isNotEmpty()) {
+            sportsCatching { updateTsdb(System.currentTimeMillis(), false, requiredOnly = true) }
+                .onFailure { Log.w(TAG, "Required sports update failed", it) }
+            sportsCatching { updateFixtures(requiredOnly = true) }
+                .onFailure { Log.w(TAG, "Required sports fixtures update failed", it) }
+        }
+        // Week, past, and non-league requests can take minutes. Keep the live-score
+        // round on its own clock even while those requests are still in progress.
+        if (active && !com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && extrasJob?.isCompleted != false) extrasJob = scope.launch {
+            // Cancel only speculative lanes. Their suspended continuations can
+            // hold entire weeks of raw schedules; the score/alert loop is separate.
+            val owner = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]!!
+            val stop = launch {
+                BackgroundWork.onDemandPlaying.first { it }
+                owner.cancel()
+            }
+            val force = forceExtras.also { forceExtras = false }
+            try {
+                if (viewers.value == 0) delay(2_000)
+                runExtras(force)
+            } finally {
+                stop.cancel()
+                if (force && !owner.isActive) forceExtras = true
             }
         }
         // Every 10 s with Sports on screen; every 20 s while video plays over it (Multiview,
@@ -117,12 +142,17 @@ internal suspend fun SportsRepository.updateLoop() {
         withTimeoutOrNull(wait) { kick.first { it != lastKick } }
     }
 }
-internal suspend fun SportsRepository.updateOnce(now: Long) {
+/**
+ * One scores round. [only]: just that league, right now (a league page opened before it had anything, see
+ * [focusLeague]); it leaves the shared round's flags (loading, problem, forced refresh) alone.
+ */
+internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null) {
     val s = settings.value
     val f = follows.value
     val viewing = viewers.value > 0
     val required = requiredDuringPlayback()
-    val force = forceAll.also { forceAll = false }
+    val force = if (only != null) false else forceAll.also { forceAll = false }
+    val focus = focused
     val data = leagueData.value
     val playingKey = playback.state.value.channelKey
     val playingLeagues = if (playingKey == null) emptySet() else visiblePlaylistMatches.value
@@ -134,12 +164,14 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
     // every one outside your region, which used never to be fetched at all — is kept warm
     // through the shared cache in nuvio-data instead, so "every league, not just your
     // region's" costs nothing extra against ESPN itself (see fetchViaSharedCache below).
-    fun fastLeague(l: League) = isMine(l, f) || l.id in playingLeagues || SportsCatalog.shown(l, s)
+    fun fastLeague(l: League) = isMine(l, f) || l.id in playingLeagues || SportsCatalog.shown(l, s) || l.id == focus
     // Low-memory TVs while a channel or video plays (and Sports isn't open): only the leagues
     // that are needed now (yours, the one on screen, score alerts). The rest wait until it stops.
     val videoHold = smallMemory && !viewing && videoBusy()
     val due = allEspnLeagues().filter { l ->
         if (com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && l.id !in required) return@filter false
+        if (!force && lastScoreFailureAt[l.id]?.let { now - it < MINUTE } == true) return@filter false
+        if (only != null) return@filter l.id == only && now - lastChecked(l.id, data[l.id]) > 15_000
         if (videoHold && l.id !in required && l.id !in playingLeagues && !isMine(l, f)) return@filter false
         val d = data[l.id]
         val age = now - lastChecked(l.id, d)
@@ -164,6 +196,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
     }.sortedWith(compareByDescending<League> { l ->
         val evs = data[l.id]?.events.orEmpty()
         when {
+            l.id == focus -> 5
             l.id in playingLeagues || isMine(l, f) -> 4
             evs.any { it.state == GameState.LIVE } -> 3
             evs.any { it.startMs in (now - HOUR)..(now + HOUR) } -> 2
@@ -172,7 +205,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
         }
     })
     if (due.isEmpty()) return
-    _loading.value = true
+    if (only == null) _loading.value = true
     val roundStart = System.currentTimeMillis()
     val read = java.util.concurrent.atomic.AtomicInteger()
     val same = java.util.concurrent.atomic.AtomicInteger()
@@ -183,12 +216,16 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
         val gate = Semaphore(if (smallMemory) 1 else 4)
         val failed = ArrayList<String>()
         val reasons = LinkedHashSet<String>()
+        val plainReasons = LinkedHashSet<String>()
         coroutineScopeFetch(due) { l ->
             gate.withPermit {
+                // The same league is never asked twice at once (the shared round and a league page's own request).
+                if (!fetchingNow.add(l.id)) return@withPermit
+                try {
                 // Playback may have started after the list of due leagues was made.
                 if (com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && l.id !in required) return@withPermit
                 val nearNow = data[l.id]?.events?.any { it.startMs in (now - 6 * HOUR)..(now + 6 * HOUR) } == true
-                val useDirect = isMine(l, f) || l.id in playingLeagues ||
+                val useDirect = isMine(l, f) || l.id in playingLeagues || l.id == focus ||
                     (com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value && l.id in required) ||
                     (viewing && (SportsCatalog.shown(l, s) || (viewAll && nearNow)))
                 // This build has no shared score files (they're nuvio-data's, for the official app).
@@ -222,8 +259,8 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
                 val quietNow = held != null && held.none {
                     it.state == GameState.LIVE || it.startMs in (now - 6 * HOUR)..(now + 30 * MINUTE)
                 }
-                // ESPN turning this TV away (e.g. behind some VPNs): the shared copy for every league.
-                val espnRefused = feeds.espnRefused(now) && !feeds.sharedDead(now)
+                // Keep using each league's own provider unless this scoreboard is refused.
+                val espnRefused = feeds.scoreboardRefusal(l, now) != null && !feeds.sharedDead(now)
                 val compact = if (useDirect && !quietNow && !espnRefused) null else sportsCatching {
                     fromCompact(l, "d", days, now, leagueData.value[l.id] != null) { i -> if (i == 1) 20 * MINUTE else 90 * MINUTE }
                 }.getOrNull()
@@ -244,7 +281,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
                             if (feeds.sharedDead(now)) throw e
                             direct = false
                             askDays = days
-                            fetchViaSharedCache(l, days, now, espnProblem = describe(e))
+                            fetchViaSharedCache(l, days, now, directProblem = describe(e))
                         }
                         if (direct && askDays.size == days.size) fullAt[l.id] = now
                         // Same answer as last time (or the shared file hasn't changed): nothing to read or save.
@@ -258,6 +295,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
                     }
                 }
                 r.onSuccess { parsed ->
+                    lastScoreFailureAt.remove(l.id)
                     if (parsed == null) {
                         checkedAt[l.id] = System.currentTimeMillis()
                         touch(File(dir, "sb_${safe(l.id)}.json"))
@@ -280,21 +318,31 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
                     if (before != null && scoreDelayMs.value <= 0) noticeScoring(l, before, parsed)
                 }.onFailure { e ->
                     if (e is ScoreRefreshDeferred) return@onFailure
-                    synchronized(failed) { failed += l.name; reasons += describe(e) }
+                    lastScoreFailureAt[l.id] = System.currentTimeMillis()
+                    synchronized(failed) { failed += l.name; reasons += describe(e); plainReason(e)?.let { plainReasons += it } }
                     leagueData.update { m ->
                         val old = m[l.id]
                         m + (l.id to LeagueData(old?.events.orEmpty(), old?.fetchedAt ?: (System.currentTimeMillis() - 4 * MINUTE), e.message))
                     }
                 }
+                } finally { fetchingNow.remove(l.id) }
             }
         }
-        val why = reasons.take(2).joinToString(", ")
-        _problem.value = if (failed.size >= due.size && due.isNotEmpty()) sportsText(R.string.sportsui_scores_unreachable, why) else null
+        // A league page's own request: its games are in; the round's report and live-score cards wait for the next round.
+        if (only != null) return
+        val why = reasons.sorted().take(2).joinToString(", ")
+        val plainWhy = plainReasons.sorted().take(2).joinToString(", ")
+        val completedAt = System.currentTimeMillis()
+        if (same.get() > 0 || read.get() > 0) {
+            _updatedAt.value = completedAt
+            _problem.value = null
+        } else if (failed.isNotEmpty() && completedAt - _updatedAt.value >= 6 * MINUTE) {
+            _problem.value = sportsText(R.string.sportsui_scores_unreachable, plainWhy).replace(EMPTY_BRACKETS, "")
+        }
         if (failed.isNotEmpty()) {
             val line = "Sports: couldn't get scores for ${failed.take(6).joinToString(", ")}${if (failed.size > 6) " and ${failed.size - 6} more" else ""} ($why)"
             if (line != lastFailLine) { lastFailLine = line; LiveTvLoadReport.add(line) }
-        } else lastFailLine = null
-        _updatedAt.value = System.currentTimeMillis()
+        } else if (lastScoreFailureAt.isEmpty()) lastFailLine = null
         saveCompactSeen()
         rebuildLiveScores()
         // How long a bigger round took and how much of it could be skipped (for the Start-Up Report).
@@ -303,8 +351,41 @@ internal suspend fun SportsRepository.updateOnce(now: Long) {
             LiveTvLoadReport.add("Sports scores: ${due.size} leagues checked in ${took / 1000.0} s (${same.get()} unchanged, ${read.get()} read, ${ready.get()} of them ready-made, ${failed.size} failed)")
         }
     } finally {
-        _loading.value = false
+        if (only == null) _loading.value = false
     }
+}
+private val lastScoreFailureAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+// ------------------------------------------------------------------ a league page
+
+/** Leagues currently being asked for (see [updateOnce]): never two requests for one league at once. */
+private val fetchingNow: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+/** The league whose page is open (null: none). Kept as fresh as your own leagues while it is. */
+@Volatile private var focused: String? = null
+
+/**
+ * A league page is open: that league is asked for directly (like your own), first in each round, and, when nothing of
+ * it has been read yet, right away on its own instead of waiting for the next round. One league, one request: the
+ * usual ages still apply (nothing is asked again within 15 s), so opening the page twice costs nothing more.
+ */
+internal fun SportsRepository.focusLeague(leagueId: String?) {
+    focused = leagueId
+    val l = leagueId?.let { SportsCatalog.league(it) } ?: return
+    if (l.espnPath == null || l.guideOnly) return
+    if (leagueData.value[l.id] != null) { kick.value++; return }
+    scope.launch {
+        if (com.nuvio.tv.livetv.data.BackgroundWork.onDemandPlaying.value) return@launch
+        sportsCatching { updateOnce(System.currentTimeMillis(), only = l.id) }.onFailure { Log.w(TAG, "League update failed", it) }
+    }
+}
+
+/** True once [leagueId]'s games are known (see [readyLeagues]), or when it has no feed to wait for. */
+internal fun SportsRepository.leagueSettled(leagueId: String, ready: Set<String> = readyLeagues.value): Boolean {
+    if (leagueId in ready) return true
+    val l = SportsCatalog.league(leagueId) ?: return true
+    if (l.guideOnly) return true
+    return l.espnPath == null && !leagueId.startsWith("tsdb/")
 }
 /**
  * While a rugby game is on: TheSportsDB's live rugby file (its match minute), read every minute
@@ -440,8 +521,8 @@ internal suspend fun SportsRepository.updateWeek(now: Long, force: Boolean) {
             }
             // One request for the whole week; a feed that won't take a range of days: a day at a time.
             // A day at a time (ESPN turns down a range of days).
-            val askEspn = feeds.sharedDead(now) || (useDirect && !feeds.espnRefused(now))
-            val raws: List<String>? = if (askEspn) singleDays.mapNotNull { d ->
+            val askDirect = feeds.sharedDead(now) || (useDirect && feeds.scoreboardRefusal(l, now) == null)
+            val raws: List<String>? = if (askDirect) singleDays.mapNotNull { d ->
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
                 sportsCatching { feeds.scoreboardDayRaw(l, d) }.getOrNull()
             }

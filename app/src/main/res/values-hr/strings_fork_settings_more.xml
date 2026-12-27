@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_mx_emby_server">"Poslužitelj"</string>
+    <string name="music_mx_emby_username">"Korisničko ime"</string>
+    <string name="music_mx_emby_password">"Lozinka"</string>
+    <string name="music_mx_connecting">"Povezivanje…"</string>
+    <string name="music_mx_connect">"Poveži"</string>
+    <string name="music_mx_cancel">"Odustani"</string>
+    <string name="music_mx_disconnect">"Prekini vezu"</string>
+    <string name="music_mx_open">"Otvoreno"</string>
+    <string name="music_mx_setup">"Postavljanje"</string>
+    <string name="music_mx_off">"Isključeno"</string>
+    <string name="music_mx_on">"Uključeno"</string>
+    <string name="music_mx_h_playback">"Reprodukcija"</string>
+    <string name="music_mx_h_downloads">"Preuzimanja"</string>
+    <string name="music_mx_h_home">"Početna"</string>
+    <string name="launcher_mx_save">"Spremi"</string>
+    <string name="launcher_mx_close">"Zatvori"</string>
+    <string name="music_mx_emby_couldnt_connect">"Povezivanje nije uspjelo."</string>
+    <string name="music_mx_emby_title">"Glazba s Emby / Jellyfin"</string>
+    <string name="music_mx_emby_intro">"Prijavljuje se na tvoj poslužitelj i prikazuje njegove glazbene albume u Biblioteci. Lozinka se koristi jednom i ne sprema se; čuva se samo pristupni token."</string>
+    <string name="music_mx_emby_connected">"Povezano s %1$s (%2$s)"</string>
+    <string name="music_mx_emby_card">"Tvoja glazba na Emby ili Jellyfin poslužitelju. Video s tih poslužitelja je pod Izvori; ovdje se dodaje njihova glazba."</string>
+    <string name="music_mx_gapless">"Bez stanki"</string>
+    <string name="music_mx_fade">"Pretapanje %1$d s"</string>
+    <string name="music_mx_eq_detail">"EQ sa sedam pojaseva · Profil glazbe"</string>
+    <string name="music_mx_eq_hint">"Odaberi pojas i pritisni Gore/Dolje za podešavanje · OK vraća taj pojas"</string>
+    <string name="music_mx_h_sound">"Zvuk"</string>
+    <string name="music_mx_h_timer">"Mjerač vremena"</string>
+    <string name="music_mx_quality_detail">"%1$s · vrijedi za nova preuzimanja."</string>
+    <string name="music_mx_folder_title">"Spremaj kopije u mapu"</string>
+    <string name="music_mx_folder_on">"Uključeno · nova preuzimanja kopiraju se i ovamo"</string>
+    <string name="music_mx_folder_off">"Isključeno · odaberi mapu da preuzimanja budu dostupna izvan aplikacije"</string>
+    <string name="music_mx_folder_stop">"Prestani spremati kopije u mapu"</string>
+    <string name="music_mx_folder_stop_detail">"Preuzimanja ostaju u aplikaciji. Već kopirane datoteke se zadržavaju."</string>
+    <string name="launcher_mx_tab_order_hint">"Gore i Dolje biraju karticu. Pritisni OK da je podigneš, pomakni je, pa OK da je spustiš. Natrag kad završiš."</string>
+    <string name="launcher_mx_menu_rename_a11y">"Preimenuj u bočnom izborniku"</string>
+    <string name="launcher_mx_menu_name_title">"Naziv u bočnom izborniku"</string>
+    <string name="launcher_mx_use_app_name">"Koristi naziv aplikacije"</string>
+    <string name="music_mx_timer_minutes">"%1$d min"</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_x_sec_pages">"Stránky"</string>
+    <string name="button_mapper_page_discover">"Objavovať"</string>
+    <string name="button_mapper_page_calendar">"Kalendár"</string>
+    <string name="button_mapper_page_sports">"Športy"</string>
+    <string name="button_mapper_page_on_demand">"On Demand"</string>
+    <string name="button_mapper_page_recordings">"Nahrávky"</string>
+    <string name="button_mapper_page_downloads">"Stiahnuté"</string>
+    <string name="button_mapper_page_collections">"Kolekcie"</string>
+    <string name="button_mapper_open_page">"Otvoriť %1$s"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
+    <string name="button_mapper_page_apps">"Stránka aplikácií"</string>
+    <string name="button_mapper_open_page_subtitle">"Otvoriť stránku %1$s"</string>
+    <string name="button_mapper_open_quick_settings">"Otvoriť rýchle nastavenia"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otvoriť rýchle nastavenia nad tým, čo je na obrazovke</string>
+    <string name="button_mapper_open_google_home">"Otvoriť Google Home"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Otvoriť panel Google Home v rýchlych nastaveniach (len Google TV)"</string>
+    <string name="button_mapper_open_now_playing">"Prejsť na to, čo sa prehráva"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Otvoriť to, čo hrá: Hudbu, video nuTube alebo prehrávajúcu aplikáciu"</string>
+    <string name="button_mapper_background_audio_play_pause">"Prehrať/pozastaviť zvuk na pozadí"</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">"Pozastaviť alebo obnoviť to, čo ukazuje karta Práve hrá na Domov, aj počas videa"</string>
+    <string name="button_mapper_open_recent_apps">"Otvoriť nedávne aplikácie"</string>
+    <string name="button_mapper_open_recent_apps_subtitle">"Otvoriť obrazovku nedávnych aplikácií Androidu (vyžaduje prevzatie tlačidla Home; nemá ju každý televízor)"</string>
+    <string name="button_mapper_page_music">"Hudba"</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_subtitle">"%1$s इस्तेमाल हो रहा है। अपने Nuvio सर्वर से कनेक्ट करें या वापस जाएँ।"</string>
+    <string name="account_server_official">"Nuvio का आधिकारिक सर्वर"</string>
+    <string name="account_server_title">"सर्वर"</string>
+</resources>

@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.lifecycle.HasDefaultViewModelProviderFactory
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -12,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
@@ -53,6 +55,18 @@ class NavSessionViewModelStoreHolder : ViewModel() {
 }
 
 /**
+ * The session's store, with the activity's factory: hiltViewModel() on an owner without one falls back to a no-argument
+ * constructor, which closed the app as soon as a profile was picked (Discover asks for its ViewModels here).
+ */
+private class NavSessionViewModelStoreOwner(
+    private val holder: NavSessionViewModelStoreHolder,
+    host: ViewModelStoreOwner
+) : ViewModelStoreOwner, HasDefaultViewModelProviderFactory by (host as HasDefaultViewModelProviderFactory) {
+    override val viewModelStore: ViewModelStore
+        get() = holder.viewModelStore
+}
+
+/**
  * Remembers the store owner for [navController], created in the same composition. When that
  * composition goes away, unless the activity is only being recreated, the session ends: the
  * controller's back stack is destroyed and the store is cleared.
@@ -73,12 +87,8 @@ fun rememberNavSessionViewModelStoreOwner(navController: NavHostController): Vie
             }
         }
     }
-    return remember(holder) {
-        object : ViewModelStoreOwner {
-            override val viewModelStore: ViewModelStore
-                get() = holder.viewModelStore
-        }
-    }
+    val host = checkNotNull(LocalViewModelStoreOwner.current)
+    return remember(holder, host) { NavSessionViewModelStoreOwner(holder, host) }
 }
 
 /**

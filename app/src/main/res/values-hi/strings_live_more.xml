@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_category_unfavorite">पसंदीदा श्रेणियों से हटाएँ</string>
+    <string name="live_category_favorite">पसंदीदा श्रेणियों में जोड़ें</string>
+    <string name="live_leagues_top">शीर्ष लीग</string>
+    <string name="live_leagues_international">अंतरराष्ट्रीय और महाद्वीपीय कप</string>
+    <string name="live_leagues_club_cups">क्लब कप</string>
+    <string name="live_leagues_national">राष्ट्रीय टीम टूर्नामेंट</string>
+    <string name="live_leagues_domestic">शीर्ष घरेलू लीग और कप</string>
+    <string name="live_leagues_womens_football">महिला फ़ुटबॉल</string>
+    <string name="live_leagues_all_mens">सभी पुरुष प्रतियोगिताएँ</string>
+    <string name="live_leagues_all_womens">सभी महिला प्रतियोगिताएँ</string>
+    <string name="live_leagues_mens">पुरुष प्रतियोगिताएँ</string>
+    <string name="live_leagues_womens">महिला प्रतियोगिताएँ</string>
+    <string name="live_leagues_hide_all">सभी प्रतियोगिताएँ छिपाएँ</string>
+    <string name="live_leagues_show_all">सभी प्रतियोगिताएँ दिखाएँ</string>
+    <string name="live_in_the_bar">पट्टी पर</string>
+    <string name="live_not_in_the_bar">पट्टी पर नहीं</string>
+    <string name="live_official_trailer">आधिकारिक ट्रेलर</string>
+    <string name="live_next_event">अगला इवेंट · %1$s</string>
+    <string name="live_showing_it">दिखा रहा है</string>
+    <string name="live_maybe_showing">शायद</string>
+    <string name="live_youtube_short">YouTube Short</string>
+    <string name="music_source_no_picker">इस डिवाइस में सिस्टम फ़ाइल पिकर नहीं है। \'इस डिवाइस पर\' आज़माएँ।</string>
+</resources>

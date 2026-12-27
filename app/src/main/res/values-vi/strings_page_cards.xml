@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings > Layout > Poster Card: cards for one page. -->
+<resources>
+    <string name="page_cards_desc">"Mỗi trang có thể có thẻ riêng. Chọn một trang, rồi chọn kích thước và góc."</string>
+    <string name="page_cards_page">"Trang"</string>
+    <string name="page_cards_same">"Giống Trang chủ"</string>
+</resources>

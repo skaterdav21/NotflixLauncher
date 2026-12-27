@@ -1,9 +1,21 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.model.LiveChannel
 import kotlinx.coroutines.flow.first
+import android.content.Context
+import androidx.annotation.StringRes
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.archiveCovers
+import com.nuvio.tv.livetv.model.GuideListings
+import androidx.collection.MutableScatterSet
+import com.nuvio.tv.livetv.data.BackgroundWork
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.buffer
 
 /**
  * Switches from a channel that won't play to another one with the same name (a different
@@ -17,7 +29,7 @@ internal fun LiveTvViewModel.switchToBackup(failedKey: String, canTry: (LiveChan
     val pick = backupsFor(failed).firstOrNull { it.key != failedKey && canTry(it) } ?: return false
     com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${failed.name} won't play: switched to ${pick.name} (${pick.group})")
     com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_switched_backup, failed.name, pick.name, pick.group))
-    preview(pick)
+    previewBackup(pick, failed)
     return true
 }
 /**
@@ -27,20 +39,20 @@ internal fun LiveTvViewModel.switchToBackup(failedKey: String, canTry: (LiveChan
  * Empty when there are no others.
  */
 fun LiveTvViewModel.backupsFor(ch: LiveChannel): List<LiveChannel> {
+    val baseKey = ChannelPlacement.baseKeyOf(ch.key)
     uiState.value.stations?.let { stations ->
         val feeds = stations.backups(ch.key) ?: return emptyList()
-        val others = feeds.filter { it.key != ch.key && guideBackupLanguage(it) }
+        val others = feeds.filter { it.key != baseKey && guideBackupLanguage(it) }
             .mapNotNull { channelByKey(it.key) }.filter(::canOfferAsBackup)
         return if (others.isEmpty()) emptyList() else listOf(ch) + others
     }
-    val index = backupIndex ?: return emptyList()
-    val name = backupName(ch.name)
-    if (name.length < 2) return emptyList()
+    val candidates = hooks.backupCandidates(ch.name)
+    if (candidates.isEmpty()) return emptyList()
     val s = settings.value
     val locked = userState.value.lockedGroups
     val note = stationNote(ch.name)
-    val others = index[name].orEmpty().asSequence()
-        .filter { it.key != ch.key }
+    val others = candidates.asSequence()
+        .filter { it.key != baseKey }
         .filter(::guideBackupLanguage)
         .filter { c -> val b = stationNote(c.name); note == null || b == null || note == b }
         .filter { !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(it.groupId, it.group, s, locked) }
@@ -58,7 +70,7 @@ fun LiveTvViewModel.canOfferAsBackup(ch: LiveChannel): Boolean =
 internal suspend fun LiveTvViewModel.watchStationFeeds(key: String, feeds: List<LiveChannel>, onResults: (Map<String, com.nuvio.tv.livetv.sports.probe.SportsProbeResult>) -> Unit) {
     if (feeds.size < 2) return
     val probe = guideProbe ?: guideProbeProvider.get().bindGuide(viewModelScope) { id ->
-        channelKeyLookup.find(displayChannels.value, id)
+        channelStore.displayedChannel(id)
     }.also { guideProbe = it }
     val owner = Any()
     guideProbeOwner = owner

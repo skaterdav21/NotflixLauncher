@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"TV na żywo poza VPN"</string>
+    <string name="vpn_iptv_outside_detail">"Kanały, przewodnik, archiwum i Na żądanie twojego dostawcy IPTV łączą się bezpośrednio, dla dostawców blokujących adresy VPN. Wszystko inne nadal idzie przez VPN."</string>
+    <string name="vpn_iptv_outside_failed">"Nie udało się zapisać ustawienia TV na żywo. Spróbuj ponownie."</string>
+</resources>

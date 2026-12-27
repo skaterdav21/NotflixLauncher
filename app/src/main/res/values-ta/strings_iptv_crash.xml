@@ -4,6 +4,7 @@
     <string name="iptv_crash_freeze_recovered">திரைப்படத் தொடக்க உறைவு மீட்கப்பட்டது</string>
     <string name="iptv_crash_slow_start">திரைப்படத் தொடக்கம் மெதுவாக உள்ளது</string>
     <string name="iptv_crash_stopped">Notflix Launcher நின்றுவிட்டது</string>
-    <string name="iptv_crash_restart">செயலியை மறுதொடக்கம் செய்யவும்</string>
+    <string name="iptv_crash_restart">மறுதொடக்கு</string>
     <string name="iptv_crash_close">மூடு</string>
+    <string name="iptv_crash_how_to_send">"இந்த அறிக்கையை அனுப்ப: இந்த டிவியின் அதே Wi-Fi-இல் மொபைலை இணைத்து, மொபைல் கேமராவால் குறியீட்டை ஸ்கேன் செய்து, \"குறுகிய அறிக்கையை நகலெடு\" என்பதைத் தட்டி, உங்கள் செய்தியில் ஒட்டவும். Wi-Fi இல்லையா? இந்தத் திரையைப் புகைப்படம் எடுக்கவும். உருட்ட மேல்/கீழ் அழுத்தவும்."</string>
 </resources>

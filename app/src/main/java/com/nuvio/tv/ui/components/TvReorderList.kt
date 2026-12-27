@@ -43,11 +43,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.SubcomposeLayoutState
 import androidx.compose.ui.layout.SubcomposeSlotReusePolicy
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
@@ -58,12 +60,19 @@ import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
+import com.nuvio.tv.mobile.LocalRowDragHandle
+import com.nuvio.tv.mobile.MobileRowDrag
+import com.nuvio.tv.mobile.mobileReorderDrag
+import com.nuvio.tv.mobile.mobileRowDrag
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenMoving
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private const val MOVE_REPEAT_INITIAL_DELAY_MS = 280L
@@ -107,6 +116,7 @@ fun <T> TvReorderList(
     val scope = rememberCoroutineScope()
     val rowSpacingPx = with(density) { rowSpacing.toPx() }
     val contentTopPaddingPx = with(density) { contentPadding.calculateTopPadding().toPx() }
+    val contentBottomPaddingPx = with(density) { contentPadding.calculateBottomPadding().toPx() }
 
     val rowHeightPx = remember { FloatArray(1) }
     val liveHeaderHeightPx = remember { FloatArray(1) }
@@ -169,7 +179,7 @@ fun <T> TvReorderList(
             ): Float = 0f
         }
     }
-    val headerAwareBringIntoView = remember(inheritedBringIntoViewSpec, scrollState) {
+    val headerAwareBringIntoView = remember(inheritedBringIntoViewSpec, scrollState, contentBottomPaddingPx) {
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
             override val scrollAnimationSpec = inheritedBringIntoViewSpec.scrollAnimationSpec
@@ -189,7 +199,9 @@ fun <T> TvReorderList(
                 val listOrigin = listOriginPx()
                 val itemTopInContent = scrollState.value + offset
                 val firstRowBottom = listOrigin + if (rowHeightPx[0] > 0f) rowHeightPx[0] else 1f
-                if (measuredHeaderHeight > 0f && itemTopInContent < firstRowBottom) {
+                // Back to the very top for what is in full view there; a tall header leaves the first row below the edge.
+                val bottomInContent = if (itemTopInContent < listOrigin) itemTopInContent + size else firstRowBottom
+                if (measuredHeaderHeight > 0f && itemTopInContent < firstRowBottom && bottomInContent <= containerSize - contentBottomPaddingPx) {
                     return -scrollState.value.toFloat()
                 }
                 return inheritedBringIntoViewSpec.calculateScrollDistance(offset, size, containerSize)
@@ -367,7 +379,7 @@ fun <T> TvReorderList(
         }
         slotOrderKeys = newOrderKeys
         for (itemKey in changedKeys) {
-            animateOffsetToZero(itemKey)
+            if (itemKey != runtime.fingerKey) animateOffsetToZero(itemKey) // The finger holds that one where it is
         }
     }
 
@@ -419,9 +431,12 @@ fun <T> TvReorderList(
         val newIndex = onMoveBy(activeKey, direction)
         if (newIndex == null || newIndex == oldIndex) return false
         animateMove(activeKey, oldIndex, newIndex)
-        keepNeighborVisible(newIndex, direction)
+        if (runtime.fingerKey == null) keepNeighborVisible(newIndex, direction)
         return true
     }
+
+    // The rows' content is kept between moves, so it reaches this one's newest version.
+    val spokenMove by rememberUpdatedState<(Int) -> Unit> { performMove(it) }
 
     fun confirmFromUi(fromOkKey: Boolean) {
         val activeKey = movingKey ?: return
@@ -431,6 +446,53 @@ fun <T> TvReorderList(
         suppressStartMove = fromOkKey
         onConfirmMove(activeKey)
     }
+
+    /** Carries [rowKey] along with the finger, never past the list's ends, and moves it once it covers half of the next row. */
+    fun pullRow(rowKey: String, by: Float) {
+        val orderKeys = slotOrderKeys
+        val slot = animatedIndices[rowKey]?.takeIf { it in orderKeys.indices } ?: return
+        val tops = slotTopsFor(orderKeys)
+        val ends = heightForItemKey(orderKeys.last()) - heightForItemKey(rowKey)
+        val offset = ((dragOffsets[rowKey] ?: 0f) + by)
+            .coerceIn(-tops[slot], (tops.last() + ends - tops[slot]).coerceAtLeast(0f))
+        dragOffsets[rowKey] = offset
+        val direction = if (by > 0f) 1 else if (by < 0f) -1 else return
+        val next = orderKeys.getOrNull(slot + direction) ?: return
+        val half = (heightForItemKey(next) + rowSpacingPx) / 2f
+        if (abs(offset) < half) runtime.fingerTurn = 0f
+        // Just moved: back only after going back a little, so it doesn't jump to and fro under a still finger.
+        val turn = runtime.fingerTurn
+        val needed = if (turn != 0f && (turn > 0f) == (direction > 0)) maxOf(half, abs(turn) + half / 4f) else half
+        if (offset * direction >= needed && performMove(direction)) runtime.fingerTurn = dragOffsets[rowKey] ?: 0f
+    }
+
+    val rowDrag = MobileRowDrag(
+        handleAt = { point ->
+            val list = runtime.listCoordinates?.takeIf { it.isAttached }
+            runtime.handles.entries.firstOrNull { (rowKey, handle) ->
+                list != null && handle.isAttached && rowKey in liveItemKeys &&
+                    list.localBoundingBoxOf(handle, clipBounds = false).contains(point) &&
+                    (rowKey == movingKey || (movingKey == null && latestItems.any { key(it) == rowKey && canMove(it) }))
+            }?.key
+        },
+        onGrab = { rowKey ->
+            runtime.neighborScrollJob?.cancel()
+            offsetJobs[rowKey]?.cancel()
+            runtime.fingerKey = rowKey
+            runtime.fingerTurn = 0f
+            if (movingKey == null) onStartMove(rowKey)
+        },
+        onPull = ::pullRow,
+        scrollBy = { scrollState.dispatchRawDelta(it) },
+        onDrop = { rowKey ->
+            runtime.fingerKey = null
+            animateOffsetToZero(rowKey)
+            stopRepeat()
+            pinnedScrollPx = scrollState.value
+            runtime.suppressCenteringForSameRow = true
+            onConfirmMove(rowKey)
+        },
+    )
 
     fun handleMoveKey(nativeKeyCode: Int, action: Int, repeatCount: Int): Boolean {
         if (movingKey == null) return false
@@ -482,6 +544,7 @@ fun <T> TvReorderList(
             runtime.cancelReturnScrollPx = scrollState.value
             val movingIndex = animatedIndices[movingKey]
             if (scrollToTopOnEdgeItem &&
+                runtime.fingerKey == null &&
                 movingIndex == 0 &&
                 scrollState.value != 0
             ) {
@@ -591,7 +654,11 @@ fun <T> TvReorderList(
                             placeable.place(0, 0)
                         }
                     }
-                    .verticalScroll(scrollState)
+                    // Phone: a row's handle drags it. With a row picked up by a tap, a finger anywhere moves the row, not the list
+                    .onGloballyPositioned { runtime.listCoordinates = it }
+                    .mobileRowDrag(rowDrag)
+                    .mobileReorderDrag(movingKey != null, step = { defaultRowHeightPx() + rowSpacingPx }) { performMove(it) }
+                    .verticalScroll(scrollState, enabled = movingKey == null || !rememberIsPhoneDevice())
                     .onPreviewKeyEvent { event ->
                         val native = event.nativeKeyEvent
                         if (movingKey == null && native.action == KeyEvent.ACTION_DOWN) {
@@ -730,10 +797,13 @@ fun <T> TvReorderList(
                                                 val dragOffsetPx = dragOffsets[itemKey] ?: 0f
                                                 IntOffset(x = 0, y = dragOffsetPx.roundToInt())
                                             }
-                                            .zIndex(if (isMoving) 1f else 0f),
+                                            .zIndex(if (isMoving) 1f else 0f)
+                                            .spokenMoving(isMoving) { spokenMove(it) },
                                     ) {
                                         // A retained slot can recompose before removed rows are purged.
-                                        if (itemKey in liveItemKeys) {
+                                        if (itemKey in liveItemKeys) CompositionLocalProvider(
+                                            LocalRowDragHandle provides remember(itemKey) { { runtime.handles[itemKey] = it } }
+                                        ) {
                                             itemContent(
                                                 item,
                                                 isMoving,
@@ -861,6 +931,12 @@ private class TvReorderListRuntime(
     var cancelReturnScrollPx: Int? = null
     var cancelScrollJob: Job? = null
     var focusedRowKey: String? = null
+    /** Where the list and its rows' handles are, for a finger (mobileRowDrag). */
+    var listCoordinates: LayoutCoordinates? = null
+    val handles = mutableMapOf<String, LayoutCoordinates>()
+    /** The row a finger carries, and how far from its place it was right after its last move. */
+    var fingerKey: String? = null
+    var fingerTurn: Float = 0f
     var suppressCenteringForSameRow: Boolean = false
 }
 

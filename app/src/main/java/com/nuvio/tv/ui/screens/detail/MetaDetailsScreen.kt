@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.detail
 
 import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.ui.components.skinShape
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.animation.core.Animatable
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.tracking.providerId
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
@@ -21,7 +24,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.focusable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.components.BackgroundTrailerRequestEffect
@@ -78,6 +79,7 @@ import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.MetaDetailsSkeleton
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import com.nuvio.tv.core.tracking.supportsMembershipFor
+import com.nuvio.tv.ui.util.spokenButton
 import kotlinx.coroutines.delay
 
 internal enum class RestoreTarget {
@@ -97,6 +99,7 @@ internal class DetailTapScroll {
 }
 
 internal const val RAPID_DOWN_TAP_MS = 280L
+private const val LOADING_SKELETON_DELAY_MS = 300L
 internal const val LEFT_GRADIENT_FADE_FRACTION = 0.78f
 
 private const val USER_INTERACTION_DISPATCH_DEBOUNCE_MS = 120L
@@ -195,6 +198,7 @@ fun MetaDetailsScreen(
     val selectedComment = uiState.selectedComment
     var commentOverlayDirection by remember { mutableIntStateOf(0) }
     var restorePlayFocusAfterTrailerBackToken by rememberSaveable { mutableIntStateOf(0) }
+    var scrolledPastHero by remember { mutableStateOf(false) }
     var restoreSharedTrailerFocusToken by rememberSaveable { mutableIntStateOf(0) }
     var isTrailerPaused by remember { mutableStateOf(false) }
     val playOnLoadConsumed = rememberSaveable { mutableStateOf(false) }
@@ -411,7 +415,6 @@ fun MetaDetailsScreen(
                                 videoUrl = url,
                                 audioUrl = uiState.trailerAudioUrl,
                                 isPaused = isTrailerPaused,
-                                takesSound = true,
                                 cropToFill = uiState.isBackgroundTrailerPlaying,
                                 autoCropLetterbox = uiState.isBackgroundTrailerPlaying,
                                 onEnded = { viewModel.onEvent(MetaDetailsEvent.OnTrailerEnded) }
@@ -419,10 +422,19 @@ fun MetaDetailsScreen(
                         }
                     )
                 }
+                var showLoadingSkeleton by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    delay(LOADING_SKELETON_DELAY_MS)
+                    showLoadingSkeleton = true
+                }
                 val loadingTrailerRendering = loadingTrailerUrl != null &&
                     rootBackgroundTrailerController?.isRendering(loadingTrailerUrl) == true
                 val loadingBackdropAlpha by animateFloatAsState(
-                    targetValue = if (loadingTrailerRendering) 0f else 1f,
+                    targetValue = when {
+                        loadingTrailerRendering -> 0f
+                        entryEpisodeFocus != null || returnFocusEpisode != null -> 0.15f
+                        else -> 1f
+                    },
                     animationSpec = tween(durationMillis = 800),
                     label = "loadingBackdropFade"
                 )
@@ -446,7 +458,10 @@ fun MetaDetailsScreen(
                                 .size(width = loadingBackdropWidthPx, height = loadingBackdropHeightPx)
                                 .build()
                         }
-                        AsyncImage(
+                        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                            com.nuvio.tv.mobile.MobileDetailPicture(loadingBackdropRequest, visible = { loadingBackdropAlpha })
+                            com.nuvio.tv.mobile.MobileDetailShade()
+                        } else AsyncImage(
                             model = loadingBackdropRequest,
                             contentDescription = null,
                             modifier = Modifier
@@ -463,17 +478,29 @@ fun MetaDetailsScreen(
                                 .background(NuvioTheme.colors.Background)
                         )
                     }
-                    if (!(uiState.isTrailerPlaying && loadingTrailerRendering)) {
-                        MetaDetailsSkeleton(
-                            backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
-                        )
+                    if (showLoadingSkeleton && !(uiState.isTrailerPlaying && loadingTrailerRendering)) {
+                        val skeletonAlpha = remember { Animatable(0f) }
+                        LaunchedEffect(Unit) {
+                            skeletonAlpha.animateTo(1f, tween(durationMillis = NuvioMotion.tokens.durations.overlay))
+                        }
+                        Box(
+                            modifier = Modifier.graphicsLayer {
+                                alpha = skeletonAlpha.value
+                                compositingStrategy = CompositingStrategy.ModulateAlpha
+                            }
+                        ) {
+                            MetaDetailsSkeleton(
+                                backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
+                            )
+                        }
                     }
                 }
             }
             uiState.error != null -> {
                 ErrorState(
                     message = uiState.error ?: stringResource(R.string.error_generic),
-                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) }
+                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) },
+                    focusRetry = true
                 )
             }
             uiState.meta != null -> {
@@ -609,10 +636,6 @@ fun MetaDetailsScreen(
                     }
                     if (!playbackAvailability.isLoaded) return@LaunchedEffect
                     playOnLoadConsumed.value = true
-                    if (uiState.shufflePoolEmpty) {
-                        playOnLoadReturnObserved.value = true
-                        return@LaunchedEffect
-                    }
                     if (!playbackAvailability.canStream(meta.apiType, playOnLoadVideo?.id ?: meta.id, meta.id, playOnLoadVideo)) {
                         playOnLoadReturnObserved.value = true
                         Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
@@ -649,6 +672,7 @@ fun MetaDetailsScreen(
                     heroBackdropUrl = heroBackdropUrl,
                     meta = meta,
                     entryEpisodeFocus = entryEpisodeFocus,
+                    openedWithId = viewModel.itemId,
                     detailReturnEpisodeFocusRequest = DetailReturnEpisodeFocusRequest(
                         season = returnFocusSeason,
                         episode = returnFocusEpisode,
@@ -670,9 +694,7 @@ fun MetaDetailsScreen(
                     episodeWatchedPendingKeys = uiState.episodeWatchedPendingKeys,
                     blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
-                    randomEpisodeEnabled = uiState.randomEpisodeEnabled,
                     episodeShuffle = uiState.episodeShuffle,
-                    shufflePoolEmpty = uiState.shufflePoolEmpty,
                     onEpisodeShuffleChange = viewModel::setEpisodeShuffle,
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
                     showFullReleaseDate = uiState.showFullReleaseDate,
@@ -906,7 +928,8 @@ fun MetaDetailsScreen(
                     onNavigateToCastDetail = onNavigateToCastDetail,
                     onNavigateToTmdbEntityBrowse = onNavigateToTmdbEntityBrowse,
                     onNavigateToDetail = onNavigateToDetail,
-                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) }
+                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) },
+                    onScrolledPastHero = { scrolledPastHero = it }
                 )
             }
         }
@@ -949,11 +972,11 @@ fun MetaDetailsScreen(
                     .padding(top = NuvioTheme.spacing.xl)
                     .background(
                         color = if (uiState.userMessageIsError) {
-                            Color(0xFF5A1C1C)
+                            NuvioTheme.colors.ErrorContainer
                         } else {
                             NuvioTheme.colors.BackgroundElevated
                         },
-                        shape = RoundedCornerShape(10.dp)
+                        shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
                     )
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             ) {
@@ -981,14 +1004,16 @@ fun MetaDetailsScreen(
 
         // The hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
         if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
+            val closeTrailer = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }
             Box(
                 Modifier
                     .fillMaxSize()
-                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) })
+                    .mobileTap(onClick = closeTrailer)
+                    .spokenButton(stringResource(R.string.action_close), closeTrailer)
             )
         }
 
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone
+        if (!scrolledPastHero) com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone, over the picture only: further down it would cover text
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,

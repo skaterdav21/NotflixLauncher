@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pip_title">Imagen en imagen</string>
+    <string name="pip_full_screen">Pantalla completa</string>
+    <string name="pip_move">Mover ventana</string>
+    <string name="pip_close">Cerrar</string>
+    <string name="pip_hold_back_hint">Mantén &lt;b&gt;Atrás&lt;/b&gt; para los controles</string>
+    <string name="pip_size_title">Tamaño de la imagen en imagen</string>
+    <string name="pip_size_sub">El tamaño de la ventana pequeña, para nuTube y TV en directo. Mantén Atrás mientras esté en pantalla para ver sus botones: pausa, pantalla completa, mover y cerrar.</string>
+    <string name="pip_size_small">Pequeño</string>
+    <string name="pip_size_medium">Mediano</string>
+    <string name="pip_size_large">Grande</string>
+</resources>

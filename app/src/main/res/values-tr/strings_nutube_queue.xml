@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">Sıradaki olarak oynat</string>
+    <string name="nutube_queue_add">Sıraya ekle</string>
+    <string name="nutube_queue_remove">Sıradan kaldır</string>
+    <string name="nutube_queue_added">Sıraya eklendi</string>
+    <string name="nutube_queue_play">Sırayı oynat</string>
+    <string name="nutube_share">Paylaş</string>
+</resources>

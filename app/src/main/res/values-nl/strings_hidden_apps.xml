@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hidden_apps_none">"Geen"</string>
+    <string name="hidden_apps_title">"Verborgen apps"</string>
+    <string name="hidden_apps_desc">"Apps die je hebt verborgen in de rij op Home, op de Apps-pagina of in Snelle instellingen. Selecteer er een om hem weer te tonen."</string>
+    <string name="hidden_apps_dialog_sub">"Waar elke app verborgen is"</string>
+    <string name="hidden_apps_place_home">"Rij op Home"</string>
+    <string name="hidden_apps_place_page">"Apps-pagina"</string>
+    <string name="hidden_apps_place_gear">"Snelle instellingen"</string>
+    <string name="hidden_apps_show_everywhere">"Overal tonen"</string>
+    <string name="hidden_apps_show_home">"Tonen in de rij op Home"</string>
+    <string name="hidden_apps_show_page">"Tonen op de Apps-pagina"</string>
+    <string name="hidden_apps_show_gear">"Tonen in Snelle instellingen"</string>
+    <string name="app_action_hide_from_gear">"Verbergen in Snelle instellingen"</string>
+</resources>

@@ -2,7 +2,9 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.skinRestFill
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -16,11 +18,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import kotlin.math.roundToInt
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -30,7 +32,6 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -40,33 +41,31 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
-import androidx.tv.material3.IconButton
-import androidx.tv.material3.IconButtonDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.NuvioStepButton
+import com.nuvio.tv.ui.components.NuvioColorDot
+import com.nuvio.tv.ui.components.skinShape
 
 private val StyleCardWidth = 220.dp
-private val StyleCardHeight = 102.dp
+private val StyleCardHeight = 114.dp
 private val StyleCardGap = NuvioTheme.spacing.md
 private val StyleGridWidth = (StyleCardWidth * 3) + (StyleCardGap * 2)
 
@@ -108,9 +107,17 @@ internal fun SubtitleStyleSidePanel(
     Column(
         modifier = modifier
             .width(760.dp)
-            .height(330.dp)
-            .clip(playerPanelShape(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)))
-            .background(playerPanelColor(Color(0xFF101010)))
+            .heightIn(min = 330.dp) // Taller while HDR adds a third card: at one height Outline was cut off
+            .then(
+                if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+                    // Notflix: its flat panel colour, no rounded corners.
+                    Modifier
+                        .clip(playerPanelShape(RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)))
+                        .background(playerPanelColor(Color(0xFF101010)))
+                } else {
+                    Modifier.skinPanel(RoundedCornerShape(bottomStart = NuvioTheme.radii.xxl, bottomEnd = NuvioTheme.radii.xxl), fill = Color(0xFF101010), border = null, kind = SkinPanelKind.OVER_VIDEO)
+                }
+            )
             .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = 22.dp, bottom = 10.dp)
     ) {
         Box(
@@ -341,13 +348,12 @@ internal fun SubtitleStyleSidePanel(
                         .width(StyleCardWidth)
                         .height(StyleCardHeight)
                 ) {
-                    Card(
+                    NuvioPlayerCard(
                         onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) },
-                        colors = CardDefaults.colors(
-                            containerColor = Color.White.copy(alpha = 0.1f),
-                            focusedContainerColor = Color.White.copy(alpha = 0.2f)
-                        ),
-                        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        fill = skinRestFill(Color.White.copy(alpha = 0.1f)),
+                        focusFill = Color.White.copy(alpha = 0.2f),
+                        ring = PlayerCardRing.STOCK,
+                        lift = 1.1f
                     ) {
                         Text(
                             text = stringResource(R.string.subtitle_style_reset),
@@ -371,7 +377,7 @@ private fun SubtitleStyleSection(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.lg))
             .background(Color.White.copy(alpha = 0.06f))
             .padding(NuvioTheme.spacing.md)
     ) {
@@ -394,7 +400,7 @@ private fun SubtitleStyleSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(if (centerContent) Alignment.CenterStart else Alignment.TopStart)
-                .padding(top = 14.dp),
+                .padding(top = 20.dp), // Clear of the title, highlighted too
             contentAlignment = if (centerContent) Alignment.CenterStart else Alignment.TopStart
         ) {
             content()
@@ -432,19 +438,7 @@ private fun SubtitleStyleStepperButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).size(NuvioTheme.spacing.xxl),
-        colors = IconButtonDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.16f),
-            focusedContainerColor = Color.White.copy(alpha = 0.28f),
-            contentColor = Color.White,
-            focusedContentColor = Color.White
-        ),
-        shape = IconButtonDefaults.shape(shape = RoundedCornerShape(10.dp))
-    ) {
-        Icon(icon, contentDescription = contentDescription, modifier = Modifier.size(NuvioTheme.spacing.lg))
-    }
+    NuvioStepButton(icon, contentDescription, onClick, modifier, ring = PlayerCardRing.NONE)
 }
 
 @Composable
@@ -452,7 +446,7 @@ private fun SubtitleStyleValueDisplay(text: String) {
     Box(
         modifier = Modifier
             .widthIn(min = 52.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(skinShape(NuvioTheme.skin.parts.overlayCorner))
             .background(Color.White.copy(alpha = 0.12f))
             .padding(horizontal = 10.dp, vertical = 5.dp),
         contentAlignment = Alignment.Center
@@ -474,36 +468,9 @@ private fun SubtitleStyleColorChip(
     onClick: () -> Unit
 ) {
     val isLight = (color.red + color.green + color.blue) / 3f > 0.5f
-    var isFocused by remember { mutableStateOf(false) }
-    val swatchLabel = stringResource(R.string.cd_color_swatch, panelSwatchColorLabel(color))
-
-    val borderModifier = when {
-        isFocused -> Modifier.border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), CircleShape)
-        isSelected -> Modifier.border(NuvioTheme.spacing.xxs, Color.White, CircleShape)
-        else -> Modifier
-    }
-
-    IconButton(
-        onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .size(30.dp)
-            .then(borderModifier)
-            .clearAndSetSemantics {
-                contentDescription = swatchLabel
-                role = Role.RadioButton
-                this.selected = isSelected
-            }
-            .onFocusChanged { isFocused = it.isFocused },
-        colors = IconButtonDefaults.colors(
-            containerColor = color,
-            focusedContainerColor = color,
-            contentColor = if (isLight) Color.Black else Color.White,
-            focusedContentColor = if (isLight) Color.Black else Color.White
-        ),
-        shape = IconButtonDefaults.shape(shape = CircleShape)
-    ) {
+    NuvioColorDot(color, isSelected, onClick, size = 30.dp, lift = 1.1f) {
         if (isSelected) {
-            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(15.dp))
+            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(15.dp), tint = if (isLight) Color.Black else Color.White)
         }
     }
 }
@@ -513,17 +480,17 @@ private fun SubtitleStyleToggleButton(
     isEnabled: Boolean,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }).semantics {
+        modifier = Modifier.semantics {
             role = Role.Switch
             toggleableState = if (isEnabled) ToggleableState.On else ToggleableState.Off
         },
-        colors = CardDefaults.colors(
-            containerColor = if (isEnabled) Color.White.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.08f),
-            focusedContainerColor = Color.White.copy(alpha = 0.28f)
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(10.dp))
+        shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+        fill = Color.White.copy(alpha = if (isEnabled) 0.18f else 0.08f),
+        focusFill = Color.White.copy(alpha = 0.28f),
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Text(
             text = if (isEnabled) stringResource(R.string.subtitle_style_on) else stringResource(R.string.subtitle_style_off),
@@ -532,11 +499,4 @@ private fun SubtitleStyleToggleButton(
             modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = 6.dp)
         )
     }
-}
-
-/** Accessible name for a colour swatch: its own RGB value, as that is the only colour
- *  description available on this panel (there are no per-colour name resources). */
-private fun panelSwatchColorLabel(color: Color): String {
-    val rgb = color.toArgb() and 0xFFFFFF
-    return "#" + rgb.toString(16).padStart(6, '0').uppercase()
 }

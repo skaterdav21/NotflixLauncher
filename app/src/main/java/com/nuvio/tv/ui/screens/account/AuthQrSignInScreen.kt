@@ -2,7 +2,12 @@
 
 package com.nuvio.tv.ui.screens.account
 
-import com.nuvio.tv.mobile.mobileOpenLink
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.mobile.MobileWelcome
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.appearance.NotflixWordmark
@@ -14,7 +19,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
@@ -66,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -82,6 +87,7 @@ import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.SkeletonBar
 import com.nuvio.tv.ui.components.rememberShimmerBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -152,10 +158,10 @@ fun AuthQrSignInScreen(
     val fullAccount = uiState.authState as? AuthState.FullAccount
     val isSignedIn = fullAccount != null
     val isOnboardingMode = onContinue != null
-    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Email and password on a phone, no QR
-    val useEmailLogin = viewModel.usesEmailPasswordLogin || phoneView
-    val useQrLogin = !useEmailLogin
-    var linkRequested by remember { mutableStateOf(false) } // Phone "Sign In with Link"
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView()
+    val handheld = phoneView || com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nuvio's page in the browser on a phone or tablet, no QR
+    val useEmailLogin = viewModel.usesEmailPasswordLogin // Someone's own server only: a Nuvio password is never typed in here
+    val useQrLogin = !useEmailLogin && !handheld
     val isApproved = remember(uiState.qrLoginStatus) {
         uiState.qrLoginStatus?.contains("approved", ignoreCase = true) == true
     }
@@ -208,13 +214,13 @@ fun AuthQrSignInScreen(
     }
 
     LaunchedEffect(isSignedIn) {
-        if ((useQrLogin || linkRequested) && isSignedIn && !uiState.qrLoginCode.isNullOrBlank()) {
+        if (!useEmailLogin && isSignedIn && !uiState.qrLoginCode.isNullOrBlank()) {
             viewModel.clearQrLoginSession()
         }
     }
 
     LaunchedEffect(isApproved, uiState.isLoading) {
-        if ((useQrLogin || linkRequested) && isApproved && !uiState.isLoading) {
+        if (!useEmailLogin && isApproved && !uiState.isLoading) {
             viewModel.exchangeQrLogin()
         }
     }
@@ -239,7 +245,16 @@ fun AuthQrSignInScreen(
         val authLayout: @Composable (@Composable (Modifier) -> Unit) -> Unit = { content ->
             if (phoneView) Column(stackModifier, horizontalAlignment = Alignment.CenterHorizontally) { content(Modifier) } else Row(stackModifier) { content(Modifier.weight(1f)) }
         }
-        authLayout { weightMod ->
+        if (handheld && (isOnboardingMode || !isSignedIn)) MobileWelcome(
+            uiState = uiState,
+            firstRun = isOnboardingMode,
+            emailLogin = useEmailLogin,
+            onSignIn = viewModel::signIn,
+            onStartLink = viewModel::startQrLogin,
+            onReturn = viewModel::resumeQrLogin,
+            onCancelLink = viewModel::clearQrLoginSession,
+            onLeave = { if (isOnboardingMode) continueFromAuthScreen() else leaveAuthScreen() }
+        ) else authLayout { weightMod ->
             AuthQrBrandPanel(
                 modifier = if (phoneView) Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp) else weightMod
                     .fillMaxHeight()
@@ -268,9 +283,6 @@ fun AuthQrSignInScreen(
                 isOnboardingMode = isOnboardingMode,
                 useEmailLogin = useEmailLogin,
                 onSignIn = viewModel::signIn,
-                linkRequested = linkRequested,
-                onStartLink = { linkRequested = true; viewModel.startQrLogin() },
-                onCancelLink = { linkRequested = false; viewModel.clearQrLoginSession() },
                 onRefreshOrSignOut = {
                     if (isSignedIn) {
                         showSignOutConfirmation = true
@@ -344,15 +356,11 @@ internal fun AuthQrBrandPanel(
                 )
             )
         } else {
-            BrandWordmark(
-                contentDescription = stringResource(R.string.cd_nuvio),
-                modifier = Modifier.height(60.dp),
-                contentScale = ContentScale.Fit
-            )
+            BrandWordmark(Modifier.height(60.dp))
             Spacer(modifier = Modifier.height(32.dp))
             Text(
                 text = stringResource(R.string.auth_qr_tagline),
-                modifier = Modifier.widthIn(max = 440.dp),
+                modifier = Modifier.spokenHeading().widthIn(max = 440.dp),
                 style = MaterialTheme.typography.displayLarge.copy(
                     color = skin.textPrimary,
                     fontSize = 40.sp,
@@ -404,9 +412,6 @@ private fun AuthQrLoginPane(
     isOnboardingMode: Boolean,
     useEmailLogin: Boolean,
     onSignIn: (String, String) -> Unit,
-    linkRequested: Boolean = false,
-    onStartLink: () -> Unit = {},
-    onCancelLink: () -> Unit = {},
     onRefreshOrSignOut: () -> Unit,
     onBackOrContinue: () -> Unit,
     initialFocusRequester: FocusRequester,
@@ -519,10 +524,6 @@ private fun AuthQrLoginPane(
                 onSignIn = onSignIn,
                 initialFocusRequester = initialFocusRequester
             )
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Sign in with a link, like Nuvio
-                Spacer(modifier = Modifier.height(20.dp))
-                MobileLinkSignIn(uiState, linkRequested, onStartLink, onCancelLink)
-            }
         } else {
             AuthQrCodeBlock(uiState = uiState, skin = skin)
         }
@@ -533,109 +534,104 @@ private fun AuthQrLoginPane(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (isSignedIn || !useEmailLogin) {
+                if (skin.notflix) {
+                    Button(
+                        onClick = onRefreshOrSignOut,
+                        enabled = !uiState.isLoading,
+                        modifier = (if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                            .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // Fork: a finger tap in the mobile view
+                        colors = primaryColors,
+                        border = primaryBorder,
+                        shape = if (skin.notflix) ButtonDefaults.shape(RoundedCornerShape(4.dp)) else ButtonDefaults.shape()
+                    ) {
+                        if (skin.notflix) {
+                            Text(
+                                text = when {
+                                    isSignedIn -> stringResource(R.string.account_sign_out)
+                                    uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                                    else -> stringResource(R.string.auth_qr_refresh)
+                                },
+                                color = Color.Black,
+                                fontFamily = skin.bodyFont,
+                                fontSize = 14.sp,
+                                lineHeight = 20.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        } else {
+                            Text(
+                                when {
+                                    isSignedIn -> stringResource(R.string.account_sign_out)
+                                    uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                                    else -> stringResource(R.string.auth_qr_refresh)
+                                }
+                            )
+                        }
+                    }
+                } else {
+                    AuthPaneButton(
+                        when {
+                            isSignedIn -> stringResource(R.string.account_sign_out)
+                            uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                            else -> stringResource(R.string.auth_qr_refresh)
+                        },
+                        onRefreshOrSignOut,
+                        if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier,
+                        enabled = !uiState.isLoading
+                    )
+                }
+            }
+            val link = uiState.qrLoginUrl ?: uiState.qrLoginVerificationUri
+            if (!isSignedIn && !useEmailLogin && !link.isNullOrBlank()) {
+                val context = LocalContext.current
+                AuthPaneButton(openLinkLabel(), { context.openLink(link, uiState.qrLoginUserCode) })
+            }
+            if (skin.notflix) {
                 Button(
-                    onClick = onRefreshOrSignOut,
-                    enabled = !uiState.isLoading,
-                    modifier = (if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                        .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // Fork: a finger tap in the mobile view
-                    colors = primaryColors,
-                    border = primaryBorder,
+                    onClick = onBackOrContinue,
+                    modifier = (if (!focusEmail && !focusMainAction) {
+                        Modifier.focusRequester(initialFocusRequester)
+                    } else {
+                        Modifier
+                    }).mobileTap(onBackOrContinue), // Fork: a finger tap in the mobile view
+                    colors = secondaryColors,
+                    border = secondaryBorder,
                     shape = if (skin.notflix) ButtonDefaults.shape(RoundedCornerShape(4.dp)) else ButtonDefaults.shape()
                 ) {
+                    val label = if (isOnboardingMode) {
+                        if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
+                    } else {
+                        stringResource(R.string.auth_qr_back)
+                    }
                     if (skin.notflix) {
                         Text(
-                            text = when {
-                                isSignedIn -> stringResource(R.string.account_sign_out)
-                                uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
-                                else -> stringResource(R.string.auth_qr_refresh)
-                            },
-                            color = Color.Black,
+                            text = label,
+                            color = skin.textPrimary,
                             fontFamily = skin.bodyFont,
                             fontSize = 14.sp,
                             lineHeight = 20.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     } else {
-                        Text(
-                            when {
-                                isSignedIn -> stringResource(R.string.account_sign_out)
-                                uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
-                                else -> stringResource(R.string.auth_qr_refresh)
-                            }
-                        )
+                        Text(label)
                     }
                 }
-            }
-            Button(
-                onClick = onBackOrContinue,
-                modifier = (if (!focusEmail && !focusMainAction) {
-                    Modifier.focusRequester(initialFocusRequester)
-                } else {
-                    Modifier
-                }).mobileTap(onBackOrContinue), // Fork: a finger tap in the mobile view
-                colors = secondaryColors,
-                border = secondaryBorder,
-                shape = if (skin.notflix) ButtonDefaults.shape(RoundedCornerShape(4.dp)) else ButtonDefaults.shape()
-            ) {
-                val label = if (isOnboardingMode) {
-                    if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
-                } else {
-                    stringResource(R.string.auth_qr_back)
-                }
-                if (skin.notflix) {
-                    Text(
-                        text = label,
-                        color = skin.textPrimary,
-                        fontFamily = skin.bodyFont,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                } else {
-                    Text(label)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStart: () -> Unit, onCancel: () -> Unit) {
-    val context = LocalContext.current
-    val outline = RoundedCornerShape(16.dp)
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
-            Text("or", color = AuthTextSecondary, fontSize = 14.sp)
-            Box(Modifier.weight(1f).height(1.dp).background(AuthSecondaryButtonBorder))
-        }
-        val code = uiState.qrLoginUserCode
-        if (!requested) {
-            Box(
-                Modifier.fillMaxWidth().height(56.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline)
-                    .clickable { onStart() },
-                contentAlignment = Alignment.Center
-            ) { Text("Sign In with Link", color = AuthTextPrimary, fontSize = 17.sp) }
-        } else {
-            Box(Modifier.fillMaxWidth().height(64.dp).clip(outline).border(1.dp, AuthSecondaryButtonBorder, outline), contentAlignment = Alignment.Center) {
-                Text(code ?: "…", color = AuthTextPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 4.sp)
-            }
-            val url = uiState.qrLoginUrl ?: uiState.qrLoginVerificationUri
-            Box(
-                Modifier.fillMaxWidth().height(52.dp).clip(outline).background(Color.White)
-                    .clickable(enabled = url != null) {
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            } else {
+                AuthPaneButton(
+                    if (isOnboardingMode) {
+                        if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
+                    } else {
+                        stringResource(R.string.auth_qr_back)
                     },
-                contentAlignment = Alignment.Center
-            ) { Text("Open nuvio.tv/link", color = Color.Black, fontSize = 17.sp, fontWeight = FontWeight.SemiBold) }
-            Text(if (uiState.isLoading) "Signing in…" else "Waiting for approval…", color = AuthTextSecondary, fontSize = 14.sp)
-            Text("Cancel", color = AuthTextPrimary, fontSize = 15.sp, modifier = Modifier.clickable { onCancel() }.padding(8.dp))
+                    onBackOrContinue,
+                    if (!focusEmail && !focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun AuthEmailLoginForm(
+internal fun AuthEmailLoginForm(
     uiState: AccountUiState,
     onSignIn: (String, String) -> Unit,
     initialFocusRequester: FocusRequester
@@ -675,10 +671,10 @@ private fun AuthEmailLoginForm(
             enabled = canSignIn,
             modifier = Modifier.fillMaxWidth().mobileTap(onClick = { if (canSignIn) submit() }), // A finger tap in the mobile view
             colors = ButtonDefaults.colors(
-                containerColor = Color.White,
-                focusedContainerColor = Color.White,
-                contentColor = Color.Black,
-                focusedContentColor = Color.Black,
+                containerColor = skinNavFill(true, Color.White),
+                focusedContainerColor = skinNavFill(true, Color.White),
+                contentColor = skinNavContent(true, Color.Black),
+                focusedContentColor = skinNavContent(true, Color.Black),
                 disabledContainerColor = Color.White.copy(alpha = 0.12f),
                 disabledContentColor = AuthTextPrimary.copy(alpha = 0.58f)
             ),
@@ -710,6 +706,29 @@ private fun AuthEmailLoginForm(
             )
         }
     }
+}
+
+/** A button of the sign-in pane, in the page's own colours. */
+@Composable
+private fun AuthPaneButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
+        colors = ButtonDefaults.colors(
+            containerColor = AuthSecondaryButtonBackground,
+            focusedContainerColor = skinNavFill(true, Color.White),
+            contentColor = AuthTextPrimary,
+            focusedContentColor = skinNavContent(true, Color.Black),
+            disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
+        ),
+        border = ButtonDefaults.border(
+            border = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
+                shape = RoundedCornerShape(16.dp)
+            )
+        )
+    ) { Text(text) }
 }
 
 @Composable
@@ -807,7 +826,6 @@ private fun AuthQrManualCodeDetails(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.auth_qr_manual_instruction, displayVerificationUri(displayUri)),
-                modifier = Modifier.mobileOpenLink(displayUri), // Tap opens the link in the mobile view
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyMedium.fontFamily
                 ),
@@ -889,7 +907,7 @@ private fun displayVerificationUri(value: String): String = value
     .trimEnd('/')
 
 @Composable
-private fun AuthTermsAcknowledgement(skin: AuthQrSkin = authQrSkin(notflix = false)) {
+internal fun AuthTermsAcknowledgement(skin: AuthQrSkin = authQrSkin(notflix = false), linkPadding: Dp = 0.dp) { // linkPadding: room for a finger around the link, on a phone
     val context = LocalContext.current
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -913,7 +931,8 @@ private fun AuthTermsAcknowledgement(skin: AuthQrSkin = authQrSkin(notflix = fal
                 .clickable {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://nuvio.tv/terms")))
                 }
-                .semantics { role = Role.Button },
+                .semantics { role = Role.Button }
+                .padding(vertical = linkPadding),
             style = MaterialTheme.typography.bodyMedium.copy(
                 color = skin.textPrimary,
                 fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyMedium.fontFamily,
@@ -938,7 +957,7 @@ private fun StatusPill(
             .fillMaxWidth()
             .border(
                 NuvioTheme.spacing.hairline,
-                borderColor ?: NuvioTheme.colors.Border.copy(alpha = 0.35f),
+                borderColor ?: NuvioTheme.colors.Border.faded(0.35f),
                 RoundedCornerShape(NuvioTheme.radii.md)
             )
             .background(containerColor, RoundedCornerShape(NuvioTheme.radii.md))
@@ -982,7 +1001,7 @@ private fun AccountConnectedStatsStrip(
     )
     val valueColor = if (skin.notflix) skin.textPrimary else NuvioTheme.colors.TextPrimary
     val labelColor = if (skin.notflix) skin.textSecondary else NuvioTheme.colors.TextSecondary
-    val dividerColor = if (skin.notflix) skin.paneBorder else NuvioTheme.colors.Border.copy(alpha = 0.8f)
+    val dividerColor = if (skin.notflix) skin.paneBorder else NuvioTheme.colors.Border.faded(0.8f)
 
     Column(
         modifier = Modifier.fillMaxWidth(),

@@ -7,11 +7,14 @@
     <string name="iptv_gp_record_time_hint">◀ ▶ zmeniť čas</string>
     <string name="iptv_gp_more_captions">Ďalšie stopy titulkov</string>
     <string name="iptv_gp_until_i_stop">Kým to nezastavím</string>
-    <string name="iptv_gp_my_groups">\"Moje skupiny\"</string>
+    <string name="iptv_gp_my_groups">"Moje skupiny"</string>
     <string name="iptv_gp_first_list">Prvý zoznam</string>
     <string name="iptv_gp_last_used">Naposledy použitý</string>
     <string name="iptv_gp_playlist_group">%1$s · skupina playlistu</string>
     <string name="iptv_gp_your_group">Vaša skupina</string>
     <string name="iptv_gp_group_not_found">Skupina sa nenašla</string>
     <string name="iptv_gp_not_in_playlists">Práve teraz nie je vo vašich playlistoch</string>
+    <string name="iptv_gp_nutube_connected">"Váš účet nuTube je pripojený"</string>
+    <string name="iptv_gp_nutube_get_code">"Získajte kód, ktorý zadáte na youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"V telefóne alebo počítači otvorte %1$s a zadajte:"</string>
 </resources>

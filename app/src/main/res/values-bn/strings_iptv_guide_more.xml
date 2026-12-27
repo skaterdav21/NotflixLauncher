@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Back: গ্রুপ বেছে নিন</string>
     <string name="iptv_gx_reading_epg_lists">গাইডের চ্যানেল তালিকা পড়া হচ্ছে…</string>
     <string name="iptv_gx_save">সেভ</string>
-    <string name="iptv_gx_pin_wrong">\"ভুল PIN, আবার চেষ্টা করুন\"</string>
+    <string name="iptv_gx_pin_wrong">"ভুল PIN, আবার চেষ্টা করুন"</string>
     <string name="iptv_gx_pin_remove">লক সরাতে আপনার PIN দিন</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" লক করা আছে। আপনার PIN দিন</string>
     <string name="iptv_gx_remove_lock">লক সরান</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">সব চ্যানেল দেখাবেন?</string>
     <string name="iptv_gx_cancel">বাতিল</string>
     <string name="iptv_gx_hide_all">সব লুকান</string>
-    <string name="iptv_gx_show_all">\"সব দেখান\"</string>
+    <string name="iptv_gx_show_all">"সব দেখান"</string>
     <string name="iptv_gx_clear_recent">সম্প্রতি দেখা মুছুন</string>
     <string name="iptv_gx_rename_group">গ্রুপের নাম বদলান…</string>
     <string name="iptv_gx_leave_empty_playlist_name">প্লেলিস্টের নাম ব্যবহার করতে খালি রাখুন</string>
@@ -68,7 +68,7 @@
     <string name="iptv_gx_delete_group">গ্রুপ মুছুন</string>
     <string name="iptv_gx_no_program_info">কোনো অনুষ্ঠানের তথ্য নেই</string>
     <string name="iptv_gx_tag_new">নতুন</string>
-    <string name="iptv_gx_a11y_moving">\"সরানো হচ্ছে\"</string>
+    <string name="iptv_gx_a11y_moving">"সরানো হচ্ছে"</string>
     <string name="iptv_gx_a11y_can_move">সরানো যাবে</string>
     <string name="iptv_gx_a11y_picked">বাছা হয়েছে</string>
     <string name="iptv_gx_a11y_shown">দেখানো হয়েছে</string>
@@ -88,7 +88,7 @@
     <string name="iptv_gx_add_favorite">প্রিয়তে যোগ করুন</string>
     <string name="iptv_gx_h_edit_channel">চ্যানেল এডিট করুন</string>
     <string name="iptv_gx_h_hide_arrange">লুকান ও সাজান</string>
-    <string name="iptv_gx_h_guide">\"গাইড\"</string>
+    <string name="iptv_gx_h_guide">"গাইড"</string>
     <string name="iptv_gx_assigned">দেওয়া হয়েছে: %1$s</string>
     <string name="iptv_gx_automatic_is">অটোমেটিক: %1$s</string>
     <string name="iptv_gx_automatic_none">অটোমেটিক: কোনো গাইড পাওয়া যায়নি</string>
@@ -125,4 +125,18 @@
     <string name="iptv_gx_logo_phone_title">%1$s-এর লোগো</string>
     <string name="iptv_gx_logo_phone_prompt">লোগোর ওয়েব ঠিকানা পেস্ট করুন (.png, .jpg, .svg… দিয়ে শেষ হওয়া ছবির লিংক), তারপর টিভিতে পাঠান-এ ট্যাপ করুন।</string>
     <string name="iptv_gx_logo_not_address">সেটি ওয়েব ঠিকানা নয় (এটি http:// বা https:// দিয়ে শুরু হওয়া উচিত)। আপনার ফোন থেকে আবার চেষ্টা করুন।</string>
+    <string name="iptv_gx_logo_src_library">"%1$s লাইব্রেরি"</string>
+    <string name="iptv_gx_tag_live">"লাইভ"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"এই গ্রুপে %dটি প্রিয়"</item>
+        <item quantity="other">"এই গ্রুপে %dটি প্রিয়"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%dটি চ্যানেল কপি করুন…"</item>
+        <item quantity="other">"%dটি চ্যানেল কপি করুন…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$dটি চ্যানেল %2$s-এ কপি হয়েছে"</item>
+        <item quantity="other">"%1$dটি চ্যানেল %2$s-এ কপি হয়েছে"</item>
+    </plurals>
 </resources>

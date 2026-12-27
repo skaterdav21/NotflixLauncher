@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">"Διακομιστής"</string>
+    <string name="account_server_subtitle">"Χρήση: %1$s. Συνδεθείτε σε δικό σας διακομιστή Nuvio ή επιστρέψτε στον προηγούμενο."</string>
+    <string name="account_server_official">"ο επίσημος διακομιστής Nuvio"</string>
+</resources>

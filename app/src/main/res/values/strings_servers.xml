@@ -56,10 +56,10 @@
     <string name="library_server_title_unsupported">Titles from your media server can\'t be added to this library. Turn on Use addon metadata for the server to save them here.</string>
     <string name="library_source_servers">Servers</string>
     <string name="library_servers_empty_title">No libraries selected</string>
-    <string name="library_servers_empty_message">Choose which libraries to show in Settings, under Content &amp; Discovery, then Media servers.</string>
+    <string name="library_servers_empty_message">Choose which libraries to show in Settings, under Content &amp; Addons, then Media servers.</string>
     <string name="library_server_load_failed">Couldn\'t load %1$s</string>
     <string name="plex_add_description">Sign in with a code at plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Link this TV to your Plex account. Your Plex password is never entered here.</string>
+    <string name="plex_sign_in_subtitle">Link this device to your Plex account. Your Plex password is never entered here.</string>
     <string name="servers_code_starting">Getting a code…</string>
     <string name="plex_code_instructions">On your phone or computer, open %1$s, sign in to Plex and enter this code.</string>
     <string name="plex_code_waiting">Waiting for the code to be entered…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Offline</string>
     <string name="plex_reach_relay_detail">Plex Relay limits video quality</string>
-    <string name="plex_reach_offline_detail">Not reachable from this TV</string>
+    <string name="plex_reach_offline_detail">Not reachable from this device</string>
     <string name="plex_users_title">Choose a Plex Home user</string>
     <string name="plex_users_subtitle">Who is watching on %1$s?</string>
     <string name="plex_user_admin">Admin</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Enter the address you open Silo at in a browser.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Looking for Silo…</string>
-    <string name="silo_code_subtitle">Approve this TV on %1$s from your phone or computer.</string>
+    <string name="silo_code_subtitle">Approve this device on %1$s from your phone or computer.</string>
     <string name="silo_code_instructions">Scan the code, or open this address on a signed-in device and enter the code.</string>
     <string name="silo_code_waiting">Waiting for approval…</string>
     <string name="silo_code_denied">This sign-in was declined.</string>

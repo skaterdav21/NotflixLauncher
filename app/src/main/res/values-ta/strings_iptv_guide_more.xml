@@ -37,7 +37,7 @@
     <string name="iptv_gx_hint_back_choose">Back: குழுவைத் தேர்ந்தெடுக்கவும்</string>
     <string name="iptv_gx_reading_epg_lists">வழிகாட்டிகளின் சேனல் பட்டியல்களைப் படிக்கிறது…</string>
     <string name="iptv_gx_save">சேமி</string>
-    <string name="iptv_gx_pin_wrong">\"தவறான PIN, மீண்டும் முயற்சிக்கவும்\"</string>
+    <string name="iptv_gx_pin_wrong">"தவறான PIN, மீண்டும் முயற்சிக்கவும்"</string>
     <string name="iptv_gx_pin_remove">பூட்டை அகற்ற உங்கள் PIN-ஐ உள்ளிடவும்</string>
     <string name="iptv_gx_pin_locked">\"%1$s\" பூட்டப்பட்டுள்ளது. உங்கள் PIN-ஐ உள்ளிடவும்</string>
     <string name="iptv_gx_remove_lock">பூட்டை அகற்றவும்</string>
@@ -51,7 +51,7 @@
     <string name="iptv_gx_show_all_channels_q">எல்லா சேனல்களையும் காட்டவா?</string>
     <string name="iptv_gx_cancel">ரத்து செய்</string>
     <string name="iptv_gx_hide_all">அனைத்தையும் மறைக்கவும்</string>
-    <string name="iptv_gx_show_all">\"அனைத்தையும் காட்டவும்\"</string>
+    <string name="iptv_gx_show_all">"அனைத்தையும் காட்டவும்"</string>
     <string name="iptv_gx_clear_recent">சமீபத்தில் பார்த்தவற்றை அழிக்கவும்</string>
     <string name="iptv_gx_rename_group">குழுவின் பெயரை மாற்றவும்…</string>
     <string name="iptv_gx_leave_empty_playlist_name">பிளேலிஸ்ட் பெயரைப் பயன்படுத்த காலியாக விடவும்</string>
@@ -69,7 +69,7 @@
     <string name="iptv_gx_no_program_info">நிகழ்ச்சித் தகவல் இல்லை</string>
     <string name="iptv_gx_tag_live">நேரலை</string>
     <string name="iptv_gx_tag_new">புதியது</string>
-    <string name="iptv_gx_a11y_moving">\"நகர்த்துகிறது\"</string>
+    <string name="iptv_gx_a11y_moving">"நகர்த்துகிறது"</string>
     <string name="iptv_gx_a11y_can_move">நகர்த்த முடியும்</string>
     <string name="iptv_gx_a11y_picked">தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="iptv_gx_a11y_shown">காட்டப்பட்டது</string>
@@ -89,7 +89,7 @@
     <string name="iptv_gx_add_favorite">விருப்பமானவையில் சேர்</string>
     <string name="iptv_gx_h_edit_channel">சேனலைத் திருத்தவும்</string>
     <string name="iptv_gx_h_hide_arrange">மறைத்து ஒழுங்கமைக்கவும்</string>
-    <string name="iptv_gx_h_guide">\"வழிகாட்டி\"</string>
+    <string name="iptv_gx_h_guide">"வழிகாட்டி"</string>
     <string name="iptv_gx_assigned">ஒதுக்கப்பட்டது: %1$s</string>
     <string name="iptv_gx_automatic_is">தானியங்கி: %1$s</string>
     <string name="iptv_gx_automatic_none">தானியங்கி: வழிகாட்டி எதுவும் கிடைக்கவில்லை</string>
@@ -126,4 +126,17 @@
     <string name="iptv_gx_logo_phone_title">%1$s-க்கான லோகோ</string>
     <string name="iptv_gx_logo_phone_prompt">லோகோவின் இணைய முகவரியை ஒட்டவும் (.png, .jpg, .svg… என முடியும் பட இணைப்பு), பிறகு டிவிக்கு அனுப்பு என்பதைத் தட்டவும்.</string>
     <string name="iptv_gx_logo_not_address">அது ஒரு இணைய முகவரி அல்ல (அது http:// அல்லது https:// எனத் தொடங்க வேண்டும்). உங்கள் தொலைபேசியிலிருந்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="iptv_gx_logo_src_library">"%1$s நூலகம்"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"இக்குழுவில் %d பிடித்தது"</item>
+        <item quantity="other">"இக்குழுவில் %d பிடித்தவை"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"%d சேனலை நகலெடு…"</item>
+        <item quantity="other">"%d சேனல்களை நகலெடு…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d சேனல் %2$s க்கு நகலானது"</item>
+        <item quantity="other">"%1$d சேனல்கள் %2$s க்கு நகலாயின"</item>
+    </plurals>
 </resources>

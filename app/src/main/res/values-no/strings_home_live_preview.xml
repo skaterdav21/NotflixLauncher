@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_live_heading">Direkte-TV på den moderne startskjermen</string>
+    <string name="home_live_keep">La direkte-TV spille videre på startskjermen</string>
+    <string name="home_live_keep_hint">Forhåndsvisningen fra guiden blir til høyre mens du blar i filmer og serier.</string>
+    <string name="home_live_rows">Forhåndsvis kanaler på startskjermen</string>
+    <string name="home_live_rows_hint">Trykk OK på en kanal for forhåndsvisning. Trykk OK igjen for fullskjerm. Tilbake går til guiden.</string>
+    <string name="home_live_mute">Demp forhåndsvisningen</string>
+    <string name="home_live_mute_hint">Lyden kommer tilbake når du går tilbake til direkte-TV.</string>
+    <string name="home_live_timeout">Tidsgrense for forhåndsvisning</string>
+    <string name="home_live_timeout_hint">Stopp direktestrømmen etter denne tiden på startskjermen.</string>
+    <string name="home_live_never">Aldri</string>
+    <string name="home_live_error">Kanalen er ikke tilgjengelig. Velg kanalen på nytt.</string>
+</resources>

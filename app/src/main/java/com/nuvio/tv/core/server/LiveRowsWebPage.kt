@@ -19,11 +19,11 @@ internal object LiveRowsWebPage {
       </div>"""
 
     /** The sheet both Add a row and Edit use. */
-    fun sheetHtml(): String = """
+    fun sheetHtml(context: Context): String = """
   <div class="import-overlay" id="liveSheet" onclick="if (event.target === this) closeLiveSheet()">
     <div class="import-modal live-modal">
       <div class="live-head">
-        <button class="btn-icon" id="liveBack" onclick="liveSheetBack()" aria-label="Back">
+        <button class="btn-icon" id="liveBack" onclick="liveSheetBack()" aria-label="${context.getString(R.string.home_rows_web_back).replace("&", "&amp;").replace("\"", "&quot;")}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div style="flex:1;min-width:0">
@@ -125,6 +125,7 @@ internal object LiveRowsWebPage {
             put("channelsTitle", s(R.string.home_rows_channels_title))
             put("sportsTitle", s(R.string.home_rows_sports_title))
             put("sportsOneRowTitle", s(R.string.home_rows_sports_one_title))
+            put("sportsMixRowTitle", s(R.string.home_rows_sports_mix_title))
             put("vodRecentMovies", s(R.string.home_rows_vod_recent_movies_title))
             put("vodRecentSeries", s(R.string.home_rows_vod_recent_series_title))
             put("edit", s(R.string.home_rows_edit))
@@ -204,6 +205,7 @@ function liveRowOfCatalog(c) { return c && c.isLiveRow ? liveRowById(c.key.subst
 function liveCount(forms, n) { return n === 1 ? forms.one : String(forms.other).replace('{n}', n); }
 
 function liveFill(template, a, b) {
+  if (b === 0) return a; // A row that shows everything (limit 0): just its kind, not "up to 0"
   return String(template).replace('%1${'$'}s', a).replace('%2${'$'}d', b).replace('%1${'$'}d', a);
 }
 
@@ -223,8 +225,11 @@ function liveDefaultName(r) {
   if (r.kind === 'recordings') return liveI18n.recordingsTitle;
   if (r.kind === 'sports') {
     if (!r.source) return liveI18n.sportsTitle;
-    var sp = liveChoices.sports.filter(function(c) { return c.source === r.source; })[0];
-    return sp ? liveFill(liveI18n.sportsOneRowTitle, sp.name) : liveI18n.sportsTitle;
+    // Several sports and leagues ("mix:a,b,c", set on the TV): "Live Now: Bundesliga + 2 more".
+    var picks = r.source.indexOf('mix:') === 0 ? r.source.substring(4).split(',') : [r.source];
+    var names = picks.map(function(p) { var c = liveChoices.sports.filter(function(x) { return x.source === p; })[0]; return c && c.name; }).filter(Boolean);
+    if (names.length > 1) return String(liveI18n.sportsMixRowTitle).replace('%1${'$'}s', names[0]).replace('%2${'$'}d', names.length - 1);
+    return names.length ? liveFill(liveI18n.sportsOneRowTitle, names[0]) : liveI18n.sportsTitle;
   }
   if (r.kind === 'ondemand') {
     if (r.source === 'recent:movie') return liveI18n.vodRecentMovies;

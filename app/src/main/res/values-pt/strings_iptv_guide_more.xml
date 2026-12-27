@@ -120,9 +120,26 @@
     <string name="iptv_gx_logo_h_libraries">Bibliotecas de logos</string>
     <string name="iptv_gx_logo_src_playlists">Suas playlists</string>
     <string name="iptv_gx_logo_src_guides">Seus guias</string>
-    <string name="iptv_gx_on">\"Ativado\"</string>
-    <string name="iptv_gx_off">\"Desativado\"</string>
+    <string name="iptv_gx_on">"Ativado"</string>
+    <string name="iptv_gx_off">"Desativado"</string>
     <string name="iptv_gx_logo_phone_title">Logo de %1$s</string>
     <string name="iptv_gx_logo_phone_prompt">Cole o endereço da web do logo (um link de imagem terminando em .png, .jpg, .svg…), depois toque em Enviar para a TV.</string>
     <string name="iptv_gx_logo_not_address">Isto não é um endereço da web (deve começar com http:// ou https://). Tente novamente pelo celular.</string>
+    <string name="iptv_gx_logo_src_library">"Biblioteca %1$s"</string>
+    <string name="iptv_gx_tag_replay">"REPETIÇÃO"</string>
+    <plurals name="iptv_gx_favorites_in_group">
+        <item quantity="one">"%d favorito neste grupo"</item>
+        <item quantity="many">"%d favoritos neste grupo"</item>
+        <item quantity="other">"%d favoritos neste grupo"</item>
+    </plurals>
+    <plurals name="iptv_gx_copy_n_to">
+        <item quantity="one">"Copiar %d canal para…"</item>
+        <item quantity="many">"Copiar %d canais para…"</item>
+        <item quantity="other">"Copiar %d canais para…"</item>
+    </plurals>
+    <plurals name="iptv_gx_copied_n_to">
+        <item quantity="one">"%1$d canal copiado para %2$s"</item>
+        <item quantity="many">"%1$d canais copiados para %2$s"</item>
+        <item quantity="other">"%1$d canais copiados para %2$s"</item>
+    </plurals>
 </resources>

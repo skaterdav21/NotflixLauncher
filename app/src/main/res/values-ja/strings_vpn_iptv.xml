@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_iptv_outside">"Live TVをVPNの外で使う"</string>
+    <string name="vpn_iptv_outside_detail">"VPNアドレスを拒否するプロバイダー向けに、IPTVのチャンネル、番組表、キャッチアップ、On Demandを直接接続します。それ以外は引き続きVPNを通ります。"</string>
+    <string name="vpn_iptv_outside_failed">"Live TVの設定を保存できませんでした。もう一度お試しください。"</string>
+</resources>

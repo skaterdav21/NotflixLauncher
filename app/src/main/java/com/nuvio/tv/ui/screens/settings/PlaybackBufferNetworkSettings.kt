@@ -8,7 +8,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +26,7 @@ import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.VodCacheSizeMode
 import com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper
 import kotlin.math.min
+import com.nuvio.tv.ui.components.skinShape
 
 @androidx.annotation.OptIn(UnstableApi::class)
 @Composable
@@ -164,7 +164,7 @@ private fun CustomBufferControls(
         title = stringResource(R.string.playback_buffer_initial),
         subtitle = stringResource(R.string.playback_buffer_initial_sub),
         value = buffer.bufferForPlaybackMs / 1000,
-        valueText = "${buffer.bufferForPlaybackMs / 1000}s",
+        valueText = if (buffer.bufferForPlaybackMs % 1000 == 0) "${buffer.bufferForPlaybackMs / 1000}s" else "%.1fs".format(buffer.bufferForPlaybackMs / 1000f),
         minValue = 1,
         maxValue = 60,
         step = 1,
@@ -478,8 +478,8 @@ internal fun PlaybackMemoryUsageCard(settings: PlayerSettings) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = NuvioTheme.colors.BackgroundCard, shape = RoundedCornerShape(10.dp))
-            .border(NuvioTheme.spacing.hairline, usageColor.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+            .background(color = NuvioTheme.colors.BackgroundCard, shape = skinShape(NuvioTheme.skin.parts.overlayCorner))
+            .border(NuvioTheme.spacing.hairline, usageColor.copy(alpha = 0.35f), skinShape(NuvioTheme.skin.parts.overlayCorner))
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Text(

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sharing_media_audio_and_playback">Audio și redare</string>
+    <string name="sharing_music_audio_quality">Calitate audio</string>
+    <string name="sharing_music_autoplay">Redare automată</string>
+    <string name="sharing_music_skip_silence">Sari peste liniște</string>
+    <string name="sharing_music_playback_speed">Viteză de redare</string>
+    <string name="sharing_music_fade_seconds">Tranziție între melodii</string>
+    <string name="sharing_music_equalizer_preset">Egalizator</string>
+    <string name="sharing_music_prefer_addon_sources">Preferă sursele add-onurilor</string>
+    <string name="sharing_media_downloads">Descărcări</string>
+    <string name="sharing_music_download_quality">Calitate descărcare</string>
+    <string name="sharing_music_wifi_only_downloads">Doar prin Wi-Fi</string>
+    <string name="sharing_media_video_playback">Redare video</string>
+    <string name="sharing_media_feed_and_layout">Flux și aspect</string>
+    <string name="sharing_media_tabs">File</string>
+    <string name="sharing_media_sponsorblock">SponsorBlock</string>
+    <string name="sharing_media_live_chat">Chat live</string>
+</resources>

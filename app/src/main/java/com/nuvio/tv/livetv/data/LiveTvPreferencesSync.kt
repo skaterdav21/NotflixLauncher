@@ -11,6 +11,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONObject
 import com.nuvio.tv.livetv.data.LiveTvPreferences.Keys
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.model.ChannelGroup
+import com.nuvio.tv.livetv.model.GuideChannelFilters
+import com.nuvio.tv.livetv.model.GuideListings
+import kotlinx.coroutines.flow.onEach
 
 /** Kept identical for change detection and the portable backup payload. */
 internal fun LiveTvPreferences.syncString(name: String, value: String): String = when (name) {
@@ -70,7 +76,12 @@ internal suspend fun LiveTvPreferences.sharingWrite(profile: Int, fields: List<c
 internal suspend fun LiveTvPreferences.sharingExport(out: JSONObject,backup:Boolean=false) {
     val rules=com.nuvio.tv.settings.sharing.SharingPolicy.current
     for(profile in sharingNative.profileList().map { it.id }.ifEmpty { listOf(1) }) {
-        val fields=com.nuvio.tv.settings.sharing.SharingCatalog.fields.filter { (it.profiled || profile==1) && (if(backup) !it.ownerManaged && (it.owner!="live" || it.profiled) else it.canBridge) && (backup || rules.canSync(it,profile)) && (backup || rules.isManaged(it,profile) || it.owner in setOf("profile:library_preferences","profile:discover_selection")) }
+        val fields = com.nuvio.tv.settings.sharing.SharingCatalog.fields.filter {
+            (it.profiled || profile == 1) &&
+                (if (backup) !it.ownerManaged && (it.owner != "live" || it.profiled) else it.canBridge) &&
+                (backup || rules.canSync(it, profile)) &&
+                (backup || rules.isManaged(it, profile) || it.directBridge)
+        }
         val values=sharingNative.read(profile,fields.filter { it.owner!="live" })+sharingRead(profile,fields.filter { it.owner=="live" })
         for(field in fields) {
             val value=values[field.id]

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gt_read_down">"▼  لأسفل لقراءة المزيد"</string>
+    <string name="iptv_gt_read_up">"▲  لأعلى للرجوع"</string>
+    <string name="iptv_gt_read_both">"▲ ▼  لأعلى / لأسفل للقراءة"</string>
+    <string name="iptv_gt_kind_show">"برنامج"</string>
+    <string name="iptv_gt_recording">"جارٍ التسجيل"</string>
+    <string name="iptv_gt_hours_part">"%1$s ساعات"</string>
+    <plurals name="iptv_gt_lists">
+        <item quantity="zero">"%1$d قائمة"</item>
+        <item quantity="one">"قائمة واحدة"</item>
+        <item quantity="two">"قائمتان"</item>
+        <item quantity="few">"%1$d قوائم"</item>
+        <item quantity="many">"%1$d قائمة"</item>
+        <item quantity="other">"%1$d قائمة"</item>
+    </plurals>
+    <string name="iptv_gt_picked_of">"تم اختيار %1$d من %2$d"</string>
+    <string name="iptv_gt_logo_phone_steps">"1. صِل هاتفك بشبكة Wi-Fi نفسها التي يتصل بها هذا التلفزيون.\n2. امسح الرمز بكاميرا هاتفك.\n3. الصق عنوان الويب للشعار واضغط على إرسال إلى التلفزيون."</string>
+    <string name="iptv_gt_updating">"جارٍ تحديث Live TV…"</string>
+    <string name="iptv_gt_from_time">"من %1$s"</string>
+    <string name="iptv_gt_live_time">"مباشر %1$s"</string>
+    <string name="iptv_gt_behind_live">"متأخر %1$s عن المباشر"</string>
+    <string name="iptv_gt_key_back">"رجوع"</string>
+    <string name="iptv_gt_key_switch_list">"تبديل القائمة"</string>
+    <string name="iptv_gt_key_pick_list">"اختيار قائمة"</string>
+    <string name="iptv_gt_key_next_list">"القائمة التالية"</string>
+    <string name="iptv_gt_key_games">"المباريات"</string>
+    <string name="iptv_gt_key_channels">"القنوات"</string>
+    <string name="iptv_gt_key_game_info">"معلومات المباراة أو اختيار قناة"</string>
+    <string name="iptv_gt_key_watch">"مشاهدة"</string>
+    <string name="iptv_gt_key_close_row">"إغلاق الصف"</string>
+    <string name="iptv_gt_now_watching">"●  تشاهد الآن: %1$s"</string>
+    <string name="iptv_gt_cant_play_now">"لا يمكن تشغيل %1$s الآن"</string>
+    <string name="iptv_gt_last_channel">"القناة الأخيرة"</string>
+    <string name="iptv_gt_no_time_zone">"لم تذكر \"%1$s\" منطقتها الزمنية، لذا قد تبدأ الإعادات في وقت خاطئ. اخترها من \"المنطقة الزمنية للمشاهدة اللاحقة\" في قائمة قائمة التشغيل ضمن الإعدادات"</string>
+    <string name="iptv_gt_mono">"أحادي"</string>
+    <string name="iptv_gt_stereo">"ستيريو"</string>
+    <string name="iptv_gt_sound_channels">"%1$d قناة"</string>
+</resources>

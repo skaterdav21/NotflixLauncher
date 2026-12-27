@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">Seek Thumbnails</string>
     <string name="playback_section_seek_thumbnails_desc">Preview pictures above the seek bar while you seek</string>
     <string name="iptv_thumbs_title">Seek Thumbnails</string>
-    <string name="iptv_thumbs_subtitle">Shows a preview picture above the seek bar while you seek. Pictures are made on this TV from the video itself</string>
+    <string name="iptv_thumbs_subtitle">Shows a preview picture above the seek bar while you seek. Pictures are made on this device from the video itself</string>
     <string name="iptv_thumbs_works_on">"Works on: movies and shows in the main player (including streamed HLS links), your recordings, sports replays and highlights, catch-up, and rewinding Live TV (the pause buffer).\nCatch-up: pictures come from the part saved with Faster Catch-Up Skipping, or straight from the provider for streamed (HLS) catch-up.\nDoesn't work on: torrents, DASH links, or protected streams."</string>
     <string name="iptv_thumbs_low_memory_note">This device has limited memory. Thumbnails may cause stutter. If they do, they pause by themselves and the seek bar says so.</string>
     <string name="iptv_thumbs_include_4k">Include 4K and HDR</string>
@@ -37,5 +37,12 @@
     <string name="iptv_thumbs_msg_format">This video\'s format can\'t make thumbnails on this device</string>
     <string name="iptv_thumbs_msg_open_failed">This video couldn\'t be opened for thumbnails</string>
     <string name="iptv_thumbs_msg_catchup_stream">No thumbnails for this catch-up stream</string>
-    <string name="iptv_thumbs_msg_one_decoder">No thumbnails: this TV needs its only video decoder for the video</string>
+    <string name="iptv_thumbs_msg_one_decoder">No thumbnails: this device needs its only video decoder for the video</string>
+    <string name="iptv_thumbs_msg_4k_off">4K thumbnails off in settings</string>
+    <string name="iptv_thumbs_notice_paused_low_memory">Seek thumbnails paused to keep playback smooth (low memory)</string>
+<string name="iptv_thumbs_msg_youtube">No thumbnails for YouTube videos</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Key</string>
+    <string name="iptv_thumbs_seekr_key_desc">Shows ready-made pictures from seekr.tv where it has them, torrents included. Needs your own free key from seekr.tv. Seekr sees which titles you play</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr didn\'t accept this key, or couldn\'t be reached</string>
+    <string name="iptv_thumbs_seekr_key_hint" translatable="false">sk_live_…</string>
 </resources>

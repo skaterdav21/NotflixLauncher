@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_phone_add">"আপনার ফোন থেকে যোগ করুন"</string>
+    <string name="vpn_phone_send">"টিভিতে পাঠান"</string>
+    <string name="vpn_phone_add_detail">"QR কোড স্ক্যান করুন, তারপর ফোনে WireGuard .conf, OpenVPN .ovpn বা সার্টিফিকেট ZIP বাছুন"</string>
+    <string name="vpn_phone_dialog_title">"ফোন থেকে VPN প্রোফাইল যোগ করুন"</string>
+    <string name="vpn_phone_steps">"1. ফোনটি এই টিভির একই Wi‑Fi-এ দিন।\n2. ফোনের ক্যামেরা দিয়ে কোড স্ক্যান করুন।\n3. ফাইল বেছে \"টিভিতে পাঠান\"-এ ট্যাপ করুন।"</string>
+    <string name="vpn_phone_no_network">"ফোন থেকে VPN প্রোফাইল যোগ করতে এই টিভিকে বাড়ির Wi‑Fi বা নেটওয়ার্কে সংযুক্ত করুন।"</string>
+    <string name="vpn_phone_waiting">"আপনার ফোনের অপেক্ষা…"</string>
+    <string name="vpn_phone_received_tv">"প্রোফাইল পাওয়া গেছে। সেভ হচ্ছে…"</string>
+    <string name="vpn_phone_title">"VPN প্রোফাইল যোগ করুন"</string>
+    <string name="vpn_phone_heading">"আপনার টিভিতে VPN প্রোফাইল পাঠান"</string>
+    <string name="vpn_phone_instructions">"আপনার VPN প্রোভাইডারের WireGuard .conf, OpenVPN .ovpn বা সার্টিফিকেট ZIP বাছুন। টিভি তা যাচাই করে এনক্রিপ্ট করে সেভ করে।"</string>
+    <string name="vpn_phone_choose">"ফাইল বাছুন"</string>
+    <string name="vpn_phone_received">"পাঠানো হয়েছে। টিভি দেখুন।"</string>
+    <string name="vpn_phone_too_large">"ফাইলটি খুব বড়। VPN প্রোফাইল 1 MB-এর কম হয়।"</string>
+    <string name="vpn_phone_nothing">"আগে একটি ফাইল বাছুন।"</string>
+    <string name="vpn_phone_private_note">"ফাইলে আপনার VPN কী আছে। এটি সরাসরি টিভিতে যায় এবং আর কোথাও সেভ হয় না।"</string>
+</resources>
