@@ -13,6 +13,7 @@ PAGES = [
     "app/src/main/assets/navidrome-setup.html",
     "music-tv/assets/navidrome-setup.html",
     "music-tv/assets/party/index.html",
+    "music-tv/assets/phone-setup.html",
 ]
 COLORS = {
     "#08070b": "#070707", "#14111c": "#141212", "#2a2436": "#2a2626", "#f8f6ff": "#f7f7f7",
