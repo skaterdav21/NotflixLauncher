@@ -55,6 +55,9 @@ class LauncherHost(
      */
     internal val pendingHomeRequestNonce = MutableStateFlow(0)
 
+    /** From the launcher after 1.2.5: the Home request last acted on, so rebuilding the screens doesn't repeat it. */
+    internal var handledHomeRequestNonce = 0
+
     /** Set when Home is double-tapped; consumed once the profile switcher is shown. */
     internal val pendingProfileSwitchRequest = MutableStateFlow(false)
 

@@ -76,7 +76,10 @@ class LauncherAccessibilityService : AccessibilityService() {
     private fun openAfterBoot() {
         if (SystemClock.elapsedRealtime() > BOOT_WINDOW_MS) return
         if (LauncherSetup.isDefaultHome(this) || !LauncherSetup.accessibilityFallbackAllowed(this)) return
-        Handler(Looper.getMainLooper()).postDelayed({ launchHome(SystemClock.uptimeMillis()) }, BOOT_OPEN_DELAY_MS)
+        // Already in front: nothing to take back, and opening it again counts as a Home press.
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (!HomeForegroundDelivery.isResumed) launchHome(SystemClock.uptimeMillis())
+        }, BOOT_OPEN_DELAY_MS)
     }
 
     /**

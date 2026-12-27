@@ -78,7 +78,8 @@ if [ "$MODE" = tv ]; then
   done
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
-  fresh() { adb shell am force-stop "$PKG"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
+  # Leaves with Home first: Safe Mode counts a kill in the first 90 seconds as a crash.
+  fresh() { adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell am force-stop "$PKG"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse

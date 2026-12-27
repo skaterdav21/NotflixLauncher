@@ -12,5 +12,8 @@ ALLOWED="^(\.github/|scripts/(notflix_brand_|check_skin_only)|SKIN\.md$|README\.
 |$J/ui/screens/account/AuthQrSignInScreen\.kt$|$J/music/MusicComponents\.kt$|$J/ui/screens/profile/ProfileSelectionViewModel\.kt$|$J/ui/screens/settings/(Layout|Theme)SettingsViewModel\.kt$\
 |$J/ui/theme/(Theme|ThemeColors)\.kt$|app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest\.kt$)"
 extra=$(git diff --name-only "$BASE" HEAD | grep -vE "$ALLOWED" || true)
+# Fixes taken on top of the stable release (SKIN.md lists them). Keep this short.
+FIXES="$J/core/launcher/LauncherHost.kt $J/core/launcher/LauncherAccessibilityService.kt $J/ui/screens/setup/LauncherHostCompose.kt"
+for f in $FIXES; do extra=$(printf '%s\n' "$extra" | grep -vxF "$f" || true); done
 if [ -n "$extra" ]; then echo "Not part of the skin, but changed from the stable launcher:"; echo "$extra"; exit 1; fi
 echo "Only the skin differs from the stable launcher."

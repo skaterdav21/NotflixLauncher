@@ -66,6 +66,9 @@ fun LauncherNavigationEffects(
     var pendingHomeScrollReset by remember { mutableStateOf(false) }
     LaunchedEffect(homeRequestNonce, layoutChosen) {
         if (homeRequestNonce == 0 || layoutChosen != true) return@LaunchedEffect
+        // From the launcher after 1.2.5: a Home press already acted on isn't repeated mid-browse.
+        if (homeRequestNonce == host.handledHomeRequestNonce) return@LaunchedEffect
+        host.handledHomeRequestNonce = homeRequestNonce
         if (navController.currentDestination?.route == Screen.Home.route) {
             requestHomeScrollToTop(navController)
             return@LaunchedEffect
