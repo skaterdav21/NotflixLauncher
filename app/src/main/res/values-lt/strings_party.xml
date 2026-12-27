@@ -72,7 +72,7 @@
     <string name="party_share_unavailable">Šio srauto bendrinti negalima.</string>
     <string name="party_shared_by">Bendrino: %1$s</string>
     <string name="party_invite_scan">Nuskaitykite telefonu, kad prisijungtumėte</string>
-    <string name="party_invite_share">Arba bendrinkite kodą. Draugai gali jį įvesti bet kurios „Nuvio“ programos skiltyje „Žiūrėjimas kartu“.</string>
+    <string name="party_invite_share">Arba bendrinkite kodą. Draugai gali jį įvesti bet kurios „Notflix“ programos skiltyje „Žiūrėjimas kartu“.</string>
     <string name="party_invite_qr">Kvietimo žiūrėti kartu QR kodas</string>
     <string name="party_phone_chat_note">Norėdami kalbėtis, telefone atidarykite „Žiūrėjimas kartu“ su šiuo profiliu.</string>
 </resources>

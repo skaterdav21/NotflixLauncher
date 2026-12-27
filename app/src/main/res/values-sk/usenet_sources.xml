@@ -135,9 +135,9 @@
     <string name="usenet_sources_save_error">Nepodarilo sa načítať alebo uložiť zdroje Usenet. Skontrolujte úložisko zariadenia a skúste to znova.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent pre vyhľadávanie / API</string>
-    <string name="usenet_search_user_agent_description">Ako sa Nuvio označuje pri vyhľadávaní v indexeroch, kontrole možností a testoch pripojenia. Meňte iba vtedy, ak indexer vyžaduje iný reťazec.</string>
+    <string name="usenet_search_user_agent_description">Ako sa Notflix označuje pri vyhľadávaní v indexeroch, kontrole možností a testoch pripojenia. Meňte iba vtedy, ak indexer vyžaduje iný reťazec.</string>
     <string name="usenet_download_user_agent">User-Agent pre sťahovanie NZB</string>
-    <string name="usenet_download_user_agent_description">Ako sa Nuvio označuje pri sťahovaní súborov NZB. Vlastný User-Agent doplnku má prednosť. Meňte iba vtedy, ak indexer vyžaduje iný reťazec.</string>
+    <string name="usenet_download_user_agent_description">Ako sa Notflix označuje pri sťahovaní súborov NZB. Vlastný User-Agent doplnku má prednosť. Meňte iba vtedy, ak indexer vyžaduje iný reťazec.</string>
     <string name="usenet_user_agent_default">%1$s (predvolené)</string>
     <string name="usenet_user_agent_invalid">Použite čistý text na jednom riadku, najviac 256 znakov.</string>
     <string name="usenet_user_agent_reset">Obnoviť predvolené</string>

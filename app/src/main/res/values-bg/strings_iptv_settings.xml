@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Възпроизвеждане\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Филми и сериали от вашия доставчик\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Как Live TV се показва в останалата част на Nuvio\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Как Live TV се показва в останалата част на Notflix\"</string>
     <string name="iptv_settings_integration">\"Интеграция\"</string>
     <string name="iptv_settings_always">\"Винаги\"</string>
     <string name="iptv_settings_with_player_controls">\"С контроли на плейъра\"</string>
@@ -387,15 +387,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Изчистване на плакатите и информацията за предаванията?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV забравя всеки намерен плакат и описание на предаване. Те се търсят отново от добавките ви, докато разглеждате.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Плакатите и информацията за предаванията са изчистени\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Начален екран и Nuvio\"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Редът Live TV в началната страница на Nuvio и менюто\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Начален екран и Notflix\"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Редът Live TV в началната страница на Notflix и менюто\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Редове на началния екран на телевизора ви\"</string>
     <string name="iptv_settings_card_shape">\"Форма на картата\"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">\"Съобразете с реда на вашия лаунчър: Широка за Google TV и повечето лаунчъри, Висока за редове с плакати, Квадратна за квадратни редове. Всяка карта показва канала, какво се излъчва и до кога.\"</string>
     <string name="iptv_settings_tall">\"Висока\"</string>
     <string name="iptv_settings_square">\"Квадратна\"</string>
     <string name="iptv_settings_wide">\"Широка\"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Ред в началната страница на Nuvio\"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Ред в началната страница на Notflix\"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">\"Ред Live TV на началния екран\"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">\"За този профил. Прибран над горния ви ред: натиснете Нагоре, за да го покажете.\"</string>
     <string name="iptv_settings_channels_in_the_row">\"Канали в реда\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"Разширени настройки на доставчика\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Въвеждайте само стойности, предоставени от доставчика ви\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Добавя живите канали на доставчика към ТВ водача\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Добавя филмите и сериалите на доставчика към On Demand и към списъка с потоци на Nuvio\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Добавя филмите и сериалите на доставчика към On Demand и към списъка с потоци на Notflix\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Настройката на Live TV на този телевизор (плейлисти, водачи, любими и настройки) се заменя с копието във вашия Google Drive.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nПроверка кога е запазено…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"преди по-малко от час\"</string>

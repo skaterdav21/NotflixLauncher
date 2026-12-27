@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Pokračovat ve sledování</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmy</string>
@@ -98,7 +98,7 @@
 
     <string name="home_no_addons">Nejsou nainstalovány žádné doplňky. Přidejte jeden pro začátek.</string>
     <string name="home_no_catalog_addons">Nejsou nainstalovány žádné katalogové doplňky. Nainstalujte katalogový doplněk pro zobrazení obsahu.</string>
-    <string name="auth_notice_nuvio_logged_out">Byli jste odhlášeni z Nuvio. Přihlaste se prosím znovu.</string>
+    <string name="auth_notice_nuvio_logged_out">Byli jste odhlášeni z Notflix. Přihlaste se prosím znovu.</string>
     <string name="auth_notice_trakt_logged_out">Byli jste odhlášeni z Trakt. Připojte se prosím znovu.</string>
     <string name="error_generic">Došlo k chybě</string>
 
@@ -392,7 +392,7 @@
     <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
     <string name="experience_mode_essential">Základní</string>
     <string name="experience_mode_advanced">Pokročilý</string>
-    <string name="experience_mode_choose_title">Vyberte si režim Nuvio</string>
+    <string name="experience_mode_choose_title">Vyberte si režim Notflix</string>
     <string name="experience_mode_choose_subtitle">Začněte jednoduše nebo si odemkněte veškeré přizpůsobení. Kdykoli můžete přepnout.</string>
     <string name="experience_mode_essential_card_subtitle">Základní nastavení, doplňky, základy přehrávání, Trakt a účet.</string>
     <string name="experience_mode_advanced_card_subtitle">Plné nastavení, ovládání rozvržení, pořadí katalogů, kolekce, pluginy a diagnostika.</string>
@@ -491,8 +491,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšit rychlost opakování D-padu v řádcích při zachování omezení opakování.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix Focus Scrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Notflix.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
     <string name="advanced_compose_highlighter_subtitle">Blikat okraje kolem překreslovaných UI prvků pro ladění výkonu.</string>
     <string name="advanced_clear_cw_cache">Vymazat mezipaměť Pokračovat ve sledování</string>
@@ -536,7 +536,7 @@
     <string name="sponsors_loading">Načítání sponzorů…</string>
     <string name="sponsors_empty">Zatím žádní sponzoři nenalezeni.</string>
     <string name="sponsors_error_title">Nepodařilo se načíst sponzory</string>
-    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Nuvio vpřed podporou napříč různými částmi vývoje.</string>
+    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Notflix vpřed podporou napříč různými částmi vývoje.</string>
     <string name="sponsors_channel_unavailable">Kanál sponzora nedostupný.</string>
     <string name="sponsors_open_channel">Otevřít kanál sponzora</string>
     <string name="contributors_loading">Načítání GitHub přispěvatelů…</string>
@@ -600,8 +600,8 @@
     <string name="playback_player_ask_desc">Vybrat přehrávač pokaždé</string>
     <string name="playback_player_auto">Auto (Nejlepší pro obsah)</string>
     <string name="playback_player_auto_desc">ExoPlayer pro filmy a seriály · MPV pro anime</string>
-    <string name="playback_engine_exoplayer_desc">Nejlepší kompatibilita s aktuálními funkcemi Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Nuvio. Experimentální.</string>
+    <string name="playback_engine_exoplayer_desc">Nejlepší kompatibilita s aktuálními funkcemi Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Notflix. Experimentální.</string>
 
     <string name="video_section">Video</string>
     <string name="audio_autoplay_trailers">Automaticky přehrávat trailery</string>
@@ -924,7 +924,7 @@
     <string name="debrid_disconnect">Odpojit</string>
     <string name="debrid_device_auth_connected">%1$s je na tomto zařízení připojeno.</string>
     <string name="debrid_device_auth_starting">Spouštění bezpečného přihlášení...</string>
-    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Nuvio zadejte tento kód.</string>
+    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Notflix zadejte tento kód.</string>
     <string name="debrid_device_auth_waiting">Čekání na schválení...</string>
     <string name="debrid_device_auth_failed">Nepodařilo se spustit přihlášení.</string>
     <string name="debrid_device_auth_missing_configuration">Tento způsob přihlášení není v tomto buildu nastaven.</string>
@@ -1087,7 +1087,7 @@
     <string name="trakt_library_source_title">Zdroj knihovny</string>
     <string name="trakt_library_source_subtitle">Vyberte, kterou knihovnu použít pro ukládání a prohlížení vaší sbírky</string>
     <string name="trakt_library_source_dialog_title">Zdroj knihovny</string>
-    <string name="trakt_library_source_nuvio">Nuvio knihovna</string>
+    <string name="trakt_library_source_nuvio">Notflix knihovna</string>
     <string name="trakt_setting_off">Vypnuto</string>
     <string name="trakt_continue_watching_window">Okno Pokračovat ve sledování</string>
     <string name="trakt_continue_watching_subtitle">Historie Trakt zvažovaná pro pokračovat ve sledování</string>
@@ -1108,7 +1108,7 @@
     <string name="trakt_stat_watched_hours">Zhlédnuté hodiny</string>
     <string name="trakt_disconnect">Odpojit</string>
     <string name="trakt_disconnect_title">Odpojit Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Notflix.</string>
     <string name="trakt_cw_window_title">Okno Pokračovat ve sledování</string>
     <string name="trakt_cw_window_subtitle">Vyberte, kolik aktivity Trakt by se mělo objevit v pokračovat ve sledování.</string>
     <string name="trakt_all_history">Celá historie</string>
@@ -1163,7 +1163,7 @@
     <string name="profile_create_btn">Vytvořit</string>
     <string name="profile_delete">Smazat</string>
     <string name="profile_choose_avatar">Vybrat avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Notflix.</string>
     <string name="profile_avatar_focus_hint">Zaměřte avatara pro zobrazení jeho jména</string>
     <string name="profile_avatar_category_all">Vše</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -1267,7 +1267,7 @@
     <string name="debrid_not_cached">V této službě není uloženo v cache.</string>
     <string name="debrid_resolution_failed">Tento stream Debrid se nepodařilo získat.</string>
     <string name="p2p_consent_title">P2P streamování</string>
-    <string name="p2p_consent_body">Tento stream používá technologii peer-to-peer (P2P). Povolením P2P berete na vědomí a souhlasíte, že:\n\n\u2022 Vaše IP adresa bude viditelná pro ostatní peer v síti\n\u2022 Jste výhradně odpovědní za obsah, ke kterému přistupujete\n\u2022 Potvrzujete, že máte zákonné právo streamovat tento obsah ve vaší jurisdikci\n\u2022 Nuvio nehostuje, nedistribuuje ani nekontroluje žádný P2P obsah\n\u2022 Nuvio nenese žádnou odpovědnost za jakékoli právní důsledky vyplývající z vašeho použití P2P streamování\n\nTuto funkci používáte výhradně na vlastní riziko. P2P lze kdykoli zakázat v Nastavení.</string>
+    <string name="p2p_consent_body">Tento stream používá technologii peer-to-peer (P2P). Povolením P2P berete na vědomí a souhlasíte, že:\n\n\u2022 Vaše IP adresa bude viditelná pro ostatní peer v síti\n\u2022 Jste výhradně odpovědní za obsah, ke kterému přistupujete\n\u2022 Potvrzujete, že máte zákonné právo streamovat tento obsah ve vaší jurisdikci\n\u2022 Notflix nehostuje, nedistribuuje ani nekontroluje žádný P2P obsah\n\u2022 Notflix nenese žádnou odpovědnost za jakékoli právní důsledky vyplývající z vašeho použití P2P streamování\n\nTuto funkci používáte výhradně na vlastní riziko. P2P lze kdykoli zakázat v Nastavení.</string>
     <string name="p2p_consent_enable">Povolit P2P</string>
     <string name="p2p_consent_cancel">Zrušit</string>
     <string name="settings_p2p_title">P2P streamování</string>
@@ -1696,7 +1696,7 @@
     <string name="catalog_see_all_empty_title">Žádné položky nejsou k dispozici</string>
     <string name="catalog_see_all_empty_subtitle">Zkuste jiný katalog nebo to zkontrolujte později</string>
 
-    <string name="layout_selection_welcome">Vítejte v Nuvio</string>
+    <string name="layout_selection_welcome">Vítejte v Notflix</string>
     <string name="layout_selection_subtitle">Vyberte rozvržení domovské obrazovky</string>
     <string name="layout_selection_continue">Pokračovat</string>
 
@@ -1870,7 +1870,7 @@
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
     <string name="cd_qr_login">QR přihlašovací kód</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
 
     <string name="debug_signin_success">Úspěšně přihlášeno</string>
     <string name="debug_generate_description">Laděním generovaná %1$s položka #%2$d</string>
@@ -2010,7 +2010,7 @@
     <string name="collections_editor_tmdb_list_helper">Příklad: https://www.themoviedb.org/list/8504994 nebo 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID osoby</string>
     <string name="collections_editor_tmdb_person_helper">Příklad: https://www.themoviedb.org/person/31-tom-hanks nebo 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Zobrazuje se jako název řádku/karty. Pokud je prázdné, Nuvio jej vytvoří ze zdroje.</string>
+    <string name="collections_editor_tmdb_title_helper">Zobrazuje se jako název řádku/karty. Pokud je prázdné, Notflix jej vytvoří ze zdroje.</string>
     <string name="collections_editor_tmdb_quick_genres">Rychlé žánry</string>
     <string name="collections_editor_tmdb_quick_languages">Rychlé jazyky</string>
     <string name="collections_editor_tmdb_quick_countries">Rychlé země</string>

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">দেখা চালিয়ে যান</string>
     <string name="type_movie">মুভি</string>
     <string name="type_movies">সিনেমা</string>
@@ -97,7 +97,7 @@
     <string name="web_import_invalid_json">ভুল JSON</string>
     <string name="home_no_addons">কোনো অ্যাডন ইনস্টল করা নেই। শুরু করতে একটি যোগ করুন।</string>
     <string name="home_no_catalog_addons">কোনো ক্যাটালগ অ্যাডন ইনস্টল করা নেই। কন্টেন্ট দেখতে একটি ক্যাটালগ অ্যাডন ইনস্টল করুন।</string>
-    <string name="auth_notice_nuvio_logged_out">আপনি Nuvio থেকে সাইন আউট হয়েছেন। অনুগ্রহ করে আবার সাইন ইন করুন।</string>
+    <string name="auth_notice_nuvio_logged_out">আপনি Notflix থেকে সাইন আউট হয়েছেন। অনুগ্রহ করে আবার সাইন ইন করুন।</string>
     <string name="auth_notice_trakt_logged_out">আপনি Trakt থেকে সাইন আউট হয়েছেন। অনুগ্রহ করে আবার কানেক্ট করুন।</string>
     <string name="error_generic">একটি সমস্যা হয়েছে</string>
     <string name="action_retry">আবার চেষ্টা করুন</string>
@@ -339,13 +339,13 @@
     <string name="appearance_settings_style">সেটিংস স্টাইল</string>
     <string name="appearance_settings_style_subtitle">সেটিংস স্ক্রিনগুলো কীভাবে দেখানো হবে তা বেছে নিন</string>
     <string name="appearance_launcher_artwork">লঞ্চার আর্টওয়ার্ক</string>
-    <string name="appearance_launcher_artwork_subtitle">টিভির হোম স্ক্রিনে Nuvio কীভাবে দেখাবে তা বেছে নিন</string>
+    <string name="appearance_launcher_artwork_subtitle">টিভির হোম স্ক্রিনে Notflix কীভাবে দেখাবে তা বেছে নিন</string>
     <string name="appearance_app_icon_and_banner">অ্যাপ আইকন এবং ব্যানার</string>
     <string name="appearance_app_icon_and_banner_subtitle">অ্যাপ আইকন এবং ব্যানার পরিবর্তন করুন</string>
     <string name="appearance_app_icon_picker_title">অ্যাপ আইকন এবং ব্যানার বেছে নিন</string>
     <string name="appearance_app_icon_picker_subtitle">প্রতিটি স্টাইলের সাথে একটি মানানসই স্কয়ার আইকন এবং টিভি ব্যানার রয়েছে</string>
     <string name="appearance_app_icon_confirmation_title">অ্যাপ আইকন পরিবর্তন করবেন?</string>
-    <string name="appearance_app_icon_confirmation_message">%1$s-এ পরিবর্তন করলে Nuvio বন্ধ হয়ে যাবে। টিভি ব্যানার আপডেট হওয়ার আগে ডিভাইসটি রিস্টার্ট করার প্রয়োজন হতে পারে। চালিয়ে যেতে OK সিলেক্ট করুন।</string>
+    <string name="appearance_app_icon_confirmation_message">%1$s-এ পরিবর্তন করলে Notflix বন্ধ হয়ে যাবে। টিভি ব্যানার আপডেট হওয়ার আগে ডিভাইসটি রিস্টার্ট করার প্রয়োজন হতে পারে। চালিয়ে যেতে OK সিলেক্ট করুন।</string>
     <string name="appearance_app_icon_change_failed">আইকন এবং ব্যানার পরিবর্তন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
     <string name="appearance_app_icon_original">অরিজিনাল</string>
     <string name="appearance_app_icon_arctic_blue">আর্কটিক ব্লু</string>
@@ -379,7 +379,7 @@
     <string name="update_channel_beta_description">প্রারম্ভিক আপডেটে বাগ থাকতে পারে, ফিচারগুলি ভাঙতে পারে বা অপ্রত্যাশিতভাবে আচরণ করতে পারে।</string>
     <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
     <string name="about_privacy_policy_subtitle">আমাদের প্রাইভেসি পলিসি দেখুন</string>
-    <string name="support_nuvio_name">Nuvio-কে সাপোর্ট করুন</string>
+    <string name="support_nuvio_name">Notflix-কে সাপোর্ট করুন</string>
     <string name="about_supporters_contributors_subtitle">উন্মুক্ত স্বীকৃতি এবং প্রকল্প ক্রেডিট</string>
     <string name="about_licenses_attributions">লাইসেন্স এবং অ্যাট্রিবিউশন</string>
     <string name="about_licenses_attributions_subtitle">ডেটা সোর্স, স্বীকৃতি, এবং প্ল্যাটফর্ম লাইসেন্স</string>
@@ -428,7 +428,7 @@
     <string name="tracking_accounts_title">অ্যাকাউন্ট</string>
     <string name="tracking_accounts_subtitle">ট্র্যাকিং সার্ভিস কানেক্ট এবং ম্যানেজ করুন</string>
     <string name="tracking_sources_title">সোর্স</string>
-    <string name="tracking_sources_subtitle">Nuvio কোথা থেকে আপনার লাইব্রেরি এবং দেখার প্রোগ্রেস পড়বে তা বেছে নিন। কানেক্ট করা প্রতিটি সার্ভিসে প্লেব্যাক স্ক্রোবল করা হয়।</string>
+    <string name="tracking_sources_subtitle">Notflix কোথা থেকে আপনার লাইব্রেরি এবং দেখার প্রোগ্রেস পড়বে তা বেছে নিন। কানেক্ট করা প্রতিটি সার্ভিসে প্লেব্যাক স্ক্রোবল করা হয়।</string>
     <string name="tracking_trakt_features_title">Trakt ফিচার</string>
     <string name="tracking_trakt_features_subtitle">Trakt-এর নির্দিষ্ট হিস্ট্রি, রিভিউ এবং রিকমেন্ডেশন</string>
     <string name="tracking_simkl_features_title">Simkl ফিচার</string>
@@ -446,7 +446,7 @@
     <string name="tracking_finish_connection">সংযোগ অনুমোদন শেষ করুন</string>
     <string name="tracking_connecting_provider">%1$s কানেকশন শুরু করা হচ্ছে…</string>
     <string name="tracking_watch_progress_dialog_subtitle">পুনরায় প্লেব্যাক ও দেখা চালিয়ে যাওয়ার জন্য কোনো সার্ভিস ব্যবহার করা হবে তা বাছুন। প্রতিটি সংযুক্ত সার্ভিসের জন্য স্ক্রবলিং সক্রিয় থাকবে।</string>
-    <string name="tracking_library_source_dialog_subtitle">লাইব্রেরির জন্য Nuvio কোনো সার্ভিস ব্যবহার করবে তা বাছুন। প্রতিটি সংযুক্ত সার্ভিসে প্লেব্যাক স্ক্রবল হবে।</string>
+    <string name="tracking_library_source_dialog_subtitle">লাইব্রেরির জন্য Notflix কোনো সার্ভিস ব্যবহার করবে তা বাছুন। প্রতিটি সংযুক্ত সার্ভিসে প্লেব্যাক স্ক্রবল হবে।</string>
     <string name="tracking_trakt_progress_required">Trakt যখন ওয়াচ প্রগ্রেস সোর্স হয় তখন পাওয়া যায়</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -454,7 +454,7 @@
     <string name="settings_advanced_subtitle">পারফরম্যান্স, নেভিগেশন, ক্যাশে এবং ডায়াগনস্টিকস</string>
     <string name="experience_mode_essential">এসেনশিয়াল</string>
     <string name="experience_mode_advanced">উন্নত</string>
-    <string name="experience_mode_choose_title">আপনার Nuvio এক্সপেরিয়েন্স বেছে নিন</string>
+    <string name="experience_mode_choose_title">আপনার Notflix এক্সপেরিয়েন্স বেছে নিন</string>
     <string name="experience_mode_choose_subtitle">সহজভাবে শুরু করুন বা প্রতিটি কাস্টমাইজেশন আনলক করুন। আপনি যেকোনো সময় সুইচ করতে পারবেন।</string>
     <string name="experience_mode_essential_card_subtitle">ফোকাসড সেটআপ, অ্যাডন, প্লেব্যাক বেসিক, Trakt এবং অ্যাকাউন্ট সেটিংস।</string>
     <string name="experience_mode_advanced_card_subtitle">সম্পূর্ণ সেটিংস, লেআউট কন্ট্রোল, ক্যাটালগ অর্ডার, কালেকশন, প্লাগইন এবং ডায়াগনস্টিকস।</string>
@@ -556,8 +556,8 @@
     <string name="advanced_section_dv_diagnostics">DV ডায়াগনস্টিকস</string>
     <string name="advanced_fast_horizontal_navigation">ফাস্ট হরাইজন্টাল নেভিগেশন</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">রিপিট থ্রটলিং চালু রেখে রো-তে D-pad রিপিট স্পিড বাড়ান।</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio ফোকাস স্ক্রোলিং</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Nuvio-এর কাস্টম গ্লোবাল ফোকাস স্ক্রোল অ্যানিমেশন এবং পজিশনিং ব্যবহার করুন।</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix ফোকাস স্ক্রোলিং</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Notflix-এর কাস্টম গ্লোবাল ফোকাস স্ক্রোল অ্যানিমেশন এবং পজিশনিং ব্যবহার করুন।</string>
     <string name="advanced_rgb565">RGB565 ইমেজ ডিকোডিং</string>
     <string name="advanced_rgb565_subtitle">উপযুক্ত ওপেক ইমেজের জন্য লোয়ার-মেমোরি ১৬-বিট কালার ব্যবহার করুন। এটি পরিবর্তন করলে অ্যাপটি রিস্টার্ট হবে।</string>
     <string name="advanced_compose_highlighter">কম্পোজ হাইলাইটার</string>
@@ -593,8 +593,8 @@
     <string name="action_back">পিছনে</string>
     <string name="action_close">বন্ধ করুন</string>
     <string name="supporters_contributors_back_button">বিস্তারিত বিবরণে ফিরে যান</string>
-    <string name="supporter_membership_title">Nuvio সাপোর্টার মেম্বারশিপ</string>
-    <string name="supporter_membership_description">Nuvio-কে সাপোর্ট করলে পরিকাঠামো এবং চলমান উন্নয়নের খরচ মেটাতে সাহায্য হয় এবং মূল অভিজ্ঞতা সবার জন্য বিনামূল্যে রাখা যায়।</string>
+    <string name="supporter_membership_title">Notflix সাপোর্টার মেম্বারশিপ</string>
+    <string name="supporter_membership_description">Notflix-কে সাপোর্ট করলে পরিকাঠামো এবং চলমান উন্নয়নের খরচ মেটাতে সাহায্য হয় এবং মূল অভিজ্ঞতা সবার জন্য বিনামূল্যে রাখা যায়।</string>
     <string name="supporter_membership_view">মেম্বারশিপ দেখুন</string>
     <string name="supporter_membership_manage">মেম্বারশিপ ম্যানেজ করুন</string>
     <string name="supporter_membership_refresh">রিফ্রেশ</string>
@@ -607,7 +607,7 @@
     <string name="supporter_membership_tier_supporter">সমর্থক</string>
     <string name="supporter_membership_tier_supporter_plus">সাপোর্টার প্লাস</string>
     <string name="supporter_membership_connected_title">Patreon সংযুক্ত আছে</string>
-    <string name="supporter_membership_connected_description">এই Patreon অ্যাকাউন্টে কোনো সক্রিয় Nuvio স্তর পাওয়া যায়নি। উপলব্ধ বিকল্পগুলো দেখুন বা আপনার Patreon মেম্বারশিপ পরিবর্তন করার পরে রিফ্রেশ করুন।</string>
+    <string name="supporter_membership_connected_description">এই Patreon অ্যাকাউন্টে কোনো সক্রিয় Notflix স্তর পাওয়া যায়নি। উপলব্ধ বিকল্পগুলো দেখুন বা আপনার Patreon মেম্বারশিপ পরিবর্তন করার পরে রিফ্রেশ করুন।</string>
     <string name="supporter_membership_scan_support">মেম্বারশিপ দেখতে স্ক্যান করুন</string>
     <string name="supporter_membership_scan_support_description">আপনার ফোনে সাপোর্টার মেম্বারশিপ পেজটি খুলুন।</string>
     <string name="supporter_membership_scan_manage">মেম্বারশিপ ম্যানেজ করতে স্ক্যান করুন</string>
@@ -621,13 +621,13 @@
     <string name="supporters_error_title">সমর্থকদের লোড করা যায়নি</string>
     <string name="supporters_level_supporter">সমর্থক</string>
     <string name="supporters_level_supporter_plus">সাপোর্টার+</string>
-    <string name="supporters_since">%1$s থেকে Nuvio-কে সমর্থন করছেন</string>
-    <string name="supporters_since_unknown">গর্বের সাথে Nuvio-কে সমর্থন করছেন</string>
+    <string name="supporters_since">%1$s থেকে Notflix-কে সমর্থন করছেন</string>
+    <string name="supporters_since_unknown">গর্বের সাথে Notflix-কে সমর্থন করছেন</string>
     <string name="supporters_open_donations">সাপোর্ট পেজ খুলুন</string>
     <string name="sponsors_loading">স্পন্সরদের লোড করা হচ্ছে…</string>
     <string name="sponsors_empty">এখনও কোনো স্পন্সর পাওয়া যায়নি।</string>
     <string name="sponsors_error_title">স্পন্সরদের লোড করা যায়নি</string>
-    <string name="sponsors_detail_copy">স্পন্সররা ডেভেলপমেন্টের বিভিন্ন অংশে সাপোর্টের মাধ্যমে Nuvio-কে এগিয়ে নিতে সাহায্য করেন।</string>
+    <string name="sponsors_detail_copy">স্পন্সররা ডেভেলপমেন্টের বিভিন্ন অংশে সাপোর্টের মাধ্যমে Notflix-কে এগিয়ে নিতে সাহায্য করেন।</string>
     <string name="sponsors_channel_unavailable">স্পন্সর চ্যানেল অ্যাভেইলেবল নয়।</string>
     <string name="sponsors_open_channel">স্পন্সর চ্যানেল খুলুন</string>
     <string name="contributors_loading">GitHub কন্ট্রিবিউটরদের লোড করা হচ্ছে…</string>
@@ -715,8 +715,8 @@
     <string name="playback_player_ask_desc">প্রতিবার প্লেয়ার বেছে নিন</string>
     <string name="playback_player_auto">অটো (কন্টেন্টের জন্য সেরা)</string>
     <string name="playback_player_auto_desc">মুভি এবং টিভি শোর জন্য ExoPlayer · অ্যানিমের জন্য MPV</string>
-    <string name="playback_engine_exoplayer_desc">বর্তমান Nuvio ফিচারের সাথে সেরা কম্প্যাটিবিলিটি।</string>
-    <string name="playback_engine_mvplayer_desc">Nuvio OSD কন্ট্রোলের সাথে libmpv ব্যবহার করে। পরীক্ষামূলক।</string>
+    <string name="playback_engine_exoplayer_desc">বর্তমান Notflix ফিচারের সাথে সেরা কম্প্যাটিবিলিটি।</string>
+    <string name="playback_engine_mvplayer_desc">Notflix OSD কন্ট্রোলের সাথে libmpv ব্যবহার করে। পরীক্ষামূলক।</string>
     <string name="video_section">ভিডিও</string>
     <string name="playback_true_black_letterbox">ট্রু ব্ল্যাক বার</string>
     <string name="playback_true_black_letterbox_sub">ছবির চারপাশের বারগুলোকে আনপেইন্টেড রাখুন যাতে HDR ট্রু ব্ল্যাক থাকে। যদি বারগুলোতে একটি উজ্জ্বল রেখা দেখা যায় তবে এটি বন্ধ রাখুন।</string>
@@ -1129,7 +1129,7 @@
     <string name="debrid_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
     <string name="debrid_device_auth_connected">%1$s এই ডিভাইসে সংযুক্ত আছে।</string>
     <string name="debrid_device_auth_starting">নিরাপদ সাইন ইন শুরু হচ্ছে…</string>
-    <string name="debrid_device_auth_instructions">Nuvio-কে অনুমোদন দিতে কিউআর স্ক্যান করুন এবং এই কোডটি লিখুন।</string>
+    <string name="debrid_device_auth_instructions">Notflix-কে অনুমোদন দিতে কিউআর স্ক্যান করুন এবং এই কোডটি লিখুন।</string>
     <string name="debrid_device_auth_waiting">অনুমোদনের অপেক্ষায়…</string>
     <string name="debrid_device_auth_failed">সাইন ইন শুরু করা যায়নি।</string>
     <string name="debrid_device_auth_missing_configuration">এই সাইন ইন পদ্ধতিটি এই বিল্ডে কনফিগার করা নেই।</string>
@@ -1282,9 +1282,9 @@
     <string name="trakt_watch_progress_dialog_title">ওয়াচ প্রগ্রেস</string>
     <string name="trakt_watch_progress_source_nuvio">Nuvio সিঙ্ক</string>
     <string name="trakt_library_source_title">লাইব্রেরি সোর্স</string>
-    <string name="trakt_library_source_subtitle">Nuvio আপনার লাইব্রেরির জন্য কোনো সোর্সটি পড়বে তা বাছুন</string>
+    <string name="trakt_library_source_subtitle">Notflix আপনার লাইব্রেরির জন্য কোনো সোর্সটি পড়বে তা বাছুন</string>
     <string name="trakt_library_source_dialog_title">লাইব্রেরি সোর্স</string>
-    <string name="trakt_library_source_nuvio">Nuvio লাইব্রেরি</string>
+    <string name="trakt_library_source_nuvio">Notflix লাইব্রেরি</string>
     <string name="trakt_setting_off">বন্ধ</string>
     <string name="trakt_continue_watching_window">\'Continue Watching\' উইন্ডো</string>
     <string name="trakt_continue_watching_subtitle">Trakt হিস্ট্রি দেখা চালিয়ে যাওয়ার জন্য বিবেচনা করা হয়</string>
@@ -1306,7 +1306,7 @@
     <string name="trakt_stat_watched_hours">দেখার সময় (ঘণ্টা)</string>
     <string name="trakt_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
     <string name="trakt_disconnect_title">Trakt ডিসকানেক্ট করবেন?</string>
-    <string name="trakt_disconnect_subtitle">এটি Nuvio থেকে আপনার Trakt অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করবে।</string>
+    <string name="trakt_disconnect_subtitle">এটি Notflix থেকে আপনার Trakt অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করবে।</string>
     <string name="trakt_cw_window_title">\'Continue Watching\' উইন্ডো</string>
     <string name="trakt_cw_window_subtitle">Trakt অ্যাক্টিভিটি কতটা দেখা যাবে তা বাছুন।</string>
     <string name="trakt_all_history">সমস্ত হিস্ট্রি</string>
@@ -1366,11 +1366,11 @@
     <string name="profile_create_btn">তৈরি করুন</string>
     <string name="profile_delete">মুছুন</string>
     <string name="profile_choose_avatar">একটি অ্যাভাটার বাছুন</string>
-    <string name="profile_custom_avatar_web_panel_note">Nuvio ওয়েব প্যানেল থেকে কাস্টম অ্যাভাটার ইউআরএল কনফিগার করা যাবে।</string>
+    <string name="profile_custom_avatar_web_panel_note">Notflix ওয়েব প্যানেল থেকে কাস্টম অ্যাভাটার ইউআরএল কনফিগার করা যাবে।</string>
     <string name="profile_editor_tab_avatar">অ্যাভাটার</string>
     <string name="profile_editor_tab_background">ব্যাকগ্রাউন্ড</string>
     <string name="profile_choose_background">প্রোফাইল ব্যাকগ্রাউন্ড বাছুন</string>
-    <string name="profile_background_member_note">কাস্টম ব্যাকগ্রাউন্ড ইউআরএল Nuvio ওয়েব প্যানেল থেকে কনফিগার করা যেতে পারে।</string>
+    <string name="profile_background_member_note">কাস্টম ব্যাকগ্রাউন্ড ইউআরএল Notflix ওয়েব প্যানেল থেকে কনফিগার করা যেতে পারে।</string>
     <string name="profile_background_normal">স্বাভাবিক</string>
     <string name="profile_background_custom">কাস্টম</string>
     <string name="profile_avatar_focus_hint">নাম দেখতে একটি অ্যাভাটারের উপর ফোকাস করুন</string>
@@ -1502,8 +1502,8 @@
 • আপনার IP অ্যাড্রেস নেটওয়ার্কের অন্যান্য পিয়ারদের কাছে দৃশ্যমান হবে
 • আপনি যে কন্টেন্ট অ্যাক্সেস করছেন তার জন্য আপনি সম্পূর্ণভাবে দায়ী
 • আপনার অঞ্চলে এই কন্টেন্ট স্ট্রিম করার আইনগত অধিকার আপনার রয়েছে
-• Nuvio কোনো P2P কন্টেন্ট হোস্ট, বিতরণ বা নিয়ন্ত্রণ করে না
-• P2P স্ট্রিমিং ব্যবহারের ফলে সৃষ্ট কোনো আইনি পরিণতির দায় Nuvio বহন করে না
+• Notflix কোনো P2P কন্টেন্ট হোস্ট, বিতরণ বা নিয়ন্ত্রণ করে না
+• P2P স্ট্রিমিং ব্যবহারের ফলে সৃষ্ট কোনো আইনি পরিণতির দায় Notflix বহন করে না
 
 আপনি সম্পূর্ণ নিজ ঝুঁকিতে এই ফিচারটি ব্যবহার করছেন। সেটিংস থেকে যেকোনো সময় P2P বন্ধ করা যাবে।</string>
     <string name="p2p_consent_enable">P2P চালু করুন</string>
@@ -2005,7 +2005,7 @@
     <string name="catalog_see_all_from">%1$s থেকে</string>
     <string name="catalog_see_all_empty_title">কোনো আইটেম উপলব্ধ নেই</string>
     <string name="catalog_see_all_empty_subtitle">ভিন্ন একটি ক্যাটালগ চেষ্টা করুন বা পরে আবার দেখুন</string>
-    <string name="layout_selection_welcome">Nuvio-তে স্বাগতম</string>
+    <string name="layout_selection_welcome">Notflix-তে স্বাগতম</string>
     <string name="layout_selection_subtitle">আপনার হোম স্ক্রিন লেআউট বেছে নিন</string>
     <string name="layout_selection_continue">চালিয়ে যান</string>
     <string name="update_title">অ্যাপ আপডেট</string>
@@ -2137,7 +2137,7 @@
     <string name="cd_expand">%1$s সম্প্রসারিত করুন</string>
     <string name="cd_collapse">%1$s কোল্যাপ্স করুন</string>
     <string name="cd_qr_login">QR লগইন কোড</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
     <string name="debug_signin_success">সফলভাবে সাইন ইন হয়েছে</string>
     <string name="debug_generate_description">ডিবাগ-জেনারেটেড %1$s আইটেম #%2$d</string>
     <string name="debug_generate_result_failed">ব্যর্থ: %1$s</string>
@@ -2273,7 +2273,7 @@
     <string name="collections_editor_tmdb_list_helper">উদাহরণ: https://www.themoviedb.org/list/8504994 বা 8504994।</string>
     <string name="collections_editor_tmdb_person_id">ব্যক্তি আইডি</string>
     <string name="collections_editor_tmdb_person_helper">উদাহরণ: https://www.themoviedb.org/person/31-tom-hanks অথবা 31।</string>
-    <string name="collections_editor_tmdb_title_helper">সারি/ট্যাবের নাম হিসেবে দেখানো হয়। ফাঁকা থাকলে, Nuvio সোর্স থেকে একটি তৈরি করে।</string>
+    <string name="collections_editor_tmdb_title_helper">সারি/ট্যাবের নাম হিসেবে দেখানো হয়। ফাঁকা থাকলে, Notflix সোর্স থেকে একটি তৈরি করে।</string>
     <string name="collections_editor_tmdb_quick_genres">কুইক জনরা</string>
     <string name="collections_editor_tmdb_quick_languages">কুইক ভাষা</string>
     <string name="collections_editor_tmdb_quick_countries">কুইক দেশ</string>
@@ -2527,9 +2527,9 @@
     <string name="simkl_visit">Simkl দেখুন</string>
     <string name="simkl_sync_info_action">কিভাবে সিঙ্কিং কাজ করে</string>
     <string name="simkl_sync_info_title">কিভাবে Simkl সিঙ্কিং কাজ করে</string>
-    <string name="simkl_sync_info_description">Nuvio স্বয়ংক্রিয়ভাবে প্রতি %1$d মিনিটে একবার Simkl চেক করে। অন্য অ্যাপ বা Simkl ওয়েবসাইটের মাধ্যমে করা পরিবর্তনগুলো প্রদর্শিত হতে অনেক সময় নিতে পারে।</string>
+    <string name="simkl_sync_info_description">Notflix স্বয়ংক্রিয়ভাবে প্রতি %1$d মিনিটে একবার Simkl চেক করে। অন্য অ্যাপ বা Simkl ওয়েবসাইটের মাধ্যমে করা পরিবর্তনগুলো প্রদর্শিত হতে অনেক সময় নিতে পারে।</string>
     <string name="simkl_sync_info_activity">প্রতিটি রিফ্রেশ প্রথমে পরীক্ষা করে যে Simkl কোনো পরিবর্তনের রিপোর্ট করে কিনা এবং শুধুমাত্র আপডেটগুলি ডাউনলোড করে। এটি Simkl-এর API নিয়মগুলি অনুসরণ করে, অপ্রয়োজনীয় ডেটা ব্যবহার হ্রাস করে এবং পরিষেবাটিকে স্থিতিশীল রাখতে সহায়তা করে।</string>
-    <string name="simkl_sync_info_manual">Nuvio-তে করা পরিবর্তনগুলো অবিলম্বে Simkl-এ পাঠানো হয়। যখনই আপনি চান Nuvio রিমোট চেঞ্জগুলো দ্রুত চেক করুক, তখনই \'এখন সিঙ্ক করুন\' ব্যবহার করুন।</string>
+    <string name="simkl_sync_info_manual">Notflix-তে করা পরিবর্তনগুলো অবিলম্বে Simkl-এ পাঠানো হয়। যখনই আপনি চান Notflix রিমোট চেঞ্জগুলো দ্রুত চেক করুক, তখনই \'এখন সিঙ্ক করুন\' ব্যবহার করুন।</string>
     <string name="simkl_sync_info_library_statuses">Simkl-এর \'On Hold\' বা \'Dropped\' লিস্টে রাখা শোগুলো \'Continue Watching\' থেকে হাইড করা থাকে। ওই লিস্টগুলোর যেকোনো একটিতে থাকা পর্যন্ত এগুলো হাইড করা থাকবে।</string>
     <string name="simkl_sync_info_docs">Simkl সিঙ্ক গাইড পড়ুন</string>
     <string name="error_open_browser_failed">ব্রাউজার খুলতে ব্যর্থ</string>
@@ -2865,7 +2865,7 @@
     <string name="about_update_auto_install_notice_title">স্বয়ংক্রিয় আপডেটের পর নোটিফিকেশন দিন</string>
     <string name="about_update_auto_install_notice_subtitle">অ্যাপটি নিজে নিজে আপডেট হওয়ার পর পরবর্তী চালুর সময় একটি ব্যানার দেখান</string>
     <string name="playback_release_decoder_on_background">ব্যাকগ্রাউন্ডে ডিকোডার ছেড়ে দিন</string>
-    <string name="playback_release_decoder_on_background_sub">Nuvio ব্যাকগ্রাউন্ডে গেলে ভিডিও ডিকোডার মুক্ত করুন। অ্যাপে ফিরে আসার পর ডিকোডার এরর দিয়ে প্লেব্যাক ব্যর্থ হলে এটি চালু করুন। ফিরে আসার পর প্লেয়ারটি পুনরায় লোড হবে, স্ক্রিনসেভারের পরেও</string>
+    <string name="playback_release_decoder_on_background_sub">Notflix ব্যাকগ্রাউন্ডে গেলে ভিডিও ডিকোডার মুক্ত করুন। অ্যাপে ফিরে আসার পর ডিকোডার এরর দিয়ে প্লেব্যাক ব্যর্থ হলে এটি চালু করুন। ফিরে আসার পর প্লেয়ারটি পুনরায় লোড হবে, স্ক্রিনসেভারের পরেও</string>
     <string name="playback_exo_chapters_title">চ্যাপ্টার দেখান</string>
     <string name="playback_exo_chapters_sub">প্রগ্রেস বারে চিহ্নিত করতে এবং সেগুলোর মধ্যে স্কিপ করতে MKV ফাইলের চ্যাপ্টারগুলো পড়ুন।</string>
     <string name="audio_night_mode">নাইট মোড</string>

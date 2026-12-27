@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Klasör: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Kayıtları buraya kaydet"</string>
     <string name="iptv_drive_folder_make">"＋  Yeni klasör \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"Nuvio Kayıtları"</string>
+    <string name="iptv_drive_folder_default_name">"Notflix Kayıtları"</string>
     <string name="iptv_drive_folder_up">"‹  Geri"</string>
     <string name="iptv_drive_folder_cant_write">"Bu kutu uygulamanın bu klasöre kaydetmesine izin vermiyor. Başka bir klasör ya da başka bir sürücü dene. NTFS bir sürücünün exFAT olarak biçimlendirilmesi gerekebilir."</string>
     <string name="iptv_drive_folder_access_title">"Sürücülere erişime izin ver"</string>

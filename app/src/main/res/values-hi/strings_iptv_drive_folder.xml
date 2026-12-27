@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">फ़ोल्डर: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  रिकॉर्डिंग यहाँ सहेजें</string>
     <string name="iptv_drive_folder_make">＋  नया फ़ोल्डर \\\"%1$s\\\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio रिकॉर्डिंग</string>
+    <string name="iptv_drive_folder_default_name">Notflix रिकॉर्डिंग</string>
     <string name="iptv_drive_folder_up">‹  बैक</string>
     <string name="iptv_drive_folder_cant_write">यह बॉक्स ऐप को इस फ़ोल्डर में सहेजने नहीं देता। दूसरा फ़ोल्डर, या दूसरी ड्राइव आज़माएँ। NTFS ड्राइव को exFAT के रूप में फ़ॉर्मेट करना पड़ सकता है।</string>
     <string name="iptv_drive_folder_access_title">ड्राइव तक पहुँच की अनुमति दें</string>

@@ -124,9 +124,9 @@
     <string name="usenet_sources_save_error">Usenet kaynakları yüklenemedi veya kaydedilemedi. Aygıt depolamasını kontrol edip tekrar deneyin.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">Arama/API User-Agent</string>
-    <string name="usenet_search_user_agent_description">Nuvio\'nun indeksleyici aramaları, özellik denetimleri ve bağlantı testlerinde kendini nasıl adlandırdığı. Yalnızca bir indeksleyici farklı bir tane isterse değiştirin.</string>
+    <string name="usenet_search_user_agent_description">Notflix\'nun indeksleyici aramaları, özellik denetimleri ve bağlantı testlerinde kendini nasıl adlandırdığı. Yalnızca bir indeksleyici farklı bir tane isterse değiştirin.</string>
     <string name="usenet_download_user_agent">NZB indirme User-Agent</string>
-    <string name="usenet_download_user_agent_description">Nuvio\'nun NZB indirirken (grab) kendini nasıl adlandırdığı. Bir eklentinin kendi User-Agent\'ı önceliklidir. Yalnızca bir indeksleyici farklı bir tane isterse değiştirin.</string>
+    <string name="usenet_download_user_agent_description">Notflix\'nun NZB indirirken (grab) kendini nasıl adlandırdığı. Bir eklentinin kendi User-Agent\'ı önceliklidir. Yalnızca bir indeksleyici farklı bir tane isterse değiştirin.</string>
     <string name="usenet_user_agent_default">%1$s (varsayılan)</string>
     <string name="usenet_user_agent_invalid">Tek satırda düz metin kullanın, en fazla 256 karakter.</string>
     <string name="usenet_user_agent_reset">Varsayılana sıfırla</string>

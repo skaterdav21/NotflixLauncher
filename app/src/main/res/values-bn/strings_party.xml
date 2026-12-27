@@ -73,7 +73,7 @@
     <string name="party_share_unavailable">এই স্ট্রিমটি শেয়ার করা যাবে না।</string>
     <string name="party_shared_by">শেয়ার করেছেন %1$s</string>
     <string name="party_invite_scan">যোগ দিতে ফোন দিয়ে স্ক্যান করুন</string>
-    <string name="party_invite_share">অথবা কোডটি শেয়ার করুন। বন্ধুরা যেকোনো Nuvio অ্যাপের ওয়াচ পার্টিতে এটি লিখতে পারবেন।</string>
+    <string name="party_invite_share">অথবা কোডটি শেয়ার করুন। বন্ধুরা যেকোনো Notflix অ্যাপের ওয়াচ পার্টিতে এটি লিখতে পারবেন।</string>
     <string name="party_invite_qr">ওয়াচ পার্টি আমন্ত্রণের QR কোড</string>
     <string name="party_phone_chat_note">চ্যাট করতে আপনার ফোনে এই প্রোফাইল দিয়ে ওয়াচ পার্টি খুলুন।</string>
 </resources>

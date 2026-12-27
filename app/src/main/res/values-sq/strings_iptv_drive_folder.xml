@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">Dosja: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  Ruaj regjistrimet këtu</string>
     <string name="iptv_drive_folder_make">＋  Dosje e re \\\"%1$s\\\"</string>
-    <string name="iptv_drive_folder_default_name">Regjistrimet Nuvio</string>
+    <string name="iptv_drive_folder_default_name">Regjistrimet Notflix</string>
     <string name="iptv_drive_folder_up">‹  Kthehu</string>
     <string name="iptv_drive_folder_cant_write">Kjo kuti nuk e lë aplikacionin të ruajë në këtë dosje. Provo një dosje tjetër ose një disk tjetër. Një disk NTFS mund të ketë nevojë të formatohet si exFAT.</string>
     <string name="iptv_drive_folder_access_title">Lejo qasjen te disqet</string>

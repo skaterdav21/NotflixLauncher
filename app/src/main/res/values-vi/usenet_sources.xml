@@ -133,9 +133,9 @@
     <string name="usenet_sources_save_error">Không thể tải hoặc lưu các nguồn Usenet. Vui lòng kiểm tra dung lượng lưu trữ của thiết bị rồi thử lại.</string>
     <string name="usenet_user_agent">Tác nhân người dùng</string>
     <string name="usenet_search_user_agent">Tác nhân người dùng cho tìm kiếm/API</string>
-    <string name="usenet_search_user_agent_description">Cách Nuvio tự định danh khi tìm kiếm trên trình chỉ mục, kiểm tra tính năng và thử kết nối. Chỉ thay đổi nếu trình chỉ mục yêu cầu giá trị khác.</string>
+    <string name="usenet_search_user_agent_description">Cách Notflix tự định danh khi tìm kiếm trên trình chỉ mục, kiểm tra tính năng và thử kết nối. Chỉ thay đổi nếu trình chỉ mục yêu cầu giá trị khác.</string>
     <string name="usenet_download_user_agent">Tác nhân người dùng tải xuống NZB</string>
-    <string name="usenet_download_user_agent_description">Cách Nuvio tự định danh khi tải xuống NZB (lượt lấy). Tác nhân người dùng riêng của tiện ích sẽ được ưu tiên hơn. Chỉ thay đổi nếu trình chỉ mục yêu cầu giá trị khác.</string>
+    <string name="usenet_download_user_agent_description">Cách Notflix tự định danh khi tải xuống NZB (lượt lấy). Tác nhân người dùng riêng của tiện ích sẽ được ưu tiên hơn. Chỉ thay đổi nếu trình chỉ mục yêu cầu giá trị khác.</string>
     <string name="usenet_user_agent_default">%1$s (mặc định)</string>
     <string name="usenet_user_agent_invalid">Sử dụng văn bản thuần trên một dòng, tối đa 256 ký tự.</string>
     <string name="usenet_user_agent_reset">Đặt lại mặc định</string>

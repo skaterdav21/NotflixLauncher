@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">Mappe: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  Lagre opptak her</string>
     <string name="iptv_drive_folder_make">＋  Ny mappe \"%1$s\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio-opptak</string>
+    <string name="iptv_drive_folder_default_name">Notflix-opptak</string>
     <string name="iptv_drive_folder_up">‹  Tilbake</string>
     <string name="iptv_drive_folder_cant_write">Denne boksen lar ikke appen lagre i denne mappen. Prøv en annen mappe eller en annen stasjon. En NTFS-stasjon må kanskje formateres som exFAT.</string>
     <string name="iptv_drive_folder_access_title">Tillat tilgang til stasjoner</string>

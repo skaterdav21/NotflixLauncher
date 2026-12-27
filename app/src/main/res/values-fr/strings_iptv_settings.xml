@@ -9,7 +9,7 @@
     <string name="iptv_settings_playback">"Lecture"</string>
     <string name="iptv_settings_on_demand">"À la demande"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Films et séries de votre fournisseur"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Comment la TV en direct apparaît dans le reste de Nuvio"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Comment la TV en direct apparaît dans le reste de Notflix"</string>
     <string name="iptv_settings_integration">"Intégration"</string>
     <string name="iptv_settings_always">"Toujours"</string>
     <string name="iptv_settings_with_player_controls">"Avec les commandes du lecteur"</string>
@@ -362,15 +362,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Effacer les affiches et infos des programmes ?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"La TV en direct oublie toutes les affiches et descriptions trouvées. Elles sont recherchées à nouveau dans vos addons pendant la navigation."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Affiches et infos des programmes effacées"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Écran d’accueil et Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La rangée TV en direct sur l’accueil de Nuvio, et le menu"</string>
+    <string name="iptv_settings_home_screen_nuvio">"Écran d’accueil et Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La rangée TV en direct sur l’accueil de Notflix, et le menu"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rangées sur l’écran d’accueil du téléviseur"</string>
     <string name="iptv_settings_card_shape">"Forme des cartes"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Adaptez à la rangée de votre launcher : Large pour Google TV et la plupart des launchers, Haute pour les rangées d’affiches, Carrée pour les rangées carrées. Chaque carte montre la chaîne, le programme et jusqu’à quand."</string>
     <string name="iptv_settings_tall">"Haute"</string>
     <string name="iptv_settings_square">"Carrée"</string>
     <string name="iptv_settings_wide">"Large"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Rangée sur l’accueil de Nuvio"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Rangée sur l’accueil de Notflix"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Rangée TV en direct sur l’accueil"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Pour ce profil. Rangée au-dessus de votre première rangée : appuyez sur Haut pour l’afficher."</string>
     <string name="iptv_settings_channels_in_the_row">"Chaînes de la rangée"</string>
@@ -614,7 +614,7 @@
     <string name="iptv_settings_advanced_provider_settings">"Paramètres avancés du fournisseur"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Ne saisissez que des valeurs fournies par votre fournisseur"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Ajoute les chaînes en direct du fournisseur au guide TV"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Ajoute les films et séries du fournisseur à la VOD et à la liste des flux de Nuvio"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Ajoute les films et séries du fournisseur à la VOD et à la liste des flux de Notflix"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"La configuration TV en direct de ce téléviseur (playlists, guides, favoris et paramètres) est remplacée par la copie de votre Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nVérification de la date d’enregistrement…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"il y a moins d’une heure"</string>

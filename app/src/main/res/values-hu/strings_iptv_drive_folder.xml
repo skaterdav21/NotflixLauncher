@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">Mappa: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  Felvételek mentése ide</string>
     <string name="iptv_drive_folder_make">＋  Új mappa: \"%1$s\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio felvételek</string>
+    <string name="iptv_drive_folder_default_name">Notflix felvételek</string>
     <string name="iptv_drive_folder_up">‹  Vissza</string>
     <string name="iptv_drive_folder_cant_write">Ez a doboz nem engedi, hogy az alkalmazás ebbe a mappába mentsen. Próbálj másik mappát vagy másik meghajtót. Egy NTFS-meghajtót esetleg exFAT-ra kell formázni.</string>
     <string name="iptv_drive_folder_access_title">Hozzáférés engedélyezése a meghajtókhoz</string>

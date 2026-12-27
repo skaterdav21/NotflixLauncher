@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Seguir viendo</string>
     <string name="type_movie">Película</string>
     <string name="type_movies">Películas</string>
@@ -98,7 +98,7 @@
 
     <string name="home_no_addons">No hay addons instalados. Agrega uno para empezar.</string>
     <string name="home_no_catalog_addons">No hay addons de catálogo instalados. Instala un addon de catálogo para ver contenido.</string>
-    <string name="auth_notice_nuvio_logged_out">Se cerró tu sesión de Nuvio. Por favor, vuelve a iniciar sesión.</string>
+    <string name="auth_notice_nuvio_logged_out">Se cerró tu sesión de Notflix. Por favor, vuelve a iniciar sesión.</string>
     <string name="auth_notice_trakt_logged_out">Se cerró tu sesión de Trakt. Por favor, vuelve a conectarla.</string>
     <string name="error_generic">Ocurrió un error</string>
 
@@ -367,7 +367,7 @@
     <string name="appearance_settings_style">Estilo de configuración</string>
     <string name="appearance_settings_style_subtitle">Elige cómo se muestran las pantallas de configuración</string>
     <string name="appearance_launcher_artwork">Ilustración del launcher</string>
-    <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Nuvio en la pantalla de inicio de tu TV</string>
+    <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Notflix en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
     <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras la TV está inactiva</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con imágenes de fondo después de un período sin usar el control remoto</string>
@@ -387,7 +387,7 @@
     <string name="appearance_app_icon_picker_title">Elegir icono y banner de la aplicación</string>
     <string name="appearance_app_icon_picker_subtitle">Cada estilo incluye un icono cuadrado y un banner para TV a juego</string>
     <string name="appearance_app_icon_confirmation_title">¿Cambiar el icono de la aplicación?</string>
-    <string name="appearance_app_icon_confirmation_message">Cambiar a %1$s cerrará Nuvio. Es posible que el banner de TV requiera reiniciar el dispositivo para actualizarse. Selecciona Aceptar para continuar.</string>
+    <string name="appearance_app_icon_confirmation_message">Cambiar a %1$s cerrará Notflix. Es posible que el banner de TV requiera reiniciar el dispositivo para actualizarse. Selecciona Aceptar para continuar.</string>
     <string name="appearance_app_icon_change_failed">No se pudieron cambiar el icono y el banner. Inténtalo de nuevo.</string>
     <string name="appearance_app_icon_original">Original</string>
     <string name="appearance_app_icon_arctic_blue">Azul Ártico</string>
@@ -428,7 +428,7 @@
     <string name="update_channel_beta_description">Actualizaciones anticipadas que pueden contener errores, afectar algunas funciones o presentar comportamientos inesperados.</string>
     <string name="about_privacy_policy">Política de privacidad</string>
     <string name="about_privacy_policy_subtitle">Ver nuestra política de privacidad</string>
-    <string name="support_nuvio_name">Soporte Nuvio</string>
+    <string name="support_nuvio_name">Soporte Notflix</string>
     <string name="about_supporters_contributors_subtitle">Reconocimiento abierto y créditos del proyecto</string>
     <string name="about_licenses_attributions">Licencias y atribuciones</string>
     <string name="about_licenses_attributions_subtitle">Fuentes de datos, agradecimientos y licencias de Android</string>
@@ -475,11 +475,11 @@
     <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
-    <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Nuvio para tu Biblioteca y Continuar viendo.</string>
+    <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Notflix para tu Biblioteca y Continuar viendo.</string>
     <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra los servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
-    <string name="tracking_sources_subtitle">Elige de dónde obtiene Nuvio tu biblioteca y el progreso de visualización. El scrobbling de reproducción se envía a todos los servicios conectados.</string>
+    <string name="tracking_sources_subtitle">Elige de dónde obtiene Notflix tu biblioteca y el progreso de visualización. El scrobbling de reproducción se envía a todos los servicios conectados.</string>
     <string name="tracking_trakt_features_title">Funciones de Trakt</string>
     <string name="tracking_trakt_features_subtitle">Historial, reseñas y recomendaciones exclusivas de Trakt</string>
     <string name="tracking_simkl_features_title">Funciones de Simkl</string>
@@ -517,8 +517,8 @@
     <string name="tracking_status_connecting">Conectando</string>
     <string name="tracking_finish_connection">Completar la aprobación de la conexión</string>
     <string name="tracking_connecting_provider">Iniciando conexión con %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Elige el servicio que Nuvio usará para reanudar la reproducción y Continuar viendo. El scrobbling seguirá activo en todos los servicios conectados.</string>
-    <string name="tracking_library_source_dialog_subtitle">Elige el servicio que Nuvio usará para tu Biblioteca. El scrobbling de reproducción se enviará a todos los servicios conectados.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Elige el servicio que Notflix usará para reanudar la reproducción y Continuar viendo. El scrobbling seguirá activo en todos los servicios conectados.</string>
+    <string name="tracking_library_source_dialog_subtitle">Elige el servicio que Notflix usará para tu Biblioteca. El scrobbling de reproducción se enviará a todos los servicios conectados.</string>
     <string name="tracking_trakt_progress_required">Disponible cuando Trakt es la fuente del progreso de visualización</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -526,7 +526,7 @@
     <string name="settings_advanced_subtitle">Rendimiento, navegación, caché y diagnósticos</string>
     <string name="experience_mode_essential">Esencial</string>
     <string name="experience_mode_advanced">Avanzado</string>
-    <string name="experience_mode_choose_title">Elige tu experiencia en Nuvio</string>
+    <string name="experience_mode_choose_title">Elige tu experiencia en Notflix</string>
     <string name="experience_mode_choose_subtitle">Comienza de forma simple o desbloquea toda la personalización. Puedes cambiarlo en cualquier momento.</string>
     <string name="experience_mode_essential_card_subtitle">Configuración enfocada, addons, reproducción básica, Trakt y ajustes de cuenta.</string>
     <string name="experience_mode_advanced_card_subtitle">Configuración completa, controles de diseño, orden de catálogos, colecciones, plugins y diagnósticos.</string>
@@ -629,8 +629,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navegación horizontal rápida</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Aumenta la velocidad de repetición del D-pad en las filas mientras mantiene habilitada la limitación de repetición.</string>
-    <string name="advanced_nuvio_focus_scroll">Desplazamiento de enfoque de Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Usa la animación y posicionamiento global personalizado de enfoque de Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Desplazamiento de enfoque de Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Usa la animación y posicionamiento global personalizado de enfoque de Notflix.</string>
     <string name="advanced_rgb565">Decodificación de imágenes RGB565</string>
     <string name="advanced_rgb565_subtitle">Usa colores de 16 bits que requieren menos memoria para las imágenes opacas compatibles. Cambiar esta opción reiniciará la aplicación.</string>
     <string name="advanced_hardware_bitmaps">Decodificación de imágenes por hardware</string>
@@ -671,8 +671,8 @@
     <string name="action_close">Cerrar</string>
 
     <string name="supporters_contributors_back_button">Volver a los detalles</string>
-    <string name="supporter_membership_title">Membresía de Supporter de Nuvio</string>
-    <string name="supporter_membership_description">Apoyar a Nuvio ayuda a cubrir la infraestructura y el desarrollo continuo, mientras se mantiene la experiencia principal gratuita para todos.</string>
+    <string name="supporter_membership_title">Membresía de Supporter de Notflix</string>
+    <string name="supporter_membership_description">Apoyar a Notflix ayuda a cubrir la infraestructura y el desarrollo continuo, mientras se mantiene la experiencia principal gratuita para todos.</string>
     <string name="supporter_membership_view">Ver membresía</string>
     <string name="supporter_membership_manage">Administrar membresía</string>
     <string name="supporter_membership_refresh">Actualizar</string>
@@ -685,7 +685,7 @@
     <string name="supporter_membership_tier_supporter">Supporter</string>
     <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
     <string name="supporter_membership_connected_title">Patreon está conectado</string>
-    <string name="supporter_membership_connected_description">No se encontró ningún nivel activo de Nuvio en esta cuenta de Patreon. Consulta las opciones disponibles o actualiza después de cambiar tu membresía de Patreon.</string>
+    <string name="supporter_membership_connected_description">No se encontró ningún nivel activo de Notflix en esta cuenta de Patreon. Consulta las opciones disponibles o actualiza después de cambiar tu membresía de Patreon.</string>
     <string name="supporter_membership_scan_support">Escanea para ver la membresía</string>
     <string name="supporter_membership_scan_support_description">Abre la página de Membresía de Supporter en tu teléfono.</string>
     <string name="supporter_membership_scan_manage">Escanea para administrar la membresía</string>
@@ -699,13 +699,13 @@
     <string name="supporters_error_title">No se pudieron cargar los patrocinadores</string>
     <string name="supporters_level_supporter">Colaborador</string>
     <string name="supporters_level_supporter_plus">Colaborador+</string>
-    <string name="supporters_since">Apoyando a Nuvio desde %1$s</string>
-    <string name="supporters_since_unknown">Apoyando con orgullo a Nuvio</string>
+    <string name="supporters_since">Apoyando a Notflix desde %1$s</string>
+    <string name="supporters_since_unknown">Apoyando con orgullo a Notflix</string>
     <string name="supporters_open_donations">Abrir página de donaciones</string>
     <string name="sponsors_loading">Cargando patrocinadores…</string>
     <string name="sponsors_empty">Aún no hay patrocinadores.</string>
     <string name="sponsors_error_title">No se pudieron cargar los patrocinadores</string>
-    <string name="sponsors_detail_copy">Los patrocinadores ayudan a impulsar Nuvio apoyando las distintas áreas de desarrollo.</string>
+    <string name="sponsors_detail_copy">Los patrocinadores ayudan a impulsar Notflix apoyando las distintas áreas de desarrollo.</string>
     <string name="sponsors_channel_unavailable">Canal de patrocinadores no disponible.</string>
     <string name="sponsors_open_channel">Abrir canal de patrocinadores</string>
     <string name="contributors_loading">Cargando colaboradores de GitHub…</string>
@@ -779,7 +779,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Desactiva el cambio automático de reproductor si hay un error al iniciar para usar esta opción.</string>
     <string name="player_error_source_startup_timeout">La fuente no se inició en %1$d segundos.</string>
     <string name="playback_release_decoder_on_background">Liberar el decodificador en segundo plano</string>
-    <string name="playback_release_decoder_on_background_sub">Libera el decodificador de video cuando Nuvio pasa a segundo plano. Activa esta opción si la reproducción falla con un error del decodificador al volver a la app. El reproductor se recarga al regresar, también después del protector de pantalla.</string>
+    <string name="playback_release_decoder_on_background_sub">Libera el decodificador de video cuando Notflix pasa a segundo plano. Activa esta opción si la reproducción falla con un error del decodificador al volver a la app. El reproductor se recarga al regresar, también después del protector de pantalla.</string>
     <string name="playback_external_forward_subtitles">Enviar subtítulos al reproductor externo</string>
     <string name="playback_external_forward_subtitles_sub">Obtén subtítulos en tu idioma preferido desde los addons y envíalos al reproductor externo.</string>
     <string name="playback_external_send_skip_segments">Enviar marcas de tiempo de introducción y créditos finales</string>
@@ -806,8 +806,8 @@
     <string name="playback_player_ask_desc">Elegir el reproductor en cada ocasión</string>
     <string name="playback_player_auto">Automático (Mejor para el contenido)</string>
     <string name="playback_player_auto_desc">ExoPlayer para películas y series · MPV para anime</string>
-    <string name="playback_engine_exoplayer_desc">Mejor compatibilidad con las funciones actuales de Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Usa libmpv con controles OSD de Nuvio. Experimental.</string>
+    <string name="playback_engine_exoplayer_desc">Mejor compatibilidad con las funciones actuales de Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Usa libmpv con controles OSD de Notflix. Experimental.</string>
 
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Barras en negro real</string>
@@ -1335,7 +1335,7 @@
     <string name="debrid_disconnect">Desconectar</string>
     <string name="debrid_device_auth_connected">%1$s está conectado en este dispositivo.</string>
     <string name="debrid_device_auth_starting">Iniciando inicio de sesión seguro...</string>
-    <string name="debrid_device_auth_instructions">Escanea el QR e ingresa este código para autorizar Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Escanea el QR e ingresa este código para autorizar Notflix.</string>
     <string name="debrid_device_auth_waiting">Esperando aprobación...</string>
     <string name="debrid_device_auth_failed">No se pudo iniciar sesión.</string>
     <string name="debrid_device_auth_missing_configuration">Este método de inicio de sesión no está configurado en esta compilación.</string>
@@ -1505,7 +1505,7 @@
     <string name="trakt_library_source_title">Fuente de la biblioteca</string>
     <string name="trakt_library_source_subtitle">Elige qué biblioteca usar para guardar y ver tu colección</string>
     <string name="trakt_library_source_dialog_title">Fuente de la biblioteca</string>
-    <string name="trakt_library_source_nuvio">Biblioteca de Nuvio</string>
+    <string name="trakt_library_source_nuvio">Biblioteca de Notflix</string>
     <string name="trakt_setting_off">Desactivado</string>
     <string name="trakt_continue_watching_window">Ventana de continuar viendo</string>
     <string name="trakt_continue_watching_subtitle">Historial de Trakt considerado para continuar viendo</string>
@@ -1527,7 +1527,7 @@
     <string name="trakt_stat_watched_hours">Horas vistas</string>
     <string name="trakt_disconnect">Desconectar</string>
     <string name="trakt_disconnect_title">¿Desconectar Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Esto desconectará tu cuenta de Trakt de Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Esto desconectará tu cuenta de Trakt de Notflix.</string>
     <string name="trakt_cw_window_title">Ventana de Continuar Viendo</string>
     <string name="trakt_cw_window_subtitle">Elige cuánta actividad de Trakt debería aparecer en Continuar Viendo.</string>
     <string name="trakt_all_history">Todo el historial</string>
@@ -1587,11 +1587,11 @@
     <string name="profile_create_btn">Crear</string>
     <string name="profile_delete">Eliminar</string>
     <string name="profile_choose_avatar">Elegir avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Las URLs de avatares personalizados pueden configurarse desde el panel web de Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Las URLs de avatares personalizados pueden configurarse desde el panel web de Notflix.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Fondo</string>
     <string name="profile_choose_background">Elegir fondo del perfil</string>
-    <string name="profile_background_member_note">Las URL de fondos personalizados se pueden configurar desde el panel web de Nuvio.</string>
+    <string name="profile_background_member_note">Las URL de fondos personalizados se pueden configurar desde el panel web de Notflix.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Personalizado</string>
     <string name="profile_avatar_focus_hint">Enfoca un avatar para ver su nombre</string>
@@ -1667,7 +1667,7 @@
     <string name="addon_install_btn">Instalar</string>
     <string name="addon_install_success">Se instaló %1$s</string>
     <string name="addon_tracking_consent_title">Addon de seguimiento</string>
-    <string name="addon_tracking_consent_body">%1$s es un addon de seguimiento. Nuvio le enviará tu actividad: lo que reproduces, pausas o detienes, incluida la posición de reproducción; lo que agregas o quitas de tu biblioteca; y lo que marcas como visto o no visto. Estos datos salen de Nuvio y los gestionan el desarrollador del addon y el servicio al que se conecta.</string>
+    <string name="addon_tracking_consent_body">%1$s es un addon de seguimiento. Notflix le enviará tu actividad: lo que reproduces, pausas o detienes, incluida la posición de reproducción; lo que agregas o quitas de tu biblioteca; y lo que marcas como visto o no visto. Estos datos salen de Notflix y los gestionan el desarrollador del addon y el servicio al que se conecta.</string>
     <string name="addon_tracking_consent_checkbox">Acepto compartir mi actividad de reproducción y mi biblioteca con este addon</string>
     <string name="addon_tracking_consent_checked">Marcado</string>
     <string name="addon_tracking_consent_unchecked">Sin marcar</string>
@@ -1736,7 +1736,7 @@
     <string name="youtube_resolving_stream">Cargando video de YouTube</string>
     <string name="youtube_resolution_failed">No se pudo cargar este video de YouTube.</string>
     <string name="p2p_consent_title">Streaming P2P</string>
-    <string name="p2p_consent_body">Este contenido utiliza tecnología peer-to-peer (P2P). Al habilitar P2P, reconoces y aceptas que:\n\n\u2022 Tu dirección IP será visible para otros pares en la red\n\u2022 Eres el único responsable del contenido al que accedes\n\u2022 Confirmas que tienes el derecho legal para reproducir este contenido en tu jurisdicción\n\u2022 Nuvio no aloja, distribuye ni controla contenido P2P\n\u2022 Nuvio no asume responsabilidad por consecuencias legales derivadas del uso de P2P\n\nUsas esta función bajo tu propio riesgo. Puedes desactivar P2P en cualquier momento desde Configuración.</string>
+    <string name="p2p_consent_body">Este contenido utiliza tecnología peer-to-peer (P2P). Al habilitar P2P, reconoces y aceptas que:\n\n\u2022 Tu dirección IP será visible para otros pares en la red\n\u2022 Eres el único responsable del contenido al que accedes\n\u2022 Confirmas que tienes el derecho legal para reproducir este contenido en tu jurisdicción\n\u2022 Notflix no aloja, distribuye ni controla contenido P2P\n\u2022 Notflix no asume responsabilidad por consecuencias legales derivadas del uso de P2P\n\nUsas esta función bajo tu propio riesgo. Puedes desactivar P2P en cualquier momento desde Configuración.</string>
     <string name="p2p_consent_enable">Activar P2P</string>
     <string name="p2p_consent_cancel">Cancelar</string>
     <string name="settings_p2p_title">Streaming P2P</string>
@@ -2286,7 +2286,7 @@
     <string name="catalog_see_all_empty_title">No hay elementos disponibles</string>
     <string name="catalog_see_all_empty_subtitle">Prueba un catálogo diferente o revisa más tarde</string>
 
-    <string name="layout_selection_welcome">Bienvenido a Nuvio</string>
+    <string name="layout_selection_welcome">Bienvenido a Notflix</string>
     <string name="layout_selection_subtitle">Elige el diseño de tu pantalla de inicio</string>
     <string name="layout_selection_continue">Continuar</string>
 
@@ -2486,7 +2486,7 @@
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Contraer %1$s</string>
     <string name="cd_qr_login">Código QR de inicio de sesión</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
 
     <string name="debug_signin_success">Inicio de sesión exitoso</string>
     <string name="debug_generate_description">Elemento generado para depuración %1$s #%2$d</string>
@@ -2638,7 +2638,7 @@
     <string name="collections_editor_tmdb_list_helper">Ejemplo: https://www.themoviedb.org/list/8504994 o 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID de persona</string>
     <string name="collections_editor_tmdb_person_helper">Ejemplo: https://www.themoviedb.org/person/31-tom-hanks o 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Se muestra como el nombre de la fila/pestaña. Si está vacío, Nuvio crea uno a partir de la fuente.</string>
+    <string name="collections_editor_tmdb_title_helper">Se muestra como el nombre de la fila/pestaña. Si está vacío, Notflix crea uno a partir de la fuente.</string>
     <string name="collections_editor_tmdb_quick_genres">Géneros rápidos</string>
     <string name="collections_editor_tmdb_quick_languages">Idiomas rápidos</string>
     <string name="collections_editor_tmdb_quick_countries">Países rápidos</string>
@@ -2912,9 +2912,9 @@
     <string name="simkl_visit">Visitar Simkl</string>
     <string name="simkl_sync_info_action">Cómo funciona la sincronización</string>
     <string name="simkl_sync_info_title">Cómo funciona la sincronización con Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio consulta Simkl automáticamente como máximo una vez cada %1$d minutos. Los cambios realizados desde otra aplicación o desde el sitio web de Simkl pueden tardar ese tiempo en aparecer.</string>
+    <string name="simkl_sync_info_description">Notflix consulta Simkl automáticamente como máximo una vez cada %1$d minutos. Los cambios realizados desde otra aplicación o desde el sitio web de Simkl pueden tardar ese tiempo en aparecer.</string>
     <string name="simkl_sync_info_activity">En cada actualización, primero se comprueba si Simkl informa cambios y solo se descargan las actualizaciones necesarias. Esto sigue las reglas de la API de Simkl, reduce el uso innecesario de datos y ayuda a mantener la estabilidad del servicio.</string>
-    <string name="simkl_sync_info_manual">Los cambios realizados en Nuvio se envían a Simkl de inmediato. Usa Sincronizar ahora cuando quieras que Nuvio busque cambios remotos antes.</string>
+    <string name="simkl_sync_info_manual">Los cambios realizados en Notflix se envían a Simkl de inmediato. Usa Sincronizar ahora cuando quieras que Notflix busque cambios remotos antes.</string>
     <string name="simkl_sync_info_library_statuses">Las series que estén en las listas En pausa o Abandonadas de Simkl se ocultan de Continuar viendo. Permanecerán ocultas mientras sigan en cualquiera de esas listas.</string>
     <string name="simkl_sync_info_docs">Leer la guía de sincronización de Simkl</string>
     <string name="error_open_browser_failed">No se pudo abrir el navegador</string>

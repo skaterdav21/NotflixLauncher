@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">கோப்புறை: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  பதிவுகளை இங்கே சேமிக்கவும்</string>
     <string name="iptv_drive_folder_make">＋  புதிய கோப்புறை \\\"%1$s\\\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio பதிவுகள்</string>
+    <string name="iptv_drive_folder_default_name">Notflix பதிவுகள்</string>
     <string name="iptv_drive_folder_up">‹  பின்</string>
     <string name="iptv_drive_folder_cant_write">இந்தப் பாக்ஸ் இந்தக் கோப்புறையில் செயலியைச் சேமிக்க அனுமதிக்காது. மற்றொரு கோப்புறையை அல்லது மற்றொரு டிரைவை முயற்சிக்கவும். NTFS டிரைவை exFAT ஆக வடிவமைக்க வேண்டியிருக்கலாம்.</string>
     <string name="iptv_drive_folder_access_title">டிரைவ்களுக்கான அணுகலை அனுமதிக்கவும்</string>

@@ -147,7 +147,7 @@ android {
             .get()
         minSdk = 24
         targetSdk = 36
-        versionCode = 1085
+        versionCode = 1200
         versionName = "1.2.0-beta.6"
         // Faster Rewind Anytime start (picture first, rewind history saved alongside): on in every
         // build; -PfastTsRewind=false turns it off.

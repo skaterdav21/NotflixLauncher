@@ -178,9 +178,9 @@
     <string name="usenet_sources_save_error">Nem sikerült betölteni vagy menteni a Usenet-forrásokat. Ellenőrizd az eszköz tárhelyét, és próbáld újra.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">Keresési/API User-Agent</string>
-    <string name="usenet_search_user_agent_description">Ezzel a névvel azonosítja magát a Nuvio az indexelőkeresésekhez, a képességellenőrzésekhez és a kapcsolattesztekhez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
+    <string name="usenet_search_user_agent_description">Ezzel a névvel azonosítja magát a Notflix az indexelőkeresésekhez, a képességellenőrzésekhez és a kapcsolattesztekhez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
     <string name="usenet_download_user_agent">NZB-letöltési User-Agent</string>
-    <string name="usenet_download_user_agent_description">Ezzel a névvel azonosítja magát a Nuvio az NZB-k letöltésekor (grab). A kiegészítő saját User-Agentje elsőbbséget élvez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
+    <string name="usenet_download_user_agent_description">Ezzel a névvel azonosítja magát a Notflix az NZB-k letöltésekor (grab). A kiegészítő saját User-Agentje elsőbbséget élvez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
     <string name="usenet_user_agent_default">%1$s (alapértelmezett)</string>
     <string name="usenet_user_agent_invalid">Egysoros, egyszerű szöveget adj meg, legfeljebb 256 karakterrel.</string>
     <string name="usenet_user_agent_reset">Visszaállítás alapértelmezettre</string>

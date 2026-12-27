@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Folder: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Simpan Rekaman di Sini"</string>
     <string name="iptv_drive_folder_make">"＋  Folder Baru \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"Rekaman Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Rekaman Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Kembali"</string>
     <string name="iptv_drive_folder_cant_write">"Box ini tidak mengizinkan aplikasi menyimpan di folder ini. Coba folder lain, atau drive lain. Drive NTFS mungkin perlu diformat sebagai exFAT."</string>
     <string name="iptv_drive_folder_access_title">"Izinkan Akses ke Drive"</string>

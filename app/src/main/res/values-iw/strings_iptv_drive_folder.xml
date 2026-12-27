@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"תיקייה: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  לשמור הקלטות כאן"</string>
     <string name="iptv_drive_folder_make">"＋  תיקייה חדשה \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"הקלטות Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"הקלטות Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  חזרה"</string>
     <string name="iptv_drive_folder_cant_write">"הממיר הזה לא מאפשר לאפליקציה לשמור בתיקייה הזו. אפשר לנסות תיקייה אחרת או כונן אחר. ייתכן שכונן NTFS צריך פירמוט ל-exFAT."</string>
     <string name="iptv_drive_folder_access_title">"מתן גישה לכוננים"</string>

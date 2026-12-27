@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"প্লেব্যাক\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"আপনার প্রোভাইডারের মুভি ও শো\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Nuvio-র বাকি অংশে Live TV কীভাবে দেখায়\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Notflix-র বাকি অংশে Live TV কীভাবে দেখায়\"</string>
     <string name="iptv_settings_integration">\"ইন্টিগ্রেশন\"</string>
     <string name="iptv_settings_always">\"সবসময়\"</string>
     <string name="iptv_settings_with_player_controls">\"প্লেয়ার কন্ট্রোলের সঙ্গে\"</string>
@@ -387,15 +387,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"পোস্টার ও শো-এর তথ্য সরাবেন?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV পাওয়া প্রতিটি পোস্টার ও শো-এর বিবরণ ভুলে যায়। আপনি ব্রাউজ করার সময় আপনার অ্যাডন থেকে আবার খোঁজা হয়।\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"পোস্টার ও শো-এর তথ্য সরানো হয়েছে\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"হোম স্ক্রিন ও Nuvio\"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Nuvio-এর হোম পেজের ভিতরে Live TV সারি, এবং মেনু\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"হোম স্ক্রিন ও Notflix\"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Notflix-এর হোম পেজের ভিতরে Live TV সারি, এবং মেনু\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"আপনার টিভির হোম স্ক্রিনে সারি\"</string>
     <string name="iptv_settings_card_shape">\"কার্ডের আকার\"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">\"আপনার লঞ্চারের সারির সাথে মেলান: Google TV ও বেশিরভাগ লঞ্চারের জন্য চওড়া, পোস্টার সারির জন্য লম্বা, বর্গ সারির জন্য বর্গ। প্রতিটি কার্ড চ্যানেল, যা চলছে এবং কখন পর্যন্ত দেখায়।\"</string>
     <string name="iptv_settings_tall">\"লম্বা\"</string>
     <string name="iptv_settings_square">\"বর্গ\"</string>
     <string name="iptv_settings_wide">\"চওড়া\"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Nuvio-এর হোম পেজের ভিতরে সারি\"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Notflix-এর হোম পেজের ভিতরে সারি\"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">\"হোম স্ক্রিনে Live TV সারি\"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">\"এই প্রোফাইলের জন্য। আপনার উপরের সারির উপরে রাখা: দেখাতে উপরে চাপুন।\"</string>
     <string name="iptv_settings_channels_in_the_row">\"সারিতে চ্যানেল\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"অ্যাডভান্সড প্রোভাইডার সেটিংস\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"শুধু আপনার প্রোভাইডারের দেওয়া মান লিখুন\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"প্রোভাইডারের লাইভ চ্যানেল টিভি গাইডে যোগ করে\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"প্রোভাইডারের মুভি ও সিরিজ On Demand-এ এবং Nuvio-র স্ট্রিম তালিকায় যোগ করে\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"প্রোভাইডারের মুভি ও সিরিজ On Demand-এ এবং Notflix-র স্ট্রিম তালিকায় যোগ করে\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"এই টিভির Live TV সেটআপ (প্লেলিস্ট, গাইড, প্রিয় এবং সেটিংস) আপনার Google Drive-এর কপি দিয়ে বদলানো হয়।\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nকখন সেভ হয়েছে তা চেক করা হচ্ছে…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"এক ঘণ্টার কম আগে\"</string>

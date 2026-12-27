@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">Priečinok: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  Uložiť nahrávky sem</string>
     <string name="iptv_drive_folder_make">＋  Nový priečinok \"%1$s\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio Recordings</string>
+    <string name="iptv_drive_folder_default_name">Notflix Recordings</string>
     <string name="iptv_drive_folder_up">‹  Späť</string>
     <string name="iptv_drive_folder_cant_write">Toto zariadenie nedovolí aplikácii ukladať do tohto priečinka. Skúste iný priečinok alebo iný disk. Disk NTFS môže vyžadovať formátovanie na exFAT.</string>
     <string name="iptv_drive_folder_access_title">Povoliť prístup k diskom</string>

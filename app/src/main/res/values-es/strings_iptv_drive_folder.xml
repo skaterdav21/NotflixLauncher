@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Carpeta: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Guardar grabaciones aquí"</string>
     <string name="iptv_drive_folder_make">"＋  Nueva carpeta «%1$s»"</string>
-    <string name="iptv_drive_folder_default_name">"Grabaciones de Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Grabaciones de Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Atrás"</string>
     <string name="iptv_drive_folder_cant_write">"Este dispositivo no deja que la app guarde en esta carpeta. Prueba otra carpeta u otra unidad. Puede que una unidad NTFS deba formatearse como exFAT."</string>
     <string name="iptv_drive_folder_access_title">"Permitir acceso a unidades"</string>

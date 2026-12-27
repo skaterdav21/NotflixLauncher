@@ -8,7 +8,7 @@
 
 // Where the in-app updater looks for new releases (-PlivetvUpdateRepo=<owner/repo> still overrides).
 def launcherUpdateRepo = (project.findProperty("livetvUpdateRepo") as String)?.trim()
-if (!launcherUpdateRepo) launcherUpdateRepo = "Br0ck25/NuvioTVLauncher"
+if (!launcherUpdateRepo) launcherUpdateRepo = "skaterdav21/NotflixLauncher"
 def slash = launcherUpdateRepo.indexOf('/')
 def launcherOwner = slash >= 0 ? launcherUpdateRepo.substring(0, slash) : ""
 def launcherRepoName = slash >= 0 ? launcherUpdateRepo.substring(slash + 1) : ""
@@ -19,14 +19,14 @@ android.defaultConfig.buildConfigField("String", "GITHUB_REPO", "\"${launcherRep
 androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
     def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
     // -PlivetvDebugAppId=<id> installs a debug build next to another copy (own data, own icon).
-    def debugAppId = (project.findProperty("livetvDebugAppId") as String)?.trim() ?: "com.nuvio.tv.launcher"
+    def debugAppId = (project.findProperty("livetvDebugAppId") as String)?.trim() ?: "com.nuvio.tv.notflixlauncher"
     variant.applicationId.set(isPlaystore ? "com.nuvio.appdebug" : debugAppId)
 }
 androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
     def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
     // Test builds (-PlivetvTestBuild=true) get their own ID, so they install next to the real app.
     def testBuild = (project.findProperty("livetvTestBuild") as String)?.toBoolean() == true
-    if (!isPlaystore) variant.applicationId.set(testBuild ? "com.nuvio.tv.launcher.test" : "com.nuvio.tv.launcher")
+    if (!isPlaystore) variant.applicationId.set(testBuild ? "com.nuvio.tv.notflixlauncher.test" : "com.nuvio.tv.notflixlauncher")
 }
 
 // The official Nuvio account server and its publishable (public by design) client key, used when a build

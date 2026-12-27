@@ -28,11 +28,13 @@ data class ThemeColorPalette(
 
 object ThemeColors {
     val Crimson = ThemeColorPalette(
-        secondary = NuvioPrimitives.red500,
-        secondaryVariant = NuvioPrimitives.red600,
-        focusRing = NuvioPrimitives.red300,
+        // Notflix red on near-black, with a white outline on the selected card.
+        secondary = Color(0xFFE50914),
+        secondaryVariant = Color(0xFFB20710),
+        focusRing = NuvioPrimitives.white,
         focusBackground = Color(0xFF3D1A1A),
-        backgroundCard = Color(0xFF241A1A)
+        background = Color(0xFF070707),
+        backgroundCard = Color(0xFF1C1919)
     )
 
     val Ocean = ThemeColorPalette(

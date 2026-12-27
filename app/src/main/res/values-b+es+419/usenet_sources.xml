@@ -132,9 +132,9 @@
     <string name="usenet_sources_save_error">No se pudieron cargar ni guardar las fuentes de Usenet. Revisa el almacenamiento del dispositivo e inténtalo de nuevo.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent para búsquedas y API</string>
-    <string name="usenet_search_user_agent_description">Identificador que Nuvio usa para las búsquedas en indexadores, las comprobaciones de funciones y las pruebas de conexión. Cámbialo solo si un indexador solicita otro.</string>
+    <string name="usenet_search_user_agent_description">Identificador que Notflix usa para las búsquedas en indexadores, las comprobaciones de funciones y las pruebas de conexión. Cámbialo solo si un indexador solicita otro.</string>
     <string name="usenet_download_user_agent">User-Agent para descargas NZB</string>
-    <string name="usenet_download_user_agent_description">Identificador que Nuvio usa al descargar archivos NZB. El User-Agent propio de un addon tiene prioridad. Cámbialo solo si un indexador solicita otro.</string>
+    <string name="usenet_download_user_agent_description">Identificador que Notflix usa al descargar archivos NZB. El User-Agent propio de un addon tiene prioridad. Cámbialo solo si un indexador solicita otro.</string>
     <string name="usenet_user_agent_default">%1$s (predeterminado)</string>
     <string name="usenet_user_agent_invalid">Utilice texto sin formato en una línea, hasta 256 caracteres.</string>
     <string name="usenet_user_agent_reset">Restablecer los valores predeterminados</string>

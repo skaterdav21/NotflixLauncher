@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Thư mục: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Lưu bản ghi ở đây"</string>
     <string name="iptv_drive_folder_make">"＋  Thư mục mới \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"Bản ghi Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Bản ghi Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Quay lại"</string>
     <string name="iptv_drive_folder_cant_write">"Hộp này không cho ứng dụng lưu vào thư mục này. Hãy thử thư mục khác hoặc ổ khác. Ổ NTFS có thể cần định dạng lại thành exFAT."</string>
     <string name="iptv_drive_folder_access_title">"Cho phép truy cập ổ đĩa"</string>

@@ -131,9 +131,9 @@
     <string name="usenet_sources_save_error">تعذّر تحميل مصادر Usenet أو حفظها. تحقق من مساحة تخزين الجهاز وحاول مجددًا.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent للبحث/API</string>
-    <string name="usenet_search_user_agent_description">الاسم الذي يعرّف به Nuvio نفسه عند البحث في المفهرسين وفحص القدرات واختبار الاتصال. لا تغيّره إلا إذا طلب مفهرس اسمًا آخر.</string>
+    <string name="usenet_search_user_agent_description">الاسم الذي يعرّف به Notflix نفسه عند البحث في المفهرسين وفحص القدرات واختبار الاتصال. لا تغيّره إلا إذا طلب مفهرس اسمًا آخر.</string>
     <string name="usenet_download_user_agent">User-Agent لتنزيل NZB</string>
-    <string name="usenet_download_user_agent_description">الاسم الذي يعرّف به Nuvio نفسه عند تنزيل ملفات NZB. وتكون الأولوية لـ User-Agent الخاص بالإضافة نفسها. لا تغيّره إلا إذا طلب مفهرس اسمًا آخر.</string>
+    <string name="usenet_download_user_agent_description">الاسم الذي يعرّف به Notflix نفسه عند تنزيل ملفات NZB. وتكون الأولوية لـ User-Agent الخاص بالإضافة نفسها. لا تغيّره إلا إذا طلب مفهرس اسمًا آخر.</string>
     <string name="usenet_user_agent_default">%1$s (الافتراضي)</string>
     <string name="usenet_user_agent_invalid">استخدم نصًا عاديًا في سطر واحد، حتى 256 حرفًا.</string>
     <string name="usenet_user_agent_reset">إعادة تعيين للافتراضي</string>

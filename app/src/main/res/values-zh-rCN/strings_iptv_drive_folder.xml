@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"文件夹：%1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  录制保存到这里"</string>
     <string name="iptv_drive_folder_make">"＋  新建文件夹“%1$s”"</string>
-    <string name="iptv_drive_folder_default_name">"Nuvio 录制"</string>
+    <string name="iptv_drive_folder_default_name">"Notflix 录制"</string>
     <string name="iptv_drive_folder_up">"‹  返回"</string>
     <string name="iptv_drive_folder_cant_write">"这台盒子不允许应用保存到此文件夹。请换一个文件夹或驱动器。NTFS 驱动器可能需要格式化为 exFAT。"</string>
     <string name="iptv_drive_folder_access_title">"允许访问驱动器"</string>

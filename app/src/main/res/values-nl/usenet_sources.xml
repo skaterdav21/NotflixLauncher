@@ -133,9 +133,9 @@
     <string name="usenet_sources_save_error">Kon Usenet-bronnen niet laden of opslaan. Controleer de opslag van het apparaat en probeer het opnieuw.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent voor zoeken/API</string>
-    <string name="usenet_search_user_agent_description">Hoe Nuvio zich identificeert bij zoekopdrachten naar indexers, controles van mogelijkheden en verbindingstests. Wijzig dit alleen als een indexer om een andere vraagt.</string>
+    <string name="usenet_search_user_agent_description">Hoe Notflix zich identificeert bij zoekopdrachten naar indexers, controles van mogelijkheden en verbindingstests. Wijzig dit alleen als een indexer om een andere vraagt.</string>
     <string name="usenet_download_user_agent">User-Agent voor NZB-downloads</string>
-    <string name="usenet_download_user_agent_description">Hoe Nuvio zich identificeert bij het downloaden van NZB\'s (grabs). De eigen User-Agent van een add-on heeft voorrang. Wijzig dit alleen als een indexer om een andere vraagt.</string>
+    <string name="usenet_download_user_agent_description">Hoe Notflix zich identificeert bij het downloaden van NZB\'s (grabs). De eigen User-Agent van een add-on heeft voorrang. Wijzig dit alleen als een indexer om een andere vraagt.</string>
     <string name="usenet_user_agent_default">%1$s (standaard)</string>
     <string name="usenet_user_agent_invalid">Gebruik platte tekst op één regel, maximaal 256 tekens.</string>
     <string name="usenet_user_agent_reset">Standaard herstellen</string>

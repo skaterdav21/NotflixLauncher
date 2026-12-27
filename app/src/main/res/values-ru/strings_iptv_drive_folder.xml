@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Папка: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Сохранять записи сюда"</string>
     <string name="iptv_drive_folder_make">"＋  Новая папка «%1$s»"</string>
-    <string name="iptv_drive_folder_default_name">"Записи Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Записи Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Назад"</string>
     <string name="iptv_drive_folder_cant_write">"Эта приставка не даёт приложению сохранять в эту папку. Попробуйте другую папку или другой диск. Диск NTFS, возможно, нужно отформатировать в exFAT."</string>
     <string name="iptv_drive_folder_access_title">"Разрешить доступ к дискам"</string>

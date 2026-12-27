@@ -132,9 +132,9 @@
     <string name="usenet_sources_save_error">Δεν ήταν δυνατή η φόρτωση ή αποθήκευση των πηγών Usenet. Ελέγξτε τον χώρο αποθήκευσης της συσκευής και δοκιμάστε ξανά.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent αναζήτησης/API</string>
-    <string name="usenet_search_user_agent_description">Πώς συστήνεται το Nuvio στις αναζητήσεις indexers, τους ελέγχους δυνατοτήτων και τις δοκιμές σύνδεσης. Αλλάξτε το μόνο αν κάποιος indexer ζητά διαφορετικό.</string>
+    <string name="usenet_search_user_agent_description">Πώς συστήνεται το Notflix στις αναζητήσεις indexers, τους ελέγχους δυνατοτήτων και τις δοκιμές σύνδεσης. Αλλάξτε το μόνο αν κάποιος indexer ζητά διαφορετικό.</string>
     <string name="usenet_download_user_agent">User-Agent λήψης NZB</string>
-    <string name="usenet_download_user_agent_description">Πώς συστήνεται το Nuvio κατά τη λήψη NZB (grabs). Το User-Agent του ίδιου του πρόσθετου έχει προτεραιότητα. Αλλάξτε το μόνο αν κάποιος indexer ζητά διαφορετικό.</string>
+    <string name="usenet_download_user_agent_description">Πώς συστήνεται το Notflix κατά τη λήψη NZB (grabs). Το User-Agent του ίδιου του πρόσθετου έχει προτεραιότητα. Αλλάξτε το μόνο αν κάποιος indexer ζητά διαφορετικό.</string>
     <string name="usenet_user_agent_default">%1$s (προεπιλογή)</string>
     <string name="usenet_user_agent_invalid">Χρησιμοποιήστε απλό κείμενο σε μία γραμμή, έως 256 χαρακτήρες.</string>
     <string name="usenet_user_agent_reset">Επαναφορά στην προεπιλογή</string>

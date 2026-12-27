@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"المجلد: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  حفظ التسجيلات هنا"</string>
     <string name="iptv_drive_folder_make">"＋  مجلد جديد \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"تسجيلات Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"تسجيلات Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  رجوع"</string>
     <string name="iptv_drive_folder_cant_write">"لا يسمح هذا الجهاز للتطبيق بالحفظ في هذا المجلد. جرّب مجلدًا آخر أو وحدة تخزين أخرى. قد تحتاج وحدة NTFS إلى التهيئة بنظام exFAT."</string>
     <string name="iptv_drive_folder_access_title">"السماح بالوصول إلى وحدات التخزين"</string>

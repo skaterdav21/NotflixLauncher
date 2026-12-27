@@ -1,0 +1,92 @@
+name: Crash check
+
+# Installs the latest release in emulators, opens it, picks the first profile with OK,
+# and saves any crash to the ci-logs branch (crash-<target>.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test (blank = latest)
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: google_apis
+            api: 34
+            arch: x86_64
+            mode: phone
+          - target: google_apis
+            api: 34
+            arch: x86_64
+            mode: tv
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ github.event.inputs.tag }}"
+          gh release download $tag -R ${{ github.repository }} -p 'Notflix-universal.apk' -D .
+          ls -la
+
+      - name: Run in emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: ${{ matrix.arch }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash repo/.github/scripts/crash_drive.sh Notflix-universal.apk ${{ matrix.mode }}
+
+      - name: Save crash to ci-logs
+        if: always()
+        run: |
+          out="crash-${{ matrix.mode }}-${{ matrix.target }}-${{ matrix.api }}.txt"
+          {
+            echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} ${{ matrix.arch }} run ${{ github.run_id }}"
+            cat steps.txt
+            echo "== App crashes"
+            grep -n -B2 -A70 "Process: com.nuvio" logcat.txt | head -300 || true
+            echo "== App errors"
+            grep -E " [EF] " logcat.txt | grep -iE "nuvio|notflix|compose|hilt" | tail -60 || true
+          } > /tmp/$out
+          cd repo
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
+            else git checkout -q --orphan ci-logs; git rm -rq --cached . >/dev/null 2>&1; fi
+            cp /tmp/$out $out
+            dir="shots-${{ matrix.mode }}"; mkdir -p $dir; cp ../shot-*.png ../ui-*.xml $dir/ 2>/dev/null || true
+            git add $out $dir
+            git commit -qm "crash check $out" || true
+            git push -q origin HEAD:ci-logs && break
+            sleep $((RANDOM % 10 + 3))
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crash-${{ matrix.mode }}-${{ matrix.target }}-${{ matrix.api }}
+          path: |
+            logcat.txt
+            steps.txt
+            ui*.xml

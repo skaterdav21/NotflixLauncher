@@ -72,7 +72,7 @@
     <string name="party_share_unavailable">Bu yayın paylaşılamaz.</string>
     <string name="party_shared_by">%1$s paylaştı</string>
     <string name="party_invite_scan">Katılmak için telefonla tarayın</string>
-    <string name="party_invite_share">Kodu da paylaşabilirsiniz. Arkadaşlarınız kodu herhangi bir Nuvio uygulamasında Birlikte izleme ekranına girebilir.</string>
+    <string name="party_invite_share">Kodu da paylaşabilirsiniz. Arkadaşlarınız kodu herhangi bir Notflix uygulamasında Birlikte izleme ekranına girebilir.</string>
     <string name="party_invite_qr">Birlikte izleme davet QR kodu</string>
     <string name="party_phone_chat_note">Sohbet için bu profille telefonunuzda Birlikte izlemeyi açın.</string>
 </resources>

@@ -133,9 +133,9 @@
     <string name="usenet_sources_save_error">לא ניתן היה לטעון או לשמור מקורות Usenet. יש לבדוק את אחסון המכשיר ולנסות שוב.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent לחיפוש וה-API</string>
-    <string name="usenet_search_user_agent_description">האופן שבו Nuvio מציגה את עצמה בחיפושי אינדקסר, בדיקות יכולות ובדיקות חיבור. יש לשנות רק אם אינדקסר מבקש ערך אחר.</string>
+    <string name="usenet_search_user_agent_description">האופן שבו Notflix מציגה את עצמה בחיפושי אינדקסר, בדיקות יכולות ובדיקות חיבור. יש לשנות רק אם אינדקסר מבקש ערך אחר.</string>
     <string name="usenet_download_user_agent">User-Agent להורדת NZB</string>
-    <string name="usenet_download_user_agent_description">האופן שבו Nuvio מציגה את עצמה בהורדת קובצי NZB (grabs). ה-User-Agent של תוסף גובר. יש לשנות רק אם אינדקסר מבקש ערך אחר.</string>
+    <string name="usenet_download_user_agent_description">האופן שבו Notflix מציגה את עצמה בהורדת קובצי NZB (grabs). ה-User-Agent של תוסף גובר. יש לשנות רק אם אינדקסר מבקש ערך אחר.</string>
     <string name="usenet_user_agent_default">%1$s (ברירת מחדל)</string>
     <string name="usenet_user_agent_invalid">יש להשתמש בטקסט פשוט בשורה אחת, עד 256 תווים.</string>
     <string name="usenet_user_agent_reset">איפוס לברירת מחדל</string>

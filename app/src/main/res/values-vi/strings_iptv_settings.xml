@@ -9,7 +9,7 @@
     <string name="iptv_settings_playback">"Phát"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Phim và chương trình từ nhà cung cấp của bạn"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Cách Live TV hiển thị ở các phần khác của Nuvio"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Cách Live TV hiển thị ở các phần khác của Notflix"</string>
     <string name="iptv_settings_integration">"Tích hợp"</string>
     <string name="iptv_settings_always">"Luôn luôn"</string>
     <string name="iptv_settings_with_player_controls">"Cùng với điều khiển trình phát"</string>
@@ -362,15 +362,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Xóa ảnh bìa và thông tin chương trình?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV sẽ quên mọi ảnh bìa và mô tả chương trình đã tìm. Chúng sẽ được tìm lại từ addon khi bạn duyệt."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Đã xóa ảnh bìa và thông tin chương trình"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Màn hình chính và Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Hàng Live TV trong trang chủ Nuvio, và menu"</string>
+    <string name="iptv_settings_home_screen_nuvio">"Màn hình chính và Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Hàng Live TV trong trang chủ Notflix, và menu"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Hàng trên màn hình chính của TV"</string>
     <string name="iptv_settings_card_shape">"Hình dạng thẻ"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Khớp với hàng của trình khởi chạy: Rộng cho Google TV và hầu hết trình khởi chạy, Cao cho hàng ảnh bìa, Vuông cho hàng vuông. Mỗi thẻ hiện kênh, chương trình đang phát và đến khi nào."</string>
     <string name="iptv_settings_tall">"Cao"</string>
     <string name="iptv_settings_square">"Vuông"</string>
     <string name="iptv_settings_wide">"Rộng"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Hàng trong trang chủ Nuvio"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Hàng trong trang chủ Notflix"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Hàng Live TV trên màn hình chính"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Cho hồ sơ này. Nằm ẩn phía trên hàng đầu tiên: nhấn Lên để hiện."</string>
     <string name="iptv_settings_channels_in_the_row">"Kênh trong hàng"</string>
@@ -614,7 +614,7 @@
     <string name="iptv_settings_advanced_provider_settings">"Cài đặt nhà cung cấp nâng cao"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Chỉ nhập giá trị do nhà cung cấp đưa"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Thêm kênh trực tiếp của nhà cung cấp vào lịch TV"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Thêm phim và phim bộ của nhà cung cấp vào On Demand và danh sách luồng của Nuvio"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Thêm phim và phim bộ của nhà cung cấp vào On Demand và danh sách luồng của Notflix"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Thiết lập Live TV của TV này (danh sách phát, lịch, yêu thích và cài đặt) sẽ được thay bằng bản trong Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nĐang kiểm tra thời điểm lưu…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"chưa đến một giờ trước"</string>

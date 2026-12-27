@@ -9,7 +9,7 @@
     <string name="iptv_settings_playback">"播放"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"來自供應商的電影和節目"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Live TV 在 Nuvio 其他部分中的顯示方式"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Live TV 在 Notflix 其他部分中的顯示方式"</string>
     <string name="iptv_settings_integration">"整合"</string>
     <string name="iptv_settings_always">"始終"</string>
     <string name="iptv_settings_with_player_controls">"隨播放器控制元件顯示"</string>
@@ -362,15 +362,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"清除海報和節目資訊？"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV 將清除找到的所有海報和節目簡介。瀏覽時會從外掛重新查詢。"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"海報和節目資訊已清除"</string>
-    <string name="iptv_settings_home_screen_nuvio">"主螢幕和 Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio 主頁中的 Live TV 行，以及選單"</string>
+    <string name="iptv_settings_home_screen_nuvio">"主螢幕和 Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Notflix 主頁中的 Live TV 行，以及選單"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"電視主螢幕上的行"</string>
     <string name="iptv_settings_card_shape">"卡片形狀"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"與啟動器的行一致：Google TV 和大多數啟動器用寬，海報行用高，方形行用方形。每張卡片顯示頻道、正在播出的節目和結束時間。"</string>
     <string name="iptv_settings_tall">"高"</string>
     <string name="iptv_settings_square">"方形"</string>
     <string name="iptv_settings_wide">"寬"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Nuvio 主頁中的行"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Notflix 主頁中的行"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"主螢幕上的 Live TV 行"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"僅限此個人資料。藏在最上方一行之上：按上即可顯示。"</string>
     <string name="iptv_settings_channels_in_the_row">"行中的頻道"</string>
@@ -614,7 +614,7 @@
     <string name="iptv_settings_advanced_provider_settings">"高階供應商設定"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"僅輸入供應商提供的值"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"將供應商的直播頻道新增到電視節目指南"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"將供應商的電影和劇集新增到 On Demand 和 Nuvio 的來源列表"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"將供應商的電影和劇集新增到 On Demand 和 Notflix 的來源列表"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"這臺電視的 Live TV 設定（播放清單、節目指南、收藏和設定）將被替換為 Google Drive 中的副本。"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\n正在檢查儲存時間…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"不到一小時前"</string>

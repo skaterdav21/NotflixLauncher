@@ -387,15 +387,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Izbrisati postere i informacije o emisijama?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV zaboravlja svaki poster i opis emisije koji je pronašao. Ponovno se traže iz tvojih dodataka dok pregledavaš.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Posteri i informacije o emisijama izbrisani\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Početni zaslon i Nuvio\"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Redak Live TV unutar početne stranice Nuvio i izbornik\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Početni zaslon i Notflix\"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Redak Live TV unutar početne stranice Notflix i izbornik\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Redci na početnom zaslonu tvog TV-a\"</string>
     <string name="iptv_settings_card_shape">\"Oblik kartice\"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">\"Uskladi s retkom pokretača: Široko za Google TV i većinu pokretača, Visoko za retke postera, Kvadratno za kvadratne retke. Svaka kartica prikazuje kanal, što je na programu i do kada.\"</string>
     <string name="iptv_settings_tall">\"Visoko\"</string>
     <string name="iptv_settings_square">\"Kvadratno\"</string>
     <string name="iptv_settings_wide">\"Široko\"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Redak unutar početne stranice Nuvio\"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Redak unutar početne stranice Notflix\"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">\"Redak Live TV na početnom zaslonu\"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">\"Za ovaj profil. Smješten iznad gornjeg retka: pritisni Gore da ga prikažeš.\"</string>
     <string name="iptv_settings_channels_in_the_row">\"Kanali u retku\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"Napredne postavke davatelja\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Unesi samo vrijednosti koje ti je dao davatelj\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Dodaje kanale uživo davatelja u TV vodič\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Dodaje filmove i serije davatelja u On Demand i u Nuvio popis streamova\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Dodaje filmove i serije davatelja u On Demand i u Notflix popis streamova\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Postavke za Live TV ovog TV-a (popisi, vodiči, Omiljeno i postavke) zamjenjuju se kopijom u tvom Google Driveu.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nProvjerava se kada je spremljeno…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"prije manje od sat vremena\"</string>

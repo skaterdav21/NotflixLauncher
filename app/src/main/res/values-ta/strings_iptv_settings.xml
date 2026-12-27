@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"இயக்கம்\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"உங்கள் வழங்குநரிடமிருந்து திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள்\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Nuvio இன் மீதமுள்ள பகுதியில் Live TV எப்படி தோன்றுகிறது\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Notflix இன் மீதமுள்ள பகுதியில் Live TV எப்படி தோன்றுகிறது\"</string>
     <string name="iptv_settings_integration">\"ஒருங்கிணைப்பு\"</string>
     <string name="iptv_settings_always">\"எப்போதும்\"</string>
     <string name="iptv_settings_with_player_controls">\"பிளேயர் கட்டுப்பாடுகளுடன்\"</string>
@@ -387,15 +387,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"போஸ்டர்கள் மற்றும் நிகழ்ச்சித் தகவலை அழிக்கவா?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV அது கண்டறிந்த ஒவ்வொரு போஸ்டரையும் நிகழ்ச்சி விளக்கத்தையும் மறந்துவிடுகிறது. நீங்கள் உலாவும் போது அவை உங்கள் ஆடான்களிலிருந்து மீண்டும் பார்க்கப்படுகின்றன.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"போஸ்டர்களும் நிகழ்ச்சி தகவலும் அழிக்கப்பட்டன\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"முகப்புத் திரை &amp; Nuvio\"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Nuvio-இன் முகப்புப் பக்கத்திற்குள் உள்ள Live TV வரிசையும் மெனுவும்\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"முகப்புத் திரை &amp; Notflix\"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Notflix-இன் முகப்புப் பக்கத்திற்குள் உள்ள Live TV வரிசையும் மெனுவும்\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"உங்கள் TV-இன் முகப்புத் திரையில் உள்ள வரிசைகள்\"</string>
     <string name="iptv_settings_card_shape">\"அட்டை வடிவம்\"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">\"உங்கள் லாஞ்சரின் வரிசையுடன் பொருத்தவும்: Google TV மற்றும் பெரும்பாலான லாஞ்சர்களுக்கு அகலம், போஸ்டர் வரிசைகளுக்கு உயரம், சதுர வரிசைகளுக்கு சதுரம். ஒவ்வொரு அட்டையும் சேனல், தற்போது என்ன ஒளிபரப்பாகிறது மற்றும் எது வரை என்பதைக் காட்டுகிறது.\"</string>
     <string name="iptv_settings_tall">\"உயரம்\"</string>
     <string name="iptv_settings_square">\"சதுரம்\"</string>
     <string name="iptv_settings_wide">\"அகலம்\"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Nuvio-இன் முகப்புப் பக்கத்திற்குள் உள்ள வரிசை\"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Notflix-இன் முகப்புப் பக்கத்திற்குள் உள்ள வரிசை\"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">\"முகப்புத் திரையில் Live TV வரிசை\"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">\"இந்தச் சுயவிவரத்திற்கு. உங்கள் மேல் வரிசைக்கு மேலே மறைக்கப்பட்டுள்ளது: காட்ட மேல் பொத்தானை அழுத்தவும்.\"</string>
     <string name="iptv_settings_channels_in_the_row">\"வரிசையில் உள்ள சேனல்கள்\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"மேம்பட்ட வழங்குநர் அமைப்புகள்\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"உங்கள் வழங்குநர் வழங்கிய மதிப்புகளை மட்டும் உள்ளிடவும்\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"வழங்குநரின் நேரலை சேனல்களை TV வழிகாட்டியில் சேர்க்கிறது\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"வழங்குநரின் திரைப்படங்களையும் தொடர்களையும் On Demand-இலும் Nuvio-இன் ஸ்ட்ரீம் பட்டியலிலும் சேர்க்கிறது\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"வழங்குநரின் திரைப்படங்களையும் தொடர்களையும் On Demand-இலும் Notflix-இன் ஸ்ட்ரீம் பட்டியலிலும் சேர்க்கிறது\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"இந்த TV-இன் Live TV அமைப்பு (பிளேலிஸ்ட்கள், வழிகாட்டிகள், பிடித்தவை மற்றும் அமைப்புகள்) உங்கள் Google Drive-இல் உள்ள நகலால் மாற்றப்படுகிறது.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nஅது எப்போது சேமிக்கப்பட்டது எனச் சரிபார்க்கிறது…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"ஒரு மணி நேரத்திற்கும் குறைவாக முன்பு\"</string>

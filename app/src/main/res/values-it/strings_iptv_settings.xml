@@ -9,7 +9,7 @@
     <string name="iptv_settings_playback">"Riproduzione"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Film e serie del tuo provider"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Come la TV in diretta appare nel resto di Nuvio"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Come la TV in diretta appare nel resto di Notflix"</string>
     <string name="iptv_settings_integration">"Integrazione"</string>
     <string name="iptv_settings_always">"Sempre"</string>
     <string name="iptv_settings_with_player_controls">"Con i controlli del player"</string>
@@ -362,15 +362,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Cancellare locandine e informazioni dei programmi?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"La TV in diretta dimentica tutte le locandine e descrizioni trovate. Vengono cercate di nuovo nei tuoi addon mentre navighi."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Locandine e informazioni dei programmi cancellate"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Schermata Home e Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La riga TV in diretta nella Home di Nuvio, e il menu"</string>
+    <string name="iptv_settings_home_screen_nuvio">"Schermata Home e Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La riga TV in diretta nella Home di Notflix, e il menu"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Righe nella schermata Home della TV"</string>
     <string name="iptv_settings_card_shape">"Forma delle schede"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Adatta alla riga del tuo launcher: Larga per Google TV e la maggior parte dei launcher, Alta per righe di locandine, Quadrata per righe quadrate. Ogni scheda mostra il canale, cosa va in onda e fino a quando."</string>
     <string name="iptv_settings_tall">"Alta"</string>
     <string name="iptv_settings_square">"Quadrata"</string>
     <string name="iptv_settings_wide">"Larga"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Riga nella Home di Nuvio"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Riga nella Home di Notflix"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Riga TV in diretta nella Home"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Per questo profilo. Nascosta sopra la prima riga: premi Su per mostrarla."</string>
     <string name="iptv_settings_channels_in_the_row">"Canali nella riga"</string>
@@ -614,7 +614,7 @@
     <string name="iptv_settings_advanced_provider_settings">"Impostazioni avanzate del provider"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Inserisci solo valori forniti dal tuo provider"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Aggiunge i canali in diretta del provider alla guida TV"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Aggiunge i film e le serie del provider a On Demand e alla lista degli stream di Nuvio"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Aggiunge i film e le serie del provider a On Demand e alla lista degli stream di Notflix"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"La configurazione della TV in diretta di questa TV (playlist, guide, preferiti e impostazioni) viene sostituita con la copia nel tuo Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nVerifica di quando è stata salvata…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"meno di un’ora fa"</string>

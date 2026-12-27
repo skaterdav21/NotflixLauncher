@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Lanjutkan Menonton</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Film</string>
@@ -100,7 +100,7 @@
     <!-- HomeScreen -->
     <string name="home_no_addons">Tidak ada addon terpasang. Tambahkan satu untuk memulai.</string>
     <string name="home_no_catalog_addons">Tidak ada addon katalog terpasang. Pasang addon katalog untuk melihat konten.</string>
-    <string name="auth_notice_nuvio_logged_out">Anda telah keluar dari Nuvio. Silakan masuk kembali.</string>
+    <string name="auth_notice_nuvio_logged_out">Anda telah keluar dari Notflix. Silakan masuk kembali.</string>
     <string name="auth_notice_trakt_logged_out">Anda telah keluar dari Trakt. Silakan sambungkan kembali.</string>
     <string name="error_generic">Terjadi kesalahan</string>
 
@@ -383,7 +383,7 @@
     <string name="settings_advanced_subtitle">Performa, navigasi, cache, dan diagnostik</string>
     <string name="experience_mode_essential">Esensial</string>
     <string name="experience_mode_advanced">Lanjutan</string>
-    <string name="experience_mode_choose_title">Pilih pengalaman Nuvio Anda</string>
+    <string name="experience_mode_choose_title">Pilih pengalaman Notflix Anda</string>
     <string name="experience_mode_choose_subtitle">Mulai sederhana atau buka semua kustomisasi. Anda bisa beralih kapan saja.</string>
     <string name="experience_mode_essential_card_subtitle">Pengaturan terfokus, add-on, dasar pemutaran, Trakt, dan pengaturan akun.</string>
     <string name="experience_mode_advanced_card_subtitle">Pengaturan lengkap, kontrol tata letak, urutan katalog, koleksi, plug-in, dan diagnostik.</string>
@@ -463,8 +463,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Navigasi Horizontal Cepat</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Tingkatkan kecepatan pengulangan D-pad di baris sambil menjaga pembatasan pengulangan tetap aktif.</string>
-    <string name="advanced_nuvio_focus_scroll">Gulir Fokus Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Gunakan animasi dan posisi gulir fokus global kustom Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Gulir Fokus Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Gunakan animasi dan posisi gulir fokus global kustom Notflix.</string>
     <string name="advanced_compose_highlighter">Penyorot Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Kedipkan batas di sekitar elemen UI yang sedang dikomposisi ulang untuk debugging performa.</string>
     <string name="advanced_clear_cw_cache">Hapus Cache Lanjutkan Menonton</string>
@@ -509,7 +509,7 @@
     <string name="sponsors_loading">Memuat sponsor…</string>
     <string name="sponsors_empty">Belum ada sponsor ditemukan.</string>
     <string name="sponsors_error_title">Tidak dapat memuat sponsor</string>
-    <string name="sponsors_detail_copy">Sponsor membantu memajukan Nuvio melalui dukungan di berbagai bagian pengembangan.</string>
+    <string name="sponsors_detail_copy">Sponsor membantu memajukan Notflix melalui dukungan di berbagai bagian pengembangan.</string>
     <string name="sponsors_channel_unavailable">Saluran sponsor tidak tersedia.</string>
     <string name="sponsors_open_channel">Buka saluran sponsor</string>
     <string name="contributors_loading">Memuat kontributor GitHub…</string>
@@ -570,8 +570,8 @@
     <string name="playback_player_ask_desc">Pilih pemutar setiap kali</string>
     <string name="playback_player_auto">Otomatis (Terbaik untuk Konten)</string>
     <string name="playback_player_auto_desc">ExoPlayer untuk Film &amp; Serial TV · MPV untuk Anime</string>
-    <string name="playback_engine_exoplayer_desc">Kompatibilitas terbaik dengan fitur Nuvio saat ini.</string>
-    <string name="playback_engine_mvplayer_desc">Menggunakan libmpv dengan kontrol OSD Nuvio. Eksperimental.</string>
+    <string name="playback_engine_exoplayer_desc">Kompatibilitas terbaik dengan fitur Notflix saat ini.</string>
+    <string name="playback_engine_mvplayer_desc">Menggunakan libmpv dengan kontrol OSD Notflix. Eksperimental.</string>
 
     <!-- PlaybackAudioSettings -->
     <string name="audio_autoplay_trailers">Putar Otomatis Trailer</string>
@@ -834,7 +834,7 @@
     <string name="debrid_disconnect">Terputus</string>
     <string name="debrid_device_auth_connected">%1$s telah terhubung di perangkat ini.</string>
     <string name="debrid_device_auth_starting">Memulai sign-in dengan aman...</string>
-    <string name="debrid_device_auth_instructions">Scan QR dan masukkan kode ini untuk mengizinkan Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Scan QR dan masukkan kode ini untuk mengizinkan Notflix.</string>
     <string name="debrid_device_auth_waiting">Menunggu persetujuan...</string>
     <string name="debrid_device_auth_failed">Tidak dapat memulai sign-in.</string>
     <string name="debrid_device_auth_missing_configuration">Metode sign-in ini tidak dikonfigurasi dalam rilis ini.</string>
@@ -963,7 +963,7 @@
     <string name="trakt_library_source_title">Sumber Pustaka</string>
     <string name="trakt_library_source_subtitle">Pilih pustaka mana yang digunakan untuk menyimpan dan melihat koleksi Anda</string>
     <string name="trakt_library_source_dialog_title">Sumber Pustaka</string>
-    <string name="trakt_library_source_nuvio">Pustaka Nuvio</string>
+    <string name="trakt_library_source_nuvio">Pustaka Notflix</string>
     <string name="trakt_setting_off">Nonaktif</string>
     <string name="trakt_continue_watching_window">Jendela Lanjutkan Menonton</string>
     <string name="trakt_continue_watching_subtitle">Riwayat Trakt yang dipertimbangkan untuk lanjutkan menonton</string>
@@ -984,7 +984,7 @@
     <string name="trakt_stat_watched_hours">Jam Ditonton</string>
     <string name="trakt_disconnect">Putuskan</string>
     <string name="trakt_disconnect_title">Putuskan Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Ini akan memutuskan akun Trakt Anda dari Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Ini akan memutuskan akun Trakt Anda dari Notflix.</string>
     <string name="trakt_cw_window_title">Jendela Lanjutkan Menonton</string>
     <string name="trakt_cw_window_subtitle">Pilih seberapa banyak aktivitas Trakt yang harus muncul di lanjutkan menonton.</string>
     <string name="trakt_all_history">Semua riwayat</string>
@@ -1033,7 +1033,7 @@
     <string name="profile_create_btn">Buat</string>
     <string name="profile_delete">Hapus</string>
     <string name="profile_choose_avatar">Pilih Avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">URL avatar kustom dapat dikonfigurasi dari panel web Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">URL avatar kustom dapat dikonfigurasi dari panel web Notflix.</string>
     <string name="profile_avatar_focus_hint">Fokuskan avatar untuk melihat namanya</string>
     <string name="profile_avatar_category_all">Semua</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -1136,7 +1136,7 @@
     <string name="debrid_not_cached">Belum cached di Layanan Debrid ini.</string>
     <string name="debrid_resolution_failed">Tidak dapat mengurai stream Debrid ini.</string>
     <string name="p2p_consent_title">Streaming P2P</string>
-    <string name="p2p_consent_body">Stream ini menggunakan teknologi peer-to-peer (P2P). Dengan mengaktifkan P2P, Anda mengakui dan menyetujui bahwa:\n\n\u2022 Alamat IP Anda akan terlihat oleh peer lain di jaringan\n\u2022 Anda sepenuhnya bertanggung jawab atas konten yang Anda akses\n\u2022 Anda mengonfirmasi bahwa Anda memiliki hak hukum untuk streaming konten ini di yurisdiksi Anda\n\u2022 Nuvio tidak menyelenggarakan, mendistribusikan, atau mengontrol konten P2P apa pun\n\u2022 Nuvio tidak bertanggung jawab atas konsekuensi hukum apa pun yang timbul dari penggunaan streaming P2P Anda\n\nAnda menggunakan fitur ini sepenuhnya atas risiko Anda sendiri. P2P dapat dinonaktifkan kapan saja di Pengaturan.</string>
+    <string name="p2p_consent_body">Stream ini menggunakan teknologi peer-to-peer (P2P). Dengan mengaktifkan P2P, Anda mengakui dan menyetujui bahwa:\n\n\u2022 Alamat IP Anda akan terlihat oleh peer lain di jaringan\n\u2022 Anda sepenuhnya bertanggung jawab atas konten yang Anda akses\n\u2022 Anda mengonfirmasi bahwa Anda memiliki hak hukum untuk streaming konten ini di yurisdiksi Anda\n\u2022 Notflix tidak menyelenggarakan, mendistribusikan, atau mengontrol konten P2P apa pun\n\u2022 Notflix tidak bertanggung jawab atas konsekuensi hukum apa pun yang timbul dari penggunaan streaming P2P Anda\n\nAnda menggunakan fitur ini sepenuhnya atas risiko Anda sendiri. P2P dapat dinonaktifkan kapan saja di Pengaturan.</string>
     <string name="p2p_consent_enable">Aktifkan P2P</string>
     <string name="p2p_consent_cancel">Batal</string>
     <string name="settings_p2p_title">Streaming P2P</string>
@@ -1522,7 +1522,7 @@
     <string name="catalog_see_all_empty_subtitle">Coba katalog lain atau periksa kembali nanti</string>
 
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Selamat datang di Nuvio</string>
+    <string name="layout_selection_welcome">Selamat datang di Notflix</string>
     <string name="layout_selection_subtitle">Pilih tata letak layar beranda Anda</string>
     <string name="layout_selection_continue">Lanjutkan</string>
 
@@ -1731,7 +1731,7 @@
     <string name="cd_expand">Luaskan %1$s</string>
     <string name="cd_collapse">Ciutkan %1$s</string>
     <string name="cd_qr_login">Kode login QR</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
 
     <!-- Debug -->
     <string name="debug_signin_success">Berhasil masuk</string>
@@ -1872,7 +1872,7 @@
     <string name="collections_editor_tmdb_list_helper">Contoh: https://www.themoviedb.org/list/8504994 atau 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID Orang</string>
     <string name="collections_editor_tmdb_person_helper">Contoh: https://www.themoviedb.org/person/31-tom-hanks atau 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Ditampilkan sebagai nama baris/tab. Jika kosong, Nuvio akan membuatnya dari sumber.</string>
+    <string name="collections_editor_tmdb_title_helper">Ditampilkan sebagai nama baris/tab. Jika kosong, Notflix akan membuatnya dari sumber.</string>
     <string name="collections_editor_tmdb_quick_genres">Pintasan Genre</string>
     <string name="collections_editor_tmdb_quick_languages">Pintasan Bahasa</string>
     <string name="collections_editor_tmdb_quick_countries">Pintasan Negara</string>
@@ -2245,7 +2245,7 @@
     <string name="appearance_settings_style">Gaya Pengaturan</string>
     <string name="appearance_settings_style_subtitle">Pilih cara layar pengaturan ditampilkan</string>
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
-    <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
+    <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Notflix tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
     <string name="ambient_mode_subtitle">Tampilkan gambar dari katalog Anda saat TV sedang tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
@@ -2261,7 +2261,7 @@
     <string name="appearance_app_icon_picker_title">Pilih Ikon &amp; Banner Aplikasi</string>
     <string name="appearance_app_icon_picker_subtitle">Setiap gaya menyertakan ikon persegi dan banner TV yang serasi</string>
     <string name="appearance_app_icon_confirmation_title">Ubah Ikon Aplikasi?</string>
-    <string name="appearance_app_icon_confirmation_message">Mengubah ke %1$s akan menutup Nuvio. Banner TV mungkin perlu mulai ulang perangkat sebelum diperbarui. Pilih OK untuk melanjutkan.</string>
+    <string name="appearance_app_icon_confirmation_message">Mengubah ke %1$s akan menutup Notflix. Banner TV mungkin perlu mulai ulang perangkat sebelum diperbarui. Pilih OK untuk melanjutkan.</string>
     <string name="appearance_app_icon_change_failed">Ikon dan banner tidak dapat diubah. Silakan coba lagi.</string>
     <string name="appearance_app_icon_original">Asli</string>
     <string name="appearance_app_icon_arctic_blue">Biru Arktik</string>
@@ -2288,7 +2288,7 @@
     <string name="update_channel_dialog_subtitle">Pilih jenis pembaruan yang ingin Anda terima</string>
     <string name="update_channel_stable_description">Ditujukan untuk penggunaan sehari-hari.</string>
     <string name="update_channel_beta_description">Pembaruan awal yang mungkin berisi bug, merusak fitur, atau berperilaku tak terduga.</string>
-    <string name="support_nuvio_name">Dukung Nuvio</string>
+    <string name="support_nuvio_name">Dukung Notflix</string>
     <string name="licenses_attributions_section_ui">PUSTAKA UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
@@ -2307,7 +2307,7 @@
     <string name="tracking_accounts_title">Akun</string>
     <string name="tracking_accounts_subtitle">Hubungkan dan kelola layanan pelacakan</string>
     <string name="tracking_sources_title">Sumber</string>
-    <string name="tracking_sources_subtitle">Pilih tempat Nuvio membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
+    <string name="tracking_sources_subtitle">Pilih tempat Notflix membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="tracking_trakt_features_title">Fitur Trakt</string>
     <string name="tracking_trakt_features_subtitle">Riwayat, ulasan, dan rekomendasi khusus Trakt</string>
     <string name="tracking_simkl_features_title">Fitur Simkl</string>
@@ -2324,8 +2324,8 @@
     <string name="tracking_status_connecting">Menghubungkan</string>
     <string name="tracking_finish_connection">Selesaikan persetujuan koneksi</string>
     <string name="tracking_connecting_provider">Memulai koneksi %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk melanjutkan dan Lanjutkan Menonton. Scrobbling tetap aktif untuk setiap layanan yang terhubung.</string>
-    <string name="tracking_library_source_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk Pustaka Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Pilih layanan yang dibaca Notflix untuk melanjutkan dan Lanjutkan Menonton. Scrobbling tetap aktif untuk setiap layanan yang terhubung.</string>
+    <string name="tracking_library_source_dialog_subtitle">Pilih layanan yang dibaca Notflix untuk Pustaka Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="tracking_trakt_progress_required">Tersedia saat Trakt menjadi sumber Progres Tontonan</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -2357,8 +2357,8 @@
     <string name="confirm_exit_toast">Tekan kembali lagi untuk keluar</string>
     <string name="action_switch">Ganti</string>
     <string name="action_back">Kembali</string>
-    <string name="supporter_membership_title">Keanggotaan Pendukung Nuvio</string>
-    <string name="supporter_membership_description">Mendukung Nuvio membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
+    <string name="supporter_membership_title">Keanggotaan Pendukung Notflix</string>
+    <string name="supporter_membership_description">Mendukung Notflix membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
     <string name="supporter_membership_view">Lihat Keanggotaan</string>
     <string name="supporter_membership_manage">Kelola keanggotaan</string>
     <string name="supporter_membership_refresh">Segarkan</string>
@@ -2371,7 +2371,7 @@
     <string name="supporter_membership_tier_supporter">Pendukung</string>
     <string name="supporter_membership_tier_supporter_plus">Pendukung Plus</string>
     <string name="supporter_membership_connected_title">Patreon terhubung</string>
-    <string name="supporter_membership_connected_description">Tidak ada tingkat Nuvio aktif yang ditemukan pada akun Patreon ini. Lihat opsi yang tersedia atau segarkan setelah mengubah keanggotaan Patreon Anda.</string>
+    <string name="supporter_membership_connected_description">Tidak ada tingkat Notflix aktif yang ditemukan pada akun Patreon ini. Lihat opsi yang tersedia atau segarkan setelah mengubah keanggotaan Patreon Anda.</string>
     <string name="supporter_membership_scan_support">Pindai untuk melihat keanggotaan</string>
     <string name="supporter_membership_scan_support_description">Buka halaman Keanggotaan Pendukung di ponsel Anda.</string>
     <string name="supporter_membership_scan_manage">Pindai untuk mengelola keanggotaan</string>
@@ -2379,8 +2379,8 @@
     <string name="cd_membership_qr">Kode QR halaman keanggotaan</string>
     <string name="supporters_level_supporter">Pendukung</string>
     <string name="supporters_level_supporter_plus">Pendukung+</string>
-    <string name="supporters_since">Mendukung Nuvio sejak %1$s</string>
-    <string name="supporters_since_unknown">Dengan bangga mendukung Nuvio</string>
+    <string name="supporters_since">Mendukung Notflix sejak %1$s</string>
+    <string name="supporters_since_unknown">Dengan bangga mendukung Notflix</string>
     <string name="playback_section_player_title">Pemutar</string>
     <string name="playback_section_player_title_desc">Pemutar default, mesin internal, dan fallback error.</string>
     <string name="playback_section_stream_selection">Pemilihan Stream</string>
@@ -2407,7 +2407,7 @@
     <string name="skip_movie_credits">Lewati Kredit</string>
     <string name="skip_to_post_credits">Lewati ke Setelah Kredit</string>
     <string name="playback_release_decoder_on_background">Lepaskan decoder di latar belakang</string>
-    <string name="playback_release_decoder_on_background_sub">Bebaskan decoder video saat Nuvio berjalan di latar belakang. Aktifkan jika pemutaran gagal dengan error decoder setelah kembali ke aplikasi. Pemutar akan memuat ulang saat kembali, juga setelah screensaver</string>
+    <string name="playback_release_decoder_on_background_sub">Bebaskan decoder video saat Notflix berjalan di latar belakang. Aktifkan jika pemutaran gagal dengan error decoder setelah kembali ke aplikasi. Pemutar akan memuat ulang saat kembali, juga setelah screensaver</string>
     <string name="playback_external_forward_subtitles">Teruskan subtitle ke pemutar eksternal</string>
     <string name="playback_external_forward_subtitles_sub">Ambil subtitle dalam bahasa pilihan Anda dari add-on dan teruskan ke pemutar eksternal.</string>
     <string name="playback_external_send_skip_segments">Kirim penanda waktu intro dan outro</string>
@@ -2711,7 +2711,7 @@
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Latar Belakang</string>
     <string name="profile_choose_background">Pilih Latar Belakang Profil</string>
-    <string name="profile_background_member_note">URL latar belakang kustom dapat diatur dari panel web Nuvio.</string>
+    <string name="profile_background_member_note">URL latar belakang kustom dapat diatur dari panel web Notflix.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Kustom</string>
     <string name="profile_avatar_category_supporter">Pendukung</string>
@@ -2931,9 +2931,9 @@
     <string name="simkl_visit">Kunjungi Simkl</string>
     <string name="simkl_sync_info_action">Cara kerja sinkronisasi</string>
     <string name="simkl_sync_info_title">Cara kerja sinkronisasi Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio otomatis memeriksa Simkl paling banyak sekali setiap %1$d menit. Perubahan yang dibuat melalui aplikasi lain atau situs Simkl mungkin memerlukan waktu selama itu untuk muncul.</string>
+    <string name="simkl_sync_info_description">Notflix otomatis memeriksa Simkl paling banyak sekali setiap %1$d menit. Perubahan yang dibuat melalui aplikasi lain atau situs Simkl mungkin memerlukan waktu selama itu untuk muncul.</string>
     <string name="simkl_sync_info_activity">Setiap penyegaran terlebih dahulu memeriksa apakah Simkl melaporkan perubahan dan hanya mengunduh pembaruannya. Ini mengikuti aturan API Simkl, mengurangi penggunaan data yang tidak perlu, dan membantu menjaga stabilitas layanan.</string>
-    <string name="simkl_sync_info_manual">Perubahan yang dibuat di Nuvio langsung dikirim ke Simkl. Gunakan Sinkronkan sekarang kapan pun Anda ingin Nuvio memeriksa perubahan jarak jauh lebih cepat.</string>
+    <string name="simkl_sync_info_manual">Perubahan yang dibuat di Notflix langsung dikirim ke Simkl. Gunakan Sinkronkan sekarang kapan pun Anda ingin Notflix memeriksa perubahan jarak jauh lebih cepat.</string>
     <string name="simkl_sync_info_library_statuses">Acara yang ditempatkan di daftar Ditunda atau Dihentikan Simkl disembunyikan dari Lanjutkan Menonton. Acara tersebut tetap tersembunyi selama berada di salah satu daftar itu.</string>
     <string name="simkl_sync_info_docs">Baca panduan sinkronisasi Simkl</string>
     <string name="error_open_browser_failed">Gagal membuka browser</string>

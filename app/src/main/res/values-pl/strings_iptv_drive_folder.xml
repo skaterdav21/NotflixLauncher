@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Folder: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Zapisuj nagrania tutaj"</string>
     <string name="iptv_drive_folder_make">"＋  Nowy folder „%1$s”"</string>
-    <string name="iptv_drive_folder_default_name">"Nagrania Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Nagrania Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Wstecz"</string>
     <string name="iptv_drive_folder_cant_write">"To urządzenie nie pozwala aplikacji zapisywać w tym folderze. Spróbuj innego folderu lub innego dysku. Dysk NTFS może wymagać sformatowania jako exFAT."</string>
     <string name="iptv_drive_folder_access_title">"Zezwól na dostęp do dysków"</string>
