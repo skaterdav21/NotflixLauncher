@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pause_screen_dim">Dim on Pause</string>
+    <string name="pause_screen_dim_sub">Darken the picture behind the pause screen.</string>
+    <string name="pause_screen_cast">Cast on Pause</string>
+    <string name="pause_screen_cast_sub">Show the actors\' photos, names and roles.</string>
+    <string name="pause_screen_ratings">Ratings on Pause</string>
+    <string name="pause_screen_ratings_sub">Show IMDb, Rotten Tomatoes and other scores. An episode shows its own rating. Scores other than IMDb need MDBList.</string>
+    <string name="pause_screen_reviews">Reviews on Pause</string>
+    <string name="pause_screen_reviews_sub">Rotate through Trakt reviews of the movie or episode, leaving out spoilers. No Trakt account needed.</string>
+</resources>

@@ -338,6 +338,7 @@ data class PlayerSettings(
     val showPlayerLoadingStatus: Boolean = true,
     val playbackIssueReportsEnabled: Boolean = false,
     val pauseOverlayEnabled: Boolean = true,
+    val pauseScreenParts: Set<PauseScreenPart> = PauseScreenPart.entries.toSet(),
     val osdClockEnabled: Boolean = true,
     val skipIntroEnabled: Boolean = true,
     val parentalGuideEnabled: Boolean = true,

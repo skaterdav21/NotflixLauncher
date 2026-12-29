@@ -42,9 +42,11 @@ import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
@@ -105,6 +107,7 @@ class PlayerViewModel @Inject constructor(
     private val serverPlayback: com.nuvio.tv.data.mediaserver.ServerPlayback,
     private val serverStreams: com.nuvio.tv.data.mediaserver.ServerStreams,
     private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
+    pauseScreenExtrasLoader: PauseScreenExtrasLoader,
     watchStatsRepository: com.nuvio.tv.data.watchstats.WatchStatsRepository,
     partyRepository: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
@@ -231,6 +234,10 @@ class PlayerViewModel @Inject constructor(
 
     val postPlayRecommendationUiState: StateFlow<PostPlayRecommendationUiState>
         get() = postPlayRecommendationController.uiState
+
+    internal val pauseScreenExtras: StateFlow<PauseScreenExtras> = pauseScreenExtrasLoader
+        .extras(controller.uiState, controller.contentId, controller.contentType)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), PauseScreenExtras())
 
     val effectiveAutoplayEnabled = playerSettingsDataStore.playerSettings
         .map(StreamAutoPlayPolicy::isEffectivelyEnabled)

@@ -7,6 +7,10 @@ PlaybackPlayerSettings.playback_skip_intro	app/src/main/java/com/nuvio/tv/ui/scr
 PlaybackPlayerSettings.playback_loading_overlay	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:138
 PlaybackPlayerSettings.playback_show_loading_status	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:145
 PlaybackPlayerSettings.playback_pause_overlay	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:151
+PlaybackPlayerSettings.pause_screen_dim	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:151
+PlaybackPlayerSettings.pause_screen_cast	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:151
+PlaybackPlayerSettings.pause_screen_ratings	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:151
+PlaybackPlayerSettings.pause_screen_reviews	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:151
 PlaybackPlayerSettings.playback_osd_clock	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:158
 PlaybackPlayerSettings.playback_parental_guide	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackPlayerSettings.kt:165
 PlaybackAutoPlaySettings.autoplay_stream_selection	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:96

@@ -8,6 +8,11 @@ suspend fun PlayerSettingsDataStore.setPauseOverlayEnabled(enabled: Boolean) {
         prefs[pauseOverlayEnabledKey] = enabled
     }
 }
+suspend fun PlayerSettingsDataStore.setPauseScreenPartEnabled(part: PauseScreenPart, enabled: Boolean) {
+    store().edit { prefs ->
+        prefs[part.key] = enabled
+    }
+}
 suspend fun PlayerSettingsDataStore.setOsdClockEnabled(enabled: Boolean) {
     store().edit { prefs ->
         prefs[osdClockEnabledKey] = enabled

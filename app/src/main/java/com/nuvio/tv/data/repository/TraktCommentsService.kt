@@ -9,6 +9,7 @@ import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.TraktCommentReview
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import retrofit2.Response
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -108,7 +109,7 @@ class TraktCommentsService @Inject constructor(
             }
         }
 
-        val response = traktAuthService.executeAuthorizedRequest { authHeader ->
+        val response = request { authHeader ->
             when (target.type) {
                 TraktCommentsType.MOVIE -> traktApi.getMovieComments(
                     authorization = authHeader,
@@ -168,6 +169,14 @@ class TraktCommentsService @Inject constructor(
         )
     }
 
+    /** Comments are public: signed out of Trakt, the app key alone is enough. */
+    private suspend fun <T> request(call: suspend (authorization: String?) -> Response<T>): Response<T>? =
+        if (traktAuthService.getCurrentAuthState().accessToken.isNullOrBlank()) {
+            call(null)
+        } else {
+            traktAuthService.executeAuthorizedRequest { call(it) }
+        }
+
     private suspend fun resolveCommentsTarget(
         meta: Meta,
         fallbackItemId: String?,
@@ -190,7 +199,7 @@ class TraktCommentsService @Inject constructor(
         }
 
         val tmdbId = resolveTmdbCandidate(meta = meta, fallbackItemId = fallbackItemId) ?: return null
-        val searchResponse = traktAuthService.executeAuthorizedRequest { authHeader ->
+        val searchResponse = request { authHeader ->
             traktApi.searchById(
                 authorization = authHeader,
                 idType = "tmdb",

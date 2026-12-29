@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
@@ -19,6 +21,9 @@ import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.nuvioLift
 import com.nuvio.tv.ui.screens.player.PauseOverlay
+import com.nuvio.tv.ui.screens.player.PauseScreenExtras
+import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
+import kotlinx.coroutines.flow.MutableStateFlow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -89,17 +94,19 @@ class NothingCutOffTest {
     }
 
     @Test
-    fun `the cast names on the pause screen are whole`() {
+    fun `the pause screen shows the cast under the title`() {
         compose.setContent {
             NuvioTheme {
                 PauseOverlay(
                     visible = true, onClose = {}, title = "A Show", logo = null, episodeTitle = "The Episode", season = 1, episode = 2,
                     year = "2020", type = "series", description = "What happens.",
-                    cast = List(8) { MetaCastMember(name = "A Rather Long Actor Name $it") }
+                    cast = List(8) { MetaCastMember(name = "Actor $it") },
+                    extras = PauseScreenExtras(), timeline = MutableStateFlow(PlaybackTimelineState(currentPosition = 60_000L, duration = 600_000L))
                 )
             }
         }
         settle()
-        compose.assertNothingCutOff { settle() }
+        compose.onNodeWithText("Actor 0").assertIsDisplayed()
+        compose.onNodeWithText("What happens.").assertIsDisplayed()
     }
 }

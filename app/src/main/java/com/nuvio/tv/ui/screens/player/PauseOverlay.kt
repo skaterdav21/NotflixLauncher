@@ -1,12 +1,16 @@
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,14 +19,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
-import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
-import com.nuvio.tv.ui.components.NuvioScrollDefaults
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,9 +40,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -49,20 +49,28 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import com.nuvio.tv.data.local.PauseScreenPart
 import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.ui.components.MDBListRatingsRow
 import android.text.format.DateFormat
 import java.util.Date
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
-import com.nuvio.tv.ui.util.toAbsoluteAlignment
-import com.nuvio.tv.ui.components.NuvioPlayerCard
-import com.nuvio.tv.ui.components.PlayerCardRing
+
+private val PAUSE_DIM = Color.Black.copy(alpha = 0.5f)
+
+/** Below these heights (phones, large text) parts are left out so nothing is cut off. */
+private val HEIGHT_FOR_REVIEWS = 460.dp
+private val HEIGHT_FOR_DESCRIPTION = 385.dp
+private val HEIGHT_FOR_CAST = 290.dp
 
 @Composable
-fun PauseOverlay(
+internal fun PauseOverlay(
     visible: Boolean,
     onClose: () -> Unit,
     title: String,
@@ -74,6 +82,8 @@ fun PauseOverlay(
     type: String?,
     description: String?,
     cast: List<MetaCastMember>,
+    extras: PauseScreenExtras,
+    timeline: StateFlow<PlaybackTimelineState>,
     modifier: Modifier = Modifier,
     showClock: Boolean = true
 ) {
@@ -85,13 +95,14 @@ fun PauseOverlay(
         modifier = modifier,
         captureKeys = false,
         dismissOnBackgroundClick = true,
+        overlayTint = PAUSE_DIM,
+        dimmed = PauseScreenPart.DIM in extras.parts,
         bottomBandAlpha = 0.6f, // The details are white text over whatever picture is paused
-
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = NuvioTheme.spacing.huge,
             end = NuvioTheme.spacing.huge,
-            top = 40.dp,
-            bottom = 120.dp
+            top = 28.dp,
+            bottom = 36.dp
         ),
         topEndContent = {
             if (showClock) {
@@ -99,29 +110,26 @@ fun PauseOverlay(
             }
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Bottom
-        ) {
-            if (selectedCastMember != null) {
-                CastDetailView(
-                    member = selectedCastMember!!,
-                    onBack = { selectedCastMember = null }
-                )
-            } else {
-                PauseMetadataView(
-                    title = title,
-                    logo = logo,
-                    episodeTitle = episodeTitle,
-                    season = season,
-                    episode = episode,
-                    year = year,
-                    type = type,
-                    description = description,
-                    cast = cast,
-                    onCastSelected = { selectedCastMember = it }
-                )
-            }
+        if (selectedCastMember != null) {
+            CastDetailView(
+                member = selectedCastMember!!,
+                onBack = { selectedCastMember = null }
+            )
+        } else {
+            PauseMetadataView(
+                title = title,
+                logo = logo,
+                episodeTitle = episodeTitle,
+                season = season,
+                episode = episode,
+                year = year,
+                type = type,
+                description = description,
+                cast = cast,
+                extras = extras,
+                timeline = timeline,
+                onCastSelected = { selectedCastMember = it }
+            )
         }
     }
 }
@@ -152,7 +160,6 @@ private fun PauseOverlayClock(modifier: Modifier = Modifier) {
     )
 }
 
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun PauseMetadataView(
     title: String,
@@ -164,149 +171,137 @@ private fun PauseMetadataView(
     type: String?,
     description: String?,
     cast: List<MetaCastMember>,
+    extras: PauseScreenExtras,
+    timeline: StateFlow<PlaybackTimelineState>,
     onCastSelected: (MetaCastMember) -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Bottom
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val height = maxHeight / LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val showReviews = height >= HEIGHT_FOR_REVIEWS && extras.reviews.isNotEmpty()
+        val roomForDescription = height >= HEIGHT_FOR_DESCRIPTION
+
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Bottom
+        ) {
             Text(
                 text = stringResource(R.string.pause_you_are_watching),
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.titleSmall,
                 color = NuvioTheme.colors.TextTertiary
             )
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+            Spacer(modifier = Modifier.height(6.dp))
 
-            if (!logo.isNullOrBlank()) {
-                var logoFailed by remember(logo) { mutableStateOf(false) }
-                if (!logoFailed) {
-                    val context = LocalContext.current
-                    val logoRequest = remember(context, logo) {
-                        ImageRequest.Builder(context)
-                            .data(logo)
-                            .memoryCacheKey(logo)
-                            .crossfade(true)
-                            .build()
-                    }
-                    AsyncImage(
-                        model = logoRequest,
-                        contentDescription = title,
-                        contentScale = ContentScale.Fit,
-                        alignment = Alignment.BottomStart,
-                        modifier = Modifier.height(96.dp),
-                        onError = { logoFailed = true }
-                    )
-                } else {
-                    Text(
-                        text = title,
-                        modifier = Modifier.align(title.contentTextDirection().toAbsoluteAlignment()),
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = Color.White,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            } else {
+            PauseTitle(title = title, logo = logo, height = if (roomForDescription) 64.dp else 40.dp)
+
+            val isEpisode = type in listOf("series", "tv") && season != null && episode != null
+            val episodeCode = if (isEpisode) stringResource(R.string.season_episode_format, season ?: 0, episode ?: 0) else null
+            val episodeName = episodeTitle?.takeIf { it.isNotBlank() }?.localizeEpisodeTitle(LocalContext.current)
+            val episodeLine = listOfNotNull(episodeCode, episodeName).joinToString(" • ")
+            if (episodeLine.isNotEmpty()) {
                 Text(
-                    text = title,
-                    modifier = Modifier.align(title.contentTextDirection().toAbsoluteAlignment()),
-                    style = MaterialTheme.typography.headlineLarge,
+                    text = episodeLine,
+                    style = MaterialTheme.typography.titleLarge,
                     color = Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-
-            if (!year.isNullOrBlank()) {
-                val episodeLabel = if (type in listOf("series", "tv") && season != null && episode != null) {
-                    " • " + stringResource(R.string.season_episode_format, season, episode)
-                } else {
-                    ""
-                }
-
-                Text(
-                    text = "$year$episodeLabel",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = NuvioTheme.colors.TextSecondary,
-                    modifier = Modifier.padding(top = NuvioTheme.spacing.sm)
-                )
-            }
-
-            if (!episodeTitle.isNullOrBlank()) {
-                val context = LocalContext.current
-                val episodeName = episodeTitle.localizeEpisodeTitle(context)
-                Text(
-                    text = episodeName,
-                    style = MaterialTheme.typography.titleLarge.copy(textDirection = episodeName.contentTextDirection()),
-                    color = Color.White,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier
-                        .align(episodeName.contentTextDirection().toAbsoluteAlignment())
-                        .padding(top = NuvioTheme.spacing.md)
+                    modifier = Modifier.padding(top = 6.dp)
                 )
             }
 
-            if (!description.isNullOrBlank()) {
+            val details = (listOfNotNull(year?.takeIf { it.isNotBlank() }) + extras.details).joinToString(" • ")
+            if (details.isNotEmpty()) {
+                Text(
+                    text = details,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = NuvioTheme.spacing.xs)
+                )
+            }
+
+            LateRow(visible = extras.ratings != null) {
+                extras.ratings?.let { ratings ->
+                    MDBListRatingsRow(
+                        ratings = ratings,
+                        order = extras.ratingOrder,
+                        iconSize = 20.dp,
+                        modifier = Modifier.padding(top = NuvioTheme.spacing.sm)
+                    )
+                }
+            }
+
+            if (roomForDescription && !description.isNullOrBlank()) {
                 Text(
                     text = description,
-                    style = MaterialTheme.typography.bodyLarge.copy(
+                    style = MaterialTheme.typography.bodyMedium.copy(
                         textDirection = description.contentTextDirection()
                     ),
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 3,
+                    maxLines = if (showReviews) 2 else 3,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = NuvioTheme.spacing.lg)
+                    modifier = Modifier
+                        .widthIn(max = 560.dp)
+                        .padding(top = NuvioTheme.spacing.sm)
                 )
             }
 
-            if (cast.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Text(
-                    text = stringResource(R.string.pause_cast_label),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = NuvioTheme.colors.TextTertiary
+            LateRow(visible = showReviews) {
+                PauseReviewCard(
+                    reviews = extras.reviews,
+                    modifier = Modifier.padding(top = NuvioTheme.spacing.md)
                 )
-
-                Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-                // Scrolls each name well inside the row: brought only to its edge, it would lose its lift there.
-                CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        content = {
-                            items(mergePauseCast(cast).take(8)) { member ->
-                                CastChip(member = member, onClick = { onCastSelected(member) })
-                            }
-                        }
-                    )
-                }
             }
+
+            if (PauseScreenPart.CAST in extras.parts && cast.isNotEmpty() && height >= HEIGHT_FOR_CAST) {
+                PauseCastRow(
+                    cast = cast,
+                    onCastSelected = onCastSelected,
+                    modifier = Modifier.padding(top = 14.dp)
+                )
+            }
+
+            PauseProgress(timeline = timeline, modifier = Modifier.padding(top = NuvioTheme.spacing.lg))
         }
     }
 }
 
+/** Ratings and reviews can arrive after the screen is up: they ease in instead of making it jump. */
 @Composable
-private fun CastChip(
-    member: MetaCastMember,
-    onClick: () -> Unit
-) {
-    NuvioPlayerCard(
-        onClick = onClick,
-        fill = skinRestFill(Color.White.copy(alpha = 0.1f)),
-        focusFill = Color.White.copy(alpha = 0.18f),
-        ring = PlayerCardRing.STOCK,
-        lift = 1.1f
+private fun LateRow(visible: Boolean, content: @Composable () -> Unit) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(300)) + expandVertically(tween(300)),
+        exit = ExitTransition.None
     ) {
+        content()
+    }
+}
+
+@Composable
+private fun PauseTitle(title: String, logo: String?, height: Dp) {
+    var logoFailed by remember(logo) { mutableStateOf(false) }
+    if (!logo.isNullOrBlank() && !logoFailed) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(logo)
+                .memoryCacheKey(logo)
+                .crossfade(true)
+                .build(),
+            contentDescription = title,
+            contentScale = ContentScale.Fit,
+            alignment = Alignment.BottomStart,
+            modifier = Modifier
+                .widthIn(max = 360.dp)
+                .height(height),
+            onError = { logoFailed = true }
+        )
+    } else {
         Text(
-            text = member.name,
-            style = MaterialTheme.typography.bodyMedium,
+            text = title,
+            style = MaterialTheme.typography.headlineLarge.copy(textDirection = title.contentTextDirection()),
             color = Color.White,
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

@@ -12,6 +12,7 @@ import com.nuvio.tv.data.local.DeviceLocalPlayerPreferences
 import com.nuvio.tv.data.local.LibassRenderScale
 import com.nuvio.tv.data.local.LibassRenderType
 import com.nuvio.tv.data.local.LibassRenderMode
+import com.nuvio.tv.data.local.PauseScreenPart
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.DownmixLfeLevel
 import com.nuvio.tv.data.local.NightMode
@@ -98,6 +99,7 @@ import com.nuvio.tv.data.local.setParallelConnectionCount
 import com.nuvio.tv.data.local.setParallelNetworkEnabled
 import com.nuvio.tv.data.local.setParentalGuideEnabled
 import com.nuvio.tv.data.local.setPauseOverlayEnabled
+import com.nuvio.tv.data.local.setPauseScreenPartEnabled
 import com.nuvio.tv.data.local.setPlayerPreference
 import com.nuvio.tv.data.local.setPostPlayMovieThresholdPercent
 import com.nuvio.tv.data.local.setPostPlayRecommendationsEnabled
@@ -313,6 +315,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
         playerSettingsDataStore.setPauseOverlayEnabled(enabled)
+    }
+
+    suspend fun setPauseScreenPartEnabled(part: PauseScreenPart, enabled: Boolean) {
+        playerSettingsDataStore.setPauseScreenPartEnabled(part, enabled)
     }
 
     suspend fun setOsdClockEnabled(enabled: Boolean) {

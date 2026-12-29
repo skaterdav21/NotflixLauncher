@@ -230,6 +230,7 @@ fun PlayerScreen(
         }
     }
     val postPlayRecommendationState by viewModel.postPlayRecommendationUiState.collectAsState()
+    val pauseScreenExtras by viewModel.pauseScreenExtras.collectAsState()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsState(initial = false)
     val lifecycleOwner = LocalLifecycleOwner.current
     // A keyboard left open on the page before (Search) never stays over the video.
@@ -1410,6 +1411,8 @@ fun PlayerScreen(
             type = uiState.contentType,
             description = uiState.description,
             cast = uiState.castMembers,
+            extras = pauseScreenExtras,
+            timeline = viewModel.playbackTimeline,
             showClock = !uiState.isLive,
             modifier = Modifier
                 .fillMaxSize()
