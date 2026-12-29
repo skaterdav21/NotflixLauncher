@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52074316973
+Crash check google_apis API 34 x86_64 run 52552344470
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 1989
-WaitTime: 2037
+TotalTime: 2881
+WaitTime: 2883
 Complete
 == screen 1-start:
 content-desc="Notflix"
@@ -64,17 +64,17 @@ text="Sign In"
 text="Not Now, Just Use the App"
 == frames browse-single-presses:
 Total frames rendered: 6
-Janky frames: 6 (100.00%)
+Janky frames: 5 (83.33%)
 Janky frames (legacy): 6 (100.00%)
-50th percentile: 40ms
-90th percentile: 89ms
-95th percentile: 89ms
-99th percentile: 89ms
+50th percentile: 48ms
+90th percentile: 121ms
+95th percentile: 121ms
+99th percentile: 121ms
 Number Slow UI thread: 0
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 6
-Number Frame deadline missed: 6
-Number Frame deadline missed (legacy): 6
+Number Slow issue draw commands: 5
+Number Frame deadline missed: 5
+Number Frame deadline missed (legacy): 5
 == screen 5b-card-open:
 content-desc="Notflix"
 text="Everything Notflix."
@@ -114,21 +114,25 @@ Number Slow issue draw commands: 0
 Number Frame deadline missed: 0
 Number Frame deadline missed (legacy): 0
 == screen 6b-back-row-start:
-content-desc="Notflix"
-text="Everything Notflix."
-text="Right at Home."
-text="Sign In to Notflix"
-text="Bring your add-ons, library and watch progress to this device."
-text="Sign In"
-text="Not Now, Just Use the App"
+text="Tue, Dec 29"
+content-desc="Tue, Dec 29"
+content-desc="Home"
+text="Camera"
+content-desc="Camera"
+text="Chrome"
+content-desc="Chrome"
+text="Gmail"
+content-desc="Predicted app: Gmail"
+text="Messages"
+content-desc="Messages"
+text="Phone"
+content-desc="Phone"
 == screen 6c-back-top:
-content-desc="Notflix"
-text="Everything Notflix."
-text="Right at Home."
-text="Sign In to Notflix"
-text="Bring your add-ons, library and watch progress to this device."
-text="Sign In"
-text="Not Now, Just Use the App"
+text="Select a Home app"
+text="Notflix Launcher"
+text="Pixel Launcher"
+text="Just once"
+text="Always"
 == screen 6d-up-header:
 content-desc="Notflix"
 text="Everything Notflix."
@@ -146,24 +150,23 @@ text="Bring your add-ons, library and watch progress to this device."
 text="Sign In"
 text="Not Now, Just Use the App"
 == screen 7-menu:
-content-desc="Notflix"
-text="Everything Notflix."
-text="Right at Home."
-text="Sign In to Notflix"
-text="Bring your add-ons, library and watch progress to this device."
-text="Sign In"
-text="Not Now, Just Use the App"
+text="Select a Home app"
+text="Notflix Launcher"
+text="Pixel Launcher"
+text="Just once"
+text="Always"
 == screen 8-menu-page:
 content-desc="NOTFLIX"
 text="FILM"
-content-desc="A Dog's Perfect Christmas"
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="▶ Play"
-content-desc="Play A Dog's Perfect Christmas"
+content-desc="Play Club Kid"
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
@@ -171,42 +174,43 @@ content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
 content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
-text="IMDb"
-text="8.4"
-content-desc="Ray Gunn"
-text="31°"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="51°"
 content-desc="Settings"
-text="7:25 AM"
+text="3:32 PM"
 content-desc="Home"
 == frames menu-page:
-Total frames rendered: 55
-Janky frames: 36 (65.45%)
-Janky frames (legacy): 52 (94.55%)
-50th percentile: 42ms
-90th percentile: 150ms
-95th percentile: 200ms
-99th percentile: 350ms
-Number Slow UI thread: 13
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 33
-Number Frame deadline missed: 36
-Number Frame deadline missed (legacy): 35
+Total frames rendered: 58
+Janky frames: 47 (81.03%)
+Janky frames (legacy): 57 (98.28%)
+50th percentile: 48ms
+90th percentile: 250ms
+95th percentile: 550ms
+99th percentile: 650ms
+Number Slow UI thread: 23
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 44
+Number Frame deadline missed: 47
+Number Frame deadline missed (legacy): 47
 == screen 9-after-back:
 content-desc="NOTFLIX"
 text="FILM"
-content-desc="A Dog's Perfect Christmas"
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="▶ Play"
-content-desc="Play A Dog's Perfect Christmas"
+content-desc="Play Club Kid"
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
@@ -214,43 +218,43 @@ content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
 content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
 content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
-text="IMDb"
-text="8.4"
-text="31°"
+text="51°"
 content-desc="Settings"
-text="7:25 AM"
+text="3:33 PM"
 content-desc="Home"
 == screen 10-after-back2:
-content-desc="A Dog's Perfect Christmas"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+content-desc="Club Kid"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
 content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
+content-desc="The Further Mis-Adventures of Cliff Booth"
 content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
 content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
+content-desc="Home Alone"
 text="IMDb"
-text="8.4"
-content-desc="You Can See Everything"
-text="IMDb"
-text="7.9"
-text="31°"
+text="7.8"
+text="51°"
 content-desc="Settings"
-text="7:25 AM"
+text="3:33 PM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -269,19 +273,19 @@ content-desc="Music"
 text="Music"
 == screen 11-detail:
 content-desc="NOTFLIX"
-content-desc="Ray Gunn"
-text="2h"
-text="December 18, 2026"
-text="Animation • Action • Adventure"
-text="United States, Canada, Spain"
-text="IMDb 7.5/10"
-content-desc="IMDb 7.5/10"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="2h 23m"
+text="December 23, 2026"
+text="Action • Comedy • Crime"
+text="United States"
+text="IMDb 7.7/10"
+content-desc="IMDb 7.7/10"
 text="Cast"
-text="Sam Rockwell"
-text="Scarlett Johansson"
-text="Tom Waits"
-text="Director: Brad Bird"
-text="In Metropia, a gigantic city in an alternate future, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova."
+text="Brad Pitt"
+text="Elizabeth Debicki"
+text="Scott Caan"
+text="Director: David Fincher"
+text="Showcases more of Cliff Booth's backstory in his new role as a Hollywood fixer."
 content-desc="Download Movie"
 content-desc="Add to Library"
 content-desc="Ring the bell: new episodes on Home and in your Calendar"
@@ -290,26 +294,27 @@ content-desc="Rate"
 text="Playback unavailable"
 text="Creator and Cast"
 == frames detail:
-Total frames rendered: 26
-Janky frames: 22 (84.62%)
-Janky frames (legacy): 26 (100.00%)
-50th percentile: 61ms
+Total frames rendered: 29
+Janky frames: 28 (96.55%)
+Janky frames (legacy): 29 (100.00%)
+50th percentile: 77ms
 90th percentile: 150ms
 95th percentile: 150ms
-99th percentile: 250ms
-Number Slow UI thread: 9
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 22
-Number Frame deadline missed: 22
-Number Frame deadline missed (legacy): 22
+99th percentile: 350ms
+Number Slow UI thread: 15
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 28
+Number Frame deadline missed: 28
+Number Frame deadline missed (legacy): 27
 == screen 12-back-home:
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="▶ Play"
-content-desc="Play A Dog's Perfect Christmas"
+content-desc="Play Club Kid"
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
@@ -317,23 +322,23 @@ content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
 content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
+content-desc="Home Alone"
 text="IMDb"
-text="8.4"
-content-desc="You Can See Everything"
+text="7.8"
+content-desc="The Further Mis-Adventures of Cliff Booth"
 text="IMDb"
-text="7.9"
-content-desc="Ray Gunn"
-text="IMDb"
-text="7.5"
+text="7.7"
 text="Top 10 Movies in United States Today"
-text="31°"
+text="51°"
 content-desc="Settings"
-text="7:26 AM"
+text="3:33 PM"
 content-desc="Home"
 == screen 14-search:
 text="Search"
@@ -509,32 +514,33 @@ text="Profile &amp; account"
 text="Manage your account, profiles, kids age limits, hidden titles, and Watch Party."
 content-desc="Settings"
 == screen 20-home-again:
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
 content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
+content-desc="The Further Mis-Adventures of Cliff Booth"
 content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
 content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
+content-desc="Home Alone"
 text="IMDb"
-text="8.4"
-content-desc="You Can See Everything"
-text="IMDb"
-text="7.9"
+text="7.8"
 text="Top 10 Movies in United States Today"
-text="31°"
+text="51°"
 content-desc="Settings"
-text="7:27 AM"
+text="3:34 PM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -548,7 +554,6 @@ text="Live TV"
 content-desc="Sports"
 text="Sports"
 content-desc="nuTube"
-text="nuTube"
 == screen 21-apps:
 text="Camera"
 text="Chrome"
@@ -594,17 +599,10 @@ text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="7:28 AM"
+text="3:35 PM"
 text="American Football"
 text="Golf"
-text="Khonkaen United FC vs Uttaradit FC"
-text="11:00 AM"
-text="11:30 AM"
-content-desc="Songkhla United FC"
-content-desc="Kasetsart"
-content-desc="Khonkaen United FC"
-text="11:00 AM"
-content-desc="Uttaradit FC"
+text="Move over a game to see it here."
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
 text="Pick Your Teams"
@@ -630,22 +628,22 @@ text="Follow every game"
 content-desc="49ers"
 text="49ers"
 content-desc="Bears"
+text="Bears"
+content-desc="Bengals"
+text="Bengals"
+content-desc="Bills"
+text="Bills"
+content-desc="Broncos"
+text="Broncos"
 == screen 22-livetv-moved:
 text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="7:28 AM"
+text="3:35 PM"
 text="American Football"
 text="Golf"
-text="Khonkaen United FC vs Uttaradit FC"
-text="11:00 AM"
-text="11:30 AM"
-content-desc="Songkhla United FC"
-content-desc="Kasetsart"
-content-desc="Khonkaen United FC"
-text="11:00 AM"
-content-desc="Uttaradit FC"
+text="Move over a game to see it here."
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
 text="Pick Your Teams"
@@ -671,6 +669,13 @@ text="NBA"
 text="Follow every game"
 content-desc="Bucks"
 text="Bucks"
+content-desc="Bulls"
+text="Bulls"
+content-desc="Cavaliers"
+text="Cavaliers"
+content-desc="76ers"
+text="76ers"
+content-desc="Celtics"
 == screen 23-sports:
 text="Welcome to Chrome"
 text="Add account to device"
@@ -685,7 +690,7 @@ text="By continuing, you agree to the Terms of Service. To help improve the app,
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Sun, Dec 27 · 7:29 AM"
+text="Tue, Dec 29 · 3:36 PM"
 text="Guide"
 text="Search…"
 text="Favorites"
@@ -696,19 +701,19 @@ text="All channels"
 text="0"
 content-desc="Groups"
 text="Today"
-text="5:00 AM"
-text="5:30 AM"
-text="6:00 AM"
-text="6:30 AM"
-text="7:00 AM"
-text="7:29 AM"
+text="1:30 PM"
+text="2:00 PM"
+text="2:30 PM"
+text="3:00 PM"
+text="4:00 PM"
+text="3:36 PM"
 content-desc="Live TV"
 == screen 24-curio-moved:
 text="Guide"
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Sun, Dec 27 · 7:29 AM"
+text="Tue, Dec 29 · 3:36 PM"
 text="Search…"
 text="Favorites"
 text="0"
@@ -718,31 +723,31 @@ text="All channels"
 text="0"
 content-desc="Groups"
 text="Today"
-text="5:00 AM"
-text="5:30 AM"
-text="6:00 AM"
-text="6:30 AM"
-text="7:00 AM"
-text="7:29 AM"
+text="1:30 PM"
+text="2:00 PM"
+text="2:30 PM"
+text="3:00 PM"
+text="4:00 PM"
+text="3:36 PM"
 content-desc="Live TV"
 == launch times
 warm: LaunchState: UNKNOWN (0)
-warm: TotalTime: 0
-warm: WaitTime: 3
+warm: WaitTime: 35
 cold: LaunchState: COLD
-cold: TotalTime: 489
-cold: WaitTime: 491
+cold: TotalTime: 662
+cold: WaitTime: 666
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
-content-desc="A Dog's Perfect Christmas"
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
 text="▶ Play"
-content-desc="Play A Dog's Perfect Christmas"
+content-desc="Play Club Kid"
 text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
+content-desc="More information: Club Kid"
 content-desc="Select title 1 of 6"
 content-desc="Select title 2 of 6"
 content-desc="Select title 3 of 6"
@@ -750,6 +755,9 @@ content-desc="Select title 4 of 6"
 content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="IMDb"
+text="7.7"
 content-desc="Ray Gunn"
 text="IMDb"
 text="7.5"
@@ -757,31 +765,26 @@ content-desc="Dune"
 text="IMDb"
 text="8.0"
 content-desc="En nombre de otro"
-content-desc="Dune: Part Two"
+content-desc="Home Alone"
 text="IMDb"
-text="8.4"
-content-desc="You Can See Everything"
-text="IMDb"
-text="7.9"
-text="31°"
+text="7.8"
+text="52°"
 content-desc="Settings"
-text="7:29 AM"
+text="3:37 PM"
 content-desc="Home"
-== app process: 9788
+== app process: 9943
 == intro log
-12-27 07:22:24.385  4298  4298 D NotflixIntro: waiting
-12-27 07:23:55.257  6054  6054 D NotflixIntro: waiting
-12-27 07:24:52.728  6054  6054 D NotflixIntro: finished reason=BACKGROUND
-12-27 07:24:53.297  6054  6054 D NotflixIntro: finished reason=BACKGROUND
-12-27 07:24:57.354  6054  6054 D NotflixIntro: finished reason=BACKGROUND
-12-27 07:25:20.554  6054  6054 D NotflixIntro: finished reason=BACKGROUND
-12-27 07:29:38.498  9788  9788 D NotflixIntro: waiting
-12-27 07:29:38.877  9788  9788 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-27 07:29:38.887  9788  9788 D NotflixIntro: running
-12-27 07:29:39.199  9788  9788 D NotflixIntro: first_frame position_ms=0 elapsed_ms=338
-12-27 07:29:42.658  9788  9788 D NotflixIntro: release active=0 elapsed_ms=3798
-12-27 07:29:42.661  9788  9788 D NotflixIntro: finished reason=COMPLETE
+12-29 15:29:33.558  4260  4260 D NotflixIntro: waiting
+12-29 15:31:06.002  6050  6050 D NotflixIntro: waiting
+12-29 15:32:03.981  6050  6050 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:32:08.423  6050  6050 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:32:13.573  6050  6050 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:32:44.339  6050  6050 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:36:55.024  9943  9943 D NotflixIntro: waiting
+12-29 15:36:55.406  9943  9943 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-29 15:36:55.469  9943  9943 D NotflixIntro: running
+12-29 15:36:55.841  9943  9943 D NotflixIntro: first_frame position_ms=0 elapsed_ms=437
+12-29 15:36:59.451  9943  9943 D NotflixIntro: release active=0 elapsed_ms=4048
+12-29 15:36:59.466  9943  9943 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
-12-27 07:25:03.584  6054  6054 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.nuvio.tv.notflixlauncher>
-12-27 07:28:48.302   520   798 E ClipboardService: Denying clipboard access to com.nuvio.tv.notflixlauncher, application is not in focus nor is it a system service for user 0
