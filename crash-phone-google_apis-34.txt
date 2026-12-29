@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52074316973
+Crash check google_apis API 34 x86_64 run 52552344470
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2434
-WaitTime: 2440
+TotalTime: 3079
+WaitTime: 3153
 Complete
 == screen 1-start:
 content-desc="Notflix"
@@ -41,10 +41,16 @@ text="Welcome to Chrome"
 text="Add account to device"
 text="Use without an account"
 text="By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage"
-== app process: 4207
+== app process: 4371
 == intro log
-12-27 07:22:46.091  4207  4207 D NotflixIntro: waiting
-12-27 07:23:59.885  4207  4207 D NotflixIntro: finished reason=BACKGROUND
-12-27 07:24:10.937  4207  4207 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:29:32.475  4371  4371 D NotflixIntro: waiting
+12-29 15:30:47.001  4371  4371 D NotflixIntro: finished reason=BACKGROUND
+12-29 15:30:58.538  4371  4371 D NotflixIntro: finished reason=BACKGROUND
 == App crashes
 == App errors
+12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-29 15:29:30.464   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-29 15:29:30.464   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
