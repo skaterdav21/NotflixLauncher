@@ -1,127 +1,578 @@
-run 52711383977 commit fb03fe700e6ac341cec5347225fe348e9973ee34
-tests 0, failed 0
+run 52714921729 commit 0e4fc32a187a6a8b430573f985425bd6a8790bbf
+tests 9024, failed 38
 
+com.nuvio.tv.core.profile.ProfileManagerRemovedProfileDataTest.a profile created here survives a server pull that does not have it yet
+    java.lang.AssertionError
+    at com.nuvio.tv.core.profile.ProfileManagerRemovedProfileDataTest$a profile created here survives a server pull that does not have it yet$1.invokeSuspend(ProfileManagerRemovedProfileDataTest.kt:112)
+com.nuvio.tv.core.tracking.LocalCompletionThresholdTest.a source bar at or under the app's own keeps the app's own
+    java.lang.AssertionError: expected null, but was:<0.9>
+    at com.nuvio.tv.core.tracking.LocalCompletionThresholdTest.a source bar at or under the app's own keeps the app's own(LocalCompletionThresholdTest.kt:21)
+com.nuvio.tv.music.MusicUprightTabletTest.the player is clear of the camera, with its buttons at the bottom
+    java.lang.AssertionError: Failed: assertExists.
+    at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+com.nuvio.tv.music.MusicUprightTabletTest.More has the rest
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+com.nuvio.tv.music.MusicUprightTabletTest.lyrics, Up Next and Info take the artwork's place
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.music.MusicUprightTabletTest.quick settings open round More
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+com.nuvio.tv.music.MusicUprightTabletTest.Add to Playlist opens over the page
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest.family movies reuse the certificate with the family genre
+    java.lang.AssertionError: expected:<ES> but was:<null>
+    at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$family movies reuse the certificate with the family genre$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:102)
+com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest.US completion keeps exclusions and dates and adds only the missing unique titles
+    java.lang.AssertionError: expected:<20> but was:<19>
+    at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$US completion keeps exclusions and dates and adds only the missing unique titles$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:197)
+com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest.a short certified movie row is completed with US G
+    java.lang.AssertionError: expected:<US> but was:<null>
+    at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$a short certified movie row is completed with US G$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:150)
+com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest.animated movies filter by Spain all ages popularity and votes
+    java.lang.AssertionError: expected:<ES> but was:<null>
+    at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$animated movies filter by Spain all ages popularity and votes$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:87)
+com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest.page two uses page two and does not replay the first-page US fill
+    java.lang.AssertionError: expected:<ES> but was:<null>
+    at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$page two uses page two and does not replay the first-page US fill$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:211)
+com.nuvio.tv.ui.screens.settings.NotflixSettingsResourcesTest.allLocalesHaveTheSameOrderedKeysAndFormattingMarkers
+    java.lang.AssertionError: expected:<38> but was:<39>
+    at com.nuvio.tv.ui.screens.settings.NotflixSettingsResourcesTest.allLocalesHaveTheSameOrderedKeysAndFormattingMarkers(NotflixSettingsResourcesTest.kt:18)
+com.nuvio.tv.ui.appearance.AppearanceCycleIntegrationTest.account reset revokes session even if the persisted id is unchanged
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.appearance.AppearanceCycleIntegrationTest$awaitState$2$1.invokeSuspend(AppearanceCycleIntegrationTest.kt:89)
+com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyLanguageCarriesEveryNotflixResourceContract
+    java.lang.AssertionError: values-pt: missing notflix_show_my_list_title
+    at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyLanguageCarriesEveryNotflixResourceContract(NotflixStringsTranslationsTest.kt:51)
+com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.serviceNamesArePreserved
+    java.lang.AssertionError: values-pt: notflix_settings_home_collection/value must retain Notflix
+    at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.serviceNamesArePreserved(NotflixStringsTranslationsTest.kt:95)
+com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyResourceFileKeepsEnglishNotflixOrder
+    java.lang.AssertionError: values-pt/extras_strings.xml: resource order expected:<[notflix_show_my_list_title, notflix_show_my_list_desc, notflix_show_for_you_title, notflix_show_for_you_desc]> but was:<[]>
+    at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyResourceFileKeepsEnglishNotflixOrder(NotflixStringsTranslationsTest.kt:63)
+com.nuvio.tv.data.local.NotflixPlayerButtonsStoreTest.existingPreferencesArePreservedAndOnlyTheNewKeyIsAdded
+    java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "parent.path" is null
+    at com.nuvio.tv.core.player.SubtitleFontStore$Companion.get(SubtitleFonts.kt:149)
+com.nuvio.tv.data.local.NotflixPlayerButtonsStoreTest.orderSurvivesRecreationAndLateSaveKeepsItsOriginalProfile
+    java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "parent.path" is null
+    at com.nuvio.tv.core.player.SubtitleFontStore$Companion.get(SubtitleFonts.kt:149)
+com.nuvio.tv.music.MusicUprightSmallTest.the player is clear of the camera, with its buttons at the bottom
+    java.lang.AssertionError: Failed: assertExists.
+    at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+com.nuvio.tv.music.MusicUprightSmallTest.More has the rest
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+com.nuvio.tv.music.MusicUprightSmallTest.lyrics, Up Next and Info take the artwork's place
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.music.MusicUprightSmallTest.quick settings open round More
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+com.nuvio.tv.music.MusicUprightSmallTest.Add to Playlist opens over the page
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.ui.screens.settings.SettingsScreenTest.Integrations opens on tracking and comes back to the service that was opened
+    java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Playback Webhooks' (ignoreCase: true))
+    at com.nuvio.tv.ui.screens.settings.SettingsScreenTest.Integrations opens on tracking and comes back to the service that was opened(SettingsScreenTest.kt:123)
+com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Glass looks as it did
+    java.lang.AssertionError: glass.png: 79 dots changed, between 1598 and 1604 down the page. Compare src/test/resources/theme-pictures/glass.png with build/theme-pictures/glass.png
+    at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Material looks as it did
+    java.lang.AssertionError: material.png: 79 dots changed, between 1596 and 1602 down the page. Compare src/test/resources/theme-pictures/material.png with build/theme-pictures/material.png
+    at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Classic looks as it did
+    java.lang.AssertionError: classic.png: 79 dots changed, between 1598 and 1604 down the page. Compare src/test/resources/theme-pictures/classic.png with build/theme-pictures/classic.png
+    at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+com.nuvio.tv.core.profile.ProfileManagerActiveProfileReadyTest.the active profile is ready only once activeProfileId holds the persisted profile
+    java.lang.AssertionError: expected:<2> but was:<3>
+    at com.nuvio.tv.core.profile.ProfileManagerActiveProfileReadyTest$the active profile is ready only once activeProfileId holds the persisted profile$1.invokeSuspend(ProfileManagerActiveProfileReadyTest.kt:40)
+com.nuvio.tv.livetv.record.RecordingHevcQueueTest.a reader arriving during conversion cannot strand the queue when its grace expires
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+    at com.nuvio.tv.livetv.record.RecordingHevcQueueTest$a reader arriving during conversion cannot strand the queue when its grace expires$1$3.invokeSuspend(RecordingHevcQueueTest.kt:83)
+com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom
+    java.lang.AssertionError: Failed: assertExists.
+    at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+com.nuvio.tv.music.MusicUprightTest.More has the rest
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+com.nuvio.tv.music.MusicUprightTest.lyrics, Up Next and Info take the artwork's place
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.music.MusicUprightTest.quick settings open round More
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+com.nuvio.tv.music.MusicUprightTest.Add to Playlist opens over the page
+    java.lang.AssertionError: Failed to inject touch input.
+    at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+com.nuvio.tv.ui.appearance.NotflixHomeCollectionTranslationsTest.everyLanguageDefinesTheTitleFoldersAndTheNamedCollectionTexts
+    java.lang.AssertionError: values-pt: missing or empty notflix_home_collection_title
+    at com.nuvio.tv.ui.appearance.NotflixHomeCollectionTranslationsTest.everyLanguageDefinesTheTitleFoldersAndTheNamedCollectionTexts(NotflixHomeCollectionTranslationsTest.kt:43)
+com.nuvio.tv.mobile.PhonePagesLeaveRoomTest.every page of the app is added with mobilePage
+    java.lang.AssertionError: expected:<[DetailChildHost.kt]> but was:<[DetailChildHost.kt, AddonManagerRoutes.kt]>
+    at com.nuvio.tv.mobile.PhonePagesLeaveRoomTest.every page of the app is added with mobilePage(PhonePagesLeaveRoomTest.kt:17)
+com.nuvio.tv.ui.theme.AppFontTest.no page takes its text styles from the phone library
+    java.lang.AssertionError: expected:<[]> but was:<[NotflixPlayerPresentation.kt]>
+    at com.nuvio.tv.ui.theme.AppFontTest.no page takes its text styles from the phone library(AppFontTest.kt:20)
+----- test files that no longer compile (not run) -----
+app/src/test/java/com/nuvio/tv/SideMenuLayoutTest.kt
+app/src/test/java/com/nuvio/tv/core/auth/AccountLocalDataResetCancellationTest.kt
+app/src/test/java/com/nuvio/tv/data/local/NotflixAppearanceStoreTest.kt
+app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceDiskCacheTest.kt
+app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceTest.kt
+app/src/test/java/com/nuvio/tv/livetv/ondemand/OnDemandSourceMatchTest.kt
+app/src/test/java/com/nuvio/tv/mobile/TabletTouchTest.kt
+app/src/test/java/com/nuvio/tv/ui/components/posteroptions/PosterOptionsCardActionsTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/addon/CatalogCustomizationStoreTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeEnrichmentRetryTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsCatalogTest.kt
+app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt
 
 ----- compile / gradle errors -----
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/SideMenuLayoutTest.kt:73:21 Unresolved reference 'ModernSidebarScaffold'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/SideMenuLayoutTest.kt:78:16 Unresolved reference 'LegacySidebarScaffold'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/auth/AccountLocalDataResetCancellationTest.kt:53:90 No value passed for parameter 'watchStats'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/local/NotflixAppearanceStoreTest.kt:464:93 No value passed for parameter 'watchStats'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceDiskCacheTest.kt:120:13 No value passed for parameter 'authDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceTest.kt:94:13 No value passed for parameter 'authDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/livetv/ondemand/OnDemandSourceMatchTest.kt:151:30 No value passed for parameter 'integrationConfig'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/mobile/TabletTouchTest.kt:34:21 Unresolved reference 'ModernSidebarScaffold'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/mobile/TabletTouchTest.kt:169:13 Unresolved reference 'ModernSidebarScaffold'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/mobile/TabletTouchTest.kt:174:74 Unresolved reference 'it'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/components/posteroptions/PosterOptionsCardActionsTest.kt:45:47 Return type mismatch: expected 'Int?', actual 'Unit'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/addon/CatalogCustomizationStoreTest.kt:50:71 No value passed for parameter 'appContext'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'trailerPlayerPool'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'backgroundTrailerController'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:249:13 Argument type mismatch: actual type is 'TmdbSettingsDataStore', but 'StreamRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:251:13 Argument type mismatch: actual type is 'MDBListRepository', but 'ImdbEpisodeRatingsRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:252:13 Argument type mismatch: actual type is 'MDBListSettingsDataStore', but 'MDBListRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:253:36 Argument type mismatch: actual type is 'WatchProgressRepository', but 'LibraryRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:253:61 Argument type mismatch: actual type is 'WatchedItemsPreferences', but 'WatchProgressRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:254:13 Argument type mismatch: actual type is 'TrailerPlayerPool', but 'TrailerSettingsDataStore' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:255:13 Argument type mismatch: actual type is 'BackgroundTrailerController', but 'TrailerPlayerPool' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:257:13 Argument type mismatch: actual type is 'TraktSettingsDataStore', but 'TraktRelatedService' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:259:13 Argument type mismatch: actual type is 'SimklAuthRepository', but 'SimklRelatedService' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:260:13 Argument type mismatch: actual type is 'LayoutPreferenceDataStore', but 'SimklAuthRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:265:82 Argument type mismatch: actual type is 'ProfileManager', but 'PlayerSettingsDataStore' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:266:13 Argument type mismatch: actual type is 'MetaDetailsSessionState', but 'ProfileManager' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:267:13 Argument type mismatch: actual type is 'WatchedSeriesStateHolder', but 'ActiveProfileAgeGate' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:268:13 Argument type mismatch: actual type is 'SimklSyncRepository', but 'WatchedSeriesStateHolder' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 Argument type mismatch: actual type is 'SavedStateHandle', but 'SimklSyncRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 No value passed for parameter 'simklTrackingHistoryWriter'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 No value passed for parameter 'savedStateHandle'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeEnrichmentRetryTest.kt:364:23 Unresolved reference 'updateCatalogItemMdbListRatings'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:149:75 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:150:13 Unresolved reference 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:150:66 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:151:13 Unresolved reference 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:151:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:151:53 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:152:13 Unresolved reference 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:493:13 Argument type mismatch: actual type is 'SimklSyncRepository', but 'HiddenTitlesRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:495:13 Argument type mismatch: actual type is 'ServerCatalog', but 'TvRecommendationManager' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:503:13 No value passed for parameter 'simklSyncRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:503:13 No value passed for parameter 'simklRewatchWriter'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:503:13 No value passed for parameter 'serverCatalog'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:459:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:459:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:459:13 No value passed for parameter 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:162:13 No parameter with name 'onDemandRepository' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:162:34 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:163:13 No parameter with name 'liveTvPreferences' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:163:33 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:164:53 Unresolved reference 'mockHomeLiveRows'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:167:13 No parameter with name 'streamRepository' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:167:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:168:13 No parameter with name 'directDebridResolver' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:168:13 No value passed for parameter 'simklSyncRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:168:13 No value passed for parameter 'simklRewatchWriter'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:168:13 No value passed for parameter 'calendarRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:168:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:342:13 No parameter with name 'onDemandRepository' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:342:34 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:343:13 No parameter with name 'liveTvPreferences' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:343:33 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:344:53 Unresolved reference 'mockHomeLiveRows'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:347:13 No parameter with name 'streamRepository' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:347:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No parameter with name 'directDebridResolver' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No value passed for parameter 'simklSyncRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No value passed for parameter 'simklRewatchWriter'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No value passed for parameter 'calendarRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:56:17 Argument type mismatch: actual type is 'ProfileBackgroundRepository', but 'AvatarRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:57:17 Argument type mismatch: actual type is 'MemberAccessRepository', but 'ProfileBackgroundRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:58:17 Argument type mismatch: actual type is 'ProfileLockStateDataStore', but 'MemberAccessRepository' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:59:17 Argument type mismatch: actual type is 'ThemeDataStore', but 'ProfileLockStateDataStore' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:60:17 No value passed for parameter 'ageLimitStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:60:17 No value passed for parameter 'themeDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'ageLimitStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'profileLockStateDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'metaRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'tmdbService'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'tmdbMetadataService'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:68:70 No value passed for parameter 'tmdbSettings'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsCatalogTest.kt:127:17 No parameter with name 'isPrimaryProfile' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsCatalogTest.kt:134:17 No parameter with name 'isPrimaryProfile' found.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:99:31 Unresolved reference 'HOME_ROWS'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:100:31 Unresolved reference 'SIDEBAR'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:117:86 Unresolved reference 'HOME_ROWS'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:117:111 Unresolved reference 'SIDEBAR'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:129:86 Unresolved reference 'HOME_ROWS'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:129:111 Unresolved reference 'SIDEBAR'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:163:25 No parameter with name 'isPrimaryProfile' found.
-> Task :app:compileFullDebugUnitTestKotlin FAILED
+AuthRefreshResponsePolicyTest > retries rate limits and request timeouts for refresh endpoint STARTED
+NewznabClientTest > an indexer's own timeout bounds its requests STARTED
+UsenetIndexerOverridesTest > an indexer's own user agents and timeout are checked like the global ones STARTED
+PlayerSettingsTimeoutMigrationTest > current sentinel passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > Int MAX_VALUE minus one snaps to 30 STARTED
+PlayerSettingsTimeoutMigrationTest > large unknown value snaps to 30 not unlimited STARTED
+PlayerSettingsTimeoutMigrationTest > null stored value returns default of 3 seconds STARTED
+PlayerSettingsTimeoutMigrationTest > negative value snaps up to 0 STARTED
+PlayerSettingsTimeoutMigrationTest > every entry in STREAM_AUTOPLAY_TIMEOUT_VALUES passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > known value 5 passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 12 snaps down to 10 (closer than 15) STARTED
+PlayerSettingsTimeoutMigrationTest > legacy sentinel 11 translates to unlimited STARTED
+PlayerSettingsTimeoutMigrationTest > known value 30 passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 13 snaps up to 15 STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 99 snaps down to 30 STARTED
+PlayerSettingsTimeoutPredicateTest > value list contains expected ten-to-thirty entries STARTED
+PlayerSettingsTimeoutPredicateTest > value list last entry equals unlimited sentinel STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for 1 second STARTED
+PlayerSettingsTimeoutPredicateTest > unlimited sentinel does not collide with a real value STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for zero (instant) STARTED
+PlayerSettingsTimeoutPredicateTest > value list is sorted ascending STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for 10 seconds (old max) STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for new values 15 20 25 30 STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for the unlimited sentinel STARTED
+PlayerSettingsTimeoutPredicateTest > value list contains zero (instant) STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for negative values (defensive) STARTED
+WikipediaFullRepositoryTest > offlineAndSocketTimeoutUseShortErrorCacheWithoutRetryLoops STARTED
+CalendarGuideWorkTest > a timeout inside one pass does not stop an otherwise active owner STARTED
+DnsFallbackResolverTest > all blocked endpoints share one deadline instead of multiplying call timeouts STARTED
+DnsFallbackResolverTest > IPv4 then IPv6 trickling bodies cannot each get a fresh timeout STARTED
+HomePreviewTest > timeoutOnlyStopsTheChannelStillOnHome STARTED
+SportsProbeQueueTest > only previous timeouts get the longer deadline on manual recheck STARTED
+SportsProbeQueueTest > autoplayTimeoutReleasesTheProbeAndLeavesTheNextStreamAvailable STARTED
+StalkerMimeProbeTest > a nonresponding probe stops within its combined timeout and leaves playback uncertain STARTED
+RecordingPlaybackBackgroundTest > missing recording timeout waits for foreground before reopening live stream STARTED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+SportsProbeDeadlineTest > caller cancellation propagates instead of becoming a timeout result STARTED
+SportsProbeDeadlineTest > actual adapter caps provider preparation at ten seconds normally and fifteen for a timeout recheck STARTED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+SeriesWatchedBadgeSyncTest > a timeout add before the holder loads drops only that series' saved deadline STARTED
+SeriesWatchedBadgeSyncTest > a timeout re-add drops the permanent deadline of a badge Home removed STARTED
+SeriesWatchedBadgeSyncTest > a profile waits past the timeout for its own provider and removes the badge without another sync STARTED
+RedirectReportingDataSourceTest > a first body timeout retains its operation and the original exception STARTED
+RedirectPinningDataSourceTest > socket timeout is not treated as cancellation and falls back to redirector STARTED
+SubtitleLiftRulesTest > lift drops right away with no line, when paused or previewing, or after the timeout STARTED
+HttpStreamRecoveryTest > timeoutReleasesUiEvenIfLookupIgnoresInterruption STARTED
+XtreamHostRoutingTest > aHeaderTimeoutTriesTheNextHost STARTED
+HardwareVideoDecoderSelectorTest > startup gate pauses timeout while backgrounded and ignores slow network before ready STARTED
+HardwareVideoDecoderSelectorTest > startup gate falls back to upstream surface and readiness after foreground timeout STARTED
+SkipIntroVisibilityRulesTest > button auto-hides after timeout while controls are hidden STARTED
+SkipIntroVisibilityRulesTest > auto-hide remaining duration is full timeout at progress zero STARTED
+> Task :app:testFullDebugUnitTest FAILED
 * What went wrong:
 
 ----- failed tests from the log -----
-> Task :app:compileFullDebugUnitTestKotlin FAILED
+ProfileManagerRemovedProfileDataTest > a profile created here survives a server pull that does not have it yet FAILED
+    java.lang.AssertionError
+        at com.nuvio.tv.core.profile.ProfileManagerRemovedProfileDataTest$a profile created here survives a server pull that does not have it yet$1.invokeSuspend(ProfileManagerRemovedProfileDataTest.kt:112)
+--
+NotflixKidsDiscoverRowsTest > family movies reuse the certificate with the family genre FAILED
+    java.lang.AssertionError: expected:<ES> but was:<null>
+        at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$family movies reuse the certificate with the family genre$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:102)
+--
+NotflixKidsDiscoverRowsTest > US completion keeps exclusions and dates and adds only the missing unique titles FAILED
+    java.lang.AssertionError: expected:<20> but was:<19>
+        at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$US completion keeps exclusions and dates and adds only the missing unique titles$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:197)
+--
+NotflixKidsDiscoverRowsTest > a short certified movie row is completed with US G FAILED
+    java.lang.AssertionError: expected:<US> but was:<null>
+        at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$a short certified movie row is completed with US G$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:150)
+--
+NotflixKidsDiscoverRowsTest > animated movies filter by Spain all ages popularity and votes FAILED
+    java.lang.AssertionError: expected:<ES> but was:<null>
+        at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$animated movies filter by Spain all ages popularity and votes$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:87)
+--
+NotflixKidsDiscoverRowsTest > page two uses page two and does not replay the first-page US fill FAILED
+    java.lang.AssertionError: expected:<ES> but was:<null>
+        at com.nuvio.tv.core.tmdb.NotflixKidsDiscoverRowsTest$page two uses page two and does not replay the first-page US fill$1.invokeSuspend(NotflixKidsDiscoverRowsTest.kt:211)
+--
+LocalCompletionThresholdTest > a source bar at or under the app's own keeps the app's own FAILED
+    java.lang.AssertionError: expected null, but was:<0.9>
+        at com.nuvio.tv.core.tracking.LocalCompletionThresholdTest.a source bar at or under the app's own keeps the app's own(LocalCompletionThresholdTest.kt:21)
+
+LocalCompletionThresholdTest > a higher source bar raises the local one, never past the whole scale STARTED
+
+TrackingMediaTest > playback builder keeps catalog identity and episode coordinates STARTED
+--
+NotflixPlayerButtonsStoreTest > existingPreferencesArePreservedAndOnlyTheNewKeyIsAdded FAILED
+    java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "parent.path" is null
+        at com.nuvio.tv.core.player.SubtitleFontStore$Companion.get(SubtitleFonts.kt:149)
+        at com.nuvio.tv.data.local.PlayerSettingsDataStore$special$$inlined$map$1$2.emit(Emitters.kt:292)
+--
+NotflixPlayerButtonsStoreTest > orderSurvivesRecreationAndLateSaveKeepsItsOriginalProfile FAILED
+    java.lang.NullPointerException: Cannot invoke "String.isEmpty()" because "parent.path" is null
+        at com.nuvio.tv.core.player.SubtitleFontStore$Companion.get(SubtitleFonts.kt:149)
+        at com.nuvio.tv.data.local.PlayerSettingsDataStore$special$$inlined$map$1$2.emit(Emitters.kt:292)
+--
+ProfileManagerActiveProfileReadyTest > the active profile is ready only once activeProfileId holds the persisted profile FAILED
+    java.lang.AssertionError: expected:<2> but was:<3>
+        at com.nuvio.tv.core.profile.ProfileManagerActiveProfileReadyTest$the active profile is ready only once activeProfileId holds the persisted profile$1.invokeSuspend(ProfileManagerActiveProfileReadyTest.kt:40)
+        at com.nuvio.tv.core.profile.ProfileManagerActiveProfileReadyTest$the active profile is ready only once activeProfileId holds the persisted profile$1.invoke(ProfileManagerActiveProfileReadyTest.kt)
+        at com.nuvio.tv.core.profile.ProfileManagerActiveProfileReadyTest$the active profile is ready only once activeProfileId holds the persisted profile$1.invoke(ProfileManagerActiveProfileReadyTest.kt)
+--
+RecordingHevcQueueTest > a reader arriving during conversion cannot strand the queue when its grace expires FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.livetv.record.RecordingHevcQueueTest$a reader arriving during conversion cannot strand the queue when its grace expires$1$3.invokeSuspend(RecordingHevcQueueTest.kt:83)
+        at com.nuvio.tv.livetv.record.RecordingHevcQueueTest$a reader arriving during conversion cannot strand the queue when its grace expires$1.invokeSuspend(RecordingHevcQueueTest.kt:83)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 5000 ms
+--
+MusicUprightTest > the player is clear of the camera, with its buttons at the bottom FAILED
+    java.lang.AssertionError: Failed: assertExists.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Music Video' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+        at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+
+MusicUprightTest > More has the rest STARTED
+
+--
+MusicUprightTest > More has the rest FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Canvas Lyrics' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+
+--
+MusicUprightTest > lyrics, Up Next and Info take the artwork's place FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Up Next' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.lyrics, Up Next and Info take the artwork's place(MusicUprightTest.kt:204)
+--
+MusicUprightTest > quick settings open round More FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Music Settings' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+
+--
+MusicUprightTest > Add to Playlist opens over the page FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Add to Playlist' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.Add to Playlist opens over the page(MusicUprightTest.kt:243)
+--
+PhonePagesLeaveRoomTest > every page of the app is added with mobilePage FAILED
+    java.lang.AssertionError: expected:<[DetailChildHost.kt]> but was:<[DetailChildHost.kt, AddonManagerRoutes.kt]>
+        at com.nuvio.tv.mobile.PhonePagesLeaveRoomTest.every page of the app is added with mobilePage(PhonePagesLeaveRoomTest.kt:17)
+
+PhoneTurnTest > held upright, sideways, or neither STARTED
+
+PhoneTurnTest > a list or a problem takes a movie to full screen STARTED
+--
+AppearanceCycleIntegrationTest > account reset revokes session even if the persisted id is unchanged FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.appearance.AppearanceCycleIntegrationTest$awaitState$2$1.invokeSuspend(AppearanceCycleIntegrationTest.kt:89)
+        at com.nuvio.tv.ui.appearance.AppearanceCycleIntegrationTest$awaitState$2.invokeSuspend(AppearanceCycleIntegrationTest.kt:89)
+        at com.nuvio.tv.ui.appearance.AppearanceCycleIntegrationTest$account reset revokes session even if the persisted id is unchanged$1.invokeSuspend(AppearanceCycleIntegrationTest.kt:145)
+
+        Caused by:
+--
+NotflixHomeCollectionTranslationsTest > everyLanguageDefinesTheTitleFoldersAndTheNamedCollectionTexts FAILED
+    java.lang.AssertionError: values-pt: missing or empty notflix_home_collection_title
+        at com.nuvio.tv.ui.appearance.NotflixHomeCollectionTranslationsTest.everyLanguageDefinesTheTitleFoldersAndTheNamedCollectionTexts(NotflixHomeCollectionTranslationsTest.kt:43)
+
+NotflixKidsHomePresetTest > fourKidsRowsKeepTheApprovedOrderSourcesAndReceivedTexts STARTED
+
+NotflixKidsHomePresetTest > newTextsProduceNewRowsAndIdentitiesStayStable STARTED
+
+NotflixKidsHomePresetTest > builtInFolderRouteResolvesOnlyForTheKidsPresetAndNeverNeedsAStoredCollection STARTED
+--
+MusicUprightTabletTest > the player is clear of the camera, with its buttons at the bottom FAILED
+    java.lang.AssertionError: Failed: assertExists.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Music Video' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+        at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+--
+MusicUprightTabletTest > More has the rest FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Canvas Lyrics' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+--
+MusicUprightTabletTest > lyrics, Up Next and Info take the artwork's place FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Up Next' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.lyrics, Up Next and Info take the artwork's place(MusicUprightTest.kt:204)
+--
+MusicUprightTabletTest > quick settings open round More FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Music Settings' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+--
+MusicUprightTabletTest > Add to Playlist opens over the page FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Add to Playlist' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.Add to Playlist opens over the page(MusicUprightTest.kt:243)
+--
+MusicUprightSmallTest > the player is clear of the camera, with its buttons at the bottom FAILED
+    java.lang.AssertionError: Failed: assertExists.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Music Video' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists(SemanticsNodeInteraction.kt:125)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.assertExists$default(SemanticsNodeInteraction.kt:124)
+        at com.nuvio.tv.music.MusicUprightTest.the player is clear of the camera, with its buttons at the bottom(MusicUprightTest.kt:168)
+--
+MusicUprightSmallTest > More has the rest FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Canvas Lyrics' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.More has the rest(MusicUprightTest.kt:216)
+--
+MusicUprightSmallTest > lyrics, Up Next and Info take the artwork's place FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Up Next' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.lyrics, Up Next and Info take the artwork's place(MusicUprightTest.kt:204)
+--
+MusicUprightSmallTest > quick settings open round More FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Music Settings' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.quick settings open round More(MusicUprightTest.kt:233)
+--
+MusicUprightSmallTest > Add to Playlist opens over the page FAILED
+    java.lang.AssertionError: Failed to inject touch input.
+    Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Add to Playlist' (ignoreCase: false))
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+        at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+        at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:401)
+        at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+        at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:59)
+        at com.nuvio.tv.music.MusicUprightTest.tap(MusicUprightTest.kt:159)
+        at com.nuvio.tv.music.MusicUprightTest.Add to Playlist opens over the page(MusicUprightTest.kt:243)
+--
+NotflixStringsTranslationsTest > everyLanguageCarriesEveryNotflixResourceContract FAILED
+    java.lang.AssertionError: values-pt: missing notflix_show_my_list_title
+        at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyLanguageCarriesEveryNotflixResourceContract(NotflixStringsTranslationsTest.kt:51)
+
+NotflixStringsTranslationsTest > serviceNamesArePreserved STARTED
+
+NotflixPersonalRowsTest > candidates drop the anchor, watched, unreleased when hidden and duplicates STARTED
+
+NotflixPersonalRowsTest > continue watching is vertical with remaining time by default and landscape toggle switches rows to wide STARTED
+--
+NotflixStringsTranslationsTest > serviceNamesArePreserved FAILED
+    java.lang.AssertionError: values-pt: notflix_settings_home_collection/value must retain Notflix
+        at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.serviceNamesArePreserved(NotflixStringsTranslationsTest.kt:95)
+
+NotflixStringsTranslationsTest > validatorRejectsShortenedAndReorderedArrays STARTED
+
+NotflixStringsTranslationsTest > everyPluralIncludesTheLanguageSpecificIntegerForms STARTED
+
+NotflixPartyTest > codeSlotsIgnorePositionsOutsideTheCode STARTED
+--
+NotflixStringsTranslationsTest > everyResourceFileKeepsEnglishNotflixOrder FAILED
+    java.lang.AssertionError: values-pt/extras_strings.xml: resource order expected:<[notflix_show_my_list_title, notflix_show_my_list_desc, notflix_show_for_you_title, notflix_show_for_you_desc]> but was:<[]>
+        at com.nuvio.tv.ui.appearance.NotflixStringsTranslationsTest.everyResourceFileKeepsEnglishNotflixOrder(NotflixStringsTranslationsTest.kt:63)
+
+NotflixStringsTranslationsTest > parserReadsXmlRatherThanCommentsAndAttributeOrder STARTED
+
+NotflixStringsTranslationsTest > validatorRejectsChangedUnnumberedNumericAndDateArguments STARTED
+
+--
+NotflixSettingsResourcesTest > allLocalesHaveTheSameOrderedKeysAndFormattingMarkers FAILED
+    java.lang.AssertionError: expected:<38> but was:<39>
+        at com.nuvio.tv.ui.screens.settings.NotflixSettingsResourcesTest.allLocalesHaveTheSameOrderedKeysAndFormattingMarkers(NotflixSettingsResourcesTest.kt:18)
+
+SettingsScreenTest > Integrations opens on tracking and comes back to the service that was opened STARTED
+
+LongButtonNamesTest > turning error reports on[ta] STARTED
+--
+SettingsScreenTest > Integrations opens on tracking and comes back to the service that was opened FAILED
+    java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'Playback Webhooks' (ignoreCase: true))
+    Semantics of the node:
+    Node #11506 at (l=576.0, t=848.0, r=1816.0, b=972.0)px
+    Focused = 'true'
+    Role = 'Button'
+    Shape = 'RoundedCornerShape(topStart = CornerSize(size = 12.0.dp), topEnd = CornerSize(size = 12.0.dp), bottomEnd = CornerSize(size = 12.0.dp), bottomStart = CornerSize(size = 12.0.dp))'
+    Text = '[Notflix, Optional third-party provider keys]'
+    Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, OnLongClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+    MergeDescendants = 'true'
+    Has 6 siblings
+--
+AppFontTest > no page takes its text styles from the phone library FAILED
+    java.lang.AssertionError: expected:<[]> but was:<[NotflixPlayerPresentation.kt]>
+        at com.nuvio.tv.ui.theme.AppFontTest.no page takes its text styles from the phone library(AppFontTest.kt:20)
+
+AppFontTest > every style is drawn in the font picked in Settings STARTED
+
+AppFontTest > a theme's heading font covers every large title STARTED
+--
+ThemePicturesTest > Glass looks as it did FAILED
+    java.lang.AssertionError: glass.png: 79 dots changed, between 1598 and 1604 down the page. Compare src/test/resources/theme-pictures/glass.png with build/theme-pictures/glass.png
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Glass looks as it did(ThemePicturesTest.kt:37)
+
+ThemePicturesTest > Material looks as it did STARTED
+
+RegionalDateTest > the month comes first in the US and the day comes first in the UK STARTED
+
+--
+ThemePicturesTest > Material looks as it did FAILED
+    java.lang.AssertionError: material.png: 79 dots changed, between 1596 and 1602 down the page. Compare src/test/resources/theme-pictures/material.png with build/theme-pictures/material.png
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Material looks as it did(ThemePicturesTest.kt:39)
+
+ThemePicturesTest > Classic looks as it did STARTED
+
+DiscoverMixOwnTest > nothing is cut off or covered when it is highlighted STARTED
+
+--
+ThemePicturesTest > Classic looks as it did FAILED
+    java.lang.AssertionError: classic.png: 79 dots changed, between 1598 and 1604 down the page. Compare src/test/resources/theme-pictures/classic.png with build/theme-pictures/classic.png
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.compare(ThemePicturesTest.kt:57)
+        at com.nuvio.tv.ui.screens.settings.ThemePicturesTest.Classic looks as it did(ThemePicturesTest.kt:35)
+
+ThemeUploadPageTest > a theme is removed only after asking STARTED
+
+NuTubeRemoteKeysTest > picking the subscriptions tab goes to its first video, and its rows and grid fill the page STARTED
+
+--
+> Task :app:testFullDebugUnitTest FAILED
 
 [Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileFullDebugUnitTestKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
-   > Compilation error. See log for more details
+Execution failed for task ':app:testFullDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/build/reports/tests/testFullDebugUnitTest/index.html
 
+* Try:
 
 ----- result files -----
-0
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.livetv.player.AdaptiveLiveBufferRefillTest.xml
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.core.launcher.HomeKeyGestureTest.xml
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.ui.screens.player.autosync.AutoSyncIndexedWarmupTest.xml
+1279
 
 ----- last tests started (a hang shows here) -----
+YouTubeAudioTracksTest > without an original, English comes first STARTED
+YouTubeAudioTracksTest > a manifest with no sound is left alone STARTED
+YouTubeAudioTracksTest > reads YouTube's track names STARTED
+YouTubeCaptionSegmentsTest > empty and invalid segments are valid empty VTT STARTED
+YouTubeCaptionSegmentsTest > first segment clips a cue at its end STARTED
+YouTubeCaptionSegmentsTest > seeking far into a video rebases timestamps STARTED
+YouTubeCaptionSegmentsTest > next segment continues a crossing cue from zero STARTED
+YouTubeContentRegionTest > region codes normalize independently of device locale STARTED
+YouTubeFeedKeyTest > a video's key is its id, not its position STARTED
+YouTubeFeedKeyTest > a video with no id falls back to its title STARTED
+YouTubeFeedKeyTest > a channel prefers its id, then its reload key, then its title STARTED
+YouTubeFeedKeyTest > playlists are keyed by title, as the feed de-duplicates them STARTED
+TvPlayerPlaybackDiagnosticsTest > zeroCopyTvFactoryPreservesDirectReadsAndCountsEachByteOnce STARTED
+TvPlayerPlaybackDiagnosticsTest > explicitNonMediaOptOutStillReadsTheOriginalTransportWithoutMediaCounters STARTED
+TvPlayerPlaybackDiagnosticsTest > ordinaryTvFactoryCountsOneBodyAndPreservesPreparedHeaders STARTED
