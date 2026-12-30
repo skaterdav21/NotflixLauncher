@@ -3,7 +3,6 @@ package com.nuvio.tv.livetv.mui
 import com.nuvio.tv.livetv.sports.SportsLeagueLogos
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.view.SoundEffectConstants
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -24,11 +23,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -93,43 +87,6 @@ internal fun MuiTheme(content: @Composable () -> Unit) {
         androidx.compose.material3.LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontFamily = family)),
         content,
     )
-}
-
-// ------------------------------------------------------------------ sound
-
-/** Remembers the last D-pad key so the focus that follows it can click in the right direction. */
-internal object MuiSound {
-    @Volatile private var code: Key? = null
-    @Volatile private var at = 0L
-
-    fun note(key: Key) {
-        code = key
-        at = System.currentTimeMillis()
-    }
-
-    /** The system click for the focus move that just happened, or null when no D-pad key caused it. */
-    fun take(): Int? {
-        if (System.currentTimeMillis() - at > 400L) return null
-        at = 0L
-        return when (code) {
-            Key.DirectionUp -> SoundEffectConstants.NAVIGATION_UP
-            Key.DirectionDown -> SoundEffectConstants.NAVIGATION_DOWN
-            Key.DirectionLeft -> SoundEffectConstants.NAVIGATION_LEFT
-            Key.DirectionRight -> SoundEffectConstants.NAVIGATION_RIGHT
-            else -> null
-        }
-    }
-}
-
-/** Put on a screen's root: notes the D-pad keys that move the focus (it never consumes them). */
-internal fun Modifier.muiKeySound(): Modifier = this.onPreviewKeyEvent { e ->
-    if (e.type == KeyEventType.KeyDown) {
-        val k = e.key
-        if (k == Key.DirectionUp || k == Key.DirectionDown || k == Key.DirectionLeft || k == Key.DirectionRight) {
-            MuiSound.note(k)
-        }
-    }
-    false
 }
 
 // ------------------------------------------------------------------ playing bars

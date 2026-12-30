@@ -1,8 +1,14 @@
 name: Crash check
 
-# Installs the latest release in emulators, opens it, picks the first profile with OK,
-# and saves any crash to the ci-logs branch (crash-<target>.txt).
+# Installs a release in emulators, opens it, goes through its pages, puts the device to sleep and wakes it,
+# and saves what it saw to the ci-logs branch (crash-<target>.txt). Fails when the app crashed: build.yml
+# runs this before a build is offered to the TVs.
 on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       tag:
@@ -43,7 +49,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${{ github.event.inputs.tag }}"
+          tag="${{ inputs.tag }}"
           gh release download $tag -R ${{ github.repository }} -p 'Notflix-universal.apk' -D .
           ls -la
 
@@ -90,3 +96,11 @@ jobs:
             logcat.txt
             steps.txt
             ui*.xml
+
+      - name: Fail when the app crashed
+        if: always()
+        run: |
+          [ -s logcat.txt ] || { echo "The emulator never ran the app"; exit 1; }
+          if grep -nE "Process: com\.nuvio|>>> com\.nuvio" logcat.txt; then echo "The app crashed"; exit 1; fi
+          grep -q "^== app process: [0-9]" steps.txt || { echo "The app wasn't running at the end"; exit 1; }
+          grep -E "^== intro log" -A12 steps.txt

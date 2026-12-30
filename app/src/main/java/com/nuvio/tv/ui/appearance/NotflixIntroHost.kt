@@ -34,7 +34,7 @@ internal fun NotflixIntroLifetime(owner: Any, coordinator: NotflixIntroCoordinat
             if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) coordinator.background()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer); coordinator.sceneRemoved(owner) }
+        onDispose { lifecycle.removeObserver(observer); coordinator.hostRemoved(owner) }
     }
 }
 

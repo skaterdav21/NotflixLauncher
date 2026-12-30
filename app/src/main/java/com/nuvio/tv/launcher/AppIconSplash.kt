@@ -3,18 +3,17 @@ package com.nuvio.tv.launcher
 import android.content.Context
 import android.graphics.Color
 import com.airbnb.lottie.LottieAnimationView
-import com.airbnb.lottie.LottieDrawable
 import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.model.KeyPath
 import com.airbnb.lottie.value.LottieValueCallback
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
-import com.nuvio.tv.ui.components.LaunchAnimationState
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The start-up animation in each app icon colour. There is one animation (raw/splash), drawn in the
+ * The launcher logo's animation in each app icon colour, shown where the icon is picked. (The app itself opens with
+ * the Notflix intro: ui/appearance/NotflixLaunchIntro.kt.) There is one animation (raw/splash), drawn in the
  * Original colours; the other icon colours only change its logo gradients, listed in
  * raw/splash_palettes.json and swapped in while it plays. The word LAUNCHER is in it twice: white
  * (layer "LAUNCHER") and in the icon's colours (layer "LAUNCHER_COLOR", the default).
@@ -32,21 +31,7 @@ object AppIconSplash {
             ?.let { name -> AppIconOption.entries.firstOrNull { it.name == name } }
             ?: AppIconOption.ORIGINAL
 
-    /** The start-up animation for the chosen icon colour and LAUNCHER setting. */
-    internal fun launchAnimation(context: Context) = LaunchAnimationState(
-        R.raw.splash,
-        R.drawable.ic_splash_logo,
-        option = selectedOption(context),
-        colouredLauncher = launcherFollowsColour(context)
-    )
-
-    /** Recolours the loaded splash for [option], with LAUNCHER white or in the icon's colours. */
-    fun apply(context: Context, lottie: LottieDrawable, option: AppIconOption, colouredLauncher: Boolean) =
-        recolour(context, option, colouredLauncher,
-            { k, v -> lottie.addValueCallback(k, LottieProperty.TRANSFORM_OPACITY, LottieValueCallback(v)) },
-            { k, v -> lottie.addValueCallback(k, LottieProperty.GRADIENT_COLOR, LottieValueCallback(v)) })
-
-    /** As above, for a preview view. */
+    /** Recolours the animation in a preview view for [option], with LAUNCHER white or in the icon's colours. */
     fun apply(context: Context, view: LottieAnimationView, option: AppIconOption, colouredLauncher: Boolean) =
         recolour(context, option, colouredLauncher,
             { k, v -> view.addValueCallback(k, LottieProperty.TRANSFORM_OPACITY, LottieValueCallback(v)) },

@@ -19,7 +19,8 @@ internal data class IntroDecisionInput(
 )
 internal enum class IntroFinishReason { NUVIO, DISABLED, INVALID_OPTIONS, EXTERNAL_OR_VIDEO,
     SYSTEM_MOTION, COMPLETE, SKIPPED, ERROR, DEADLINE, BACKGROUND, CONTEXT_CHANGED, HOST_DISPOSED, RECREATED }
-internal data class IntroLease(val owner: Any, val binding: IntroBinding, val sound: Boolean, val id: Long = 1L)
+/** [binding] is null for the intro that plays as the app opens: no profile is known yet, so none can revoke it. */
+internal data class IntroLease(val owner: Any, val binding: IntroBinding?, val sound: Boolean, val id: Long = 1L)
 internal sealed interface IntroPhase {
     data object Waiting : IntroPhase
     data class Armed(val lease: IntroLease) : IntroPhase
@@ -42,12 +43,21 @@ internal class NotflixIntroCoordinator {
     private val held = mutableSetOf<Int>()
     val blocking: Boolean get() = state.value.lease() != null
 
+    /** The one decision made as the app opens: the intro plays now, over whatever loads beneath it, or not at all. */
+    fun launch(owner: Any, allowed: Boolean, sound: Boolean) {
+        if (!allowed) { finish(IntroFinishReason.DISABLED); return }
+        synchronized(this) {
+            if (mutable.value === IntroPhase.Waiting) mutable.value = IntroPhase.Running(IntroLease(owner, null, sound))
+        }
+    }
+
     fun evaluate(owner: Any, input: IntroDecisionInput) {
         var finish: IntroFinishReason? = null
         synchronized(this) {
             val phase = mutable.value
             if (phase is IntroPhase.Finished) return
             val lease = phase.lease()
+            if (lease != null && lease.binding == null) return // The opening intro: Home loads beneath it.
             if (input.blocked) finish = IntroFinishReason.EXTERNAL_OR_VIDEO
             else if (lease != null) {
                 finish = when {
@@ -79,7 +89,11 @@ internal class NotflixIntroCoordinator {
     fun attachHost(owner: Any) {
         if (state.value.lease()?.owner?.let { it !== owner } == true) finish(IntroFinishReason.RECREATED)
     }
+    /** Home's scene went away. The opening intro doesn't belong to it and plays on. */
     fun sceneRemoved(owner: Any) {
+        if (state.value.lease()?.binding != null) hostRemoved(owner)
+    }
+    fun hostRemoved(owner: Any) {
         if (state.value.lease()?.owner === owner) finish(IntroFinishReason.HOST_DISPOSED)
     }
     fun background() { finish(IntroFinishReason.BACKGROUND) }

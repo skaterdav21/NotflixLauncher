@@ -98,6 +98,20 @@ class NotflixIntroCoordinatorTest {
     @Test fun `system Home and volume remain system owned`() {
         val c=running();for(code in listOf(3,24,25,164)){assertFalse(c.key(0,code,0));assertFalse(c.key(1,code,0))};assertTrue(c.blocking)
     }
+    @Test fun `opening intro plays on whatever loads beneath it and is the only one`() {
+        val c=NotflixIntroCoordinator();c.launch(owner,allowed=true,sound=true)
+        val lease=requireNotNull(c.state.value.lease());assertTrue(c.state.value is IntroPhase.Running)
+        for(input in listOf(IntroDecisionInput(),ready(),ready().copy(notflix=false),ready().copy(blocked=true),ready().copy(sound=false),ready().copy(enabled=false))) c.evaluate(owner,input)
+        c.sceneRemoved(owner);assertSame(lease,c.state.value.lease())
+        assertTrue(c.key(0,23,0));assertTrue(c.key(1,23,0));assertEquals(IntroPhase.Finished(IntroFinishReason.SKIPPED),c.state.value)
+        c.evaluate(owner,ready());c.launch(owner,allowed=true,sound=true);assertFalse(c.blocking)
+    }
+    @Test fun `opening intro ends with its screen or a link, and switched off it never comes later`() {
+        val c=NotflixIntroCoordinator();c.launch(owner,allowed=true,sound=false);c.hostRemoved(owner);assertFalse(c.blocking)
+        val d=NotflixIntroCoordinator();d.launch(owner,allowed=true,sound=false);d.externalEntry();assertFalse(d.blocking)
+        val e=NotflixIntroCoordinator();e.externalEntry();e.launch(owner,allowed=true,sound=true);assertFalse(e.blocking)
+        val f=NotflixIntroCoordinator();f.launch(owner,allowed=false,sound=true);f.evaluate(owner,ready());assertFalse(f.blocking)
+    }
     @Test fun `audio request is local and fails silent for any system silence`() {
         assertEquals(1f,introRequestedVolume(true,false,false,false))
         for(sound in listOf(false,true)) for(media in listOf(false,true)) for(ringer in listOf(false,true)) for(interruption in listOf(false,true)) {

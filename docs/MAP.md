@@ -295,6 +295,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/server
 
+- `PhoneSettingsProvider.kt`: PhoneSettingsProvider, PhoneSettings
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
 
@@ -3377,9 +3378,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroCarousel.kt`: HERO_ADVANCE_MS, resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroDots(), HeroCarouselBackdrop()
 - `HeroMetaBadges.kt`: heroAgeRatingBadgeText(), rememberHeroStatusBadgeText(), HeroAgeRatingStatusBadges(), HeroCombinedMetaBadge(), HeroMetaBadge()
 - `ImdbRatingSourceLabel.kt`: ImdbRatingSourceLabel()
-- `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
-- `LaunchAnimationGpu.kt`: LaunchAnimationGpu
-- `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
 - `LayoutPreviewAnimation.kt`: ClassicLayoutPreview(), GridLayoutPreview(), ModernLayoutPreview(), CardCwStylePreview(), WideCwStylePreview(), PosterCwStylePreview()
 - `LibraryMarker.kt`: LocalLibraryMembershipLookup, LibraryMarker()
 - `LightweightCard.kt`: LightweightCard(), LightweightBoxCard()

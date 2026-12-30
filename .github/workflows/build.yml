@@ -1,7 +1,9 @@
 name: Build Notflix Launcher
 
-# Every push to main (and every manual run from the Actions tab) builds the APKs and publishes them
-# as a GitHub Release, which is also where the app's in-app updater looks for new versions.
+# Every push to main (and every manual run from the Actions tab) builds the APKs and uploads them as a
+# prerelease, which the app's in-app updater ignores. The build is then opened and used in a TV and a phone
+# emulator, and only a build from main that came through without a crash becomes the latest release, which is
+# what the update banner offers. A build from another branch stays a prerelease.
 on:
   push:
     branches: [main]
@@ -26,6 +28,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
     env:
       VERSION_NAME: 1.0.${{ github.run_number }}
       # Launcher dev refuses release builds missing any Nuvio One key; this fork builds with the keys it has.
@@ -151,10 +155,15 @@ jobs:
           done
           ls -la out
 
-      - name: Publish release
+      - name: Pick the tag
+        id: tag
+        run: echo "tag=${{ github.ref == 'refs/heads/main' && 'v' || 'test-' }}$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload as a prerelease
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ env.VERSION_NAME }}
+          tag_name: ${{ steps.tag.outputs.tag }}
+          prerelease: true
           name: Notflix Launcher ${{ env.VERSION_NAME }}
           target_commitish: ${{ github.sha }}
           body: |
@@ -162,4 +171,21 @@ jobs:
 
             **Which APK?** Google TV / Android TV / Shield / onn / Chromecast: `Notflix-arm64-v8a.apk`. Fire TV or older boxes: `Notflix-armeabi-v7a.apk`. Not sure: `Notflix-universal.apk`.
           files: out/*.apk
-          make_latest: true
+          make_latest: false
+
+  check:
+    needs: build
+    uses: ./.github/workflows/crash-check.yml
+    with:
+      tag: ${{ needs.build.outputs.tag }}
+
+  # An emulator that failed to start also stops here: "Re-run failed jobs" on the run tries it again.
+  release:
+    needs: [build, check]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Offer it to the TVs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${{ needs.build.outputs.tag }}" -R "$GITHUB_REPOSITORY" --prerelease=false --latest

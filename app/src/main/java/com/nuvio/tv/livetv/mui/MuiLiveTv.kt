@@ -551,7 +551,7 @@ internal fun MuiLiveTvScreen(
     }
     LaunchedEffect(full, windowFocused) { lastKeyAt = System.currentTimeMillis() }
     Box(
-        Modifier.fillMaxSize().muiKeySound().then(backdrop).onGloballyPositioned { rootPos = it.positionInWindow() }
+        Modifier.fillMaxSize().then(backdrop).onGloballyPositioned { rootPos = it.positionInWindow() }
             .onPreviewKeyEvent { e ->
                 lastKeyAt = System.currentTimeMillis()
                 if (full || overlayOpen) return@onPreviewKeyEvent false

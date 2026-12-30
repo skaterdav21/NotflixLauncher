@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.ui
 
 import android.content.Context
-import android.media.AudioManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -45,16 +44,14 @@ fun rememberNotflixConfirmSound(): () -> Unit {
 }
 
 /**
- * Sonidos del propio sistema Android TV (promoter 09-11: «más parecidos a los default de Google/Android
- * TV»), sin ficheros propios. Con volumen explícito el sistema los reproduce aunque sus sonidos de
- * navegación estén apagados, así el ajuste de Notflix sigue mandando.
+ * Notflix Launcher: the soft tones of [SoftUiSounds] instead of Android's system clicks, so OK and opening a
+ * page sound like the same family as moving around.
  */
 @Singleton
 class NotflixUiSounds @Inject constructor(@ApplicationContext private val context: Context) {
 
     companion object {
-        /** Volumen bajo acordado con el promotor el 08-11. */
-        const val VOLUME = 0.35f
+        const val VOLUME = 0.7f
         /**
          * El sonido de confirmación se retrasa lo justo para que una navegación pueda
          * cancelarlo: si OK abre una pantalla, suena solo OPEN_SCREEN.
@@ -64,7 +61,6 @@ class NotflixUiSounds @Inject constructor(@ApplicationContext private val contex
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var pendingConfirm: Job? = null
-    private val audio by lazy { context.getSystemService(AudioManager::class.java) }
 
     fun play(event: UiSoundEvent, enabled: Boolean, videoPlaying: Boolean) {
         // Cualquier cambio de pantalla cancela la confirmación pendiente, aunque el
@@ -75,9 +71,9 @@ class NotflixUiSounds @Inject constructor(@ApplicationContext private val contex
         when (event) {
             UiSoundEvent.CONFIRM -> pendingConfirm = scope.launch {
                 delay(CONFIRM_DELAY_MS)
-                emit(AudioManager.FX_KEY_CLICK)
+                emit()
             }
-            UiSoundEvent.OPEN_SCREEN -> emit(AudioManager.FX_KEYPRESS_STANDARD)
+            UiSoundEvent.OPEN_SCREEN -> emit()
             UiSoundEvent.FOCUS_MOVE -> Unit
         }
     }
@@ -92,7 +88,5 @@ class NotflixUiSounds @Inject constructor(@ApplicationContext private val contex
         pendingConfirm = null
     }
 
-    private fun emit(effect: Int) {
-        runCatching { audio?.playSoundEffect(effect, VOLUME) }
-    }
+    private fun emit() = SoftUiSounds.play(context, SoftUiSounds.Tone.SELECT, VOLUME)
 }

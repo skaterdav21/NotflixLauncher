@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -34,6 +36,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
  */
 fun setLauncherContent(activity: ComponentActivity, content: @Composable () -> Unit) = activity.setContent {
     val hide = rememberOnlyOwnAccessibilityServices()
+    // Android's own focus click stays off: NavigationSounds plays the app's softer one.
+    val view = LocalView.current
+    SideEffect { view.isSoundEffectsEnabled = false }
     // propagateMinConstraints: the content is measured exactly as it was at the root of the window.
     Box(if (hide) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
         CompositionLocalProvider(LocalAccessibilityTreeHidden provides hide, content = content)

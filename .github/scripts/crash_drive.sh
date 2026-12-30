@@ -45,9 +45,11 @@ echo "package $PKG" >> steps.txt
 adb logcat -c
 adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
-sleep 30
+# The intro plays as the app opens: a few pictures of it, then what came after.
+for i in 1 2 3 4 5 6; do adb exec-out screencap -p > "shot-0-intro-$i.png" 2>/dev/null; sleep 0.3; done
+sleep 26
 dump 1-start
-tap_text 'Continue without account' ui-1-start.xml
+tap_text 'Not Now, Just Use the App|Continue without account' ui-1-start.xml
 sleep 12
 dump 2-after-signin
 # Profile picker: try the usual labels, else press OK on whatever has focus.
@@ -185,6 +187,15 @@ else
   sleep 10
   dump 4-after-ok
 fi
+# Off and on again, as Nuvio Remote's power button does it, and the settings it reads from the TV.
+echo "== phone settings: $(adb shell content call --uri "content://$PKG.phonesettings" --method export 2>&1 | head -c 160)" >> steps.txt
+adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 4
+adb shell input keyevent KEYCODE_SLEEP; sleep 6
+echo "asleep: $(adb shell dumpsys power | grep -m1 mWakefulness=)" >> steps.txt
+adb shell input keyevent KEYCODE_WAKEUP; sleep 6
+adb shell wm dismiss-keyguard >/dev/null 2>&1; sleep 2
+echo "awake: $(adb shell dumpsys power | grep -m1 mWakefulness=)" >> steps.txt
+dump 30-after-sleep
 echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt
 adb logcat -d -v threadtime > logcat.txt
 echo "== intro log" >> steps.txt

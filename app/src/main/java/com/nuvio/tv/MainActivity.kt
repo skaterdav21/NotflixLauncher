@@ -10,12 +10,12 @@ import com.nuvio.tv.ui.appearance.NotflixIntroOverlay
 import com.nuvio.tv.ui.appearance.NotflixIntroScene
 import com.nuvio.tv.ui.appearance.NotflixIntroLifetime
 import com.nuvio.tv.ui.appearance.NotflixIntroProcess
+import com.nuvio.tv.ui.appearance.NotflixLaunchIntro
 import com.nuvio.tv.ui.appearance.IntroPhase
 import com.nuvio.tv.ui.appearance.IntroDecisionInput
 import com.nuvio.tv.ui.appearance.IntroBinding
 import androidx.compose.material.icons.filled.Favorite
 import com.nuvio.tv.core.ui.NotflixUiSounds
-import androidx.compose.foundation.Image
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.key.Key
@@ -66,7 +66,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -76,7 +75,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.mobile.hiddenWhileTurning
@@ -84,7 +83,6 @@ import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
 import com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController
-import com.nuvio.tv.ui.components.LaunchAnimationState
 import com.nuvio.tv.ui.components.LocalStartupLoadingState
 import com.nuvio.tv.ui.components.LocalStartupSplashEnabled
 import com.nuvio.tv.ui.components.StartupLoadingState
@@ -212,7 +210,6 @@ import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.rememberMediaAccess
-import androidx.compose.ui.res.colorResource
 import com.nuvio.tv.ui.components.StartupSplashScreen
 import androidx.core.view.doOnAttach
 import androidx.lifecycle.Lifecycle
@@ -444,7 +441,6 @@ open class MainActivity : ComponentActivity() {
 
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
-    private var launchAnimation: LaunchAnimationState? = null
 
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
@@ -470,7 +466,6 @@ open class MainActivity : ComponentActivity() {
 
     @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
-        val animationRes = theme.obtainStyledAttributes(intArrayOf(R.attr.launchAnimation)).use { it.getResourceId(0, 0) }
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         if (com.nuvio.tv.core.launcher.LauncherSafeMode.redirect(this)) return // A start-up crash loop: safe mode instead
@@ -489,12 +484,10 @@ open class MainActivity : ComponentActivity() {
             intentFlags = intent?.flags ?: 0
         )
         val launchContentId = intent?.getStringExtra("contentId")?.takeIf { isFreshLaunch }
-        if (isFreshLaunch && launchContentId == null && animationRes != 0 &&
+        // The Notflix intro plays as the app opens, before the profile picker, unless something was asked to open.
+        val plainOpen = isFreshLaunch && launchContentId == null &&
             intent?.action != Intent.ACTION_VIEW && intent?.data == null
-        ) {
-            launchAnimation = com.nuvio.tv.launcher.AppIconSplash.launchAnimation(this) // The chosen icon colour's.
-            splashScreen.setOnExitAnimationListener { it.remove() }
-        }
+        if (plainOpen) splashScreen.setOnExitAnimationListener { it.remove() }
         val launchContentType = intent?.getStringExtra("contentType")
         val launchMode = intent?.getStringExtra("launchMode")
         val launchVideoId = intent?.getStringExtra("videoId")
@@ -506,30 +499,14 @@ open class MainActivity : ComponentActivity() {
         val launchEpisode = intent?.getIntExtra("episode", -1)?.takeIf { it >= 0 }
         val launchEpisodeTitle = intent?.getStringExtra("episodeTitle")
         captureDeepLinkIntent(intent)
-        if (savedInstanceState == null) com.nuvio.tv.ui.screens.search.VoiceSearchBridge.capture(intent) // Notflix Launcher: voice/remote search
+        val opensSearch = savedInstanceState == null && com.nuvio.tv.ui.screens.search.VoiceSearchBridge.capture(intent) // Notflix Launcher: voice/remote search
 
         launcher.onCreate(savedInstanceState, intent)
 
         com.nuvio.tv.core.launcher.setLauncherContent(this) { // No accessibility tree while nothing reads it
             if (!appContentReady) {
-                // This first frame uses bundled assets and does not compose the navigation tree.
-                // On a cold open it matches the launch animation's first look (its icon on the
-                // splash colour), so the animation then starts without a different screen between.
-                val firstIntro = launchAnimation
-                if (firstIntro != null) {
-                    Box(
-                        modifier = Modifier.fillMaxSize().background(colorResource(R.color.splash_background)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(firstIntro.icon),
-                            contentDescription = null,
-                            modifier = Modifier.size(288.dp)
-                        )
-                    }
-                } else {
-                    StartupSplashScreen(profileColorHex = null, profileBackgroundUrl = null, skipGradient = true)
-                }
+                // Plain black, as the system splash before it and the intro's first frame after it.
+                Box(Modifier.fillMaxSize().background(colorResource(R.color.splash_background)))
                 return@setLauncherContent
             }
             var hasSelectedProfileThisSession by rememberSaveable { mutableStateOf(false) }
@@ -550,7 +527,7 @@ open class MainActivity : ComponentActivity() {
             val authState by authManager.authState.collectAsState()
             val context = LocalContext.current
             val appearanceViewModel: AppearanceViewModel = hiltViewModel(this@MainActivity)
-            val introOwner = remember { Any() }
+            val introOwner = remember { Any().also { NotflixLaunchIntro.start(context, it, freshOpen = plainOpen && !opensSearch) } }
             var introSplashReady by remember { mutableStateOf(false) }
             NotflixIntroLifetime(introOwner)
             val appearanceBinding = remember(appearanceViewModel) {
@@ -627,10 +604,11 @@ open class MainActivity : ComponentActivity() {
                 }.getOrDefault(false)
             }
             val whatsNewScope = rememberCoroutineScope()
-            val motionScale = rememberCoroutineScope().coroutineContext[MotionDurationScale]
-            val intro = launchAnimation?.takeIf { startupSplashEnabled && motionScale?.scaleFactor != 0f }
-            LaunchedEffect(intro) {
-                if (intro == null) launchAnimation?.playing = false
+            // The intro switches belong to a profile: keep the last one's for the next start, before anyone is picked.
+            if (notflixActive && appearanceState.introOptionsValid && !appearanceState.readFailed) {
+                LaunchedEffect(appearanceState.introEnabled, appearanceState.introSoundEnabled) {
+                    NotflixLaunchIntro.remember(context, NotflixLaunchIntro.Choice(appearanceState.introEnabled, appearanceState.introSoundEnabled))
+                }
             }
             val startupLoadingState = remember(activeProfileId, startupSession) { StartupLoadingState() }
             var postStartupReady by remember { mutableStateOf(false) }
@@ -999,7 +977,7 @@ open class MainActivity : ComponentActivity() {
                     // Wrap everything in a Box. This prevents any black flash between
                     // profile selection and the home content
                     Box(modifier = com.nuvio.tv.core.launcher.WakeFocusRescue.trackWakeFocus(Modifier.fillMaxSize()).onPreviewKeyEvent {
-                        (splashCovering && hasSelectedProfileThisSession && !startupLoadingState.guideReady && it.key != Key.Back) || (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
+                        (splashCovering && hasSelectedProfileThisSession && !startupLoadingState.guideReady && it.key != Key.Back) ||
                             com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
 
@@ -2028,16 +2006,8 @@ open class MainActivity : ComponentActivity() {
                         complete = startupLoadingState.complete,
                         destination = startupDestination
                     )
-                    // The Guide can accept the remote as soon as a channel has focus. Fade
-                    // into that row instead of swallowing presses during the remaining intro.
-                    val guideReady = startupLoadingState.guideReady
-                    if (guideReady && intro?.playing == true) {
-                        androidx.compose.runtime.SideEffect { intro.playing = false }
-                    }
                     StartupSplashOverlay(
-                        showSplash = showSplash || (!guideReady && intro?.playing == true),
-                        intro = intro, onCovering = { splashCovering = it },
-                        replay = { com.nuvio.tv.launcher.AppIconSplash.launchAnimation(context) }.takeIf { motionScale?.scaleFactor != 0f },
+                        showSplash = showSplash, onCovering = { splashCovering = it },
                         startupDestination = startupDestination,
                         splashBackground = splashBackground,
                         onSplashHidden = {
@@ -2105,6 +2075,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     private fun startActivityServices(freshOpen: Boolean) {
+        com.nuvio.tv.core.ui.SoftUiSounds.prepare(this) // Ready for the first press
         // Instantiation starts automatic account/add-on sync.
         startupSyncService.get()
         liveTvPlayerHooks.get()
@@ -2142,11 +2113,6 @@ open class MainActivity : ComponentActivity() {
             val snapshot = com.nuvio.tv.core.player.DisplayCapabilities.detect(this)
             com.nuvio.tv.core.player.DisplayCapabilities.logSummary(snapshot)
         }
-    }
-
-    override fun onEnterAnimationComplete() {
-        super.onEnterAnimationComplete()
-        launchAnimation?.windowEntered?.complete(Unit)
     }
 
     private val onboardingSyncStarted = java.util.concurrent.atomic.AtomicBoolean(false)

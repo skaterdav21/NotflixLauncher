@@ -1,11 +1,10 @@
 name: Sync with Nuvio TV Launcher and Notflix
 
-# Once a day, pulls in new work from both projects. A clean merge is pushed to main and a new
-# build is started; a merge that needs a person opens an issue listing the files instead, and
-# main is left untouched.
+# Pulls in new work from both projects, unreleased work included. Only runs when started by hand: it used to run
+# every day and put whatever merged cleanly on the TVs. The weekly merge takes stable launcher releases instead.
+# A clean merge is pushed to main and a new build is started; a merge that needs a person opens an issue listing
+# the files instead, and main is left untouched.
 on:
-  schedule:
-    - cron: "17 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -98,7 +97,7 @@ jobs:
           CONFLICTS: ${{ steps.merge.outputs.conflicts }}
         run: |
           title="Upstream update needs a manual merge"
-          body=$(printf 'The daily sync could not merge these updates on its own. Main was left as it was.\n%s\n\nAsk Claude to resolve it, or merge by hand.' "$CONFLICTS")
+          body=$(printf 'The sync could not merge these updates on its own. Main was left as it was.\n%s\n\nAsk Claude to resolve it, or merge by hand.' "$CONFLICTS")
           existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "$body"

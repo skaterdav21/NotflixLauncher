@@ -778,7 +778,6 @@ internal fun MuiFocusBox(
 ) {
     val drag = if (card) LocalSportsLanding.current?.dragging else null
     var focused by remember { mutableStateOf(false) }
-    val view = androidx.compose.ui.platform.LocalView.current
     // The fill and the cursor bar are drawn from the same state in the same frame, so they can never disagree.
     val fillAlpha = if (focused) 1f else 0f
     val ringColor = Mui.Ring
@@ -818,7 +817,6 @@ internal fun MuiFocusBox(
                     focused = it.isFocused
                     if (it.isFocused) MuiFocusMemory.last = own
                     if (it.isFocused) PageHighlight.on = own else if (PageHighlight.on === own) PageHighlight.on = null
-                    if (it.isFocused) MuiSound.take()?.let { fx -> view.playSoundEffect(fx) }
                     focusChange(it.isFocused)
                 }
             }
