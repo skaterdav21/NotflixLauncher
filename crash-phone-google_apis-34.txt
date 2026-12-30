@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52552344470
+Crash check google_apis API 34 x86_64 run 52711380894
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 3079
-WaitTime: 3153
+TotalTime: 3386
+WaitTime: 3439
 Complete
 == screen 1-start:
 content-desc="Notflix"
@@ -18,39 +18,136 @@ text="Sign In to Notflix"
 text="Bring your add-ons, library and watch progress to this device."
 text="Sign In"
 text="Not Now, Just Use the App"
-no 'Continue without account' on screen
+tap 'Not Now, Just Use the App|Continue without account' at 160 515
 == screen 2-after-signin:
-content-desc="Notflix"
-text="Everything Notflix."
-text="Right at Home."
-text="Sign In to Notflix"
-text="Bring your add-ons, library and watch progress to this device."
-text="Sign In"
-text="Not Now, Just Use the App"
+content-desc="NOTFLIX"
+text="FILM"
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
+text="▶ Play"
+content-desc="Play Club Kid"
+text="ⓘ More information"
+content-desc="More information: Club Kid"
+content-desc="Select title 1 of 6"
+content-desc="Select title 2 of 6"
+content-desc="Select title 3 of 6"
+content-desc="Select title 4 of 6"
+content-desc="Select title 5 of 6"
+content-desc="Select title 6 of 6"
+text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="IMDb"
+text="7.7"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
+text="Home"
+text="Search"
+text="Library"
+text="Live TV"
+text="More"
 no 'Profile|Who.s watching|Main|Default|Guest|Kids' on screen
 == screen 3-after-profile:
-content-desc="Notflix"
-text="Everything Notflix."
-text="Right at Home."
-text="Sign In to Notflix"
-text="Bring your add-ons, library and watch progress to this device."
-text="Sign In"
-text="Not Now, Just Use the App"
+content-desc="NOTFLIX"
+text="FILM"
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
+text="▶ Play"
+content-desc="Play Club Kid"
+text="ⓘ More information"
+content-desc="More information: Club Kid"
+content-desc="Select title 1 of 6"
+content-desc="Select title 2 of 6"
+content-desc="Select title 3 of 6"
+content-desc="Select title 4 of 6"
+content-desc="Select title 5 of 6"
+content-desc="Select title 6 of 6"
+text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="IMDb"
+text="7.7"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
+text="Home"
+text="Search"
+text="Library"
+text="Live TV"
+text="More"
 == screen 4-after-ok:
-text="Welcome to Chrome"
-text="Add account to device"
-text="Use without an account"
-text="By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage"
-== app process: 4371
+content-desc="NOTFLIX"
+text="FILM"
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
+text="▶ Play"
+content-desc="Play Club Kid"
+text="ⓘ More information"
+content-desc="More information: Club Kid"
+content-desc="Select title 1 of 6"
+content-desc="Select title 2 of 6"
+content-desc="Select title 3 of 6"
+content-desc="Select title 4 of 6"
+content-desc="Select title 5 of 6"
+content-desc="Select title 6 of 6"
+text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="IMDb"
+text="7.7"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
+text="Home"
+text="Search"
+text="Library"
+text="Live TV"
+text="More"
+== phone settings: Result: Bundle[{b64=eyJjbGVhbl92b2RfZ3JvdXBfbmFtZXMiOnsidCI6ImIiLCJ2IjpmYWxzZX19}]
+asleep:   mWakefulness=Asleep
+awake:   mWakefulness=Awake
+== screen 30-after-sleep:
+content-desc="NOTFLIX"
+text="FILM"
+content-desc="Club Kid"
+text="IMDb 8.0"
+text="2026 · 122 min"
+text="Comedy · Drama"
+text="A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had."
+text="▶ Play"
+content-desc="Play Club Kid"
+text="ⓘ More information"
+content-desc="More information: Club Kid"
+content-desc="Select title 1 of 6"
+content-desc="Select title 2 of 6"
+content-desc="Select title 3 of 6"
+content-desc="Select title 4 of 6"
+content-desc="Select title 5 of 6"
+content-desc="Select title 6 of 6"
+text="Popular - Movie"
+content-desc="The Further Mis-Adventures of Cliff Booth"
+text="IMDb"
+text="7.7"
+content-desc="Ray Gunn"
+text="IMDb"
+text="7.5"
+text="Home"
+text="Search"
+text="Library"
+text="Live TV"
+text="More"
+== app process: 4494
 == intro log
-12-29 15:29:32.475  4371  4371 D NotflixIntro: waiting
-12-29 15:30:47.001  4371  4371 D NotflixIntro: finished reason=BACKGROUND
-12-29 15:30:58.538  4371  4371 D NotflixIntro: finished reason=BACKGROUND
+12-30 08:57:21.961  4494  4494 D NotflixIntro: finished reason=DISABLED
 == App crashes
 == App errors
-12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-29 15:29:29.061   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-29 15:29:30.464   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-29 15:29:30.464   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-30 08:58:04.281  4494  4494 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
+12-30 08:58:59.442   516   562 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{f1f445d u0 com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity t8} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+12-30 08:58:59.463   399   399 E HWComposer: getDeviceCompositionChanges: presentOrValidate failed for display 4619827259835644672: BadLayer (3)
