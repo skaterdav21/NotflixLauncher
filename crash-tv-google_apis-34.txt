@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52711380894
+Crash check google_apis API 34 x86_64 run 52717776012
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2054
-WaitTime: 2113
+TotalTime: 2839
+WaitTime: 2854
 Complete
 == screen 1-start:
 content-desc="Notflix"
@@ -18,6 +18,7 @@ text="Sign In to Notflix"
 text="Bring your add-ons, library and watch progress to this device."
 text="Sign In"
 text="Not Now, Just Use the App"
+content-desc="Application icon"
 tap 'Not Now, Just Use the App|Continue without account' at 160 515
 == screen 2-after-signin:
 content-desc="NOTFLIX"
@@ -49,6 +50,7 @@ text="Search"
 text="Library"
 text="Live TV"
 text="More"
+content-desc="Application icon"
 no 'Profile|Who.s watching|Main|Default|Guest|Kids' on screen
 == screen 3-after-profile:
 content-desc="NOTFLIX"
@@ -80,6 +82,7 @@ text="Search"
 text="Library"
 text="Live TV"
 text="More"
+content-desc="Application icon"
 profile compile: Success 
 tv mode: Physical size: 320x640 Override size: 1920x1080  Physical density: 160 Override density: 320 
 == screen 3b-tv:
@@ -114,9 +117,9 @@ content-desc="En nombre de otro"
 content-desc="Home Alone"
 text="IMDb"
 text="7.8"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="8:59 AM"
+text="9:51 AM"
 content-desc="Home"
 == screen 4-home:
 content-desc="NOTFLIX"
@@ -150,9 +153,9 @@ content-desc="En nombre de otro"
 content-desc="Home Alone"
 text="IMDb"
 text="7.8"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="8:59 AM"
+text="9:51 AM"
 content-desc="Home"
 == screen 5-browse:
 text="IMDb 8.0"
@@ -183,23 +186,23 @@ content-desc="Love Actually"
 text="IMDb"
 text="7.5"
 text="Top 10 Movies in United States Today"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="8:59 AM"
+text="9:51 AM"
 content-desc="Home"
 == frames browse-single-presses:
-Total frames rendered: 26
-Janky frames: 25 (96.15%)
-Janky frames (legacy): 26 (100.00%)
-50th percentile: 36ms
-90th percentile: 69ms
-95th percentile: 121ms
-99th percentile: 650ms
+Total frames rendered: 29
+Janky frames: 28 (96.55%)
+Janky frames (legacy): 29 (100.00%)
+50th percentile: 48ms
+90th percentile: 250ms
+95th percentile: 550ms
+99th percentile: 550ms
 Number Slow UI thread: 2
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 25
-Number Frame deadline missed: 25
-Number Frame deadline missed (legacy): 25
+Number Slow issue draw commands: 28
+Number Frame deadline missed: 28
+Number Frame deadline missed (legacy): 28
 == screen 5b-card-open:
 text="IMDb 8.0"
 text="2026 · 122 min"
@@ -235,11 +238,11 @@ content-desc="Hold for options"
 text="IMDb"
 text="7.5"
 text="2003 · 135 min"
-text="Ends at 11:14 AM"
+text="Ends at 12:06 PM"
 text="Comedy · Drama · Romance"
 text="Follows the lives of eight very different couples in dealing with their love lives in various loosely interrelated tales all set during a frantic month before Christmas in London, England."
 text="Top 10 Movies in United States Today"
-text="35°"
+text="36°"
 content-desc="Settings"
 == screen 5c-card-trailer:
 text="IMDb 8.0"
@@ -276,11 +279,11 @@ content-desc="Hold for options"
 text="IMDb"
 text="7.5"
 text="2003 · 135 min"
-text="Ends at 11:14 AM"
+text="Ends at 12:06 PM"
 text="Comedy · Drama · Romance"
 text="Follows the lives of eight very different couples in dealing with their love lives in various loosely interrelated tales all set during a frantic month before Christmas in London, England."
 text="Top 10 Movies in United States Today"
-text="35°"
+text="36°"
 content-desc="Settings"
 == focus diagnostics
 == screen 6-held-right:
@@ -314,23 +317,23 @@ content-desc="Elf"
 text="IMDb"
 text="7.1"
 text="Top 10 Movies in United States Today"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="8:59 AM"
+text="9:51 AM"
 content-desc="Home"
 == frames held-key:
-Total frames rendered: 34
-Janky frames: 34 (100.00%)
-Janky frames (legacy): 34 (100.00%)
+Total frames rendered: 43
+Janky frames: 42 (97.67%)
+Janky frames (legacy): 43 (100.00%)
 50th percentile: 48ms
 90th percentile: 200ms
-95th percentile: 250ms
-99th percentile: 300ms
-Number Slow UI thread: 3
-Number Slow bitmap uploads: 2
-Number Slow issue draw commands: 34
-Number Frame deadline missed: 34
-Number Frame deadline missed (legacy): 34
+95th percentile: 300ms
+99th percentile: 350ms
+Number Slow UI thread: 6
+Number Slow bitmap uploads: 4
+Number Slow issue draw commands: 42
+Number Frame deadline missed: 42
+Number Frame deadline missed (legacy): 42
 == screen 6b-back-row-start:
 text="IMDb 8.0"
 text="2026 · 122 min"
@@ -363,14 +366,14 @@ content-desc="Hold for options"
 text="IMDb"
 text="7.1"
 text="2003 · 97 min"
-text="Ends at 10:36 AM"
+text="Ends at 11:28 AM"
 text="Adventure · Comedy · Family"
 text="A man raised by Santa's elves travels from the North Pole to New York City to meet his biological father, who doesn't know he exists and is in desperate need of some Christmas spirit."
 content-desc="The Holiday"
 text="Top 10 Movies in United States Today"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="8:59 AM"
+text="9:51 AM"
 content-desc="Home"
 == screen 6c-back-top:
 text="IMDb 8.0"
@@ -408,7 +411,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="7.1"
 text="2003 · 97 min"
-text="Ends at 10:36 AM"
+text="Ends at 11:28 AM"
 text="Adventure · Comedy · Family"
 text="A man raised by Santa's elves travels from the North Pole to New York City to meet his biological father, who doesn't know he exists and is in desperate need of some Christmas spirit."
 content-desc="The Holiday"
@@ -449,7 +452,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="7.1"
 text="2003 · 97 min"
-text="Ends at 10:37 AM"
+text="Ends at 11:29 AM"
 text="Adventure · Comedy · Family"
 text="A man raised by Santa's elves travels from the North Pole to New York City to meet his biological father, who doesn't know he exists and is in desperate need of some Christmas spirit."
 content-desc="The Holiday"
@@ -504,9 +507,9 @@ text="7.7"
 content-desc="Emily in Paris"
 text="IMDb"
 text="6.8"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="9:00 AM"
+text="9:52 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -532,18 +535,18 @@ text="▾"
 text="Your list is empty"
 content-desc="My list"
 == frames menu-page:
-Total frames rendered: 68
-Janky frames: 55 (80.88%)
-Janky frames (legacy): 64 (94.12%)
+Total frames rendered: 62
+Janky frames: 53 (85.48%)
+Janky frames (legacy): 59 (95.16%)
 50th percentile: 53ms
-90th percentile: 125ms
+90th percentile: 150ms
 95th percentile: 150ms
-99th percentile: 150ms
-Number Slow UI thread: 16
-Number Slow bitmap uploads: 6
+99th percentile: 300ms
+Number Slow UI thread: 20
+Number Slow bitmap uploads: 3
 Number Slow issue draw commands: 53
-Number Frame deadline missed: 55
-Number Frame deadline missed (legacy): 53
+Number Frame deadline missed: 53
+Number Frame deadline missed (legacy): 52
 == screen 9-after-back:
 text="My list"
 text="0 titles"
@@ -594,16 +597,16 @@ text="Dropped"
 == frames detail:
 Total frames rendered: 16
 Janky frames: 6 (37.50%)
-Janky frames (legacy): 7 (43.75%)
-50th percentile: 22ms
-90th percentile: 48ms
-95th percentile: 61ms
-99th percentile: 61ms
-Number Slow UI thread: 3
+Janky frames (legacy): 10 (62.50%)
+50th percentile: 27ms
+90th percentile: 65ms
+95th percentile: 85ms
+99th percentile: 85ms
+Number Slow UI thread: 4
 Number Slow bitmap uploads: 0
 Number Slow issue draw commands: 5
 Number Frame deadline missed: 6
-Number Frame deadline missed (legacy): 3
+Number Frame deadline missed (legacy): 4
 == screen 12-back-home:
 text="My list"
 text="0 titles"
@@ -854,10 +857,13 @@ text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="9:03 AM"
+text="9:55 AM"
 text="American Football"
 text="Golf"
-text="Move over a game to see it here."
+text="8:00 PM"
+content-desc="Louisville"
+text="4:30 PM"
+content-desc="Auburn"
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
 text="Pick Your Teams"
@@ -887,25 +893,18 @@ text="Bears"
 content-desc="Bengals"
 text="Bengals"
 content-desc="Bills"
-text="Bills"
-content-desc="Broncos"
-text="Broncos"
 == screen 22-livetv-moved:
 text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="9:03 AM"
+text="9:55 AM"
 text="American Football"
 text="Golf"
-text="12:55 PM"
-text="12:55 PM"
-content-desc="Shabab Al-Ahli Dubai FC"
-content-desc="Kalba FC"
-text="WWE Performance Center, United States"
-content-desc="Kuching City"
-text="12:15 PM"
-content-desc="Penang"
+text="8:00 PM"
+content-desc="Louisville"
+text="4:30 PM"
+content-desc="Auburn"
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
 text="Pick Your Teams"
@@ -931,6 +930,10 @@ text="NBA"
 text="Follow every game"
 content-desc="Bucks"
 text="Bucks"
+content-desc="Bulls"
+text="Bulls"
+content-desc="Cavaliers"
+text="Cavaliers"
 == screen 23-sports:
 text="Welcome to Chrome"
 text="Add account to device"
@@ -945,7 +948,7 @@ text="By continuing, you agree to the Terms of Service. To help improve the app,
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Wed, Dec 30 · 9:04 AM"
+text="Wed, Dec 30 · 9:56 AM"
 text="Guide"
 text="Search…"
 text="Favorites"
@@ -956,19 +959,19 @@ text="All channels"
 text="0"
 content-desc="Groups"
 text="Today"
-text="7:00 AM"
 text="7:30 AM"
 text="8:00 AM"
 text="8:30 AM"
+text="9:00 AM"
 text="9:30 AM"
-text="9:04 AM"
+text="9:56 AM"
 content-desc="Live TV"
 == screen 24-curio-moved:
 text="Guide"
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Wed, Dec 30 · 9:04 AM"
+text="Wed, Dec 30 · 9:56 AM"
 text="Search…"
 text="Favorites"
 text="0"
@@ -978,20 +981,20 @@ text="All channels"
 text="0"
 content-desc="Groups"
 text="Today"
-text="7:00 AM"
 text="7:30 AM"
 text="8:00 AM"
 text="8:30 AM"
+text="9:00 AM"
 text="9:30 AM"
-text="9:04 AM"
+text="9:56 AM"
 content-desc="Live TV"
 == launch times
 warm: LaunchState: UNKNOWN (0)
 warm: TotalTime: 0
 warm: WaitTime: 6
 cold: LaunchState: COLD
-cold: TotalTime: 570
-cold: WaitTime: 571
+cold: TotalTime: 708
+cold: WaitTime: 718
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1024,11 +1027,11 @@ content-desc="En nombre de otro"
 content-desc="Home Alone"
 text="IMDb"
 text="7.8"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="9:04 AM"
+text="9:56 AM"
 content-desc="Home"
-== phone settings: Result: Bundle[{b64=eyJ0dl9zZXR0aW5nX3YxX2xhdW5jaGVyL2xhdW5jaGVyX3dlYXRoZXIvbG9uIjp7InQiOiJzdHIiLCJ2IjoiLTExOS44NTI1NTQ5In0sInR2X3NldHRpbmdfdjFfbGF1bmNoZXIvbGF1
+== phone settings: Result: Bundle[{b64=eyJjbGVhbl92b2RfZ3JvdXBfbmFtZXMiOnsidCI6ImIiLCJ2IjpmYWxzZX0sInR2X3NldHRpbmdfdjFfbGF1bmNoZXIvbGF1bmNoZXJfd2VhdGhlci9jb3VudHJ5Ijp7InQiOiJzdHIi
 asleep:   mWakefulness=Asleep
 awake:   mWakefulness=Awake
 == screen 30-after-sleep:
@@ -1063,28 +1066,36 @@ content-desc="En nombre de otro"
 content-desc="Home Alone"
 text="IMDb"
 text="7.8"
-text="35°"
+text="36°"
 content-desc="Settings"
-text="9:05 AM"
+text="9:57 AM"
 content-desc="Home"
-== app process: 9953
+== app process: 10307
 == intro log
-12-30 08:57:14.013  4448  4448 D NotflixIntro: finished reason=DISABLED
-12-30 08:58:46.347  6201  6201 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-30 08:58:46.427  6201  6201 D NotflixIntro: running
-12-30 08:58:46.703  6201  6201 D NotflixIntro: first_frame position_ms=0 elapsed_ms=364
-12-30 08:58:50.429  6201  6201 D NotflixIntro: release active=0 elapsed_ms=4089
-12-30 08:58:50.432  6201  6201 D NotflixIntro: finished reason=COMPLETE
-12-30 09:04:22.592  6201  6201 D NotflixIntro: finished reason=COMPLETE
-12-30 09:04:33.772  9953  9953 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-30 09:04:33.862  9953  9953 D NotflixIntro: running
-12-30 09:04:34.483  9953  9953 D NotflixIntro: first_frame position_ms=0 elapsed_ms=714
-12-30 09:04:37.619  9953  9953 D NotflixIntro: release active=0 elapsed_ms=3850
-12-30 09:04:37.622  9953  9953 D NotflixIntro: finished reason=COMPLETE
+12-30 09:49:09.461  4358  4358 D NotflixIntro: launch plain_open=true enabled=true media_busy=false
+12-30 09:49:09.523  4358  4358 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-30 09:49:09.598  4358  4358 D NotflixIntro: running
+12-30 09:49:10.894  4358  4358 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1389
+12-30 09:49:15.018  4358  4358 D NotflixIntro: release active=0 elapsed_ms=5513
+12-30 09:49:15.028  4358  4358 D NotflixIntro: finished reason=COMPLETE
+12-30 09:50:47.170  6621  6621 D NotflixIntro: launch plain_open=true enabled=true media_busy=false
+12-30 09:50:47.206  6621  6621 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-30 09:50:47.341  6621  6621 D NotflixIntro: running
+12-30 09:50:47.768  6621  6621 D NotflixIntro: first_frame position_ms=0 elapsed_ms=567
+12-30 09:50:50.771  6621  6621 D NotflixIntro: release active=0 elapsed_ms=3570
+12-30 09:50:50.774  6621  6621 D NotflixIntro: finished reason=COMPLETE
+12-30 09:56:28.270  6621  6621 D NotflixIntro: launch plain_open=true enabled=true media_busy=false
+12-30 09:56:28.350  6621  6621 D NotflixIntro: finished reason=COMPLETE
+12-30 09:56:39.427 10307 10307 D NotflixIntro: launch plain_open=true enabled=true media_busy=false
+12-30 09:56:39.452 10307 10307 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-30 09:56:39.547 10307 10307 D NotflixIntro: running
+12-30 09:56:40.853 10307 10307 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1404
+12-30 09:56:43.317 10307 10307 D NotflixIntro: release active=0 elapsed_ms=3868
+12-30 09:56:43.334 10307 10307 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
-12-30 08:57:55.982  4448  4448 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
-12-30 08:58:58.079  6201  6201 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
-12-30 08:59:08.380  6201  6201 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.nuvio.tv.notflixlauncher>
-12-30 09:03:43.056   526   811 E ClipboardService: Denying clipboard access to com.nuvio.tv.notflixlauncher, application is not in focus nor is it a system service for user 0
-12-30 09:05:02.736   526   573 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{ed075c2 u0 com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity t12} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+12-30 09:49:53.222  4358  4358 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
+12-30 09:50:59.733  6621  6621 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
+12-30 09:51:09.425  6621  6621 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@com.nuvio.tv.notflixlauncher>
+12-30 09:55:47.415   523   812 E ClipboardService: Denying clipboard access to com.nuvio.tv.notflixlauncher, application is not in focus nor is it a system service for user 0
+12-30 09:57:08.572   523   571 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{344290b u0 com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity t12} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
