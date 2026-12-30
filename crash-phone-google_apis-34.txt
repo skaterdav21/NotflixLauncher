@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52711380894
+Crash check google_apis API 34 x86_64 run 52717776012
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 3386
-WaitTime: 3439
+TotalTime: 2815
+WaitTime: 2836
 Complete
 == screen 1-start:
 content-desc="Notflix"
@@ -143,11 +143,16 @@ text="Search"
 text="Library"
 text="Live TV"
 text="More"
-== app process: 4494
+== app process: 4414
 == intro log
-12-30 08:57:21.961  4494  4494 D NotflixIntro: finished reason=DISABLED
+12-30 09:49:14.238  4414  4414 D NotflixIntro: launch plain_open=true enabled=true media_busy=false
+12-30 09:49:14.511  4414  4414 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-30 09:49:14.547  4414  4414 D NotflixIntro: running
+12-30 09:49:15.538  4414  4414 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1112
+12-30 09:49:19.186  4414  4414 D NotflixIntro: release active=0 elapsed_ms=4759
+12-30 09:49:19.194  4414  4414 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
-12-30 08:58:04.281  4494  4494 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
-12-30 08:58:59.442   516   562 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{f1f445d u0 com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity t8} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
-12-30 08:58:59.463   399   399 E HWComposer: getDeviceCompositionChanges: presentOrValidate failed for display 4619827259835644672: BadLayer (3)
+12-30 09:49:57.108  4414  4414 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@com.nuvio.tv.notflixlauncher>
+12-30 09:50:51.353   522   568 E ActivityTaskManager: setVisibility=true while transition is not collecting or finishing ActivityRecord{70df904 u0 com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity t8} caller=com.android.server.wm.ActivityRecord.setVisibility:5287 com.android.server.wm.TaskFragment.resumeTopActivity:1393 com.android.server.wm.Task.resumeTopActivityInnerLocked:5044 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:4974 com.android.server.wm.Task.resumeTopActivityUncheckedLocked:5025 com.android.server.wm.RootWindowContainer.lambda$applySleepTokens$20:2428 com.android.server.wm.RootWindowContainer.$r8$lambda$9xL80GDJRExKql35hTmQVg_ieD8:0 com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda10.accept:0 
+12-30 09:50:51.402   400   400 E HWComposer: getDeviceCompositionChanges: presentOrValidate failed for display 4619827259835644672: BadLayer (3)
