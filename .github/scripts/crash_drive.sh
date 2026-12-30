@@ -199,4 +199,4 @@ dump 30-after-sleep
 echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt
 adb logcat -d -v threadtime > logcat.txt
 echo "== intro log" >> steps.txt
-grep -E "NotflixIntro|IntroDecoder" logcat.txt | tail -40 >> steps.txt || true
+grep -E "NotflixIntro|IntroDecoder" logcat.txt | tail -60 >> steps.txt || true

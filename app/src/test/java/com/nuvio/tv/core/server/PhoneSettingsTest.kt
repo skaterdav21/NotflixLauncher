@@ -17,6 +17,7 @@ class PhoneSettingsTest {
         assertFalse(PhoneSettings.allowed("playlists", e("str", "[]")))
         assertFalse(PhoneSettings.allowed("trakt_token", e("str", "x")))
         assertFalse(PhoneSettings.allowed("home_row", e("str", "https://x")))
+        assertFalse(PhoneSettings.allowed("tv_setting_v1_launcher/launcher_weather/lon", e("str", "1.5")))
         assertFalse(PhoneSettings.allowed("tags", e("s", org.json.JSONArray())))
     }
 

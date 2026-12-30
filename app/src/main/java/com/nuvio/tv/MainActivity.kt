@@ -500,6 +500,7 @@ open class MainActivity : ComponentActivity() {
         val launchEpisodeTitle = intent?.getStringExtra("episodeTitle")
         captureDeepLinkIntent(intent)
         val opensSearch = savedInstanceState == null && com.nuvio.tv.ui.screens.search.VoiceSearchBridge.capture(intent) // Notflix Launcher: voice/remote search
+        NotflixLaunchIntro.opened(plain = plainOpen && !opensSearch)
 
         launcher.onCreate(savedInstanceState, intent)
 
@@ -527,7 +528,7 @@ open class MainActivity : ComponentActivity() {
             val authState by authManager.authState.collectAsState()
             val context = LocalContext.current
             val appearanceViewModel: AppearanceViewModel = hiltViewModel(this@MainActivity)
-            val introOwner = remember { Any().also { NotflixLaunchIntro.start(context, it, freshOpen = plainOpen && !opensSearch) } }
+            val introOwner = remember { Any().also { NotflixLaunchIntro.start(context, it) } }
             var introSplashReady by remember { mutableStateOf(false) }
             NotflixIntroLifetime(introOwner)
             val appearanceBinding = remember(appearanceViewModel) {

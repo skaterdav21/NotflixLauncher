@@ -73,7 +73,7 @@ internal object PhoneSettings {
         "pass", "password", "passwd", "pin", "token", "tokens", "secret", "key", "keys", "apikey", "login", "logins", "user",
         "username", "auth", "cookie", "cookies", "session", "credentials", "url", "urls", "link", "host", "server", "address",
         "vpn", "usenet", "playlist", "playlists", "epg", "epgs", "account", "email", "code", "uuid", "path", "uri", "folder",
-        "sharing", "proxy",
+        "sharing", "proxy", "lat", "lon", "latitude", "longitude",
     )
     private fun secret(key: String) = key.lowercase().split('_', '.', '/', '-').any { it in secretWords }
     private val types = setOf("b", "i", "l", "str")
